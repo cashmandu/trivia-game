@@ -1,3 +1,5 @@
+import { between, smooth } from './ease.js';
+
 export default {
   name: 'spin',
   about: 'A thing starts spinning like a wheel and keeps going until something stops it.',
@@ -10,7 +12,7 @@ export default {
     const thing = stage.thing(name);
     const from = thing.spin;
     return (t) => {
-      thing.spin = from + (speed - from) * t;
+      thing.spin = between(from, speed, smooth(t));
     };
   },
 };

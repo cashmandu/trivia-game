@@ -1,4 +1,4 @@
-import { between } from './ease.js';
+import { between, gravity, settle } from './ease.js';
 
 const EYES_WHEN_LYING = 0.3; // metres above the ground
 
@@ -18,8 +18,8 @@ export default {
     const [x, ground, z] = to ? stage.place(to) : from;
     const lying = ground + EYES_WHEN_LYING - camera.eyeHeight;
     return (t) => {
-      camera.at = [between(from[0], x, t), between(from[1], lying, t), between(from[2], z, t)];
-      camera.pitch = t < 1 ? between(pitch, facing - Math.round(turns) * 360, t) : facing;
+      camera.at = [between(from[0], x, settle(t)), between(from[1], lying, gravity(t)), between(from[2], z, settle(t))];
+      camera.pitch = t < 1 ? between(pitch, facing - Math.round(turns) * 360, settle(t)) : facing;
     };
   },
 };

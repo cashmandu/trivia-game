@@ -1,3 +1,5 @@
+import { smooth } from './ease.js';
+
 export default {
   name: 'swing',
   about: 'A thing swings side to side and settles. Set "hangs" on the thing to swing it from its top.',
@@ -11,7 +13,7 @@ export default {
     const thing = stage.thing(name);
     const from = thing.roll;
     return (t) => {
-      thing.roll = from + Math.sin(t * times * Math.PI * 2) * degrees * (1 - t);
+      thing.roll = from + Math.sin(t * times * Math.PI * 2) * degrees * (1 - t) * smooth(Math.min(1, t * times * 4)); // full by the first turn back
     };
   },
 };

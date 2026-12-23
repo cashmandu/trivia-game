@@ -27,7 +27,7 @@
       "room": "gatehouse",
       "spot": "road",
       "beats": [
-        { "move": "walk", "to": "before the gate", "look": "knight", "seconds": 3 },
+        { "move": "walk", "to": "before the gate", "look": "knight" },
         { "desk": "deliver", "item": "scroll" },
         { "waitFor": "scroll.closed" },
         { "speaker": "knight", "line": "Password. Be quick." }
@@ -70,7 +70,7 @@
     "inside": {
       "beats": [
         { "move": "open", "thing": "gate", "seconds": 1.5 },
-        { "move": "walk", "to": "courtyard", "seconds": 3 },
+        { "move": "walk", "to": "courtyard" },
         { "speaker": "pip", "line": "Told you spiders would come up." }
       ],
       "result": "success",
