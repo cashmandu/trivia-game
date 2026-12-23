@@ -66,7 +66,7 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 | --- | --- |
 | Cashus | `engine/` and `moves/` |
 | Person 2 | `scenarios/gala/`, its art, and the checker |
-| Person 3 | `interface/`, `shared/` sounds, and the previewer |
+| Granite | `interface/`, `shared/` sounds, and the previewer |
 
 ## Using Git
 
