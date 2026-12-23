@@ -51,6 +51,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `buyer-raise` | 1.25 x 1.87 | swinging the case | look `raise` |
 | `buyer-bolt` | 1.25 x 1.87 | the same, heading left | look `bolt` |
 | `buyer-stroll` | 1.25 x 1.87 | walking sideways without the case | spare, for look `cross` |
+| `buyer-surrender` | 1.25 x 1.87 | giving up, hands raised | look `surrender` |
 
 ## Captain
 
@@ -117,6 +118,8 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `delegation-sweden` | 1.50 x 1.87 | blue and yellow sashes | `art` |
 | `delegation-finland` | 1.46 x 1.86 | blue and white sashes | `art` |
 | `delegation-denmark` | 1.39 x 1.86 | red and white sashes | `art` |
+| `delegation-norway` | 1.93 x 1.86 | red, white and blue sashes | `art` |
+| `delegation-sweden-leaving` | 2.17 x 1.87 | the Swedish group walking away | `art`, on a thing that appears in place of the first |
 
 ## Hands
 
