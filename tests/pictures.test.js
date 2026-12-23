@@ -52,6 +52,17 @@ test('a cover shows its picture, more of it as it grows, and clears again', () =
   }
 });
 
+test('things near the lens loom up through a picture of water, and far ones are lost in it', () => {
+  const middle = (away) => {
+    const stage = stageWith({ pad: { size: [2, 2], at: [0, 0.6, away], color: '#ff0000' } });
+    run(stage, { move: 'cover', with: 'water', art: 'pond' })(1);
+    return draw(stage, { pond: [plain(green, FEED.width, FEED.height)] }).get(160, 90) & 255; // how red
+  };
+  assert.equal(middle(3), 0);
+  assert.ok(middle(1.2) > 0);
+  assert.ok(middle(0.4) > middle(1.2));
+});
+
 test('a cover without its picture is still drawn', () => {
   const surface = plain(white, FEED.width, FEED.height);
   drawLens(surface, { ...clearLens(), blood: 1 });
@@ -68,4 +79,16 @@ test('flying pieces are picked from the strip, and go back to dots without it', 
   const seen = colours({ bits: [plain(red), plain(green), plain(blue)] });
   for (const paint of [red, green, blue]) assert.ok(seen.has(paint));
   assert.ok(colours({}).has(color('#123456')));
+});
+
+test('flying pieces with a picture are lit by the room', () => {
+  const brightest = (ambient) => {
+    const stage = stageWith();
+    stage.room.ambient = ambient;
+    run(stage, { move: 'burst', at: [0, 1.6, 3], art: 'bits', color: '#123456', size: 0.3, count: 30 })(1);
+    stage.update(0.1);
+    return Math.max(...draw(stage, { bits: [plain(red)] }).pixels.map((paint) => paint & 255));
+  };
+  assert.equal(brightest('#ffffff'), 255);
+  assert.ok(brightest('#404040') < 100);
 });

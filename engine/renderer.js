@@ -14,6 +14,7 @@ import { isOver, rimOf, shadowAt, shadowOf } from './shading.js';
 const BLOCK = 20; // pixels; lamps are chosen for one block of the picture at a time
 const NO_RIM = [0, 0, 0];
 const SMALLEST_LABELLED = 24; // pixels tall
+const MURKY = 2; // metres; under water, things further off than this are lost
 const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
@@ -61,10 +62,15 @@ export class Renderer {
     this.light(room, lamps, shadows, rims);
     this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
-    for (const bit of stage.bits) this.bit(bit, art.get(bit.art));
+    for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
     if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art)), stage.camera);
     for (const thing of held) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
-    drawLens(surface, stage.lens, (style) => art.get(stage.lens.pictures[style])?.frame(stage.time));
+    drawLens(
+      surface,
+      stage.lens,
+      (style) => art.get(stage.lens.pictures[style])?.frame(stage.time),
+      (index) => (this.owner[index] === 0 ? 1 : Math.min(1, 1 / this.depth[index] / MURKY)),
+    );
     return surface;
   }
 
@@ -357,10 +363,11 @@ export class Renderer {
     return this.depth[y * surface.width + x] <= depth * 1.12;
   }
 
-  bit({ at, color: paint, size, piece }, art) {
+  /** A loose bit. One with a picture is lit by the room, which lightOn(place) tells it. */
+  bit({ at, color: paint, size, piece }, art, lightOn) {
     const spot = project(this.view, at);
     if (!spot) return;
-    if (art && size * spot.scale >= SMALLEST_PIECE) return this.piece(art.piece(piece), size * spot.scale, spot);
+    if (art && size * spot.scale >= SMALLEST_PIECE) return this.piece(art.piece(piece), size * spot.scale, spot, lightOn(at));
     const width = Math.max(1, Math.min(24, Math.round(size * spot.scale)));
     const left = Math.round(spot.x - width / 2);
     const top = Math.round(spot.y - width / 2);
@@ -373,14 +380,14 @@ export class Renderer {
   }
 
   /** A loose bit with a picture, copied at the size it looks from here. */
-  piece(whole, tall, { x, y, depth }) {
+  piece(whole, tall, { x, y, depth }, tint) {
     const { surface } = this;
     const copy = shrunk(whole, tall);
     const [left, top] = [Math.round(x - copy.width / 2), Math.round(y - copy.height / 2)];
     copy.pixels.forEach((paint, i) => {
       const [px, py] = [left + (i % copy.width), top + Math.floor(i / copy.width)];
       if (paint === CLEAR || px < 0 || py < 0 || px >= surface.width || py >= surface.height) return;
-      if (this.depth[py * surface.width + px] <= depth) surface.pixels[py * surface.width + px] = paint;
+      if (this.depth[py * surface.width + px] <= depth) surface.pixels[py * surface.width + px] = shaded(paint, tint);
     });
   }
 }
