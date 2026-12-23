@@ -7,6 +7,8 @@ This shows the rooms as they are in `stage.json`, drawn to scale in the same met
 - **Red line:** Carter's route when every answer is right.
 - **Red numbers:** where each question is asked.
 - **Black markers:** where each wrong answer goes wrong, such as `1A` for answer A to question 1. `T` is running out of time. `4C` is under the cloakroom's skylight, the blue square.
+- **Grey squares:** the piers that hold up the vaulted ceiling of the museum hall.
+- **Hallway:** the brown bar at its far end is the ornate door, and the red line with four dots is the rope barrier. Carter turns right before the rope on the way in. The way out, for question 5, goes back through this door.
 - **Small dots:** guests and bidders. **White squares:** sculptures.
 
 ![Ceiling height of every room, and what falls from it](heights.png)
