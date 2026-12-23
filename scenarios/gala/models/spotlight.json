@@ -1,0 +1,7 @@
+{
+  "about": "A small black spotlight. It points up; \"tip\" and \"facing\" turn it.",
+  "parts": [
+    {"name": "body", "loft": [[0, 0.05, 0.05], [0.03, 0.13, 0.13], [0.26, 0.15, 0.15], [0.27, 0.15, 0.15]], "round": 8, "steps": 1, "color": "#1b1a1b"},
+    {"name": "lens", "loft": [[0.262, 0.13, 0.13], [0.285, 0.13, 0.13]], "round": 8, "steps": 1, "color": "#fff4dc", "glow": true}
+  ]
+}
