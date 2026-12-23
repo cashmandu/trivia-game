@@ -95,8 +95,10 @@ Timer: 10 seconds. While waiting: The auctioneer taps the lectern and raises an 
   - Auctioneer: "Delivery included."
   - The hoist snaps and the piano lands on Carter, showering the lens with ivory keys.
 - **B. Lot 54**. Director: "Fifty-four."
-  - Auctioneer: "Do catch it."
-  - The chandelier above Carter drops right onto her and a crystal fills the frame.
+  - Auctioneer: "Think quick."
+  - He throws a block of C4 across the hall. Carter catches it, and it is ticking.
+  - Carter: "Oh Fuuuuuuu"
+  - It explodes. The chandelier above her swings, but does not fall.
 - **C. Lot 64**. Director: "Sixty-four."
   - Auctioneer: "He’s usually asleep."
   - An auction crate springs open and a crocodile lunges between the seats.
