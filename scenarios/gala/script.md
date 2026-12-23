@@ -1,6 +1,6 @@
 # The Last Lot
 
-The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. The door and questions 1 to 4 are built so far; this file is the source for the rest.
+The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. All of it is built.
 
 Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
 
@@ -265,7 +265,9 @@ Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm
 - **C. Don’t get in** (correct). Director: "Don’t get in. Drop the keys."
 - **D. Start the engine**. Director: "Start the engine."
   - Carter: "It’s already running. So efficient."
-  - Carter turns the key in the already-running SUV and an orange blast fills the windshield.
+  - Carter turns the key anyway. A harbour crane’s magnet swings over the SUV and lifts it off the curb with her inside.
+  - Carter: "Weeeeee! I didn’t know cars could fly."
+  - It drops her into the crusher at the scrapyard, which folds the SUV into a neat cube and leaves her facing a stack of others.
 - **Time runs out**
   - Valet: "¡Cuidado!"
   - Carter: "Aw, you too!"

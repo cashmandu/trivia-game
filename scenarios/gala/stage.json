@@ -217,7 +217,10 @@
         "at the curtain": {"at": [-42.4, 20.7]},
         "behind the curtain": {"at": [-42.4, 19.35]},
         "dealer and study": {"at": [-40.5, 23.7], "floor": 1.45},
-        "over the fireplace": {"at": [-43.7, 23.2], "floor": 0.7, "look": [-40.5, 1.3, 23.7]}
+        "over the fireplace": {"at": [-43.7, 23.2], "floor": 0.7, "look": [-40.5, 1.3, 23.7]},
+        "past the hallway door": {"at": [-27.2, 5.35]},
+        "by the driver's door": {"at": [2.7, -7.9]},
+        "in the driver's seat": {"at": [3.1, -6.1], "floor": -0.3}
       },
       "things": {
         "hall vaults": {"label": "Vaulted ceiling", "shape": "model", "size": [22.6, 8.096, 24], "at": [0, 0, 12.3], "color": "#85827e", "model": "models/hall-vaults.json"},
@@ -594,7 +597,24 @@
         "inside of the bell": {"label": "Copper bell", "shape": "box", "size": [1.2, 2.3, 1.2], "at": [-39.3, 0, 23.2], "facing": "east", "color": "#5a2f1a", "hidden": true, "sides": {"front": "art/bell-wall.png", "back": "art/bell-wall.png", "left": "art/bell-wall.png", "right": "art/bell-wall.png", "top": "art/bell-top.png"}},
         "north shaft light": {"label": "Wall light", "shape": "box", "size": [0.42, 0.42, 0.12], "at": [-39.3, 3.7, 24.93], "color": "#ffc880", "glow": true, "light": {"aim": [-39.5, 6.8, 23.2], "spread": 100, "reach": 11, "strength": 2.2}, "hidden": true},
         "south shaft light": {"label": "Wall light", "shape": "box", "size": [0.42, 0.42, 0.12], "at": [-39.3, 3.7, 21.47], "color": "#ffc880", "glow": true, "light": {"aim": [-39.5, 6.8, 23.2], "spread": 100, "reach": 11, "strength": 2.2}, "hidden": true},
-        "clapper": {"label": "Clapper", "size": [0.35, 1.2], "at": [-39.13, 3.54, 23.2], "color": "#5a2f1a", "hidden": true, "art": "art/clapper.png"}
+        "clapper": {"label": "Clapper", "size": [0.35, 1.2], "at": [-39.13, 3.54, 23.2], "color": "#5a2f1a", "hidden": true, "art": "art/clapper.png"},
+        "falling keys": {"label": "Keys", "size": [0.17, 0.12], "at": [2.2, 1.1, -7.45], "color": "#bb7b44", "hidden": true, "art": "art/keys.png"},
+        "puddle with keys": {"label": "Keys in a puddle", "size": [0.6, 0.4], "at": [1.9, -7.15], "color": "#2a3a52", "hidden": true, "art": "art/keys-puddle.png"},
+        "hand letting go": {"label": "Carter's hand", "size": [0.3, 0.25], "at": [0, 0], "color": "#0b2848", "hidden": true, "art": "art/carter-hands-drop.png"},
+        "collar in the mirror": {"label": "Mirror", "size": [0.17, 0.1], "at": [2.8, 1.17, -6.72], "color": "#8a081c", "hidden": true, "art": "art/mirror-collar.png"},
+        "suv with its door open": {"label": "Black SUV", "size": [3.6, 1.7], "at": [3.4, -5.65], "color": "#1b2230", "hidden": true, "art": "art/suv-door-open.png"},
+        "valet": {"label": "Valet", "size": [0.91, 1.81], "at": [0.1, -0.6], "color": "#d5642e", "hidden": true, "art": "art/valet.png", "looks": {"talk": "art/valet-talk.png", "cross": "art/valet-cross.png", "leave": "art/valet-leave.png", "palm": "art/valet-palm.png"}},
+        "curator": {"label": "The Curator", "size": [0.82, 1.81], "at": [4.5, -7.2], "color": "#8a081c", "hidden": true, "art": "art/curator.png", "looks": {"walk": "art/curator-walk.png", "talk": "art/curator-talk.png", "cross": "art/curator-cross.png", "leave": "art/curator-leave.png", "surrender": "art/curator-surrender.png"}},
+        "captain": {"label": "Captain", "size": [0.79, 1.86], "at": [7.2, -4.2], "color": "#0b2848", "hidden": true, "art": "art/captain.png", "looks": {"talk": "art/captain-talk.png", "cross": "art/captain-cross.png", "leave": "art/captain-leave.png", "raise": "art/captain-raise.png", "point": "art/captain-point.png", "grip": "art/captain-grip.png"}},
+        "drive": {"label": "Drive", "size": [0.1, 0.1], "at": [3.1, -0.3, -6.1], "color": "#1b2230", "hidden": true},
+        "back seat in the mirror": {"label": "Mirror", "size": [0.5, 0.3], "at": [0, 0], "color": "#1b2230", "hidden": true, "glow": true, "art": "art/mirror-back-seat.png"},
+        "curator in the mirror": {"label": "The Curator", "size": [0.5, 0.3], "at": [0, 0], "color": "#8a081c", "hidden": true, "glow": true, "art": "art/mirror-curator.png", "looks": {"reach": {"art": "art/mirror-curator-talk.png"}}},
+        "inside the car": {"label": "Inside the SUV", "size": [0.5, 0.3], "at": [0, 0], "color": "#1b2230", "hidden": true, "art": "art/car-inside.png"},
+        "key in the ignition": {"label": "Key in the ignition", "size": [0.5, 0.3], "at": [0, 0], "color": "#0b2848", "hidden": true, "art": "art/carter-hands-ignition.png"},
+        "curator glove": {"label": "The Curator’s glove", "size": [0.8, 0.46], "at": [0, 0], "color": "#8a081c", "hidden": true, "art": "art/curator-palm.png"},
+        "magnet": {"label": "Crane magnet", "shape": "box", "size": [1.9, 0.7, 1.9], "at": [-9, 6.5, -3.5], "color": "#5a4a40", "hidden": true, "glow": true, "sides": {"front": "art/press-edge.png", "back": "art/press-edge.png", "left": "art/press-edge.png", "right": "art/press-edge.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "magnet chain": {"label": "Chain", "size": [0.3, 9], "at": [-9, 7.2, -3.5], "color": "#8f7a4a", "hidden": true, "glow": true, "art": "art/chandelier-chain.png"},
+        "signet ring": {"label": "Signet ring", "size": [0.08, 0.06], "at": [4.82, 1.47, -7.96], "color": "#ffc532", "hidden": true, "art": "art/signet-ring.png"}
       }
     },
     "auction": {
@@ -951,7 +971,9 @@
       "spots": {
         "behind the side curtain": {"at": [-62, 7.3], "look": [-62, 1.6, 6.62]},
         "facing the counter": {"at": [-34, 6.7]},
-        "at the doorway": {"at": [-30, 4.5]}
+        "at the doorway": {"at": [-30, 4.5]},
+        "by the valet key": {"at": [-29.3, 2.7]},
+        "through the hallway door": {"at": [-27.2, 5.35]}
       },
       "things": {
         "west light": {"label": "Ceiling light", "shape": "box", "size": [1.6, 0.06, 1.2], "at": [-37.6, 3.93, 4.6], "color": "#ffecd0", "glow": true, "light": {"reach": 9, "strength": 0.8}},
@@ -999,7 +1021,9 @@
         "fur coat 1": {"label": "Fur coat", "size": [0.8, 1.45], "at": [-32.2, 0.75, 0.45], "color": "#5a3d28", "hidden": true},
         "fur coat 2": {"label": "Fur coat", "size": [0.8, 1.45], "at": [-31.3, 0.75, 0.45], "color": "#7a6a58", "hidden": true},
         "fur coat 3": {"label": "Fur coat", "size": [0.8, 1.45], "at": [-30.4, 0.75, 0.45], "color": "#3a2a24", "hidden": true},
-        "fur coat 4": {"label": "Fur coat", "size": [0.8, 1.45], "at": [-29.5, 0.75, 0.45], "color": "#6e4a2c", "hidden": true}
+        "fur coat 4": {"label": "Fur coat", "size": [0.8, 1.45], "at": [-29.5, 0.75, 0.45], "color": "#6e4a2c", "hidden": true},
+        "valet key": {"label": "Valet key", "size": [0.17, 0.12], "at": [-29.4, 0.96, 1.3], "color": "#bb7b44", "hidden": true, "art": "art/keys.png"},
+        "key in hand": {"label": "Valet key", "size": [0.3, 0.22], "at": [0, 0], "color": "#bb7b44", "hidden": true, "art": "art/keys.png"}
       }
     },
     "rooftops": {
@@ -2334,6 +2358,85 @@
         "left eye open": {"label": "Eye", "size": [0.11, 0.08], "at": [0.62, 0.8, -0.36], "color": "#ffd23a", "glow": true, "hidden": true},
         "right eye barely open": {"label": "Eye", "size": [0.11, 0.02], "at": [0.62, 0.83, -0.14], "color": "#ffd23a", "glow": true, "hidden": true},
         "right eye open": {"label": "Eye", "size": [0.11, 0.08], "at": [0.62, 0.8, -0.14], "color": "#ffd23a", "glow": true, "hidden": true}
+      }
+    },
+    "port gate": {
+      "sky": "#142334",
+      "ambient": "#1a2230",
+      "floors": [
+        {"area": [-90, -6, 90, 44], "color": "#343a4a", "art": "art/street.png", "repeat": [3.5, 2.6]}
+      ],
+      "walls": [
+        {"from": [-8.94, -6], "to": [-8.94, 44], "height": 2.6, "color": "#1b2230"},
+        {"from": [8.94, 44], "to": [8.94, -6], "height": 2.6, "color": "#1b2230"},
+        {"from": [-90, 44.1], "to": [90, 44.1], "height": 17.5, "base": -3, "color": "#0b2848", "art": "art/harbour.png", "repeat": [60, 17.5], "glow": true}
+      ],
+      "spots": {
+        "on the port road": {"at": [-0.6, 0], "floor": -0.3, "look": [-0.6, 1.5, 44]}
+      },
+      "things": {
+        "shut gate": {"label": "Port gate", "shape": "panel", "size": [17.88, 5], "at": [0, 44], "facing": "south", "color": "#2a3040", "glow": true, "art": "art/gate-shut.png"},
+        "broken gate": {"label": "Broken port gate", "shape": "panel", "size": [17.88, 5], "at": [0, 44], "facing": "south", "color": "#2a3040", "glow": true, "hidden": true, "art": "art/gate-broken.png"},
+        "west lamp post": {"label": "Lamp post", "shape": "model", "size": [0.64, 5.05, 0.6], "at": [-7.5, 14], "color": "#3a4256", "model": "models/street-lamp.json"},
+        "west lamp": {"label": "Street lamp", "shape": "box", "size": [0.5, 0.22, 0.5], "at": [-7.5, 4.4, 14], "color": "#ffdca8", "glow": true, "light": {"reach": 15, "strength": 1.05}},
+        "east lamp post": {"label": "Lamp post", "shape": "model", "size": [0.64, 5.05, 0.6], "at": [7.5, 27], "color": "#3a4256", "model": "models/street-lamp.json"},
+        "east lamp": {"label": "Street lamp", "shape": "box", "size": [0.5, 0.22, 0.5], "at": [7.5, 4.4, 27], "color": "#ffdca8", "glow": true, "light": {"reach": 15, "strength": 1.05}},
+        "drive": {"label": "Drive", "size": [0.1, 0.1], "at": [-0.6, -0.3, 0], "color": "#1b2230", "hidden": true},
+        "back seat in the mirror": {"label": "Mirror", "size": [0.5, 0.3], "at": [0, 0], "color": "#1b2230", "hidden": true, "glow": true, "art": "art/mirror-back-seat.png"},
+        "inside the car": {"label": "Inside the SUV", "size": [0.5, 0.3], "at": [0, 0], "color": "#1b2230", "hidden": true, "art": "art/car-inside.png"}
+      }
+    },
+    "scrapyard": {
+      "sky": "#142334",
+      "ambient": "#2a2f3c",
+      "floors": [
+        {"area": [-60, -20, 60, 40], "color": "#3a4152", "art": "art/pavement.png", "repeat": [2.4, 2.4]}
+      ],
+      "walls": [
+        {"from": [-90, 40], "to": [90, 40], "height": 17.5, "base": -3, "color": "#0b2848", "art": "art/harbour.png", "repeat": [60, 17.5], "glow": true}
+      ],
+      "spots": {
+        "over the scrapyard": {"at": [-1.5, -10], "floor": 7, "look": [0, 1.5, 9]},
+        "in the row of cubes": {"at": [0.4, 5.6], "floor": -0.85, "look": [0, 1.35, 9]}
+      },
+      "things": {
+        "drive": {"label": "Drive", "size": [0.1, 0.1], "at": [-1.5, 7, -10], "color": "#1b2230", "hidden": true},
+        "yard lamp post": {"label": "Lamp post", "shape": "model", "size": [0.64, 5.05, 0.6], "at": [-4.5, 5], "color": "#3a4256", "model": "models/street-lamp.json"},
+        "yard lamp": {"label": "Lamp", "shape": "box", "size": [0.5, 0.22, 0.5], "at": [-4.5, 4.4, 5], "color": "#ffdca8", "glow": true, "light": {"reach": 16, "strength": 1.3}},
+        "crusher lamp": {"label": "Lamp", "shape": "box", "size": [0.3, 0.16, 0.3], "at": [-2, 3.4, -2.2], "color": "#ffdca8", "glow": true, "light": {"reach": 9, "strength": 1.1}},
+        "crusher front": {"label": "Crusher", "shape": "box", "size": [3.6, 2.4, 0.4], "at": [0, 3.6], "color": "#5a4a40", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "crusher west side": {"label": "Crusher", "shape": "box", "size": [0.4, 2.4, 6.8], "at": [-2, 0], "color": "#5a4a40", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "crusher east side": {"label": "Crusher", "shape": "box", "size": [0.4, 2.4, 6.8], "at": [2, 0], "color": "#5a4a40", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 1": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [-3, 0, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 1 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [-3, 0.02, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 2": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [-1.5, 0, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 2 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [-1.5, 0.02, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "cube 3": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [0, 0, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 3 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [0, 0.02, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 4": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [1.5, 0, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 4 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [1.5, 0.02, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "cube 5": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [3, 0, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 5 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [3, 0.02, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 6": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [-2.25, 1.32, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 6 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [-2.25, 1.34, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "cube 7": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [-0.75, 1.32, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 7 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [-0.75, 1.34, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 8": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [0.75, 1.32, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 8 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [0.75, 1.34, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "cube 9": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [2.25, 1.32, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 9 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [2.25, 1.34, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 10": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [-1.5, 2.64, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 10 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [-1.5, 2.66, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "cube 11": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [0, 2.64, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 11 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [0, 2.66, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 12": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [1.5, 2.64, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 12 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [1.5, 2.66, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "cube 13": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [-0.75, 3.96, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 13 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [-0.75, 3.98, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-front.png"},
+        "cube 14": {"label": "Cube", "shape": "box", "size": [1.3, 1.3, 1.3], "at": [0.75, 3.96, 9], "facing": "south", "color": "#3a3436", "sides": {"front": "art/press-iron.png", "back": "art/press-iron.png", "left": "art/press-iron.png", "right": "art/press-iron.png", "top": "art/press-iron.png", "bottom": "art/press-iron.png"}},
+        "cube 14 car": {"label": "Cube", "shape": "panel", "size": [1.28, 1.25], "at": [0.75, 3.98, 8.32], "facing": "south", "color": "#1b2230", "art": "art/suv-back.png"},
+        "back seat in the mirror": {"label": "Mirror", "size": [0.5, 0.3], "at": [0, 0], "color": "#1b2230", "hidden": true, "glow": true, "art": "art/mirror-back-seat.png"},
+        "inside the car": {"label": "Inside the SUV", "size": [0.5, 0.3], "at": [0, 0], "color": "#1b2230", "hidden": true, "art": "art/car-inside.png"}
       }
     }
   }
