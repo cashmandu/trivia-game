@@ -3,7 +3,8 @@
 export default {
   firstState: 'resting',
   looks: ['resting', 'ringing', 'answered'],
-  size: { width: 52, height: 36 },
+  size: { width: 96, height: 72 },
+  bottom: 266, // the row it stands on, nearer the player than a letter
   events: ['answered'],
   commands: {
     ring(phone, desk) {
@@ -29,25 +30,25 @@ export default {
   },
 
   draw(surface, phone, { x, y }, { colors, time }) {
-    const wobble = phone.state === 'ringing' ? Math.round(Math.sin(time * 40)) : 0;
-    surface.rect(x + 4, y + 14, 44, 20, colors.ink);
-    surface.rect(x + 6, y + 15, 40, 17, colors.phone ?? '#8a081c');
-    surface.rect(x + 17, y + 17, 18, 13, colors.ink);
-    for (let i = 0; i < 9; i++) surface.rect(x + 20 + (i % 3) * 5, y + 19 + Math.floor(i / 3) * 4, 3, 2, colors.paper);
+    const wobble = phone.state === 'ringing' ? Math.round(Math.sin(time * 40) * 2) : 0;
+    surface.rect(x + 8, y + 28, 80, 40, colors.ink);
+    surface.rect(x + 11, y + 31, 74, 33, colors.phone ?? '#8a081c');
+    surface.rect(x + 30, y + 34, 36, 27, colors.ink);
+    for (let i = 0; i < 9; i++) surface.rect(x + 34 + (i % 3) * 11, y + 38 + Math.floor(i / 3) * 8, 6, 4, colors.paper);
     if (phone.state !== 'answered') {
-      surface.rect(x + 1 + wobble, y + 6, 50, 8, colors.ink);
-      surface.rect(x + 2 + wobble, y + 5, 48, 6, '#b3122a');
-      surface.rect(x + 2 + wobble, y + 11, 10, 4, '#b3122a');
-      surface.rect(x + 40 + wobble, y + 11, 10, 4, '#b3122a');
+      surface.rect(x + 2 + wobble, y + 12, 92, 16, colors.ink);
+      surface.rect(x + 4 + wobble, y + 10, 88, 12, '#b3122a');
+      surface.rect(x + 4 + wobble, y + 22, 20, 8, '#b3122a');
+      surface.rect(x + 72 + wobble, y + 22, 20, 8, '#b3122a');
     }
   },
 
   /** Lines of sound while it rings, over its picture as well. */
   drawCue(surface, phone, { x, y }, { colors, time }) {
     if (phone.state === 'ringing' && Math.floor(time * 4) % 2 === 0) {
-      surface.line(x + 8, y + 1, x + 5, y - 3, colors.amber);
-      surface.line(x + 26, y, x + 26, y - 5, colors.amber);
-      surface.line(x + 44, y + 1, x + 47, y - 3, colors.amber);
+      surface.line(x + 15, y + 1, x + 9, y - 7, colors.amber);
+      surface.line(x + 48, y, x + 48, y - 9, colors.amber);
+      surface.line(x + 81, y + 1, x + 87, y - 7, colors.amber);
     }
   },
 };
