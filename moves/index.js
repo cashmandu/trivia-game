@@ -23,13 +23,14 @@ import slide from './slide.js';
 import spin from './spin.js';
 import swing from './swing.js';
 import throwMove from './throw.js';
+import tilt from './tilt.js';
 import topple from './topple.js';
 import tumble from './tumble.js';
 import walk from './walk.js';
 
 const all = [
   appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, launch, look, open, pose,
-  shatter, shower, shut, sink, slide, spin, swing, throwMove, topple, tumble, walk,
+  shatter, shower, shut, sink, slide, spin, swing, throwMove, tilt, topple, tumble, walk,
 ];
 
 export const moves = Object.fromEntries(all.map((move) => [move.name, move]));

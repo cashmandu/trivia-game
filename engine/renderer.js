@@ -90,7 +90,7 @@ export class Renderer {
     this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
-    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera);
+    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
     for (const thing of held) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
     drawLens(
       surface,
@@ -532,7 +532,7 @@ export class Renderer {
   }
 
   /** Lettering stays at its real pixel size and appears once it fits its plate. */
-  sign({ text, at, facing, size, color: paint = '#0b0b12', plate = '#eae1c6' }, ambient, lamps) {
+  sign({ text, at, facing, size, color: paint = '#0b0b12', plate = '#eae1c6', glow = false }, ambient, lamps) {
     const yaw = toRadians(facingDegrees(facing));
     const outward = [-Math.sin(yaw) * 0.04, -Math.cos(yaw) * 0.04];
     const corner = (x, y) => [
@@ -541,7 +541,7 @@ export class Renderer {
       at[2] - x * Math.sin(yaw) + outward[1],
     ];
     const [w, h] = [size[0] / 2, size[1] / 2];
-    const tint = lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]);
+    const tint = glow ? [1, 1, 1] : lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]);
     this.shape(
       [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => ({ at: corner(x, y), u: 0, v: 0 })),
       solid(shaded(color(plate), tint)),
@@ -555,7 +555,7 @@ export class Renderer {
   }
 
   /** Name the stand-ins, nearest first, skipping any that would overlap. */
-  labels(things, camera) {
+  labels(things, camera, ids) {
     const spots = things
       .map((thing) => ({ thing, spot: project(this.view, place(thing, [0, thing.size[1] / 2, 0], camera)) }))
       .filter(({ thing, spot }) => spot && thing.size[1] * spot.scale >= SMALLEST_LABELLED)
@@ -567,6 +567,7 @@ export class Renderer {
       const [x, y] = [Math.round(spot.x), Math.round(spot.y)];
       const clash = taken.some((other) => Math.abs(other.x - x) < (other.width + width) / 2 && Math.abs(other.y - y) < 11);
       if (clash || !(this.inFront(x, y, spot.depth) || this.showsAt(x, y, thing, camera))) continue;
+      if (this.owner[y * this.surface.width + x] !== ids.get(thing)) continue; // just behind a wall
       taken.push({ x, y, width });
       this.surface.rect(x - width / 2, y - 5, width, 11, '#0b0b12');
       this.surface.textCentered(text, x, y - 3, '#fff1cc');

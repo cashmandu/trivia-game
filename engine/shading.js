@@ -26,6 +26,8 @@ function lampsOn(thing, lamps) {
     .filter(({ amount }) => amount > 0);
 }
 
+const PAINTED = 0.06; // metres; a model lower than this lies in the floor, like a circle painted on it
+
 /**
  * The shadow a thing drops on whatever floor is under it, or null. It shrinks
  * as the thing rises. Panels are part of the walls, so they have none. foot is
@@ -33,6 +35,7 @@ function lampsOn(thing, lamps) {
  */
 export function shadowOf(thing, picture, lamps, foot) {
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
+  if (thing.shape === 'model' && thing.size[1] < PAINTED) return null;
   // All the lamps push it together, so it never jumps as someone walks.
   const slide = [0, 0];
   let total = 0;

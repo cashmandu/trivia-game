@@ -89,6 +89,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `launch` | A spring, a kick or a blast throws a thing up, and it comes down under real gravity, turning evenly. More `seconds` throw it higher. Aim and `lean` work as for `fall` |
 | `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
+| `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
@@ -123,7 +124,7 @@ Each room can have:
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
-- **`signs`**: lettering on a wall, which appears once it is close enough to read.
+- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`things`**: everything else, props and people alike.
 

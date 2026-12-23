@@ -334,19 +334,75 @@
         { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside van gogh", "look": "van gogh door" }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "lookOver": 1 }] },
+        { "together": [
+          { "sound": "shared/sounds/heels-5-steps.mp3" },
+          { "move": "walk", "to": "inside van gogh", "look": "machine face" }
+        ] },
+        { "move": "look", "at": "stand here sign" },
+        { "pause": 0.5 },
+        { "together": [
+          { "sound": "shared/sounds/heels-2-steps.mp3" },
+          { "move": "walk", "to": "stand here", "look": "machine face", "lookOver": 1 }
+        ] },
         { "speaker": "carter", "line": "Oh my God, you got me flowers?" },
         { "together": [
-          { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
-          { "speaker": "carter", "line": "Loves me. Loves me not. Loves…" }
+          { "speaker": "carter", "line": "Loves me. Loves me not. Loves…" },
+          { "move": "spin", "thing": "machine face", "speed": 420, "seconds": 2 },
+          { "move": "swing", "thing": "left leaf", "degrees": 16, "times": 3, "seconds": 2 },
+          { "move": "swing", "thing": "right leaf", "degrees": -16, "times": 3, "seconds": 2 },
+          { "inOrder": [{ "pause": 0.2 }, { "move": "slide", "thing": "petal 1", "to": [-35.06, 2.48, 16.8], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.36 }, { "move": "slide", "thing": "petal 2", "to": [-35.06, 2.359, 16.35], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.52 }, { "move": "slide", "thing": "petal 3", "to": [-35.06, 2.03, 16.021], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.68 }, { "move": "slide", "thing": "petal 4", "to": [-35.06, 1.581, 15.901], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.84 }, { "move": "slide", "thing": "petal 5", "to": [-35.06, 1.131, 16.021], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1 }, { "move": "slide", "thing": "petal 6", "to": [-35.06, 0.802, 16.35], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.16 }, { "move": "slide", "thing": "petal 7", "to": [-35.06, 0.681, 16.8], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.32 }, { "move": "slide", "thing": "petal 8", "to": [-35.06, 0.802, 17.25], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.48 }, { "move": "slide", "thing": "petal 9", "to": [-35.06, 1.131, 17.579], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.64 }, { "move": "slide", "thing": "petal 10", "to": [-35.06, 1.581, 17.7], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.8 }, { "move": "slide", "thing": "petal 11", "to": [-35.06, 2.03, 17.579], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.96 }, { "move": "slide", "thing": "petal 12", "to": [-35.06, 2.359, 17.25], "seconds": 0.18 }] }
         ] },
-        { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 },
+        { "pause": 0.25 },
         { "together": [
-          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.2 },
-          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.6, "seconds": 0.2 },
-          { "move": "burst", "at": "brass sunflower", "color": "#ffc532", "art": "art/debris-brass.png", "frames": 2, "size": 0.25, "count": 50, "seconds": 0.8 }
+          { "move": "hide", "thing": "petal 1" },
+          { "move": "hide", "thing": "petal 2" },
+          { "move": "hide", "thing": "petal 3" },
+          { "move": "hide", "thing": "petal 4" },
+          { "move": "hide", "thing": "petal 5" },
+          { "move": "hide", "thing": "petal 6" },
+          { "move": "hide", "thing": "petal 7" },
+          { "move": "hide", "thing": "petal 8" },
+          { "move": "hide", "thing": "petal 9" },
+          { "move": "hide", "thing": "petal 10" },
+          { "move": "hide", "thing": "petal 11" },
+          { "move": "hide", "thing": "petal 12" },
+          { "move": "appear", "thing": "petal wheel" }
         ] },
-        { "move": "cover", "with": "dark", "seconds": 0.5 }
+        { "move": "spin", "thing": "petal wheel", "speed": 480, "seconds": 0.7 },
+        { "together": [
+          { "move": "slide", "thing": "petal wheel", "to": [-34.61, 0.681, 16.8], "seconds": 0.6 },
+          { "move": "spin", "thing": "petal wheel", "speed": 840, "seconds": 0.6 }
+        ] },
+        { "together": [
+          { "move": "tilt", "thing": "petal wheel", "degrees": 90, "to": [-34.4, 0.97, 16.8], "seconds": 1 },
+          { "move": "look", "at": [-34.4, 0.97, 16.8], "seconds": 1 }
+        ] },
+        { "pause": 0.4 },
+        { "together": [
+          { "move": "fall", "thing": "petal wheel", "onto": [-33.069, 0.97, 16.8], "turns": 2.1, "seconds": 0.95 },
+          { "move": "look", "at": [-31.7, 0.9, 16.8], "seconds": 0.95 }
+        ] },
+        { "together": [
+          { "sound": "audio/body-thud.mp3" },
+          { "move": "throw", "thing": "petal wheel", "at": [-30.338, 0.97, 16.8], "arc": 0, "turns": 1, "seconds": 0.42 },
+          { "inOrder": [{ "pause": 0.45 }, { "move": "hide", "thing": "petal wheel" }] },
+          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.45, "seconds": 0.4 },
+          { "inOrder": [{ "pause": 0.18 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "tumble", "to": [-28.55, 16.95], "turns": 0, "facing": 12, "seconds": 1.1 }] }
+        ] },
+        { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.045, "count": 70, "speed": 1.8, "seconds": 0.7 },
+        { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.04, "count": 40, "speed": 1.3, "seconds": 0.9 },
+        { "move": "cover", "with": "dark", "seconds": 0.6 }
       ],
       "result": "failure",
       "explainFrom": "doors"

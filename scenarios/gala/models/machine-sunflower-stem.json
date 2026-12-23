@@ -1,0 +1,11 @@
+{
+  "about": "The stalk of a clockwork sunflower: jointed brass and green tubes on a riveted foot.",
+  "parts": [
+    {"name": "foot", "loft": [[0, 0.9, 0.9], [0.08, 0.9, 0.9], [0.16, 0.5, 0.5], [0.3, 0.22, 0.22]], "round": 14, "steps": 1, "color": "#b88632", "shine": 0.5},
+    {"name": "stalk", "tube": [[0, 0.25, 0, 0.13], [0, 1.95, 0, 0.12]], "round": 8, "steps": 1, "color": "#5c7a34", "shine": 0.35},
+    {"name": "joint", "loft": [[0.55, 0.16, 0.16], [0.59, 0.22, 0.22], [0.65, 0.22, 0.22], [0.69, 0.16, 0.16]], "round": 10, "steps": 1, "color": "#b88632", "shine": 0.6},
+    {"name": "joint", "loft": [[1.05, 0.16, 0.16], [1.09, 0.22, 0.22], [1.15, 0.22, 0.22], [1.19, 0.16, 0.16]], "round": 10, "steps": 1, "color": "#b88632", "shine": 0.6},
+    {"name": "joint", "loft": [[1.55, 0.16, 0.16], [1.59, 0.22, 0.22], [1.65, 0.22, 0.22], [1.69, 0.16, 0.16]], "round": 10, "steps": 1, "color": "#b88632", "shine": 0.6},
+    {"name": "neck", "tube": [[0, 1.9, 0, 0.12], [0, 2.05, -0.05, 0.11], [0, 2.1, -0.24, 0.1]], "round": 8, "steps": 3, "color": "#b88632", "shine": 0.5}
+  ]
+}

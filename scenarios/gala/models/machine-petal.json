@@ -1,0 +1,8 @@
+{
+  "about": "One petal of a clockwork sunflower: yellow metal with a sharp steel edge, on a rod.",
+  "parts": [
+    {"name": "steel edge", "loft": [[0.0, 0.136, 0.02], [0.234, 0.448, 0.02], [0.484, 0.4, 0.02], [0.819, 0.012, 0.012]], "at": [-0.0, 0.0, 0], "turn": [0, 0, 0.0], "round": 4, "steps": 1, "color": "#c4cad0", "shine": 0.8, "mirror": 0.3},
+    {"name": "petal", "loft": [[0.0, 0.112, 0.03], [0.234, 0.344, 0.055], [0.484, 0.296, 0.05], [0.749, 0.016, 0.02]], "at": [-0.0, 0.0, 0], "turn": [0, 0, 0.0], "round": 4, "steps": 1, "color": "#f2b515", "shine": 0.45},
+    {"name": "rod", "tube": [[0.0, -0.22, 0, 0.05], [-0.0, 0.1, 0, 0.05]], "round": 5, "steps": 1, "color": "#c4cad0", "shine": 0.7}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "about": "A sign on a post, with a red arrow under it pointing down. The front faces south.",
+  "parts": [
+    {"name": "foot", "loft": [[0, 0.42, 0.42], [0.03, 0.42, 0.42], [0.05, 0.1, 0.1]], "round": 12, "steps": 1, "color": "#2a282d", "shine": 0.4},
+    {"name": "post", "tube": [[0, 0.04, 0.05, 0.05], [0, 1.5, 0.05, 0.05]], "round": 6, "steps": 1, "color": "#2a282d", "shine": 0.4},
+    {"name": "board", "block": [1.12, 0.42, 0.04], "at": [0, 1.18, 0], "color": "#f3efe2", "glow": true},
+    {"name": "shaft", "block": [0.1, 0.2, 0.04], "at": [0, 0.92, -0.01], "color": "#e8321f", "glow": true},
+    {"name": "point", "loft": [[0, 0.01, 0.04], [0.2, 0.34, 0.04]], "at": [0, 0.74, -0.01], "round": 4, "steps": 1, "color": "#e8321f", "glow": true}
+  ]
+}

@@ -287,3 +287,18 @@ test('something shattered leaves pieces that bounce, land on what is there and l
   }
   assert.ok(pieces.some(({ at }) => at[1] > 1.5));
 });
+
+test('something tilting turns about its own middle, which stays put or drifts to a place', () => {
+  const stage = stageWith();
+  const vase = stage.thing('vase');
+  const middle = () => place(vase, [0, 0.5, 0], stage.camera);
+  const before = middle();
+  const tilt = start(stage, { move: 'tilt', thing: 'vase', degrees: 90 });
+  for (const t of [0.3, 0.7, 1]) {
+    tilt(t);
+    near(middle(), before);
+  }
+  assert.equal(vase.tip, 90);
+  start(stage, { move: 'tilt', thing: 'vase', degrees: 0, to: [1, 2, 3] })(1);
+  near(middle(), [1, 2, 3]);
+});
