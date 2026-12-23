@@ -61,7 +61,7 @@ test('an untimed question freezes the room', () => {
 
 test('an early phone pickup is remembered and the walk still finishes', () => {
   const game = new Game(readScenario('gala'));
-  autoplay(game, [], ({ desk }) => desk.item('phone').state === 'ringing');
+  autoplay(game, ['B'], ({ desk }) => desk.item('phone').state === 'ringing');
   game.desk.use(game.desk.item('phone'));
   assert.equal(game.player.show.subtitle, null);
   autoplay(game, [], ({ player }) => player.show.subtitle?.speaker === 'informant');
