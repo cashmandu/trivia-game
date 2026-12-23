@@ -2,19 +2,20 @@
 
 import { textWidth, wrapText, LINE_HEIGHT } from '../../engine/font.js';
 
-const WIDTH = 276; // leaves room for a phone on either side
+const WIDTH = 276; // as much as fits between a phone and a letter
 const ROW = 15;
 const PADDING = 6;
 const BOTTOM_GAP = 4;
 
-function layout(question, screen) {
+/** room is where the box can go; see roomFor() in ../draw.js. */
+function layout(question, room) {
   const prompt = wrapText(question.prompt, WIDTH - PADDING * 2 - (question.timer ? 24 : 0));
   const timerHeight = question.timer ? 5 : 0;
   const top = PADDING + prompt.length * LINE_HEIGHT + 2 + timerHeight;
   const rows = Math.ceil(question.options.length / 2);
   const height = top + rows * ROW + PADDING - 2;
-  const x = Math.round((screen.width - WIDTH) / 2);
-  const y = screen.height - height - BOTTOM_GAP;
+  const x = leftOf(WIDTH, room);
+  const y = room.height - height - BOTTOM_GAP;
   const cell = (WIDTH - PADDING * 2 - 4) / 2;
   const options = question.options.map((option, i) => ({
     option,
@@ -63,8 +64,8 @@ export default {
 
   layout,
 
-  draw(surface, question, { colors, pointer }) {
-    const box = layout(question, surface);
+  draw(surface, question, { colors, pointer, room }) {
+    const box = layout(question, room);
     box.prompt.forEach((line, i) =>
       surface.text(line, box.x + PADDING, box.y + PADDING + i * LINE_HEIGHT, colors.paper),
     );
@@ -77,8 +78,8 @@ export default {
   },
 
   /** The answer under the pointer, if any. */
-  click(question, pointer, screen) {
-    return layout(question, screen).options.find((area) => inside(pointer, area))?.option.id;
+  click(question, pointer, room) {
+    return layout(question, room).options.find((area) => inside(pointer, area))?.option.id;
   },
 
   /** The answer for a key press: its letter, or its position 1 to 4. */
@@ -87,6 +88,11 @@ export default {
     return (options.find((option) => option.id.toLowerCase() === key.toLowerCase()) ?? options[Number(key) - 1])?.id;
   },
 };
+
+/** Where a box of some width starts: in the middle of the screen, or as near to it as there is room. */
+export function leftOf(boxWidth, { width, from, to }) {
+  return Math.max(from, Math.min(to - boxWidth, Math.round((width - boxWidth) / 2)));
+}
 
 export function inside(point, { x, y, width, height }) {
   return Boolean(point) && point.x >= x && point.x < x + width && point.y >= y && point.y < y + height;

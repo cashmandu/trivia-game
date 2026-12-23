@@ -23,8 +23,11 @@ function startRinging(phone, desk) {
 export default {
   firstState: 'resting',
   looks: ['resting', 'ringing', 'answered'],
-  size: { width: 96, height: 72 },
+  size: { width: 128, height: 96 },
   bottom: 266, // the row it stands on, nearer the player than a letter
+  // Off the hook its cord leads to the player's ear, so that picture runs down
+  // to the edge of the screen for the cord to go out of sight there.
+  pictureBottoms: { answered: 270 },
   events: ['answered'],
   sounds: [RING.sound],
   commands: {
@@ -62,24 +65,24 @@ export default {
 
   draw(surface, phone, { x, y }, { colors, time }) {
     const wobble = shaking(phone) ? Math.round(Math.sin(time * 40) * 2) : 0;
-    surface.rect(x + 8, y + 28, 80, 40, colors.ink);
-    surface.rect(x + 11, y + 31, 74, 33, colors.phone ?? '#8a081c');
-    surface.rect(x + 30, y + 34, 36, 27, colors.ink);
-    for (let i = 0; i < 9; i++) surface.rect(x + 34 + (i % 3) * 11, y + 38 + Math.floor(i / 3) * 8, 6, 4, colors.paper);
+    surface.rect(x + 11, y + 37, 106, 54, colors.ink);
+    surface.rect(x + 15, y + 41, 98, 44, colors.phone ?? '#8a081c');
+    surface.rect(x + 40, y + 45, 48, 36, colors.ink);
+    for (let i = 0; i < 9; i++) surface.rect(x + 45 + (i % 3) * 15, y + 50 + Math.floor(i / 3) * 11, 8, 5, colors.paper);
     if (phone.state !== 'answered') {
-      surface.rect(x + 2 + wobble, y + 12, 92, 16, colors.ink);
-      surface.rect(x + 4 + wobble, y + 10, 88, 12, '#b3122a');
-      surface.rect(x + 4 + wobble, y + 22, 20, 8, '#b3122a');
-      surface.rect(x + 72 + wobble, y + 22, 20, 8, '#b3122a');
+      surface.rect(x + 3 + wobble, y + 16, 122, 21, colors.ink);
+      surface.rect(x + 5 + wobble, y + 13, 118, 16, '#b3122a');
+      surface.rect(x + 5 + wobble, y + 29, 27, 11, '#b3122a');
+      surface.rect(x + 96 + wobble, y + 29, 27, 11, '#b3122a');
     }
   },
 
   /** Lines of sound while the bell sounds, over its picture as well. */
   drawCue(surface, phone, { x, y }, { colors, time }) {
     if (shaking(phone) && Math.floor(time * 4) % 2 === 0) {
-      surface.line(x + 15, y + 1, x + 9, y - 7, colors.amber);
-      surface.line(x + 48, y, x + 48, y - 9, colors.amber);
-      surface.line(x + 81, y + 1, x + 87, y - 7, colors.amber);
+      surface.line(x + 20, y + 1, x + 12, y - 9, colors.amber);
+      surface.line(x + 64, y, x + 64, y - 12, colors.amber);
+      surface.line(x + 108, y + 1, x + 116, y - 9, colors.amber);
     }
   },
 };

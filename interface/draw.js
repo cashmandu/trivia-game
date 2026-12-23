@@ -6,7 +6,7 @@ import { lookOf } from '../engine/looks.js';
 import { mix } from '../engine/surface.js';
 import { LINE_HEIGHT, textWidth, wrapText } from '../engine/font.js';
 import { itemKinds } from './desk-items/index.js';
-import { inside } from './question-types/multiple-choice.js';
+import { inside, leftOf } from './question-types/multiple-choice.js';
 import { questionTypes, typeOf } from './question-types/index.js';
 import { drawRestartChoices } from './restart.js';
 
@@ -17,16 +17,34 @@ const SIDE_MONITORS = { left: { x: 6, y: 44 }, right: { x: 410, y: 44 } };
 export const SIDE_SIZE = { width: 64, height: 96 };
 export const LARGEST_PAGE = { width: 300, height: 176 }; // something held up to read
 
+/** Where an item is on the screen. Its picture for some state may end on a row of its own. */
 export function itemArea(item) {
-  const { size, bottom = 258 } = itemKinds[item.def.kind];
+  const { size, bottom: usual = 258, pictureBottoms = {} } = itemKinds[item.def.kind];
+  const bottom = (item.def.looks?.[item.state] && pictureBottoms[item.state]) || usual;
   const { width, height } = size;
   const x = Math.min(Math.max(SLOTS[item.def.side] - width / 2, EDGE), SCREEN.width - EDGE - width);
   return { x, y: bottom - height, width, height };
 }
 
+/**
+ * The part of the screen a question and the subtitles can use: from the end of
+ * the thing on the left of the desk to the start of the one on the right.
+ */
+export function roomFor(desk) {
+  const { width, height } = SCREEN;
+  const gap = EDGE * 2; // an outline round the thing, and one round the box
+  const room = { width, height, from: gap, to: width - gap };
+  for (const item of desk.items.filter((one) => desk.isOut(one))) {
+    const area = itemArea(item);
+    if (item.def.side === 'left') room.from = area.x + area.width + gap;
+    else room.to = area.x - gap;
+  }
+  return room;
+}
+
 export function drawScreen(surface, game) {
   const { player, colors, scenario, desk, art, time, pointer } = game;
-  const context = { colors, time, pointer };
+  const context = { colors, time, pointer, room: roomFor(desk) };
   surface.fill('#000000');
 
   if (player.phase === 'black') return;
@@ -123,23 +141,24 @@ function drawBadge(surface, scenario, art, { colors, time }) {
   surface.text('LIVE', right + 9, y + 1, colors.paper);
 }
 
-function drawSubtitle(surface, { speaker, line }, scenario, { colors }) {
+function drawSubtitle(surface, { speaker, line }, scenario, { colors, room }) {
   const person = scenario.people[speaker];
-  const rows = wrapText(line, 266);
+  const rows = wrapText(line, 262);
   const width = Math.max(textWidth(person.name), ...rows.map(textWidth)) + 14;
   const height = rows.length * LINE_HEIGHT + 17;
-  const x = Math.round((SCREEN.width - width) / 2);
+  const x = leftOf(width, room);
   const y = SCREEN.height - height - 6;
+  const middle = x + width / 2;
   surface.rect(x, y, width, height, colors.ink);
-  surface.textCentered(person.name, SCREEN.width / 2, y + 4, person.color);
-  rows.forEach((row, i) => surface.textCentered(row, SCREEN.width / 2, y + 15 + i * LINE_HEIGHT, colors.paper));
+  surface.textCentered(person.name, middle, y + 4, person.color);
+  rows.forEach((row, i) => surface.textCentered(row, middle, y + 15 + i * LINE_HEIGHT, colors.paper));
 }
 
 function drawQuestion(surface, player, context) {
   const { question, timeLeft } = player;
   const { colors } = context;
   const type = questionTypes[typeOf(question)];
-  const box = type.layout(question, surface);
+  const box = type.layout(question, context.room);
   surface.rect(box.x - 2, box.y - 2, box.width + 4, box.height + 4, colors.ink);
   surface.rect(box.x - 1, box.y - 1, box.width + 2, box.height + 2, colors.accent);
   surface.rect(box.x, box.y, box.width, box.height, colors.panel);
