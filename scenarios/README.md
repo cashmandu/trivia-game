@@ -18,7 +18,7 @@ A scenario is a folder with three files. `_template` is a small working example 
 | `people` | Everyone who speaks: `name`, `color`, and an optional 26 x 26 `portrait` |
 | `desk.colors` | Any colours to change from `interface/theme.js` |
 | `desk.monitors` | `left` and `right`, each with a `title` and `lines` |
-| `desk.items` | Up to two items, one on each `side`. The kinds are `phone` and `letter` |
+| `desk.items` | Things on the desk, each on one `side`. The kinds are `phone` and `letter`. Letters can share a side: each one delivered takes the place of the last |
 | `start` | The first scene |
 | `scenes` | Every scene, by name |
 

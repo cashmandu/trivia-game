@@ -44,12 +44,15 @@ function checkBasics(scenario, rooms, errors) {
     if (!person.name || !person.color) errors.push(`${id} in "people" needs a name and a color`);
   }
   if (!scenario.scenes[scenario.start]) errors.push(`"start" is "${scenario.start}", which is not a scene`);
-  const sides = new Set();
+  const sides = new Map();
   for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
     if (!itemKinds[item.kind]) errors.push(`desk item "${id}" has unknown kind "${item.kind}"; use ${list(itemKinds)}`);
     if (!['left', 'right'].includes(item.side)) errors.push(`desk item "${id}" needs "side": "left" or "right"`);
-    if (sides.has(item.side)) errors.push(`two desk items are both on the ${item.side}`);
-    sides.add(item.side);
+    const kinds = [...(sides.get(item.side) ?? []), item.kind];
+    if (kinds.length > 1 && kinds.some((kind) => kind !== 'letter')) {
+      errors.push(`"${id}" shares the ${item.side} side of the desk; only letters can share a side`);
+    }
+    sides.set(item.side, kinds);
   }
   for (const [roomName, room] of Object.entries(rooms)) {
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
