@@ -6,7 +6,8 @@
     "director": { "name": "Director", "color": "#ffc532" },
     "carter": { "name": "Agent Carter", "color": "#48f9dc" },
     "informant": { "name": "Informant", "color": "#bb7b44" },
-    "dealer": { "name": "Dealer", "color": "#eae1c6" }
+    "dealer": { "name": "Dealer", "color": "#eae1c6" },
+    "auctioneer": { "name": "Auctioneer", "color": "#e84122" }
   },
   "desk": {
     "colors": {
@@ -28,6 +29,12 @@
         "side": "right",
         "pictureOf": "A watch melting over a branch",
         "text": "She waits behind the artist's door.\nOne of four. Come alone."
+      },
+      "catalogue": {
+        "kind": "letter",
+        "side": "right",
+        "pictureOf": "Lot XLIV, circled in red",
+        "text": "LET HIM LOSE"
       }
     }
   },
@@ -301,10 +308,193 @@
           { "move": "look", "at": "red curtain", "seconds": 1.4 }
         ] },
         { "together": [{ "sound": "paper" }, { "move": "open", "thing": "red curtain" }] },
-        { "speaker": "dealer", "line": "You’re hired." }
+        { "speaker": "dealer", "line": "You’re hired." },
+        { "move": "walk", "via": ["at the curtain"], "to": "behind the curtain", "look": [-15.4, 1.6, 5.5], "seconds": 3 }
+      ],
+      "next": "auction"
+    },
+    "auction": {
+      "room": "auction",
+      "spot": "behind the curtain",
+      "beats": [
+        { "together": [{ "sound": "paper" }, { "move": "open", "thing": "black curtain" }] },
+        { "move": "walk", "via": [[-15.4, 3.4]], "to": "back of the hall", "look": "piano", "seconds": 3 },
+        { "pause": 0.6 },
+        { "move": "walk", "to": "in the aisle", "look": "the sale", "seconds": 2.6 },
+        { "desk": "deliver", "item": "catalogue" },
+        { "waitFor": "catalogue.closed" },
+        { "move": "pose", "thing": "auctioneer", "pose": "raise" },
+        { "speaker": "auctioneer", "line": "Write the lot number on your paddle. Bids close at the bell." },
+        { "move": "pose", "thing": "auctioneer", "pose": "stand" },
+        { "speaker": "carter", "line": "Which lot do I bid on?" }
+      ],
+      "question": {
+        "prompt": "Which lot is XLIV?",
+        "correct": "D",
+        "timer": {
+          "seconds": 10,
+          "waiting": [
+            { "sound": "thud" },
+            { "move": "swing", "thing": "gavel", "degrees": 30, "times": 1, "seconds": 0.6 },
+            { "pause": 0.6 },
+            { "move": "pose", "thing": "auctioneer", "pose": "point" },
+            { "pause": 0.9 },
+            { "move": "pose", "thing": "auctioneer", "pose": "stand" },
+            { "pause": 0.4 }
+          ],
+          "next": "going, gone"
+        },
+        "options": [
+          { "id": "A", "label": "Lot 46", "reply": "Forty-six.", "next": "piano" },
+          { "id": "B", "label": "Lot 54", "reply": "Fifty-four.", "next": "chandelier" },
+          { "id": "C", "label": "Lot 64", "reply": "Sixty-four.", "next": "crocodile" },
+          { "id": "D", "label": "Lot 44", "reply": "Forty-four. Raise it.", "next": "sold" }
+        ]
+      },
+      "explanation": "XL is 40 and IV is 4. Lot 44 was the one we needed. Rome sends its regrets."
+    },
+    "piano": {
+      "beats": [
+        { "move": "hold", "thing": "paddle", "seconds": 0.35 },
+        { "pause": 0.4 },
+        { "speaker": "auctioneer", "line": "Delivery included." },
+        { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
+        { "move": "look", "at": "piano", "seconds": 0.6 },
+        { "sound": "creak" },
+        { "move": "swing", "thing": "piano", "degrees": 6, "times": 2, "seconds": 1.2 },
+        { "sound": "crack" },
+        { "move": "hide", "thing": "hoist rope" },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "fall", "thing": "piano", "onto": "camera", "seconds": 0.6 },
+          { "move": "look", "at": [-26, 1.6, 0.25], "seconds": 0.6 }
+        ] },
+        { "together": [
+          { "sound": "thud" },
+          { "move": "cover", "with": "dark", "seconds": 0.1 }
+        ] },
+        { "move": "hide", "thing": "piano" },
+        { "move": "tumble", "turns": 0, "facing": 35, "seconds": 0.2 },
+        { "together": [
+          { "sound": "crack" },
+          { "move": "cover", "with": "cracks", "amount": 0.6, "seconds": 0.1 },
+          { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.4 },
+          { "move": "shower", "color": "#fff1cc", "count": 260, "radius": 1.2, "height": 2.4, "speed": 5, "size": 0.09, "seconds": 1.8 },
+          { "move": "shower", "color": "#0b0b12", "count": 120, "radius": 1.2, "height": 2.4, "speed": 5, "size": 0.07, "seconds": 1.8 }
+        ] },
+        { "pause": 1 },
+        { "move": "appear", "thing": "last key" },
+        { "move": "fall", "thing": "last key", "turns": 1.5, "seconds": 1.1 },
+        { "sound": "pick-up" },
+        { "move": "cover", "with": "dark", "seconds": 0.4 }
+      ],
+      "result": "failure",
+      "explainFrom": "auction"
+    },
+    "chandelier": {
+      "beats": [
+        { "move": "hold", "thing": "paddle", "seconds": 0.35 },
+        { "pause": 0.4 },
+        { "speaker": "auctioneer", "line": "Do catch it." },
+        { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
+        { "move": "look", "at": "chandelier", "seconds": 0.6 },
+        { "sound": "creak" },
+        { "move": "swing", "thing": "chandelier", "degrees": 10, "times": 2, "seconds": 1.2 },
+        { "sound": "crack" },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "fall", "thing": "chandelier", "onto": [-23.2, 0.7, -1.6], "seconds": 0.6 },
+          { "move": "look", "at": [-23.2, 1.4, -1.6], "seconds": 0.6 }
+        ] },
+        { "move": "appear", "thing": "crystal" },
+        { "together": [
+          { "sound": "thud" },
+          { "sound": "splash" },
+          { "move": "flash", "at": [-23.2, 1.4, -1.6], "seconds": 0.5 },
+          { "move": "burst", "at": [-23.2, 1.2, -1.6], "color": "#fff1cc", "count": 140, "speed": 6, "seconds": 1 },
+          { "move": "burst", "at": [-23.2, 1.2, -1.6], "color": "#8fd8e8", "count": 80, "speed": 5, "seconds": 1 },
+          { "move": "throw", "thing": "crystal", "arc": 1, "turns": 2, "seconds": 1 }
+        ] },
+        { "sound": "crack" },
+        { "move": "cover", "with": "cracks", "seconds": 0.15 },
+        { "pause": 0.6 },
+        { "move": "cover", "with": "blood", "amount": 0.6, "seconds": 0.4 },
+        { "move": "cover", "with": "dark", "seconds": 0.5 }
+      ],
+      "result": "failure",
+      "explainFrom": "auction"
+    },
+    "crocodile": {
+      "beats": [
+        { "move": "hold", "thing": "paddle", "seconds": 0.35 },
+        { "pause": 0.4 },
+        { "speaker": "auctioneer", "line": "He’s usually asleep." },
+        { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
+        { "move": "look", "at": "crate lid", "seconds": 0.5 },
+        { "sound": "thud" },
+        { "move": "swing", "thing": "crate lid", "degrees": 4, "times": 2, "seconds": 0.6 },
+        { "move": "appear", "thing": "crocodile" },
+        { "together": [{ "sound": "crack" }, { "move": "open", "thing": "crate lid", "seconds": 0.3 }] },
+        { "pause": 0.5 },
+        { "together": [
+          { "move": "throw", "thing": "crocodile", "at": [-25.6, 0.25], "arc": 0.5, "turns": 0, "seconds": 0.5 },
+          { "move": "look", "at": [-25.6, 0.6, 0.25], "seconds": 0.5 }
+        ] },
+        { "sound": "thud" },
+        { "move": "slide", "thing": "crocodile", "to": [-22.4, 0.25], "seconds": 0.8 },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "throw", "thing": "crocodile", "arc": 0.3, "turns": 0, "seconds": 0.4 }
+        ] },
+        { "together": [
+          { "sound": "crack" },
+          { "move": "cover", "with": "blood", "seconds": 0.15 },
+          { "move": "cover", "with": "dark", "seconds": 0.3 }
+        ] },
+        { "pause": 0.7 },
+        { "sound": "crack" },
+        { "pause": 0.8 }
+      ],
+      "result": "failure",
+      "explainFrom": "auction"
+    },
+    "going, gone": {
+      "beats": [
+        { "speaker": "auctioneer", "line": "Going, going… gone." },
+        { "sound": "thud" },
+        { "move": "swing", "thing": "gavel", "degrees": 40, "times": 1, "seconds": 0.5 },
+        { "together": [{ "sound": "paper" }, { "move": "hold", "thing": "curator hand", "pose": "grip", "seconds": 0.4 }] },
+        { "pause": 0.9 },
+        { "move": "cover", "with": "dark", "seconds": 0.4 },
+        { "pause": 1 },
+        { "sound": "crack" },
+        { "pause": 0.4 },
+        { "sound": "thud" },
+        { "pause": 0.8 }
+      ],
+      "result": "failure",
+      "explainFrom": "auction"
+    },
+    "sold": {
+      "beats": [
+        { "move": "hold", "thing": "paddle", "seconds": 0.35 },
+        { "pause": 0.4 },
+        { "together": [{ "sound": "thud" }, { "move": "swing", "thing": "gavel", "degrees": 40, "times": 1, "seconds": 0.5 }] },
+        { "speaker": "auctioneer", "line": "Sold to the lady in black." },
+        { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
+        { "move": "carry", "thing": "carnation", "by": "buyer" },
+        { "move": "carry", "thing": "brass case", "by": "buyer" },
+        { "together": [
+          { "inOrder": [
+            { "move": "slide", "thing": "buyer", "to": [-23.2, 0.25], "seconds": 0.7 },
+            { "move": "slide", "thing": "buyer", "to": [-25.7, 0.25], "seconds": 1.1 },
+            { "move": "slide", "thing": "buyer", "to": [-25.7, -5.8], "seconds": 1.8 }
+          ] },
+          { "inOrder": [{ "pause": 0.7 }, { "move": "look", "at": "buyer", "seconds": 1.3 }, { "move": "look", "at": [-25.7, 1.4, -4.8], "seconds": 1.2 }] }
+        ] }
       ],
       "result": "unfinished",
-      "report": ["Right answer. Carter is through the curtain.", "Question 3 has not been built yet."]
+      "report": ["Right answer. The buyer is running, and he has the case.", "Question 4 has not been built yet."]
     }
   }
 }

@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Desk } from '../interface/desk.js';
+import { silence } from '../engine/sound.js';
+import { checkScenario } from '../tools/check-scenario.js';
+import { readScenario } from '../tools/scenario-files.js';
+
+const letter = { kind: 'letter', side: 'right', text: 'Hello' };
+const out = (desk) => desk.items.filter((item) => desk.isOut(item)).map(({ name }) => name);
+const deskWithTwoLetters = () => new Desk({ items: { note: letter, page: letter, phone: { kind: 'phone', side: 'left' } } }, silence);
+
+test('a letter takes the place of the one before it on the same side', () => {
+  const desk = deskWithTwoLetters();
+  assert.deepEqual(out(desk), ['note', 'phone']);
+  desk.command('deliver', 'note');
+  desk.command('deliver', 'page');
+  assert.deepEqual(out(desk), ['page', 'phone']);
+  assert.equal(desk.canUse(desk.item('note')), false);
+  assert.equal(desk.canUse(desk.item('page')), true);
+});
+
+test('a checkpoint and a restart both put the right letter back', () => {
+  const desk = deskWithTwoLetters();
+  desk.command('deliver', 'note');
+  const checkpoint = desk.snapshot();
+  desk.command('deliver', 'page');
+  desk.restore(checkpoint);
+  assert.deepEqual(out(desk), ['note', 'phone']);
+  desk.command('deliver', 'page');
+  desk.reset();
+  assert.deepEqual(out(desk), ['note', 'phone']);
+});
+
+test('a letter being read can still be put down after a new one arrives', () => {
+  const desk = deskWithTwoLetters();
+  desk.command('deliver', 'note');
+  desk.use(desk.item('note'));
+  desk.command('deliver', 'page');
+  desk.use(desk.reading);
+  assert.equal(desk.reading, null);
+  assert.ok(desk.happened.has('note.closed'));
+});
+
+test('the checker lets letters share a side, but not a phone', async () => {
+  const sharing = async (items) => {
+    const { scenario, rooms } = readScenario('_template');
+    scenario.desk = { ...scenario.desk, items: { ...scenario.desk?.items, ...items } };
+    const { errors } = await checkScenario('_template', { scenario, rooms });
+    return errors.filter((error) => error.includes('share'));
+  };
+  const side = 'left';
+  assert.deepEqual(await sharing({ one: { ...letter, side }, two: { ...letter, side } }), []);
+  assert.equal((await sharing({ one: { ...letter, side }, two: { kind: 'phone', side } })).length, 1);
+});

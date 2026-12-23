@@ -31,6 +31,7 @@ export function drawScreen(surface, game) {
   surface.copy(game.feed(), FEED.x, FEED.y);
   drawBadge(surface, scenario, art, context);
   for (const item of desk.items) {
+    if (!desk.isOut(item)) continue;
     const area = itemArea(item);
     itemKinds[item.def.kind].draw(surface, item, area, context);
     if (desk.canUse(item) && inside(pointer, area)) {
