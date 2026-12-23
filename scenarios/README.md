@@ -199,7 +199,7 @@ These are copied pixel for pixel, so sizes are exact. `npm run check` tells you 
 | --- | --- | --- |
 | `desk.art` | The room, the desk and the monitor frames, with nothing on them | 480 x 270 |
 | `art` of a monitor in `desk.monitors` | What is on that side monitor. The title goes over the top 11 rows | 64 x 96 |
-| `looks` of a `phone` | `resting`, `ringing`, `answered` | Up to 96 x 72 |
+| `looks` of a `phone` | `resting` (also between rings), `ringing`, `answered` | Up to 96 x 72 |
 | `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
 | `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
 

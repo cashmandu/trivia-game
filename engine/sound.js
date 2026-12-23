@@ -29,8 +29,9 @@ export class Sound {
     return this.decoded.get(name)?.duration ?? 0;
   }
 
-  play(name) {
-    this.begin(name, false);
+  /** volume goes from 0 to 1, where 1 is as loud as the recording. */
+  play(name, volume = 1) {
+    this.begin(name, false, volume);
   }
 
   loop(name) {
@@ -38,9 +39,10 @@ export class Sound {
     this.begin(name, true);
   }
 
-  begin(name, looping) {
+  begin(name, looping, volume = 1) {
     if (!this.context) return;
     const output = this.context.createGain();
+    output.gain.value = volume;
     output.connect(this.context.destination);
     const nodes = [];
     let repeat;
