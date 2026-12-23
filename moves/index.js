@@ -20,7 +20,9 @@ import shower from './shower.js';
 import shut from './shut.js';
 import sink from './sink.js';
 import slide from './slide.js';
+import spill from './spill.js';
 import spin from './spin.js';
+import swarm from './swarm.js';
 import swing from './swing.js';
 import throwMove from './throw.js';
 import tilt from './tilt.js';
@@ -30,7 +32,8 @@ import walk from './walk.js';
 
 const all = [
   appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, launch, look, open, pose,
-  shatter, shower, shut, sink, slide, spin, swing, throwMove, tilt, topple, tumble, walk,
+  shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple, tumble,
+  walk,
 ];
 
 export const moves = Object.fromEntries(all.map((move) => [move.name, move]));

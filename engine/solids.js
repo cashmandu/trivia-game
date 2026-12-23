@@ -5,6 +5,7 @@
 import { CLEAR, Surface, color, pack } from './surface.js';
 import { toRadians } from './camera.js';
 import { middles } from './shards.js';
+import { speckled } from './speckle.js';
 
 const PARTS = {
   ball: { list: false, about: '[width, height, depth]' },
@@ -13,7 +14,7 @@ const PARTS = {
   block: { list: false, about: '[width, height, depth]' },
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -50,6 +51,7 @@ class Mesh {
   shines = []; // one to a triangle, 0 to 1
   mirrors = []; // one to a triangle, 0 to 1
   glows = []; // one to a triangle, 1 for a part that gives light
+  specks = []; // one to a triangle, which of the solid's speckles it has, counted from 1, or 0
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
   sheet(rows, { facets, ring = false, loop = false, ...style }) {
@@ -93,12 +95,13 @@ class Mesh {
     this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, { paint, shine = 0, mirror = 0, glow = false }) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0 }) {
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
     this.mirrors.push(mirror);
     this.glows.push(glow ? 1 : 0);
+    this.specks.push(speck);
   }
 
   /** Turn plain lists into fast ones, sized to fill the box exactly. */
@@ -120,6 +123,7 @@ class Mesh {
       shines: Float32Array.from(this.shines),
       mirrors: Float32Array.from(this.mirrors),
       glows: Uint8Array.from(this.glows),
+      specks: Uint8Array.from(this.specks),
       foot: footOf(places),
     };
   }
@@ -139,13 +143,15 @@ function footOf(places) {
 /** Turn a model file into a solid. */
 export function solidFrom({ parts }) {
   const mesh = new Mesh();
+  const speckles = [];
   for (const part of parts) {
     const { color: paint = '#c9c2b4', shine = 0, mirror = 0, glow = false, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
-    const style = { paint: color(paint), shine, mirror, glow, facets };
+    if (part.speckle) speckles.push(speckled({ colors: part.speckle, grain: part.grain, holes: part.holes }));
+    const style = { paint: color(paint), shine, mirror, glow, facets, speck: part.speckle ? speckles.length : 0 };
     const move = placer(at, turn);
     makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => row.map(move)), { ...style, ...joined }));
   }
-  return mesh.finished();
+  return { ...mesh.finished(), speckles };
 }
 
 const makers = {
@@ -277,7 +283,7 @@ export function brokenUp(solid, { index, count }) {
   return known.get(count)[index];
 }
 
-function breakUp({ places, normals, corners, paints, shines, mirrors, glows, picture }, count) {
+function breakUp({ places, normals, corners, paints, shines, mirrors, glows, specks, speckles, picture }, count) {
   const spots = middles(count);
   const stone = picture ? averageOf(picture) : null;
   const shares = spots.map(() => []); // which triangles go to each piece: the ones nearest its middle
@@ -317,7 +323,7 @@ function breakUp({ places, normals, corners, paints, shines, mirrors, glows, pic
     for (const face of faces) {
       const three = [0, 1, 2].map((k) => corners[face * 3 + k]);
       if (new Set(three.map((corner) => names[corner])).size < 3) continue; // flat as a line, as at the ends of a ball
-      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] === 1 });
+      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] === 1, speck: specks[face] });
       three.forEach((a, k) => {
         const b = three[(k + 1) % 3];
         if (!edges.delete(edge(b, a))) edges.set(edge(a, b), [a, b, paints[face]]);
@@ -339,7 +345,7 @@ function breakUp({ places, normals, corners, paints, shines, mirrors, glows, pic
       const slope = unit(side.reduce((sum, { points }) => squareTo(...points).map((value, k) => sum[k] + value), [0, 0, 0]));
       for (const { points, paint } of side) mesh.triangle(points, { paint }, slope);
     }
-    return { ...mesh.finished({ fit: false }), picture };
+    return { ...mesh.finished({ fit: false }), picture, speckles };
   });
 }
 

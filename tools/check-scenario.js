@@ -77,6 +77,13 @@ function checkBasics(scenario, rooms, errors) {
       if (!(thick > 0)) errors.push(`a wall in room "${roomName}" needs "thick" to be more than 0 metres`);
       if (!facing) errors.push(`a thick wall in room "${roomName}" needs "facing", the way its front looks`);
     }
+    for (const { area, color, clear = 1 } of room.water ?? []) {
+      if (area?.length !== 4 || !color || !(clear > 0)) errors.push(`the "water" in room "${roomName}" needs an "area", a "color" and "clear" above 0 metres`);
+    }
+    for (const [shoalName, { model, count, size, area, depths }] of Object.entries(room.shoals ?? {})) {
+      const right = typeof model === 'string' && count > 0 && size?.length === 3 && area?.length === 4 && depths?.length === 2;
+      if (!right) errors.push(`shoal "${shoalName}" in room "${roomName}" needs a "model", a "count", a "size" of 3 numbers, an "area" of 4 and "depths" of 2`);
+    }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
       const sizes = ['box', 'model'].includes(thing.shape) ? 3 : 2;
@@ -227,6 +234,7 @@ function checkMove(beat, { room, problem }) {
       : value === 'camera' || Boolean(room.spots?.[value] || room.things?.[value]);
   const tests = {
     thing: (value) => Boolean(room.things?.[value]) || `there is no thing "${value}" in this room`,
+    shoal: (value) => Boolean(room.shoals?.[value]) || `there is no shoal "${value}" in this room`,
     place: (value) => isPlace(value) || `there is no spot or thing "${value}" in this room`,
     places: (value) => (Array.isArray(value) && value.every(isPlace)) || `${JSON.stringify(value)} is not a list of places`,
     flag: (value) => typeof value === 'boolean' || `${JSON.stringify(value)} should be true or false`,

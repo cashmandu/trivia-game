@@ -5,7 +5,7 @@ import { CLEAR } from './surface.js';
 import { toRadians } from './camera.js';
 import { reaching } from './lighting.js';
 
-const HIGHEST = 3; // metres above the floor at which a shadow has shrunk to nothing
+export const HIGHEST = 3; // metres above the floor at which a shadow has shrunk to nothing
 const BOX_MARGIN = 0.35; // metres over which a shadow fades out around a box
 const SOFT = 1.5; // how far a shadow fades out past the feet, compared with their width
 const DARKEST = 0.6; // how much light a shadow takes away in the middle

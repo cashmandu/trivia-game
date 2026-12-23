@@ -87,7 +87,9 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `launch` | A spring, a kick or a blast throws a thing up, and it comes down under real gravity, turning evenly. More `seconds` throw it higher. Aim and `lean` work as for `fall` |
-| `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens |
+| `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens. With `count` 1 it only comes loose, whole: for the planks of a collapsing bridge |
+| `swarm` | A shoal of fish closes in on something and circles it. With `bite` they dart in one after another. See [Water and fish](#water-and-fish) |
+| `spill` | Something spreads through water as a cloud, such as blood |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
@@ -121,10 +123,11 @@ Each room can have:
 
 - **`sky`, `ambient`**: the background colour, and light that is everywhere. Leave `ambient` at `#000000` indoors, so that all light comes from lamps. See [Light and shadow](#light-and-shadow).
 - **`lights`**: light with no lamp of its own, such as from a window. It has `at`, `color` and `reach`, and can have the same settings as a lamp.
-- **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
+- **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. A `speckle` of a few colours, with a `grain` in metres, makes grass or gravel. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside.
+- **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`things`**: everything else, props and people alike.
 
@@ -143,6 +146,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
+| `floats` | Pieces of it float when they end up in water |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `glow` | Ignores the room's light. For lamps, screens and windows |
@@ -229,6 +233,23 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 | `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
 
 Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
+
+For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
+
+### Water and fish
+
+```json
+"floors": [{ "area": [0, 0, 8, 6], "height": -1.5, "color": "#6fb5a8" }],
+"water": [{ "area": [0, 0, 8, 6], "height": -0.1, "color": "#35c4c4", "clear": 3.4 }],
+"shoals": {
+  "piranhas": { "model": "shared/models/piranha.json", "count": 28, "size": [0.13, 0.29, 0.39], "area": [1, 1, 7, 5], "depths": [-0.8, -0.4] }
+}
+```
+
+- `water` fills an `area` up to its `height`. The further away something in it is, the more it takes on the water's `color`; at `clear` metres about two thirds is lost. The room shows in the surface, and lamps light it. Put a floor under it for the bottom, and mounds along the edge for a natural bank.
+- Someone who sinks below the surface sees it from underneath.
+- A shoal swims about by itself inside its `area`, between its two `depths`, with the lowest first. Its model faces south, the way it swims. The fish are things named after the shoal, such as `piranhas 1`.
+- `swarm` sends them after something. Without `bite` they only circle it, which is a good warning. `spill` colours the water, and `burst` adds splashes: bits that land in water sink.
 
 ### Pictures on walls and floors
 

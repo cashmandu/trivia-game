@@ -31,6 +31,26 @@
         "crate": { "shape": "box", "size": [1.8, 2.2, 1.8], "at": [0, 5, 0], "color": "#815f46" },
         "vase": { "shape": "box", "size": [0.5, 0.9, 0.5], "at": [1.4, 0, 3], "color": "#eae1c6" }
       }
+    },
+    "pool": {
+      "sky": "#0b2848",
+      "ambient": "#8a8c98",
+      "floors": [
+        { "area": [-8, -4, 8, 2], "color": "#6f6a50", "speckle": ["#4f7a3a", "#5c8a44", "#446c32"], "grain": 0.06 },
+        { "area": [-8, 2, 8, 12], "height": -1.6, "color": "#6fb5a8", "speckle": ["#6fb5a8", "#82c8b8", "#5fa398"], "grain": 0.08 }
+      ],
+      "water": [{ "area": [-8, 2, 8, 12], "height": -0.1, "color": "#35c4c4", "clear": 3.4 }],
+      "shoals": {
+        "fish": { "model": "shared/models/piranha.json", "count": 12, "size": [0.13, 0.29, 0.39], "area": [-5, 3, 5, 9], "depths": [-0.8, -0.4] }
+      },
+      "walls": [{ "from": [-8, 2], "to": [8, 2], "height": 1.6, "base": -1.6, "color": "#8f7f70" }],
+      "spots": {
+        "edge": { "at": [0, 1.6], "look": [0, -0.4, 4.5] },
+        "middle of the pool": { "at": [0, 4.5], "floor": -0.4 }
+      },
+      "things": {
+        "raft": { "shape": "box", "size": [1.4, 0.12, 0.9], "at": [0, -0.14, 4.5], "color": "#815f46", "floats": true }
+      }
     }
   }
 }
