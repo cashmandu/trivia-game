@@ -10,6 +10,7 @@
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" }
   },
   "desk": {
+    "art": "art/desk.png",
     "colors": {
       "ink": "#071128",
       "panel": "#0b2848",
@@ -19,21 +20,32 @@
       "red": "#ff5353"
     },
     "monitors": {
-      "left": { "title": "TARGET", "lines": ["The Curator", "Sells arms", "Face: none on file"] },
-      "right": { "title": "BCN 23:47", "lines": ["Museum gala", "Carter: in", "Exits: south curb"] }
+      "left": { "title": "TARGET", "art": "art/monitor-target.png", "lines": ["The Curator", "Sells arms", "Face: none on file"] },
+      "right": { "title": "BCN 23:47", "art": "art/monitor-map.png", "lines": ["Museum gala", "Carter: in", "Exits: south curb"] }
     },
     "items": {
-      "phone": { "kind": "phone", "side": "left" },
+      "phone": {
+        "kind": "phone",
+        "side": "left",
+        "looks": {
+          "resting": "art/phone.png",
+          "ringing": { "art": "art/phone-ringing.png", "frames": 2, "framesPerSecond": 8 },
+          "answered": "art/phone-off.png"
+        }
+      },
       "invitation": {
         "kind": "letter",
         "side": "right",
         "art": "art/invitation-picture.png",
+        "looks": { "sealed": "art/letter.png", "read": "art/letter-read.png", "open": "art/card.png" },
         "text": "She waits behind the artist's door.\nOne of four. Come alone."
       },
       "catalogue": {
         "kind": "letter",
         "side": "right",
         "pictureOf": "Lot XLIV, circled in red",
+        "art": "art/catalogue-picture.png",
+        "looks": { "sealed": "art/catalogue.png", "open": "art/catalogue-page.png" },
         "text": "LET HIM LOSE"
       }
     }

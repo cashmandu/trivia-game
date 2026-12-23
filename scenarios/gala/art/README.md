@@ -5,6 +5,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 - People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
 - `nothing.png` is empty. Give it to the sides of a box that should not show.
 - For something with holes to see through, such as a door frame or a railing, use a thin box with the picture on its `front`. A `panel` stops light as if it had no holes.
+- Walls, floors and ceilings: the size is what goes in `repeat`, so the pieces fit a room of any size. Stack the pieces of a wall from the floor up, each with its own `base`.
 
 ## Concierge
 
@@ -263,3 +264,76 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | --- | --- | --- | --- |
 | `carter-portrait` | 26 x 26 pixels | Carter’s portrait | `portrait` in `people` |
 | `invitation-picture` | 148 x 110 pixels | the picture on the invitation | `art` of the invitation in `desk` |
+
+## Walls, floors and ceilings
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `stone` | 2.20 x 2.74 | hall wall, the part that goes up | a wall, with `repeat` |
+| `skirting` | 2.08 x 0.30 | hall wall, along the floor | a wall, with `repeat` |
+| `cornice` | 4.18 x 0.53 | hall wall, along the ceiling | a wall, with `repeat` |
+| `stone-base` | 8.47 x 2.00 | large blocks under the floor line | a wall, with `repeat` |
+| `walnut` | 2.94 x 4.68 | walnut room, the part that goes up | a wall, with `repeat` |
+| `walnut-low` | 2.93 x 0.80 | walnut room, along the floor | a wall, with `repeat` |
+| `walnut-top` | 2.98 x 0.28 | walnut room, along the ceiling | a wall, with `repeat` |
+| `panelling` | 2.00 x 3.20 | salon, carved panels | a wall, with `repeat` |
+| `cream` | 1.98 x 5.14 | auction room, the part that goes up | a wall, with `repeat` |
+| `cream-low` | 1.98 x 0.60 | auction room, just above the panels | a wall, with `repeat` |
+| `wainscot` | 2.01 x 0.88 | auction room, panels along the floor | a wall, with `repeat` |
+| `cream-top` | 1.98 x 1.27 | auction room, along the ceiling | a wall, with `repeat` |
+| `parquet` | 1.92 x 1.37 | parquet | a floor, with `repeat` |
+| `marble-floor` | 1.44 x 1.44 | chequered marble | a floor, with `repeat` |
+| `slabs` | 1.80 x 2.40 | stone slabs | a floor, with `repeat` |
+| `pavement` | 2.40 x 2.40 | paving in front of the museum | a floor, with `repeat` |
+| `street` | 3.50 x 2.60 | wet street | a floor, with `repeat` |
+| `pond` | 2.40 x 3.90 | pond | a floor, with `repeat` |
+| `runner` | 4.21 x 1.60 | carpet of the auction aisle | a floor, with `repeat` |
+| `plaster` | 8.02 x 2.80 | plaster | a ceiling, with `repeat` |
+
+## On the walls
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `facade` | 20.98 x 8.40 | the whole front of the museum, with its doorway | a wall 21 m long |
+| `window` | 1.10 x 2.30 | window at night | a short wall |
+| `wall-light` | 0.16 x 0.42 | wall light | `sides` of a box |
+| `curtain` | 1.60 x 2.70 | crimson curtain | `art` |
+| `stage-curtain` | 1.80 x 6.80 | the same, as tall as the stage | `art` |
+| `steps` | 1.60 x 0.60 | the front of the stage steps | `sides` of a box |
+
+## Rooms for questions 4 and 5
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `green-tiles` | 0.48 x 0.48 | cloakroom tiles | a wall, with `repeat` |
+| `coats` | 4.21 x 2.50 | cloakroom wall with four racks of coats | a wall |
+| `counter` | 1.44 x 0.96 | one panel of the counter | a wall, with `repeat` |
+| `step-front` | 2.83 x 0.17 | one stair, its front, with the red runner | `sides` of a box |
+| `step-top` | 2.80 x 0.30 | the same, its top | `sides` of a box |
+| `harbour` | 448 x 131 pixels | ship, crane and containers against the night sky | a wall far away |
+| `gate-shut` | 17.88 x 5.00 | port gate | a wall |
+| `gate-broken` | 17.88 x 5.00 | after the car goes through it | a wall |
+| `car-inside` | 320 x 180 pixels | inside the car, fills the feed, clear where the glass and the mirror are | a thing that is brought up with `hold` |
+
+## Inside the bell
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `bell-top` | 1.45 x 1.45 | the bell from below with no gaps at the corners, for the top of the box around Carter | `sides` of a box |
+
+## On the desk
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `desk` | 480 x 270 pixels | the room, the desk and the three monitors | `art` of `desk` |
+| `monitor-target` | 64 x 96 pixels | security camera picture | `art` of a monitor |
+| `monitor-map` | 64 x 96 pixels | map of the harbour | `art` of a monitor |
+| `phone` | 48 x 36 pixels | red phone | desk look `resting` |
+| `phone-ringing` | 96 x 36 pixels | the handset hopping, 2 frames | desk look `ringing` |
+| `phone-off` | 48 x 36 pixels | without its handset | desk look `answered` |
+| `letter` | 49 x 35 pixels | sealed envelope | desk look `sealed` |
+| `letter-read` | 48 x 35 pixels | the card lying there | desk look `read` |
+| `card` | 240 x 176 pixels | the card held up | desk look `open` |
+| `catalogue` | 51 x 32 pixels | open catalogue | desk look `sealed` |
+| `catalogue-page` | 136 x 176 pixels | its page held up, with a slip of paper | desk look `open` |
+| `catalogue-picture` | 66 x 112 pixels | lot number circled in red | `art` of a letter |
