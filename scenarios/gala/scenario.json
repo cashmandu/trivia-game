@@ -283,18 +283,47 @@
         { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] }, { "move": "walk", "to": "outside picasso", "look": "picasso door" }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head", "lookOver": 1 }] },
+        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head" }] },
         { "speaker": "carter", "line": "Oh my God, both his eyes are on me." },
+        { "move": "look", "at": "large painting" },
+        { "pause": 0.3 },
+        { "move": "look", "at": "tall vase" },
+        { "pause": 0.3 },
+        { "move": "look", "at": "red button" },
+        { "pause": 0.5 },
+        { "speaker": "carter", "line": "I think it’s interactive." },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "at the button", "look": [-32.77, 1.15, 10.57], "lookOver": 1 }] },
+        { "move": "hold", "thing": "carter hands", "pose": "point", "amount": 0.6, "seconds": 0.5 },
+        { "pause": 0.25 },
         { "together": [
-          { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
+          { "move": "hold", "thing": "carter hands", "amount": 0.7, "seconds": 0.2 },
+          { "inOrder": [{ "pause": 0.1 }, { "move": "slide", "thing": "red button", "to": [-32.81, 1.085, 10.4], "seconds": 0.1 }] }
+        ] },
+        { "pause": 0.35 },
+        { "together": [
+          { "move": "hold", "thing": "carter hands", "amount": 0, "seconds": 0.4 },
+          { "move": "walk", "to": "back from the bust", "look": "marble head" }
+        ] },
+        { "together": [
+          { "move": "swing", "thing": "marble head", "degrees": 4, "times": 3, "seconds": 1.2 },
           { "speaker": "carter", "line": "Aw, he’s falling for me." }
         ] },
-        { "move": "fall", "thing": "marble head", "onto": "camera", "lean": 40, "seconds": 0.9 },
         { "together": [
-          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "seconds": 0.2 },
-          { "move": "sink", "metres": 1.4, "seconds": 0.5 }
+          { "move": "slide", "thing": "spring", "to": [-33.35, 1.36, 10.4], "seconds": 0.2 },
+          { "move": "launch", "thing": "marble head", "onto": "camera", "lean": 50, "seconds": 1.08 },
+          { "inOrder": [
+            { "move": "look", "at": "marble head", "hurry": true, "seconds": 0.67 },
+            { "move": "look", "at": "marble head", "hurry": true, "seconds": 0.41 }
+          ] }
         ] },
-        { "move": "burst", "at": "marble head", "color": "#eae1c6", "art": "art/debris-marble.png", "frames": 3, "size": 0.2, "count": 60, "seconds": 0.8 },
+        { "together": [
+          { "sound": "audio/body-thud.mp3" },
+          { "move": "shatter", "thing": "marble head", "from": "camera", "count": 60, "speed": 3, "seconds": 2 },
+          { "move": "burst", "at": "marble head", "color": "#eae1c6", "art": "art/debris-marble.png", "frames": 3, "size": 0.07, "count": 50, "speed": 3 },
+          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "amount": 0.55, "seconds": 0.1 },
+          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.6, "seconds": 0.5 },
+          { "move": "tumble", "to": [-29.7, 10.45], "turns": 0, "facing": 8, "seconds": 0.8 }
+        ] },
         { "move": "cover", "with": "dark", "seconds": 0.5 }
       ],
       "result": "failure",

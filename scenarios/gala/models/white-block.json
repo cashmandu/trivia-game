@@ -1,0 +1,6 @@
+{
+  "about": "A plain white block, for walls and platforms to show things on.",
+  "parts": [
+    {"block": [1, 1, 1], "color": "#d3d1cc", "shine": 0.1}
+  ]
+}

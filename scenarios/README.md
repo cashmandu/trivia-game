@@ -86,6 +86,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | --- | --- |
 | `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
+| `launch` | A spring, a kick or a blast throws a thing up, and it comes down under real gravity, turning evenly. More `seconds` throw it higher. Aim and `lean` work as for `fall` |
+| `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |

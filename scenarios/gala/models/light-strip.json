@@ -1,0 +1,6 @@
+{
+  "about": "A strip of light.",
+  "parts": [
+    {"block": [1, 1, 1], "color": "#f4f9ff", "glow": true}
+  ]
+}

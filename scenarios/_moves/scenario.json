@@ -119,6 +119,16 @@
         { "move": "fall", "thing": "crate", "seconds": 0.7 },
         { "pause": 1 }
       ],
+      "next": "launch and shatter"
+    },
+    "launch and shatter": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "pause": 0.4 },
+        { "move": "launch", "thing": "vase", "lean": 40, "seconds": 1 },
+        { "move": "shatter", "thing": "vase", "from": "camera", "seconds": 1.6 }
+      ],
       "next": "shower"
     },
     "shower": {
