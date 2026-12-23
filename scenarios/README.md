@@ -203,7 +203,7 @@ A gesture only plays while its `view` is the side that shows, so make its pictur
 A `card` always shows the same side, so a statue drawn as one seems to turn on the spot when someone walks past it. A `model` is solid, and lit like one:
 
 ```json
-"rearing horse": { "shape": "model", "size": [1.49, 1.9, 0.52], "at": [-6.8, 0.9, 11], "model": "models/rearing-horse.json" }
+"silver flame": { "shape": "model", "size": [1.07, 2.1, 0.91], "at": [-6.8, 0.9, 11], "model": "models/silver-flame.json" }
 ```
 
 **From a picture.** Leave out `model` and give it `art`: the cut-out picture is puffed up to the depth in `size`. It keeps the picture exactly and suits anything mostly seen from the front.
@@ -225,7 +225,7 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 | `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]` |
 | `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
 
-Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
+Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
 
 ### Pictures on walls and floors
 

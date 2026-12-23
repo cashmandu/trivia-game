@@ -12,7 +12,7 @@ const PARTS = {
   block: { list: false, about: '[width, height, depth]' },
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -47,10 +47,11 @@ class Mesh {
   corners = []; // three to a triangle, counted from 0
   paints = []; // one to a triangle
   shines = []; // one to a triangle, 0 to 1
+  mirrors = []; // one to a triangle, 0 to 1
   glows = []; // one to a triangle, 1 for a part that gives light
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
-  sheet(rows, { paint, shine, glow, facets, ring = false, loop = false }) {
+  sheet(rows, { facets, ring = false, loop = false, ...style }) {
     const wide = rows[0].length;
     const across = ring ? wide : wide - 1;
     const down = loop ? rows.length : rows.length - 1;
@@ -63,7 +64,7 @@ class Mesh {
       }
     }
     if (facets) {
-      for (const face of faces) this.triangle(face.map(([row, column]) => point(row, column)), paint, shine, glow);
+      for (const face of faces) this.triangle(face.map(([row, column]) => point(row, column)), style);
       return;
     }
     // Smooth: each corner faces the average way of the triangles round it.
@@ -78,24 +79,25 @@ class Mesh {
       this.places.push(...(place ?? [0, 0, 0]));
       this.normals.push(...unit(facing[i]));
     });
-    for (const face of faces) this.face(face.map((corner) => first + index(corner)), paint, shine, glow);
+    for (const face of faces) this.face(face.map((corner) => first + index(corner)), style);
   }
 
   /** One flat triangle that shares nothing with the ones beside it. */
-  triangle(points, paint, shine, glow) {
+  triangle(points, style) {
     const normal = unit(squareTo(...points));
     const first = this.places.length / 3;
     for (const point of points) {
       this.places.push(...point);
       this.normals.push(...normal);
     }
-    this.face([first, first + 1, first + 2], paint, shine, glow);
+    this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, paint, shine, glow) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false }) {
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
+    this.mirrors.push(mirror);
     this.glows.push(glow ? 1 : 0);
   }
 
@@ -116,6 +118,7 @@ class Mesh {
       corners: Uint32Array.from(this.corners),
       paints: Uint32Array.from(this.paints),
       shines: Float32Array.from(this.shines),
+      mirrors: Float32Array.from(this.mirrors),
       glows: Uint8Array.from(this.glows),
       foot: footOf(places),
     };
@@ -137,8 +140,8 @@ function footOf(places) {
 export function solidFrom({ parts }) {
   const mesh = new Mesh();
   for (const part of parts) {
-    const { color: paint = '#c9c2b4', shine = 0, glow = false, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
-    const style = { paint: color(paint), shine, glow, facets };
+    const { color: paint = '#c9c2b4', shine = 0, mirror = 0, glow = false, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
+    const style = { paint: color(paint), shine, mirror, glow, facets };
     const move = placer(at, turn);
     makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => row.map(move)), { ...style, ...joined }));
   }
