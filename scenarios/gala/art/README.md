@@ -98,6 +98,20 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `guest-man-<number>-quarter` | half turned, with a drink | view `quarter` |
 | `guest-woman-<number>-quarter-back` | half turned away, with a drink | view `quarterBack` |
 
+### The admirer
+
+The guest who stops Carter in the museum hall is `guest-man-20`. These pictures of him are not here yet. Until they come he shows `guest-man-20`, or `guest-man-20-quarter` while he walks sideways. All of them must be the same size in pixels, so if the bow needs a wider picture, widen the others to match.
+
+| Picture | Shows | Goes in |
+| --- | --- | --- |
+| `admirer-talk` | talking | look `talk` |
+| `admirer-walk` | walking toward us | look `walk` |
+| `admirer-cross` | walking sideways, nose in the air | look `cross` |
+| `admirer-leave` | seen from behind | look `leave` |
+| `admirer-bow` | a slight bow. Then take the two `topple` moves out of `the admirer` | look `reach` |
+| `admirer-curious` | an inquisitive face | look `raise` |
+| `admirer-scoff` | scoffing | look `palm` |
+
 ## Bidders
 
 A letter at the end is the same person with other clothes, hair and skin. They go in `art`.

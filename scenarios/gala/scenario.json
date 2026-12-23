@@ -6,6 +6,7 @@
     "director": { "name": "Director", "color": "#ffc532" },
     "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png" },
     "concierge": { "name": "Concierge", "color": "#ff9c8a" },
+    "admirer": { "name": "Guest", "color": "#d3a6f2" },
     "informant": { "name": "Informant", "color": "#bb7b44" },
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
@@ -247,9 +248,117 @@
         {
           "together": [
             { "speaker": "carter", "line": "Bye! Love the jacket." },
-            { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-16-steps.mp3" }] },
-            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors" },
-            { "inOrder": [{ "pause": 13 }, { "desk": "ring", "item": "phone" }] }
+            { "sound": "shared/sounds/heels-7-steps.mp3" },
+            { "move": "walk", "via": ["entrance"], "to": "admiring the hall", "look": "centre sculpture" }
+          ]
+        },
+        { "pause": 0.4 },
+        { "move": "look", "at": [0, 4.4, 9.5] },
+        { "pause": 1 },
+        { "move": "look", "at": [-6.8, 2.6, 11] },
+        { "pause": 1 },
+        { "move": "look", "at": [2.4, 1.9, 9] }
+      ],
+      "next": "the admirer"
+    },
+    "the admirer": {
+      "beats": [
+        { "together": [
+          { "move": "slide", "thing": "admirer", "to": [0.5, 5.65] },
+          { "inOrder": [
+            { "move": "look", "at": [3, 1.6, 6.8] },
+            { "pause": 0.2 },
+            { "move": "look", "at": [0.5, 1.5, 5.65] }
+          ] }
+        ] },
+        { "pause": 0.3 },
+        { "move": "pose", "thing": "admirer", "pose": "reach" },
+        { "together": [
+          { "speaker": "admirer", "line": "Madam, you look absolutely ravishing tonight." },
+          { "inOrder": [
+            { "move": "topple", "thing": "admirer", "degrees": 14, "seconds": 0.6, "note": "a stand-in for the bow until the picture for the pose above exists" },
+            { "pause": 0.9 },
+            { "move": "topple", "thing": "admirer", "degrees": 0, "seconds": 0.6 }
+          ] }
+        ] },
+        { "move": "pose", "thing": "admirer", "pose": "stand" },
+        { "speaker": "carter", "line": "Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup." },
+        { "move": "pose", "thing": "admirer", "pose": "raise" },
+        { "pause": 0.5 },
+        { "speaker": "admirer", "line": "Interesting." },
+        { "move": "pose", "thing": "admirer", "pose": "stand" },
+        { "speaker": "admirer", "line": "Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!" },
+        { "move": "look", "at": [-0.5, 1.2, 5.5] },
+        { "speaker": "carter", "line": "(whispers) Where is that?" }
+      ],
+      "question": {
+        "prompt": "Where is Ljubljana?",
+        "correct": "D",
+        "options": [
+          { "id": "A", "label": "Slovakia", "reply": "Slovakia.", "next": "loves slovakia" },
+          { "id": "B", "label": "Croatia", "reply": "Croatia.", "next": "loves croatia" },
+          { "id": "C", "label": "Latvia", "reply": "Latvia.", "next": "loves latvia" },
+          { "id": "D", "label": "Slovenia", "reply": "Slovenia.", "next": "loves slovenia" }
+        ]
+      },
+      "explanation": "Ljubljana is the capital of Slovenia. He would have shown you the photographs."
+    },
+    "loves slovakia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Slovakia! That’s like my favorite country!" }
+      ],
+      "next": "dismissed"
+    },
+    "loves croatia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Croatia! That’s like my favorite country!" }
+      ],
+      "next": "dismissed"
+    },
+    "loves latvia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Latvia! That’s like my favorite country!" }
+      ],
+      "next": "dismissed"
+    },
+    "loves slovenia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Slovenia! That’s like my favorite country!" }
+      ],
+      "next": "charmed"
+    },
+    "dismissed": {
+      "beats": [
+        { "move": "pose", "thing": "admirer", "pose": "palm" },
+        { "pause": 1.1 },
+        { "together": [
+          { "speaker": "admirer", "line": "A shame, the lower classes truly must educate themselves. I despise peasants." },
+          { "move": "slide", "thing": "admirer", "to": [4.6, 3.2], "seconds": 5 },
+          { "inOrder": [{ "pause": 0.4 }, { "move": "look", "at": [1, 1.5, 5.65], "seconds": 1.2 }] }
+        ] },
+        { "move": "pose", "thing": "admirer", "pose": "stand" }
+      ],
+      "next": "on to the doors"
+    },
+    "charmed": {
+      "beats": [
+        { "speaker": "admirer", "line": "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?" },
+        { "pause": 0.4 },
+        { "speaker": "carter", "line": "Ew, what the fuck?" }
+      ],
+      "next": "on to the doors"
+    },
+    "on to the doors": {
+      "beats": [
+        {
+          "together": [
+            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
+            { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
+            { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
           ]
         },
         { "waitFor": "phone.answered" },
