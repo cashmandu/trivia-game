@@ -694,9 +694,9 @@
       "next": "the ticket"
     },
     "the ticket": {
-      "spot": "by the side door",
       "beats": [
-        { "pause": 0.5 },
+        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "via": [[-61.6, 16.25]], "to": "by the side door", "look": "dropped ticket", "seconds": 6.4 }] },
+        { "pause": 0.3 },
         { "move": "hide", "thing": "dropped ticket" },
         { "move": "hold", "thing": "ticket in hand", "seconds": 0.3 },
         { "pause": 0.7 },
@@ -707,9 +707,16 @@
     },
     "cloakroom": {
       "room": "cloakroom",
-      "spot": "in the corridor",
+      "spot": "behind the side curtain",
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 0.8, "seconds": 5.3 }] },
+        { "move": "slide", "thing": "side door curtain", "to": [-63.6, 6.62], "seconds": 0.7 },
+        { "together": [
+          { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
+          { "inOrder": [
+            { "move": "walk", "to": [-62, 5.8], "look": [-41.5, 1.6, 5.8], "lookOver": 1, "seconds": 1.6 },
+            { "move": "walk", "via": [[-41.5, 5.8]], "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 1, "seconds": 12.6 }
+          ] }
+        ] },
         { "desk": "deliver", "item": "file" },
         { "waitFor": "file.closed" },
         { "speaker": "captain", "line": "Four delegations. Which one do I follow?" },
