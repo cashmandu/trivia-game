@@ -244,6 +244,10 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `keys` | 0.17 x 0.12 | car keys | `art` |
 | `keys-puddle` | 0.60 x 0.40 | keys in the puddle | `art`, on a thing that appears in place of the first |
 | `signet-ring` | 0.04 x 0.03 | signet ring | `art`, on a thing that appears in place of the first |
+| `mirror-collar` | 24 x 14 pixels | a crimson collar in the wing mirror, cut from `curator` | `art` |
+| `mirror-back-seat` | 320 x 180 pixels | the empty back seat, fits the mirror in `car-inside` | a thing that is brought up with `hold`, listed before the one with `car-inside` |
+| `mirror-curator` | 320 x 180 pixels | the Curator in that mirror, cut from `curator` | the same |
+| `mirror-curator-talk` | 320 x 180 pixels | talking, cut from `curator-talk` | look `reach` |
 | `blast-1` | 320 x 180 pixels | explosion through the windshield, fills the feed | a thing that is brought up with `hold` |
 | `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
 | `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |
