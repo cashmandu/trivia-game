@@ -2,11 +2,14 @@
 // and lens. Moves change the stage; the renderer draws it.
 
 import { Camera, toRadians } from './camera.js';
-import { facingDegrees } from './renderer.js';
+import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 import { FIRST, liven } from './idle.js';
+import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
 
 const GRAVITY = 9.8;
+const HEAD = 0.4; // metres; no loose piece gets closer to the lens than this
+const KEPT = 0.12; // how much of its speed something keeps when it hits and breaks
 
 export class Stage {
   /** rooms: the "rooms" part of a scenario's stage.json. */
@@ -99,6 +102,21 @@ export class Stage {
     }
   }
 
+  /** Break a thing into pieces, which are things of their own from then on. */
+  shatter(name, { from, count, speed }) {
+    const thing = this.thing(name);
+    const [width, height, deep = 0] = thing.size;
+    const centre = ([x, y, z]) => place(thing, [x * width, y * height, z * deep], this.camera);
+    const struck = from ?? centre([0, 0.5, 0]);
+    const along = (thing.velocity ?? [0, 0, 0]).map((value) => value * KEPT);
+    thing.visible = false;
+    const solids = this.solids();
+    for (const piece of piecesOf(thing, { count, centre, from: struck, along, speed })) {
+      piece.shard.within = solids.filter((space) => isWithin(piece.at, space)).map((space) => space.name);
+      this.things.set(piece.name, piece);
+    }
+  }
+
   /** Rain pieces down at a steady pace from around a point. */
   shower({ at: [x, y, z], radius, count, color, speed, size, art, frames = 1 }) {
     for (let i = 0; i < count; i++) {
@@ -171,6 +189,14 @@ export class Stage {
     bring(this.camera);
   }
 
+  /** The space taken up by everything that a loose piece can land on, the head of the person on the feed included. */
+  solids() {
+    const solid = ({ shape, shard, visible, held }) => visible && !shard && held === null && (shape === 'box' || shape === 'model');
+    const { eye } = this.camera;
+    const head = { name: 'camera', low: eye.map((value) => value - HEAD), high: eye.map((value) => value + HEAD) };
+    return [head, ...[...this.things.values()].filter(solid).map(spaceOf)];
+  }
+
   update(seconds) {
     this.time += seconds;
     for (const thing of this.things.values()) {
@@ -178,6 +204,8 @@ export class Stage {
       thing.walk = this.walkOf(thing, seconds);
       thing.before = [...thing.at];
     }
+    const pieces = [...this.things.values()].filter((thing) => thing.shard && !thing.shard.resting);
+    if (pieces.length) flyOn(pieces, this.solids(), seconds);
     liven(this);
     for (const bit of this.bits) {
       if (bit.at[1] <= 0.02 && bit.velocity[1] <= 0) continue; // landed
@@ -214,6 +242,8 @@ function makeThing(name, def) {
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids
     carried: null, // what it goes along with
+    velocity: null, // metres a second, once it has been launched
+    shard: null, // which piece of something broken it is, and how that flies
     held: null, // 0 to 1 once held up to the lens, how far up it is
     // What someone is doing, for stand-in labels and for art drawn by code:
     walk: { speed: 0, across: 0, away: 0 },

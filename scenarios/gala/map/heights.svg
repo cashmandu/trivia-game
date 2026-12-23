@@ -14,8 +14,8 @@
 <text x="276.92" y="108.2" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">7.3 m</text>
 <text x="276.92" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Four-door room</text>
 <rect x="337.31" y="98" width="100.77" height="208" fill="#e3d3b4"/>
-<rect x="367.69" y="228" width="40" height="78" fill="#aa9885"/>
-<rect x="367.8" y="165.6" width="39.78" height="62.4" fill="#e8401f" rx="4"/>
+<rect x="373.4" y="269.6" width="28.6" height="36.4" fill="#aa9885"/>
+<rect x="374.3" y="228" width="26.8" height="41.6" fill="#e8401f" rx="4"/>
 <rect x="347.31" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
 <text x="387.69" y="90" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">8 m</text>
 <text x="387.69" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Picasso</text>

@@ -1,0 +1,9 @@
+{
+  "about": "A plain wooden picture frame, 1.4 by 1 m inside.",
+  "parts": [
+    {"block": [1.56, 0.08, 0.1], "at": [0, 0, 0], "color": "#7a5636", "shine": 0.2},
+    {"block": [1.56, 0.08, 0.1], "at": [0, 1.08, 0], "color": "#7a5636", "shine": 0.2},
+    {"block": [0.08, 1.0, 0.1], "at": [-0.74, 0.08, 0], "color": "#7a5636", "shine": 0.2},
+    {"block": [0.08, 1.0, 0.1], "at": [0.74, 0.08, 0], "color": "#7a5636", "shine": 0.2}
+  ]
+}
