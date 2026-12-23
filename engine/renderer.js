@@ -6,11 +6,10 @@ import { drawText, textWidth } from './font.js';
 import { toView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
 import { artFor } from './looks.js';
+import { shrunk } from './shrink.js';
 
-const LIGHT_STEPS = 7;
+const LIGHT_STEP = 1.22; // each band of light is this many times brighter than the last
 const SMALLEST_LABELLED = 24; // pixels tall
-// 4 x 4 pattern that turns a smooth fade of light into pixel-art dithering.
-const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16 - 0.5);
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
 export const facingDegrees = (facing = 'south') => (typeof facing === 'number' ? facing : FACING[facing]);
@@ -87,7 +86,9 @@ export class Renderer {
 
   thing(thing, { picture: art, mirrored }, stage) {
     const [width, height, deep = 0] = thing.size;
-    const paint = art ? picture(art.frame(stage.time, thing), mirrored) : standIn(thing);
+    const [, , ahead] = toView(this.view, place(thing, [0, height / 2, 0], stage.camera));
+    const onScreen = (height * this.view.focal) / Math.max(ahead, this.view.near);
+    const paint = art ? picture(shrunk(art.frame(stage.time, thing), onScreen), mirrored) : standIn(thing);
     const face = (points, shade = 1) =>
       this.shape(
         points.map(([x, y, z, u, v]) => ({ at: place(thing, [x, y, z], stage.camera), u, v })),
@@ -169,7 +170,6 @@ export class Renderer {
       const worldX = view.eye[0] + right * view.cosYaw + ahead * view.sinYaw;
       const worldY = view.eye[1] + up * view.cosPitch + forward * view.sinPitch;
       const worldZ = view.eye[2] - right * view.sinYaw + ahead * view.cosYaw;
-      const dither = DITHER[(y & 3) * 4 + (x & 3)];
       let r = ar;
       let g = ag;
       let b = ab;
@@ -180,16 +180,17 @@ export class Renderer {
         const dz = worldZ - lampZ;
         const squared = dx * dx + dy * dy + dz * dz;
         if (squared >= reach * reach) continue;
-        const strength = Math.max(0, Math.round((1 - Math.sqrt(squared) / reach) * LIGHT_STEPS + dither)) / LIGHT_STEPS;
+        const strength = 1 - Math.sqrt(squared) / reach;
         r += tint[0] * strength;
         g += tint[1] * strength;
         b += tint[2] * strength;
       }
+      const band = toBand(r, g, b);
       const paint = surface.pixels[index];
       surface.pixels[index] = pack(
-        Math.min(255, (paint & 255) * r),
-        Math.min(255, ((paint >> 8) & 255) * g),
-        Math.min(255, ((paint >> 16) & 255) * b),
+        Math.min(255, (paint & 255) * r * band),
+        Math.min(255, ((paint >> 8) & 255) * g * band),
+        Math.min(255, ((paint >> 16) & 255) * b * band),
       );
     }
   }
@@ -268,10 +269,19 @@ function lightAt([x, y, z], { room, flashes }) {
   const total = parts(room.ambient ?? '#ffffff');
   for (const { at, reach, color: paint, strength = 1 } of [...(room.lights ?? []), ...flashes]) {
     const near = Math.max(0, 1 - Math.hypot(at[0] - x, at[1] - y, at[2] - z) / reach);
-    const step = Math.round(near * LIGHT_STEPS) / LIGHT_STEPS;
-    parts(paint).forEach((value, i) => (total[i] += value * step * strength));
+    parts(paint).forEach((value, i) => (total[i] += value * near * strength));
   }
-  return total;
+  const band = toBand(...total);
+  return total.map((value) => value * band);
+}
+
+/**
+ * What to multiply light by to put it in a band. All the lamps are added up
+ * first and only brightness is stepped, so bands never cross or change hue.
+ */
+function toBand(r, g, b) {
+  const bright = Math.max(r, g, b, 0.001);
+  return LIGHT_STEP ** Math.round(Math.log(bright) / Math.log(LIGHT_STEP)) / bright;
 }
 
 const shaded = (paint, [r, g, b]) =>
