@@ -55,10 +55,8 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 
 ## Working together
 
-- Work on a branch and open a pull request. Do not push to `main`.
-- Keep each pull request to one thing, and say how to see it, such as "previewer, gala, sunflower".
-- Before opening it, run `npm run check` and `npm test`. Both must pass.
-- Changing something another person owns is fine when needed. Say so in the pull request and ask them to review it.
+- Keep each task small, and each pull request to one thing. Small branches that merge within a day or two rarely conflict.
+- Stay in your person's own area. If a task needs a change in someone else's, tell your person before making it, say so in the pull request, and ask the owner to review it.
 - Changes to the scenario format, `engine/config.js` or this file affect everyone, so agree on them first.
 - Plain JavaScript, no build step and no packages. Ask everyone before adding one.
 
@@ -69,3 +67,41 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 | Cashus | `engine/` and `moves/` |
 | Person 2 | `scenarios/gala/`, its art, and the checker |
 | Person 3 | `interface/`, `shared/` sounds, and the previewer |
+
+## Using Git
+
+The people here may not know Git. Run the commands for them, say what happened in plain words, and never leave them with a Git error to solve.
+
+**Starting a task**
+
+1. Run `git status`. If there is unsaved work from before, ask what to do with it. Never throw it away.
+2. Get the latest `main`: `git switch main`, then `git pull --ff-only`.
+3. Look at the open pull requests. If one changes the same files, tell your person before you start.
+4. Make a new branch named after the task, such as `gala-question-2`. If your session was given a branch to use, use that, started from the latest `main`.
+
+**While working**
+
+- Commit and push to your branch often, so nothing lives on only one computer.
+- Change only what the task needs. Do not reformat, rename or tidy other files along the way.
+
+**Finishing**
+
+1. Commit, then bring in the latest `main`: `git fetch origin`, then `git merge origin/main`.
+2. Run `npm run check` and `npm test`. Both must pass after that merge, not only before it.
+3. Push and open a pull request. Say what changed and how to see it, such as "previewer, gala, sunflower".
+4. Merge only when your person says to. Then start the next task from the new `main`, on a new branch.
+
+**If there is a conflict**
+
+- If both sides only added separate lines, such as two new moves in `moves/index.js`, keep both, run the checks, and tell your person.
+- Otherwise stop. Explain what each side changed and ask which to keep, checking with whoever made the other change. Never guess, and never drop someone's work to make the conflict go away.
+- `git merge --abort` puts everything back as it was before the merge.
+
+**Never**
+
+- Push to `main`, even for a tiny fix.
+- Force-push, or rewrite commits that are already pushed.
+- Push to someone else's branch, or delete it, unless they ask.
+- Run `git reset --hard`, `git clean` or `git checkout .` without showing your person what would be lost and getting a yes.
+- Skip or delete a failing test to make the checks pass.
+- Commit passwords, keys or `.env` files.
