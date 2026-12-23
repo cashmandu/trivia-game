@@ -65,7 +65,7 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 | Person | Owns |
 | --- | --- |
 | Cashus | `engine/` and `moves/` |
-| Person 2 | `scenarios/gala/`, its art, and the checker |
+| Garret | `scenarios/gala/`, its art, and the checker |
 | Granite | `interface/`, `shared/` sounds, and the previewer |
 
 ## Using Git
