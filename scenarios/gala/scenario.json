@@ -673,7 +673,7 @@
         { "together": [
           { "sound": "shared/sounds/heels-7-steps.mp3" },
           { "move": "slide", "thing": "buyer", "to": [-38.6, -4.5], "seconds": 2.2 },
-          { "move": "walk", "via": [[-38.2, 3.6]], "to": [-38.6, 0.4], "look": "buyer", "lookOver": 0.4, "seconds": 3 },
+          { "move": "walk", "via": [[-38.2, 3.6]], "to": [-38.6, 0.4], "look": "buyer", "lookOver": 2.6, "seconds": 3 },
           { "inOrder": [{ "pause": 2.5 }, { "move": "cover", "with": "dark", "seconds": 0.5 }] }
         ] }
       ],
