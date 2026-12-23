@@ -130,6 +130,6 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 - **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`.
-- **Code**, such as `art/sunflower.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
+- **Code**, such as `art/clock.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
 
 Anything not drawn stays see-through. There are no half-clear pixels.
