@@ -19,6 +19,7 @@ import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 import { moves } from '../moves/index.js';
 import { sounds } from '../shared/sounds/index.js';
+import { watchMovement } from './check-movement.js';
 import { ROOT } from './scenario-files.js';
 
 const SIDES = ['front', 'back', 'left', 'right', 'top', 'bottom'];
@@ -228,6 +229,7 @@ function checkMove(beat, { room, problem }) {
     thing: (value) => Boolean(room.things?.[value]) || `there is no thing "${value}" in this room`,
     place: (value) => isPlace(value) || `there is no spot or thing "${value}" in this room`,
     places: (value) => (Array.isArray(value) && value.every(isPlace)) || `${JSON.stringify(value)} is not a list of places`,
+    flag: (value) => typeof value === 'boolean' || `${JSON.stringify(value)} should be true or false`,
     number: (value) => typeof value === 'number' || `${JSON.stringify(value)} should be a number`,
     seconds: (value) => (typeof value === 'number' && value >= 0) || `${JSON.stringify(value)} should be a number of seconds`,
     color: (value) => /^#[0-9a-f]{6}$/i.test(value) || `"${value}" should look like #aabbcc`,
@@ -343,11 +345,13 @@ function imageSize(onDisk, { art, frames = 1 }) {
 function playEveryRoute(scenario, rooms, art, errors) {
   for (const [id, answers] of routes(scenario)) {
     if (!scenario.scenes[id].result) continue;
-    const game = new Game({ scenario, rooms, art });
+    const movement = watchMovement((text) => errors.includes(text) || errors.push(text));
+    const game = new Game({ scenario, rooms, art, onMove: (move) => movement.starts(game, move) });
     let frame = 0;
     try {
       // Drawing every frame is slow; a couple a second still catches mistakes.
       autoplay(game, answers, ({ player }) => player.phase === 'ending', () => {
+        movement.frame(game);
         if (frame++ % 6 === 0) game.draw();
       });
       game.draw();

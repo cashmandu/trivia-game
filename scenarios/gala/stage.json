@@ -188,7 +188,7 @@
       "spots": {
         "curb": {"at": [0.6, -7.5], "look": [0, 1.7, 0]},
         "at the wheel": {"at": [33.7, -6.1], "floor": -0.3, "look": [21, -2.6, -5.8]},
-        "beside the car": {"at": [2.9, -7.8]},
+        "beside the car": {"at": [2.9, -7.8], "floor": 0},
         "at the door": {"at": [0.55, -3.35]},
         "entrance": {"at": [0, 0.5]},
         "in the hall": {"at": [-1.5, 5]},
@@ -633,8 +633,8 @@
         "back of the hall": {"at": [-45.6, 16.25]},
         "in the aisle": {"at": [-49.4, 16.25]},
         "foot of the steps": {"at": [-61.9, 16.25]},
-        "top of the steps": {"at": [-63.3, 16.25]},
-        "under the piano": {"at": [-64.7, 16.25]},
+        "top of the steps": {"at": [-63.3, 16.25], "floor": 1},
+        "under the piano": {"at": [-64.7, 16.25], "floor": 1},
         "by the side door": {"at": [-62, 10.4]},
         "the sale": {"at": [-63.5, 16.45], "floor": 1.9}
       },

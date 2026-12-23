@@ -15,13 +15,13 @@ import { inside } from '../interface/question-types/multiple-choice.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
 export class Game {
-  constructor({ scenario, rooms, art = new Map(), sound = silence, onAnswer }) {
+  constructor({ scenario, rooms, art = new Map(), sound = silence, onAnswer, onMove }) {
     this.scenario = scenario;
     this.art = art;
     this.colors = themeFor(scenario);
     this.desk = new Desk(scenario.desk, sound);
     this.stage = new Stage(rooms);
-    this.player = new Player({ scenario, stage: this.stage, desk: this.desk, sound, onAnswer });
+    this.player = new Player({ scenario, stage: this.stage, desk: this.desk, sound, onAnswer, onMove });
     this.renderer = new Renderer(FEED.width, FEED.height);
     this.surface = new Surface(SCREEN.width, SCREEN.height);
     this.time = 0; // keeps going when the story freezes, for blinking lights

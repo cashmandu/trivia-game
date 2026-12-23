@@ -1,0 +1,68 @@
+// Watches a scenario being played and says where a movement breaks the rules in
+// moves/README.md: too fast, jerky, or two at once pulling the same thing about.
+
+import { turnBetween } from '../engine/camera.js';
+import { FRAMES_PER_SECOND } from '../engine/config.js';
+import { FASTEST_TURN, SHARPEST_CHANGE } from '../moves/pace.js';
+
+const TURNS_VIEW = ['walk', 'look', 'tumble'];
+const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'throw'];
+const LEEWAY = 0.1; // seconds quicker than usual that nobody notices
+
+/** Things only a person or an animal has; crates and curtains may glide at any speed. */
+const isSomeone = ({ looks, views, idle }) => Boolean(looks.walk || looks.cross || looks.leave || views || idle);
+
+export function watchMovement(problem) {
+  const busy = new Map(); // what is being moved, and by which move until when
+  let before = null; // where the view pointed a frame ago, and how fast it was turning
+
+  /** A move begins. Its usual time is known for moves people make. */
+  function starts(game, { beat, seconds, usual }) {
+    if (!game) return; // the very first beats, before there is anything to see
+    const { stage, player } = game;
+    const say = (text) => problem(`scene "${player.sceneId}": ${text}`);
+    const what = describe(beat);
+
+    const moved = TURNS_VIEW.includes(beat.move) ? 'the view' : TRAVELS.includes(beat.move) ? `"${beat.thing}"` : null;
+    if (moved) {
+      const other = busy.get(moved);
+      if (other && other.scene === player.sceneId && other.until > stage.time + 0.01) {
+        say(`${other.what} is not finished when ${what} starts, and both move ${moved}; play one after the other`);
+      }
+      busy.set(moved, { what, beat, scene: player.sceneId, until: stage.time + seconds });
+    }
+
+    if (seconds === 0 || usual === undefined || seconds >= usual - LEEWAY) return;
+    if (beat.move === 'slide' && !isSomeone(stage.thing(beat.thing))) return;
+    if (moved === 'the view') busy.get(moved).told = true;
+    const advice = beat.hurry ? 'even in a hurry' : 'or add "hurry": true if they really would';
+    say(`${what} takes ${seconds} seconds, which is too fast; leave out "seconds" for the usual ${usual.toFixed(1)}, ${advice}`);
+  }
+
+  /** Once a frame: does the view whip round or jerk, whatever the reason? */
+  function frame({ stage, player }) {
+    const { yaw, pitch } = stage.camera;
+    const turning = busy.get('the view');
+    const now = { yaw, pitch, time: stage.time, scene: player.sceneId, speed: 0 };
+    // A new scene may put them somewhere else at once, which is a cut and not a movement.
+    const passed = before?.scene === player.sceneId ? stage.time - before.time : 0;
+    if (passed > 0) now.speed = Math.hypot(turnBetween(0, yaw - before.yaw, 1), pitch - before.pitch) / passed;
+    // One frame longer than the move, to see it stop.
+    const inMove = turning?.scene === player.sceneId && stage.time <= turning.until + 2 / FRAMES_PER_SECOND;
+    if (passed > 0 && inMove && !turning.told && turning.beat.move !== 'tumble') {
+      const { hurry } = turning.beat;
+      const tooFast = now.speed > FASTEST_TURN * (hurry ? 2 : 1);
+      const jerks = Math.abs(now.speed - before.speed) > SHARPEST_CHANGE * (hurry ? 4 : 1);
+      if (tooFast || jerks) problem(`scene "${player.sceneId}": ${turning.what} ${tooFast ? 'turns the view too fast at one point' : 'jerks the view'}; look at something further away or that moves less, or walk a gentler bend`);
+    }
+    before = now;
+  }
+
+  return { starts, frame };
+}
+
+function describe({ move, thing, to, at }) {
+  const place = to ?? at;
+  const where = place === undefined ? '' : ` ${move === 'look' ? 'at' : 'to'} ${Array.isArray(place) ? `[${place.join(', ')}]` : `"${place}"`}`;
+  return `the ${move}${thing ? ` of "${thing}"` : ''}${where}`;
+}
