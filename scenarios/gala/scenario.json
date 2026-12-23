@@ -92,8 +92,8 @@
     "bust": {
       "beats": [
         { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 2.8 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "picasso door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "inside picasso", "look": "marble head", "seconds": 1.8 },
         { "speaker": "carter", "line": "I think it’s interactive." },
         { "sound": "crack" },
@@ -116,8 +116,8 @@
     "sunflower": {
       "beats": [
         { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 2.5 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "van gogh door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "seconds": 1.8 },
         { "speaker": "carter", "line": "It’s still spinning." },
         { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
@@ -140,8 +140,8 @@
     "lilies": {
       "beats": [
         { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 2.8 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "monet door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.2 },
         { "speaker": "carter", "line": "The lilies are real." },
         { "sound": "crack" },
@@ -169,8 +169,8 @@
     "salon": {
       "beats": [
         { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 2.4 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "dali door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "dali door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 3.2 },
         { "move": "walk", "to": "in the salon", "look": "dealer and study", "seconds": 1.6 },
         { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." },
