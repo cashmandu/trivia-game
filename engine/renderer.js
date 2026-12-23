@@ -49,11 +49,11 @@ export class Renderer {
   /** Something held up to the lens: copied on pixel for pixel, lit by the room. */
   held(thing, art, stage, standIns) {
     const { surface, view } = this;
-    const picture = art ? art.frame(stage.time, thing) : heldStandIn(thing, view.focal, standIns);
-    if (!thing.glow) {
-      const tint = lightAt(view.eye, stage);
-      picture.pixels = picture.pixels.map((paint) => (paint === CLEAR ? CLEAR : shaded(paint, tint)));
-    }
+    const source = art ? art.frame(stage.time, thing) : heldStandIn(thing, view.focal, standIns);
+    // Light a copy: an image file hands out the same picture every frame.
+    const picture = new Surface(source.width, source.height);
+    const tint = thing.glow ? [1, 1, 1] : lightAt(view.eye, stage);
+    picture.pixels = source.pixels.map((paint) => (paint === CLEAR ? CLEAR : shaded(paint, tint)));
     const top = surface.height - Math.round(picture.height * thing.held);
     surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
   }
@@ -223,7 +223,7 @@ export class Renderer {
       .sort((a, b) => b.spot.depth - a.spot.depth);
     const taken = [];
     for (const { thing, spot } of spots) {
-      const text = thing.label.toUpperCase();
+      const text = standInLabel(thing);
       const width = textWidth(text) + 4;
       const [x, y] = [Math.round(spot.x), Math.round(spot.y)];
       const clash = taken.some((other) => Math.abs(other.x - x) < (other.width + width) / 2 && Math.abs(other.y - y) < 11);
@@ -277,12 +277,19 @@ const shaded = (paint, [r, g, b]) =>
   pack(Math.min(255, (paint & 255) * r), Math.min(255, ((paint >> 8) & 255) * g), Math.min(255, ((paint >> 16) & 255) * b));
 
 /** A labelled box, as big as the thing would look at half a metre. */
-function heldStandIn({ size, color: paint, label }, focal, labelled) {
+function heldStandIn(thing, focal, labelled) {
+  const { size, color: paint } = thing;
   const box = new Surface(...size.slice(0, 2).map((metres) => Math.max(1, Math.round((metres * focal) / 0.5))));
   box.fill(paint);
   box.frame(0, 0, box.width, box.height, mix(paint, '#0b0b12', 0.55));
-  if (labelled) box.textCentered(label.toUpperCase(), box.width / 2, box.height / 2 - 3, '#fff1cc');
+  if (labelled) box.textCentered(standInLabel(thing), box.width / 2, box.height / 2 - 3, '#fff1cc');
   return box;
+}
+
+/** The name of a stand-in, and what its art would be showing. */
+function standInLabel({ label, pose, talking }) {
+  const doing = [pose !== 'stand' && pose, talking && 'talking'].filter(Boolean);
+  return [label, ...doing].join(': ').toUpperCase();
 }
 
 /** Turn a point on a thing into a point in the room. */
