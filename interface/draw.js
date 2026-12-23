@@ -11,13 +11,15 @@ import { questionTypes, typeOf } from './question-types/index.js';
 import { drawRestartChoices } from './restart.js';
 
 const DESK_TOP = 210;
-const SLOTS = { left: { x: 14, y: 222 }, right: { x: 414, y: 222 } };
+const SLOTS = { left: { middle: 40, bottom: 258 }, right: { middle: 440, bottom: 258 } }; // where items stand
 const SIDE_MONITORS = { left: { x: 6, y: 44 }, right: { x: 410, y: 44 } };
 export const SIDE_SIZE = { width: 64, height: 96 };
 export const LARGEST_PAGE = { width: 300, height: 176 }; // something held up to read
 
 export function itemArea(item) {
-  return { ...SLOTS[item.def.side], ...itemKinds[item.def.kind].size };
+  const { middle, bottom } = SLOTS[item.def.side];
+  const { width, height } = itemKinds[item.def.kind].size;
+  return { x: middle - width / 2, y: bottom - height, width, height };
 }
 
 export function drawScreen(surface, game) {

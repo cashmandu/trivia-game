@@ -199,11 +199,11 @@ These are copied pixel for pixel, so sizes are exact. `npm run check` tells you 
 | --- | --- | --- |
 | `desk.art` | The room, the desk and the monitor frames, with nothing on them | 480 x 270 |
 | `art` of a monitor in `desk.monitors` | What is on that side monitor. The title goes over the top 11 rows | 64 x 96 |
-| `looks` of a `phone` | `resting`, `ringing`, `answered` | Up to 52 x 36 |
+| `looks` of a `phone` | `resting`, `ringing`, `answered` | Up to 72 x 54 |
 | `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
 | `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
 
-In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the two items stand at 14, 222 and 414, 222.
+In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the two items stand on row 258, centred at 40 and 440 across.
 
 An item without a picture for what it is doing shows its first one, and the drawn one if it has none.
 

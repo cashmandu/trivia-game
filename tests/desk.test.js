@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SCREEN } from '../engine/config.js';
 import { Desk } from '../interface/desk.js';
+import { itemKinds } from '../interface/desk-items/index.js';
+import { itemArea } from '../interface/draw.js';
+import multipleChoice from '../interface/question-types/multiple-choice.js';
 import { silence } from '../engine/sound.js';
 import { checkScenario } from '../tools/check-scenario.js';
 import { readScenario } from '../tools/scenario-files.js';
@@ -51,4 +55,18 @@ test('the checker lets letters share a side, but not a phone', async () => {
   const side = 'left';
   assert.deepEqual(await sharing({ one: { ...letter, side }, two: { ...letter, side } }), []);
   assert.equal((await sharing({ one: { ...letter, side }, two: { kind: 'phone', side } })).length, 1);
+});
+
+test('everything on the desk stays on the screen and beside the question', () => {
+  const options = ['A', 'B', 'C', 'D'].map((id) => ({ id, label: id }));
+  const panel = multipleChoice.layout({ prompt: 'Which?', options }, SCREEN);
+  const outline = 2; // drawn around an item under the pointer, and around the question
+  for (const kind of Object.keys(itemKinds)) {
+    const left = itemArea({ def: { kind, side: 'left' } });
+    const right = itemArea({ def: { kind, side: 'right' } });
+    assert.ok(left.x >= outline && right.x + right.width <= SCREEN.width - outline, kind);
+    assert.ok(left.x + left.width + outline <= panel.x - outline, kind);
+    assert.ok(right.x - outline >= panel.x + panel.width + outline, kind);
+    assert.equal(left.y + left.height, right.y + right.height);
+  }
 });
