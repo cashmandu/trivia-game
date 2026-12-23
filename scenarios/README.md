@@ -6,6 +6,8 @@ A scenario is a folder with three files. `_template` is a small working example 
 - `scenario.json`: who is in it, what is on the desk, and what happens in each scene.
 - `stage.json`: the rooms, and where everything in them stands.
 
+Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gala/map/README.md).
+
 `npm run check` explains mistakes in plain words, so check early and often.
 
 ## scenario.json

@@ -14,7 +14,7 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 | `moves/` | Reusable actions such as walk, fall and throw, one file each |
 | `interface/` | Desk, desk items, question panel, timer, subtitles and endings |
 | `shared/` | Sounds and art that more than one scenario uses |
-| `scenarios/<name>/` | `script.md` (the story), `scenario.json` (what happens), `stage.json` (rooms and things), `art/`, `audio/` |
+| `scenarios/<name>/` | `script.md` (the story), `scenario.json` (what happens), `stage.json` (rooms and things), `map/` (floor plan), `art/`, `audio/` |
 | `tools/` | Checker, previewer, local server and the new-scenario command |
 | `tests/` | Tests, run with `npm test` |
 
