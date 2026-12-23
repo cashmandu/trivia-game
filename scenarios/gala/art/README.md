@@ -155,7 +155,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `door` | 1.09 x 2.60 | door | `art` |
 | `door-frame` | 1.36 x 2.76 | its frame | `art` |
 | `double-door` | 2.93 x 3.30 | stand-in for the ornate door at the end of the hallway, made of `door` and `door-frame` | `front` of a box |
-| `hallway-rug` | 9.00 x 3.00 | not here yet: the rug in the hallway. Until it comes, `hallway rug` in `stage.json` is a plain dark red box. 750 x 250 pixels | `top` of a box |
+| `hallway-rug` | 9.00 x 3.00 | the rug in the hallway | `top` of a box |
 | `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
 | `marble-head` | 0.89 x 1.40 | marble head | `art` |
 | `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |
@@ -173,6 +173,14 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `lily-pad` | 0.91 x 0.90 | lily pad from above | `art` |
 | `lily-pad-under` | 0.90 x 0.90 | and from below | `art` |
 | `lily` | 0.31 x 0.30 | lily flower | `art` |
+
+## Question 0
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `guest-list` | 0.24 x 0.32 | the concierge's clipboard from the back | `art` |
+| `pistol-front` | 0.27 x 0.36 | his pistol aimed at us, with his glove and sleeve | `art` |
+| `pistol-side` | 0.28 x 0.20 | the pistol from the side | spare |
 
 ## Question 2
 
@@ -194,6 +202,11 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `bell-inside` | 1.45 x 1.45 | the bell from below | `sides` of a box |
 | `bell-wall` | 1.20 x 2.30 | its wall from inside | `sides` of a box |
 | `clapper` | 0.35 x 1.20 | its clapper | `art` |
+| `curtain-black` | 1.60 x 2.70 | the curtain into the auction, `curtain` in black | `art` |
+| `wooden-back` | 0.75 x 1.00 | the back of the Mona Lisa | `art` |
+| `ceiling-painting` | 3.70 x 3.70 | the salon's carved and painted ceiling | `bottom` of a box |
+| `plate-1`, `plate-2`, `plate-3` | 0.40 x 0.40 | plates on the salon shelf | `art` |
+| `glove-prints` | 0.80 x 0.60 | what the paper press leaves of Carter's gloves | `art` |
 
 ## Question 3
 
@@ -221,6 +234,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `crocodile-crate-top` | 1.80 x 1.20 | the top | `sides` of a box |
 | `crocodile` | 1.70 x 1.20 | crocodile, head on | `art` |
 | `crocodile-cross` | 2.57 x 0.60 | crocodile from the side | look `cross` |
+| `c4` | 0.34 x 0.22 | a block of C4 with three seconds left | `art` |
 
 ## Question 4
 
@@ -236,6 +250,10 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `rope-swag` | 1.05 x 0.43 | the velvet rope between two of them, 0.44 m up | `art` |
 | `shipping-crate` | 1.28 x 2.20 | shipping crate | `art` |
 | `shipping-crate-inside` | 320 x 180 pixels | from inside, fills the feed | a thing that is brought up with `hold` |
+| `fur-coat-1` to `fur-coat-4` | 0.80 x 1.45 | fur coats on hangers | `art` |
+| `rope-stretched` | 320 x 64 pixels | the velvet rope pulled across the view | a thing that is brought up with `hold` |
+| `crocodile-eye-barely` | 0.11 x 0.034 | one crocodile eye in the dark, barely open | `art` |
+| `crocodile-eye-open` | 0.11 x 0.08 | the same, open | `art` |
 
 ## Question 5
 
@@ -347,3 +365,4 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `catalogue` | 51 x 32 pixels | open catalogue | desk look `sealed` |
 | `catalogue-page` | 136 x 176 pixels | its page held up, with a slip of paper | desk look `open` |
 | `catalogue-picture` | 66 x 112 pixels | lot number circled in red | `art` of a letter |
+| `buyer-file-picture` | 148 x 110 pixels | the buyer's file, mostly blacked out | `art` of a letter |

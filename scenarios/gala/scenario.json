@@ -56,6 +56,7 @@
         "kind": "letter",
         "side": "right",
         "pictureOf": "The buyer’s file, mostly blacked out",
+        "art": "art/buyer-file-picture.png",
         "text": "Name: withheld\nLikes: withheld\nHome office: OSLO"
       }
     }
@@ -204,7 +205,7 @@
       "beats": [
         { "pause": 0.3 },
         { "move": "appear", "thing": "pistol" },
-        { "move": "slide", "thing": "pistol", "to": [0.2, 1.38, -2.05], "seconds": 0.6 },
+        { "move": "slide", "thing": "pistol", "to": [0.2, 1.1, -2.05], "seconds": 0.6 },
         { "pause": 1 },
         { "move": "hold", "thing": "carter hands", "pose": "surrender", "seconds": 0.3 },
         { "pause": 0.5 },
