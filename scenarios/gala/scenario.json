@@ -540,7 +540,7 @@
       "room": "cloakroom",
       "spot": "in the corridor",
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "via": [[-36.4, 5.8]], "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 0.8, "seconds": 4.4 }] },
+        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 0.8, "seconds": 4.4 }] },
         { "desk": "deliver", "item": "file" },
         { "waitFor": "file.closed" },
         { "speaker": "captain", "line": "Four delegations. Which one do I follow?" },
@@ -564,7 +564,7 @@
         { "pause": 0.3 },
         { "move": "pose", "thing": "captain", "pose": "stand" },
         { "together": [
-          { "inOrder": [{ "move": "slide", "thing": "sweden", "to": [-30.2, 4.4], "seconds": 1.1 }, { "move": "slide", "thing": "sweden", "to": [-23, 4.8], "seconds": 1.7 }] },
+          { "inOrder": [{ "move": "slide", "thing": "sweden", "to": [-30.2, 4.4], "seconds": 1.1 }, { "move": "hide", "thing": "sweden" }, { "move": "appear", "thing": "sweden leaving" }, { "move": "slide", "thing": "sweden leaving", "to": [-23, 4.8], "seconds": 1.7 }] },
           { "inOrder": [{ "pause": 0.4 }, { "move": "slide", "thing": "captain", "to": [-30.4, 4.6], "seconds": 1.1 }, { "move": "slide", "thing": "captain", "to": [-24, 4.8], "seconds": 1.6 }] },
           { "inOrder": [{ "pause": 0.3 }, { "sound": "shared/sounds/heels-5-steps.mp3" }, { "move": "walk", "to": [-32.4, 4.1], "look": [-26, 1.3, 4.7], "seconds": 2 }] },
           { "inOrder": [{ "pause": 2 }, { "move": "slide", "thing": "buyer", "to": [-33.1, 6.6], "seconds": 0 }, { "move": "appear", "thing": "buyer" }, { "move": "appear", "thing": "fur coat 1" }, { "move": "appear", "thing": "fur coat 2" }, { "move": "appear", "thing": "fur coat 3" }, { "move": "appear", "thing": "fur coat 4" }] }

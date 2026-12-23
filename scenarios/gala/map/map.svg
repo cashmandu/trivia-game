@@ -491,14 +491,14 @@
 <rect x="748.4" y="719.4" width="190" height="13.2" fill="#815f46"/>
 <rect x="748.4" y="740.5" width="190" height="8" fill="#0b2848"/>
 <text x="814" y="730.6" font-size="13" fill="#fff" text-anchor="middle">Coat counter</text>
-<circle cx="756.8" cy="703" r="7" fill="#fff" stroke="#fff" stroke-width="2"/>
-<text x="724" y="707.5" font-size="14" fill="#1a1512" text-anchor="middle">Norway</text>
-<circle cx="788.7" cy="706" r="7" fill="#3f6fae" stroke="#fff" stroke-width="2"/>
-<text x="782" y="694" font-size="14" fill="#1a1512" text-anchor="middle">Denmark</text>
-<circle cx="839.3" cy="706" r="7" fill="#3f6fae" stroke="#fff" stroke-width="2"/>
-<text x="841" y="694" font-size="14" fill="#1a1512" text-anchor="middle">Sweden</text>
-<circle cx="871.2" cy="703" r="7" fill="#3f6fae" stroke="#fff" stroke-width="2"/>
-<text x="904" y="707.5" font-size="14" fill="#1a1512" text-anchor="middle">Finland</text>
+<circle cx="751.3" cy="709" r="7" fill="#fff" stroke="#fff" stroke-width="2"/>
+<text x="718.5" y="713" font-size="14" fill="#1a1512" text-anchor="middle">Norway</text>
+<circle cx="784.3" cy="709" r="7" fill="#3f6fae" stroke="#fff" stroke-width="2"/>
+<text x="784" y="697" font-size="14" fill="#1a1512" text-anchor="middle">Denmark</text>
+<circle cx="845.9" cy="709" r="7" fill="#3f6fae" stroke="#fff" stroke-width="2"/>
+<text x="846" y="697" font-size="14" fill="#1a1512" text-anchor="middle">Sweden</text>
+<circle cx="878.9" cy="709" r="7" fill="#3f6fae" stroke="#fff" stroke-width="2"/>
+<text x="912" y="713" font-size="14" fill="#1a1512" text-anchor="middle">Finland</text>
 <circle cx="813.6" cy="666.6" r="7" fill="#1f7a55" stroke="#fff" stroke-width="2"/>
 <text x="856" y="671.5" font-size="14" fill="#1a1512" text-anchor="middle">Captain</text>
 <polyline points="550,726 550,646.8" fill="none" stroke="#c4122f" stroke-width="5"/>
