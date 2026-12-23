@@ -346,7 +346,7 @@
         },
         "options": [
           { "id": "A", "label": "Lot 46", "reply": "Forty-six.", "next": "piano" },
-          { "id": "B", "label": "Lot 54", "reply": "Fifty-four.", "next": "chandelier" },
+          { "id": "B", "label": "Lot 54", "reply": "Fifty-four.", "next": "think quick" },
           { "id": "C", "label": "Lot 64", "reply": "Sixty-four.", "next": "crocodile" },
           { "id": "D", "label": "Lot 44", "reply": "Forty-four. Raise it.", "next": "sold" }
         ]
@@ -407,44 +407,68 @@
       "result": "failure",
       "explainFrom": "auction"
     },
-    "chandelier": {
+    "think quick": {
       "beats": [
         { "move": "hold", "thing": "paddle", "seconds": 0.35 },
-        { "pause": 0.4 },
-        { "speaker": "auctioneer", "line": "Do catch it." },
+        { "pause": 0.6 },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
-        { "move": "look", "at": "chandelier", "seconds": 0.6 },
-        { "sound": "creak" },
-        { "move": "swing", "thing": "chandelier", "degrees": 10, "times": 2, "seconds": 1.2 },
-        { "sound": "crack" },
-        { "move": "hide", "thing": "chandelier chain" },
         { "together": [
-          { "sound": "whoosh" },
-          { "move": "fall", "thing": "chandelier", "onto": "camera", "seconds": 0.5 },
-          { "move": "look", "at": [-26, 1.6, 0.25], "seconds": 0.5 }
+          { "move": "pose", "thing": "auctioneer", "pose": "raise" },
+          { "move": "appear", "thing": "c4" }
         ] },
+        { "pause": 0.4 },
+        { "together": [
+          { "speaker": "auctioneer", "line": "Think quick." },
+          { "inOrder": [
+            { "pause": 0.4 },
+            { "move": "pose", "thing": "auctioneer", "pose": "point", "seconds": 0 },
+            { "sound": "whoosh" },
+            { "move": "throw", "thing": "c4", "at": [-20.5, 1.25, 0.25], "arc": 1, "turns": 2, "seconds": 0.8 },
+            { "sound": "pick-up" },
+            { "move": "hold", "thing": "c4", "seconds": 0.15 }
+          ] }
+        ] },
+        { "pause": 0.4 },
+        { "sound": "pick-up" },
+        { "pause": 0.5 },
+        { "sound": "pick-up" },
+        { "pause": 0.4 },
+        { "together": [
+          { "speaker": "carter", "line": "Oh Fuuuuuuu" },
+          { "inOrder": [
+            { "sound": "pick-up" }, { "pause": 0.3 },
+            { "sound": "pick-up" }, { "pause": 0.25 },
+            { "sound": "pick-up" }, { "pause": 0.2 },
+            { "sound": "pick-up" }, { "pause": 0.15 },
+            { "sound": "pick-up" }, { "pause": 0.1 },
+            { "sound": "pick-up" }, { "pause": 0.1 },
+            { "sound": "pick-up" }
+          ] }
+        ] },
+        { "move": "hide", "thing": "c4" },
         { "together": [
           { "sound": "thud" },
+          { "sound": "crack" },
           { "sound": "splash" },
-          { "move": "cover", "with": "cracks", "amount": 0.6, "seconds": 0.1 },
-          { "move": "cover", "with": "dark", "seconds": 0.2 }
+          { "move": "flash", "at": "camera", "color": "#ffffff", "reach": 14, "seconds": 0.6 },
+          { "move": "cover", "with": "fire", "seconds": 0.15 },
+          { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#ffc532", "count": 120, "speed": 7, "seconds": 0.8 },
+          { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#e84122", "count": 100, "speed": 6, "seconds": 0.8 },
+          { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#815f46", "count": 80, "speed": 5, "seconds": 0.8 }
         ] },
-        { "move": "hide", "thing": "chandelier" },
-        { "move": "tumble", "turns": 0, "facing": 35, "seconds": 0.2 },
-        { "together": [
-          { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.4 },
-          { "move": "shower", "color": "#8fd8e8", "count": 160, "radius": 1.2, "height": 2.4, "speed": 4, "size": 0.07, "seconds": 1.4 },
-          { "move": "shower", "color": "#ffc532", "count": 60, "radius": 1.2, "height": 2.4, "speed": 4, "size": 0.09, "seconds": 1.4 }
-        ] },
-        { "pause": 0.4 },
-        { "move": "appear", "thing": "crystal" },
-        { "move": "throw", "thing": "crystal", "arc": 0, "turns": 1, "seconds": 0.8 },
-        { "sound": "crack" },
-        { "together": [
-          { "move": "cover", "with": "cracks", "seconds": 0.15 },
-          { "move": "cover", "with": "blood", "amount": 0.6, "seconds": 0.4 }
-        ] },
+        { "move": "cover", "with": "dark", "seconds": 0.3 },
+        { "move": "tumble", "turns": 0, "facing": 68, "seconds": 0.2 },
         { "pause": 0.6 },
+        { "together": [
+          { "move": "cover", "with": "fire", "amount": 0, "seconds": 0.1 },
+          { "move": "cover", "with": "cracks", "seconds": 0.1 },
+          { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.6 }
+        ] },
+        { "together": [
+          { "sound": "creak" },
+          { "move": "swing", "thing": "chandelier", "degrees": 14, "times": 2, "seconds": 2 }
+        ] },
+        { "pause": 0.5 },
         { "move": "cover", "with": "dark", "seconds": 0.5 }
       ],
       "result": "failure",
