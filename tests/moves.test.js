@@ -41,6 +41,40 @@ test('a walk faces ahead until near the end, or turns to look the whole way if a
   assert.ok(headingHalfway({ lookOver: 1 }) > 20);
 });
 
+test('a walk goes round its corners, looking where it goes', () => {
+  const stage = stageWith();
+  const walk = start(stage, { move: 'walk', via: [[0, 8]], to: [8, 8], seconds: 6 });
+  let before = [...stage.camera.at];
+  for (let i = 1; i <= 60; i++) {
+    walk(i / 60);
+    const [x, , z] = stage.camera.at;
+    const going = (Math.atan2(x - before[0], z - before[2]) * 180) / Math.PI;
+    assert.ok(Math.abs(going - stage.camera.yaw) < 46, `looks ${stage.camera.yaw} while going ${going}`);
+    before = [x, 0, z];
+  }
+  near(stage.camera.at, [8, 0, 8]);
+  assert.ok(Math.abs(stage.camera.yaw - 90) < 1e-6);
+});
+
+test('nobody walks sideways: a big turn finishes on the spot', () => {
+  const stage = stageWith();
+  const walk = start(stage, { move: 'walk', to: [0, 8], look: [-9, 8], lookOver: 1, seconds: 4 });
+  for (let i = 1; i <= 48; i++) {
+    const before = stage.camera.at[2];
+    walk(i / 48);
+    if (stage.camera.at[2] - before > 0.15) assert.ok(stage.camera.yaw >= -46, `${stage.camera.yaw}`);
+  }
+  assert.ok(Math.abs(stage.camera.yaw + 90) < 1e-6);
+});
+
+test('something that leans as it falls still lands with its middle on the lens', () => {
+  const stage = stageWith();
+  start(stage, { move: 'fall', thing: 'car', onto: 'camera', lean: 90 })(1);
+  const { at, tip } = stage.thing('car');
+  assert.equal(tip, 90);
+  near([at[0], at[1]], [0, 1.6]); // lying on its front, its middle is level with its base
+});
+
 test('circling comes back round, as close as asked', () => {
   const stage = stageWith();
   start(stage, { move: 'circle', thing: 'man', turns: 1, closeTo: 1 })(1);

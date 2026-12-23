@@ -4,9 +4,10 @@
 import { color } from './surface.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
-const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
+export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
 const BRIGHTEST = 0.35; // how far past its painted colour the light can push something
 const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
+const GLOSS = 14; // higher makes the glints on polished things smaller
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
 const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
@@ -53,9 +54,10 @@ export const parts = (paint) => [0, 8, 16].map((shift) => ((color(paint) >> shif
 /**
  * How much of a lamp's light reaches a point, from 0 to 1. [nx, ny, nz] is the
  * way the surface there faces. `upright` is for flat pictures of round things,
- * which catch some light from every side.
+ * which catch some light from every side. `round` is for models: light that
+ * comes back off the room also reaches a little way round to their far side.
  */
-export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls) {
+export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls, round = false) {
   const dx = lamp.x - x;
   const dy = lamp.y - y;
   const dz = lamp.z - z;
@@ -64,17 +66,29 @@ export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls)
   if (far >= 1) return 0;
   const distance = Math.sqrt(squared) || 0.001;
   const facing = (dx * nx + dy * ny + dz * nz) / distance;
-  if (facing <= 0 && !upright) return 0; // the lamp is behind this surface
-  let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : facing;
+  if (facing <= 0 && !upright && !round) return 0; // the lamp is behind this surface
+  let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
   if (lamp.toward) {
     const along = -(dx * lamp.toward[0] + dy * lamp.toward[1] + dz * lamp.toward[2]) / distance;
     straight *= smooth((along - lamp.outer) / (lamp.inner - lamp.outer));
   }
-  const bounced = BOUNCE * (upright ? 0.75 : 0.5 + 0.5 * facing);
+  const bounced = BOUNCE * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing);
   const fromX = x + nx * OFF_THE_WALL;
   const fromZ = z + nz * OFF_THE_WALL;
   for (let i = 0; i < walls.length; i++) if (blocks(walls[i], lamp, fromX, y, fromZ)) return 0;
   return (1 - far) * (1 - far) * (straight + bounced);
+}
+
+/** How much of a lamp glints off a polished surface into the eye, from 0 to 1. */
+export function gleam(lamp, x, y, z, nx, ny, nz, eye) {
+  const [lx, ly, lz] = [lamp.x - x, lamp.y - y, lamp.z - z];
+  const [vx, vy, vz] = [eye[0] - x, eye[1] - y, eye[2] - z];
+  const toLamp = Math.sqrt(lx * lx + ly * ly + lz * lz) || 1;
+  const toEye = Math.sqrt(vx * vx + vy * vy + vz * vz) || 1;
+  // A glint is brightest where the surface faces halfway between the two.
+  const [hx, hy, hz] = [lx / toLamp + vx / toEye, ly / toLamp + vy / toEye, lz / toLamp + vz / toEye];
+  const along = (hx * nx + hy * ny + hz * nz) / (Math.sqrt(hx * hx + hy * hy + hz * hz) || 1);
+  return along > 0 ? along ** GLOSS : 0;
 }
 
 /** The lamps that can reach into a box, from corner low to corner high, each with the walls that may block it. */

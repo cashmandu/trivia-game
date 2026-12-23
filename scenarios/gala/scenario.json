@@ -81,7 +81,7 @@
         {
           "together": [
             { "inOrder": [{ "sound": "shared/sounds/heels-16-steps.mp3" }, { "pause": 8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "lookOver": 1, "seconds": 13.9 },
+            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "seconds": 13.9 },
             { "inOrder": [{ "pause": 12.4 }, { "desk": "ring", "item": "phone" }] }
           ]
         },
@@ -119,7 +119,7 @@
         { "together": [{ "sound": "shared/sounds/heels-5-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head", "lookOver": 1, "seconds": 2.2 }] },
         { "speaker": "carter", "line": "I think it’s interactive." },
         { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
-        { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.9 },
+        { "move": "fall", "thing": "marble head", "onto": "camera", "lean": 40, "seconds": 0.9 },
         { "together": [
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "seconds": 0.2 },
           { "move": "sink", "metres": 1.4, "seconds": 0.5 }

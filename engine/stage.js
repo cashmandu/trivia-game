@@ -190,8 +190,10 @@ function makeThing(name, def) {
     label: def.label ?? name,
     art: def.art,
     looks: def.looks ?? {}, // other pictures, for when it is doing something
+    views: def.views ?? null, // pictures from other sides, for someone who faces one way
     sides: def.sides ?? {}, // pictures for the sides of a box
     shape: def.shape ?? 'card',
+    model: def.model, // the file with the 3D shape of a "model"
     size: def.size,
     color: def.color ?? '#7a8794',
     glow: def.glow ?? false,

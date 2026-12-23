@@ -61,3 +61,23 @@ test('the checker catches a misspelled look and a missing picture', async () => 
   files.rooms.gatehouse.things.knight.looks = { tlak: 'art/a.png' };
   assert.match((await checkScenario('_template', files)).errors.join(), /unknown look "tlak".*art\/a\.png does not exist/s);
 });
+
+test('someone who faces one way shows the side nearest the eye', () => {
+  const art = new Map(['front', 'side', 'back', 'quarterBack', 'talk'].map((name) => [name, name]));
+  const seen = (eye, views, more = {}) => {
+    const person = { art: 'front', looks: {}, views, walk: still, pose: 'stand', talking: false, at: [0, 0, 0], yaw: 0, ...more };
+    const { picture, mirrored } = artFor(person, art, eye);
+    return mirrored ? `${picture}, flipped` : picture;
+  };
+  const both = { side: 'side', back: 'back' };
+  assert.equal(seen([0, 1, -5], both), 'front'); // facing south, seen from the south
+  assert.equal(seen([-5, 1, 0], both), 'side'); // from the west, so south is on the right
+  assert.equal(seen([5, 1, 0], both), 'side, flipped');
+  assert.equal(seen([0, 1, 5], both).split(',')[0], 'back');
+  assert.equal(seen([0, 1, 5], both, { yaw: 180 }), 'front');
+  assert.equal(seen([-5, 1, -4], { quarterBack: 'quarterBack' }), 'front'); // the nearest there is
+  assert.equal(seen([-5, 1, 4], { quarterBack: 'quarterBack' }), 'quarterBack');
+  const talking = { talking: true, looks: { talk: 'talk' } };
+  assert.equal(seen([0, 1, -5], both, talking), 'talk');
+  assert.equal(seen([-5, 1, 0], both, talking), 'side');
+});

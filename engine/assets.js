@@ -2,8 +2,10 @@
 // JavaScript file that draws pixels; both end up as Surfaces.
 
 import { Surface, CLEAR, pack } from './surface.js';
+import { solidFrom } from './solids.js';
 import { beatType } from './beats.js';
 import { lookOf } from './looks.js';
+import { itemKinds } from '../interface/desk-items/index.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
 
@@ -19,7 +21,7 @@ export function artPaths(scenario, rooms) {
     ...things,
     ...Object.values(rooms).flatMap(surfacesOf),
     ...items,
-    ...[...things, ...items].flatMap((one) => Object.values({ ...one.looks, ...one.sides }).map(lookOf)),
+    ...[...things, ...items].flatMap((one) => Object.values({ ...one.looks, ...one.sides, ...one.views }).map(lookOf)),
     ...allBeats(scenario).filter((beat) => beat.move),
     desk,
     ...Object.values(desk.monitors ?? {}),
@@ -40,7 +42,7 @@ export function allBeats(scenario) {
   ]);
 }
 
-/** Every voice and sound a scenario plays. */
+/** Every voice and sound a scenario plays, with those of the things on its desk. */
 export function soundNames(scenario) {
   const names = new Set();
   for (const beat of allBeats(scenario)) {
@@ -49,6 +51,9 @@ export function soundNames(scenario) {
   }
   for (const { question } of Object.values(scenario.scenes)) {
     for (const option of question?.options ?? []) if (option.voice) names.add(option.voice);
+  }
+  for (const { kind } of Object.values(scenario.desk?.items ?? {})) {
+    for (const sound of itemKinds[kind]?.sounds ?? []) names.add(sound);
   }
   return [...names];
 }
@@ -83,6 +88,14 @@ function imageArt(whole, { frames = 1, framesPerSecond = 6 }) {
   };
 }
 
+/** The 3D shapes a scenario uses, each a model file. */
+export const modelPaths = (rooms) => [
+  ...new Set(Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}).map(({ model }) => model).filter(Boolean))),
+];
+
+/** A model file, read and ready to draw. It is kept with the art, under its path. */
+export const modelArt = (file) => ({ solid: solidFrom(file) });
+
 /** Browser only: load everything. root is the address of the game folder. */
 export async function loadAssets(scenarioName, scenario, rooms, root) {
   const art = new Map();
@@ -98,6 +111,15 @@ export async function loadAssets(scenarioName, scenario, rooms, root) {
         art.set(entry.path, loaded);
       } catch (error) {
         missing(entry.path, error);
+      }
+    }),
+    ...modelPaths(rooms).map(async (path) => {
+      try {
+        const response = await fetch(address(path));
+        if (!response.ok) throw new Error(`the server said ${response.status}`);
+        art.set(path, modelArt(await response.json()));
+      } catch (error) {
+        missing(path, error);
       }
     }),
     ...soundNames(scenario).filter(isFile).map(async (path) => {
