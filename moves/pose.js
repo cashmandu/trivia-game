@@ -1,4 +1,4 @@
-export const POSES = ['stand', 'raise', 'palm', 'point', 'reach', 'surrender'];
+export const POSES = ['stand', 'raise', 'palm', 'point', 'reach', 'grip', 'surrender'];
 
 export default {
   name: 'pose',

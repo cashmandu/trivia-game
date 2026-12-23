@@ -187,6 +187,7 @@ function makeThing(name, def) {
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids
     carried: null, // what it goes along with
+    held: null, // 0 to 1 once held up to the lens, how far up it is
     // What someone is doing, for stand-in labels and for art drawn by code:
     walk: { speed: 0, across: 0, away: 0 },
     before: [x, y, z], // where it was a frame ago

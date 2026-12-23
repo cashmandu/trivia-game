@@ -34,13 +34,28 @@ export class Renderer {
     for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height);
     for (const wall of room.walls ?? []) this.wall(wall);
     const visible = [...stage.things.values()].filter((thing) => thing.visible);
-    for (const thing of visible) this.thing(thing, art.get(thing.art), stage);
+    const held = visible.filter((thing) => thing.held !== null);
+    const inRoom = visible.filter((thing) => thing.held === null);
+    for (const thing of inRoom) this.thing(thing, art.get(thing.art), stage);
     this.light(room, stage.flashes);
     for (const sign of room.signs ?? []) this.sign(sign);
     for (const bit of stage.bits) this.bit(bit);
-    if (standIns) this.labels(visible.filter((thing) => !art.get(thing.art)), stage.camera);
+    if (standIns) this.labels(inRoom.filter((thing) => !art.get(thing.art)), stage.camera);
+    for (const thing of held) this.held(thing, art.get(thing.art), stage, standIns);
     drawLens(surface, stage.lens);
     return surface;
+  }
+
+  /** Something held up to the lens: copied on pixel for pixel, lit by the room. */
+  held(thing, art, stage, standIns) {
+    const { surface, view } = this;
+    const source = art ? art.frame(stage.time, thing) : heldStandIn(thing, view.focal, standIns);
+    // Light a copy: an image file hands out the same picture every frame.
+    const picture = new Surface(source.width, source.height);
+    const tint = thing.glow ? [1, 1, 1] : lightAt(view.eye, stage);
+    picture.pixels = source.pixels.map((paint) => (paint === CLEAR ? CLEAR : shaded(paint, tint)));
+    const top = surface.height - Math.round(picture.height * thing.held);
+    surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
   }
 
   flat({ area: [x1, z1, x2, z2], color: base, tiles, glow }, height) {
@@ -244,6 +259,31 @@ export class Renderer {
       }
     }
   }
+}
+
+/** How bright each colour is at a point: 1 leaves it as it was painted. */
+function lightAt([x, y, z], { room, flashes }) {
+  const parts = (paint) => [0, 8, 16].map((shift) => ((color(paint) >> shift) & 255) / 255);
+  const total = parts(room.ambient ?? '#ffffff');
+  for (const { at, reach, color: paint, strength = 1 } of [...(room.lights ?? []), ...flashes]) {
+    const near = Math.max(0, 1 - Math.hypot(at[0] - x, at[1] - y, at[2] - z) / reach);
+    const step = Math.round(near * LIGHT_STEPS) / LIGHT_STEPS;
+    parts(paint).forEach((value, i) => (total[i] += value * step * strength));
+  }
+  return total;
+}
+
+const shaded = (paint, [r, g, b]) =>
+  pack(Math.min(255, (paint & 255) * r), Math.min(255, ((paint >> 8) & 255) * g), Math.min(255, ((paint >> 16) & 255) * b));
+
+/** A labelled box, as big as the thing would look at half a metre. */
+function heldStandIn(thing, focal, labelled) {
+  const { size, color: paint } = thing;
+  const box = new Surface(...size.slice(0, 2).map((metres) => Math.max(1, Math.round((metres * focal) / 0.5))));
+  box.fill(paint);
+  box.frame(0, 0, box.width, box.height, mix(paint, '#0b0b12', 0.55));
+  if (labelled) box.textCentered(standInLabel(thing), box.width / 2, box.height / 2 - 3, '#fff1cc');
+  return box;
 }
 
 /** The name of a stand-in, and what its art would be showing. */
