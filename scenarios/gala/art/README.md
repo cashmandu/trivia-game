@@ -1,0 +1,265 @@
+# The gala's pictures
+
+Made from the numbered reference images. Each one is ready to use: name it in `stage.json` or `scenario.json` as `art/<name>.png`, with the size given here so that it keeps its shape.
+
+- People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
+- `nothing.png` is empty. Give it to the sides of a box that should not show.
+- For something with holes to see through, such as a door frame or a railing, use a thin box with the picture on its `front`. A `panel` stops light as if it had no holes.
+
+## Concierge
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `concierge` | 0.94 x 1.80 | standing | `art` |
+| `concierge-talk` | 0.94 x 1.80 | talking | look `talk` |
+| `concierge-cross` | 0.94 x 1.80 | walking sideways | look `cross` |
+| `concierge-leave` | 0.94 x 1.80 | seen from behind | look `leave` |
+| `concierge-reach` | 0.94 x 1.80 | welcoming | look `reach` |
+
+## Dealer
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `dealer` | 0.84 x 1.82 | standing | `art` |
+| `dealer-talk` | 0.84 x 1.82 | talking | look `talk` |
+| `dealer-cross` | 0.84 x 1.82 | walking sideways | look `cross` |
+| `dealer-leave` | 0.84 x 1.82 | seen from behind | look `leave` |
+| `dealer-raise` | 0.84 x 1.82 | with his loupe | look `raise` |
+| `dealer-reach` | 0.84 x 1.82 | parting the curtain | look `reach` |
+
+## Auctioneer
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `auctioneer` | 0.84 x 1.87 | standing | `art` |
+| `auctioneer-talk` | 0.84 x 1.87 | talking | look `talk` |
+| `auctioneer-cross` | 0.84 x 1.87 | walking sideways | look `cross` |
+| `auctioneer-leave` | 0.84 x 1.87 | seen from behind | look `leave` |
+| `auctioneer-raise` | 0.84 x 1.87 | gavel up | look `raise` |
+| `auctioneer-reach` | 0.84 x 1.87 | tapping the lectern | look `reach` |
+
+## Buyer
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `buyer` | 1.25 x 1.87 | standing | `art` |
+| `buyer-talk` | 1.25 x 1.87 | talking | look `talk` |
+| `buyer-cross` | 1.25 x 1.87 | running with the case | look `cross` |
+| `buyer-leave` | 1.25 x 1.87 | seen from behind | look `leave` |
+| `buyer-grip` | 1.25 x 1.87 | holding the case | look `grip` |
+| `buyer-raise` | 1.25 x 1.87 | swinging the case | look `raise` |
+| `buyer-bolt` | 1.25 x 1.87 | the same, heading left | look `bolt` |
+| `buyer-stroll` | 1.25 x 1.87 | walking sideways without the case | spare, for look `cross` |
+
+## Captain
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `captain` | 0.79 x 1.86 | standing | `art` |
+| `captain-talk` | 0.79 x 1.86 | talking | look `talk` |
+| `captain-cross` | 0.79 x 1.86 | walking sideways | look `cross` |
+| `captain-leave` | 0.79 x 1.86 | seen from behind | look `leave` |
+| `captain-raise` | 0.79 x 1.86 | showing his badge | look `raise` |
+| `captain-point` | 0.79 x 1.86 | pointing | look `point` |
+| `captain-grip` | 0.79 x 1.86 | holding the case | look `grip` |
+
+## Valet
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `valet` | 0.91 x 1.81 | standing | `art` |
+| `valet-talk` | 0.91 x 1.81 | shouting, palm up | look `talk` |
+| `valet-cross` | 0.91 x 1.81 | walking sideways | look `cross` |
+| `valet-leave` | 0.91 x 1.81 | seen from behind | look `leave` |
+| `valet-palm` | 0.91 x 1.81 | out of breath, palm up | look `palm` |
+| `valet-calm` | 0.91 x 1.81 | talking calmly | spare, for look `talk` |
+
+## Curator
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `curator` | 0.82 x 1.81 | standing | `art` |
+| `curator-talk` | 0.82 x 1.81 | talking | look `talk` |
+| `curator-cross` | 0.82 x 1.81 | walking sideways | look `cross` |
+| `curator-leave` | 0.82 x 1.81 | seen from behind | look `leave` |
+| `curator-walk` | 0.82 x 1.81 | walking toward us | look `walk` |
+| `curator-grip` | 0.82 x 1.81 | pulling the rope | look `grip` |
+| `curator-surrender` | 0.82 x 1.81 | hands up | look `surrender` |
+
+## Guests
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `guest-one` | 0.63 x 1.84 | man with a drink | `art` |
+| `guest-two` | 0.63 x 1.84 | woman with a drink | `art` |
+| `guest-three` | 0.63 x 1.84 | the same man, facing us | `art` |
+| `guest-four` | 0.63 x 1.84 | the same woman, facing us | `art` |
+
+## Bidders
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `bidder-1` | 0.55 x 1.32 | grey hair, blue dress | `art` |
+| `bidder-2` | 0.61 x 1.52 | man with his paddle up | `art` |
+| `bidder-3` | 0.58 x 1.37 | green dress | `art` |
+| `bidder-4` | 0.57 x 1.36 | white hair | `art` |
+| `bidder-5` | 0.58 x 1.51 | woman with her paddle up | `art` |
+| `bidder-6` | 0.56 x 1.34 | man in plum | `art` |
+
+## Delegations
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `delegation-sweden` | 1.50 x 1.87 | blue and yellow sashes | `art` |
+| `delegation-finland` | 1.46 x 1.86 | blue and white sashes | `art` |
+| `delegation-denmark` | 1.39 x 1.86 | red and white sashes | `art` |
+
+## Hands
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `carter-hands-palm` | 212 x 162 pixels | pushing a door | `art` and look `palm` |
+| `carter-hands-palms` | 177 x 146 pixels | both palms up | a thing that is brought up with `hold` |
+| `carter-hands-grip` | 212 x 162 pixels | holding a rail | look `grip` |
+| `carter-hands-point` | 212 x 162 pixels | pointing | look `point` |
+| `carter-hands-surrender` | 212 x 162 pixels | hands up | look `surrender` |
+| `carter-hands-raise` | 212 x 162 pixels | raising the paddle | look `raise` |
+| `carter-hands-press` | 212 x 162 pixels | under the press plate | look `reach` |
+| `carter-hands-drop` | 128 x 106 pixels | letting go of the keys | a thing that is brought up with `hold` |
+| `carter-hands-wheel` | 320 x 180 pixels | driving, fills the feed | a thing that is brought up with `hold` |
+| `carter-hands-ignition` | 320 x 180 pixels | turning the key, fills the feed | a thing that is brought up with `hold` |
+| `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
+| `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |
+
+## Car
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `suv-front` | 2.05 x 1.70 | front | `sides` of a box |
+| `suv-back` | 1.98 x 1.70 | back | `sides` of a box |
+| `suv-left` | 4.30 x 1.70 | left as you face the front | `sides` of a box |
+| `suv-right` | 4.32 x 1.70 | right as you face the front | `sides` of a box |
+| `suv-door-open` | 3.60 x 1.70 | driver’s door open | `art` |
+
+## Question 1
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `door` | 1.09 x 2.60 | door | `art` |
+| `door-frame` | 1.36 x 2.76 | its frame | `art` |
+| `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
+| `marble-head` | 0.89 x 1.40 | marble head | `art` |
+| `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |
+| `marble-head-side` | 0.88 x 1.40 | from the side | `art`, on a thing that appears in place of the first |
+| `marble-rubble` | 1.66 x 0.70 | broken on the floor | `art`, on a thing that appears in place of the first |
+| `pedestal` | 0.90 x 1.30 | pedestal | `sides` of a box |
+| `pedestal-low` | 0.90 x 1.00 | a lower one | `sides` of a box |
+| `sunflower` | 1.50 x 1.50 | brass sunflower | `art` |
+| `sunflower-half` | 1.03 x 1.50 | turned halfway | `art`, on a thing that appears in place of the first |
+| `sunflower-edge` | 0.48 x 1.50 | from the edge | `art`, on a thing that appears in place of the first |
+| `sunflower-stem` | 0.41 x 1.65 | its stem | `art` |
+| `bridge-deck` | 383 x 67 pixels | the deck from above, 4.6 x 0.8 m | `sides` of a box |
+| `bridge-rail` | 4.61 x 1.26 | one railing | `art` |
+| `bridge-broken` | 8.75 x 1.20 | the whole bridge, broken | `art`, on a thing that appears in place of the first |
+| `lily-pad` | 0.91 x 0.90 | lily pad from above | `art` |
+| `lily-pad-under` | 0.90 x 0.90 | and from below | `art` |
+| `lily` | 0.31 x 0.30 | lily flower | `art` |
+
+## Question 2
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `easel` | 0.80 x 1.90 | the Mona Lisa on an easel | `art` |
+| `mona-lisa` | 0.74 x 1.00 | the painting on its own | `art` |
+| `desk-lamp` | 0.35 x 0.55 | brass desk lamp | `art` |
+| `rollers` | 1.76 x 1.90 | canvas rollers | `art` |
+| `rollers-loose` | 1.88 x 1.95 | canvas flying off | `art`, on a thing that appears in place of the first |
+| `roller` | 0.39 x 2.20 | one roller | `art` |
+| `canvas` | 1.30 x 2.00 | a stretch of canvas | `art` |
+| `press` | 1.44 x 1.70 | paper press, open | `art` |
+| `press-shut` | 1.51 x 1.45 | slammed shut | `art`, on a thing that appears in place of the first |
+| `press-iron` | 0.88 x 0.88 | its iron, for the top and bottom of the plate | `sides` of a box |
+| `press-edge` | 0.88 x 0.20 | the edge of its plate | `sides` of a box |
+| `press-post` | 0.10 x 2.30 | one post | `art` |
+| `bell` | 1.45 x 1.90 | copper bell | `art` |
+| `bell-inside` | 1.45 x 1.45 | the bell from below | `sides` of a box |
+| `bell-wall` | 1.20 x 2.30 | its wall from inside | `sides` of a box |
+| `clapper` | 0.35 x 1.20 | its clapper | `art` |
+
+## Question 3
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `lectern` | 0.61 x 1.20 | lectern | `art` |
+| `handbell` | 0.15 x 0.30 | handbell | `art` |
+| `paddle` | 0.25 x 0.40 | blank paddle | `art` |
+| `seat-row` | 3.43 x 1.00 | six chairs from behind | `sides` of a box |
+| `chair` | 0.62 x 1.00 | chair | `art` |
+| `chair-back` | 0.56 x 1.00 | chair from behind | `art` |
+| `piano` | 2.09 x 2.10 | piano on its straps | `art` |
+| `piano-straps` | 179 x 137 pixels | the straps above it, as long as the room needs | `art` |
+| `piano-key` | 0.14 x 0.50 | one key | `art` |
+| `piano-below` | 2.35 x 2.10 | the piano from below | `art`, on a thing that appears in place of the first |
+| `piano-smashed` | 2.62 x 1.20 | smashed | `art`, on a thing that appears in place of the first |
+| `chandelier` | 1.51 x 1.78 | chandelier | `art` |
+| `chandelier-chain` | 20 x 83 pixels | its chain, as long as the room needs | `art` |
+| `chandelier-below` | 1.80 x 1.80 | from below | `art`, on a thing that appears in place of the first |
+| `chandelier-crashed` | 1.83 x 1.10 | crashed | `art`, on a thing that appears in place of the first |
+| `crystal` | 0.14 x 0.25 | one crystal | `art` |
+| `crocodile-crate-front` | 1.80 x 1.30 | crate, its front | `art` |
+| `crocodile-crate-inside` | 1.80 x 1.30 | the inside, seen with the front off | `sides` of a box |
+| `crocodile-crate-end` | 1.20 x 1.30 | one end | `sides` of a box |
+| `crocodile-crate-top` | 1.80 x 1.20 | the top | `sides` of a box |
+| `crocodile` | 1.70 x 1.20 | crocodile, head on | `art` |
+| `crocodile-cross` | 2.57 x 0.60 | crocodile from the side | look `cross` |
+
+## Question 4
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `brass-case` | 0.57 x 0.50 | brass case | `art` |
+| `brass-case-end` | 0.19 x 0.50 | its end | `art`, on a thing that appears in place of the first |
+| `brass-case-open` | 0.58 x 0.55 | open | `art`, on a thing that appears in place of the first |
+| `cloakroom-ticket` | 0.15 x 0.10 | blank ticket | `art` |
+| `rope` | 0.92 x 1.00 | velvet rope | `art` |
+| `rope-low` | 0.91 x 1.00 | pulled low | `art`, on a thing that appears in place of the first |
+| `shipping-crate` | 1.28 x 2.20 | shipping crate | `art` |
+| `shipping-crate-inside` | 320 x 180 pixels | from inside, fills the feed | a thing that is brought up with `hold` |
+
+## Question 5
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `keys` | 0.17 x 0.12 | car keys | `art` |
+| `keys-puddle` | 0.60 x 0.40 | keys in the puddle | `art`, on a thing that appears in place of the first |
+| `signet-ring` | 0.04 x 0.03 | signet ring | `art`, on a thing that appears in place of the first |
+| `blast-1` | 320 x 180 pixels | explosion through the windshield, fills the feed | a thing that is brought up with `hold` |
+| `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
+| `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |
+
+## On the lens
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `lens-cracks` | 320 x 180 pixels | cracks | `cover` |
+| `lens-blood` | 320 x 180 pixels | blood | `cover` |
+| `lens-water` | 320 x 180 pixels | water | `cover` |
+| `lens-fire` | 320 x 180 pixels | fire | `cover` |
+
+## Flying pieces
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `debris-marble` | 78 x 26 pixels | 3 pieces side by side | `burst` or `shower`, `frames` 3 |
+| `debris-splinters` | 108 x 34 pixels | 6 pieces side by side | `burst` or `shower`, `frames` 6 |
+| `debris-crystals` | 144 x 26 pixels | 6 pieces side by side | `burst` or `shower`, `frames` 6 |
+| `debris-paper` | 152 x 22 pixels | 4 pieces side by side | `burst` or `shower`, `frames` 4 |
+| `debris-brass` | 48 x 34 pixels | 2 pieces side by side | `burst` or `shower`, `frames` 2 |
+| `debris-piano-keys` | 220 x 34 pixels | 5 pieces side by side | `burst` or `shower`, `frames` 5 |
+
+## Desk
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `carter-portrait` | 26 x 26 pixels | Carter’s portrait | `portrait` in `people` |
+| `invitation-picture` | 148 x 110 pixels | the picture on the invitation | `art` of the invitation in `desk` |
