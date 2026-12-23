@@ -2,7 +2,7 @@ export const POSES = ['stand', 'raise', 'palm', 'point', 'reach', 'surrender'];
 
 export default {
   name: 'pose',
-  about: 'Someone changes what their arms are doing and stays that way. Works on people made with shared/art/person.js.',
+  about: 'Someone changes what their arms are doing and stays that way. Until there is art for it, the stand-in box says so.',
   settings: {
     thing: { type: 'thing', required: true },
     pose: { type: 'choice', choices: POSES, required: true, about: '"stand" puts their arms back down' },
