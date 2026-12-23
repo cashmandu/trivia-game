@@ -4,6 +4,7 @@
 import { Camera, toRadians } from './camera.js';
 import { facingDegrees } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
+import { FIRST, liven } from './idle.js';
 
 const GRAVITY = 9.8;
 
@@ -23,13 +24,15 @@ export class Stage {
     this.things = new Map();
     this.room = {};
     this.roomName = null;
+    this.nextGesture = 0; // when a guest may next make a gesture
+    this.gestureCount = 0;
   }
 
   /** A copy of how everything stands now, to go back to with restore(). */
   snapshot() {
-    const { time, camera, lens, bits, flashes, things, room, roomName } = this;
+    const { time, camera, lens, bits, flashes, things, room, roomName, nextGesture, gestureCount } = this;
     // Copied in one go, so things being carried stay with their carrier.
-    return { ...structuredClone({ time, camera, lens, bits, flashes, things }), room, roomName };
+    return { ...structuredClone({ time, camera, lens, bits, flashes, things, nextGesture, gestureCount }), room, roomName };
   }
 
   restore(snapshot) {
@@ -47,6 +50,7 @@ export class Stage {
     this.flashes.clear();
     this.camera.carried = null;
     this.lens = clearLens();
+    this.nextGesture = this.time + FIRST;
     this.things = new Map(Object.entries(room.things ?? {}).map(([key, def]) => [key, makeThing(key, def)]));
   }
 
@@ -174,6 +178,7 @@ export class Stage {
       thing.walk = this.walkOf(thing, seconds);
       thing.before = [...thing.at];
     }
+    liven(this);
     for (const bit of this.bits) {
       if (bit.at[1] <= 0.02 && bit.velocity[1] <= 0) continue; // landed
       if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
@@ -190,8 +195,10 @@ function makeThing(name, def) {
     label: def.label ?? name,
     art: def.art,
     looks: def.looks ?? {}, // other pictures, for when it is doing something
+    views: def.views ?? null, // pictures from other sides, for someone who faces one way
     sides: def.sides ?? {}, // pictures for the sides of a box
     shape: def.shape ?? 'card',
+    model: def.model, // the file with the 3D shape of a "model"
     size: def.size,
     color: def.color ?? '#7a8794',
     glow: def.glow ?? false,
@@ -213,6 +220,11 @@ function makeThing(name, def) {
     before: [x, y, z], // where it was a frame ago
     talking: false,
     pose: 'stand',
+    idle: def.idle ?? false, // breathes and shifts about while standing still
+    glance: 0, // degrees turned aside, to look at someone
+    gestures: def.gestures ?? [], // what they do now and then
+    gesture: null, // which of those it is doing, and since when
+    restUntil: 0, // no other gesture before then
     poseFrom: 'stand',
     poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
   };

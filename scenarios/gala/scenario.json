@@ -5,9 +5,13 @@
   "people": {
     "director": { "name": "Director", "color": "#ffc532" },
     "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png" },
+    "concierge": { "name": "Concierge", "color": "#ff9c8a" },
     "informant": { "name": "Informant", "color": "#bb7b44" },
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
-    "auctioneer": { "name": "Auctioneer", "color": "#e84122" }
+    "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
+    "captain": { "name": "Captain", "color": "#8fb4e8" },
+    "buyer": { "name": "Buyer", "color": "#fff1cc" },
+    "curator": { "name": "The Curator", "color": "#ff5353" }
   },
   "desk": {
     "art": "art/desk.png",
@@ -47,6 +51,12 @@
         "art": "art/catalogue-picture.png",
         "looks": { "sealed": "art/catalogue.png", "open": "art/catalogue-page.png" },
         "text": "LET HIM LOSE"
+      },
+      "file": {
+        "kind": "letter",
+        "side": "right",
+        "pictureOf": "The buyer’s file, mostly blacked out",
+        "text": "Name: withheld\nLikes: withheld\nHome office: OSLO"
       }
     }
   },
@@ -63,18 +73,186 @@
           "secondsPerLine": 1.8
         }
       ],
+      "next": "the curb"
+    },
+    "the curb": {
+      "room": "museum",
+      "spot": "at the wheel",
+      "beats": [
+        { "move": "cover", "with": "dark", "seconds": 0 },
+        { "move": "hold", "thing": "hands on the wheel", "seconds": 0 },
+        { "move": "hide", "thing": "suv" },
+        { "move": "slide", "thing": "suv", "to": [34, -5.65], "seconds": 0 },
+        { "move": "slide", "thing": "headlight", "to": [31.7, 0.8, -5.65], "seconds": 0 },
+        { "move": "slide", "thing": "headlight beam", "to": [22.6, 0, -5.65], "seconds": 0 },
+        { "move": "appear", "thing": "headlight" },
+        { "move": "carry", "thing": "headlight", "by": "suv" },
+        { "move": "carry", "thing": "headlight beam", "by": "suv" },
+        { "move": "carry", "by": "suv" },
+        { "together": [
+          { "move": "cover", "with": "dark", "amount": 0, "seconds": 1 },
+          { "move": "slide", "thing": "suv", "to": [3.4, -5.65], "seconds": 5 },
+          { "inOrder": [{ "pause": 2.4 }, { "move": "look", "at": [0, 0.4, 0], "seconds": 2.4 }] }
+        ] },
+        { "move": "carry" },
+        { "move": "hide", "thing": "headlight" },
+        { "pause": 0.4 },
+        { "together": [
+          { "sound": "shared/sounds/door-open.mp3" },
+          { "move": "hold", "thing": "hands on the wheel", "amount": 0, "seconds": 0.5 },
+          { "move": "look", "at": [2.8, 1.3, -14], "seconds": 0.7 }
+        ] },
+        { "together": [
+          { "move": "walk", "to": "beside the car", "seconds": 0.9 },
+          { "move": "sink", "metres": -0.3, "seconds": 0.9 }
+        ] },
+        { "move": "appear", "thing": "suv" },
+        { "move": "look", "at": [0.4, 3.4, 0], "seconds": 1.2 },
+        { "pause": 0.5 },
+        { "together": [
+          { "sound": "shared/sounds/heels-7-steps.mp3" },
+          { "move": "walk", "via": [[0.2, -7.5], [0, -5]], "to": "at the door", "look": "concierge", "seconds": 3.4 }
+        ] }
+      ],
+      "next": "the guest list"
+    },
+    "the guest list": {
+      "beats": [
+        { "together": [
+          { "inOrder": [
+            { "speaker": "concierge", "line": "Qanoq ateqarpit?" },
+            { "pause": 0.5 },
+            { "speaker": "carter", "line": "Uhhh…" },
+            { "speaker": "carter", "line": "Uhhhhhhhhh…" },
+            { "speaker": "carter", "line": "Uhhhhhhhhhhhhhhhhhh…" },
+            { "speaker": "carter", "line": "Uhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh…" }
+          ] },
+          { "inOrder": [
+            { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 },
+            { "pause": 1.9 },
+            { "move": "look", "at": "guest list", "seconds": 0.5 },
+            { "pause": 0.7 },
+            { "move": "look", "at": [0.9, 0.3, -2.2], "seconds": 0.5 },
+            { "pause": 0.5 },
+            { "move": "look", "at": [-1.8, 3.2, 0], "seconds": 0.7 },
+            { "pause": 0.7 },
+            { "move": "look", "at": [0, 1.4, -1.1], "seconds": 0.5 }
+          ] }
+        ] }
+      ],
+      "question": {
+        "prompt": "What does “Qanoq ateqarpit?” mean?",
+        "correct": "B",
+        "options": [
+          { "id": "A", "label": "Are you armed?", "reply": "He asked if you’re armed.", "next": "armed" },
+          { "id": "B", "label": "What’s your name?", "reply": "He asked what your name was.", "next": "on the list" },
+          { "id": "C", "label": "Shall we dance?", "reply": "He asked you to dance.", "next": "the dance" },
+          { "id": "D", "label": "Do you like dogs?", "reply": "He asked if you like dogs.", "next": "the dogs" }
+        ]
+      },
+      "explanation": "It is Greenlandic for “What’s your name?” In our defense, he was only holding a list of them."
+    },
+    "armed": {
+      "beats": [
+        { "speaker": "carter", "line": "Always." },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
+          { "move": "look", "at": "guest list", "seconds": 0.5 }
+        ] },
+        { "pause": 1.1 },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
+          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
+        ] },
+        { "speaker": "concierge", "line": "Hmm… no way that’s a real name." }
+      ],
+      "next": "the pistol"
+    },
+    "the dance": {
+      "beats": [
+        { "speaker": "carter", "line": "Only if I lead." },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
+          { "move": "look", "at": "guest list", "seconds": 0.5 }
+        ] },
+        { "pause": 1.1 },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
+          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
+        ] },
+        { "speaker": "concierge", "line": "Miss Only-If-I-Lead. You are not on the list." }
+      ],
+      "next": "the pistol"
+    },
+    "the dogs": {
+      "beats": [
+        { "speaker": "carter", "line": "Just the big ones." },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
+          { "move": "look", "at": "guest list", "seconds": 0.5 }
+        ] },
+        { "pause": 1.1 },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
+          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
+        ] },
+        { "speaker": "concierge", "line": "Miss Big-Ones. Also not on the list." }
+      ],
+      "next": "the pistol"
+    },
+    "the pistol": {
+      "beats": [
+        { "pause": 0.3 },
+        { "move": "appear", "thing": "pistol" },
+        { "move": "slide", "thing": "pistol", "to": [0.2, 1.38, -2.05], "seconds": 0.6 },
+        { "pause": 1 },
+        { "move": "hold", "thing": "carter hands", "pose": "surrender", "seconds": 0.3 },
+        { "pause": 0.5 },
+        { "together": [
+          { "move": "flash", "at": [0.25, 1.5, -2.2], "color": "#fff1cc", "reach": 12, "seconds": 0.25 },
+          { "move": "burst", "at": [0.22, 1.5, -2.1], "color": "#ffc532", "size": 0.025, "count": 40, "speed": 2, "seconds": 0.2 },
+          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
+          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.7, "seconds": 0.25 },
+          { "move": "hold", "thing": "carter hands", "amount": 0, "seconds": 0.2 },
+          { "move": "tumble", "to": [0.85, -4.6], "turns": 0, "facing": 8, "seconds": 0.6 }
+        ] },
+        { "pause": 0.4 },
+        { "move": "slide", "thing": "pistol", "to": [-0.35, 0.85, -1.2], "seconds": 0.5 },
+        { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.4 },
+        { "speaker": "concierge", "line": "Next, please." },
+        { "move": "cover", "with": "dark", "seconds": 0.6 }
+      ],
+      "result": "failure",
+      "explainFrom": "the guest list"
+    },
+    "on the list": {
+      "beats": [
+        { "speaker": "carter", "line": "Agent C-... I mean, I’m Cornucopia Vanderschnoot." },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
+          { "move": "look", "at": "guest list", "seconds": 0.5 }
+        ] },
+        { "pause": 1.3 },
+        { "together": [
+          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
+          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
+        ] },
+        { "pause": 0.5 },
+        { "move": "carry", "thing": "guest list", "by": "concierge" },
+        { "move": "slide", "thing": "concierge", "to": [1.7, -0.75], "seconds": 1.1 },
+        { "move": "pose", "thing": "concierge", "pose": "reach" },
+        { "pause": 0.6 }
+      ],
       "next": "arrival"
     },
     "arrival": {
-      "room": "museum",
-      "spot": "curb",
       "beats": [
         {
           "together": [
-            { "speaker": "carter", "line": "Hi! Oh my God, love the jacket." },
-            { "inOrder": [{ "sound": "shared/sounds/heels-16-steps.mp3" }, { "pause": 8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "lookOver": 1, "seconds": 13.9 },
-            { "inOrder": [{ "pause": 12.4 }, { "desk": "ring", "item": "phone" }] }
+            { "speaker": "carter", "line": "Bye! Love the jacket." },
+            { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
+            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "seconds": 12.4 },
+            { "inOrder": [{ "pause": 10.9 }, { "desk": "ring", "item": "phone" }] }
           ]
         },
         { "waitFor": "phone.answered" },
@@ -114,7 +292,7 @@
           { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
           { "speaker": "carter", "line": "Aw, he’s falling for me." }
         ] },
-        { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.9 },
+        { "move": "fall", "thing": "marble head", "onto": "camera", "lean": 40, "seconds": 0.9 },
         { "together": [
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "seconds": 0.2 },
           { "move": "sink", "metres": 1.4, "seconds": 0.5 }
@@ -531,10 +709,240 @@
           ] },
           { "inOrder": [{ "pause": 0.7 }, { "move": "look", "at": "buyer", "seconds": 2.2 }, { "move": "look", "at": [-62, 1.4, 8.2], "seconds": 1.2 }] },
           { "inOrder": [{ "pause": 1.2 }, { "speaker": "carter", "line": "Aw, he’s leaving? Was it something I said?" }] }
+        ] },
+        { "move": "hide", "thing": "buyer" },
+        { "move": "appear", "thing": "dropped ticket" }
+      ],
+      "next": "the ticket"
+    },
+    "the ticket": {
+      "spot": "by the side door",
+      "beats": [
+        { "pause": 0.5 },
+        { "move": "hide", "thing": "dropped ticket" },
+        { "move": "hold", "thing": "ticket in hand", "seconds": 0.3 },
+        { "pause": 0.7 },
+        { "move": "hold", "thing": "ticket in hand", "amount": 0, "seconds": 0.2 },
+        { "together": [{ "sound": "shared/sounds/heels-5-steps.mp3" }, { "move": "walk", "to": [-62, 7.3], "look": [-62, 1.6, 6.62], "seconds": 1.8 }] }
+      ],
+      "next": "cloakroom"
+    },
+    "cloakroom": {
+      "room": "cloakroom",
+      "spot": "in the corridor",
+      "beats": [
+        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 0.8, "seconds": 4.4 }] },
+        { "desk": "deliver", "item": "file" },
+        { "waitFor": "file.closed" },
+        { "speaker": "captain", "line": "Four delegations. Which one do I follow?" },
+        { "speaker": "carter", "line": "Director, be a doll and give him the country." }
+      ],
+      "question": {
+        "prompt": "Which country is Oslo in?",
+        "correct": "A",
+        "options": [
+          { "id": "A", "label": "Norway", "reply": "Norway. White jacket, red flower.", "next": "norway" },
+          { "id": "B", "label": "Sweden", "reply": "Sweden.", "next": "claim ticket" },
+          { "id": "C", "label": "Finland", "reply": "Finland.", "next": "slingshot" },
+          { "id": "D", "label": "Denmark", "reply": "Denmark.", "next": "by sea" }
+        ]
+      },
+      "explanation": "Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia."
+    },
+    "claim ticket": {
+      "beats": [
+        { "move": "pose", "thing": "captain", "pose": "point" },
+        { "pause": 0.3 },
+        { "move": "pose", "thing": "captain", "pose": "stand" },
+        { "together": [
+          { "inOrder": [{ "move": "slide", "thing": "sweden", "to": [-30.2, 4.4], "seconds": 1.1 }, { "move": "hide", "thing": "sweden" }, { "move": "appear", "thing": "sweden leaving" }, { "move": "slide", "thing": "sweden leaving", "to": [-23, 4.8], "seconds": 1.7 }] },
+          { "inOrder": [{ "pause": 0.4 }, { "move": "slide", "thing": "captain", "to": [-30.4, 4.6], "seconds": 1.1 }, { "move": "slide", "thing": "captain", "to": [-24, 4.8], "seconds": 1.6 }] },
+          { "inOrder": [{ "pause": 0.3 }, { "sound": "shared/sounds/heels-5-steps.mp3" }, { "move": "walk", "to": [-32.4, 4.1], "look": [-26, 1.3, 4.7], "seconds": 2 }] },
+          { "inOrder": [{ "pause": 2 }, { "move": "slide", "thing": "buyer", "to": [-33.1, 6.6], "seconds": 0 }, { "move": "appear", "thing": "buyer" }, { "move": "appear", "thing": "fur coat 1" }, { "move": "appear", "thing": "fur coat 2" }, { "move": "appear", "thing": "fur coat 3" }, { "move": "appear", "thing": "fur coat 4" }] }
+        ] },
+        { "together": [
+          { "speaker": "buyer", "line": "Let me get your luggage." },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "look", "at": "buyer", "seconds": 0.5 }] }
+        ] },
+        { "move": "pose", "thing": "buyer", "pose": "raise" },
+        { "speaker": "carter", "line": "Aw, a gentleman." },
+        { "move": "slide", "thing": "hook", "to": [-32.4, 4.1], "seconds": 0 },
+        { "move": "carry", "by": "hook" },
+        { "move": "charge", "thing": "buyer", "seconds": 0.25 },
+        { "together": [
+          { "move": "flash", "at": "camera", "color": "#ffffff", "reach": 5, "seconds": 0.1 },
+          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "amount": 0.5, "seconds": 0.1 },
+          { "move": "throw", "thing": "hook", "at": [-33.5, 0.35, 0.45], "arc": 1.1, "turns": 0, "seconds": 0.8 },
+          { "move": "burst", "at": "camera", "color": "#bb7b44", "art": "art/debris-brass.png", "frames": 2, "count": 14, "size": 0.2 }
+        ] },
+        { "together": [
+          { "move": "look", "at": [-29.5, 1.6, 2.7], "seconds": 0.7 },
+          { "move": "cover", "with": "cracks", "amount": 0, "seconds": 0.3 }
+        ] },
+        { "move": "hold", "thing": "claim ticket", "seconds": 0.3 },
+        { "pause": 0.8 },
+        { "move": "hold", "thing": "claim ticket", "amount": 0.55, "seconds": 0.2 },
+        { "move": "carry", "thing": "fur coat 1", "by": "hook" },
+        { "move": "carry", "thing": "fur coat 2", "by": "hook" },
+        { "move": "carry", "thing": "fur coat 3", "by": "hook" },
+        { "move": "carry", "thing": "fur coat 4", "by": "hook" },
+        { "together": [
+          { "move": "slide", "thing": "hook", "to": [-27.5, 0.35, 0.45], "seconds": 3 },
+          { "move": "slide", "thing": "buyer", "to": [-27, 4.6], "seconds": 3 },
+          { "inOrder": [{ "pause": 2.3 }, { "move": "cover", "with": "dark", "seconds": 0.4 }, { "move": "hide", "thing": "fur coat 1" }, { "move": "hide", "thing": "fur coat 2" }, { "move": "hide", "thing": "fur coat 3" }, { "move": "hide", "thing": "fur coat 4" }] }
         ] }
       ],
+      "result": "failure",
+      "explainFrom": "cloakroom"
+    },
+    "slingshot": {
+      "beats": [
+        { "move": "pose", "thing": "captain", "pose": "point" },
+        { "pause": 0.3 },
+        { "move": "pose", "thing": "captain", "pose": "stand" },
+        { "move": "appear", "thing": "curator" },
+        { "together": [
+          { "inOrder": [{ "move": "slide", "thing": "finland", "to": [-29.4, 4.5], "seconds": 1 }, { "move": "slide", "thing": "finland", "to": [-24.4, 4.6], "seconds": 1.8 }] },
+          { "inOrder": [{ "pause": 0.5 }, { "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "at the doorway", "look": "curator", "seconds": 2.6 }] }
+        ] },
+        { "together": [{ "speaker": "curator", "line": "Watch your step." }, { "inOrder": [{ "pause": 0.7 }, { "move": "pose", "thing": "curator", "pose": "grip" }] }] },
+        { "together": [
+          { "move": "walk", "to": [-28.8, 4.5], "look": [-24.4, 1.3, 4.6], "seconds": 0.9 },
+          { "inOrder": [{ "pause": 0.4 }, { "move": "hide", "thing": "rope" }, { "move": "hold", "thing": "stretched rope", "amount": 0.6, "seconds": 0.4 }] }
+        ] },
+        { "together": [
+          { "move": "walk", "to": [-28, 4.5], "look": [-24.4, 1.3, 4.6], "seconds": 0.9 },
+          { "move": "hold", "thing": "stretched rope", "amount": 1.4, "seconds": 0.9 }
+        ] },
+        { "together": [
+          { "move": "walk", "to": [-27.6, 4.5], "look": [-24.4, 1.3, 4.6], "seconds": 1.1 },
+          { "move": "hold", "thing": "stretched rope", "amount": 2.2, "seconds": 1.1 },
+          { "speaker": "carter", "line": "Not in these heels!" }
+        ] },
+        { "move": "slide", "thing": "hook", "to": [-27.6, 4.5], "seconds": 0 },
+        { "move": "carry", "by": "hook" },
+        { "move": "hide", "thing": "stretched rope" },
+        { "move": "throw", "thing": "hook", "at": [-34.5, 1.2, 4.5], "arc": 0.2, "turns": 0, "seconds": 0.5 },
+        { "move": "hide", "thing": "west skylight pane" },
+        { "move": "hide", "thing": "east skylight pane" },
+        { "move": "throw", "thing": "hook", "at": [-34.5, 3, 4.5], "arc": 0, "turns": 0, "seconds": 0.17 }
+      ],
+      "next": "over Barcelona"
+    },
+    "over Barcelona": {
+      "room": "rooftops",
+      "spot": "out of the skylight",
+      "beats": [
+        { "move": "carry", "by": "hook" },
+        { "together": [
+          { "move": "burst", "at": [-34.5, 4.4, 4.5], "color": "#8fb4e8", "art": "art/debris-crystals.png", "frames": 6, "count": 60, "speed": 6, "size": 0.25 },
+          { "move": "throw", "thing": "hook", "at": [-34.5, 17, 1.5], "arc": 4, "turns": 0, "seconds": 2.2 },
+          { "inOrder": [{ "move": "look", "at": [-34.5, 4, 3], "seconds": 0.6 }, { "pause": 0.5 }, { "move": "look", "at": [-34.5, 14, -40], "seconds": 1.1 }] }
+        ] },
+        { "speaker": "carter", "line": "Ooh, cute view." },
+        { "pause": 0.4 },
+        { "together": [
+          { "move": "look", "at": [-34.5, 0, 4.3], "seconds": 0.5 },
+          { "move": "fall", "thing": "hook", "onto": [-34.5, 0, 4.5], "seconds": 1.3 },
+          { "inOrder": [{ "pause": 1.05 }, { "move": "cover", "with": "dark", "seconds": 0.15 }] }
+        ] }
+      ],
+      "result": "failure",
+      "explainFrom": "cloakroom"
+    },
+    "by sea": {
+      "beats": [
+        { "move": "pose", "thing": "captain", "pose": "point" },
+        { "pause": 0.3 },
+        { "move": "pose", "thing": "captain", "pose": "stand" },
+        { "together": [
+          { "move": "slide", "thing": "denmark", "to": [-38.8, 5.6], "seconds": 1.4 },
+          { "inOrder": [{ "pause": 0.3 }, { "move": "slide", "thing": "captain", "to": [-37.6, 5.3], "seconds": 1.3 }] },
+          { "move": "look", "at": [-38, 1.2, 3.6], "seconds": 1 },
+          { "inOrder": [{ "pause": 0.9 }, { "move": "appear", "thing": "buyer" }, { "move": "slide", "thing": "buyer", "to": [-38.5, 1.2], "seconds": 0.8 }] }
+        ] },
+        { "together": [
+          { "sound": "shared/sounds/heels-7-steps.mp3" },
+          { "move": "slide", "thing": "buyer", "to": [-38.6, -4.5], "seconds": 2.2 },
+          { "move": "walk", "via": [[-37.4, 3.3]], "to": [-38.6, 0.4], "look": "buyer", "lookOver": 2.6, "seconds": 3 },
+          { "inOrder": [{ "pause": 2.5 }, { "move": "cover", "with": "dark", "seconds": 0.5 }] }
+        ] }
+      ],
+      "next": "the pier"
+    },
+    "the pier": {
+      "room": "pier",
+      "spot": "on the pier",
+      "beats": [
+        { "move": "cover", "with": "dark", "seconds": 0 },
+        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.3 },
+        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "by the crate", "look": [2, 1.2, 0], "seconds": 2.6 }] },
+        { "pause": 0.4 },
+        { "move": "carry", "by": "push" },
+        { "move": "throw", "thing": "push", "at": [2.3, 0, 0], "arc": 0.1, "turns": 0, "seconds": 0.4 },
+        { "move": "carry" },
+        { "move": "slide", "thing": "buyer", "to": [-1.4, 0], "seconds": 0 },
+        { "move": "appear", "thing": "buyer" },
+        { "move": "look", "at": [-1.4, 1.4, 0], "seconds": 0.6 },
+        { "speaker": "buyer", "line": "Send this one by sea." },
+        { "speaker": "carter", "line": "Ooh, a cruise." },
+        { "move": "appear", "thing": "plank 1" },
+        { "pause": 0.25 },
+        { "move": "appear", "thing": "plank 2" },
+        { "pause": 0.25 },
+        { "move": "appear", "thing": "plank 3" },
+        { "pause": 0.25 },
+        { "move": "appear", "thing": "plank 4" },
+        { "pause": 0.25 },
+        { "move": "appear", "thing": "plank 5" },
+        { "pause": 0.4 },
+        { "move": "appear", "thing": "plank 6" },
+        { "move": "hide", "thing": "pier lamp" },
+        { "pause": 0.9 },
+        { "move": "appear", "thing": "left eye barely open" },
+        { "move": "appear", "thing": "right eye barely open" },
+        { "pause": 0.5 },
+        { "move": "appear", "thing": "left eye open" },
+        { "move": "appear", "thing": "right eye open" },
+        { "move": "look", "at": [0.62, 0.85, -0.25], "seconds": 0.6 },
+        { "pause": 0.4 },
+        { "move": "hide", "thing": "left eye open" },
+        { "move": "hide", "thing": "right eye open" },
+        { "pause": 0.2 },
+        { "move": "appear", "thing": "left eye open" },
+        { "move": "appear", "thing": "right eye open" },
+        { "pause": 0.9 },
+        { "move": "cover", "with": "dark", "seconds": 0.1 }
+      ],
+      "result": "failure",
+      "explainFrom": "cloakroom"
+    },
+    "norway": {
+      "beats": [
+        { "move": "pose", "thing": "captain", "pose": "point" },
+        { "pause": 0.3 },
+        { "move": "pose", "thing": "captain", "pose": "stand" },
+        { "move": "appear", "thing": "buyer" },
+        { "together": [
+          { "move": "look", "at": [-36.8, 1.2, 1.8], "seconds": 0.6 },
+          { "move": "slide", "thing": "norway", "to": [-38.2, 2.9], "seconds": 0.9 }
+        ] },
+        { "pause": 0.3 },
+        { "together": [
+          { "move": "slide", "thing": "buyer", "to": [-30.4, 4.4], "seconds": 1.6 },
+          { "inOrder": [{ "pause": 0.2 }, { "move": "look", "at": "buyer", "seconds": 1.4 }] },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "slide", "thing": "captain", "to": [-31.9, 3.7], "seconds": 1.1 }] }
+        ] },
+        { "move": "hide", "thing": "buyer" },
+        { "move": "appear", "thing": "buyer caught" },
+        { "move": "pose", "thing": "captain", "pose": "raise" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "captain", "pose": "grip" },
+        { "pause": 0.2 },
+        { "speaker": "captain", "line": "I’ve got him. Sending the ship’s name to the port." }
+      ],
       "result": "unfinished",
-      "report": ["Right answer. The buyer is running, and he has the case.", "Question 4 has not been built yet."]
+      "report": ["Right answer. The captain has the buyer and the brass case.", "Question 5 has not been built yet."]
     }
   }
 }

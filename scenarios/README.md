@@ -84,8 +84,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end |
-| `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so a bigger turn finishes once they stop |
+| `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `slide` | A thing or character glides to a place |
 | `charge` | A thing rushes along the ground and stops right at its target |
@@ -118,8 +118,8 @@ Each room can have:
 
 - **`sky`, `ambient`**: the background colour, and light that is everywhere. Leave `ambient` at `#000000` indoors, so that all light comes from lamps. See [Light and shadow](#light-and-shadow).
 - **`lights`**: light with no lamp of its own, such as from a window. It has `at`, `color` and `reach`, and can have the same settings as a lamp.
-- **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`.
-- **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall.
+- **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
+- **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read.
 - **`spots`**: named places to stand. `look` sets which way to face.
@@ -129,11 +129,15 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 | Key | Meaning |
 | --- | --- |
-| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth |
-| `facing` | `north`, `south`, `east` or `west`, for panels and boxes |
+| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. See [3D models](#3d-models) |
+| `facing` | `north`, `south`, `east` or `west`, for panels, boxes, models and people with `views`. Or degrees: 0 is south, 90 west, 180 north and 270 east |
+| `model` | The file with the shape of a `model` |
 | `art` | See below |
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
+| `views` | Pictures of someone from other sides. See below |
+| `idle` | `true` for someone who breathes and shifts their weight while they stand still, or `"seated"` on a chair. See below |
+| `gestures` | What someone who is `idle` does now and then. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `hangs` | Swings from its top instead of its middle |
@@ -172,6 +176,57 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
+**People who face one way** can have a picture for each side they are seen from, in `views`. The game shows the one that fits where the person on the feed is standing, so guests in a group keep facing each other as someone walks past:
+
+```json
+"tall guest": {
+  "size": [0.63, 1.84], "at": [2, 9], "facing": "west", "art": "art/tall-guest.png",
+  "views": { "side": "art/tall-guest-side.png", "back": "art/tall-guest-back.png" }
+}
+```
+
+`art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. Someone who walks, poses, or talks towards us shows their `looks` instead.
+
+**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They stop while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
+
+```json
+"gestures": [
+  { "view": "quarter", "steps": [["art/tall-guest-quarter-lift.png", 0.3], ["art/tall-guest-quarter-sip.png", 1.1], ["art/tall-guest-quarter-lift.png", 0.3]] },
+  { "view": "front", "steps": [["art/tall-guest-laugh.png", 1.4]] }
+]
+```
+
+A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once.
+
+### 3D models
+
+A `card` always shows the same side, so a statue drawn as one seems to turn on the spot when someone walks past it. A `model` is solid, and lit like one:
+
+```json
+"silver flame": { "shape": "model", "size": [1.07, 2.1, 0.91], "at": [-6.8, 0.9, 11], "model": "models/silver-flame.json" }
+```
+
+**From a picture.** Leave out `model` and give it `art`: the cut-out picture is puffed up to the depth in `size`. It keeps the picture exactly and suits anything mostly seen from the front.
+
+**From a model file**, a list of `parts` in metres. The whole is stretched to fit `size`, so keep the same proportions. The front faces south, towards smaller norths.
+
+```json
+{ "parts": [
+  { "name": "egg", "ball": [0.9, 1.2, 0.9], "at": [0, 1, 0], "color": "#b8af9f", "shine": 0.3 },
+  { "name": "stem", "loft": [[0, 0.7, 0.7], [0.1, 0.2, 0.2], [0.5, 0.4, 0.4]], "color": "#a56f40", "shine": 0.6 }
+] }
+```
+
+| Part | Made from |
+| --- | --- |
+| `ball` | `[width, height, depth]` |
+| `block` | `[width, height, depth]`, standing on its `at`. `taper` narrows the top |
+| `vault` | `[width, height, depth]` of one bay of arched ceiling, seen from below. `at` is where its arches start |
+| `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]` |
+| `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
+
+Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
+
 ### Pictures on walls and floors
 
 ```json
@@ -181,12 +236,25 @@ All are optional. `cross` and `leave` fall back to `walk`, and everything falls 
 
 - Draw them flat and straight on, at about 83 pixels to a metre, the same as people. The wall above is 4 m wide and 5 m high, so its picture is 333 x 417.
 - A repeating picture must join up with itself. Rows of copies start at the bottom of a wall, so a skirting board lands on the floor.
-- The left of a wall's picture is at `from`. From behind, it is mirrored. For a different picture on each side, put two walls 2 cm apart.
+- The left of a wall's picture is at `from`. From behind, it is mirrored. For a different picture on each side, use two walls. See [Thick walls](#thick-walls).
 - The top of a floor's picture is north. Copies start in the north-west corner.
 - See-through pixels are holes, for arches and fences. `doorways` are cut out of the picture.
 - `frames` and `framesPerSecond` work here too, for water.
 - Doors, lamps, windows and curtains are better as `panel` things in front of the wall. A skyline is a wall far away with `glow`.
 - The `color` is used until the picture exists.
+
+### Thick walls
+
+```json
+{ "from": [-27, 7.2], "to": [-27, 32.8], "height": 6, "color": "#aa9885", "thick": 0.4, "facing": "east", "doorways": [{ "along": 3.2, "width": 1.34, "height": 3.2 }] }
+```
+
+Without `thick`, a wall is as thin as paper, which shows wherever someone looks through a doorway or past its end. `thick` is in metres, and `facing` is the way its front looks. The front stays on the line from `from` to `to`, and the rest of the wall is behind it.
+
+- 0.2 to 0.3 suits a wall inside a house, 0.4 a museum, and 0.6 or more an outside wall.
+- The inside of a doorway carries on the wall's picture.
+- For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
+- Doors, signs and lamps go on the front of the wall, not on the middle of it.
 
 ### Pictures of damage and flying pieces
 
@@ -201,7 +269,7 @@ These are copied pixel for pixel, so sizes are exact. `npm run check` tells you 
 | --- | --- | --- |
 | `desk.art` | The room, the desk and the monitor frames, with nothing on them | 480 x 270 |
 | `art` of a monitor in `desk.monitors` | What is on that side monitor. The title goes over the top 11 rows | 64 x 96 |
-| `looks` of a `phone` | `resting`, `ringing`, `answered` | Up to 96 x 72 |
+| `looks` of a `phone` | `resting` (also between rings), `ringing`, `answered` | Up to 96 x 72 |
 | `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
 | `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
 
@@ -227,11 +295,14 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `color` | The colour of the light, if it is not the colour of the thing |
 | `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows. `spread` is how wide the beam is, in degrees |
 | `up` | How high on the thing the light is, in metres. Usually its middle |
+| `bounce` | How much of the light comes back off the room and softly fills it, 0 to 1. Usually 0.42 |
+| `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |
 
 - Walls, shut doors and other `panel` things stop light. Doorways let it through.
 - Light moves with its lamp and goes out when the lamp is hidden.
 - Hang lamps just under the ceiling. For a room to feel lit, use a wide ceiling light and add spots on what matters.
-- Around 15 lamps can reach any one place before the game slows down.
+- Around 15 lamps can reach any one place before the game slows down. A narrow spot with `"bounce": 0` only counts where its beam falls, so there can be dozens of those.
+- For a room lit by spots, point a few wide lamps at the ceiling to fill it softly, then add spots with `"bounce": 0, "shadows": true` on what matters. The gala's main hall does this.
 
 The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
 

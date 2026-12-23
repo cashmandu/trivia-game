@@ -2,11 +2,13 @@
 
 ![Floor plan of the gala, with Carter's route and every question and disaster](map.png)
 
-This shows the rooms as they are in `stage.json`, drawn to scale in the same metres, with north at the top. Dashed rooms are planned for questions 4 and 5 and are not built yet. The cargo pier and the port gate are only reached by a cut, so their place on the map means nothing.
+This shows the rooms as they are in `stage.json`, drawn to scale in the same metres, with north at the top. The port gate for question 5 is planned and is not built yet. The cargo pier and the port gate are only reached by a cut, so their place on the map means nothing.
 
 - **Red line:** Carter's route when every answer is right.
-- **Red numbers:** where each question is asked.
-- **Black markers:** where each wrong answer goes wrong, such as `1A` for answer A to question 1. `T` is running out of time.
+- **Red numbers:** where each question is asked. `0` is the one at the front door, where every wrong answer ends on the spot.
+- **Black markers:** where each wrong answer goes wrong, such as `1A` for answer A to question 1. `T` is running out of time. `4C` is under the cloakroom's skylight, the blue square.
+- **Grey squares:** the piers that hold up the vaulted ceiling of the museum hall.
+- **Hallway:** the brown bar at its far end is the ornate door, and the red line with four dots is the rope barrier. Carter turns right before the rope on the way in. The way out, for question 5, goes back through this door.
 - **Small dots:** guests and bidders. **White squares:** sculptures.
 
 ![Ceiling height of every room, and what falls from it](heights.png)

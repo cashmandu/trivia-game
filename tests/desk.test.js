@@ -45,6 +45,44 @@ test('a letter being read can still be put down after a new one arrives', () => 
   assert.ok(desk.happened.has('note.closed'));
 });
 
+/** A phone that has just started to ring, and what it does to the sound. */
+function ringingPhone() {
+  const heard = [];
+  const sound = { ...silence, play: (name, volume) => heard.push({ name, volume }), stop: (name) => heard.push({ stopped: name }) };
+  const desk = new Desk({ items: { phone: { kind: 'phone', side: 'left' } } }, sound);
+  desk.command('ring', 'phone');
+  return { desk, heard, phone: desk.item('phone') };
+}
+
+test('a phone shakes while its bell sounds and lies still between rings', () => {
+  const { desk, heard, phone } = ringingPhone();
+  const changes = [];
+  let last = null;
+  for (let frame = 0; frame < 12 * 11.5; frame++) {
+    const look = itemKinds.phone.look(phone);
+    if (look !== last) changes.push([look, Math.round((frame / 12) * 10) / 10]);
+    last = look;
+    desk.update(1 / 12);
+  }
+  assert.deepEqual(changes, [
+    ['ringing', 0], ['resting', 1.8], ['ringing', 2.9], ['resting', 4.8],
+    ['ringing', 5.8], ['resting', 7.6], ['ringing', 8.7], ['resting', 10.5],
+  ]);
+  assert.equal(heard.length, 2, 'one recording holds two rings');
+  assert.ok(desk.canUse(phone), 'it can be answered between rings too');
+});
+
+test('a phone rings more quietly than it was recorded, and stops when answered', () => {
+  const { desk, heard, phone } = ringingPhone();
+  const [{ name, volume }] = heard;
+  assert.ok(volume > 0 && volume < 1);
+  desk.use(phone);
+  assert.deepEqual(heard[1], { stopped: name });
+  for (let frame = 0; frame < 120; frame++) desk.update(1 / 12);
+  assert.equal(heard.filter((one) => one.name === name).length, 1);
+  assert.equal(itemKinds.phone.look(phone), 'answered');
+});
+
 test('the checker lets letters share a side, but not a phone', async () => {
   const sharing = async (items) => {
     const { scenario, rooms } = readScenario('_template');

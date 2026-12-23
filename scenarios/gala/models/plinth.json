@@ -1,0 +1,7 @@
+{
+  "about": "A plain black plinth.",
+  "parts": [
+    {"name": "foot", "block": [0.96, 0.04, 0.96], "color": "#1f1e20"},
+    {"name": "body", "block": [1, 0.96, 1], "at": [0, 0.04, 0], "color": "#343235", "shine": 0.25}
+  ]
+}

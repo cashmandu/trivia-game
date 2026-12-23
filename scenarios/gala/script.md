@@ -1,20 +1,51 @@
 # The Last Lot
 
-The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. Questions 1 to 3 are built so far; this file is the source for the rest.
+The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. The door and questions 1 to 4 are built so far; this file is the source for the rest.
 
 Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
 
-The winning answers are C, B, D, A, C.
+The winning answers are B, then C, B, D, A, C. The first question, at the door, was added later and is number 0, so that the others keep their numbers.
 
 ## Briefing
 
 *Fade in silent text. Barcelona. The Curator is selling weapons. You run the CIA. Guide Carter to the buyer. Bring her home.*
 
+## Outside the museum
+
+*Carter pulls up at the south curb and gets out of the black SUV. She walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+
+**Concierge:** Qanoq ateqarpit?
+
+**Carter:** Uhhh… *(for a very long time, looking at him, the list, her shoes and the sky)*
+
+## Question 0: the guest list
+
+### What does “Qanoq ateqarpit?” mean?
+
+No timer. The room freezes. The phrase is Greenlandic. The clue is the list in his hand.
+
+After every wrong answer the concierge takes what Carter says for her name, looks it up, pulls out a Desert Eagle and shoots her in the face. He looks back at his list. Concierge: "Next, please."
+
+- **A. Are you armed?** Director: "He asked if you’re armed."
+  - Carter: "Always."
+  - Concierge: "Hmm… no way that’s a real name."
+- **B. What’s your name?** (correct). Director: "He asked what your name was."
+- **C. Shall we dance?** Director: "He asked you to dance."
+  - Carter: "Only if I lead."
+  - Concierge: "Miss Only-If-I-Lead. You are not on the list."
+- **D. Do you like dogs?** Director: "He asked if you like dogs."
+  - Carter: "Just the big ones."
+  - Concierge: "Miss Big-Ones. Also not on the list."
+
+**Punchline:** It is Greenlandic for “What’s your name?” In our defense, he was only holding a list of them.
+
 ## Arrival
 
-*Carter leaves the black SUV, passes the concierge and enters the gallery. The desk phone starts ringing 4.5 seconds into the six-second arrival. Accept an early pickup without cutting the walk short.*
+**Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-**Carter** (to the concierge, on the way in): Hi! Oh my God, love the jacket.
+*The concierge glances at his list, steps aside and motions her in. She walks through the hall to the four-door room. The desk phone starts ringing 1.5 seconds before she stops. Accept an early pickup without cutting the walk short.*
+
+**Carter** (to the concierge, on the way in): Bye! Love the jacket.
 
 *Wait: phone answered.*
 
@@ -152,16 +183,20 @@ No timer. The room freezes.
 - **A. Norway** (correct). Director: "Norway. White jacket, red flower."
 - **B. Sweden**. Director: "Sweden."
   - Buyer: "Let me get your luggage."
-  - The captain follows the wrong delegation and the buyer swings his brass case into Carter.
-  - Carter, just before: "Aw, a gentleman."
+  - Carter: "Aw, a gentleman."
+  - The captain follows the wrong delegation. The buyer swings his brass case into Carter and knocks her over the counter onto the moving coat rail.
+  - It carries her off among the fur coats with a claim ticket pinned on.
 - **C. Finland**. Director: "Finland."
   - Curator: "Watch your step."
-  - The Curator pulls a velvet rope taut and sends Carter tumbling down the stairs.
-  - Carter, on the way down: "Not in these heels!"
+  - Carter walks into the Curator’s velvet rope. It stretches and stretches, then fires her backward out through the skylight.
+  - Carter, as it stretches: "Not in these heels!"
+  - Carter: "Ooh, cute view."
+  - She hangs over Barcelona at night for a moment, then drops back toward the skylight.
 - **D. Denmark**. Director: "Denmark."
   - Buyer: "Send this one by sea."
-  - Carter follows the buyer to the pier and ends up sealed inside a shipping crate.
-  - Carter, in the crate: "Ooh, a cruise."
+  - Carter: "Ooh, a cruise."
+  - Carter follows the buyer to the pier and is shoved into a shipping crate. It is boarded up plank by plank until it is dark.
+  - Two yellow eyes open beside her. It is the crocodile from Lot 64.
 
 **Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
 

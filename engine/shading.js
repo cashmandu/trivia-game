@@ -28,9 +28,10 @@ function lampsOn(thing, lamps) {
 
 /**
  * The shadow a thing drops on whatever floor is under it, or null. It shrinks
- * as the thing rises. Panels are part of the walls, so they have none.
+ * as the thing rises. Panels are part of the walls, so they have none. foot is
+ * how much of a model's width and depth touches the ground.
  */
-export function shadowOf(thing, picture, lamps) {
+export function shadowOf(thing, picture, lamps, foot) {
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
   // All the lamps push it together, so it never jumps as someone walks.
   const slide = [0, 0];
@@ -51,7 +52,7 @@ export function shadowOf(thing, picture, lamps) {
     cos: Math.cos(yaw),
     // A box has half its width and depth; anything flat has a circle.
     half: thing.shape === 'box' ? [thing.size[0] / 2, thing.size[2] / 2] : null,
-    radius: (thing.size[0] / 2) * (picture ? solidWidth(picture) : 1),
+    radius: foot ? Math.max(foot[0] * thing.size[0], foot[1] * thing.size[2]) / 2 : (thing.size[0] / 2) * (picture ? solidWidth(picture) : 1),
   };
 }
 
