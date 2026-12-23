@@ -2,7 +2,7 @@ export const POSES = ['stand', 'raise', 'palm', 'point', 'reach', 'grip', 'surre
 
 export default {
   name: 'pose',
-  about: 'Someone changes what their arms are doing and stays that way. Until there is art for it, the stand-in box says so.',
+  about: 'Someone changes what their arms are doing and stays that way. Shows the picture of that name in "looks"; without art, the stand-in box says it.',
   settings: {
     thing: { type: 'thing', required: true },
     pose: { type: 'choice', choices: POSES, required: true, about: '"stand" puts their arms back down' },

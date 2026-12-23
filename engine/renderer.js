@@ -5,6 +5,7 @@ import { Surface, CLEAR, color, pack, mix } from './surface.js';
 import { drawText, textWidth } from './font.js';
 import { toView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
+import { artFor } from './looks.js';
 
 const LIGHT_STEPS = 7;
 const SMALLEST_LABELLED = 24; // pixels tall
@@ -36,12 +37,12 @@ export class Renderer {
     const visible = [...stage.things.values()].filter((thing) => thing.visible);
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
-    for (const thing of inRoom) this.thing(thing, art.get(thing.art), stage);
+    for (const thing of inRoom) this.thing(thing, artFor(thing, art), stage);
     this.light(room, stage.flashes);
     for (const sign of room.signs ?? []) this.sign(sign);
     for (const bit of stage.bits) this.bit(bit);
-    if (standIns) this.labels(inRoom.filter((thing) => !art.get(thing.art)), stage.camera);
-    for (const thing of held) this.held(thing, art.get(thing.art), stage, standIns);
+    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture), stage.camera);
+    for (const thing of held) this.held(thing, artFor(thing, art).picture, stage, standIns);
     drawLens(surface, stage.lens);
     return surface;
   }
@@ -84,9 +85,9 @@ export class Renderer {
     piece(done, length, base, base + height);
   }
 
-  thing(thing, art, stage) {
+  thing(thing, { picture: art, mirrored }, stage) {
     const [width, height, deep = 0] = thing.size;
-    const paint = art ? picture(art.frame(stage.time, thing)) : standIn(thing);
+    const paint = art ? picture(art.frame(stage.time, thing), mirrored) : standIn(thing);
     const face = (points, shade = 1) =>
       this.shape(
         points.map(([x, y, z, u, v]) => ({ at: place(thing, [x, y, z], stage.camera), u, v })),
@@ -350,8 +351,9 @@ const skirted = (main, trim, base) => {
   return (u, v) => (v - base < 0.25 ? bottom : top);
 };
 
-const picture = (surface) => (u, v) => {
-  const x = Math.min(surface.width - 1, Math.max(0, Math.floor(u * surface.width)));
+const picture = (surface, mirrored) => (u, v) => {
+  const along = Math.min(surface.width - 1, Math.max(0, Math.floor(u * surface.width)));
+  const x = mirrored ? surface.width - 1 - along : along;
   const y = Math.min(surface.height - 1, Math.max(0, Math.floor(v * surface.height)));
   return surface.pixels[y * surface.width + x];
 };

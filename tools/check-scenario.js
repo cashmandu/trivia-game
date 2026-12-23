@@ -3,7 +3,7 @@
 //
 // Returns { errors, todo }: errors break the game, todo is work still to do.
 
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { artPaths, drawnArt, isFile, resolvePath, soundNames } from '../engine/assets.js';
@@ -11,6 +11,7 @@ import { autoplay, exits, routes } from '../engine/autoplay.js';
 import { beatType, beatTypes } from '../engine/beats.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
+import { LOOKS, lookOf } from '../engine/looks.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 import { moves } from '../moves/index.js';
@@ -57,6 +58,10 @@ function checkBasics(scenario, rooms, errors) {
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
       if (thing.shape && !['card', 'panel', 'box'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
+      for (const [look, value] of Object.entries(thing.looks ?? {})) {
+        if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
+        if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
+      }
       if (room.spots?.[thingName]) errors.push(`${where} has the same name as a spot`);
     }
   }
@@ -211,6 +216,16 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       }
     }
   }
+  // A picture of another size would be squashed to fit the thing.
+  for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
+    const usual = imageSize(onDisk, thing);
+    for (const look of Object.values(thing.looks ?? {}).map(lookOf)) {
+      const size = imageSize(onDisk, look);
+      if (usual && size && String(size) !== String(usual)) {
+        errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);
+      }
+    }
+  }
   for (const sound of soundNames(scenario)) {
     if (isFile(sound) ? !existsSync(onDisk(sound)) : !sounds[sound]) errors.push(`there is no sound "${sound}"`);
   }
@@ -227,6 +242,13 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
   const silent = spoken - count(/"voice":/g);
   if (silent > 0) todo.push(`${silent} of ${spoken} spoken lines have no voice yet`);
   return art;
+}
+
+/** Width and height of one frame of a PNG, or null if this is not one. */
+function imageSize(onDisk, { art, frames = 1 }) {
+  if (!art?.endsWith('.png') || !existsSync(onDisk(art))) return null;
+  const file = readFileSync(onDisk(art));
+  return [file.readUInt32BE(16) / frames, file.readUInt32BE(20)];
 }
 
 function playEveryRoute(scenario, rooms, art, errors) {

@@ -3,6 +3,7 @@
 
 import { Surface, CLEAR, pack } from './surface.js';
 import { beatType } from './beats.js';
+import { lookOf } from './looks.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
 
@@ -11,6 +12,7 @@ export function artPaths(scenario, rooms) {
   const things = Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}));
   const paths = [
     ...things.map((thing) => ({ path: thing.art, frames: thing.frames, framesPerSecond: thing.framesPerSecond })),
+    ...things.flatMap((thing) => Object.values(thing.looks ?? {}).map(lookOf)).map(({ art, ...rest }) => ({ path: art, ...rest })),
     ...Object.values(scenario.people).map((person) => ({ path: person.portrait })),
     ...Object.values(scenario.desk?.items ?? {}).map((item) => ({ path: item.art })),
   ].filter(({ path }) => path);
