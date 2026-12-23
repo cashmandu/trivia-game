@@ -6,7 +6,7 @@ import { FRAMES_PER_SECOND } from '../engine/config.js';
 import { FASTEST_TURN, SHARPEST_CHANGE } from '../moves/pace.js';
 
 const TURNS_VIEW = ['walk', 'look', 'tumble'];
-const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'throw'];
+const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'launch', 'throw'];
 const LEEWAY = 0.1; // seconds quicker than usual that nobody notices
 
 /** Things only a person or an animal has; crates and curtains may glide at any speed. */

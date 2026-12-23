@@ -14,7 +14,7 @@ const STEP = 0.05; // metres; someone swaying less than this keeps the same shad
 /**
  * What one lamp sees: how far the nearest thing is in each direction, and which
  * thing that is. `casters` are { name, id, key, at, reach, corners } or, for a flat
- * cut-out, { name, id, key, at, reach, picture, size }.
+ * cut-out, { name, id, key, at, reach, picture, size }. `loose` ones are known to be on the move.
  */
 class LampView {
   constructor({ x, y, z, reach, toward, half }) {
@@ -53,9 +53,9 @@ class LampView {
   take() {
     const casters = this.waiting;
     this.waiting = null;
-    for (const { name, id, key } of casters) {
+    for (const { name, id, key, loose } of casters) {
       const last = this.keys.get(name);
-      if (last?.id === id && last.key !== key) this.restless.add(name); // a new id only means something else came or went
+      if (loose || (last?.id === id && last.key !== key)) this.restless.add(name); // a new id only means something else came or went
       this.keys.set(name, { id, key });
     }
     const still = casters.filter(({ name }) => !this.restless.has(name));
@@ -192,8 +192,8 @@ export class Casting {
 }
 
 /** Changes whenever a thing has moved far enough for its shadow to. */
-export const casterKey = ({ name, at, yaw, tip, roll, open, size }, id, extra = '') =>
-  [name, id, ...at.map((value) => Math.round(value / STEP)), Math.round(yaw), Math.round(tip), Math.round(roll), open.toFixed(2), size[1], extra].join();
+export const casterKey = ({ name, at, yaw, tip, roll, open, size, shard }, id, extra = '') =>
+  [name, id, ...at.map((value) => Math.round(value / STEP)), Math.round(yaw), Math.round(tip), Math.round(roll), open.toFixed(2), size[1], extra, shard ? Math.round(shard.angle) : ''].join();
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = (vector) => {
