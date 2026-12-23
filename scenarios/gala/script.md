@@ -89,11 +89,14 @@ No timer. The room freezes.
 Timer: 10 seconds. While waiting: The auctioneer taps the lectern and raises an eyebrow. Keep XLIV visible.
 
 - **A. Lot 46**. Director: "Forty-six."
+  - The stage curtain opens on a grand piano hoisted high above the boards. The auctioneer summons Carter up.
+  - Auctioneer: "Do come up."
+  - Carter climbs the steps and stops under it.
   - Auctioneer: "Delivery included."
-  - The hoist snaps and a grand piano showers the lens with ivory keys.
+  - The hoist snaps and the piano lands on Carter, showering the lens with ivory keys.
 - **B. Lot 54**. Director: "Fifty-four."
   - Auctioneer: "Do catch it."
-  - A chandelier drops into the seats and a crystal fills the frame.
+  - The chandelier above Carter drops right onto her and a crystal fills the frame.
 - **C. Lot 64**. Director: "Sixty-four."
   - Auctioneer: "He’s usually asleep."
   - An auction crate springs open and a crocodile lunges between the seats.

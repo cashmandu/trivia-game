@@ -318,7 +318,7 @@
       "spot": "behind the curtain",
       "beats": [
         { "together": [{ "sound": "paper" }, { "move": "open", "thing": "black curtain" }] },
-        { "move": "walk", "via": [[-15.4, 3.4]], "to": "back of the hall", "look": "piano", "seconds": 3 },
+        { "move": "walk", "via": [[-15.4, 3.4]], "to": "back of the hall", "look": "chandelier", "seconds": 3 },
         { "pause": 0.6 },
         { "move": "walk", "to": "in the aisle", "look": "the sale", "seconds": 2.6 },
         { "desk": "deliver", "item": "catalogue" },
@@ -356,9 +356,25 @@
     "piano": {
       "beats": [
         { "move": "hold", "thing": "paddle", "seconds": 0.35 },
-        { "pause": 0.4 },
-        { "speaker": "auctioneer", "line": "Delivery included." },
+        { "pause": 0.6 },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
+        { "together": [
+          { "sound": "creak" },
+          { "move": "slide", "thing": "left stage curtain", "to": [-28.5, 0.6, -2.5], "seconds": 1.6 },
+          { "move": "slide", "thing": "right stage curtain", "to": [-28.5, 0.6, 3], "seconds": 1.6 },
+          { "move": "look", "at": [-28.5, 2.4, 0.25], "seconds": 1.2 }
+        ] },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "auctioneer", "pose": "reach" },
+        { "speaker": "auctioneer", "line": "Do come up." },
+        { "move": "walk", "to": "foot of the steps", "look": [-28.5, 1.8, 0.25], "seconds": 3 },
+        { "together": [
+          { "move": "walk", "to": "top of the steps", "seconds": 0.9 },
+          { "move": "sink", "metres": -0.6, "seconds": 0.9 }
+        ] },
+        { "move": "walk", "to": "under the piano", "look": "auctioneer", "seconds": 2.6 },
+        { "move": "pose", "thing": "auctioneer", "pose": "stand" },
+        { "speaker": "auctioneer", "line": "Delivery included." },
         { "move": "look", "at": "piano", "seconds": 0.6 },
         { "sound": "creak" },
         { "move": "swing", "thing": "piano", "degrees": 6, "times": 2, "seconds": 1.2 },
@@ -366,8 +382,8 @@
         { "move": "hide", "thing": "hoist rope" },
         { "together": [
           { "sound": "whoosh" },
-          { "move": "fall", "thing": "piano", "onto": "camera", "seconds": 0.6 },
-          { "move": "look", "at": [-26, 1.6, 0.25], "seconds": 0.6 }
+          { "move": "fall", "thing": "piano", "onto": "camera", "seconds": 0.5 },
+          { "move": "look", "at": [-24, 2.2, 0.25], "seconds": 0.5 }
         ] },
         { "together": [
           { "sound": "thud" },
@@ -384,7 +400,7 @@
         ] },
         { "pause": 1 },
         { "move": "appear", "thing": "last key" },
-        { "move": "fall", "thing": "last key", "turns": 1.5, "seconds": 1.1 },
+        { "move": "fall", "thing": "last key", "onto": [-29, 0.6, 0.35], "turns": 1.5, "seconds": 1.1 },
         { "sound": "pick-up" },
         { "move": "cover", "with": "dark", "seconds": 0.4 }
       ],
@@ -401,24 +417,34 @@
         { "sound": "creak" },
         { "move": "swing", "thing": "chandelier", "degrees": 10, "times": 2, "seconds": 1.2 },
         { "sound": "crack" },
+        { "move": "hide", "thing": "chandelier chain" },
         { "together": [
           { "sound": "whoosh" },
-          { "move": "fall", "thing": "chandelier", "onto": [-23.2, 0.7, -1.6], "seconds": 0.6 },
-          { "move": "look", "at": [-23.2, 1.4, -1.6], "seconds": 0.6 }
+          { "move": "fall", "thing": "chandelier", "onto": "camera", "seconds": 0.5 },
+          { "move": "look", "at": [-26, 1.6, 0.25], "seconds": 0.5 }
         ] },
-        { "move": "appear", "thing": "crystal" },
         { "together": [
           { "sound": "thud" },
           { "sound": "splash" },
-          { "move": "flash", "at": [-23.2, 1.4, -1.6], "seconds": 0.5 },
-          { "move": "burst", "at": [-23.2, 1.2, -1.6], "color": "#fff1cc", "count": 140, "speed": 6, "seconds": 1 },
-          { "move": "burst", "at": [-23.2, 1.2, -1.6], "color": "#8fd8e8", "count": 80, "speed": 5, "seconds": 1 },
-          { "move": "throw", "thing": "crystal", "arc": 1, "turns": 2, "seconds": 1 }
+          { "move": "cover", "with": "cracks", "amount": 0.6, "seconds": 0.1 },
+          { "move": "cover", "with": "dark", "seconds": 0.2 }
         ] },
+        { "move": "hide", "thing": "chandelier" },
+        { "move": "tumble", "turns": 0, "facing": 35, "seconds": 0.2 },
+        { "together": [
+          { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.4 },
+          { "move": "shower", "color": "#8fd8e8", "count": 160, "radius": 1.2, "height": 2.4, "speed": 4, "size": 0.07, "seconds": 1.4 },
+          { "move": "shower", "color": "#ffc532", "count": 60, "radius": 1.2, "height": 2.4, "speed": 4, "size": 0.09, "seconds": 1.4 }
+        ] },
+        { "pause": 0.4 },
+        { "move": "appear", "thing": "crystal" },
+        { "move": "throw", "thing": "crystal", "arc": 0, "turns": 1, "seconds": 0.8 },
         { "sound": "crack" },
-        { "move": "cover", "with": "cracks", "seconds": 0.15 },
+        { "together": [
+          { "move": "cover", "with": "cracks", "seconds": 0.15 },
+          { "move": "cover", "with": "blood", "amount": 0.6, "seconds": 0.4 }
+        ] },
         { "pause": 0.6 },
-        { "move": "cover", "with": "blood", "amount": 0.6, "seconds": 0.4 },
         { "move": "cover", "with": "dark", "seconds": 0.5 }
       ],
       "result": "failure",
