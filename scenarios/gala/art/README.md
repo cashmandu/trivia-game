@@ -328,9 +328,9 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `desk` | 480 x 270 pixels | the room, the desk and the three monitors | `art` of `desk` |
 | `monitor-target` | 64 x 96 pixels | security camera picture | `art` of a monitor |
 | `monitor-map` | 64 x 96 pixels | map of the harbour | `art` of a monitor |
-| `phone` | 72 x 54 pixels | red phone | desk look `resting` |
-| `phone-ringing` | 144 x 54 pixels | the handset hopping, 2 frames | desk look `ringing` |
-| `phone-off` | 72 x 54 pixels | without its handset | desk look `answered` |
+| `phone` | 96 x 72 pixels | red phone | desk look `resting` |
+| `phone-ringing` | 192 x 72 pixels | the handset hopping, 2 frames | desk look `ringing` |
+| `phone-off` | 96 x 72 pixels | without its handset | desk look `answered` |
 | `letter` | 49 x 35 pixels | sealed envelope | desk look `sealed` |
 | `letter-read` | 48 x 35 pixels | the card lying there | desk look `read` |
 | `card` | 240 x 176 pixels | the card held up | desk look `open` |

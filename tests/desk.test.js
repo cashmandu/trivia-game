@@ -67,6 +67,6 @@ test('everything on the desk stays on the screen and beside the question', () =>
     assert.ok(left.x >= outline && right.x + right.width <= SCREEN.width - outline, kind);
     assert.ok(left.x + left.width + outline <= panel.x - outline, kind);
     assert.ok(right.x - outline >= panel.x + panel.width + outline, kind);
-    assert.equal(left.y + left.height, right.y + right.height);
+    assert.ok(left.y + left.height + outline <= SCREEN.height, kind);
   }
 });

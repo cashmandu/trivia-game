@@ -11,15 +11,17 @@ import { questionTypes, typeOf } from './question-types/index.js';
 import { drawRestartChoices } from './restart.js';
 
 const DESK_TOP = 210;
-const SLOTS = { left: { middle: 40, bottom: 258 }, right: { middle: 440, bottom: 258 } }; // where items stand
+const SLOTS = { left: 40, right: 440 }; // the middle of the item on each side
+const EDGE = 2; // room at the sides of the screen for the outline of a wide item
 const SIDE_MONITORS = { left: { x: 6, y: 44 }, right: { x: 410, y: 44 } };
 export const SIDE_SIZE = { width: 64, height: 96 };
 export const LARGEST_PAGE = { width: 300, height: 176 }; // something held up to read
 
 export function itemArea(item) {
-  const { middle, bottom } = SLOTS[item.def.side];
-  const { width, height } = itemKinds[item.def.kind].size;
-  return { x: middle - width / 2, y: bottom - height, width, height };
+  const { size, bottom = 258 } = itemKinds[item.def.kind];
+  const { width, height } = size;
+  const x = Math.min(Math.max(SLOTS[item.def.side] - width / 2, EDGE), SCREEN.width - EDGE - width);
+  return { x, y: bottom - height, width, height };
 }
 
 export function drawScreen(surface, game) {
@@ -123,7 +125,7 @@ function drawBadge(surface, scenario, art, { colors, time }) {
 
 function drawSubtitle(surface, { speaker, line }, scenario, { colors }) {
   const person = scenario.people[speaker];
-  const rows = wrapText(line, 290);
+  const rows = wrapText(line, 266);
   const width = Math.max(textWidth(person.name), ...rows.map(textWidth)) + 14;
   const height = rows.length * LINE_HEIGHT + 17;
   const x = Math.round((SCREEN.width - width) / 2);
