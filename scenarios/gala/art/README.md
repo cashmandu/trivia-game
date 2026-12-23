@@ -154,6 +154,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | --- | --- | --- | --- |
 | `door` | 1.09 x 2.60 | door | `art` |
 | `door-frame` | 1.36 x 2.76 | its frame | `art` |
+| `double-door` | 2.93 x 3.30 | stand-in for the ornate door at the end of the hallway, made of `door` and `door-frame` | `front` of a box |
 | `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
 | `marble-head` | 0.89 x 1.40 | marble head | `art` |
 | `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |
@@ -230,6 +231,8 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `cloakroom-ticket` | 0.15 x 0.10 | blank ticket | `art` |
 | `rope` | 0.92 x 1.00 | velvet rope | `art` |
 | `rope-low` | 0.91 x 1.00 | pulled low | `art`, on a thing that appears in place of the first |
+| `rope-post` | 0.32 x 0.99 | one brass post of the rope barrier in the hallway | `art` |
+| `rope-swag` | 1.05 x 0.43 | the velvet rope between two of them, 0.44 m up | `art` |
 | `shipping-crate` | 1.28 x 2.20 | shipping crate | `art` |
 | `shipping-crate-inside` | 320 x 180 pixels | from inside, fills the feed | a thing that is brought up with `hold` |
 
