@@ -7,13 +7,17 @@ import { questionTypes, typeOf } from '../interface/question-types/index.js';
 const SECONDS_OF_BLACK = 1.2;
 
 export class Player {
-  /** onAnswer(question, answer) is optional, for tools that want to listen. */
-  constructor({ scenario, stage, desk, sound, onAnswer = () => {} }) {
+  /**
+   * Optional, for tools that want to listen: onAnswer(question, answer), and
+   * onMove({ beat, seconds, usual }) as each move starts.
+   */
+  constructor({ scenario, stage, desk, sound, onAnswer = () => {}, onMove = () => {} }) {
     this.scenario = scenario;
     this.stage = stage;
     this.desk = desk;
     this.sound = sound;
     this.onAnswer = onAnswer;
+    this.onMove = onMove;
     this.start();
   }
 
@@ -50,7 +54,7 @@ export class Player {
   }
 
   get world() {
-    return { stage: this.stage, desk: this.desk, sound: this.sound, show: this.show };
+    return { stage: this.stage, desk: this.desk, sound: this.sound, show: this.show, onMove: this.onMove };
   }
 
   goTo(sceneId) {

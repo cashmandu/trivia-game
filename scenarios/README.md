@@ -84,16 +84,16 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so a bigger turn finishes once they stop |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
-| `slide` | A thing or character glides to a place |
+| `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 |
-| `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed |
+| `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `open`, `shut` | Doors and lids |
 | `burst` | Rubble, splinters, sparks or gore |
@@ -102,9 +102,9 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
 | `appear`, `hide` | A thing is suddenly there, or gone |
 
-A `walk` is silent on its own. For heels, play `shared/sounds/heels-<n>-steps.mp3` `together` with it. There are cuts of 2, 5, 6, 7, 10, 12 and 16 steps, at about two steps a second, so pick one that ends as the walk does, and pick again if you change its `seconds`. For a longer walk, play one cut after another with a `pause` between.
+A `walk` is silent on its own. For heels, play `shared/sounds/heels-<n>-steps.mp3` `together` with it. There are cuts of 2, 5, 6, 7, 10, 12 and 16 steps, at about two steps a second, so pick one that ends as the walk does, and pick again if you change the walk. For a longer walk, play one cut after another with a `pause` between.
 
-Most moves take `seconds`. Each file in `moves/` lists its settings.
+Most moves take `seconds`. For `walk`, `look` and a `slide` by a person, leave it out: everyone then moves at the same pace, and `"hurry": true` doubles it. The rules for smooth movement are in [moves/README.md](../moves/README.md). Each file in `moves/` lists its settings.
 
 To see most of them in action, run `npm start` and open `http://localhost:8080/tools/preview.html?scenario=_moves`.
 

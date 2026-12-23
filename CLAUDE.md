@@ -38,6 +38,15 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 - Draw art at about the size it appears when closest to the camera.
 - Never show the face or body of the person on the feed, reflections included. Hands are fine.
 
+## Movement rules
+
+`moves/README.md` has them all, with the numbers. `npm run check` finds most mistakes.
+
+- Everything gets going and stops gently. Only impacts are sudden: `fall`, `throw`, `charge`, `topple`, `shut` and `tumble`.
+- People have two speeds, usual and `"hurry": true`. Leave out `seconds` for `walk`, `look` and `slide`, and the game works it out.
+- Use one `walk` or `slide` with `via` for a route with corners, not several in a row.
+- Never turn the view with two moves at once.
+
 ## Story rules
 
 - Every wrong answer has its own disaster, caused by that answer. Running out of time has its own too.
