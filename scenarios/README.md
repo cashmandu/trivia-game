@@ -17,7 +17,8 @@ A scenario is a folder with three files. `_template` is a small working example 
 | `onFeed` | Whose view is on the main monitor |
 | `people` | Everyone who speaks: `name`, `color`, and an optional 26 x 26 `portrait` |
 | `desk.colors` | Any colours to change from `interface/theme.js` |
-| `desk.monitors` | `left` and `right`, each with a `title` and `lines` |
+| `desk.art` | A picture of the whole desk. See [Pictures on the desk](#pictures-on-the-desk) |
+| `desk.monitors` | `left` and `right`, each with a `title`, and `lines`, `art` or both |
 | `desk.items` | Things on the desk, each on one `side`. The kinds are `phone` and `letter`. Letters can share a side: each one delivered takes the place of the last |
 | `start` | The first scene |
 | `scenes` | Every scene, by name |
@@ -114,6 +115,7 @@ Each room can have:
 - **`sky`, `ambient`, `lights`**: the background colour, the light that is everywhere, and lamps with `at`, `color` and `reach`.
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall.
+- A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`things`**: everything else, props and people alike.
@@ -163,6 +165,40 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
-**Light and shadow** are added by the game: a dark shape on the floor under every person and prop, and a thin line of light on the side facing the nearest lamp. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
+### Pictures on walls and floors
+
+```json
+"walls": [{ "from": [-4, 0], "to": [-4, 16], "height": 5, "color": "#aa9885", "art": "art/stone.png", "repeat": [4, 5] }],
+"floors": [{ "area": [-4, 0, 4, 16], "color": "#eae1c6", "art": "art/tiles.png", "repeat": [2, 2] }]
+```
+
+- Draw them flat and straight on, at about 83 pixels to a metre, the same as people. The wall above is 4 m wide and 5 m high, so its picture is 333 x 417.
+- A repeating picture must join up with itself. Rows of copies start at the bottom of a wall, so a skirting board lands on the floor.
+- The left of a wall's picture is at `from`. From behind, it is mirrored. For a different picture on each side, put two walls 2 cm apart.
+- The top of a floor's picture is north. Copies start in the north-west corner.
+- See-through pixels are holes, for arches and fences. `doorways` are cut out of the picture.
+- `frames` and `framesPerSecond` work here too, for water.
+- Doors, lamps, windows and curtains are better as `panel` things in front of the wall. A skyline is a wall far away with `glow`.
+- The `color` is used until the picture exists.
+
+### Pictures on the desk
+
+These are copied pixel for pixel, so sizes are exact. `npm run check` tells you when one is wrong.
+
+| Setting | Picture | Pixels |
+| --- | --- | --- |
+| `desk.art` | The room, the desk and the monitor frames, with nothing on them | 480 x 270 |
+| `art` of a monitor in `desk.monitors` | What is on that side monitor. The title goes over the top 11 rows | 64 x 96 |
+| `looks` of a `phone` | `resting`, `ringing`, `answered` | Up to 52 x 36 |
+| `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
+| `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
+
+In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the two items stand at 14, 222 and 414, 222.
+
+An item without a picture for what it is doing shows its first one, and the drawn one if it has none.
+
+### Light and shadow
+
+The game adds light and shadow: a dark shape on the floor under every person and prop, and a thin line of light on the side facing the nearest lamp. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
 
 Anything not drawn stays see-through. There are no half-clear pixels.

@@ -2,6 +2,7 @@
 
 export default {
   firstState: 'resting',
+  looks: ['resting', 'ringing', 'answered'],
   size: { width: 52, height: 36 },
   events: ['answered'],
   commands: {
@@ -28,8 +29,7 @@ export default {
   },
 
   draw(surface, phone, { x, y }, { colors, time }) {
-    const ringing = phone.state === 'ringing';
-    const wobble = ringing ? Math.round(Math.sin(time * 40)) : 0;
+    const wobble = phone.state === 'ringing' ? Math.round(Math.sin(time * 40)) : 0;
     surface.rect(x + 4, y + 14, 44, 20, colors.ink);
     surface.rect(x + 6, y + 15, 40, 17, colors.phone ?? '#8a081c');
     surface.rect(x + 17, y + 17, 18, 13, colors.ink);
@@ -40,7 +40,11 @@ export default {
       surface.rect(x + 2 + wobble, y + 11, 10, 4, '#b3122a');
       surface.rect(x + 40 + wobble, y + 11, 10, 4, '#b3122a');
     }
-    if (ringing && Math.floor(time * 4) % 2 === 0) {
+  },
+
+  /** Lines of sound while it rings, over its picture as well. */
+  drawCue(surface, phone, { x, y }, { colors, time }) {
+    if (phone.state === 'ringing' && Math.floor(time * 4) % 2 === 0) {
       surface.line(x + 8, y + 1, x + 5, y - 3, colors.amber);
       surface.line(x + 26, y, x + 26, y - 5, colors.amber);
       surface.line(x + 44, y + 1, x + 47, y - 3, colors.amber);

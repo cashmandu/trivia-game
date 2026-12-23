@@ -2,6 +2,7 @@
 // panels on top. Reads the game's state and never changes it.
 
 import { FEED, SCREEN } from '../engine/config.js';
+import { lookOf } from '../engine/looks.js';
 import { mix } from '../engine/surface.js';
 import { LINE_HEIGHT, textWidth, wrapText } from '../engine/font.js';
 import { itemKinds } from './desk-items/index.js';
@@ -12,7 +13,8 @@ import { drawRestartChoices } from './restart.js';
 const DESK_TOP = 210;
 const SLOTS = { left: { x: 14, y: 222 }, right: { x: 414, y: 222 } };
 const SIDE_MONITORS = { left: { x: 6, y: 44 }, right: { x: 410, y: 44 } };
-const SIDE_SIZE = { width: 64, height: 96 };
+export const SIDE_SIZE = { width: 64, height: 96 };
+export const LARGEST_PAGE = { width: 300, height: 176 }; // something held up to read
 
 export function itemArea(item) {
   return { ...SLOTS[item.def.side], ...itemKinds[item.def.kind].size };
@@ -27,46 +29,76 @@ export function drawScreen(surface, game) {
   if (player.phase === 'ending') return drawEnding(surface, player.ending, context);
   if (player.show.card) return drawCard(surface, player.show.card, context);
 
-  drawRoom(surface, scenario, context);
+  drawRoom(surface, scenario, art, context);
   surface.copy(game.feed(), FEED.x, FEED.y);
   drawBadge(surface, scenario, art, context);
   for (const item of desk.items) {
     if (!desk.isOut(item)) continue;
     const area = itemArea(item);
-    itemKinds[item.def.kind].draw(surface, item, area, context);
+    const kind = itemKinds[item.def.kind];
+    const picture = itemPicture(item, item.state, game) ?? itemPicture(item, kind.firstState, game);
+    if (picture) standOn(surface, picture, area);
+    else kind.draw(surface, item, area, context);
+    kind.drawCue(surface, item, area, context);
     if (desk.canUse(item) && inside(pointer, area)) {
       surface.frame(area.x - 2, area.y - 2, area.width + 4, area.height + 4, colors.accent);
     }
   }
   if (desk.reading) {
-    itemKinds[desk.reading.def.kind].drawOpen(surface, desk.reading, art.get(desk.reading.def.art), context);
+    const { reading } = desk;
+    const pictures = { art: art.get(reading.def.art)?.frame(time), page: itemPicture(reading, 'open', game) };
+    itemKinds[reading.def.kind].drawOpen(surface, reading, pictures, context);
   }
   if (player.question) drawQuestion(surface, player, context);
   else if (player.show.subtitle) drawSubtitle(surface, player.show.subtitle, scenario, context);
 }
 
-function drawRoom(surface, scenario, { colors }) {
+/** What an item looks like in some state, if it has a picture for it. */
+function itemPicture({ def }, state, { art, time }) {
+  const look = def.looks?.[state];
+  return look && art.get(lookOf(look).art)?.frame(time);
+}
+
+/** In the middle of its place on the desk, resting on the bottom edge. */
+function standOn(surface, picture, { x, y, width, height }) {
+  surface.copy(picture, x + Math.round((width - picture.width) / 2), y + height - picture.height);
+}
+
+/** The wall, desk and monitors, then what is on the side monitors. */
+function drawRoom(surface, scenario, art, { colors, time }) {
+  const backdrop = art.get(scenario.desk?.art)?.frame(time);
+  if (backdrop) surface.copy(backdrop, 0, 0);
+  else drawPlainRoom(surface, colors);
+  const { width, height } = SIDE_SIZE;
+  for (const [side, { x, y }] of Object.entries(SIDE_MONITORS)) {
+    surface.rect(x, y, width, height, colors.panel);
+    const monitor = scenario.desk?.monitors?.[side];
+    if (!monitor) continue;
+    const picture = art.get(monitor.art)?.frame(time);
+    if (picture) surface.copy(picture, x, y);
+    surface.rect(x, y, width, 11, colors.panelLight);
+    surface.text(monitor.title, x + 3, y + 2, colors.accent);
+    let row = y + 16;
+    for (const line of (monitor.lines ?? []).flatMap((text) => wrapText(text, width - 6))) {
+      if (picture) surface.rect(x + 1, row - 2, textWidth(line) + 4, LINE_HEIGHT, colors.ink);
+      surface.text(line, x + 3, row, colors.paper);
+      row += LINE_HEIGHT;
+    }
+  }
+}
+
+function drawPlainRoom(surface, colors) {
   surface.rect(0, 0, SCREEN.width, DESK_TOP, colors.wall);
   surface.rect(0, DESK_TOP, SCREEN.width, 2, colors.deskEdge);
   surface.rect(0, DESK_TOP + 2, SCREEN.width, SCREEN.height, colors.desk);
   const bezel = 5;
   surface.rect(FEED.x - bezel - 1, FEED.y - bezel - 1, FEED.width + bezel * 2 + 2, FEED.height + bezel * 2 + 2, colors.ink);
   surface.rect(FEED.x - bezel, FEED.y - bezel, FEED.width + bezel * 2, FEED.height + bezel * 2, colors.metal);
-  for (const [side, { x, y }] of Object.entries(SIDE_MONITORS)) {
-    const { width, height } = SIDE_SIZE;
+  const { width, height } = SIDE_SIZE;
+  for (const { x, y } of Object.values(SIDE_MONITORS)) {
     surface.rect(x - 4, y - 4, width + 8, height + 8, colors.ink);
     surface.rect(x - 3, y - 3, width + 6, height + 6, colors.metal);
-    surface.rect(x, y, width, height, colors.panel);
     surface.rect(x + width / 2 - 5, y + height + 4, 10, DESK_TOP - y - height - 4, colors.ink);
-    const monitor = scenario.desk?.monitors?.[side];
-    if (!monitor) continue;
-    surface.rect(x, y, width, 11, colors.panelLight);
-    surface.text(monitor.title, x + 3, y + 2, colors.accent);
-    let row = y + 16;
-    for (const line of monitor.lines.flatMap((text) => wrapText(text, width - 6))) {
-      surface.text(line, x + 3, row, colors.paper);
-      row += LINE_HEIGHT;
-    }
   }
 }
 

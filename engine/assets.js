@@ -7,14 +7,25 @@ import { lookOf } from './looks.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
 
+/** A room's floors, ceilings and walls. */
+export const surfacesOf = ({ floors = [], ceilings = [], walls = [] }) => [...floors, ...ceilings, ...walls];
+
 /** Every art path a scenario mentions, without repeats. */
 export function artPaths(scenario, rooms) {
+  const { desk = {} } = scenario;
   const things = Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}));
+  const items = Object.values(desk.items ?? {});
+  const withArt = [
+    ...things,
+    ...Object.values(rooms).flatMap(surfacesOf),
+    ...items,
+    ...[...things, ...items].flatMap((one) => Object.values(one.looks ?? {}).map(lookOf)),
+    desk,
+    ...Object.values(desk.monitors ?? {}),
+  ];
   const paths = [
-    ...things.map((thing) => ({ path: thing.art, frames: thing.frames, framesPerSecond: thing.framesPerSecond })),
-    ...things.flatMap((thing) => Object.values(thing.looks ?? {}).map(lookOf)).map(({ art, ...rest }) => ({ path: art, ...rest })),
+    ...withArt.map(({ art, frames, framesPerSecond }) => ({ path: art, frames, framesPerSecond })),
     ...Object.values(scenario.people).map((person) => ({ path: person.portrait })),
-    ...Object.values(scenario.desk?.items ?? {}).map((item) => ({ path: item.art })),
   ].filter(({ path }) => path);
   return [...new Map(paths.map((entry) => [entry.path, entry])).values()];
 }

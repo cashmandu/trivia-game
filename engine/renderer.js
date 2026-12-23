@@ -7,6 +7,7 @@ import { toView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
 import { artFor } from './looks.js';
 import { shrunk } from './shrink.js';
+import { covering } from './covering.js';
 import { inShadow, rimOf, shadowOf } from './shading.js';
 
 const LIGHT_STEP = 1.22; // each band of light is this many times brighter than the last
@@ -39,9 +40,10 @@ export class Renderer {
     this.owner.fill(0);
     this.drawing = 0;
 
-    for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0, true);
-    for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height);
-    for (const wall of room.walls ?? []) this.wall(wall);
+    const pictureOn = (part) => art.get(part.art)?.frame(stage.time);
+    for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0, pictureOn(floor), true);
+    for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
+    for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall));
     const visible = [...stage.things.values()].filter((thing) => thing.visible);
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
@@ -74,30 +76,46 @@ export class Renderer {
     surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
   }
 
-  flat({ area: [x1, z1, x2, z2], color: base, tiles, glow }, height, ground = false) {
-    const corners = [[x1, z1], [x2, z1], [x2, z2], [x1, z2]].map(([x, z]) => ({ at: [x, height, z], u: x, v: z }));
-    this.shape(corners, tiles ? tiled(base, tiles) : solid(base), glow, ground);
+  flat({ area: [x1, z1, x2, z2], color: base, tiles, repeat, glow }, height, image, ground = false) {
+    const corners = [[x1, z1], [x2, z1], [x2, z2], [x1, z2]];
+    if (image) {
+      // Seen from above with north up, starting in the north-west corner.
+      const { focal, eye } = this.view;
+      const paint = covering(image, { covers: [x2 - x1, z2 - z1], repeat, away: Math.abs(eye[1] - height), focal });
+      return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground);
+    }
+    const paint = tiles ? tiled(base, tiles) : solid(base);
+    this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground);
   }
 
-  wall({ from, to, height, base = 0, color: main, trim, doorways = [], glow }) {
+  wall({ from, to, height, base = 0, color: main, trim, doorways = [], repeat, glow }, image) {
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    const paint = trim ? skirted(main, trim, base) : solid(main);
-    const piece = (start, end, bottom, top) => {
-      if (end <= start || top <= bottom) return;
+    const top = base + height;
+    let paint = trim ? skirted(main, trim, base) : solid(main);
+    if (image) {
+      const { focal, eye } = this.view;
+      const away = Math.abs((to[0] - from[0]) * (eye[2] - from[1]) - (to[1] - from[1]) * (eye[0] - from[0])) / length;
+      // Rows of copies sit on the floor, so a skirting board lands at the bottom.
+      const start = repeat ? Math.ceil(height / repeat[1] - 0.001) * repeat[1] - height : 0;
+      const cover = covering(image, { covers: [length, height + start], repeat, away, focal });
+      paint = (along, y, forward) => cover(along, top - y + start, forward);
+    }
+    const piece = (start, end, bottom, upTo) => {
+      if (end <= start || upTo <= bottom) return;
       const corner = (along, y) => ({
         at: [from[0] + ((to[0] - from[0]) * along) / length, y, from[1] + ((to[1] - from[1]) * along) / length],
         u: along,
         v: y,
       });
-      this.shape([corner(start, bottom), corner(end, bottom), corner(end, top), corner(start, top)], paint, glow);
+      this.shape([corner(start, bottom), corner(end, bottom), corner(end, upTo), corner(start, upTo)], paint, glow);
     };
     let done = 0;
     for (const gap of [...doorways].sort((a, b) => a.along - b.along)) {
-      piece(done, gap.along - gap.width / 2, base, base + height);
-      piece(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height, base + height);
+      piece(done, gap.along - gap.width / 2, base, top);
+      piece(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height, top);
       done = gap.along + gap.width / 2;
     }
-    piece(done, length, base, base + height);
+    piece(done, length, base, top);
   }
 
   thing(thing, { picture: art, mirrored }, stage) {
@@ -123,7 +141,7 @@ export class Renderer {
     face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, 0, d, 1, 0], [-w, 0, d, 0, 0]], 0.6);
   }
 
-  /** Fill a flat shape. paint(u, v) returns a colour, or CLEAR for a hole. */
+  /** Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR for a hole. */
   shape(corners, paint, glow = false, ground = false) {
     const { view, surface, depth } = this;
     const points = clipNear(
@@ -155,7 +173,7 @@ export class Renderer {
           const d = wa * a.d + wb * b.d + wc * c.d;
           const index = y * surface.width + x;
           if (d <= depth[index]) continue;
-          const value = paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d);
+          const value = paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d, 1 / d);
           if (value === CLEAR) continue;
           depth[index] = d;
           surface.pixels[index] = value;

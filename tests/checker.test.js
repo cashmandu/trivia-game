@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { rmSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { checkScenario } from '../tools/check-scenario.js';
 import { readScenario, scenarioNames } from '../tools/scenario-files.js';
 
@@ -38,9 +40,28 @@ const mistakes = {
   ],
   'a missing punchline': [({ scenes }) => delete scenes.gate.explanation, /needs an "explanation"/],
   'a letter the font cannot draw': [({ scenes }) => (scenes.shield.beats[0].line = 'Catch ☃'), /no "☃"/],
+  'a repeat without two sizes': [(_, rooms) => Object.assign(rooms.gatehouse.floors[0], { art: 'art/x.png', repeat: 2 }), /"repeat" to be/],
+  'a desk look that does not exist': [
+    ({ desk }) => (Object.values(desk.items)[0].looks = { exploded: 'art/x.png' }),
+    /unknown look "exploded"/,
+  ],
+  'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],
 };
 
 for (const [name, [change, expected]] of Object.entries(mistakes)) {
   test(`the checker catches ${name}`, async () => assert.match(await errorsAfter(change), expected));
 }
+
+test('the checker catches a desk picture of the wrong size', async () => {
+  const file = fileURLToPath(new URL('../scenarios/_template/wrong-size.png', import.meta.url));
+  const header = Buffer.alloc(24);
+  header.writeUInt32BE(100, 16);
+  header.writeUInt32BE(50, 20);
+  writeFileSync(file, header);
+  try {
+    assert.match(await errorsAfter(({ desk }) => (desk.art = 'wrong-size.png')), /100 x 50 pixels a frame; it must be 480 x 270/);
+  } finally {
+    rmSync(file);
+  }
+});
