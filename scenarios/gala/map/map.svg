@@ -623,6 +623,20 @@
 <text x="1364" y="881.1" font-size="15" fill="#fff" text-anchor="middle">Built</text>
 </g>
 <g>
+<rect x="1455.7" y="509.7" width="19" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1455.7" y="342.5" width="19" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1649.3" y="509.7" width="19" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1649.3" y="342.5" width="19" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1321.2" y="509.7" width="9.5" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1321.2" y="342.5" width="9.5" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1793.2" y="509.7" width="9.5" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1793.2" y="342.5" width="9.5" height="19" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1455.7" y="728.4" width="19" height="9.5" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1455.7" y="225.6" width="19" height="9.5" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1649.3" y="728.4" width="19" height="9.5" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+<rect x="1649.3" y="225.6" width="19" height="9.5" fill="#9c9995" stroke="#1b2b45" stroke-width="2"/>
+</g>
+<g>
 <rect x="1599.4" y="629.2" width="171.6" height="59.4" fill="#eae1c6" rx="6"/>
 <text x="1685.2" y="655.6" font-size="22" fill="#1a1512" text-anchor="middle" font-weight="600">Museum hall</text>
 <text x="1685.2" y="674.3" font-size="15" fill="#1a1512" text-anchor="middle">22 by 24 metres, 8 high</text>
