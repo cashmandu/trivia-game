@@ -8,11 +8,13 @@ The winning answers are C, B, D, A, C.
 
 ## Briefing
 
-*Fade in silent text. Barcelona, 23:47. The Curator is selling a weapons shipment at a museum gala. You’re the CIA director. Guide Carter to the buyer. Bring her home.*
+*Fade in silent text. Barcelona. The Curator is selling weapons. You run the CIA. Guide Carter to the buyer. Bring her home.*
 
 ## Arrival
 
 *Carter leaves the black SUV, passes the concierge and enters the gallery. The desk phone starts ringing 4.5 seconds into the six-second arrival. Accept an early pickup without cutting the walk short.*
+
+**Carter** (to the concierge, on the way in): Hi! Oh my God, love the jacket.
 
 *Wait: phone answered.*
 
@@ -24,30 +26,33 @@ The winning answers are C, B, D, A, C.
 
 ## Question 1: the four doors
 
-**Carter:** Which room do I take?
+**Carter:** Okay, so many doors. Which room do I take, babe?
 
 ### Who painted the melting clocks?
 
 No timer. The room freezes.
 
 - **A. Pablo Picasso**. Director: "Picasso. First door."
-  - Carter: "I think it’s interactive."
+  - Carter: "Oh my God, both his eyes are on me."
+  - The head wobbles. Carter: "Aw, he’s falling for me."
   - A marble cubist head topples off its pedestal and crushes Carter.
 - **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
-  - Carter: "It’s still spinning."
+  - Carter: "Oh my God, you got me flowers?"
+  - It spins faster. Carter: "Loves me. Loves me not. Loves…"
   - A spinning brass sunflower breaks loose and hurtles straight at Carter.
 - **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
 - **D. Claude Monet**. Director: "Monet. Last door."
-  - Carter: "The lilies are real."
+  - Carter: "Aw, the lilies are real. Unlike my lashes."
   - The footbridge collapses and a lily pad covers the submerged camera.
+  - Carter, under water: "Not my blowout!"
 
-**Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. We gave you all the time in the world.
+**Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
 
 ## Question 2: the salon
 
 *Walk to the third door and enter the conservation salon. The dealer stands beside a study of the Mona Lisa. Keep the backing hidden.*
 
-**Carter:** He’s checking the door for fingerprints. His own, I think.
+**Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
 
 *The dealer raises his brass loupe.*
 
@@ -60,29 +65,39 @@ No timer. The room freezes.
 - **A. Canvas**. Director: "Canvas."
   - Dealer: "Allow me to demonstrate."
   - Two rollers wind a sheet of primed canvas around Carter until the view goes dark.
+  - Carter, being wrapped: "Okay, this is, like, super slimming."
+  - Carter, hung over the fireplace: "Do I at least look expensive?"
 - **B. Wood** (correct). Director: "Wood. Poplar."
 - **C. Linen paper**. Director: "Linen paper."
   - Dealer: "Mind your sleeves."
+  - Carter, reaching in: "Ooh, what’s this do?"
   - The paper press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
+  - Carter: "I just got my nails done!"
 - **D. Copper**. Director: "Copper."
   - Dealer: "That rings a bell."
+  - Carter, looking up: "Ooh, giant hat."
   - A copper bell drops over Carter and its clapper swings into the lens.
+  - Carter, in the dark: "Can somebody get that?"
 
-**Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. A promising eight seconds in the restoration business.
+**Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. Carter’s restoration career lasted eight seconds. Her longest yet.
 
 ## Question 3: the auction
 
-**Carter:** Poplar. You’ve got yours too close to the lamp.
+**Carter:** Poplar, obviously. And yours is, like, way too close to the lamp.
 
 *The dealer moves the lamp, lowers the loupe and parts the red curtain.*
 
 **Dealer:** You’re hired.
 
+**Carter:** Oh my God, do I get dental?
+
 *Enter the auction. Show the Director a catalogue entry with XLIV circled and the note LET HIM LOSE. In front of Carter, the buyer wears a white jacket and red carnation and holds a brass case.*
+
+**Carter** (to the bidders): Hi. Hi. Loving the tux. Hi.
 
 **Auctioneer:** Write the lot number on your paddle. Bids close at the bell.
 
-**Carter:** Which lot do I bid on?
+**Carter:** Ooh, I get a paddle. Which lot do I bid on?
 
 ### Which lot is XLIV?
 
@@ -91,33 +106,44 @@ Timer: 10 seconds. While waiting: The auctioneer taps the lectern and raises an 
 - **A. Lot 46**. Director: "Forty-six."
   - The stage curtain opens on a grand piano hoisted high above the boards. The auctioneer summons Carter up.
   - Auctioneer: "Do come up."
+  - Carter, on the way: "Oh my God, did I win?"
   - Carter climbs the steps and stops under it.
   - Auctioneer: "Delivery included."
+  - Carter, looking up: "Aw, I don’t even play."
   - The hoist snaps and the piano lands on Carter, showering the lens with ivory keys.
 - **B. Lot 54**. Director: "Fifty-four."
   - Auctioneer: "Think quick."
   - He throws a block of C4 across the hall. Carter catches it, and it is ticking.
+  - Carter: "Quick? I can, like, barely think slow."
   - Carter: "Oh Fuuuuuuu"
   - It explodes. The chandelier above her swings, but does not fall.
+  - Carter, on her back: "Is my eyeliner okay?"
 - **C. Lot 64**. Director: "Sixty-four."
   - Auctioneer: "He’s usually asleep."
   - An auction crate springs open and a crocodile lunges between the seats.
+  - Carter, as it comes: "Oh my God, cute bag!"
+  - Carter, in the dark: "Okay, not a bag."
 - **D. Lot 44** (correct). Director: "Forty-four. Raise it."
 - **Time runs out**
   - Auctioneer: "Going, going… gone."
   - The Curator’s signet covers the lens as the sale closes, followed by a shot in the dark.
+  - Carter, seeing the signet: "Ooh, nice ring. You single?"
 
-**Punchline:** XL is 40 and IV is 4. Lot 44 was the one we needed. Rome sends its regrets.
+**Punchline:** XL is 40 and IV is 4. Lot 44 was the one we needed. Carter would have said extra large. What’s your excuse?
 
 ## Question 4: the cloakroom
 
 **Auctioneer:** Sold to the lady in black.
 
-*The buyer bolts with the case. His dropped ticket leads to the cloakroom. The Director receives the buyer’s redacted file. OSLO is legible.*
+*The buyer bolts with the case.*
+
+**Carter:** Aw, he’s leaving? Was it something I said?
+
+*His dropped ticket leads to the cloakroom. The Director receives the buyer’s redacted file. OSLO is legible.*
 
 **Captain:** Four delegations. Which one do I follow?
 
-**Carter:** Director, give him the country.
+**Carter:** Director, be a doll and give him the country.
 
 ### Which country is Oslo in?
 
@@ -127,12 +153,15 @@ No timer. The room freezes.
 - **B. Sweden**. Director: "Sweden."
   - Buyer: "Let me get your luggage."
   - The captain follows the wrong delegation and the buyer swings his brass case into Carter.
+  - Carter, just before: "Aw, a gentleman."
 - **C. Finland**. Director: "Finland."
   - Curator: "Watch your step."
   - The Curator pulls a velvet rope taut and sends Carter tumbling down the stairs.
+  - Carter, on the way down: "Not in these heels!"
 - **D. Denmark**. Director: "Denmark."
   - Buyer: "Send this one by sea."
   - Carter follows the buyer to the pier and ends up sealed inside a shipping crate.
+  - Carter, in the crate: "Ooh, a cruise."
 
 **Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
 
@@ -144,11 +173,11 @@ No timer. The room freezes.
 
 *A valet key appears at the counter. The gold crescent on its fob matches the clasp.*
 
-**Carter:** I didn’t ask for my car.
+**Carter:** Um, I didn’t ask for my car. But, like, thank you?
 
 *Return to the same south curb and black SUV. A crimson collar catches the light in the mirror.*
 
-**Carter:** Same car. Different driver.
+**Carter:** Same car. Different driver. Ooh, cuter.
 
 **Valet:** ¡Señora! ¡No subas al coche!
 
@@ -159,15 +188,17 @@ Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm
 - **A. Get in the car**. Director: "Get in."
   - Curator: "I thought you’d never ask."
   - The SUV locks and the Curator appears in the mirror before a glove covers the camera.
+  - Carter: "Buckle up, handsome."
 - **B. Drive away now**. Director: "Drive away now."
-  - Carter: "Brakes would’ve been nice."
+  - Carter: "Okay, the brakes are, like, so over it."
   - The brakes fail and the SUV crashes through the port gate.
 - **C. Don’t get in** (correct). Director: "Don’t get in. Drop the keys."
 - **D. Start the engine**. Director: "Start the engine."
-  - Carter: "It’s already running."
+  - Carter: "It’s already running. So efficient."
   - Carter turns the key in the already-running SUV and an orange blast fills the windshield.
 - **Time runs out**
   - Valet: "¡Cuidado!"
+  - Carter: "Aw, you too!"
   - The SUV reverses toward Carter as headlights sweep across the curb.
 
 **Punchline:** The valet said “Don’t get in the car.” That first word was doing a lot of work.
@@ -178,7 +209,7 @@ Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm
 
 **Captain:** Buyer and Curator in custody. Port team has the shipment.
 
-**Carter:** Director? I owe you a drink.
+**Carter:** Director? I, like, totally owe you a drink.
 
 **Director:** Make it two. One for the man who called.
 
