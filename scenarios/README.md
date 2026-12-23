@@ -42,6 +42,10 @@ A letter can have `text` and `art` (up to 148 x 110 pixels). Until the art exist
 
 `room` and `spot` put the person somewhere at once. Leave both out to carry on from the scene before, exactly where things were.
 
+### Restarting after a wrong answer
+
+After a `failure` the player chooses to restart from the checkpoint or from the beginning. You do not set checkpoints. The game goes back to the last spoken line before the question they got wrong, with the room and the desk as they were then. So end the lead-up to a question with a line that works as a way back in.
+
 ### Beats
 
 | Beat | What it does |

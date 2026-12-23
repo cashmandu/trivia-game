@@ -25,6 +25,19 @@ export class Stage {
     this.roomName = null;
   }
 
+  /** A copy of how everything stands now, to go back to with restore(). */
+  snapshot() {
+    const { time, camera, lens, bits, flashes, things, room, roomName } = this;
+    // Copied in one go, so things being carried stay with their carrier.
+    return { ...structuredClone({ time, camera, lens, bits, flashes, things }), room, roomName };
+  }
+
+  restore(snapshot) {
+    const { room, roomName, ...state } = snapshot;
+    Object.assign(this, structuredClone(state), { room, roomName });
+    Object.setPrototypeOf(this.camera, Camera.prototype); // copying drops its methods
+  }
+
   enter(name) {
     const room = this.rooms[name];
     if (!room) throw new Error(`There is no room called "${name}"`);

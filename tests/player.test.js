@@ -72,7 +72,7 @@ test('an early phone pickup is remembered and the walk still finishes', () => {
 test('going again starts from the briefing with a clean room and desk', () => {
   const game = template();
   autoplay(game, ['A'], atEnding);
-  game.click({ x: 10, y: 10 });
+  game.key('2'); // restart from the beginning
   assert.equal(game.player.sceneId, 'briefing');
   assert.equal(game.stage.lens.blood, 0);
   assert.equal(game.desk.happened.size, 0);

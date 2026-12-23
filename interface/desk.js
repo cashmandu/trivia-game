@@ -16,6 +16,17 @@ export class Desk {
     this.reading = null; // the item held up in front of the player
   }
 
+  /** A copy of the state of everything on the desk, to go back to with restore(). */
+  snapshot() {
+    const { happened, items, reading } = this;
+    return structuredClone({ happened, items, reading });
+  }
+
+  restore(snapshot) {
+    Object.assign(this, structuredClone(snapshot));
+    for (const item of this.items) itemKinds[item.def.kind].resume?.(item, this);
+  }
+
   item(name) {
     const item = this.items.find((one) => one.name === name);
     if (!item) throw new Error(`There is nothing called "${name}" on the desk`);

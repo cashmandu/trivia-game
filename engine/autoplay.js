@@ -42,7 +42,8 @@ export function autoplay(game, answers, until, eachFrame = () => {}) {
   for (let time = 0; time < LONGEST_RUN; time += frame) {
     if (until(game)) return time;
     const { player, desk } = game;
-    if (player.question && player.question !== game.lastAsked) {
+    if (!player.question) game.lastAsked = null; // the same one can come round again
+    else if (player.question !== game.lastAsked) {
       game.lastAsked = player.question;
       const answer = left.shift();
       if (answer === undefined) throw new Error(`stopped at a question nobody answered in "${player.sceneId}"`);
