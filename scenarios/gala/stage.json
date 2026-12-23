@@ -635,7 +635,7 @@
         "foot of the steps": {"at": [-61.9, 16.25]},
         "top of the steps": {"at": [-63.3, 16.25]},
         "under the piano": {"at": [-64.7, 16.25]},
-        "by the side door": {"at": [-62, 10.4], "look": "dropped ticket"},
+        "by the side door": {"at": [-62, 10.4]},
         "the sale": {"at": [-63.5, 16.45], "floor": 1.9}
       },
       "things": {
@@ -841,6 +841,7 @@
       "floors": [
         {"area": [-40, 0, -28, 7.2], "color": "#eae1c6", "art": "art/marble-floor.png", "repeat": [1.44, 1.44]},
         {"area": [-63.2, 5, -40, 6.6], "color": "#6d4a34", "art": "art/parquet.png", "repeat": [1.92, 1.368]},
+        {"area": [-63.3, 6.6, -60.7, 8], "color": "#6d4a34", "art": "art/parquet.png", "repeat": [1.92, 1.368]},
         {"area": [-28, 3.2, -11, 7.2], "color": "#cdcfd2", "shine": 0.6},
         {"area": [-28, 0.05, -24, 1.05], "color": "#2a1a12"},
         {"area": [-46, -9, -28, 0], "color": "#3a4152", "art": "art/pavement.png", "repeat": [2.4, 2.4]},
@@ -852,6 +853,7 @@
         {"area": [-35.6, 0, -33.4, 3.35], "height": 4, "color": "#aa9885", "art": "art/plaster.png", "repeat": [8.02, 2.8]},
         {"area": [-35.6, 5.65, -33.4, 7.2], "height": 4, "color": "#aa9885", "art": "art/plaster.png", "repeat": [8.02, 2.8]},
         {"area": [-63.2, 5, -40, 6.6], "height": 3, "color": "#aa9885", "art": "art/plaster.png", "repeat": [8.02, 2.8]},
+        {"area": [-63.3, 6.6, -60.7, 8], "height": 3, "color": "#2a1a12"},
         {"area": [-28, 0.05, -24, 1.05], "height": 2.5, "color": "#2a1a12"}
       ],
       "walls": [
@@ -875,8 +877,11 @@
         {"from": [-28.34, 0.9], "to": [-28.34, 1.5], "height": 0.96, "color": "#4a2f20"},
         {"from": [-36.98, 0.9], "to": [-28.34, 0.9], "height": 0.96, "color": "#4a2f20"},
         {"from": [-36.98, 0.45], "to": [-24, 0.45], "height": 0.05, "base": 2.2, "color": "#bb7b44"},
-        {"from": [-63.2, 6.6], "to": [-40, 6.6], "height": 0.88, "color": "#6d2430", "art": "art/wainscot.png", "repeat": [2, 0.88]},
-        {"from": [-63.2, 6.6], "to": [-40, 6.6], "height": 2.12, "base": 0.88, "color": "#cdb28a", "art": "art/cream.png", "repeat": [1.98, 5.14]},
+        {"from": [-63.2, 6.6], "to": [-40, 6.6], "height": 0.88, "doorways": [{"along": 1.2, "width": 1.5, "height": 0.88}], "color": "#6d2430", "art": "art/wainscot.png", "repeat": [2, 0.88]},
+        {"from": [-63.2, 6.6], "to": [-40, 6.6], "height": 2.12, "base": 0.88, "doorways": [{"along": 1.2, "width": 1.5, "height": 1.72}], "color": "#cdb28a", "art": "art/cream.png", "repeat": [1.98, 5.14]},
+        {"from": [-63.3, 6.61], "to": [-60.7, 6.61], "height": 3, "color": "#2a1a12", "doorways": [{"along": 1.3, "width": 1.5, "height": 2.6}]},
+        {"from": [-63.3, 6.6], "to": [-63.3, 8], "height": 3, "color": "#2a1a12"},
+        {"from": [-60.7, 6.6], "to": [-60.7, 8], "height": 3, "color": "#2a1a12"},
         {"from": [-63.2, 5], "to": [-40, 5], "height": 0.88, "color": "#6d2430", "art": "art/wainscot.png", "repeat": [2, 0.88]},
         {"from": [-63.2, 5], "to": [-40, 5], "height": 2.12, "base": 0.88, "color": "#cdb28a", "art": "art/cream.png", "repeat": [1.98, 5.14]},
         {"from": [-63.2, 5], "to": [-63.2, 6.6], "height": 0.88, "color": "#6d2430", "art": "art/wainscot.png", "repeat": [2, 0.88]},
@@ -900,7 +905,7 @@
         {"from": [-24, 0.05], "to": [-24, 1.05], "height": 2.5, "color": "#14101a"}
       ],
       "spots": {
-        "in the corridor": {"at": [-43.2, 5.8], "look": [-36, 1.4, 5.8]},
+        "behind the side curtain": {"at": [-62, 7.3], "look": [-62, 1.6, 6.62]},
         "facing the counter": {"at": [-34, 6.7]},
         "at the doorway": {"at": [-30, 4.5]}
       },
@@ -913,6 +918,8 @@
         "coats spot 2": {"label": "Spot", "shape": "box", "size": [0.14, 0.2, 0.14], "at": [-30.8, 3.8, 2.6], "color": "#ffecd0", "glow": true, "light": {"aim": [-30.8, 1.5, 0.1], "spread": 80, "reach": 6.5, "strength": 0.9}},
         "delegations spot 1": {"label": "Spot", "shape": "box", "size": [0.14, 0.2, 0.14], "at": [-36, 3.8, 5.6], "color": "#ffecd0", "glow": true, "light": {"aim": [-36, 1, 2.1], "spread": 64, "reach": 7, "strength": 0.8}},
         "delegations spot 2": {"label": "Spot", "shape": "box", "size": [0.14, 0.2, 0.14], "at": [-32, 3.8, 5.6], "color": "#ffecd0", "glow": true, "light": {"aim": [-32, 1, 2.1], "spread": 64, "reach": 7, "strength": 0.8}},
+        "side passage light": {"label": "Wall light", "shape": "box", "size": [0.16, 0.42, 0.16], "at": [-60.8, 2, 7.3], "color": "#ffc880", "glow": true, "light": {"reach": 4, "strength": 0.9}, "sides": {"front": "art/wall-light.png", "back": "art/wall-light.png", "left": "art/wall-light.png", "right": "art/wall-light.png"}},
+        "side door curtain": {"label": "Curtain", "shape": "panel", "size": [1.6, 2.7], "at": [-62, 6.62], "facing": "north", "color": "#8a081c", "art": "art/curtain.png"},
         "corridor light 1": {"label": "Ceiling light", "shape": "box", "size": [1.2, 0.06, 0.6], "at": [-59, 2.93, 5.8], "color": "#ffecd0", "glow": true, "light": {"reach": 7, "strength": 0.8}},
         "corridor light 2": {"label": "Ceiling light", "shape": "box", "size": [1.2, 0.06, 0.6], "at": [-51, 2.93, 5.8], "color": "#ffecd0", "glow": true, "light": {"reach": 7, "strength": 0.8}},
         "corridor light 3": {"label": "Ceiling light", "shape": "box", "size": [1.2, 0.06, 0.6], "at": [-43.6, 2.93, 5.8], "color": "#ffecd0", "glow": true, "light": {"reach": 7, "strength": 0.8}},

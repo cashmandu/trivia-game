@@ -7,6 +7,8 @@ const AHEAD = 2; // metres; people look this far along their path, so they turn 
 const TURNING = 120; // degrees a second someone can comfortably turn
 const SIDEWAYS = 45; // degrees someone looks away from where they walk; the rest waits until they stop
 const LONGEST_STOP = 0.3; // most of a walk's time that can go on turning at the end
+const GLANCING = 75; // degrees a second at the fastest point of a turn that goes on after stopping
+const LATEST = 2; // how much faster than evenly a turn may be going when the walking stops
 const PIECES = 12; // straight pieces in a rounded corner
 
 export default {
@@ -36,8 +38,11 @@ export default {
     // Worked out where the walk ends, so nobody has to walk sideways to see it.
     const arriving = path.length > 0.01 ? path.heading(path.length) : from.yaw;
     const target = look && anglesFrom(camera, stops.at(-1), stage.place(look));
-    const left = target ? Math.max(0, apart(arriving, target.yaw) - SIDEWAYS) : 0;
-    const stopping = Math.min(LONGEST_STOP, left / TURNING / seconds);
+    const aside = target ? turnBetween(0, target.yaw - arriving, 1) : 0;
+    const left = Math.max(0, Math.abs(aside) - SIDEWAYS); // still to turn after stopping
+    const turning = Math.min(1, settling / path.length) * seconds; // spent walking and turning
+    const pace = Math.min(GLANCING, (LATEST * SIDEWAYS) / turning);
+    const stopping = left && path.length > 0.01 ? Math.min(LONGEST_STOP, (1.5 * left) / pace / seconds) : 0;
 
     return (t) => {
       const along = Math.min(1, t / (1 - stopping)) * path.length;
@@ -49,14 +54,30 @@ export default {
       if (!look) return;
       const seen = t < 1 ? camera.anglesTo(stage.place(look)) : target;
       const settled = settling ? Math.max(0, 1 - (path.length - along) / settling) : t;
-      const wanted = turnBetween(camera.yaw, seen.yaw, smooth(settled));
-      const stopped = stopping ? Math.max(0, (t - 1 + stopping) / stopping) : 0;
-      const most = between(SIDEWAYS, 180, smooth(stopped));
-      const aside = turnBetween(0, wanted - camera.yaw, 1);
-      camera.yaw += t < 1 ? Math.min(most, Math.max(-most, aside)) : aside;
+      if (stopping) camera.yaw += Math.sign(aside) * turnedAside(t, { from: Math.max(0, (1 - settling / path.length) * (1 - stopping)), stop: 1 - stopping, left });
+      else camera.yaw = turnBetween(camera.yaw, seen.yaw, smooth(settled));
       camera.pitch = between(camera.pitch, seen.pitch, smooth(settled));
     };
   },
+};
+
+/**
+ * Degrees turned away from the path by time t. One movement that starts while
+ * walking, reaches SIDEWAYS on stopping and goes on turning without a break
+ * until it has done what is left.
+ */
+function turnedAside(t, { from, stop, left }) {
+  const [before, after] = [stop - from, 1 - stop];
+  const pace = Math.min((1.5 * left) / after, (LATEST * SIDEWAYS) / before); // on stopping
+  if (t <= from) return 0;
+  if (t < stop) return glide((t - from) / before, 0, SIDEWAYS, 0, pace * before);
+  return glide(Math.min(1, (t - stop) / after), SIDEWAYS, SIDEWAYS + left, pace * after, 0);
+}
+
+/** From a to b as t goes from 0 to 1, with a speed at each end. */
+const glide = (t, a, b, speedAtA, speedAtB) => {
+  const [two, three] = [t * t, t * t * t];
+  return a * (1 - 3 * two + 2 * three) + b * (3 * two - 2 * three) + speedAtA * (t - 2 * two + three) + speedAtB * (three - two);
 };
 
 const distance = (a, b) => Math.hypot(b[0] - a[0], b[2] - a[2]);
