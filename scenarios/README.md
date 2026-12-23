@@ -136,6 +136,8 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
 | `views` | Pictures of someone from other sides. See below |
+| `idle` | `true` for someone who breathes and shifts their weight while they stand still, or `"seated"` on a chair. See below |
+| `gestures` | What someone who is `idle` does now and then. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `hangs` | Swings from its top instead of its middle |
@@ -184,6 +186,17 @@ All are optional. `cross` and `leave` fall back to `walk`, and everything falls 
 ```
 
 `art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. Someone who walks, poses, or talks towards us shows their `looks` instead.
+
+**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They stop while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
+
+```json
+"gestures": [
+  { "view": "quarter", "steps": [["art/tall-guest-quarter-lift.png", 0.3], ["art/tall-guest-quarter-sip.png", 1.1], ["art/tall-guest-quarter-lift.png", 0.3]] },
+  { "view": "front", "steps": [["art/tall-guest-laugh.png", 1.4]] }
+]
+```
+
+A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once.
 
 ### 3D models
 

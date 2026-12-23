@@ -14,21 +14,32 @@ export const LOOKS = ['walk', 'cross', 'leave', 'talk', ...POSES.filter((pose) =
 export const VIEWS = { quarter: 45, side: 90, quarterBack: 135, back: 180 };
 
 /**
- * The picture of someone standing still that fits where the eye is. A view
- * that is missing falls back to the nearest one there is. Views are drawn
- * heading right, and flipped for the other side.
+ * The side of someone that faces the eye, as the name of a view or "front", and
+ * whether to flip it. One that is missing falls back to the nearest there is.
+ * Views are drawn heading right.
  */
-function viewFrom(eye, { at, yaw, views }, art) {
+export function viewOf({ at, yaw, views, glance = 0 }, eye, has = (name) => views[name]) {
+  if (!views) return { name: 'front', mirrored: false };
   const bearing = toDegrees(Math.atan2(eye[0] - at[0], eye[2] - at[2]));
-  const round = turnBetween(0, bearing - (yaw + 180), 1); // yaw 0 faces south
-  let nearest = null;
+  const round = turnBetween(0, bearing - (yaw + glance + 180), 1); // yaw 0 faces south
+  let nearest = 'front';
   let least = Math.abs(round); // how badly the front fits
   for (const [name, degrees] of Object.entries(VIEWS)) {
-    const picture = views[name] && art.get(views[name]);
     const off = Math.abs(Math.abs(round) - degrees);
-    if (picture && off < least) [nearest, least] = [picture, off];
+    if (off < least && has(name)) [nearest, least] = [name, off];
   }
-  return nearest && { picture: nearest, mirrored: round < 0 };
+  return { name: nearest, mirrored: nearest !== 'front' && round < 0 };
+}
+
+/** The picture someone's gesture has got to, if it suits the side that shows. */
+function gesturing({ gesture, gestures }, view, time) {
+  if (!gesture || gestures[gesture.which].view !== view) return null;
+  let left = time - gesture.since;
+  for (const [path, seconds] of gestures[gesture.which].steps) {
+    if (left < seconds) return path;
+    left -= seconds;
+  }
+  return null;
 }
 
 /** A look is a path, or { art, frames, framesPerSecond } for an animation. */
@@ -37,11 +48,12 @@ export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look
 /**
  * The loaded art to draw a thing with now, or undefined if it has none.
  * mirrored: "cross" is drawn heading right and flipped to go left.
- * eye: where it is seen from, for things with "views".
+ * eye and time: where it is seen from and when, for people with "views" and
+ * "gestures". Without them they show their front.
  */
-export function artFor(thing, art, eye) {
+export function artFor(thing, art, eye, time) {
   const { walk, pose, talking, looks, views } = thing;
-  const view = views && eye ? viewFrom(eye, thing, art) : null;
+  const view = eye ? viewOf(thing, eye, (name) => art.get(views[name])) : { name: 'front', mirrored: false };
   const wanted = [];
   if (walk.speed > WALKING) {
     if (walk.away > 0.6) wanted.push('leave');
@@ -49,10 +61,11 @@ export function artFor(thing, art, eye) {
     wanted.push('walk');
   }
   wanted.push(pose);
-  if (talking && !view) wanted.push('talk'); // nobody sees a mouth from behind
+  if (talking && view.name === 'front') wanted.push('talk'); // nobody sees a mouth from behind
   for (const name of wanted) {
     const picture = looks[name] && art.get(lookOf(looks[name]).art);
     if (picture) return { picture, mirrored: name === 'cross' && walk.across < 0 };
   }
-  return view ?? { picture: art.get(thing.art), mirrored: false };
+  const usual = view.name === 'front' ? thing.art : views[view.name];
+  return { picture: art.get(gesturing(thing, view.name, time)) ?? art.get(usual), mirrored: view.mirrored };
 }

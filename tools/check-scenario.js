@@ -106,6 +106,13 @@ function checkBasics(scenario, rooms, errors) {
         if ((thing.shape ?? 'card') !== 'card') errors.push(`${where} has "views", which only a card can have`);
         if (thing.facing === undefined) errors.push(`${where} has "views", so it needs a "facing"`);
       }
+      for (const { view, steps } of thing.gestures ?? []) {
+        if (view !== 'front' && !thing.views?.[view]) errors.push(`${where} has a gesture for the view "${view}", which it does not have`);
+        const right = Array.isArray(steps) && steps.length && steps.every(([path, seconds]) => typeof path === 'string' && seconds > 0);
+        if (!right) errors.push(`${where} has a gesture that needs "steps", each an art file and its seconds`);
+      }
+      if (![undefined, true, false, 'seated'].includes(thing.idle)) errors.push(`${where} needs "idle" to be true or "seated"`);
+      if (thing.gestures && !thing.idle) errors.push(`${where} has "gestures", so it needs "idle": true`);
       if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
       for (const [side, value] of Object.entries(thing.sides ?? {})) {
         if (!SIDES.includes(side)) errors.push(`${where} has unknown side "${side}"; use ${SIDES.join(', ')}`);
@@ -283,7 +290,7 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
   // A picture of another size would be squashed to fit the thing.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
-    for (const look of Object.values({ ...thing.looks, ...thing.views }).map(lookOf)) {
+    for (const look of [...Object.values({ ...thing.looks, ...thing.views }), ...(thing.gestures ?? []).flatMap(({ steps = [] }) => steps.map(([path]) => path))].map(lookOf)) {
       const size = imageSize(onDisk, look);
       if (usual && size && String(size) !== String(usual)) {
         errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);

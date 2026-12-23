@@ -22,6 +22,7 @@ export function artPaths(scenario, rooms) {
     ...Object.values(rooms).flatMap(surfacesOf),
     ...items,
     ...[...things, ...items].flatMap((one) => Object.values({ ...one.looks, ...one.sides, ...one.views }).map(lookOf)),
+    ...things.flatMap(({ gestures = [] }) => gestures.flatMap(({ steps = [] }) => steps.map(([art]) => ({ art })))),
     ...allBeats(scenario).filter((beat) => beat.move),
     desk,
     ...Object.values(desk.monitors ?? {}),
