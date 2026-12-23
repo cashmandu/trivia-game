@@ -84,7 +84,7 @@ test('the desk, its monitors and its items show their pictures', () => {
   const game = new Game({ scenario, rooms, art });
   game.player.show.card = null;
   game.stage.enter('museum');
-  const phone = () => game.draw().get(40, 250);
+  const phone = () => game.draw().get(66, 250);
   assert.equal(game.draw().get(2, 2), red);
   assert.equal(game.surface.get(30, 130), green);
   assert.equal(phone(), blue);
