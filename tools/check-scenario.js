@@ -6,18 +6,21 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { artPaths, drawnArt, isFile, resolvePath, soundNames } from '../engine/assets.js';
+import { allBeats, artPaths, drawnArt, isFile, resolvePath, soundNames, surfacesOf } from '../engine/assets.js';
 import { autoplay, exits, routes } from '../engine/autoplay.js';
 import { beatType, beatTypes } from '../engine/beats.js';
+import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { LOOKS, lookOf } from '../engine/looks.js';
+import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 import { moves } from '../moves/index.js';
 import { sounds } from '../shared/sounds/index.js';
 import { ROOT } from './scenario-files.js';
 
+const SIDES = ['front', 'back', 'left', 'right', 'top', 'bottom'];
 const RESULTS = ['success', 'failure', 'unfinished'];
 const NOT_SETTINGS = ['move', 'note'];
 
@@ -53,8 +56,20 @@ function checkBasics(scenario, rooms, errors) {
       errors.push(`"${id}" shares the ${item.side} side of the desk; only letters can share a side`);
     }
     sides.set(item.side, kinds);
+    const allowed = itemKinds[item.kind]?.looks ?? [];
+    for (const [look, value] of Object.entries(item.looks ?? {})) {
+      if (!allowed.includes(look)) errors.push(`desk item "${id}" has unknown look "${look}"; use ${allowed.join(', ')}`);
+      if (typeof lookOf(value)?.art !== 'string') errors.push(`desk item "${id}": the look "${look}" needs an art file`);
+    }
   }
   for (const [roomName, room] of Object.entries(rooms)) {
+    for (const { art, repeat } of surfacesOf(room)) {
+      if (repeat === undefined) continue;
+      const where = `a floor, ceiling or wall in room "${roomName}"`;
+      const sizes = Array.isArray(repeat) && repeat.length === 2 && repeat.every((metres) => metres > 0);
+      if (!sizes) errors.push(`${where} needs "repeat" to be [width, height] in metres`);
+      if (!art) errors.push(`${where} has "repeat" but no "art" to repeat`);
+    }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
       const sizes = thing.shape === 'box' ? 3 : 2;
@@ -64,6 +79,11 @@ function checkBasics(scenario, rooms, errors) {
       for (const [look, value] of Object.entries(thing.looks ?? {})) {
         if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
         if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
+      }
+      if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
+      for (const [side, value] of Object.entries(thing.sides ?? {})) {
+        if (!SIDES.includes(side)) errors.push(`${where} has unknown side "${side}"; use ${SIDES.join(', ')}`);
+        if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the side "${side}" needs an art file`);
       }
       if (room.spots?.[thingName]) errors.push(`${where} has the same name as a spot`);
     }
@@ -178,6 +198,7 @@ function checkMove(beat, { room, problem }) {
     number: (value) => typeof value === 'number' || `${JSON.stringify(value)} should be a number`,
     seconds: (value) => (typeof value === 'number' && value >= 0) || `${JSON.stringify(value)} should be a number of seconds`,
     color: (value) => /^#[0-9a-f]{6}$/i.test(value) || `"${value}" should look like #aabbcc`,
+    art: (value) => (typeof value === 'string' && isFile(value)) || `${JSON.stringify(value)} should be an art file`,
     choice: (value, spec) => spec.choices.includes(value) || `"${value}" should be one of ${spec.choices.join(', ')}`,
   };
   for (const [key, spec] of Object.entries(move.settings)) {
@@ -229,12 +250,30 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       }
     }
   }
+  // These are copied pixel for pixel, so they must be the right size.
+  const { desk = {} } = scenario;
+  const fits = (picture, test, wanted) => {
+    const size = imageSize(onDisk, picture);
+    if (size && !test(...size)) errors.push(`${picture.art} is ${size.join(' x ')} pixels a frame; it must be ${wanted}`);
+  };
+  const exactly = (picture, { width, height }) =>
+    fits(picture, (w, h) => w === width && h === height, `${width} x ${height}`);
+  const within = (picture, { width, height }) =>
+    fits(picture, (w, h) => w <= width && h <= height, `at most ${width} x ${height}`);
+  exactly(desk, SCREEN);
+  for (const beat of allBeats(scenario)) if (beat.move === 'cover') exactly(beat, FEED);
+  for (const monitor of Object.values(desk.monitors ?? {})) exactly(monitor, SIDE_SIZE);
+  for (const { kind, looks = {} } of Object.values(desk.items ?? {})) {
+    for (const [look, value] of Object.entries(looks)) {
+      within(lookOf(value), look === 'open' ? LARGEST_PAGE : itemKinds[kind]?.size ?? SCREEN);
+    }
+  }
   for (const sound of soundNames(scenario)) {
     if (isFile(sound) ? !existsSync(onDisk(sound)) : !sounds[sound]) errors.push(`there is no sound "${sound}"`);
   }
 
   const boxes = Object.values(rooms).flatMap((room) =>
-    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art).map(([thing]) => thing),
+    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art && !thing.sides).map(([thing]) => thing),
   );
   if (boxes.length) todo.push(`${boxes.length} things have no art yet: ${boxes.join(', ')}`);
   for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {

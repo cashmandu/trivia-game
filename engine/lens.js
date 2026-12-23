@@ -1,7 +1,7 @@
 // Things that happen to the camera itself: darkness, water, blood, cracks, fire.
 // Each is a number from 0 (none) to 1 (covers the lens).
 
-import { color, mix } from './surface.js';
+import { CLEAR, color, mix } from './surface.js';
 
 export const LENS_STYLES = ['dark', 'water', 'blood', 'cracks', 'fire'];
 const FLAMES = [
@@ -12,9 +12,13 @@ const FLAMES = [
   { edge: 1, paint: '#7a2412' },
 ];
 
-export const clearLens = () => Object.fromEntries(LENS_STYLES.map((style) => [style, 0]));
+export const clearLens = () => ({
+  ...Object.fromEntries(LENS_STYLES.map((style) => [style, 0])),
+  pictures: {}, // art to use for a style, in place of the drawn one
+});
 
-export function drawLens(surface, lens) {
+/** pictureOf(style) gives a style's picture, if it has one. */
+export function drawLens(surface, lens, pictureOf = () => undefined) {
   const { width, height } = surface;
   if (lens.water > 0) {
     const top = Math.round(height * (1 - lens.water));
@@ -24,8 +28,9 @@ export function drawLens(surface, lens) {
         surface.pixels[index] = y - top < 2 ? color('#9fe0d8') : mix(surface.pixels[index], '#0c4a55', 0.5);
       }
     }
+    if (pictureOf('water')) surface.copy(pictureOf('water'), 0, top);
   }
-  if (lens.blood > 0) {
+  if (lens.blood > 0 && !reveal(surface, 'blood', lens.blood, pictureOf)) {
     for (let i = 0; i < 26 * lens.blood; i++) {
       const x = scatter(i, 1) * width;
       const y = scatter(i, 2) * height * 0.8;
@@ -34,7 +39,7 @@ export function drawLens(surface, lens) {
       surface.rect(x - size / 4, y, size / 2, size * (1 + lens.blood), i % 3 ? '#8a081c' : '#b3122a');
     }
   }
-  if (lens.cracks > 0) {
+  if (lens.cracks > 0 && !reveal(surface, 'cracks', lens.cracks, pictureOf)) {
     const [cx, cy] = [width * 0.55, height * 0.45];
     for (let i = 0; i < 11; i++) {
       const angle = (i / 11) * Math.PI * 2 + scatter(i, 4) * 0.5;
@@ -45,7 +50,7 @@ export function drawLens(surface, lens) {
       surface.line(mx, my, mx + Math.cos(bend) * reach * 0.5, my + Math.sin(bend) * reach * 0.5, '#aebcc0');
     }
   }
-  if (lens.fire > 0) {
+  if (lens.fire > 0 && !reveal(surface, 'fire', lens.fire, pictureOf)) {
     // A ragged ball of flame that swells from low in the middle.
     const [cx, cy] = [width * 0.5, height * 0.7];
     const full = Math.hypot(width / 2, cy) * 1.5;
@@ -65,6 +70,26 @@ export function drawLens(surface, lens) {
     surface.rect(0, 0, width, height / 2 - open, '#000000');
     surface.rect(0, height / 2 + open, width, height, '#000000');
   }
+}
+
+// How each picture comes into view: how far along a pixel is, 0 first, 1 last.
+const REVEALS = {
+  blood: (x, y) => 0.75 * y + 0.25 * scatter(Math.floor(x * 40), 9), // runs down in drips
+  cracks: (x, y) => Math.hypot(x - 0.5, y - 0.5) / 0.71, // out from the middle
+  fire: (x, y) => Math.hypot(x - 0.5, y - 1) / 1.12, // up from the bottom
+};
+
+/** Show part of a style's picture. False if it has none. */
+function reveal(surface, style, amount, pictureOf) {
+  const picture = pictureOf(style);
+  if (!picture) return false;
+  const { width, height } = picture;
+  picture.pixels.forEach((paint, i) => {
+    const x = i % width;
+    const y = (i - x) / width;
+    if (paint !== CLEAR && REVEALS[style](x / width, y / height) <= amount) surface.set(x, y, paint);
+  });
+  return true;
 }
 
 /** The same "random" number every time, so splats never crawl around. */

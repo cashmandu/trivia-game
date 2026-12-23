@@ -5,12 +5,17 @@ import { Surface, CLEAR, color, pack, mix } from './surface.js';
 import { drawText, textWidth } from './font.js';
 import { toView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
-import { artFor } from './looks.js';
+import { artFor, lookOf } from './looks.js';
+import { shrunk } from './shrink.js';
+import { covering } from './covering.js';
+import { inShadow, rimOf, shadowOf } from './shading.js';
 
-const LIGHT_STEPS = 7;
+const LIGHT_STEP = 1.22; // each band of light is this many times brighter than the last
+const SHADOW = LIGHT_STEP ** -3; // a shadow is three bands darker
+const RIM = 0.55; // how much of the lamp's own colour a rim adds
+const NO_RIM = [0, 0, 0];
 const SMALLEST_LABELLED = 24; // pixels tall
-// 4 x 4 pattern that turns a smooth fade of light into pixel-art dithering.
-const DITHER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((n) => (n + 0.5) / 16 - 0.5);
+const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
 export const facingDegrees = (facing = 'south') => (typeof facing === 'number' ? facing : FACING[facing]);
@@ -20,6 +25,8 @@ export class Renderer {
     this.surface = new Surface(width, height);
     this.depth = new Float32Array(width * height);
     this.glow = new Uint8Array(width * height);
+    this.ground = new Uint8Array(width * height); // floors and the tops of boxes
+    this.owner = new Uint16Array(width * height); // which thing, counted from 1
   }
 
   /** standIns: draw name labels on things that have no art yet. */
@@ -30,20 +37,31 @@ export class Renderer {
     surface.fill(room.sky ?? '#000000');
     this.depth.fill(0);
     this.glow.fill(0);
+    this.ground.fill(0);
+    this.owner.fill(0);
+    this.drawing = 0;
 
-    for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0);
-    for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height);
-    for (const wall of room.walls ?? []) this.wall(wall);
+    const pictureOn = (part) => art.get(part.art)?.frame(stage.time);
+    for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0, pictureOn(floor), true);
+    for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
+    for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall));
     const visible = [...stage.things.values()].filter((thing) => thing.visible);
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
-    for (const thing of inRoom) this.thing(thing, artFor(thing, art), stage);
-    this.light(room, stage.flashes);
+    inRoom.forEach((thing, i) => {
+      this.drawing = i + 1;
+      this.thing(thing, artFor(thing, art), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
+    });
+    const lamps = [...(room.lights ?? []), ...stage.flashes];
+    const shadows = inRoom.map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps)).filter(Boolean);
+    const rims = inRoom.map((thing) => rimOf(thing, stage.camera, this.view.focal, lamps));
+    this.light(room, lamps, shadows, rims);
+    this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign);
-    for (const bit of stage.bits) this.bit(bit);
-    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture), stage.camera);
+    for (const bit of stage.bits) this.bit(bit, art.get(bit.art));
+    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art)), stage.camera);
     for (const thing of held) this.held(thing, artFor(thing, art).picture, stage, standIns);
-    drawLens(surface, stage.lens);
+    drawLens(surface, stage.lens, (style) => art.get(stage.lens.pictures[style])?.frame(stage.time));
     return surface;
   }
 
@@ -59,54 +77,79 @@ export class Renderer {
     surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
   }
 
-  flat({ area: [x1, z1, x2, z2], color: base, tiles, glow }, height) {
-    const corners = [[x1, z1], [x2, z1], [x2, z2], [x1, z2]].map(([x, z]) => ({ at: [x, height, z], u: x, v: z }));
-    this.shape(corners, tiles ? tiled(base, tiles) : solid(base), glow);
+  flat({ area: [x1, z1, x2, z2], color: base, tiles, repeat, glow }, height, image, ground = false) {
+    const corners = [[x1, z1], [x2, z1], [x2, z2], [x1, z2]];
+    if (image) {
+      // Seen from above with north up, starting in the north-west corner.
+      const { focal, eye } = this.view;
+      const paint = covering(image, { covers: [x2 - x1, z2 - z1], repeat, away: Math.abs(eye[1] - height), focal });
+      return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground);
+    }
+    const paint = tiles ? tiled(base, tiles) : solid(base);
+    this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground);
   }
 
-  wall({ from, to, height, base = 0, color: main, trim, doorways = [], glow }) {
+  wall({ from, to, height, base = 0, color: main, trim, doorways = [], repeat, glow }, image) {
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    const paint = trim ? skirted(main, trim, base) : solid(main);
-    const piece = (start, end, bottom, top) => {
-      if (end <= start || top <= bottom) return;
+    const top = base + height;
+    let paint = trim ? skirted(main, trim, base) : solid(main);
+    if (image) {
+      const { focal, eye } = this.view;
+      const away = Math.abs((to[0] - from[0]) * (eye[2] - from[1]) - (to[1] - from[1]) * (eye[0] - from[0])) / length;
+      // Rows of copies sit on the floor, so a skirting board lands at the bottom.
+      const start = repeat ? Math.ceil(height / repeat[1] - 0.001) * repeat[1] - height : 0;
+      const cover = covering(image, { covers: [length, height + start], repeat, away, focal });
+      paint = (along, y, forward) => cover(along, top - y + start, forward);
+    }
+    const piece = (start, end, bottom, upTo) => {
+      if (end <= start || upTo <= bottom) return;
       const corner = (along, y) => ({
         at: [from[0] + ((to[0] - from[0]) * along) / length, y, from[1] + ((to[1] - from[1]) * along) / length],
         u: along,
         v: y,
       });
-      this.shape([corner(start, bottom), corner(end, bottom), corner(end, top), corner(start, top)], paint, glow);
+      this.shape([corner(start, bottom), corner(end, bottom), corner(end, upTo), corner(start, upTo)], paint, glow);
     };
     let done = 0;
     for (const gap of [...doorways].sort((a, b) => a.along - b.along)) {
-      piece(done, gap.along - gap.width / 2, base, base + height);
-      piece(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height, base + height);
+      piece(done, gap.along - gap.width / 2, base, top);
+      piece(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height, top);
       done = gap.along + gap.width / 2;
     }
-    piece(done, length, base, base + height);
+    piece(done, length, base, top);
   }
 
-  thing(thing, { picture: art, mirrored }, stage) {
+  /** sidePicture(name) gives the picture for one side of a box, if it has one. */
+  thing(thing, { picture: art, mirrored }, stage, sidePicture) {
     const [width, height, deep = 0] = thing.size;
-    const paint = art ? picture(art.frame(stage.time, thing), mirrored) : standIn(thing);
-    const face = (points, shade = 1) =>
+    const [, , ahead] = toView(this.view, place(thing, [0, height / 2, 0], stage.camera));
+    const perMetre = this.view.focal / Math.max(ahead, this.view.near);
+    const paint = art ? picture(shrunk(art.frame(stage.time, thing), height * perMetre), mirrored) : standIn(thing);
+    const face = (points, side, shade = 1) => {
+      const own = side && sidePicture(side);
+      const tall = side === 'top' || side === 'bottom' ? deep : height;
+      const covered = own ? picture(shrunk(own, tall * perMetre)) : paint;
       this.shape(
         points.map(([x, y, z, u, v]) => ({ at: place(thing, [x, y, z], stage.camera), u, v })),
-        shade === 1 ? paint : darker(paint, shade),
+        shade === 1 ? covered : darker(covered, shade),
         thing.glow,
+        side === 'top',
       );
+    };
     const w = width / 2;
     const d = deep / 2;
-    face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]]);
-    if (thing.shape !== 'box') return;
-    face([[w, 0, d, 0, 1], [-w, 0, d, 1, 1], [-w, height, d, 1, 0], [w, height, d, 0, 0]]);
-    face([[w, 0, -d, 0, 1], [w, 0, d, 1, 1], [w, height, d, 1, 0], [w, height, -d, 0, 0]], 0.8);
-    face([[-w, 0, d, 0, 1], [-w, 0, -d, 1, 1], [-w, height, -d, 1, 0], [-w, height, d, 0, 0]], 0.8);
-    face([[-w, height, -d, 0, 1], [w, height, -d, 1, 1], [w, height, d, 1, 0], [-w, height, d, 0, 0]], 1.15);
-    face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, 0, d, 1, 0], [-w, 0, d, 0, 0]], 0.6);
+    const front = [[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]];
+    if (thing.shape !== 'box') return face(front);
+    face(front, 'front');
+    face([[w, 0, d, 0, 1], [-w, 0, d, 1, 1], [-w, height, d, 1, 0], [w, height, d, 0, 0]], 'back');
+    face([[w, 0, -d, 0, 1], [w, 0, d, 1, 1], [w, height, d, 1, 0], [w, height, -d, 0, 0]], 'right', 0.8);
+    face([[-w, 0, d, 0, 1], [-w, 0, -d, 1, 1], [-w, height, -d, 1, 0], [-w, height, d, 0, 0]], 'left', 0.8);
+    face([[-w, height, -d, 0, 1], [w, height, -d, 1, 1], [w, height, d, 1, 0], [-w, height, d, 0, 0]], 'top', 1.15);
+    face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, 0, d, 1, 0], [-w, 0, d, 0, 0]], 'bottom', 0.6);
   }
 
-  /** Fill a flat shape. paint(u, v) returns a colour, or CLEAR for a hole. */
-  shape(corners, paint, glow = false) {
+  /** Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR for a hole. */
+  shape(corners, paint, glow = false, ground = false) {
     const { view, surface, depth } = this;
     const points = clipNear(
       corners.map(({ at, u, v }) => [...toView(view, at), u, v]),
@@ -137,27 +180,33 @@ export class Renderer {
           const d = wa * a.d + wb * b.d + wc * c.d;
           const index = y * surface.width + x;
           if (d <= depth[index]) continue;
-          const value = paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d);
+          const value = paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d, 1 / d);
           if (value === CLEAR) continue;
           depth[index] = d;
           surface.pixels[index] = value;
           this.glow[index] = glow ? 1 : 0;
+          this.ground[index] = ground ? 1 : 0;
+          this.owner[index] = this.drawing;
         }
       }
     }
   }
 
-  light({ ambient = '#ffffff', lights = [] }, flashes) {
-    const { surface, depth, glow, view } = this;
+  /** Turn up, or down, every pixel by the lamps and shadows that reach it. */
+  light({ ambient = '#ffffff' }, allLamps, shadows, rims) {
+    const { surface, depth, glow, ground, owner, view } = this;
     const split = (paint) => [color(paint) & 255, (color(paint) >> 8) & 255, (color(paint) >> 16) & 255];
     const [ar, ag, ab] = split(ambient).map((n) => n / 255);
-    const lamps = [...lights, ...flashes].map(({ at: [x, y, z], reach, color: paint, strength = 1 }) => ({
+    const lamps = allLamps.map(({ at: [x, y, z], reach, color: paint, strength = 1 }) => ({
       x,
       y,
       z,
       reach,
       tint: split(paint).map((n) => (n / 255) * strength),
     }));
+    const edges = rims.map((rim) => rim && { ...rim, add: split(rim.color).map((n) => n * RIM * (Math.ceil(rim.near * 3) / 3)) });
+    // Is the next pixel over something further away than this one?
+    const open = (index, next) => owner[next] !== owner[index] && depth[next] < depth[index];
     for (let index = 0; index < depth.length; index++) {
       if (depth[index] === 0 || glow[index]) continue;
       const x = index % surface.width;
@@ -169,7 +218,6 @@ export class Renderer {
       const worldX = view.eye[0] + right * view.cosYaw + ahead * view.sinYaw;
       const worldY = view.eye[1] + up * view.cosPitch + forward * view.sinPitch;
       const worldZ = view.eye[2] - right * view.sinYaw + ahead * view.cosYaw;
-      const dither = DITHER[(y & 3) * 4 + (x & 3)];
       let r = ar;
       let g = ag;
       let b = ab;
@@ -180,16 +228,24 @@ export class Renderer {
         const dz = worldZ - lampZ;
         const squared = dx * dx + dy * dy + dz * dz;
         if (squared >= reach * reach) continue;
-        const strength = Math.max(0, Math.round((1 - Math.sqrt(squared) / reach) * LIGHT_STEPS + dither)) / LIGHT_STEPS;
+        const strength = 1 - Math.sqrt(squared) / reach;
         r += tint[0] * strength;
         g += tint[1] * strength;
         b += tint[2] * strength;
       }
+      let band = toBand(r, g, b);
+      if (ground[index] && shadows.some((shadow) => inShadow(shadow, worldX, worldY, worldZ))) band *= SHADOW;
+      const edge = edges[owner[index] - 1];
+      const inLight =
+        edge &&
+        ((edge.side && x + edge.side >= 0 && x + edge.side < surface.width && open(index, index + edge.side)) ||
+          (edge.top && y > 0 && open(index, index - surface.width)));
+      const [addR, addG, addB] = inLight ? edge.add : NO_RIM;
       const paint = surface.pixels[index];
       surface.pixels[index] = pack(
-        Math.min(255, (paint & 255) * r),
-        Math.min(255, ((paint >> 8) & 255) * g),
-        Math.min(255, ((paint >> 16) & 255) * b),
+        Math.min(255, (paint & 255) * r * band + addR),
+        Math.min(255, ((paint >> 8) & 255) * g * band + addG),
+        Math.min(255, ((paint >> 16) & 255) * b * band + addB),
       );
     }
   }
@@ -247,9 +303,10 @@ export class Renderer {
     return this.depth[y * surface.width + x] <= depth * 1.12;
   }
 
-  bit({ at, color: paint, size }) {
+  bit({ at, color: paint, size, piece }, art) {
     const spot = project(this.view, at);
     if (!spot) return;
+    if (art && size * spot.scale >= SMALLEST_PIECE) return this.piece(art.piece(piece), size * spot.scale, spot);
     const width = Math.max(1, Math.min(24, Math.round(size * spot.scale)));
     const left = Math.round(spot.x - width / 2);
     const top = Math.round(spot.y - width / 2);
@@ -260,7 +317,24 @@ export class Renderer {
       }
     }
   }
+
+  /** A loose bit with a picture, copied at the size it looks from here. */
+  piece(whole, tall, { x, y, depth }) {
+    const { surface } = this;
+    const copy = shrunk(whole, tall);
+    const [left, top] = [Math.round(x - copy.width / 2), Math.round(y - copy.height / 2)];
+    copy.pixels.forEach((paint, i) => {
+      const [px, py] = [left + (i % copy.width), top + Math.floor(i / copy.width)];
+      if (paint === CLEAR || px < 0 || py < 0 || px >= surface.width || py >= surface.height) return;
+      if (this.depth[py * surface.width + px] <= depth) surface.pixels[py * surface.width + px] = paint;
+    });
+  }
 }
+
+/** The loaded art for one side of a box, such as "front". */
+const sideOf = ({ sides }, side, art) => sides[side] && art.get(lookOf(sides[side]).art);
+
+const hasSides = (thing, art) => Object.keys(thing.sides).some((side) => sideOf(thing, side, art));
 
 /** How bright each colour is at a point: 1 leaves it as it was painted. */
 function lightAt([x, y, z], { room, flashes }) {
@@ -268,10 +342,19 @@ function lightAt([x, y, z], { room, flashes }) {
   const total = parts(room.ambient ?? '#ffffff');
   for (const { at, reach, color: paint, strength = 1 } of [...(room.lights ?? []), ...flashes]) {
     const near = Math.max(0, 1 - Math.hypot(at[0] - x, at[1] - y, at[2] - z) / reach);
-    const step = Math.round(near * LIGHT_STEPS) / LIGHT_STEPS;
-    parts(paint).forEach((value, i) => (total[i] += value * step * strength));
+    parts(paint).forEach((value, i) => (total[i] += value * near * strength));
   }
-  return total;
+  const band = toBand(...total);
+  return total.map((value) => value * band);
+}
+
+/**
+ * What to multiply light by to put it in a band. All the lamps are added up
+ * first and only brightness is stepped, so bands never cross or change hue.
+ */
+function toBand(r, g, b) {
+  const bright = Math.max(r, g, b, 0.001);
+  return LIGHT_STEP ** Math.round(Math.log(bright) / Math.log(LIGHT_STEP)) / bright;
 }
 
 const shaded = (paint, [r, g, b]) =>
