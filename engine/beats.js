@@ -22,10 +22,13 @@ export const beatTypes = {
   },
 
   // { "move": "fall", "thing": "piano", "onto": "camera" }
-  move(beat, { stage }) {
+  move(beat, { stage, onMove }) {
     const move = moves[beat.move];
     if (!move) throw new Error(`There is no move called "${beat.move}"`);
     const settings = withDefaults(move, beat);
+    const usual = move.pace?.(stage, settings); // seconds, for moves people make
+    settings.seconds ??= usual;
+    onMove?.({ beat, seconds: settings.seconds, usual });
     const step = move.start(stage, settings);
     let elapsed = 0;
     if (settings.seconds > 0) step(0);

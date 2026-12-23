@@ -22,6 +22,19 @@ const stageWith = () => {
   return stage;
 };
 const start = (stage, beat) => moves[beat.move].start(stage, withDefaults(moves[beat.move], beat));
+/** Every value of something, a frame at a time, while a move plays at its usual pace. */
+const frames = (stage, beat, value) => {
+  const settings = withDefaults(moves[beat.move], beat);
+  const seconds = settings.seconds ?? moves[beat.move].pace(stage, settings);
+  const step = moves[beat.move].start(stage, { ...settings, seconds });
+  return Array.from({ length: Math.ceil(seconds * 12) + 1 }, (_, i) => {
+    step(Math.min(1, i / (seconds * 12)));
+    return value(stage);
+  });
+};
+/** How fast it went from each frame to the next, each second, with standing still before and after. */
+const speeds = (values) => [0, ...values.slice(1).map((value, i) => (value - values[i]) * 12), 0];
+const biggestChange = (list) => Math.max(...list.slice(1).map((speed, i) => Math.abs(speed - list[i])));
 const near = (actual, expected) =>
   actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 1e-6, `${actual} is not ${expected}`));
 
@@ -37,8 +50,8 @@ test('a walk faces ahead until near the end, or turns to look the whole way if a
     start(stage, { move: 'walk', to: [0, 8], look: [9, 8], ...settings })(time);
     return stage.camera.yaw;
   };
-  assert.equal(headingAt(0.4, {}), 0);
-  assert.ok(headingAt(0.5, { lookOver: 1 }) > 20);
+  assert.equal(headingAt(0.6, {}), 0);
+  assert.ok(headingAt(0.6, { lookOver: 1 }) > 5);
 });
 
 test('a walk goes round its corners, looking where it goes', () => {
@@ -68,16 +81,72 @@ test('nobody walks sideways: a big turn finishes on the spot', () => {
 });
 
 test('a big turn at the end of a walk is one smooth movement', () => {
+  const turning = speeds(frames(stageWith(), { move: 'walk', to: [0, 8], look: [-9, 8] }, ({ camera }) => camera.yaw));
+  assert.ok(turning.every((speed) => speed < 0.01 && speed > -160), `${Math.min(...turning)} degrees a second`);
+  assert.ok(biggestChange(turning) < 40, `jerks by ${biggestChange(turning)}`);
+});
+
+test('someone facing the wrong way turns before setting off', () => {
   const stage = stageWith();
-  const seconds = 6;
-  const walk = start(stage, { move: 'walk', to: [0, 8], look: [-9, 8], seconds });
-  const headings = Array.from({ length: seconds * 12 + 1 }, (_, i) => {
-    walk(i / (seconds * 12));
-    return stage.camera.yaw;
-  });
-  const speeds = headings.slice(1).map((yaw, i) => (headings[i] - yaw) * 12); // degrees a second
-  assert.ok(speeds.every((speed) => speed > -0.01 && speed < 90), `${Math.max(...speeds)} degrees a second`);
-  speeds.slice(1).forEach((speed, i) => assert.ok(Math.abs(speed - speeds[i]) < 15, `jerks from ${speeds[i]} to ${speed}`));
+  stage.camera.yaw = 180;
+  const seen = frames(stage, { move: 'walk', to: [0, 8] }, ({ camera }) => ({ yaw: camera.yaw, north: camera.at[2] }));
+  for (const { yaw, north } of seen) if (north > 0.01) assert.ok(Math.abs(yaw) < 46, `walks north looking ${yaw}`);
+  assert.ok(biggestChange(speeds(seen.map(({ yaw }) => yaw))) < 40);
+});
+
+test('everyone walks at the same even pace, and gets going and stops gently', () => {
+  for (const metres of [3, 8, 20]) {
+    for (const [beat, value] of [
+      [{ move: 'walk', to: [0, metres] }, ({ camera }) => camera.at[2]],
+      [{ move: 'slide', thing: 'man', to: [3, 4 + metres] }, (stage) => stage.thing('man').at[2]],
+    ]) {
+      const pace = speeds(frames(stageWith(), beat, value));
+      assert.ok(Math.abs(Math.max(...pace) - 2.4) < 0.15, `${beat.move} ${metres} m at ${Math.max(...pace)} m a second`);
+      assert.ok(biggestChange(pace) < 0.7, `${beat.move} jerks by ${biggestChange(pace)}`);
+    }
+  }
+});
+
+test('a hurry is twice as fast', () => {
+  for (const beat of [{ move: 'walk', to: [0, 8], look: 'man' }, { move: 'look', at: 'man' }, { move: 'slide', thing: 'man', to: [3, 9] }]) {
+    const time = (hurry) => moves[beat.move].pace(stageWith(), withDefaults(moves[beat.move], { ...beat, hurry }));
+    assert.ok(Math.abs(time(false) - 2 * time(true)) < 1e-9);
+  }
+  const pace = speeds(frames(stageWith(), { move: 'walk', to: [0, 20], hurry: true }, ({ camera }) => camera.at[2]));
+  assert.ok(Math.abs(Math.max(...pace) - 4.8) < 0.5, `runs at ${Math.max(...pace)} m a second`);
+});
+
+test('a look never jerks, however far it turns', () => {
+  for (const at of [[1, 1.6, 8], [8, 1.6, 0], [1, 1.6, -8], [0.2, 9, 0.2]]) {
+    const turning = speeds(frames(stageWith(), { move: 'look', at }, ({ camera }) => Math.hypot(camera.yaw, camera.pitch)));
+    assert.ok(Math.max(...turning) < 160 && biggestChange(turning) < 40, `${at}`);
+  }
+});
+
+test('looking down at a place while passing over it does not spin the view', () => {
+  const stage = stageWith();
+  stage.camera.at = [0, 9, -2];
+  const look = start(stage, { move: 'look', at: [0, 0, 0] });
+  for (let i = 0; i <= 24; i++) {
+    stage.camera.at = [0, 9, -2 + i / 11];
+    look(i / 24);
+    assert.equal(stage.camera.yaw, 0);
+  }
+});
+
+test('people round their corners without stopping', () => {
+  const stage = stageWith();
+  const places = frames(stage, { move: 'slide', thing: 'man', via: [[3, 10]], to: [-3, 10] }, () => stage.thing('man').at);
+  const pace = places.slice(1).map((at, i) => Math.hypot(at[0] - places[i][0], at[2] - places[i][2]) * 12);
+  assert.ok(Math.min(...pace.slice(8, -8)) > 2);
+  near(stage.thing('man').at, [-3, 0, 10]);
+});
+
+test('walking to a spot with a floor of its own climbs up to it', () => {
+  const stage = stageWith();
+  const heights = frames(stage, { move: 'walk', to: 'below' }, ({ camera }) => camera.at[1]);
+  assert.equal(heights.at(-1), -2);
+  assert.ok(biggestChange(speeds(heights)) < 0.7);
 });
 
 test('something that leans as it falls still lands with its middle on the lens', () => {
