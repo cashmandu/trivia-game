@@ -10,8 +10,9 @@ const PARTS = {
   loft: { list: true, about: 'a list of [height, width, depth] slices from the bottom up, and maybe how far each sits east and north' },
   tube: { list: true, about: 'a list of [east, up, north, thickness] along it, and maybe how many degrees it twists by there' },
   block: { list: false, about: '[width, height, depth]' },
+  vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -46,9 +47,10 @@ class Mesh {
   corners = []; // three to a triangle, counted from 0
   paints = []; // one to a triangle
   shines = []; // one to a triangle, 0 to 1
+  glows = []; // one to a triangle, 1 for a part that gives light
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
-  sheet(rows, { paint, shine, facets, ring = false, loop = false }) {
+  sheet(rows, { paint, shine, glow, facets, ring = false, loop = false }) {
     const wide = rows[0].length;
     const across = ring ? wide : wide - 1;
     const down = loop ? rows.length : rows.length - 1;
@@ -61,7 +63,7 @@ class Mesh {
       }
     }
     if (facets) {
-      for (const face of faces) this.triangle(face.map(([row, column]) => point(row, column)), paint, shine);
+      for (const face of faces) this.triangle(face.map(([row, column]) => point(row, column)), paint, shine, glow);
       return;
     }
     // Smooth: each corner faces the average way of the triangles round it.
@@ -76,24 +78,25 @@ class Mesh {
       this.places.push(...(place ?? [0, 0, 0]));
       this.normals.push(...unit(facing[i]));
     });
-    for (const face of faces) this.face(face.map((corner) => first + index(corner)), paint, shine);
+    for (const face of faces) this.face(face.map((corner) => first + index(corner)), paint, shine, glow);
   }
 
   /** One flat triangle that shares nothing with the ones beside it. */
-  triangle(points, paint, shine) {
+  triangle(points, paint, shine, glow) {
     const normal = unit(squareTo(...points));
     const first = this.places.length / 3;
     for (const point of points) {
       this.places.push(...point);
       this.normals.push(...normal);
     }
-    this.face([first, first + 1, first + 2], paint, shine);
+    this.face([first, first + 1, first + 2], paint, shine, glow);
   }
 
-  face(corners, paint, shine) {
+  face(corners, paint, shine, glow) {
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
+    this.glows.push(glow ? 1 : 0);
   }
 
   /** Turn plain lists into fast ones, sized to fill the box exactly. */
@@ -113,6 +116,7 @@ class Mesh {
       corners: Uint32Array.from(this.corners),
       paints: Uint32Array.from(this.paints),
       shines: Float32Array.from(this.shines),
+      glows: Uint8Array.from(this.glows),
       foot: footOf(places),
     };
   }
@@ -133,8 +137,8 @@ function footOf(places) {
 export function solidFrom({ parts }) {
   const mesh = new Mesh();
   for (const part of parts) {
-    const { color: paint = '#c9c2b4', shine = 0, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
-    const style = { paint: color(paint), shine, facets };
+    const { color: paint = '#c9c2b4', shine = 0, glow = false, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
+    const style = { paint: color(paint), shine, glow, facets };
     const move = placer(at, turn);
     makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => row.map(move)), { ...style, ...joined }));
   }
@@ -197,6 +201,23 @@ const makers = {
     sheet([low.map(() => [0, 0, 0]), low], { ring: true, facets: true });
     sheet([low, high], { ring: true, facets: true });
     sheet([high, high.map(() => [0, height, 0])], { ring: true, facets: true });
+  },
+
+  // Two round tunnels crossing. Each side is its own sheet, so the edges where they meet stay sharp.
+  vault({ vault: [width, height, depth], round = 14, steps = 6 }, sheet) {
+    const side = (corner) =>
+      Array.from({ length: steps + 1 }, (_, row) =>
+        Array.from({ length: round + 1 }, (_, column) => {
+          const out = row / steps;
+          const across = Math.sin((column / round - 0.5) * Math.PI) * out;
+          return corner(across, height * Math.sqrt(1 - across * across), out);
+        }),
+      );
+    const [w, d] = [width / 2, depth / 2];
+    sheet(side((across, y, out) => [-across * w, y, out * d]), {});
+    sheet(side((across, y, out) => [across * w, y, -out * d]), {});
+    sheet(side((across, y, out) => [out * w, y, across * d]), {});
+    sheet(side((across, y, out) => [-out * w, y, -across * d]), {});
   },
 };
 

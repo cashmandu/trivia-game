@@ -87,3 +87,20 @@ test('a model whose file is missing is a labelled box', () => {
   const { wide } = feedOf({ shape: 'model', size: [1, 1, 1], model: 'gone.json' }, new Map());
   assert.ok(wide > 10);
 });
+
+test('a vault arches over its bay and is seen from below', () => {
+  const { solid } = modelArt({ parts: [{ vault: [4, 2, 6] }] });
+  assert.deepEqual(solid.size.map((value) => Math.round(value * 100) / 100), [4, 2, 6]);
+  const heightOver = (east, north) => {
+    let best = [Infinity, 0];
+    for (let i = 0; i < solid.places.length; i += 3) {
+      const far = Math.hypot(solid.places[i] - east, solid.places[i + 2] - north);
+      if (far < best[0]) best = [far, solid.places[i + 1]];
+    }
+    return best[1];
+  };
+  assert.ok(heightOver(0, 0) > 0.99);
+  assert.ok(heightOver(0, 0.5) > 0.99, 'open to the next bay');
+  assert.ok(heightOver(0.5, 0.5) < 0.01, 'down to its corners');
+  assert.ok(solid.normals.every((value, i) => i % 3 !== 1 || value <= 0.001), 'facing down');
+});

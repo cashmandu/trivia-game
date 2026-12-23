@@ -118,7 +118,7 @@ Each room can have:
 
 - **`sky`, `ambient`**: the background colour, and light that is everywhere. Leave `ambient` at `#000000` indoors, so that all light comes from lamps. See [Light and shadow](#light-and-shadow).
 - **`lights`**: light with no lamp of its own, such as from a window. It has `at`, `color` and `reach`, and can have the same settings as a lamp.
-- **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`.
+- **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read.
@@ -208,6 +208,7 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 | --- | --- |
 | `ball` | `[width, height, depth]` |
 | `block` | `[width, height, depth]`, standing on its `at`. `taper` narrows the top |
+| `vault` | `[width, height, depth]` of one bay of arched ceiling, seen from below. `at` is where its arches start |
 | `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]` |
 | `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
 
@@ -281,11 +282,14 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `color` | The colour of the light, if it is not the colour of the thing |
 | `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows. `spread` is how wide the beam is, in degrees |
 | `up` | How high on the thing the light is, in metres. Usually its middle |
+| `bounce` | How much of the light comes back off the room and softly fills it, 0 to 1. Usually 0.42 |
+| `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |
 
 - Walls, shut doors and other `panel` things stop light. Doorways let it through.
 - Light moves with its lamp and goes out when the lamp is hidden.
 - Hang lamps just under the ceiling. For a room to feel lit, use a wide ceiling light and add spots on what matters.
-- Around 15 lamps can reach any one place before the game slows down.
+- Around 15 lamps can reach any one place before the game slows down. A narrow spot with `"bounce": 0` only counts where its beam falls, so there can be dozens of those.
+- For a room lit by spots, point a few wide lamps at the ceiling to fill it softly, then add spots with `"bounce": 0, "shadows": true` on what matters. The gala's main hall does this.
 
 The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
 

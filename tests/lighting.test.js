@@ -103,3 +103,41 @@ test('the shortcuts for speed give the same light as asking them all', () => {
     assert.ok(off.length > 300 && close > 0.99 && Math.max(...off) < 20, `${spot}: ${close}, up to ${Math.max(...off)}`);
   }
 });
+
+const spot = { at: [0, 5, 0], size: [0.1, 0.1], color: '#ffffff', glow: true, light: { reach: 12, aim: [0, 0, 0], spread: 70, bounce: 0, shadows: true } };
+const table = { shape: 'box', size: [1, 0.1, 1], at: [0, 2, 0], color: '#808080' };
+/** Draw the room from the side and say how lit a floor point is after that. */
+const drawnAt = (stage, renderer, point) => {
+  stage.camera.at = [0, 0, -4];
+  renderer.draw(stage, new Map());
+  const lamps = lampsIn(stage);
+  renderer.casting.light(lamps, renderer.casters);
+  return lightAt(point, '#000000', lamps, [0, 1, 0])[0];
+};
+
+test('a spot with shadows leaves the floor dark under what is in its light, and no further', () => {
+  const stage = stageWith({ floors: [{ area: [-5, -5, 5, 5], color: '#ffffff' }], things: { spot, table } });
+  const renderer = new Renderer(160, 90);
+  // The table is 2.9 m below the lamp and 2 m up, so its shadow is 1.7 times as wide.
+  assert.equal(drawnAt(stage, renderer, [0.7, 0, 0]), 0);
+  assert.ok(drawnAt(stage, renderer, [1.05, 0, 0]) > 0.4);
+  stage.thing('table').at = [3, 2, 0];
+  assert.ok(drawnAt(stage, renderer, [0.7, 0, 0]) > 0.4, 'the shadow goes when the table does');
+});
+
+test('a spot with no bounce lights only what is in its beam', () => {
+  const stage = stageWith({ things: { spot } });
+  assert.ok(at(stage, [0, 0, 0]) > 0.4);
+  assert.equal(at(stage, [4.5, 0, 0]), 0);
+});
+
+test('a polished floor glints under a lamp and a dull one does not', () => {
+  const brightest = (shine) => {
+    const stage = stageWith({ floors: [{ area: [-9, -9, 9, 9], color: '#202020', shine }], things: { lamp } });
+    stage.camera.at = [0, 0, -4];
+    stage.camera.pitch = -20;
+    const surface = new Renderer(160, 90).draw(stage, new Map());
+    return Math.max(...Array.from({ length: 160 * 40 }, (_, i) => surface.pixels[160 * 50 + i] & 255));
+  };
+  assert.ok(brightest(1) > brightest(0) + 30, `${brightest(1)} and ${brightest(0)}`);
+});
