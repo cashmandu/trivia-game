@@ -108,3 +108,14 @@ test('everything on the desk stays on the screen and beside the question', () =>
     assert.ok(left.y + left.height + outline <= SCREEN.height, kind);
   }
 });
+
+test('the picture of a phone off the hook reaches the edge of the screen, for its cord', () => {
+  const looks = { resting: 'phone.png', ringing: 'ringing.png', answered: 'off.png' };
+  const bottom = (state, def) => {
+    const { y, height } = itemArea({ state, def: { kind: 'phone', side: 'left', ...def } });
+    return y + height;
+  };
+  assert.equal(bottom('answered', { looks }), SCREEN.height);
+  assert.equal(bottom('resting', { looks }), bottom('ringing', { looks }));
+  assert.equal(bottom('answered', {}), bottom('resting', {}), 'without a picture it stays where it stands');
+});

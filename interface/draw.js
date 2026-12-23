@@ -17,8 +17,10 @@ const SIDE_MONITORS = { left: { x: 6, y: 44 }, right: { x: 410, y: 44 } };
 export const SIDE_SIZE = { width: 64, height: 96 };
 export const LARGEST_PAGE = { width: 300, height: 176 }; // something held up to read
 
+/** Where an item is on the screen. Its picture for some state may end on a row of its own. */
 export function itemArea(item) {
-  const { size, bottom = 258 } = itemKinds[item.def.kind];
+  const { size, bottom: usual = 258, pictureBottoms = {} } = itemKinds[item.def.kind];
+  const bottom = (item.def.looks?.[item.state] && pictureBottoms[item.state]) || usual;
   const { width, height } = size;
   const x = Math.min(Math.max(SLOTS[item.def.side] - width / 2, EDGE), SCREEN.width - EDGE - width);
   return { x, y: bottom - height, width, height };

@@ -25,6 +25,9 @@ export default {
   looks: ['resting', 'ringing', 'answered'],
   size: { width: 96, height: 72 },
   bottom: 266, // the row it stands on, nearer the player than a letter
+  // Off the hook its cord leads to the player's ear, so that picture runs down
+  // to the edge of the screen for the cord to go out of sight there.
+  pictureBottoms: { answered: 270 },
   events: ['answered'],
   sounds: [RING.sound],
   commands: {

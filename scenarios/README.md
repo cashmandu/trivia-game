@@ -273,7 +273,7 @@ These are copied pixel for pixel, so sizes are exact. `npm run check` tells you 
 | `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
 | `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
 
-In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the items lie at the two ends. A letter ends at row 258, centred at 40 or 440 across. A phone ends at row 266, 2 pixels from the side of the screen.
+In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the items lie at the two ends. A letter ends at row 258, centred at 40 or 440 across. A phone ends at row 266, 2 pixels from the side of the screen. Its `answered` picture ends at row 270, the edge of the screen, so that the cord can run off it to the player: draw the phone in it 4 pixels higher than in the others.
 
 An item without a picture for what it is doing shows its first one, and the drawn one if it has none.
 
