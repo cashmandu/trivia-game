@@ -60,22 +60,3 @@ test('Spanish and accented names can be drawn', () => {
 test('wrapped lines fit', () => {
   for (const line of wrapText('A marble cubist head topples off its pedestal', 90)) assert.ok(textWidth(line) <= 90);
 });
-
-test('light falls in clean bands, without speckles', () => {
-  const lit = {
-    ambient: '#404040',
-    lights: [{ at: [-1, 1.6, 3], color: '#a08060', reach: 6 }, { at: [2, 2, 3], color: '#806040', reach: 5 }],
-    walls: [{ from: [-20, 4], to: [20, 4], height: 9, base: -4, color: '#808080' }],
-    spots: { here: { at: [0, 0] } },
-  };
-  const stage = new Stage({ lit });
-  stage.enter('lit');
-  stage.standAt('here');
-  const surface = new Renderer(FEED.width, FEED.height).draw(stage, new Map());
-  const jumps = [];
-  for (let x = 1; x < FEED.width; x++) {
-    if (Math.abs((surface.get(x, 90) & 255) - (surface.get(x - 1, 90) & 255)) > 4) jumps.push(x);
-  }
-  assert.ok(jumps.length >= 3, 'the light does change along the wall');
-  assert.ok(jumps.every((x, i) => i === 0 || x - jumps[i - 1] > 3), `bands too thin, at ${jumps}`);
-});

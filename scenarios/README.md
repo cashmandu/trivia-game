@@ -112,7 +112,8 @@ Sizes and places are in metres: `[east, north]` on the floor, or `[east, up, nor
 
 Each room can have:
 
-- **`sky`, `ambient`, `lights`**: the background colour, the light that is everywhere, and lamps with `at`, `color` and `reach`.
+- **`sky`, `ambient`**: the background colour, and light that is everywhere. Leave `ambient` at `#000000` indoors, so that all light comes from lamps. See [Light and shadow](#light-and-shadow).
+- **`lights`**: light with no lamp of its own, such as from a window. It has `at`, `color` and `reach`, and can have the same settings as a lamp.
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall.
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
@@ -133,7 +134,8 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `hidden` | Not there until the `appear` move |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
-| `glow` | Ignores the room's light |
+| `glow` | Ignores the room's light. For lamps, screens and windows |
+| `light` | Makes it a lamp. See [Light and shadow](#light-and-shadow) |
 
 ## Art
 
@@ -205,6 +207,28 @@ An item without a picture for what it is doing shows its first one, and the draw
 
 ### Light and shadow
 
-The game adds light and shadow: a dark shape on the floor under every person and prop, and a thin line of light on the side facing the nearest lamp. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
+Light comes from lamps you can see. Any thing becomes one with `light`:
+
+```json
+"painting spot": {
+  "label": "Spot", "shape": "box", "size": [0.14, 0.2, 0.14], "at": [-11.6, 3.15, 10.2], "color": "#ffecd0", "glow": true,
+  "light": { "reach": 6, "strength": 0.9, "aim": [-13.5, 1.5, 10.2], "spread": 56 }
+}
+```
+
+| Setting | Meaning |
+| --- | --- |
+| `reach` | How far the light gets, in metres. It fades smoothly to nothing there |
+| `strength` | 1 is full. Most lamps are 0.5 to 1 |
+| `color` | The colour of the light, if it is not the colour of the thing |
+| `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows. `spread` is how wide the beam is, in degrees |
+| `up` | How high on the thing the light is, in metres. Usually its middle |
+
+- Walls, shut doors and other `panel` things stop light. Doorways let it through.
+- Light moves with its lamp and goes out when the lamp is hidden.
+- Hang lamps just under the ceiling. For a room to feel lit, use a wide ceiling light and add spots on what matters.
+- Around 15 lamps can reach any one place before the game slows down.
+
+The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
 
 Anything not drawn stays see-through. There are no half-clear pixels.
