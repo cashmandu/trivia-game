@@ -1,0 +1,117 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { FEED } from '../engine/config.js';
+import { Renderer } from '../engine/renderer.js';
+import { Stage } from '../engine/stage.js';
+import { moves, withDefaults } from '../moves/index.js';
+
+const room = {
+  ambient: '#404040',
+  floors: [{ area: [-9, -9, 9, 9], color: '#808080' }],
+  spots: { here: { at: [0, 0] }, below: { at: [0, 4], floor: -2 } },
+  things: {
+    car: { shape: 'box', size: [2, 1.5, 4], at: [0, 8] },
+    man: { size: [0.6, 1.8], at: [3, 4] },
+    case: { size: [0.4, 0.3], at: [3.4, 0.6, 4] },
+  },
+};
+const stageWith = () => {
+  const stage = new Stage({ room });
+  stage.enter('room');
+  stage.standAt('here');
+  return stage;
+};
+const start = (stage, beat) => moves[beat.move].start(stage, withDefaults(moves[beat.move], beat));
+const near = (actual, expected) =>
+  actual.forEach((value, i) => assert.ok(Math.abs(value - expected[i]) < 1e-6, `${actual} is not ${expected}`));
+
+test('a charging box stops with its front just short of the person, still on the ground', () => {
+  const stage = stageWith();
+  start(stage, { move: 'charge', thing: 'car' })(1);
+  near(stage.thing('car').at, [0, 0, 2.3]);
+});
+
+test('circling comes back round, as close as asked', () => {
+  const stage = stageWith();
+  start(stage, { move: 'circle', thing: 'man', turns: 1, closeTo: 1 })(1);
+  near(stage.thing('man').at, [0.6, 0, 0.8]);
+});
+
+test('a carried thing follows, and stays behind once let go', () => {
+  const stage = stageWith();
+  start(stage, { move: 'carry', thing: 'case', by: 'man' })(1);
+  const walk = start(stage, { move: 'slide', thing: 'man', to: [0, 6] });
+  walk(0.5);
+  stage.settle();
+  walk(1);
+  stage.settle();
+  near(stage.thing('case').at, [0.4, 0.6, 6]);
+  start(stage, { move: 'carry', thing: 'case' })(1);
+  start(stage, { move: 'slide', thing: 'man', to: [5, 5] })(1);
+  stage.settle();
+  near(stage.thing('case').at, [0.4, 0.6, 6]);
+});
+
+test('something carried by the person turns with them', () => {
+  const stage = stageWith();
+  stage.thing('case').at = [0, 1, 1];
+  start(stage, { move: 'carry', thing: 'case', by: 'camera' })(1);
+  stage.camera.yaw = 90;
+  stage.settle();
+  near(stage.thing('case').at, [1, 1, 0]);
+});
+
+test('the person can ride on a thing, but nothing can carry its own carrier', () => {
+  const stage = stageWith();
+  start(stage, { move: 'carry', by: 'car' })(1);
+  start(stage, { move: 'slide', thing: 'car', to: [2, 8] })(1);
+  stage.settle();
+  near(stage.camera.at, [2, 0, 0]);
+  assert.throws(() => start(stage, { move: 'carry', thing: 'car', by: 'camera' }), /cannot be carried/);
+});
+
+test('throwing or dropping a carried thing lets go of it', () => {
+  for (const move of ['throw', 'fall']) {
+    const stage = stageWith();
+    start(stage, { move: 'carry', thing: 'case', by: 'man' })(1);
+    start(stage, { move, thing: 'case' })(1);
+    assert.equal(stage.thing('case').carried, null);
+  }
+});
+
+test('a tumble ends lying on the ground of the place, looking up', () => {
+  const stage = stageWith();
+  start(stage, { move: 'tumble', to: 'below', turns: 2 })(1);
+  near(stage.camera.eye, [0, -1.7, 4]);
+  assert.equal(stage.camera.pitch, 30);
+});
+
+test('a shower drops exactly the count asked for', () => {
+  const stage = stageWith();
+  const step = start(stage, { move: 'shower', count: 50 });
+  for (const t of [0, 0.3, 0.7, 1]) step(t);
+  assert.equal(stage.bits.length, 50);
+});
+
+test('a flash brightens the room, then is gone', () => {
+  const stage = stageWith();
+  const renderer = new Renderer(FEED.width, FEED.height);
+  const brightness = () => {
+    const paint = renderer.draw(stage, new Map(), { standIns: false }).get(20, 170);
+    return paint & 255;
+  };
+  const before = brightness();
+  const step = start(stage, { move: 'flash', at: [0, 1, 2] });
+  step(0);
+  assert.ok(brightness() > before);
+  step(1);
+  assert.equal(brightness(), before);
+});
+
+test('fire at full covers the whole lens', () => {
+  const stage = stageWith();
+  const renderer = new Renderer(FEED.width, FEED.height);
+  start(stage, { move: 'cover', with: 'fire' })(1);
+  const flames = new Set(renderer.draw(stage, new Map()).pixels);
+  assert.ok(flames.size <= 5, `${flames.size} colours, so the room still shows`);
+});

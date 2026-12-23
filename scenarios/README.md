@@ -81,15 +81,23 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `slide` | A thing or character glides to a place |
+| `charge` | A thing rushes along the ground and stops right at its target |
+| `circle` | A thing goes round a place, closing in if asked |
+| `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed |
+| `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `open`, `shut` | Doors and lids |
 | `burst` | Rubble, splinters, sparks or gore |
-| `cover` | The lens goes `dark`, or gets `water`, `blood` or `cracks` |
+| `shower` | Paper, keys, snow or confetti rains down |
+| `flash` | A gunshot, lightning or explosion lights the room, or headlights sweep across it |
+| `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
 | `appear`, `hide` | A thing is suddenly there, or gone |
 
 Most moves take `seconds`. Each file in `moves/` lists its settings.
 
-A disaster is a few moves with different things. A piano, a chandelier and a marble head can all use `fall`. Different art, sound and timing tell them apart.
+To see most of them in action, run `npm start` and open `http://localhost:8080/tools/preview.html?scenario=_moves`.
+
+A disaster is a few moves with different things. A piano, a chandelier and a marble head can all use `fall`. Different art, sound and timing tell them apart. A hollow `box` that falls straight down over the person traps them inside, which makes a bell, a cage or a crate.
 
 ## stage.json
 

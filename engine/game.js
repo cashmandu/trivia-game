@@ -31,6 +31,7 @@ export class Game {
   update(seconds) {
     this.time += seconds;
     this.player.update(seconds);
+    this.stage.settle();
   }
 
   draw() {

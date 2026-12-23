@@ -14,6 +14,7 @@ export class Camera {
     this.eyeHeight = CAMERA.eyeHeight;
     this.yaw = 0;
     this.pitch = 0; // degrees, up is positive
+    this.carried = null; // what the person is riding on
   }
 
   get eye() {

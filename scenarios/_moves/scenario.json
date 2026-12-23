@@ -1,0 +1,108 @@
+{
+  "title": "Move gallery",
+  "player": "guide",
+  "onFeed": "tester",
+  "people": {
+    "guide": { "name": "Guide", "color": "#ffc532" },
+    "tester": { "name": "Tester", "color": "#48f9dc" }
+  },
+  "start": "charge",
+  "scenes": {
+    "charge": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "flash", "at": [-5, 1, 6], "to": [5, 1, 6], "reach": 6, "seconds": 1.2 },
+        { "move": "charge", "thing": "car", "seconds": 1.2 },
+        { "move": "tumble", "turns": 0, "seconds": 0.4 },
+        { "pause": 0.6 }
+      ],
+      "next": "circle"
+    },
+    "circle": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "appear", "thing": "canvas" },
+        { "move": "appear", "thing": "roller" },
+        { "together": [
+          { "move": "circle", "thing": "canvas", "turns": 3, "closeTo": 0.4, "seconds": 3 },
+          { "move": "circle", "thing": "roller", "turns": 3, "closeTo": 0.6, "seconds": 3 },
+          { "inOrder": [{ "pause": 2.2 }, { "move": "cover", "with": "dark", "seconds": 0.8 }] }
+        ] }
+      ],
+      "next": "carry a case"
+    },
+    "carry a case": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "carry", "thing": "case", "by": "runner" },
+        { "move": "slide", "thing": "runner", "to": [2.5, 4], "seconds": 2 },
+        { "move": "throw", "thing": "case", "seconds": 0.5 },
+        { "pause": 0.5 }
+      ],
+      "next": "ride in a car"
+    },
+    "ride in a car": {
+      "room": "yard",
+      "spot": "driving seat",
+      "beats": [
+        { "move": "sink", "metres": 0.4, "seconds": 0.4 },
+        { "move": "carry", "by": "open car" },
+        { "move": "charge", "thing": "open car", "at": "gate", "seconds": 2 },
+        { "move": "burst", "at": "gate", "color": "#815f46" },
+        { "move": "cover", "with": "cracks", "seconds": 0.2 },
+        { "pause": 0.5 }
+      ],
+      "next": "tumble"
+    },
+    "tumble": {
+      "room": "yard",
+      "spot": "top of the stairs",
+      "beats": [
+        { "pause": 0.5 },
+        { "move": "tumble", "to": "middle", "turns": 2, "seconds": 2 },
+        { "pause": 0.6 }
+      ],
+      "next": "trapped"
+    },
+    "trapped": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "pause": 0.4 },
+        { "move": "fall", "thing": "crate", "seconds": 0.7 },
+        { "sound": "thud" },
+        { "pause": 1 }
+      ],
+      "next": "shower"
+    },
+    "shower": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "shower", "count": 400, "seconds": 3 },
+        { "move": "shower", "speed": 6, "size": 0.12, "color": "#fff1cc", "seconds": 1 },
+        { "pause": 0.5 }
+      ],
+      "next": "flash and fire"
+    },
+    "flash and fire": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "pause": 0.4 },
+        { "move": "flash", "at": [2, 1.5, 5], "seconds": 0.4 },
+        { "pause": 0.4 },
+        { "together": [
+          { "move": "flash", "at": [0, 1, 4], "color": "#ff8a2a", "reach": 12, "seconds": 0.6 },
+          { "move": "cover", "with": "fire", "seconds": 0.6 }
+        ] },
+        { "pause": 0.6 }
+      ],
+      "result": "success",
+      "report": ["That is all of them."]
+    }
+  }
+}

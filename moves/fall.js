@@ -11,6 +11,7 @@ export default {
   },
   start(stage, { thing: name, onto, turns }) {
     const thing = stage.thing(name);
+    thing.carried = null; // whoever held it lets go
     const from = [...thing.at];
     const roll = thing.roll;
     const to = onto ? landing(stage, thing, onto) : [from[0], 0, from[2]];
