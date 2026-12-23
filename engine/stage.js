@@ -1,7 +1,7 @@
 // The room Carter (or whoever) is standing in: its things, camera, loose bits
 // and lens. Moves change the stage; the renderer draws it.
 
-import { Camera } from './camera.js';
+import { Camera, toRadians } from './camera.js';
 import { facingDegrees } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 
@@ -19,6 +19,7 @@ export class Stage {
     this.camera = new Camera();
     this.lens = clearLens();
     this.bits = [];
+    this.flashes = new Set(); // lights that come and go
     this.things = new Map();
     this.room = {};
     this.roomName = null;
@@ -30,6 +31,8 @@ export class Stage {
     this.room = room;
     this.roomName = name;
     this.bits = [];
+    this.flashes.clear();
+    this.camera.carried = null;
     this.lens = clearLens();
     this.things = new Map(Object.entries(room.things ?? {}).map(([key, def]) => [key, makeThing(key, def)]));
   }
@@ -38,6 +41,7 @@ export class Stage {
   standAt(spotName) {
     const spot = this.room.spots?.[spotName];
     if (!spot) throw new Error(`There is no spot called "${spotName}" in ${this.roomName}`);
+    this.camera.carried = null;
     this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
     if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
   }
@@ -76,12 +80,63 @@ export class Stage {
     }
   }
 
+  /** Rain pieces down at a steady pace from around a point. */
+  shower({ at: [x, y, z], radius, count, color, speed, size }) {
+    for (let i = 0; i < count; i++) {
+      const seed = this.bits.length;
+      const angle = scatter(seed, 1) * Math.PI * 2;
+      const away = Math.sqrt(scatter(seed, 2)) * radius;
+      this.bits.push({
+        at: [x + Math.cos(angle) * away, y + scatter(seed, 3) * 0.5, z + Math.sin(angle) * away],
+        velocity: [(scatter(seed, 4) - 0.5) * 0.6, -speed * (0.7 + scatter(seed, 5) * 0.6), (scatter(seed, 6) - 0.5) * 0.6],
+        steady: true, // light enough that it does not speed up
+        color,
+        size: size * (0.5 + scatter(seed, 7)),
+      });
+    }
+  }
+
+  /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */
+  carry(name, by) {
+    const load = this.carrier(name);
+    load.carried = null;
+    if (!by) return;
+    for (let above = this.carrier(by); above; above = above.carried?.by) {
+      if (above === load) throw new Error(`"${name}" cannot be carried by "${by}", which it is carrying`);
+    }
+    const carrier = this.carrier(by);
+    load.carried = { by: carrier, at: [...carrier.at], yaw: carrier.yaw };
+  }
+
+  carrier(name) {
+    return name === 'camera' ? this.camera : this.thing(name);
+  }
+
+  /** Bring everything carried along. Called after the moves of each frame. */
+  settle() {
+    const done = new Set();
+    const bring = (load) => {
+      if (!load.carried || done.has(load)) return;
+      done.add(load);
+      const { by, at, yaw } = load.carried;
+      bring(by); // it may be carried itself
+      const turn = by.yaw - yaw;
+      const [sin, cos] = [Math.sin(toRadians(turn)), Math.cos(toRadians(turn))];
+      const [east, up, north] = load.at.map((value, i) => value - at[i]);
+      load.at = [by.at[0] + east * cos + north * sin, by.at[1] + up, by.at[2] + north * cos - east * sin];
+      load.yaw += turn;
+      load.carried = { by, at: [...by.at], yaw: by.yaw };
+    };
+    for (const thing of this.things.values()) bring(thing);
+    bring(this.camera);
+  }
+
   update(seconds) {
     this.time += seconds;
     for (const thing of this.things.values()) thing.roll += thing.spin * seconds;
     for (const bit of this.bits) {
       if (bit.at[1] <= 0.02 && bit.velocity[1] <= 0) continue; // landed
-      bit.velocity[1] -= GRAVITY * seconds;
+      if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
       bit.at = bit.at.map((value, i) => value + bit.velocity[i] * seconds);
       bit.at[1] = Math.max(0.02, bit.at[1]);
     }
@@ -108,5 +163,6 @@ function makeThing(name, def) {
     hangs: def.hangs ?? false, // rolls round its top instead of its middle
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids
+    carried: null, // what it goes along with
   };
 }

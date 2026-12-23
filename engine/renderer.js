@@ -35,7 +35,7 @@ export class Renderer {
     for (const wall of room.walls ?? []) this.wall(wall);
     const visible = [...stage.things.values()].filter((thing) => thing.visible);
     for (const thing of visible) this.thing(thing, art.get(thing.art), stage);
-    this.light(room);
+    this.light(room, stage.flashes);
     for (const sign of room.signs ?? []) this.sign(sign);
     for (const bit of stage.bits) this.bit(bit);
     if (standIns) this.labels(visible.filter((thing) => !art.get(thing.art)), stage.camera);
@@ -131,11 +131,17 @@ export class Renderer {
     }
   }
 
-  light({ ambient = '#ffffff', lights = [] }) {
+  light({ ambient = '#ffffff', lights = [] }, flashes) {
     const { surface, depth, glow, view } = this;
     const split = (paint) => [color(paint) & 255, (color(paint) >> 8) & 255, (color(paint) >> 16) & 255];
     const [ar, ag, ab] = split(ambient).map((n) => n / 255);
-    const lamps = lights.map(({ at: [x, y, z], reach, color: paint }) => ({ x, y, z, reach, tint: split(paint).map((n) => n / 255) }));
+    const lamps = [...lights, ...flashes].map(({ at: [x, y, z], reach, color: paint, strength = 1 }) => ({
+      x,
+      y,
+      z,
+      reach,
+      tint: split(paint).map((n) => (n / 255) * strength),
+    }));
     for (let index = 0; index < depth.length; index++) {
       if (depth[index] === 0 || glow[index]) continue;
       const x = index % surface.width;

@@ -1,9 +1,17 @@
-// Things that happen to the camera itself: darkness, water, blood, cracks.
+// Things that happen to the camera itself: darkness, water, blood, cracks, fire.
 // Each is a number from 0 (none) to 1 (covers the lens).
 
 import { color, mix } from './surface.js';
 
-export const LENS_STYLES = ['dark', 'water', 'blood', 'cracks'];
+export const LENS_STYLES = ['dark', 'water', 'blood', 'cracks', 'fire'];
+const FLAMES = [
+  { edge: 0.22, paint: '#fff1cc' },
+  { edge: 0.42, paint: '#ffc532' },
+  { edge: 0.68, paint: '#ff8a2a' },
+  { edge: 0.88, paint: '#e84122' },
+  { edge: 1, paint: '#7a2412' },
+];
+
 export const clearLens = () => Object.fromEntries(LENS_STYLES.map((style) => [style, 0]));
 
 export function drawLens(surface, lens) {
@@ -35,6 +43,20 @@ export function drawLens(surface, lens) {
       const bend = angle + (scatter(i, 6) - 0.5);
       surface.line(cx, cy, mx, my, '#dfe9ea');
       surface.line(mx, my, mx + Math.cos(bend) * reach * 0.5, my + Math.sin(bend) * reach * 0.5, '#aebcc0');
+    }
+  }
+  if (lens.fire > 0) {
+    // A ragged ball of flame that swells from low in the middle.
+    const [cx, cy] = [width * 0.5, height * 0.7];
+    const full = Math.hypot(width / 2, cy) * 1.5;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const angle = Math.atan2(y - cy, x - cx);
+        const ragged = 1 + 0.12 * Math.sin(angle * 7 + 1) + 0.08 * Math.sin(angle * 17) + 0.05 * Math.sin(angle * 31);
+        const out = Math.hypot(x - cx, y - cy) / (full * lens.fire * ragged);
+        const flame = FLAMES.find(({ edge }) => out < edge);
+        if (flame) surface.set(x, y, flame.paint);
+      }
     }
   }
   if (lens.dark > 0) {

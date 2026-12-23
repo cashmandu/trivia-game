@@ -13,6 +13,7 @@ export default {
   },
   start(stage, { thing: name, at, arc, turns }) {
     const thing = stage.thing(name);
+    thing.carried = null; // whoever held it lets go
     const from = [...thing.at];
     const to = landing(stage, thing, at);
     const roll = thing.roll;
