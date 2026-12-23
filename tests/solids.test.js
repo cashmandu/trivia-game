@@ -14,6 +14,9 @@ const parts = {
   block: { block: [1, 1, 1] },
 };
 
+/** A square that faces south, from its two bottom corners. */
+const sail = { skin: [[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]]] };
+
 /** The space inside a solid. It only comes out positive when every side faces out. */
 function volume({ corners, places }) {
   const point = (i) => [0, 1, 2].map((k) => places[corners[i] * 3 + k]);
@@ -44,6 +47,8 @@ test('a model file with mistakes says which part is wrong', () => {
   assert.match(problemsWith({ parts: [{ cube: [1, 1, 1] }] })[0], /part 1 needs one of ball/);
   assert.match(problemsWith({ parts: [{ ball: [1, 1, 1], colour: 'red' }] })[0], /unknown setting "colour"/);
   assert.match(problemsWith({ parts: [{ loft: [1, 2, 3] }] })[0], /"loft" to be/);
+  assert.deepEqual(problemsWith({ parts: [sail] }), []);
+  assert.match(problemsWith({ parts: [{ skin: [sail.skin[0], [[0, 1, 0]]] }] })[0], /"skin" to be/);
 });
 
 test('a puffed up picture is deep in the middle and thin at its outline', () => {
@@ -143,4 +148,11 @@ test('a broken solid comes apart into closed pieces that cover all of its outsid
     const spots = spotsOf(whole, i);
     if (new Set(spots).size === 3) assert.ok(seen.has(spots.sort().join(' '))); // some at the ends are flat as a line
   }
+});
+
+test('a skin faces the way its rows say, and its mirror image faces the same way', () => {
+  const { normals, paints, size } = solidFrom({ parts: [{ ...sail, mirrored: true }] });
+  assert.equal(paints.length, 4);
+  assert.equal(size[0], 2);
+  for (let i = 0; i < normals.length; i += 3) assert.ok(normals[i + 2] < -0.99, 'every corner should face south');
 });

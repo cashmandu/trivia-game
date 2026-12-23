@@ -41,7 +41,7 @@
       ],
       "water": [{ "area": [-8, 2, 8, 12], "height": -0.1, "color": "#35c4c4", "clear": 3.4 }],
       "shoals": {
-        "fish": { "model": "shared/models/piranha.json", "count": 12, "size": [0.13, 0.29, 0.39], "area": [-5, 3, 5, 9], "depths": [-0.8, -0.4] }
+        "fish": { "model": "shared/models/piranha.json", "count": 12, "size": [0.2, 0.3, 0.44], "area": [-5, 3, 5, 9], "depths": [-0.8, -0.4] }
       },
       "walls": [{ "from": [-8, 2], "to": [8, 2], "height": 1.6, "base": -1.6, "color": "#8f7f70" }],
       "spots": {

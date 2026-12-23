@@ -231,8 +231,9 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 | `vault` | `[width, height, depth]` of one bay of arched ceiling, seen from below. `at` is where its arches start |
 | `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]` |
 | `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
+| `skin` | Rows of points, each `[east, up, north]`, from the bottom row up and from left to right as seen from outside. For anything the others can't make: car bodies, sails, curtains. It only shows from outside, so cloth needs a second one facing the other way |
 
-Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
+Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. `mirrored` adds the same part on the other side, west for east, for wheels, arms and wings. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
 
 For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
 
@@ -242,7 +243,7 @@ For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few col
 "floors": [{ "area": [0, 0, 8, 6], "height": -1.5, "color": "#6fb5a8" }],
 "water": [{ "area": [0, 0, 8, 6], "height": -0.1, "color": "#35c4c4", "clear": 3.4 }],
 "shoals": {
-  "piranhas": { "model": "shared/models/piranha.json", "count": 28, "size": [0.13, 0.29, 0.39], "area": [1, 1, 7, 5], "depths": [-0.8, -0.4] }
+  "piranhas": { "model": "shared/models/piranha.json", "count": 28, "size": [0.2, 0.3, 0.44], "area": [1, 1, 7, 5], "depths": [-0.8, -0.4] }
 }
 ```
 

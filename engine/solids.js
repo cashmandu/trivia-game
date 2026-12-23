@@ -13,8 +13,9 @@ const PARTS = {
   tube: { list: true, about: 'a list of [east, up, north, thickness] along it, and maybe how many degrees it twists by there' },
   block: { list: false, about: '[width, height, depth]' },
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
+  skin: { list: true, rows: true, about: 'at least two rows of [east, up, north] points, all rows equally long' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -28,9 +29,11 @@ export function problemsWith({ parts } = {}) {
     const say = (text) => `part ${i + 1} ${text}`;
     if (!kind) return [say(`needs one of ${partKinds.join(', ')}`)];
     const unknown = Object.keys(part).filter((key) => key !== kind && key !== 'name' && !SETTINGS.includes(key));
-    const numbers = PARTS[kind].list ? part[kind] : [part[kind]];
-    const right = Array.isArray(numbers) && numbers.length >= (PARTS[kind].list ? 2 : 1)
-      && numbers.every((row) => Array.isArray(row) && row.length >= 3 && row.every(Number.isFinite));
+    const { list, rows } = PARTS[kind];
+    const points = (row) => Array.isArray(row) && row.length >= 3 && row.every(Number.isFinite);
+    const numbers = list ? part[kind] : [part[kind]];
+    const right = Array.isArray(numbers) && numbers.length >= (list ? 2 : 1)
+      && numbers.every(rows ? (row) => Array.isArray(row) && row.length >= 2 && row.length === numbers[0].length && row.every(points) : points);
     return [
       ...unknown.map((key) => say(`has an unknown setting "${key}"; use ${SETTINGS.join(', ')}`)),
       ...(right ? [] : [say(`needs "${kind}" to be ${PARTS[kind].about}`)]),
@@ -149,7 +152,9 @@ export function solidFrom({ parts }) {
     if (part.speckle) speckles.push(speckled({ colors: part.speckle, grain: part.grain, holes: part.holes }));
     const style = { paint: color(paint), shine, mirror, glow, facets, speck: part.speckle ? speckles.length : 0 };
     const move = placer(at, turn);
-    makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => row.map(move)), { ...style, ...joined }));
+    const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
+    make((row) => row);
+    if (part.mirrored) make((row) => row.map(([east, up, north]) => [-east, up, north]).reverse());
   }
   return { ...mesh.finished(), speckles };
 }
@@ -210,6 +215,10 @@ const makers = {
     sheet([low.map(() => [0, 0, 0]), low], { ring: true, facets: true });
     sheet([low, high], { ring: true, facets: true });
     sheet([high, high.map(() => [0, height, 0])], { ring: true, facets: true });
+  },
+
+  skin({ skin }, sheet) {
+    sheet(skin, {});
   },
 
   // Two round tunnels crossing. Each side is its own sheet, so the edges where they meet stay sharp.
