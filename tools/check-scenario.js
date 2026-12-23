@@ -87,12 +87,13 @@ function checkBasics(scenario, rooms, errors) {
         if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
       }
       if (thing.light) {
-        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up'];
+        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows'];
         for (const key of Object.keys(thing.light)) {
           if (!known.includes(key)) errors.push(`${where} has a "light" with an unknown setting "${key}"; use ${known.join(', ')}`);
         }
         if (!(thing.light.reach > 0)) errors.push(`${where} has a "light" that needs a "reach" in metres`);
-        const { aim } = thing.light;
+        const { aim, shadows } = thing.light;
+        if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
         if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
       }
       if (thing.model && thing.shape !== 'model') errors.push(`${where} has a "model", so it needs "shape": "model"`);
