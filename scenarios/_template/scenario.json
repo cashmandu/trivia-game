@@ -52,7 +52,6 @@
         { "speaker": "knight", "line": "Do step forward." },
         { "move": "look", "at": "portcullis" },
         { "move": "fall", "thing": "portcullis", "onto": "camera", "seconds": 0.6 },
-        { "sound": "thud" },
         { "move": "cover", "with": "blood", "seconds": 0.3 },
         { "move": "cover", "with": "dark" }
       ],
@@ -63,7 +62,6 @@
       "beats": [
         { "speaker": "knight", "line": "Catch." },
         { "move": "throw", "thing": "shield", "turns": 2 },
-        { "sound": "thud" },
         { "move": "cover", "with": "dark" }
       ],
       "result": "failure",
