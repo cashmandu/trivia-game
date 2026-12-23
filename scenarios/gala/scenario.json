@@ -71,8 +71,8 @@
       "beats": [
         {
           "together": [
-            { "move": "walk", "via": ["entrance"], "to": "loop", "look": "doors", "seconds": 6 },
-            { "inOrder": [{ "pause": 4.5 }, { "desk": "ring", "item": "phone" }] }
+            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "lookOver": 1, "seconds": 13.9 },
+            { "inOrder": [{ "pause": 12.4 }, { "desk": "ring", "item": "phone" }] }
           ]
         },
         { "waitFor": "phone.answered" },
@@ -103,13 +103,13 @@
     },
     "bust": {
       "beats": [
-        { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 2.8 },
+        { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 5.6 },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "inside picasso", "look": "marble head", "seconds": 1.8 },
+        { "move": "walk", "to": "inside picasso", "look": "marble head", "lookOver": 1, "seconds": 2.2 },
         { "speaker": "carter", "line": "I think it’s interactive." },
         { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
-        { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.6 },
+        { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.9 },
         { "together": [
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "seconds": 0.2 },
           { "move": "sink", "metres": 1.4, "seconds": 0.5 }
@@ -122,10 +122,10 @@
     },
     "sunflower": {
       "beats": [
-        { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 2.5 },
+        { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 4.6 },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "seconds": 1.8 },
+        { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "lookOver": 1, "seconds": 2.2 },
         { "speaker": "carter", "line": "It’s still spinning." },
         { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
         { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 },
@@ -141,16 +141,19 @@
     },
     "lilies": {
       "beats": [
-        { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 2.8 },
+        { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 5.6 },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.2 },
+        { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.8 },
         { "speaker": "carter", "line": "The lilies are real." },
-        { "move": "burst", "at": "footbridge", "color": "#815f46", "art": "art/debris-splinters.png", "frames": 6, "size": 0.3, "count": 40, "speed": 3, "seconds": 0.4 },
+        { "move": "burst", "at": [-32, 0, 29.6], "color": "#815f46", "art": "art/debris-splinters.png", "frames": 6, "size": 0.3, "count": 40, "speed": 3, "seconds": 0.4 },
         { "together": [
           { "move": "sink", "thing": "footbridge", "metres": 3, "seconds": 0.8 },
+          { "move": "sink", "thing": "far footbridge", "metres": 3, "seconds": 0.8 },
           { "move": "sink", "thing": "south rail", "metres": 3, "seconds": 0.8 },
+          { "move": "sink", "thing": "far south rail", "metres": 3, "seconds": 0.8 },
           { "move": "sink", "thing": "north rail", "metres": 3, "seconds": 0.8 },
+          { "move": "sink", "thing": "far north rail", "metres": 3, "seconds": 0.8 },
           { "move": "sink", "metres": 2.6, "seconds": 0.8 },
           { "inOrder": [
             { "pause": 0.55 },
@@ -169,10 +172,10 @@
     },
     "salon": {
       "beats": [
-        { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 2.4 },
+        { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 4.6 },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "dali door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 3.2 },
+        { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 4.2 },
         { "move": "walk", "to": "in the salon", "look": "dealer and study", "seconds": 1.6 },
         { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." },
         { "move": "pose", "thing": "dealer", "pose": "raise" },
@@ -193,7 +196,7 @@
     "canvas": {
       "beats": [
         { "speaker": "dealer", "line": "Allow me to demonstrate." },
-        { "move": "look", "at": [-17, 1.6, 10.2], "seconds": 0.4 },
+        { "move": "look", "at": [-44, 1.6, 23.2], "seconds": 0.4 },
         { "move": "appear", "thing": "left roller" },
         { "move": "appear", "thing": "right roller" },
         { "together": [
@@ -201,8 +204,8 @@
           { "move": "open", "thing": "right wall panel" }
         ] },
         { "together": [
-          { "move": "slide", "thing": "left roller", "to": [-12.2, 8.7], "seconds": 1.4 },
-          { "move": "slide", "thing": "right roller", "to": [-12.2, 11.7], "seconds": 1.4 }
+          { "move": "slide", "thing": "left roller", "to": [-39.2, 21.7], "seconds": 1.4 },
+          { "move": "slide", "thing": "right roller", "to": [-39.2, 24.7], "seconds": 1.4 }
         ] },
         { "move": "appear", "thing": "canvas" },
         { "move": "appear", "thing": "more canvas" },
@@ -235,26 +238,26 @@
     "paper press": {
       "beats": [
         { "speaker": "dealer", "line": "Mind your sleeves." },
-        { "move": "slide", "thing": "mona lisa", "to": [-13.5, -0.05, 10.2], "seconds": 0.8 },
+        { "move": "slide", "thing": "mona lisa", "to": [-40.5, -0.05, 23.2], "seconds": 0.8 },
         { "move": "appear", "thing": "press plate" },
         { "together": [
-          { "move": "slide", "thing": "press plate", "to": [-13.5, 2.05, 10.2], "seconds": 1 },
-          { "move": "slide", "thing": "left press post", "to": [-13.5, 0, 9.65], "seconds": 1 },
-          { "move": "slide", "thing": "right press post", "to": [-13.5, 0, 10.75], "seconds": 1 }
+          { "move": "slide", "thing": "press plate", "to": [-40.5, 2.05, 23.2], "seconds": 1 },
+          { "move": "slide", "thing": "left press post", "to": [-40.5, 0, 22.65], "seconds": 1 },
+          { "move": "slide", "thing": "right press post", "to": [-40.5, 0, 23.75], "seconds": 1 }
         ] },
         { "together": [
           { "move": "hold", "thing": "carter hands", "pose": "reach", "seconds": 0.3 },
-          { "move": "walk", "to": "close to the study", "look": [-13.5, 1.4, 10.2], "seconds": 0.6 }
+          { "move": "walk", "to": "close to the study", "look": [-40.5, 1.4, 23.2], "seconds": 0.6 }
         ] },
         { "pause": 0.3 },
-        { "move": "fall", "thing": "press plate", "onto": [-13.5, 1, 10.2], "seconds": 0.25 },
+        { "move": "fall", "thing": "press plate", "onto": [-40.5, 1, 23.2], "seconds": 0.25 },
         { "together": [
           { "move": "hold", "thing": "carter hands", "amount": 0, "seconds": 0.15 },
-          { "move": "burst", "at": [-13, 1.2, 10.2], "color": "#fff1cc", "art": "art/debris-paper.png", "frames": 4, "size": 0.12, "count": 120, "speed": 3 },
+          { "move": "burst", "at": [-40, 1.2, 23.2], "color": "#fff1cc", "art": "art/debris-paper.png", "frames": 4, "size": 0.12, "count": 120, "speed": 3 },
           { "move": "shower", "color": "#fff1cc", "art": "art/debris-paper.png", "frames": 4, "size": 0.12, "count": 500, "radius": 0.8, "seconds": 2 }
         ] },
         { "move": "appear", "thing": "last sheet" },
-        { "move": "slide", "thing": "last sheet", "to": [-13.2, 1.2, 10.2], "seconds": 1.6 },
+        { "move": "slide", "thing": "last sheet", "to": [-40.2, 1.2, 23.2], "seconds": 1.6 },
         { "pause": 1.2 },
         { "move": "cover", "with": "dark", "seconds": 0.5 }
       ],
@@ -268,15 +271,15 @@
         { "move": "appear", "thing": "copper bell" },
         { "move": "appear", "thing": "north shaft light" },
         { "move": "appear", "thing": "south shaft light" },
-        { "move": "look", "at": [-13, 6.4, 10.2], "seconds": 0.7 },
-        { "move": "slide", "thing": "ceiling painting", "to": [-17.3, 3.45, 10.2], "seconds": 1.2 },
+        { "move": "look", "at": [-40, 6.4, 23.2], "seconds": 0.7 },
+        { "move": "slide", "thing": "ceiling painting", "to": [-44.3, 3.45, 23.2], "seconds": 1.2 },
         { "pause": 0.8 },
         { "together": [
           { "move": "fall", "thing": "copper bell", "seconds": 1.1 },
           { "inOrder": [
             { "pause": 0.7 },
             { "move": "appear", "thing": "clapper" },
-            { "move": "fall", "thing": "clapper", "onto": [-12, 1.84, 10.2], "seconds": 0.25 },
+            { "move": "fall", "thing": "clapper", "onto": [-39, 1.84, 23.2], "seconds": 0.25 },
             { "sound": "audio/bell.mp3" },
             { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0 },
             { "move": "appear", "thing": "inside of the bell" },
@@ -297,16 +300,16 @@
       "beats": [
         { "speaker": "carter", "line": "Poplar. You’ve got yours too close to the lamp." },
         { "move": "pose", "thing": "dealer", "pose": "stand" },
-        { "move": "slide", "thing": "dealer", "to": [-14.4, 10], "seconds": 1.2 },
+        { "move": "slide", "thing": "dealer", "to": [-41.4, 23], "seconds": 1.2 },
         { "together": [
-          { "move": "slide", "thing": "dealer", "to": [-16.4, 7.8], "seconds": 1.4 },
-          { "move": "slide", "thing": "lamp", "to": [-13.7, 1, 7.2], "seconds": 1.4 },
-          { "move": "slide", "thing": "lamp stand", "to": [-13.7, 7.2], "seconds": 1.4 },
+          { "move": "slide", "thing": "dealer", "to": [-43.4, 20.8], "seconds": 1.4 },
+          { "move": "slide", "thing": "lamp", "to": [-40.7, 1, 20.2], "seconds": 1.4 },
+          { "move": "slide", "thing": "lamp stand", "to": [-40.7, 20.2], "seconds": 1.4 },
           { "move": "look", "at": "red curtain", "seconds": 1.4 }
         ] },
         { "move": "open", "thing": "red curtain" },
         { "speaker": "dealer", "line": "You’re hired." },
-        { "move": "walk", "via": ["at the curtain"], "to": "behind the curtain", "look": [-15.4, 1.6, 5.5], "seconds": 3 }
+        { "move": "walk", "via": ["at the curtain"], "to": "behind the curtain", "look": [-42.4, 1.6, 18.5], "seconds": 3 }
       ],
       "next": "auction"
     },
@@ -315,7 +318,7 @@
       "spot": "behind the curtain",
       "beats": [
         { "move": "open", "thing": "black curtain" },
-        { "move": "walk", "via": [[-15.4, 3.4]], "to": "back of the hall", "look": "chandelier", "seconds": 3 },
+        { "move": "walk", "via": [[-42.4, 16.25]], "to": "back of the hall", "look": "chandelier", "seconds": 3 },
         { "pause": 0.6 },
         { "move": "walk", "to": "in the aisle", "look": "the sale", "seconds": 2.6 },
         { "desk": "deliver", "item": "catalogue" },
@@ -355,17 +358,17 @@
         { "pause": 0.6 },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
         { "together": [
-          { "move": "slide", "thing": "left stage curtain", "to": [-28.5, 0.6, -2.5], "seconds": 1.6 },
-          { "move": "slide", "thing": "right stage curtain", "to": [-28.5, 0.6, 3], "seconds": 1.6 },
-          { "move": "look", "at": [-28.5, 2.4, 0.25], "seconds": 1.2 }
+          { "move": "slide", "thing": "left stage curtain", "to": [-65, 1, 12.538], "seconds": 1.6 },
+          { "move": "slide", "thing": "right stage curtain", "to": [-65, 1, 19.963], "seconds": 1.6 },
+          { "move": "look", "at": [-65, 2.8, 16.25], "seconds": 1.2 }
         ] },
         { "pause": 0.5 },
         { "move": "pose", "thing": "auctioneer", "pose": "reach" },
         { "speaker": "auctioneer", "line": "Do come up." },
-        { "move": "walk", "to": "foot of the steps", "look": [-28.5, 1.8, 0.25], "seconds": 3 },
+        { "move": "walk", "to": "foot of the steps", "look": [-65, 2.2, 16.25], "seconds": 4.6 },
         { "together": [
-          { "move": "walk", "to": "top of the steps", "seconds": 0.9 },
-          { "move": "sink", "metres": -0.6, "seconds": 0.9 }
+          { "move": "walk", "to": "top of the steps", "seconds": 1.1 },
+          { "move": "sink", "metres": -1, "seconds": 1.1 }
         ] },
         { "move": "walk", "to": "under the piano", "look": "auctioneer", "seconds": 2.6 },
         { "move": "pose", "thing": "auctioneer", "pose": "stand" },
@@ -386,7 +389,7 @@
         ] },
         { "pause": 1 },
         { "move": "appear", "thing": "last key" },
-        { "move": "fall", "thing": "last key", "onto": [-30.2, 0.6, 0.35], "turns": 1.5, "seconds": 1.1 },
+        { "move": "fall", "thing": "last key", "onto": [-66.7, 1, 16.35], "turns": 1.5, "seconds": 1.1 },
         { "move": "cover", "with": "dark", "seconds": 0.4 }
       ],
       "result": "failure",
@@ -407,7 +410,7 @@
           { "inOrder": [
             { "pause": 0.4 },
             { "move": "pose", "thing": "auctioneer", "pose": "point", "seconds": 0 },
-            { "move": "throw", "thing": "c4", "at": [-20.5, 1.25, 0.25], "arc": 1, "turns": 2, "seconds": 0.8 },
+            { "move": "throw", "thing": "c4", "at": [-50.1, 1.25, 16.25], "arc": 2, "turns": 3, "seconds": 1.2 },
             { "move": "hold", "thing": "c4", "seconds": 0.15 }
           ] }
         ] },
@@ -417,9 +420,9 @@
         { "together": [
           { "move": "flash", "at": "camera", "color": "#ffffff", "reach": 14, "seconds": 0.6 },
           { "move": "cover", "with": "fire", "seconds": 0.15 },
-          { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#ffc532", "count": 120, "speed": 7, "seconds": 0.8 },
-          { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#e84122", "count": 100, "speed": 6, "seconds": 0.8 },
-          { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#815f46", "count": 80, "speed": 5, "seconds": 0.8 }
+          { "move": "burst", "at": [-50.4, 1.4, 16.25], "color": "#ffc532", "count": 120, "speed": 7, "seconds": 0.8 },
+          { "move": "burst", "at": [-50.4, 1.4, 16.25], "color": "#e84122", "count": 100, "speed": 6, "seconds": 0.8 },
+          { "move": "burst", "at": [-50.4, 1.4, 16.25], "color": "#815f46", "count": 80, "speed": 5, "seconds": 0.8 }
         ] },
         { "move": "cover", "with": "dark", "seconds": 0.3 },
         { "move": "hide", "thing": "chandelier" },
@@ -450,10 +453,10 @@
         { "move": "open", "thing": "crate lid", "seconds": 0.3 },
         { "pause": 0.5 },
         { "together": [
-          { "move": "throw", "thing": "crocodile", "at": [-25.6, 0.25], "arc": 0.5, "turns": 0, "seconds": 0.5 },
-          { "move": "look", "at": [-25.6, 0.6, 0.25], "seconds": 0.5 }
+          { "move": "throw", "thing": "crocodile", "at": [-61.9, 16.25], "arc": 0.5, "turns": 0, "seconds": 0.5 },
+          { "move": "look", "at": [-61.9, 0.6, 16.25], "seconds": 0.5 }
         ] },
-        { "move": "slide", "thing": "crocodile", "to": [-22.4, 0.25], "seconds": 0.8 },
+        { "move": "slide", "thing": "crocodile", "to": [-52, 16.25], "seconds": 1.9 },
         { "move": "throw", "thing": "crocodile", "arc": 0.3, "turns": 0, "seconds": 0.4 },
         { "together": [
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "seconds": 0.15 },
@@ -489,11 +492,11 @@
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
         { "together": [
           { "inOrder": [
-            { "move": "slide", "thing": "buyer", "to": [-23.2, 0.25], "seconds": 0.7 },
-            { "move": "slide", "thing": "buyer", "to": [-25.7, 0.25], "seconds": 1.1 },
-            { "move": "slide", "thing": "buyer", "to": [-25.7, -5.8], "seconds": 1.8 }
+            { "move": "slide", "thing": "buyer", "to": [-52.8, 16.25], "seconds": 0.7 },
+            { "move": "slide", "thing": "buyer", "to": [-62, 16.25], "seconds": 2 },
+            { "move": "slide", "thing": "buyer", "to": [-62, 7.2], "seconds": 2 }
           ] },
-          { "inOrder": [{ "pause": 0.7 }, { "move": "look", "at": "buyer", "seconds": 1.3 }, { "move": "look", "at": [-25.7, 1.4, -4.8], "seconds": 1.2 }] }
+          { "inOrder": [{ "pause": 0.7 }, { "move": "look", "at": "buyer", "seconds": 2.2 }, { "move": "look", "at": [-62, 1.4, 8.2], "seconds": 1.2 }] }
         ] }
       ],
       "result": "unfinished",

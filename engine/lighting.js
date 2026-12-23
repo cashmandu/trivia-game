@@ -173,6 +173,9 @@ function blocks(wall, lamp, x, y, z) {
 /** Does a wall keep a lamp's light from "all", "some" or "none" of a box? */
 function shades(wall, lamp, low, high) {
   const ofLamp = sideOf(wall, lamp.x, lamp.z);
+  // Most walls have the lamp and the whole box on one side. Rule those out first.
+  const corners = [sideOf(wall, low[0], low[2]), sideOf(wall, low[0], high[2]), sideOf(wall, high[0], low[2]), sideOf(wall, high[0], high[2])];
+  if (ofLamp > 0 ? Math.min(...corners) > -2 * OFF_THE_WALL : Math.max(...corners) < 2 * OFF_THE_WALL) return 'none';
   const past = [0, 0, 0, 0]; // corners whose light passes left, right, under and over the wall
   let [same, through] = [0, 0];
   for (let corner = 0; corner < 8; corner++) {
