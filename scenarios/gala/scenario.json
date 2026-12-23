@@ -5,7 +5,8 @@
   "people": {
     "director": { "name": "Director", "color": "#ffc532" },
     "carter": { "name": "Agent Carter", "color": "#48f9dc" },
-    "informant": { "name": "Informant", "color": "#bb7b44" }
+    "informant": { "name": "Informant", "color": "#bb7b44" },
+    "dealer": { "name": "Dealer", "color": "#eae1c6" }
   },
   "desk": {
     "colors": {
@@ -163,11 +164,147 @@
         { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 2.4 },
         { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
         { "together": [{ "sound": "creak" }, { "move": "open", "thing": "dali door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "inside dali", "look": "red curtain", "seconds": 1.8 },
-        { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." }
+        { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 3.2 },
+        { "move": "walk", "to": "in the salon", "look": "dealer and study", "seconds": 1.6 },
+        { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." },
+        { "move": "pose", "thing": "dealer", "pose": "raise" },
+        { "speaker": "dealer", "line": "A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on?" }
+      ],
+      "question": {
+        "prompt": "What is the original Mona Lisa painted on?",
+        "correct": "B",
+        "options": [
+          { "id": "A", "label": "Canvas", "reply": "Canvas.", "next": "canvas" },
+          { "id": "B", "label": "Wood", "reply": "Wood. Poplar.", "next": "hired" },
+          { "id": "C", "label": "Linen paper", "reply": "Linen paper.", "next": "paper press" },
+          { "id": "D", "label": "Copper", "reply": "Copper.", "next": "copper bell" }
+        ]
+      },
+      "explanation": "Leonardo painted the Mona Lisa on a poplar wood panel. A promising eight seconds in the restoration business."
+    },
+    "canvas": {
+      "beats": [
+        { "speaker": "dealer", "line": "Allow me to demonstrate." },
+        { "move": "look", "at": [-17, 1.6, 10.2], "seconds": 0.4 },
+        { "move": "appear", "thing": "left roller" },
+        { "move": "appear", "thing": "right roller" },
+        { "together": [
+          { "sound": "creak" },
+          { "move": "open", "thing": "left wall panel" },
+          { "move": "open", "thing": "right wall panel" }
+        ] },
+        { "together": [
+          { "move": "slide", "thing": "left roller", "to": [-12.2, 8.7], "seconds": 1.4 },
+          { "move": "slide", "thing": "right roller", "to": [-12.2, 11.7], "seconds": 1.4 }
+        ] },
+        { "move": "appear", "thing": "canvas" },
+        { "move": "appear", "thing": "more canvas" },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "circle", "thing": "left roller", "turns": 2, "closeTo": 0.7, "seconds": 3 },
+          { "move": "circle", "thing": "right roller", "turns": 2, "closeTo": 0.7, "seconds": 3 },
+          { "move": "circle", "thing": "canvas", "turns": 2, "closeTo": 0.4, "seconds": 3 },
+          { "move": "circle", "thing": "more canvas", "turns": 2, "closeTo": 0.4, "seconds": 3 },
+          { "inOrder": [{ "pause": 1.2 }, { "sound": "paper" }, { "pause": 1 }, { "move": "cover", "with": "dark", "seconds": 0.8 }] }
+        ] },
+        { "sound": "thud" },
+        { "pause": 0.8 }
+      ],
+      "next": "hung up"
+    },
+    "hung up": {
+      "spot": "over the fireplace",
+      "beats": [
+        { "move": "hide", "thing": "left roller" },
+        { "move": "hide", "thing": "right roller" },
+        { "move": "hide", "thing": "canvas" },
+        { "move": "hide", "thing": "more canvas" },
+        { "move": "appear", "thing": "wooden back" },
+        { "move": "cover", "with": "dark", "amount": 0.35, "seconds": 0.6 },
+        { "pause": 1.8 },
+        { "move": "cover", "with": "dark", "seconds": 0.5 }
+      ],
+      "result": "failure",
+      "explainFrom": "salon"
+    },
+    "paper press": {
+      "beats": [
+        { "speaker": "dealer", "line": "Mind your sleeves." },
+        { "move": "slide", "thing": "mona lisa", "to": [-13.5, -0.05, 10.2], "seconds": 0.8 },
+        { "move": "appear", "thing": "press plate" },
+        { "together": [
+          { "sound": "creak" },
+          { "move": "slide", "thing": "press plate", "to": [-13.5, 2.05, 10.2], "seconds": 1 },
+          { "move": "slide", "thing": "left press post", "to": [-13.5, 0, 9.65], "seconds": 1 },
+          { "move": "slide", "thing": "right press post", "to": [-13.5, 0, 10.75], "seconds": 1 }
+        ] },
+        { "together": [
+          { "move": "hold", "thing": "carter hands", "pose": "reach", "seconds": 0.3 },
+          { "move": "walk", "to": "close to the study", "look": [-13.5, 1.4, 10.2], "seconds": 0.6 }
+        ] },
+        { "pause": 0.3 },
+        { "move": "fall", "thing": "press plate", "onto": [-13.5, 1, 10.2], "seconds": 0.25 },
+        { "together": [
+          { "sound": "thud" },
+          { "sound": "paper" },
+          { "move": "hold", "thing": "carter hands", "amount": 0, "seconds": 0.15 },
+          { "move": "burst", "at": [-13, 1.2, 10.2], "color": "#fff1cc", "count": 120, "speed": 3 },
+          { "move": "shower", "color": "#fff1cc", "count": 500, "radius": 0.8, "seconds": 2 }
+        ] },
+        { "move": "appear", "thing": "last sheet" },
+        { "move": "slide", "thing": "last sheet", "to": [-13.2, 1.2, 10.2], "seconds": 1.6 },
+        { "pause": 1.2 },
+        { "move": "cover", "with": "dark", "seconds": 0.5 }
+      ],
+      "result": "failure",
+      "explainFrom": "salon"
+    },
+    "copper bell": {
+      "beats": [
+        { "move": "walk", "to": "close to the study", "look": "dealer", "seconds": 0.9 },
+        { "speaker": "dealer", "line": "That rings a bell." },
+        { "move": "appear", "thing": "copper bell" },
+        { "move": "look", "at": [-12.6, 3.4, 10.2], "seconds": 0.5 },
+        { "together": [
+          { "sound": "creak" },
+          { "move": "slide", "thing": "ceiling painting", "to": [-17.3, 3.45, 10.2], "seconds": 1.2 }
+        ] },
+        { "pause": 0.4 },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "fall", "thing": "copper bell", "seconds": 0.6 },
+          { "move": "look", "at": [-13.5, 1.6, 10.2], "seconds": 0.6 }
+        ] },
+        { "sound": "thud" },
+        { "pause": 0.5 },
+        { "move": "appear", "thing": "clapper" },
+        { "move": "throw", "thing": "clapper", "arc": -0.2, "turns": 0, "seconds": 0.5 },
+        { "sound": "thud" },
+        { "move": "cover", "with": "cracks", "seconds": 0.2 },
+        { "pause": 0.4 },
+        { "move": "cover", "with": "dark", "seconds": 0.4 },
+        { "pause": 1.5 },
+        { "sound": "crack" },
+        { "pause": 0.6 }
+      ],
+      "result": "failure",
+      "explainFrom": "salon"
+    },
+    "hired": {
+      "beats": [
+        { "speaker": "carter", "line": "Poplar. You’ve got yours too close to the lamp." },
+        { "move": "pose", "thing": "dealer", "pose": "stand" },
+        { "move": "slide", "thing": "dealer", "to": [-14.4, 10], "seconds": 1.2 },
+        { "together": [
+          { "move": "slide", "thing": "dealer", "to": [-16.4, 7.8], "seconds": 1.4 },
+          { "move": "slide", "thing": "lamp", "to": [-13.7, 7.2], "seconds": 1.4 },
+          { "move": "look", "at": "red curtain", "seconds": 1.4 }
+        ] },
+        { "together": [{ "sound": "paper" }, { "move": "open", "thing": "red curtain" }] },
+        { "speaker": "dealer", "line": "You’re hired." }
       ],
       "result": "unfinished",
-      "report": ["Right door. Carter is in.", "Question 2 has not been built yet."]
+      "report": ["Right answer. Carter is through the curtain.", "Question 3 has not been built yet."]
     }
   }
 }
