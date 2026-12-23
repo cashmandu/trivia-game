@@ -8,7 +8,7 @@ import { Stage } from './stage.js';
 import { Player } from './player.js';
 import { silence } from './sound.js';
 import { Desk } from '../interface/desk.js';
-import { drawScreen, itemArea } from '../interface/draw.js';
+import { drawScreen, itemArea, roomFor } from '../interface/draw.js';
 import { restartChoiceAt, restartChoiceFor } from '../interface/restart.js';
 import { themeFor } from '../interface/theme.js';
 import { inside } from '../interface/question-types/multiple-choice.js';
@@ -57,7 +57,7 @@ export class Game {
 
   answerAt(point) {
     const { question } = this.player;
-    return question && questionTypes[typeOf(question)].click(question, point, SCREEN);
+    return question && questionTypes[typeOf(question)].click(question, point, roomFor(this.desk));
   }
 
   /** After a wrong answer the player picks where to restart. Otherwise anything restarts. */

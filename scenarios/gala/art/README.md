@@ -338,9 +338,9 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `desk` | 480 x 270 pixels | the room, the desk and the three monitors | `art` of `desk` |
 | `monitor-target` | 64 x 96 pixels | security camera picture | `art` of a monitor |
 | `monitor-map` | 64 x 96 pixels | map of the harbour | `art` of a monitor |
-| `phone` | 96 x 72 pixels | red phone | desk look `resting` |
-| `phone-ringing` | 192 x 72 pixels | the handset hopping, 2 frames | desk look `ringing` |
-| `phone-off` | 96 x 72 pixels | without its handset | desk look `answered` |
+| `phone` | 128 x 96 pixels | grey office phone, its receiver on the right | desk look `resting` |
+| `phone-ringing` | 256 x 96 pixels | the receiver hopping on its cord, 2 frames | desk look `ringing` |
+| `phone-off` | 128 x 96 pixels | receiver lifted, the cord running off the bottom of the screen | desk look `answered` |
 | `letter` | 49 x 35 pixels | sealed envelope | desk look `sealed` |
 | `letter-read` | 48 x 35 pixels | the card lying there | desk look `read` |
 | `card` | 240 x 176 pixels | the card held up | desk look `open` |
