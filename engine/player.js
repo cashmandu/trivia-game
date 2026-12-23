@@ -1,0 +1,113 @@
+// Plays a scenario: runs each scene's beats, asks its question, follows the
+// answer and handles endings. It knows nothing about any particular story.
+
+import { sequence, startBeat } from './beats.js';
+import { questionTypes, typeOf } from '../interface/question-types/index.js';
+
+const SECONDS_OF_BLACK = 1.2;
+
+export class Player {
+  /** onAnswer(question, answer) is optional, for tools that want to listen. */
+  constructor({ scenario, stage, desk, sound, onAnswer = () => {} }) {
+    this.scenario = scenario;
+    this.stage = stage;
+    this.desk = desk;
+    this.sound = sound;
+    this.onAnswer = onAnswer;
+    this.start();
+  }
+
+  /** Begin again from the briefing with a clean room and desk. */
+  start() {
+    this.stage.reset();
+    this.desk.reset();
+    this.sound.stopAll();
+    this.show = { subtitle: null, card: null };
+    this.question = null;
+    this.timeLeft = null;
+    this.ending = null;
+    this.goTo(this.scenario.start);
+  }
+
+  get world() {
+    return { stage: this.stage, desk: this.desk, sound: this.sound, show: this.show };
+  }
+
+  goTo(sceneId) {
+    const scene = this.scenario.scenes[sceneId];
+    if (!scene) throw new Error(`There is no scene called "${sceneId}"`);
+    this.sceneId = sceneId;
+    this.scene = scene;
+    if (scene.room) this.stage.enter(scene.room);
+    if (scene.spot) this.stage.standAt(scene.spot);
+    this.phase = 'beats';
+    this.step = sequence(scene.beats ?? [], this.world);
+  }
+
+  /** Move the story on by a slice of time. Called once per drawn frame. */
+  update(seconds) {
+    if (this.phase === 'question') return this.updateQuestion(seconds);
+    if (this.phase === 'ending') return;
+    this.stage.update(seconds);
+    if (!this.step(seconds)) return;
+
+    if (this.phase === 'reply') this.goTo(this.destination);
+    else if (this.phase === 'black') this.phase = 'ending';
+    else if (this.scene.question) this.ask(this.scene.question);
+    else if (this.scene.result) this.end(this.scene.result);
+    else this.goTo(this.scene.next);
+  }
+
+  ask(question) {
+    this.phase = 'question';
+    this.question = question;
+    this.timeLeft = question.timer ? question.timer.seconds : null;
+    this.waiting = null;
+  }
+
+  updateQuestion(seconds) {
+    const { timer } = this.question;
+    if (!timer) return; // untimed questions freeze the room
+    this.stage.update(seconds);
+    if (timer.waiting?.length) {
+      this.waiting ??= sequence(timer.waiting, this.world);
+      if (this.waiting(seconds)) this.waiting = null; // loop
+    }
+    this.timeLeft = Math.max(0, this.timeLeft - seconds);
+    if (this.timeLeft < 1e-6) {
+      this.question = null;
+      this.goTo(timer.next);
+    }
+  }
+
+  /** The player committed. Only the first answer counts. */
+  answer(answer) {
+    if (this.phase !== 'question') return;
+    const { question } = this;
+    const outcome = questionTypes[typeOf(question)].resolve(question, answer);
+    if (!outcome) return;
+    this.onAnswer(question, answer);
+    this.question = null;
+    this.destination = outcome.next;
+    this.phase = 'reply';
+    // Right or wrong, the reply is delivered exactly the same way.
+    this.step = startBeat({ speaker: this.scenario.player, line: outcome.reply, voice: outcome.voice }, this.world);
+  }
+
+  end(result) {
+    const asked = this.scenario.scenes[this.scene.explainFrom];
+    this.ending = {
+      result,
+      lines: this.scene.report ?? [],
+      ...(asked && {
+        prompt: asked.question.prompt,
+        correct: questionTypes[typeOf(asked.question)].correctAnswer(asked.question),
+        explanation: asked.explanation,
+      }),
+    };
+    this.show.subtitle = null;
+    this.sound.stopAll();
+    this.phase = 'black';
+    this.step = startBeat({ pause: SECONDS_OF_BLACK }, this.world);
+  }
+}

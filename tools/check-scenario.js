@@ -1,0 +1,249 @@
+// Finds mistakes in a scenario. First it reads the files; if they make sense,
+// it plays every route from start to finish without a screen.
+//
+// Returns { errors, todo }: errors break the game, todo is work still to do.
+
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { artPaths, drawnArt, isFile, resolvePath, soundNames } from '../engine/assets.js';
+import { autoplay, exits, routes } from '../engine/autoplay.js';
+import { beatType, beatTypes } from '../engine/beats.js';
+import { missingLetters } from '../engine/font.js';
+import { Game } from '../engine/game.js';
+import { questionTypes, typeOf } from '../interface/question-types/index.js';
+import { itemKinds } from '../interface/desk-items/index.js';
+import { moves } from '../moves/index.js';
+import { sounds } from '../shared/sounds/index.js';
+import { ROOT } from './scenario-files.js';
+
+const RESULTS = ['success', 'failure', 'unfinished'];
+const NOT_SETTINGS = ['move', 'note'];
+
+export async function checkScenario(name, { scenario, rooms }) {
+  const errors = [];
+  const todo = [];
+
+  checkBasics(scenario, rooms, errors);
+  if (errors.length === 0) checkScenes(scenario, rooms, errors, todo);
+  const art = await checkFiles(name, scenario, rooms, errors, todo);
+  if (errors.length === 0) playEveryRoute(scenario, rooms, art, errors);
+  return { errors, todo };
+}
+
+function checkBasics(scenario, rooms, errors) {
+  for (const key of ['title', 'player', 'onFeed', 'people', 'start', 'scenes']) {
+    if (!scenario[key]) errors.push(`scenario.json has no "${key}"`);
+  }
+  if (errors.length) return;
+  for (const key of ['player', 'onFeed']) {
+    if (!scenario.people[scenario[key]]) errors.push(`"${key}" is "${scenario[key]}", who is not in "people"`);
+  }
+  for (const [id, person] of Object.entries(scenario.people)) {
+    if (!person.name || !person.color) errors.push(`${id} in "people" needs a name and a color`);
+  }
+  if (!scenario.scenes[scenario.start]) errors.push(`"start" is "${scenario.start}", which is not a scene`);
+  const sides = new Set();
+  for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
+    if (!itemKinds[item.kind]) errors.push(`desk item "${id}" has unknown kind "${item.kind}"; use ${list(itemKinds)}`);
+    if (!['left', 'right'].includes(item.side)) errors.push(`desk item "${id}" needs "side": "left" or "right"`);
+    if (sides.has(item.side)) errors.push(`two desk items are both on the ${item.side}`);
+    sides.add(item.side);
+  }
+  for (const [roomName, room] of Object.entries(rooms)) {
+    for (const [thingName, thing] of Object.entries(room.things ?? {})) {
+      const where = `thing "${thingName}" in room "${roomName}"`;
+      const sizes = thing.shape === 'box' ? 3 : 2;
+      if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
+      if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
+      if (thing.shape && !['card', 'panel', 'box'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
+      if (room.spots?.[thingName]) errors.push(`${where} has the same name as a spot`);
+    }
+  }
+}
+
+function checkScenes(scenario, rooms, errors, todo) {
+  const reached = routes(scenario);
+  const inRoom = roomsByScene(scenario, reached);
+
+  for (const [id, scene] of Object.entries(scenario.scenes)) {
+    const problem = (text) => errors.push(`scene "${id}": ${text}`);
+    const words = (text) => {
+      const missing = missingLetters(text ?? '');
+      if (missing.length) problem(`the lettering has no ${missing.map((letter) => `"${letter}"`).join(', ')} in "${text}"`);
+    };
+    if (!reached.has(id)) problem('nothing leads here');
+    if (scene.room && !rooms[scene.room]) problem(`there is no room "${scene.room}" in stage.json`);
+
+    const room = rooms[inRoom.get(id)];
+    if (scene.spot && room && !room.spots?.[scene.spot]) problem(`there is no spot "${scene.spot}"`);
+    const context = { scenario, room, problem, words };
+    for (const beat of scene.beats ?? []) checkBeat(beat, context);
+
+    const { question } = scene;
+    const ways = [question, scene.result, scene.next].filter(Boolean).length;
+    if (ways !== 1) problem('needs exactly one of "question", "result" or "next"');
+    if (question) checkQuestion(scene, context);
+    for (const { next, label } of exits(scene)) {
+      if (!scenario.scenes[next]) problem(`${label ? `"${label}"` : '"next"'} leads to "${next}", which does not exist`);
+    }
+    if (scene.result) {
+      if (!RESULTS.includes(scene.result)) problem(`"result" must be one of ${RESULTS.join(', ')}`);
+      if (scene.result === 'failure' && !scenario.scenes[scene.explainFrom]?.question) {
+        problem('a failure needs "explainFrom" naming the scene that asked the question');
+      }
+      if (scene.result === 'unfinished') todo.push(`the story stops at "${id}"`);
+      (scene.report ?? []).forEach(words);
+    }
+  }
+}
+
+function checkQuestion(scene, { problem, words, ...context }) {
+  const { question } = scene;
+  const type = questionTypes[typeOf(question)];
+  if (!type) return problem(`unknown question type "${question.type}"; use ${list(questionTypes)}`);
+  type.problems(question).forEach((text) => problem(`the question ${text}`));
+  if (!question.prompt) problem('the question has no "prompt"');
+  if (!scene.explanation) problem('needs an "explanation", the punchline after a wrong answer');
+  [question.prompt, scene.explanation, ...question.options.flatMap((o) => [o.label, o.reply])].forEach(words);
+  if (question.timer) {
+    if (!(question.timer.seconds > 0)) problem('the timer needs "seconds"');
+    if (!question.timer.next) problem('the timer needs a "next" scene for when time runs out');
+    if (type.allAnswers(question).some(({ next }) => next === question.timer.next)) {
+      problem('running out of time needs its own scene');
+    }
+    for (const beat of question.timer.waiting ?? []) checkBeat(beat, { problem, words, ...context });
+  }
+}
+
+function checkBeat(beat, context) {
+  const { scenario, problem, words } = context;
+  const type = beatType(beat);
+  const items = scenario.desk?.items ?? {};
+  switch (type) {
+    case undefined:
+      return problem(`does not understand ${JSON.stringify(beat)}; a beat uses one of ${list(beatTypes)}`);
+    case 'line':
+      if (!scenario.people[beat.speaker]) problem(`"${beat.speaker}" speaks but is not in "people"`);
+      return words(beat.line);
+    case 'text':
+      if (!Array.isArray(beat.text)) return problem('"text" must be a list of lines');
+      return beat.text.forEach(words);
+    case 'together':
+    case 'inOrder':
+      return beat[type].forEach((inner) => checkBeat(inner, context));
+    case 'desk': {
+      const item = items[beat.item];
+      if (!item) return problem(`there is no "${beat.item}" on the desk`);
+      const { commands } = itemKinds[item.kind];
+      if (!commands[beat.desk]) problem(`a ${item.kind} cannot "${beat.desk}"; it can ${list(commands)}`);
+      return;
+    }
+    case 'waitFor': {
+      const [name, event] = beat.waitFor.split('.');
+      if (!items[name]) return problem(`waits for "${name}", which is not on the desk`);
+      const { events } = itemKinds[items[name].kind];
+      if (!events.includes(event)) problem(`waits for "${beat.waitFor}"; a ${items[name].kind} only has ${events.join(', ')}`);
+      return;
+    }
+    case 'move':
+      return checkMove(beat, context);
+  }
+}
+
+function checkMove(beat, { room, problem }) {
+  const move = moves[beat.move];
+  if (!move) return problem(`there is no move "${beat.move}"; the moves are ${list(moves)}`);
+  if (!room) return problem(`uses the move "${beat.move}" before any scene has set a "room"`);
+  const say = (text) => problem(`${beat.move}: ${text}`);
+  for (const key of Object.keys(beat)) {
+    if (!move.settings[key] && !NOT_SETTINGS.includes(key)) say(`has no setting "${key}"; it has ${list(move.settings)}`);
+  }
+  const isPlace = (value) =>
+    Array.isArray(value)
+      ? [2, 3].includes(value.length) && value.every((n) => typeof n === 'number')
+      : value === 'camera' || Boolean(room.spots?.[value] || room.things?.[value]);
+  const tests = {
+    thing: (value) => Boolean(room.things?.[value]) || `there is no thing "${value}" in this room`,
+    place: (value) => isPlace(value) || `there is no spot or thing "${value}" in this room`,
+    places: (value) => (Array.isArray(value) && value.every(isPlace)) || `${JSON.stringify(value)} is not a list of places`,
+    number: (value) => typeof value === 'number' || `${JSON.stringify(value)} should be a number`,
+    seconds: (value) => (typeof value === 'number' && value >= 0) || `${JSON.stringify(value)} should be a number of seconds`,
+    color: (value) => /^#[0-9a-f]{6}$/i.test(value) || `"${value}" should look like #aabbcc`,
+    choice: (value, spec) => spec.choices.includes(value) || `"${value}" should be one of ${spec.choices.join(', ')}`,
+  };
+  for (const [key, spec] of Object.entries(move.settings)) {
+    if (beat[key] === undefined) {
+      if (spec.required) say(`needs "${key}"`);
+      continue;
+    }
+    const result = tests[spec.type](beat[key], spec);
+    if (result !== true) say(result);
+  }
+}
+
+/** A scene without a "room" carries on in the one before it. */
+function roomsByScene(scenario, reached) {
+  const found = new Map();
+  const visit = (id, before) => {
+    const scene = scenario.scenes[id];
+    if (!scene || found.has(id)) return;
+    const room = scene.room ?? before;
+    found.set(id, room);
+    for (const { next } of exits(scene)) visit(next, room);
+  };
+  if (reached.size) visit(scenario.start, undefined);
+  return found;
+}
+
+async function checkFiles(name, scenario, rooms, errors, todo) {
+  const art = new Map();
+  const onDisk = (path) => join(ROOT, resolvePath(name, path));
+  for (const { path } of artPaths(scenario, rooms)) {
+    if (!existsSync(onDisk(path))) errors.push(`the art file ${path} does not exist`);
+    else if (path.endsWith('.js')) {
+      try {
+        const drawn = drawnArt(await import(pathToFileURL(onDisk(path)).href));
+        drawn.frame(0);
+        art.set(path, drawn);
+      } catch (error) {
+        errors.push(`the art file ${path} does not draw: ${error.message}`);
+      }
+    }
+  }
+  for (const sound of soundNames(scenario)) {
+    if (isFile(sound) ? !existsSync(onDisk(sound)) : !sounds[sound]) errors.push(`there is no sound "${sound}"`);
+  }
+
+  const boxes = Object.values(rooms).flatMap((room) =>
+    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art).map(([thing]) => thing),
+  );
+  if (boxes.length) todo.push(`${boxes.length} things have no art yet: ${boxes.join(', ')}`);
+  for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
+    if (item.pictureOf && !item.art) todo.push(`the ${id} still needs its picture: ${item.pictureOf}`);
+  }
+  const count = (pattern) => JSON.stringify(scenario.scenes).match(pattern)?.length ?? 0;
+  const spoken = count(/"(line|reply)":/g);
+  const silent = spoken - count(/"voice":/g);
+  if (silent > 0) todo.push(`${silent} of ${spoken} spoken lines have no voice yet`);
+  return art;
+}
+
+function playEveryRoute(scenario, rooms, art, errors) {
+  for (const [id, answers] of routes(scenario)) {
+    if (!scenario.scenes[id].result) continue;
+    const game = new Game({ scenario, rooms, art });
+    let frame = 0;
+    try {
+      // Drawing every frame is slow; a couple a second still catches mistakes.
+      autoplay(game, answers, ({ player }) => player.phase === 'ending', () => {
+        if (frame++ % 6 === 0) game.draw();
+      });
+      game.draw();
+    } catch (error) {
+      errors.push(`playing through to "${id}": ${error.message}`);
+    }
+  }
+}
+
+const list = (object) => Object.keys(object).join(', ');

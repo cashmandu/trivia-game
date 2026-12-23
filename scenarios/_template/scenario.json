@@ -1,0 +1,82 @@
+{
+  "title": "The Castle Gate",
+  "player": "advisor",
+  "onFeed": "pip",
+  "people": {
+    "advisor": { "name": "Royal Advisor", "color": "#ffc532" },
+    "pip": { "name": "Squire Pip", "color": "#8fc46a" },
+    "knight": { "name": "Knight", "color": "#aebcc0" }
+  },
+  "desk": {
+    "colors": { "wall": "#2a2420", "metal": "#815f46", "panel": "#3a2418", "panelLight": "#5c3b26", "accent": "#e8b86a" },
+    "monitors": {
+      "left": { "title": "GATE", "lines": ["One knight", "In a mood"] },
+      "right": { "title": "WEATHER", "lines": ["Grim"] }
+    },
+    "items": {
+      "scroll": { "kind": "letter", "side": "right", "pictureOf": "A drawing of a spider", "text": "The password is its number of legs." }
+    }
+  },
+  "start": "briefing",
+  "scenes": {
+    "briefing": {
+      "beats": [{ "text": ["The year 1204.", "You advise the King. Pip needs to get through the gate."] }],
+      "next": "gate"
+    },
+    "gate": {
+      "room": "gatehouse",
+      "spot": "road",
+      "beats": [
+        { "move": "walk", "to": "before the gate", "look": "knight", "seconds": 3 },
+        { "desk": "deliver", "item": "scroll" },
+        { "waitFor": "scroll.closed" },
+        { "speaker": "knight", "line": "Password. Be quick." }
+      ],
+      "question": {
+        "prompt": "How many legs does a spider have?",
+        "correct": "B",
+        "timer": {
+          "seconds": 8,
+          "waiting": [{ "move": "swing", "thing": "knight", "degrees": 5, "seconds": 2 }],
+          "next": "shield"
+        },
+        "options": [
+          { "id": "A", "label": "Six", "reply": "Six.", "next": "portcullis" },
+          { "id": "B", "label": "Eight", "reply": "Eight.", "next": "inside" }
+        ]
+      },
+      "explanation": "Eight. The knight counts them every night."
+    },
+    "portcullis": {
+      "beats": [
+        { "speaker": "knight", "line": "Do step forward." },
+        { "move": "look", "at": "portcullis" },
+        { "move": "fall", "thing": "portcullis", "onto": "camera", "seconds": 0.6 },
+        { "sound": "thud" },
+        { "move": "cover", "with": "blood", "seconds": 0.3 },
+        { "move": "cover", "with": "dark" }
+      ],
+      "result": "failure",
+      "explainFrom": "gate"
+    },
+    "shield": {
+      "beats": [
+        { "speaker": "knight", "line": "Catch." },
+        { "move": "throw", "thing": "shield", "turns": 2 },
+        { "sound": "thud" },
+        { "move": "cover", "with": "dark" }
+      ],
+      "result": "failure",
+      "explainFrom": "gate"
+    },
+    "inside": {
+      "beats": [
+        { "move": "open", "thing": "gate", "seconds": 1.5 },
+        { "move": "walk", "to": "courtyard", "seconds": 3 },
+        { "speaker": "pip", "line": "Told you spiders would come up." }
+      ],
+      "result": "success",
+      "report": ["Pip is in.", "The spiders are unharmed."]
+    }
+  }
+}
