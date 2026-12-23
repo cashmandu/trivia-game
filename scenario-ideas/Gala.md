@@ -112,7 +112,7 @@ Any scenario idea fits: rooms, disasters, characters, jokes, clues, art, sounds.
 
 -
 
-### Person 3
+### Granite
 
 -
 
