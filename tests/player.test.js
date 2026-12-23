@@ -66,7 +66,8 @@ test('an early phone pickup is remembered and the walk still finishes', () => {
   assert.equal(game.player.show.subtitle, null);
   autoplay(game, [], ({ player }) => player.show.subtitle?.speaker === 'informant');
   const [x, , z] = game.stage.camera.at;
-  assert.ok(Math.hypot(x - 3, z - 9) < 0.001);
+  const [toX, , toZ] = game.stage.place('loop');
+  assert.ok(Math.hypot(x - toX, z - toZ) < 0.001);
 });
 
 test('going again starts from the briefing with a clean room and desk', () => {

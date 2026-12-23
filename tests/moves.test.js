@@ -31,6 +31,16 @@ test('a charging box stops with its front just short of the person, still on the
   near(stage.thing('car').at, [0, 0, 2.3]);
 });
 
+test('a walk faces ahead until near the end, or turns to look the whole way if asked', () => {
+  const headingHalfway = (settings) => {
+    const stage = stageWith();
+    start(stage, { move: 'walk', to: [0, 8], look: [9, 8], ...settings })(0.5);
+    return stage.camera.yaw;
+  };
+  assert.equal(headingHalfway({}), 0);
+  assert.ok(headingHalfway({ lookOver: 1 }) > 20);
+});
+
 test('circling comes back round, as close as asked', () => {
   const stage = stageWith();
   start(stage, { move: 'circle', thing: 'man', turns: 1, closeTo: 1 })(1);

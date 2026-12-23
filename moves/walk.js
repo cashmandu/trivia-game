@@ -1,7 +1,7 @@
 import { toDegrees, turnBetween } from '../engine/camera.js';
 import { between, betweenPoints } from './ease.js';
 
-const TURN_PER_LEG = 0.35; // part of each leg spent turning to face it
+const TURN_PER_LEG = 0.35; // part of each leg spent turning to face it, or to "look" at the end
 
 export default {
   name: 'walk',
@@ -10,9 +10,10 @@ export default {
     to: { type: 'place', required: true, about: 'where to stop' },
     via: { type: 'places', default: [], about: 'places to pass through on the way' },
     look: { type: 'place', about: 'what to be facing on arrival' },
+    lookOver: { type: 'number', default: TURN_PER_LEG, about: 'how much of the last stretch is spent turning to "look": 1 is all of it' },
     seconds: { type: 'seconds', default: 3 },
   },
-  start(stage, { to, via, look }) {
+  start(stage, { to, via, look, lookOver }) {
     const { camera } = stage;
     const flat = (target) => {
       const [x, , z] = stage.place(target);
@@ -40,11 +41,11 @@ export default {
       const turned = Math.min(1, part / TURN_PER_LEG);
       camera.yaw = turnBetween(from.yaw, heading, turned);
       camera.pitch = between(from.pitch, 0, turned);
-      if (look && leg === lengths.length - 1 && part > 1 - TURN_PER_LEG) {
+      if (look && leg === lengths.length - 1 && part > 1 - lookOver) {
         const target = camera.anglesTo(stage.place(look));
-        const settle = (part - 1 + TURN_PER_LEG) / TURN_PER_LEG;
-        camera.yaw = turnBetween(heading, target.yaw, settle);
-        camera.pitch = between(0, target.pitch, settle);
+        const settle = (part - 1 + lookOver) / lookOver;
+        camera.yaw = turnBetween(camera.yaw, target.yaw, settle);
+        camera.pitch = between(camera.pitch, target.pitch, settle);
       }
     };
   },

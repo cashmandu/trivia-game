@@ -82,7 +82,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `slide` | A thing or character glides to a place |
