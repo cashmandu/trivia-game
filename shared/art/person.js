@@ -7,10 +7,10 @@
 // "metres" must match the thing's size in stage.json. Everything else has a
 // default. wear(tools) draws what makes someone unique: a cap, a flower, a tool.
 
-import { CLEAR, Surface, color, mix } from '../../engine/surface.js';
+import { Surface, mix } from '../../engine/surface.js';
+import { INK, outline } from './outline.js';
 
 const PIXELS_PER_METRE = 72; // right for someone about 2.8 m from the camera
-const INK = '#0b0b12';
 const STEPS_PER_SECOND = 1.8;
 
 // Where a hand and its elbow go, as [across, up], in parts of the person's height.
@@ -20,6 +20,7 @@ const POSES = {
   palm: { elbow: [0.17, 0.66], hand: [0.155, 0.82], open: true }, // stop!
   point: { elbow: [0.16, 0.68], hand: [0.09, 0.72] },
   reach: { elbow: [0.15, 0.62], hand: [0.05, 0.6], open: true },
+  grip: { elbow: [0.16, 0.62], hand: [0.045, 0.62], both: true },
   surrender: { elbow: [0.17, 0.72], hand: [0.15, 0.93], open: true, both: true },
 };
 
@@ -206,18 +207,4 @@ export function person({
   }
 
   return { size, draw };
-}
-
-/** One dark pixel all the way round, so people stand out from any wall. */
-function outline(surface) {
-  const { width, height } = surface;
-  const before = surface.pixels.slice();
-  const solid = (x, y) => x >= 0 && y >= 0 && x < width && y < height && before[y * width + x] !== CLEAR;
-  const ink = color(INK);
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      if (solid(x, y)) continue;
-      if (solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1)) surface.pixels[y * width + x] = ink;
-    }
-  }
 }

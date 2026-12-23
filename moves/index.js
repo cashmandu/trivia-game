@@ -10,6 +10,7 @@ import cover from './cover.js';
 import fall from './fall.js';
 import flash from './flash.js';
 import hide from './hide.js';
+import hold from './hold.js';
 import look from './look.js';
 import open from './open.js';
 import pose from './pose.js';
@@ -25,7 +26,7 @@ import tumble from './tumble.js';
 import walk from './walk.js';
 
 const all = [
-  appear, burst, carry, charge, circle, cover, fall, flash, hide, look, open, pose,
+  appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, look, open, pose,
   shower, shut, sink, slide, spin, swing, throwMove, topple, tumble, walk,
 ];
 

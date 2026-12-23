@@ -64,6 +64,28 @@
         { "move": "pose", "thing": "runner", "pose": "stand" },
         { "move": "slide", "thing": "runner", "to": [-3, 9], "seconds": 3 }
       ],
+      "next": "hands"
+    },
+    "hands": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "hold", "thing": "hands" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "hands", "pose": "raise" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "hands", "pose": "palm" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "hands", "pose": "point" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "hands", "pose": "reach" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "hands", "pose": "grip" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "hands", "pose": "surrender" },
+        { "pause": 0.5 },
+        { "move": "hold", "thing": "hands", "amount": 0 }
+      ],
       "next": "ride in a car"
     },
     "ride in a car": {

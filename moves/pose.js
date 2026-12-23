@@ -1,8 +1,8 @@
-export const POSES = ['stand', 'raise', 'palm', 'point', 'reach', 'surrender'];
+export const POSES = ['stand', 'raise', 'palm', 'point', 'reach', 'grip', 'surrender'];
 
 export default {
   name: 'pose',
-  about: 'Someone changes what their arms are doing and stays that way. Works on people made with shared/art/person.js.',
+  about: 'Someone changes what their arms are doing and stays that way. Works on people made with shared/art/person.js and hands made with shared/art/hands.js.',
   settings: {
     thing: { type: 'thing', required: true },
     pose: { type: 'choice', choices: POSES, required: true, about: '"stand" puts their arms back down' },
