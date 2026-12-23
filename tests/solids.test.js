@@ -104,3 +104,23 @@ test('a vault arches over its bay and is seen from below', () => {
   assert.ok(heightOver(0.5, 0.5) < 0.01, 'down to its corners');
   assert.ok(solid.normals.every((value, i) => i % 3 !== 1 || value <= 0.001), 'facing down');
 });
+
+test('polished metal shows bright and dark bands of the room, and dull metal does not', () => {
+  const bands = (mirror) => {
+    const art = new Map([['ball.json', modelArt({ parts: [{ ball: [1, 1, 1], color: '#808080', mirror }] })]]);
+    const stage = new Stage({
+      room: {
+        things: {
+          ball: { shape: 'model', model: 'ball.json', size: [2, 2, 2], at: [0, 0, 3] },
+          lamp: { shape: 'box', size: [0.1, 0.1, 0.1], at: [0, 3, -3], glow: true, light: { reach: 20, bounce: 1 } },
+        },
+      },
+    });
+    stage.enter('room');
+    stage.camera.at = [0, 0, 0];
+    const surface = new Renderer(160, 90).draw(stage, art);
+    const down = Array.from({ length: 50 }, (_, i) => surface.pixels[(35 + i) * 160 + 80] & 255).filter(Boolean);
+    return Math.max(...down.slice(1).map((value, i) => Math.abs(value - down[i])));
+  };
+  assert.ok(bands(1) > bands(0) + 20, `${bands(1)} and ${bands(0)}`);
+});

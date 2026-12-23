@@ -42,6 +42,7 @@ export class Renderer {
     this.facing = new Uint16Array(width * height); // which of this.normals
     this.slopes = new Float32Array(width * height * 3); // which way each pixel of a model faces
     this.shine = new Float32Array(width * height); // 0 for dull, up to 1 for polished
+    this.mirror = new Float32Array(width * height); // and how much of the room shows in it
     this.casting = new Casting();
   }
 
@@ -56,6 +57,7 @@ export class Renderer {
     this.ground.fill(0);
     this.owner.fill(0);
     this.shine.fill(0);
+    this.mirror.fill(0);
     this.drawing = 0;
     this.normals = [null]; // which way each flat shape faces; 0 is for models, whose pixels each face their own way
     const lamps = lampsIn(stage);
@@ -216,7 +218,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { places, normals, corners, paints, shines, glows, picture: art }, camera) {
+  model(thing, { places, normals, corners, paints, shines, mirrors, glows, picture: art }, camera) {
     const { view, surface, depth, slopes } = this;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
     const base = place(thing, [0, 0, 0], camera);
@@ -310,6 +312,7 @@ export class Renderer {
           this.ground[index] = 0;
           this.owner[index] = this.drawing;
           this.shine[index] = shines[face];
+          this.mirror[index] = mirrors[face];
           this.facing[index] = 0;
           for (let k = 0; k < 3; k++) slopes[index * 3 + k] = sa * facing[a * 3 + k] + sb * facing[b * 3 + k] + sc * facing[c * 3 + k];
         }
@@ -372,6 +375,7 @@ export class Renderer {
           this.ground[index] = ground ? 1 : 0;
           this.owner[index] = this.drawing;
           this.shine[index] = shine;
+          this.mirror[index] = 0;
           this.facing[index] = facing;
         }
       }
@@ -380,7 +384,7 @@ export class Renderer {
 
   /** Turn up, or down, every pixel by the lamps and shadows that reach it. */
   light({ ambient = '#ffffff' }, lamps, shadows, rims) {
-    const { surface, depth, glow, ground, owner, view, facing, normals, shine, slopes } = this;
+    const { surface, depth, glow, ground, owner, view, facing, normals, shine, mirror, slopes } = this;
     const base = parts(ambient);
     // Is the next pixel over something further away than this one?
     const open = (index, next) => owner[next] !== owner[index] && depth[next] < depth[index];
@@ -490,6 +494,7 @@ export class Renderer {
               else if (y > 0 && open(index, index - surface.width)) edge = rim.top;
             }
             const paint = surface.pixels[index];
+            if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * mirrored(nx, ny, nz, worldX - eyeX, worldY - eyeY, worldZ - eyeZ);
             surface.pixels[index] = solidOf(
               (paint & 255) * sum[0] * ease * kept + edge[0] + glint[0] * GLINT,
               ((paint >> 8) & 255) * sum[1] * ease * kept + edge[1] + glint[1] * GLINT,
@@ -785,6 +790,20 @@ const picture = (surface, mirrored) => (u, v) => {
   const y = Math.min(surface.height - 1, Math.max(0, Math.floor(v * surface.height)));
   return surface.pixels[y * surface.width + x];
 };
+
+/**
+ * How bright a polished surface looks from what it reflects: a light ceiling, a
+ * dark line of walls and people, and the floor. Multiplies the light that falls there.
+ */
+function mirrored(nx, ny, nz, x, y, z) {
+  const length = Math.sqrt(x * x + y * y + z * z) || 1;
+  const into = (2 * (x * nx + y * ny + z * nz)) / length;
+  const up = y / length - into * ny;
+  const side = Math.atan2(x / length - into * nx, z / length - into * nz);
+  if (up > 0.12) return 1.05 + 0.55 * Math.min(1, (up - 0.12) * 1.6); // the ceiling
+  if (up > -0.16) return 0.24 + 0.5 * Math.max(0, Math.sin(side * 5)); // the walls, with bright windows between
+  return 0.62 + 0.35 * Math.min(1, -up); // the floor
+}
 
 /** The labelled box shown until a thing has art: flat colour, darker edge. */
 const standIn = (thing) => {
