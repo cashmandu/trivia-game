@@ -125,7 +125,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 | Key | Meaning |
 | --- | --- |
-| `shape` | `card` always faces the viewer (the default). `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth |
+| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth |
 | `facing` | `north`, `south`, `east` or `west`, for panels and boxes |
 | `art` | See below |
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |

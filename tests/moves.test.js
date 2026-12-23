@@ -115,3 +115,16 @@ test('fire at full covers the whole lens', () => {
   const flames = new Set(renderer.draw(stage, new Map()).pixels);
   assert.ok(flames.size <= 5, `${flames.size} colours, so the room still shows`);
 });
+
+test('something falling on a person who looks up at it stays in the middle of their view', () => {
+  const stage = stageWith();
+  const crate = stage.thing('case');
+  Object.assign(crate, { carried: null, at: [0, 7, 2] });
+  start(stage, { move: 'look', at: 'case' })(1);
+  const step = start(stage, { move: 'fall', thing: 'case', onto: 'camera' });
+  for (const t of [0, 0.5, 0.9, 1]) {
+    step(t);
+    const { yaw, pitch } = stage.camera.anglesTo(stage.place('case'));
+    assert.ok(Math.abs(pitch - stage.camera.pitch) < 0.01 && Math.abs(yaw - stage.camera.yaw) < 0.01, `at ${t}`);
+  }
+});

@@ -30,6 +30,17 @@ test('near things hide far ones, at the size the lens gives them', () => {
   assert.ok(row.includes(color('#0000ff')));
 });
 
+test('a card high overhead still shows its face to someone looking up at it', () => {
+  const stage = stageWith();
+  stage.thing('behind').visible = false;
+  Object.assign(stage.thing('crate'), { at: [0, 6, 1] });
+  Object.assign(stage.camera, stage.camera.anglesTo(stage.place('crate')));
+  const surface = new Renderer(FEED.width, FEED.height).draw(stage, new Map(), { standIns: false });
+  const column = Array.from({ length: FEED.height }, (_, y) => surface.get(FEED.width / 2, y));
+  // One metre tall and five away: 41 pixels if it faced them exactly, 9 if it stayed upright.
+  assert.ok(column.filter((paint) => paint === color('#ff0000')).length > 24);
+});
+
 test('every pixel is solid', () => {
   const surface = new Renderer(FEED.width, FEED.height).draw(stageWith(), new Map());
   assert.ok(surface.pixels.every((paint) => paint >>> 24 === 255));
