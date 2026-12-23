@@ -4,6 +4,7 @@
 import { CLEAR, color, mix } from './surface.js';
 
 export const LENS_STYLES = ['dark', 'water', 'blood', 'cracks', 'fire'];
+const CLEAREST = 0.35; // how much of a picture of water shows over something touching the lens
 const FLAMES = [
   { edge: 0.22, paint: '#fff1cc' },
   { edge: 0.42, paint: '#ffc532' },
@@ -17,18 +18,25 @@ export const clearLens = () => ({
   pictures: {}, // art to use for a style, in place of the drawn one
 });
 
-/** pictureOf(style) gives a style's picture, if it has one. */
-export function drawLens(surface, lens, pictureOf = () => undefined) {
+/**
+ * pictureOf(style) gives a style's picture, if it has one. Things close to the
+ * lens show through a picture of water: murk(pixel) is 0 for something at the
+ * lens, up to 1 for something too far off to see.
+ */
+export function drawLens(surface, lens, pictureOf = () => undefined, murk = () => 1) {
   const { width, height } = surface;
   if (lens.water > 0) {
     const top = Math.round(height * (1 - lens.water));
+    const picture = pictureOf('water');
     for (let y = top; y < height; y++) {
       for (let x = 0; x < width; x++) {
         const index = y * width + x;
-        surface.pixels[index] = y - top < 2 ? color('#9fe0d8') : mix(surface.pixels[index], '#0c4a55', 0.5);
+        const seen = surface.pixels[index];
+        const water = picture ? picture.get(x, y - top) : CLEAR;
+        if (water !== CLEAR) surface.pixels[index] = mix(seen, water, CLEAREST + (1 - CLEAREST) * murk(index));
+        else surface.pixels[index] = y - top < 2 ? color('#9fe0d8') : mix(seen, '#0c4a55', 0.5);
       }
     }
-    if (pictureOf('water')) surface.copy(pictureOf('water'), 0, top);
   }
   if (lens.blood > 0 && !reveal(surface, 'blood', lens.blood, pictureOf)) {
     for (let i = 0; i < 26 * lens.blood; i++) {

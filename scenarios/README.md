@@ -186,7 +186,7 @@ All are optional. `cross` and `leave` fall back to `walk`, and everything falls 
 
 ### Pictures of damage and flying pieces
 
-- **`cover`** takes `art`, a 320 x 180 picture of the water, blood, cracks or fire, see-through where the person can still see out. It comes into view by itself: water rises, blood runs down, cracks spread and fire climbs. `dark` has no picture.
+- **`cover`** takes `art`, a 320 x 180 picture of the water, blood, cracks or fire, see-through where the person can still see out. It comes into view by itself: water rises, blood runs down, cracks spread and fire climbs. `dark` has no picture. Under water, a thing nearer than 2 metres looms up through the picture, so something can still drift onto the lens.
 - **`burst`** and **`shower`** take `art`, a strip of different pieces side by side, and `frames`, how many there are. Each piece thrown is one of them, picked at random. Its `size` is the height of a typical piece in metres, so draw pieces at about 83 pixels to a metre, or larger if they pass close to the camera.
 
 ### Pictures on the desk
