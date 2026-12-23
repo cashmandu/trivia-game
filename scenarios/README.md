@@ -163,4 +163,6 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
+**Light and shadow** are added by the game: a dark shape on the floor under every person and prop, and a thin line of light on the side facing the nearest lamp. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
+
 Anything not drawn stays see-through. There are no half-clear pixels.
