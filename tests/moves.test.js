@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
-import { Renderer } from '../engine/renderer.js';
+import { Renderer, place } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
 
@@ -13,6 +13,7 @@ const room = {
     car: { shape: 'box', size: [2, 1.5, 4], at: [0, 8] },
     man: { size: [0.6, 1.8], at: [3, 4] },
     case: { size: [0.4, 0.3], at: [3.4, 0.6, 4] },
+    vase: { shape: 'box', size: [0.5, 1, 0.5], at: [-3, 1, 3] },
   },
 };
 const stageWith = () => {
@@ -253,4 +254,36 @@ test('something falling on a person who looks up at it stays in the middle of th
     const { yaw, pitch } = stage.camera.anglesTo(stage.place('case'));
     assert.ok(Math.abs(pitch - stage.camera.pitch) < 0.01 && Math.abs(yaw - stage.camera.yaw) < 0.01, `at ${t}`);
   }
+});
+
+test('something launched slows down, turns back and speeds up as gravity has it, and stops at the lens', () => {
+  const stage = stageWith();
+  const vase = stage.thing('vase');
+  const seconds = 1.2;
+  const fly = start(stage, { move: 'launch', thing: 'vase', lean: 60, seconds });
+  const step = 0.1;
+  const heights = Array.from({ length: 13 }, (_, i) => {
+    fly((i * step) / seconds);
+    return place(vase, [0, 0.5, 0], stage.camera)[1];
+  });
+  for (let i = 1; i < 12; i++) assert.ok(Math.abs((heights[i + 1] - 2 * heights[i] + heights[i - 1]) / step ** 2 + 9.8) < 1e-6);
+  assert.ok(Math.max(...heights) > heights[0] + 1);
+  const away = Math.hypot(...place(vase, [0, 0.5, 0], stage.camera).map((value, i) => value - stage.camera.eye[i]));
+  assert.ok(away > 0.3 && away < 1, `${away} m from the eye`);
+});
+
+test('something shattered leaves pieces that bounce, land on what is there and lie still', () => {
+  const stage = stageWith();
+  stage.thing('vase').at = [0, 1.6, 8]; // over the car
+  start(stage, { move: 'shatter', thing: 'vase', count: 20 })(1);
+  assert.equal(stage.thing('vase').visible, false);
+  const pieces = [...stage.things.values()].filter((thing) => thing.shard);
+  assert.equal(pieces.length, 20);
+  for (let i = 0; i < 60; i++) stage.update(1 / 12);
+  for (const { at, shard } of pieces) {
+    assert.ok(shard.resting);
+    const overCar = Math.abs(at[0]) < 1 && Math.abs(at[2] - 8) < 2;
+    assert.ok(at[1] > (overCar ? 1.5 : 0), `${at} is inside something`);
+  }
+  assert.ok(pieces.some(({ at }) => at[1] > 1.5));
 });

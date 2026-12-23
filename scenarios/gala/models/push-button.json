@@ -1,0 +1,6 @@
+{
+  "about": "A big red push button in a steel ring. \"push-button-ring.json\" is the ring.",
+  "parts": [
+    {"name": "cap", "ball": [0.13, 0.13, 0.09], "color": "#e01f16", "shine": 0.6, "round": 16, "steps": 10}
+  ]
+}
