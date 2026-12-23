@@ -1,7 +1,7 @@
 // Plays a scenario: runs each scene's beats, asks its question, follows the
 // answer and handles endings. It knows nothing about any particular story.
 
-import { sequence, startBeat } from './beats.js';
+import { hasLine, sequence, startBeat } from './beats.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
 const SECONDS_OF_BLACK = 1.2;
@@ -21,12 +21,32 @@ export class Player {
   start() {
     this.stage.reset();
     this.desk.reset();
+    this.clear();
+    this.checkpoint = null;
+    this.goTo(this.scenario.start);
+  }
+
+  /** Go back to the last words before the latest question. */
+  startFromCheckpoint() {
+    const { sceneId, beat, stage, desk } = this.checkpoint;
+    this.clear();
+    this.stage.restore(stage);
+    this.desk.restore(desk);
+    this.playBeats(sceneId, beat);
+  }
+
+  clear() {
     this.sound.stopAll();
     this.show = { subtitle: null, card: null };
     this.question = null;
     this.timeLeft = null;
     this.ending = null;
-    this.goTo(this.scenario.start);
+    this.lastWords = null; // where a checkpoint would go if a question came next
+  }
+
+  /** Everything needed to carry on from a beat of the current scene. */
+  snapshot(beat) {
+    return { sceneId: this.sceneId, beat, stage: this.stage.snapshot(), desk: this.desk.snapshot() };
   }
 
   get world() {
@@ -36,12 +56,22 @@ export class Player {
   goTo(sceneId) {
     const scene = this.scenario.scenes[sceneId];
     if (!scene) throw new Error(`There is no scene called "${sceneId}"`);
-    this.sceneId = sceneId;
-    this.scene = scene;
     if (scene.room) this.stage.enter(scene.room);
     if (scene.spot) this.stage.standAt(scene.spot);
+    this.playBeats(sceneId);
+  }
+
+  playBeats(sceneId, from = 0) {
+    this.sceneId = sceneId;
+    this.scene = this.scenario.scenes[sceneId];
+    const beats = this.scene.beats ?? [];
     this.phase = 'beats';
-    this.step = sequence(scene.beats ?? [], this.world);
+    this.step = sequence(beats, this.world, {
+      from,
+      onBeat: (index) => {
+        if (hasLine(beats[index])) this.lastWords = this.snapshot(index);
+      },
+    });
   }
 
   /** Move the story on by a slice of time. Called once per drawn frame. */
@@ -59,6 +89,9 @@ export class Player {
   }
 
   ask(question) {
+    // With nothing said since the last question, go back to the question itself.
+    this.checkpoint = this.lastWords ?? this.snapshot(this.scene.beats?.length ?? 0);
+    this.lastWords = null;
     this.phase = 'question';
     this.question = question;
     this.timeLeft = question.timer ? question.timer.seconds : null;
@@ -98,6 +131,7 @@ export class Player {
     const asked = this.scenario.scenes[this.scene.explainFrom];
     this.ending = {
       result,
+      canRetry: result === 'failure' && this.checkpoint !== null,
       lines: this.scene.report ?? [],
       ...(asked && {
         prompt: asked.question.prompt,

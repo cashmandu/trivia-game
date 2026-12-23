@@ -91,13 +91,22 @@ export function startBeat(beat, world) {
   return beatTypes[type](beat, world);
 }
 
-/** Run beats one after another. */
-export function sequence(beats, world) {
-  let index = 0;
+/** Does anyone speak during this beat? */
+export const hasLine = (beat) => 'line' in beat || (beat.together ?? beat.inOrder ?? []).some(hasLine);
+
+/**
+ * Run beats one after another. `from` skips to a later beat, and
+ * onBeat(index) is called just before each one starts.
+ */
+export function sequence(beats, world, { from = 0, onBeat = () => {} } = {}) {
+  let index = from;
   let step = null;
   return (seconds) => {
     while (index < beats.length) {
-      step ??= startBeat(beats[index], world);
+      if (!step) {
+        onBeat(index);
+        step = startBeat(beats[index], world);
+      }
       if (!step(seconds)) return false;
       step = null;
       index++;

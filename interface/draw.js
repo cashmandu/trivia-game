@@ -7,6 +7,7 @@ import { LINE_HEIGHT, textWidth, wrapText } from '../engine/font.js';
 import { itemKinds } from './desk-items/index.js';
 import { inside } from './question-types/multiple-choice.js';
 import { questionTypes, typeOf } from './question-types/index.js';
+import { drawRestartChoices } from './restart.js';
 
 const DESK_TOP = 210;
 const SLOTS = { left: { x: 14, y: 222 }, right: { x: 414, y: 222 } };
@@ -128,7 +129,8 @@ function drawCard(surface, { lines, elapsed, perLine }, { colors }) {
   });
 }
 
-function drawEnding(surface, ending, { colors, time }) {
+function drawEnding(surface, ending, context) {
+  const { colors, time } = context;
   const middle = SCREEN.width / 2;
   const rows = [];
   const add = (text, paint, gap = 14) => {
@@ -145,5 +147,6 @@ function drawEnding(surface, ending, { colors, time }) {
     surface.textCentered(text, middle, y, paint);
     y += gap;
   }
+  if (ending.canRetry) return drawRestartChoices(surface, context);
   if (Math.floor(time * 1.5) % 2 === 0) surface.textCentered('Click to go again', middle, 246, colors.accent);
 }

@@ -9,6 +9,7 @@ import { Player } from './player.js';
 import { silence } from './sound.js';
 import { Desk } from '../interface/desk.js';
 import { drawScreen, itemArea } from '../interface/draw.js';
+import { restartChoiceAt, restartChoiceFor } from '../interface/restart.js';
 import { themeFor } from '../interface/theme.js';
 import { inside } from '../interface/question-types/multiple-choice.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
@@ -47,7 +48,7 @@ export class Game {
   get pointing() {
     const { player, desk, pointer } = this;
     if (!pointer) return false;
-    if (player.phase === 'ending') return true;
+    if (player.phase === 'ending') return !player.ending.canRetry || Boolean(restartChoiceAt(pointer));
     if (player.show.card || player.phase === 'black') return false;
     if (this.answerAt(pointer)) return true;
     return Boolean(desk.reading) || desk.items.some((item) => desk.canUse(item) && inside(pointer, itemArea(item)));
@@ -58,9 +59,16 @@ export class Game {
     return question && questionTypes[typeOf(question)].click(question, point, SCREEN);
   }
 
+  /** After a wrong answer the player picks where to restart. Otherwise anything restarts. */
+  restart(choice) {
+    const { player } = this;
+    if (!player.ending.canRetry || choice === 'beginning') player.start();
+    else if (choice === 'checkpoint') player.startFromCheckpoint();
+  }
+
   click(point) {
     const { player, desk } = this;
-    if (player.phase === 'ending') return player.start();
+    if (player.phase === 'ending') return this.restart(restartChoiceAt(point));
     if (player.show.card || player.phase === 'black') return;
     const answer = this.answerAt(point);
     if (answer) return player.answer(answer);
@@ -77,8 +85,9 @@ export class Game {
       const answer = questionTypes[typeOf(question)].key(question, key);
       if (answer) return player.answer(answer);
     }
+    if (player.phase === 'ending' && player.ending.canRetry) return this.restart(restartChoiceFor(key));
     if (key !== ' ' && key !== 'Enter') return;
-    if (player.phase === 'ending') return player.start();
+    if (player.phase === 'ending') return this.restart();
     if (player.show.card || player.phase === 'black') return;
     const item = desk.reading ?? desk.items.find((one) => desk.canUse(one));
     if (item) desk.use(item);

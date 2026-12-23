@@ -15,6 +15,10 @@ export default {
       desk.sound.play('hang-up');
     },
   },
+  /** Back at a checkpoint, where all sound was stopped. */
+  resume(phone, desk) {
+    if (phone.state === 'ringing') desk.sound.loop('ring');
+  },
   canUse: (phone) => phone.state === 'ringing',
   use(phone, desk) {
     phone.state = 'answered';
