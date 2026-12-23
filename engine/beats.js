@@ -9,12 +9,16 @@ const PAUSE_AFTER_LINE = 0.25;
 
 export const beatTypes = {
   // { "speaker": "carter", "line": "Which room do I take?", "voice": "audio/x.mp3" }
-  line(beat, { sound, show }) {
+  line(beat, { stage, sound, show }) {
     const spoken = beat.voice && sound.lengthOf(beat.voice);
     const length = spoken || Math.max(1.1, beat.line.split(/\s+/).length / WORDS_PER_SECOND);
     if (beat.voice) sound.play(beat.voice);
     show.subtitle = { speaker: beat.speaker, line: beat.line };
-    return countdown(length + PAUSE_AFTER_LINE, () => (show.subtitle = null));
+    stage.talk(beat.speaker, true);
+    return countdown(length + PAUSE_AFTER_LINE, () => {
+      show.subtitle = null;
+      stage.talk(beat.speaker, false);
+    });
   },
 
   // { "move": "fall", "thing": "piano", "onto": "camera" }

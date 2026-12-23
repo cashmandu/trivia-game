@@ -84,6 +84,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
+| `pose` | Someone raises a hand, points, says stop or gives up. Works on people made as described under Art |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `open`, `shut` | Doors and lids |
@@ -131,5 +132,7 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 - **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`.
 - **Code**, such as `art/sunflower.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
+
+**People** are easiest as code. `shared/art/person.js` draws someone from a short description: colours, build, hair, and a `wear` function for what makes them unique. Copy one from `scenarios/gala/art/`, such as `dealer.js`. They breathe and blink by themselves, walk whenever `slide` or another move takes them across the floor, and turn their back when leaving. Give the thing the same name as the person in `people` and their mouth moves when they speak.
 
 Anything not drawn stays see-through. There are no half-clear pixels.

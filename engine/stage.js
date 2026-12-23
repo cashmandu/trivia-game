@@ -96,6 +96,25 @@ export class Stage {
     }
   }
 
+  /** How someone is moving as seen from the camera, for art that walks. */
+  walkOf({ at, before }, seconds) {
+    const [east, north] = [(at[0] - before[0]) / seconds, (at[2] - before[2]) / seconds];
+    const speed = Math.hypot(east, north);
+    if (!(speed > 0.01)) return { speed: 0, across: 0, away: 0 };
+    const yaw = toRadians(this.camera.yaw);
+    return {
+      speed, // metres per second
+      across: (east * Math.cos(yaw) - north * Math.sin(yaw)) / speed, // -1 left, 1 right
+      away: (east * Math.sin(yaw) + north * Math.cos(yaw)) / speed, // -1 toward, 1 away
+    };
+  }
+
+  /** Someone starts or stops talking. A thing named after them moves its mouth. */
+  talk(person, talking) {
+    const thing = this.things.get(person);
+    if (thing) thing.talking = talking;
+  }
+
   /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */
   carry(name, by) {
     const load = this.carrier(name);
@@ -133,7 +152,11 @@ export class Stage {
 
   update(seconds) {
     this.time += seconds;
-    for (const thing of this.things.values()) thing.roll += thing.spin * seconds;
+    for (const thing of this.things.values()) {
+      thing.roll += thing.spin * seconds;
+      thing.walk = this.walkOf(thing, seconds);
+      thing.before = [...thing.at];
+    }
     for (const bit of this.bits) {
       if (bit.at[1] <= 0.02 && bit.velocity[1] <= 0) continue; // landed
       if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
@@ -164,5 +187,12 @@ function makeThing(name, def) {
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids
     carried: null, // what it goes along with
+    // For art that acts, such as shared/art/person.js:
+    walk: { speed: 0, across: 0, away: 0 },
+    before: [x, y, z], // where it was a frame ago
+    talking: false,
+    pose: 'stand',
+    poseFrom: 'stand',
+    poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
   };
 }

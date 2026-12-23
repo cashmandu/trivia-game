@@ -4,7 +4,8 @@
   "onFeed": "tester",
   "people": {
     "guide": { "name": "Guide", "color": "#ffc532" },
-    "tester": { "name": "Tester", "color": "#48f9dc" }
+    "tester": { "name": "Tester", "color": "#48f9dc" },
+    "runner": { "name": "Runner", "color": "#fff1cc" }
   },
   "start": "charge",
   "scenes": {
@@ -41,6 +42,27 @@
         { "move": "slide", "thing": "runner", "to": [2.5, 4], "seconds": 2 },
         { "move": "throw", "thing": "case", "seconds": 0.5 },
         { "pause": 0.5 }
+      ],
+      "next": "act"
+    },
+    "act": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "slide", "thing": "runner", "to": [0, 2.8], "seconds": 2 },
+        { "speaker": "runner", "line": "I can talk, and do these." },
+        { "move": "pose", "thing": "runner", "pose": "raise" },
+        { "pause": 0.6 },
+        { "move": "pose", "thing": "runner", "pose": "palm" },
+        { "pause": 0.6 },
+        { "move": "pose", "thing": "runner", "pose": "point" },
+        { "pause": 0.6 },
+        { "move": "pose", "thing": "runner", "pose": "reach" },
+        { "pause": 0.6 },
+        { "move": "pose", "thing": "runner", "pose": "surrender" },
+        { "pause": 0.6 },
+        { "move": "pose", "thing": "runner", "pose": "stand" },
+        { "move": "slide", "thing": "runner", "to": [-3, 9], "seconds": 3 }
       ],
       "next": "ride in a car"
     },
