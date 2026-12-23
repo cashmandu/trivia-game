@@ -71,6 +71,7 @@
       "beats": [
         {
           "together": [
+            { "inOrder": [{ "sound": "shared/sounds/heels-16-steps.mp3" }, { "pause": 8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
             { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "lookOver": 1, "seconds": 13.9 },
             { "inOrder": [{ "pause": 12.4 }, { "desk": "ring", "item": "phone" }] }
           ]
@@ -103,10 +104,10 @@
     },
     "bust": {
       "beats": [
-        { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 5.6 },
+        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 5.6 }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "inside picasso", "look": "marble head", "lookOver": 1, "seconds": 2.2 },
+        { "together": [{ "sound": "shared/sounds/heels-5-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head", "lookOver": 1, "seconds": 2.2 }] },
         { "speaker": "carter", "line": "I think it’s interactive." },
         { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
         { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.9 },
@@ -122,10 +123,10 @@
     },
     "sunflower": {
       "beats": [
-        { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 4.6 },
+        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 4.6 }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "lookOver": 1, "seconds": 2.2 },
+        { "together": [{ "sound": "shared/sounds/heels-5-steps.mp3" }, { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "lookOver": 1, "seconds": 2.2 }] },
         { "speaker": "carter", "line": "It’s still spinning." },
         { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
         { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 },
@@ -141,10 +142,10 @@
     },
     "lilies": {
       "beats": [
-        { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 5.6 },
+        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 5.6 }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.8 },
+        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.8 }] },
         { "speaker": "carter", "line": "The lilies are real." },
         { "move": "burst", "at": [-32, 0, 29.6], "color": "#815f46", "art": "art/debris-splinters.png", "frames": 6, "size": 0.3, "count": 40, "speed": 3, "seconds": 0.4 },
         { "together": [
@@ -172,11 +173,16 @@
     },
     "salon": {
       "beats": [
-        { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 4.6 },
+        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 4.6 }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "dali door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 4.2 },
-        { "move": "walk", "to": "in the salon", "look": "dealer and study", "seconds": 1.6 },
+        { "together": [
+          { "sound": "shared/sounds/heels-12-steps.mp3" },
+          { "inOrder": [
+            { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 4.2 },
+            { "move": "walk", "to": "in the salon", "look": "dealer and study", "seconds": 1.6 }
+          ] }
+        ] },
         { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." },
         { "move": "pose", "thing": "dealer", "pose": "raise" },
         { "speaker": "dealer", "line": "A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on?" }
@@ -247,6 +253,7 @@
         ] },
         { "together": [
           { "move": "hold", "thing": "carter hands", "pose": "reach", "seconds": 0.3 },
+          { "sound": "shared/sounds/heels-2-steps.mp3" },
           { "move": "walk", "to": "close to the study", "look": [-40.5, 1.4, 23.2], "seconds": 0.6 }
         ] },
         { "pause": 0.3 },
@@ -266,7 +273,7 @@
     },
     "copper bell": {
       "beats": [
-        { "move": "walk", "to": "close to the study", "look": "dealer", "seconds": 0.9 },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "close to the study", "look": "dealer", "seconds": 0.9 }] },
         { "speaker": "dealer", "line": "That rings a bell." },
         { "move": "appear", "thing": "copper bell" },
         { "move": "appear", "thing": "north shaft light" },
@@ -309,7 +316,7 @@
         ] },
         { "move": "open", "thing": "red curtain" },
         { "speaker": "dealer", "line": "You’re hired." },
-        { "move": "walk", "via": ["at the curtain"], "to": "behind the curtain", "look": [-42.4, 1.6, 18.5], "seconds": 3 }
+        { "together": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "move": "walk", "via": ["at the curtain"], "to": "behind the curtain", "look": [-42.4, 1.6, 18.5], "seconds": 3 }] }
       ],
       "next": "auction"
     },
@@ -318,9 +325,9 @@
       "spot": "behind the curtain",
       "beats": [
         { "move": "open", "thing": "black curtain" },
-        { "move": "walk", "via": [[-42.4, 16.25]], "to": "back of the hall", "look": "chandelier", "seconds": 3 },
+        { "together": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "move": "walk", "via": [[-42.4, 16.25]], "to": "back of the hall", "look": "chandelier", "seconds": 3 }] },
         { "pause": 0.6 },
-        { "move": "walk", "to": "in the aisle", "look": "the sale", "seconds": 2.6 },
+        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "in the aisle", "look": "the sale", "seconds": 2.6 }] },
         { "desk": "deliver", "item": "catalogue" },
         { "waitFor": "catalogue.closed" },
         { "move": "pose", "thing": "auctioneer", "pose": "raise" },
@@ -365,12 +372,17 @@
         { "pause": 0.5 },
         { "move": "pose", "thing": "auctioneer", "pose": "reach" },
         { "speaker": "auctioneer", "line": "Do come up." },
-        { "move": "walk", "to": "foot of the steps", "look": [-65, 2.2, 16.25], "seconds": 4.6 },
         { "together": [
-          { "move": "walk", "to": "top of the steps", "seconds": 1.1 },
-          { "move": "sink", "metres": -1, "seconds": 1.1 }
+          { "inOrder": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "pause": 4.9 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] },
+          { "inOrder": [
+            { "move": "walk", "to": "foot of the steps", "look": [-65, 2.2, 16.25], "seconds": 4.6 },
+            { "together": [
+              { "move": "walk", "to": "top of the steps", "seconds": 1.1 },
+              { "move": "sink", "metres": -1, "seconds": 1.1 }
+            ] },
+            { "move": "walk", "to": "under the piano", "look": "auctioneer", "seconds": 2.6 }
+          ] }
         ] },
-        { "move": "walk", "to": "under the piano", "look": "auctioneer", "seconds": 2.6 },
         { "move": "pose", "thing": "auctioneer", "pose": "stand" },
         { "speaker": "auctioneer", "line": "Delivery included." },
         { "move": "hide", "thing": "piano" },

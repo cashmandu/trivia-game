@@ -100,6 +100,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
 | `appear`, `hide` | A thing is suddenly there, or gone |
 
+A `walk` is silent on its own. For heels, play `shared/sounds/heels-<n>-steps.mp3` `together` with it. There are cuts of 2, 5, 6, 7, 10, 12 and 16 steps, at about two steps a second, so pick one that ends as the walk does, and pick again if you change its `seconds`. For a longer walk, play one cut after another with a `pause` between.
+
 Most moves take `seconds`. Each file in `moves/` lists its settings.
 
 To see most of them in action, run `npm start` and open `http://localhost:8080/tools/preview.html?scenario=_moves`.
