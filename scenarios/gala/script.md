@@ -1,6 +1,6 @@
 # The Last Lot
 
-The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. Questions 1 to 3 are built so far; this file is the source for the rest.
+The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. Questions 1 to 4 are built so far; this file is the source for the rest.
 
 Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
 
@@ -126,13 +126,17 @@ No timer. The room freezes.
 - **A. Norway** (correct). Director: "Norway. White jacket, red flower."
 - **B. Sweden**. Director: "Sweden."
   - Buyer: "Let me get your luggage."
-  - The captain follows the wrong delegation and the buyer swings his brass case into Carter.
+  - The captain follows the wrong delegation. The buyer swings his brass case into Carter and knocks her over the counter onto the moving coat rail.
+  - It carries her off among the fur coats with a claim ticket pinned on.
 - **C. Finland**. Director: "Finland."
   - Curator: "Watch your step."
-  - The Curator pulls a velvet rope taut and sends Carter tumbling down the stairs.
+  - Carter walks into the Curator’s velvet rope. It stretches and stretches, then fires her backward out through the skylight.
+  - Carter: "Lovely view."
+  - She hangs over Barcelona at night for a moment, then drops back toward the skylight.
 - **D. Denmark**. Director: "Denmark."
   - Buyer: "Send this one by sea."
-  - Carter follows the buyer to the pier and ends up sealed inside a shipping crate.
+  - Carter follows the buyer to the pier and is shoved into a shipping crate. It is boarded up plank by plank until it is dark.
+  - Two yellow eyes open beside her. It is the crocodile from Lot 64.
 
 **Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
 
