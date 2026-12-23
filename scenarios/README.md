@@ -243,7 +243,7 @@ For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few col
 "floors": [{ "area": [0, 0, 8, 6], "height": -1.5, "color": "#6fb5a8" }],
 "water": [{ "area": [0, 0, 8, 6], "height": -0.1, "color": "#35c4c4", "clear": 3.4 }],
 "shoals": {
-  "piranhas": { "model": "shared/models/piranha.json", "count": 28, "size": [0.13, 0.29, 0.39], "area": [1, 1, 7, 5], "depths": [-0.8, -0.4] }
+  "piranhas": { "model": "shared/models/piranha.json", "count": 28, "size": [0.2, 0.3, 0.44], "area": [1, 1, 7, 5], "depths": [-0.8, -0.4] }
 }
 ```
 
