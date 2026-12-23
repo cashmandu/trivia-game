@@ -32,13 +32,13 @@ test('a charging box stops with its front just short of the person, still on the
 });
 
 test('a walk faces ahead until near the end, or turns to look the whole way if asked', () => {
-  const headingHalfway = (settings) => {
+  const headingAt = (time, settings) => {
     const stage = stageWith();
-    start(stage, { move: 'walk', to: [0, 8], look: [9, 8], ...settings })(0.5);
+    start(stage, { move: 'walk', to: [0, 8], look: [9, 8], ...settings })(time);
     return stage.camera.yaw;
   };
-  assert.equal(headingHalfway({}), 0);
-  assert.ok(headingHalfway({ lookOver: 1 }) > 20);
+  assert.equal(headingAt(0.4, {}), 0);
+  assert.ok(headingAt(0.5, { lookOver: 1 }) > 20);
 });
 
 test('a walk goes round its corners, looking where it goes', () => {
@@ -65,6 +65,19 @@ test('nobody walks sideways: a big turn finishes on the spot', () => {
     if (stage.camera.at[2] - before > 0.15) assert.ok(stage.camera.yaw >= -46, `${stage.camera.yaw}`);
   }
   assert.ok(Math.abs(stage.camera.yaw + 90) < 1e-6);
+});
+
+test('a big turn at the end of a walk is one smooth movement', () => {
+  const stage = stageWith();
+  const seconds = 6;
+  const walk = start(stage, { move: 'walk', to: [0, 8], look: [-9, 8], seconds });
+  const headings = Array.from({ length: seconds * 12 + 1 }, (_, i) => {
+    walk(i / (seconds * 12));
+    return stage.camera.yaw;
+  });
+  const speeds = headings.slice(1).map((yaw, i) => (headings[i] - yaw) * 12); // degrees a second
+  assert.ok(speeds.every((speed) => speed > -0.01 && speed < 90), `${Math.max(...speeds)} degrees a second`);
+  speeds.slice(1).forEach((speed, i) => assert.ok(Math.abs(speed - speeds[i]) < 15, `jerks from ${speeds[i]} to ${speed}`));
 });
 
 test('something that leans as it falls still lands with its middle on the lens', () => {
