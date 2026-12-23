@@ -57,7 +57,7 @@ After a `failure` the player chooses to restart from the checkpoint or from the 
 | `{ "text": ["…", "…"] }` | Fades in lines on black |
 | `{ "desk": "ring", "item": "phone" }` | A phone can `ring` or `hangUp`. A letter can `deliver` |
 | `{ "waitFor": "phone.answered" }` | Also `<letter>.opened` and `<letter>.closed`. It counts if it already happened |
-| `{ "sound": "thud" }` | A name from `shared/sounds`, or a file such as `audio/x.mp3` |
+| `{ "sound": "audio/x.mp3" }` | A recording in the scenario, or a shared one such as `shared/sounds/door-open.mp3` |
 | `{ "pause": 0.5 }` | Waits, in seconds |
 
 ### Questions
