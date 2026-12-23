@@ -84,7 +84,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
-| `pose` | Someone raises a hand, points, says stop or gives up. For now the name on their stand-in box says which |
+| `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
@@ -121,6 +121,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `shape` | `card` always faces the viewer (the default). `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth |
 | `facing` | `north`, `south`, `east` or `west`, for panels and boxes |
 | `art` | See below |
+| `looks` | Other pictures, for when it is doing something. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `hangs` | Swings from its top instead of its middle |
@@ -134,5 +135,28 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 - **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`.
 - **Code**, such as `art/sunflower.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
 
+**People and hands** can have a picture for each thing they do, in `looks`:
+
+```json
+"dealer": {
+  "size": [0.7, 1.8],
+  "at": [-8.2, 10.7],
+  "art": "art/dealer.png",
+  "looks": {
+    "talk": { "art": "art/dealer-talk.png", "frames": 2, "framesPerSecond": 6 },
+    "raise": "art/dealer-raise.png"
+  }
+}
+```
+
+| Look | Shown while they are |
+| --- | --- |
+| `walk` | Walking, mostly toward the viewer |
+| `cross` | Walking sideways. Draw them heading right; it is flipped for left |
+| `leave` | Walking away, seen from behind |
+| `talk` | Speaking. The thing needs the same name as the person in `people` |
+| `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
+
+All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
 Anything not drawn stays see-through. There are no half-clear pixels.

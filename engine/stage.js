@@ -172,6 +172,7 @@ function makeThing(name, def) {
     name,
     label: def.label ?? name,
     art: def.art,
+    looks: def.looks ?? {}, // other pictures, for when it is doing something
     shape: def.shape ?? 'card',
     size: def.size,
     color: def.color ?? '#7a8794',
