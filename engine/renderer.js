@@ -208,7 +208,7 @@ export class Renderer {
       .sort((a, b) => b.spot.depth - a.spot.depth);
     const taken = [];
     for (const { thing, spot } of spots) {
-      const text = thing.label.toUpperCase();
+      const text = standInLabel(thing);
       const width = textWidth(text) + 4;
       const [x, y] = [Math.round(spot.x), Math.round(spot.y)];
       const clash = taken.some((other) => Math.abs(other.x - x) < (other.width + width) / 2 && Math.abs(other.y - y) < 11);
@@ -244,6 +244,12 @@ export class Renderer {
       }
     }
   }
+}
+
+/** The name of a stand-in, and what its art would be showing. */
+function standInLabel({ label, pose, talking }) {
+  const doing = [pose !== 'stand' && pose, talking && 'talking'].filter(Boolean);
+  return [label, ...doing].join(': ').toUpperCase();
 }
 
 /** Turn a point on a thing into a point in the room. */
