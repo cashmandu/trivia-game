@@ -70,6 +70,11 @@ function checkBasics(scenario, rooms, errors) {
       if (!sizes) errors.push(`${where} needs "repeat" to be [width, height] in metres`);
       if (!art) errors.push(`${where} has "repeat" but no "art" to repeat`);
     }
+    for (const { thick, facing } of room.walls ?? []) {
+      if (thick === undefined) continue;
+      if (!(thick > 0)) errors.push(`a wall in room "${roomName}" needs "thick" to be more than 0 metres`);
+      if (!facing) errors.push(`a thick wall in room "${roomName}" needs "facing", the way its front looks`);
+    }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
       const sizes = thing.shape === 'box' ? 3 : 2;

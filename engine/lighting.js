@@ -4,7 +4,7 @@
 import { color } from './surface.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
-const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
+export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
 const BRIGHTEST = 0.35; // how far past its painted colour the light can push something
 const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light

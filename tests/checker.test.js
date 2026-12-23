@@ -33,6 +33,7 @@ const mistakes = {
   'a misspelled setting': [({ scenes }) => (scenes.shield.beats[1].turnz = 2), /has no setting "turnz"/],
   'a move on a missing thing': [({ scenes }) => (scenes.shield.beats[1].thing = 'spoon'), /no thing "spoon"/],
   'a speaker nobody introduced': [({ scenes }) => (scenes.shield.beats[0].speaker = 'bob'), /"bob" speaks/],
+  'a thick wall with no front': [(_, rooms) => delete rooms.gatehouse.walls[0].facing, /needs "facing"/],
   'an action written as prose': [({ scenes }) => scenes.shield.beats.push({ action: 'A piano drops.' }), /does not understand/],
   'waiting for a letter that never arrives': [
     ({ scenes }) => scenes.gate.beats.splice(1, 1),
