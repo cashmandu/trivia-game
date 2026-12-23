@@ -40,7 +40,7 @@ export function drawScreen(surface, game) {
     if (!desk.isOut(item)) continue;
     const area = itemArea(item);
     const kind = itemKinds[item.def.kind];
-    const picture = itemPicture(item, item.state, game) ?? itemPicture(item, kind.firstState, game);
+    const picture = itemPicture(item, kind.look?.(item) ?? item.state, game) ?? itemPicture(item, kind.firstState, game);
     if (picture) standOn(surface, picture, area);
     else kind.draw(surface, item, area, context);
     kind.drawCue(surface, item, area, context);

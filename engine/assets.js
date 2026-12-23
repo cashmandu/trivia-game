@@ -4,6 +4,7 @@
 import { Surface, CLEAR, pack } from './surface.js';
 import { beatType } from './beats.js';
 import { lookOf } from './looks.js';
+import { itemKinds } from '../interface/desk-items/index.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
 
@@ -40,7 +41,7 @@ export function allBeats(scenario) {
   ]);
 }
 
-/** Every voice and sound a scenario plays. */
+/** Every voice and sound a scenario plays, with those of the things on its desk. */
 export function soundNames(scenario) {
   const names = new Set();
   for (const beat of allBeats(scenario)) {
@@ -49,6 +50,9 @@ export function soundNames(scenario) {
   }
   for (const { question } of Object.values(scenario.scenes)) {
     for (const option of question?.options ?? []) if (option.voice) names.add(option.voice);
+  }
+  for (const { kind } of Object.values(scenario.desk?.items ?? {})) {
+    for (const sound of itemKinds[kind]?.sounds ?? []) names.add(sound);
   }
   return [...names];
 }

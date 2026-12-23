@@ -111,8 +111,8 @@ test('with nothing said since the last question, the checkpoint is the question'
 });
 
 test('a ride and a ringing phone carry on from the checkpoint', () => {
-  const looping = [];
-  const sound = { ...silence, loop: (name) => looping.push(name) };
+  const played = [];
+  const sound = { ...silence, play: (name) => played.push(name) };
   const items = { phone: { kind: 'phone', side: 'left' } };
   const beats = [{ move: 'carry', by: 'cart' }, { desk: 'ring', item: 'phone' }, say('Off we go.')];
   const game = gameWith(
@@ -121,7 +121,8 @@ test('a ride and a ringing phone carry on from the checkpoint', () => {
   );
   autoplay(game, ['B'], atEnding);
   game.key('1');
-  assert.deepEqual(looping, ['ring', 'ring']);
+  const ring = 'shared/sounds/phone-ring.mp3';
+  assert.deepEqual(played.filter((name) => name === ring), [ring, ring]);
   const cart = game.stage.thing('cart');
   assert.equal(game.stage.camera.carried.by, cart);
   cart.at = [2, 0, 5];

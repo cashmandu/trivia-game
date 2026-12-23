@@ -29,6 +29,11 @@ export class Desk {
     for (const item of this.items) itemKinds[item.def.kind].resume?.(item, this);
   }
 
+  /** Move things on the desk on by a slice of time. */
+  update(seconds) {
+    for (const item of this.items) itemKinds[item.def.kind].update?.(item, this, seconds);
+  }
+
   item(name) {
     const item = this.items.find((one) => one.name === name);
     if (!item) throw new Error(`There is nothing called "${name}" on the desk`);

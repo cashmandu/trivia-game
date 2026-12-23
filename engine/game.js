@@ -31,6 +31,7 @@ export class Game {
 
   update(seconds) {
     this.time += seconds;
+    if (!['black', 'ending'].includes(this.player.phase)) this.desk.update(seconds);
     this.player.update(seconds);
     this.stage.settle();
   }
