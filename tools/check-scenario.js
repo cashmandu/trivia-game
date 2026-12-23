@@ -86,7 +86,7 @@ function checkBasics(scenario, rooms, errors) {
     }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
-      const sizes = ['box', 'model'].includes(thing.shape) ? 3 : 2;
+      const sizes = ['box', 'model'].includes(thing.shape) || thing.model ? 3 : 2;
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
       if (thing.shape && !['card', 'panel', 'box', 'model'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
@@ -104,7 +104,7 @@ function checkBasics(scenario, rooms, errors) {
         if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
         if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
       }
-      if (thing.model && thing.shape !== 'model') errors.push(`${where} has a "model", so it needs "shape": "model"`);
+      if (thing.model && !['model', 'panel'].includes(thing.shape)) errors.push(`${where} has a "model", so it needs "shape": "model", or "panel" for a door`);
       if (thing.shape === 'model' && !thing.model && !thing.art) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
       if (thing.views) {
         for (const [view, path] of Object.entries(thing.views)) {

@@ -78,6 +78,12 @@ export class Renderer {
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
     const inSight = inRoom.filter((thing) => !this.isOutOfSight(thing));
+    for (const thing of held) {
+      if (!solidFor(thing, art, stage.time)) continue;
+      const near = heldUp(thing, stage.camera, this.view);
+      ids.set(near, ids.get(thing));
+      inSight.push(near);
+    }
     inSight.forEach((thing) => {
       this.drawing = ids.get(thing);
       const solid = solidFor(thing, art, stage.time);
@@ -89,7 +95,7 @@ export class Renderer {
       this.casting.light(lamps, this.casters);
     }
     const shadows = inSight
-      .filter((thing) => !thing.shard && !thing.swims)
+      .filter((thing) => !thing.shard && !thing.swims && thing.held === null)
       .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
       .filter(Boolean);
     const rims = [];
@@ -100,7 +106,7 @@ export class Renderer {
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
     if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
-    for (const thing of held) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
+    for (const thing of held) if (!solidFor(thing, art, stage.time)) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
     drawLens(
       surface,
       stage.lens,
@@ -737,11 +743,26 @@ const isDeep = ({ shape }) => shape === 'box' || shape === 'model';
 /** The solid to draw a model with: from its model file, or else its picture puffed up. */
 function solidFor(thing, art, time = 0) {
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
-  if (thing.shape !== 'model') return null;
+  if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
   const made = art.get(thing.model)?.solid;
   if (made || thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);
   return picture ? puffedUp(picture) : null;
+}
+
+const ARM = 0.6; // metres in front of the lens that a solid thing is held
+
+/**
+ * Where a solid thing is when it is held up: its front to the lens, standing on
+ * the bottom edge of the picture. `held` 0 is just out of sight.
+ */
+function heldUp(thing, { yaw, pitch }, { eye, focal, centerY }) {
+  const [turn, lean] = [toRadians(yaw), toRadians(pitch)];
+  const up = -(centerY / focal) * ARM + (thing.held - 1) * thing.size[1];
+  const away = ARM - thing.size[2] / 2; // its back is at arm's length
+  const ahead = away * Math.cos(lean) - up * Math.sin(lean);
+  const at = [eye[0] + ahead * Math.sin(turn), eye[1] + away * Math.sin(lean) + up * Math.cos(lean), eye[2] + ahead * Math.cos(turn)];
+  return { ...thing, at, yaw, tip: pitch };
 }
 
 const eggs = new Map(); // by colour
