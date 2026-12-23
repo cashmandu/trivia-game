@@ -5,7 +5,7 @@ import { Surface, CLEAR, color, pack, mix } from './surface.js';
 import { drawText, textWidth } from './font.js';
 import { toView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
-import { artFor } from './looks.js';
+import { artFor, lookOf } from './looks.js';
 import { shrunk } from './shrink.js';
 import { covering } from './covering.js';
 import { inShadow, rimOf, shadowOf } from './shading.js';
@@ -15,6 +15,7 @@ const SHADOW = LIGHT_STEP ** -3; // a shadow is three bands darker
 const RIM = 0.55; // how much of the lamp's own colour a rim adds
 const NO_RIM = [0, 0, 0];
 const SMALLEST_LABELLED = 24; // pixels tall
+const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
 export const facingDegrees = (facing = 'south') => (typeof facing === 'number' ? facing : FACING[facing]);
@@ -49,7 +50,7 @@ export class Renderer {
     const inRoom = visible.filter((thing) => thing.held === null);
     inRoom.forEach((thing, i) => {
       this.drawing = i + 1;
-      this.thing(thing, artFor(thing, art), stage);
+      this.thing(thing, artFor(thing, art), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
     const lamps = [...(room.lights ?? []), ...stage.flashes];
     const shadows = inRoom.map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps)).filter(Boolean);
@@ -57,10 +58,10 @@ export class Renderer {
     this.light(room, lamps, shadows, rims);
     this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign);
-    for (const bit of stage.bits) this.bit(bit);
-    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture), stage.camera);
+    for (const bit of stage.bits) this.bit(bit, art.get(bit.art));
+    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art)), stage.camera);
     for (const thing of held) this.held(thing, artFor(thing, art).picture, stage, standIns);
-    drawLens(surface, stage.lens);
+    drawLens(surface, stage.lens, (style) => art.get(stage.lens.pictures[style])?.frame(stage.time));
     return surface;
   }
 
@@ -118,27 +119,33 @@ export class Renderer {
     piece(done, length, base, top);
   }
 
-  thing(thing, { picture: art, mirrored }, stage) {
+  /** sidePicture(name) gives the picture for one side of a box, if it has one. */
+  thing(thing, { picture: art, mirrored }, stage, sidePicture) {
     const [width, height, deep = 0] = thing.size;
     const [, , ahead] = toView(this.view, place(thing, [0, height / 2, 0], stage.camera));
-    const onScreen = (height * this.view.focal) / Math.max(ahead, this.view.near);
-    const paint = art ? picture(shrunk(art.frame(stage.time, thing), onScreen), mirrored) : standIn(thing);
-    const face = (points, shade = 1, ground = false) =>
+    const perMetre = this.view.focal / Math.max(ahead, this.view.near);
+    const paint = art ? picture(shrunk(art.frame(stage.time, thing), height * perMetre), mirrored) : standIn(thing);
+    const face = (points, side, shade = 1) => {
+      const own = side && sidePicture(side);
+      const tall = side === 'top' || side === 'bottom' ? deep : height;
+      const covered = own ? picture(shrunk(own, tall * perMetre)) : paint;
       this.shape(
         points.map(([x, y, z, u, v]) => ({ at: place(thing, [x, y, z], stage.camera), u, v })),
-        shade === 1 ? paint : darker(paint, shade),
+        shade === 1 ? covered : darker(covered, shade),
         thing.glow,
-        ground,
+        side === 'top',
       );
+    };
     const w = width / 2;
     const d = deep / 2;
-    face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]]);
-    if (thing.shape !== 'box') return;
-    face([[w, 0, d, 0, 1], [-w, 0, d, 1, 1], [-w, height, d, 1, 0], [w, height, d, 0, 0]]);
-    face([[w, 0, -d, 0, 1], [w, 0, d, 1, 1], [w, height, d, 1, 0], [w, height, -d, 0, 0]], 0.8);
-    face([[-w, 0, d, 0, 1], [-w, 0, -d, 1, 1], [-w, height, -d, 1, 0], [-w, height, d, 0, 0]], 0.8);
-    face([[-w, height, -d, 0, 1], [w, height, -d, 1, 1], [w, height, d, 1, 0], [-w, height, d, 0, 0]], 1.15, true);
-    face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, 0, d, 1, 0], [-w, 0, d, 0, 0]], 0.6);
+    const front = [[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]];
+    if (thing.shape !== 'box') return face(front);
+    face(front, 'front');
+    face([[w, 0, d, 0, 1], [-w, 0, d, 1, 1], [-w, height, d, 1, 0], [w, height, d, 0, 0]], 'back');
+    face([[w, 0, -d, 0, 1], [w, 0, d, 1, 1], [w, height, d, 1, 0], [w, height, -d, 0, 0]], 'right', 0.8);
+    face([[-w, 0, d, 0, 1], [-w, 0, -d, 1, 1], [-w, height, -d, 1, 0], [-w, height, d, 0, 0]], 'left', 0.8);
+    face([[-w, height, -d, 0, 1], [w, height, -d, 1, 1], [w, height, d, 1, 0], [-w, height, d, 0, 0]], 'top', 1.15);
+    face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, 0, d, 1, 0], [-w, 0, d, 0, 0]], 'bottom', 0.6);
   }
 
   /** Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR for a hole. */
@@ -296,9 +303,10 @@ export class Renderer {
     return this.depth[y * surface.width + x] <= depth * 1.12;
   }
 
-  bit({ at, color: paint, size }) {
+  bit({ at, color: paint, size, piece }, art) {
     const spot = project(this.view, at);
     if (!spot) return;
+    if (art && size * spot.scale >= SMALLEST_PIECE) return this.piece(art.piece(piece), size * spot.scale, spot);
     const width = Math.max(1, Math.min(24, Math.round(size * spot.scale)));
     const left = Math.round(spot.x - width / 2);
     const top = Math.round(spot.y - width / 2);
@@ -309,7 +317,24 @@ export class Renderer {
       }
     }
   }
+
+  /** A loose bit with a picture, copied at the size it looks from here. */
+  piece(whole, tall, { x, y, depth }) {
+    const { surface } = this;
+    const copy = shrunk(whole, tall);
+    const [left, top] = [Math.round(x - copy.width / 2), Math.round(y - copy.height / 2)];
+    copy.pixels.forEach((paint, i) => {
+      const [px, py] = [left + (i % copy.width), top + Math.floor(i / copy.width)];
+      if (paint === CLEAR || px < 0 || py < 0 || px >= surface.width || py >= surface.height) return;
+      if (this.depth[py * surface.width + px] <= depth) surface.pixels[py * surface.width + px] = paint;
+    });
+  }
 }
+
+/** The loaded art for one side of a box, such as "front". */
+const sideOf = ({ sides }, side, art) => sides[side] && art.get(lookOf(sides[side]).art);
+
+const hasSides = (thing, art) => Object.keys(thing.sides).some((side) => sideOf(thing, side, art));
 
 /** How bright each colour is at a point: 1 leaves it as it was painted. */
 function lightAt([x, y, z], { room, flashes }) {

@@ -4,6 +4,8 @@ export default {
   settings: {
     over: { type: 'place', default: 'camera', about: 'the middle of it; "camera" means just in front of the lens' },
     color: { type: 'color', default: '#eae1c6' },
+    art: { type: 'art', about: 'a strip of different pieces, side by side; each piece thrown is one of them' },
+    frames: { type: 'number', default: 1, about: 'how many pieces are in the strip' },
     count: { type: 'number', default: 150 },
     radius: { type: 'number', default: 1.5, about: 'how wide it spreads, in metres' },
     height: { type: 'number', default: 1.5, about: 'metres above the place that pieces start' },

@@ -79,7 +79,7 @@ export class Stage {
   }
 
   /** Throw loose pieces out from a point: rubble, splinters, gore. */
-  burst({ at, count, color, speed, size }) {
+  burst({ at, count, color, speed, size, art, frames = 1 }) {
     for (let i = 0; i < count; i++) {
       const seed = this.bits.length + i * 7;
       const angle = scatter(seed, 1) * Math.PI * 2;
@@ -88,13 +88,15 @@ export class Stage {
         at: [...at],
         velocity: [Math.cos(angle) * push, push * scatter(seed, 3) * 1.4, Math.sin(angle) * push],
         color,
+        art,
+        piece: Math.floor(scatter(seed, 8) * frames),
         size: size * (0.5 + scatter(seed, 4)),
       });
     }
   }
 
   /** Rain pieces down at a steady pace from around a point. */
-  shower({ at: [x, y, z], radius, count, color, speed, size }) {
+  shower({ at: [x, y, z], radius, count, color, speed, size, art, frames = 1 }) {
     for (let i = 0; i < count; i++) {
       const seed = this.bits.length;
       const angle = scatter(seed, 1) * Math.PI * 2;
@@ -104,6 +106,8 @@ export class Stage {
         velocity: [(scatter(seed, 4) - 0.5) * 0.6, -speed * (0.7 + scatter(seed, 5) * 0.6), (scatter(seed, 6) - 0.5) * 0.6],
         steady: true, // light enough that it does not speed up
         color,
+        art,
+        piece: Math.floor(scatter(seed, 8) * frames),
         size: size * (0.5 + scatter(seed, 7)),
       });
     }
@@ -186,6 +190,7 @@ function makeThing(name, def) {
     label: def.label ?? name,
     art: def.art,
     looks: def.looks ?? {}, // other pictures, for when it is doing something
+    sides: def.sides ?? {}, // pictures for the sides of a box
     shape: def.shape ?? 'card',
     size: def.size,
     color: def.color ?? '#7a8794',

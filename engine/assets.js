@@ -19,7 +19,8 @@ export function artPaths(scenario, rooms) {
     ...things,
     ...Object.values(rooms).flatMap(surfacesOf),
     ...items,
-    ...[...things, ...items].flatMap((one) => Object.values(one.looks ?? {}).map(lookOf)),
+    ...[...things, ...items].flatMap((one) => Object.values({ ...one.looks, ...one.sides }).map(lookOf)),
+    ...allBeats(scenario).filter((beat) => beat.move),
     desk,
     ...Object.values(desk.monitors ?? {}),
   ];
@@ -30,21 +31,24 @@ export function artPaths(scenario, rooms) {
   return [...new Map(paths.map((entry) => [entry.path, entry])).values()];
 }
 
+/** Every beat in a scenario, including those inside others. */
+export function allBeats(scenario) {
+  const inside = (beats = []) => beats.flatMap((beat) => [beat, ...inside(beat.together), ...inside(beat.inOrder)]);
+  return Object.values(scenario.scenes ?? {}).flatMap(({ beats, question }) => [
+    ...inside(beats),
+    ...inside(question?.timer?.waiting),
+  ]);
+}
+
 /** Every voice and sound a scenario plays. */
 export function soundNames(scenario) {
   const names = new Set();
-  const visit = (beats = []) => {
-    for (const beat of beats) {
-      if (beat.voice) names.add(beat.voice);
-      if (beatType(beat) === 'sound') names.add(beat.sound);
-      visit(beat.together);
-      visit(beat.inOrder);
-    }
-  };
-  for (const scene of Object.values(scenario.scenes)) {
-    visit(scene.beats);
-    visit(scene.question?.timer?.waiting);
-    for (const option of scene.question?.options ?? []) if (option.voice) names.add(option.voice);
+  for (const beat of allBeats(scenario)) {
+    if (beat.voice) names.add(beat.voice);
+    if (beatType(beat) === 'sound') names.add(beat.sound);
+  }
+  for (const { question } of Object.values(scenario.scenes)) {
+    for (const option of question?.options ?? []) if (option.voice) names.add(option.voice);
   }
   return [...names];
 }
@@ -57,13 +61,12 @@ export const resolvePath = (scenarioName, path) =>
 
 /** Wrap an art file's draw() so it hands out finished Surfaces. */
 export function drawnArt({ size, draw }) {
-  return {
-    frame(time = 0, thing = null) {
-      const surface = new Surface(...size);
-      draw(surface, { time, thing });
-      return surface;
-    },
+  const frame = (time = 0, thing = null) => {
+    const surface = new Surface(...size);
+    draw(surface, { time, thing });
+    return surface;
   };
+  return { frame, piece: () => frame() };
 }
 
 /** An image, or a strip of equal frames side by side. */
@@ -74,7 +77,10 @@ function imageArt(whole, { frames = 1, framesPerSecond = 6 }) {
     surface.copy(whole, -i * width, 0);
     return surface;
   });
-  return { frame: (time = 0) => cut[Math.floor(time * framesPerSecond) % frames] };
+  return {
+    frame: (time = 0) => cut[Math.floor(time * framesPerSecond) % frames],
+    piece: (n) => cut[n % frames],
+  };
 }
 
 /** Browser only: load everything. root is the address of the game folder. */

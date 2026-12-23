@@ -45,6 +45,15 @@ const mistakes = {
     ({ desk }) => (Object.values(desk.items)[0].looks = { exploded: 'art/x.png' }),
     /unknown look "exploded"/,
   ],
+  'a side a box does not have': [
+    (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { shape: 'box', size: [1, 1, 1], sides: { inside: 'art/x.png' } }),
+    /unknown side "inside"/,
+  ],
+  'sides on something flat': [(_, rooms) => (rooms.gatehouse.things.knight.sides = {}), /only a box can have/],
+  'missing art in a beat': [
+    ({ scenes }) => scenes.shield.beats.push({ move: 'cover', with: 'cracks', art: 'art/cracks.png' }),
+    /cracks.png does not exist/,
+  ],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],
 };

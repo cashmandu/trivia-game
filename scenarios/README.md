@@ -127,6 +127,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `shape` | `card` always faces the viewer (the default). `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth |
 | `facing` | `north`, `south`, `east` or `west`, for panels and boxes |
 | `art` | See below |
+| `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
@@ -180,6 +181,11 @@ All are optional. `cross` and `leave` fall back to `walk`, and everything falls 
 - `frames` and `framesPerSecond` work here too, for water.
 - Doors, lamps, windows and curtains are better as `panel` things in front of the wall. A skyline is a wall far away with `glow`.
 - The `color` is used until the picture exists.
+
+### Pictures of damage and flying pieces
+
+- **`cover`** takes `art`, a 320 x 180 picture of the water, blood, cracks or fire, see-through where the person can still see out. It comes into view by itself: water rises, blood runs down, cracks spread and fire climbs. `dark` has no picture.
+- **`burst`** and **`shower`** take `art`, a strip of different pieces side by side, and `frames`, how many there are. Each piece thrown is one of them, picked at random. Its `size` is the height of a typical piece in metres, so draw pieces at about 83 pixels to a metre, or larger if they pass close to the camera.
 
 ### Pictures on the desk
 
