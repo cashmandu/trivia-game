@@ -1,7 +1,8 @@
 // Crisp shadows. A lamp with "shadows" takes a picture of what stands nearest
 // to it in every direction. A point further off than that is in shadow.
-// Taking the picture is slow and reading it is fast, so it is only taken again
-// when something the lamp shines on has moved.
+// Taking the picture is slow and reading it is fast, so it is only taken when a
+// point on the screen asks for it, and again when something in the light has
+// moved. What never moves is kept, so only the things that do are drawn again.
 
 import { CLEAR } from './surface.js';
 
@@ -12,8 +13,8 @@ const STEP = 0.05; // metres; someone swaying less than this keeps the same shad
 
 /**
  * What one lamp sees: how far the nearest thing is in each direction, and which
- * thing that is. `casters` are { id, key, at, reach, corners } or, for a flat
- * cut-out, { id, key, at, reach, picture, size }.
+ * thing that is. `casters` are { name, id, key, at, reach, corners } or, for a flat
+ * cut-out, { name, id, key, at, reach, picture, size }.
  */
 class LampView {
   constructor({ x, y, z, reach, toward, half }) {
@@ -33,6 +34,10 @@ class LampView {
     this.slope = Math.tan(half + 0.02);
     this.near = new Float32Array(SIZE * SIZE); // 1 / distance, 0 for nothing
     this.who = new Uint16Array(SIZE * SIZE);
+    this.still = null; // the same two, with only the things that have not moved
+    this.restless = new Set(); // names of the things that have
+    this.keys = new Map(); // what each thing looked like last time
+    this.waiting = null; // what to take a picture of when someone asks
   }
 
   /** Could a ball at this place, this big, be in the light? */
@@ -44,9 +49,31 @@ class LampView {
     return off < Math.max(0, ahead) * this.slope + radius * this.wide;
   }
 
-  take(casters) {
-    this.near.fill(0);
-    this.who.fill(0);
+  /** Take the picture that is waiting. */
+  take() {
+    const casters = this.waiting;
+    this.waiting = null;
+    for (const { name, id, key } of casters) {
+      const last = this.keys.get(name);
+      if (last?.id === id && last.key !== key) this.restless.add(name); // a new id only means something else came or went
+      this.keys.set(name, { id, key });
+    }
+    const still = casters.filter(({ name }) => !this.restless.has(name));
+    const moving = casters.filter(({ name }) => this.restless.has(name));
+    const now = still.map(({ key }) => key).join('|');
+    if (this.still?.now !== now) {
+      this.near.fill(0);
+      this.who.fill(0);
+      this.add(still);
+      this.still = { now, near: this.near.slice(), who: this.who.slice() };
+    } else {
+      this.near.set(this.still.near);
+      this.who.set(this.still.who);
+    }
+    this.add(moving);
+  }
+
+  add(casters) {
     for (const caster of casters) {
       if (caster.corners) {
         const { corners, id } = caster;
@@ -118,6 +145,7 @@ class LampView {
    * on, which cannot shade itself.
    */
   shows(x, y, z, self) {
+    if (this.waiting) this.take();
     const [dx, dy, dz] = [x - this.from[0], y - this.from[1], z - this.from[2]];
     const { toward, side, over, near, who } = this;
     const ahead = dx * toward[0] + dy * toward[1] + dz * toward[2];
@@ -156,7 +184,7 @@ export class Casting {
       const view = old?.view ?? new LampView(lamp);
       const inLight = casters.filter(({ at, reach }) => view.covers(at, reach));
       const now = inLight.map(({ key }) => key).join('|');
-      if (old?.now !== now) view.take(inLight);
+      if (old?.now !== now) view.waiting = inLight;
       this.views.set(place, { view, now });
       lamp.view = view;
     }

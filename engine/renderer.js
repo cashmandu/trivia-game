@@ -685,12 +685,13 @@ function casterFor(thing, id, art, stage) {
   const at = [thing.at[0], thing.at[1] + height / 2, thing.at[2]];
   if (thing.shape === 'card') {
     const { picture } = artFor(thing, art);
-    return picture && { id, key: casterKey(thing, id, thing.pose), at, reach, size: thing.size, picture: picture.frame(stage.time, thing) };
+    return picture && { name: thing.name, id, key: casterKey(thing, id, thing.pose), at, reach, size: thing.size, picture: picture.frame(stage.time, thing) };
   }
   const solid = thing.shape === 'model' ? solidFor(thing, art, stage.time) : CUBE;
   if (!solid) return null;
   const key = casterKey(thing, id);
   return {
+    name: thing.name,
     id,
     key,
     at,
