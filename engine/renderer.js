@@ -8,7 +8,7 @@ import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
 import { shrunk } from './shrink.js';
 import { covering } from './covering.js';
-import { SWING, eased, lampsIn, lampsReaching, lightAt, parts, reaching } from './lighting.js';
+import { BOUNCE, SWING, eased, lampsIn, lampsReaching, lightAt, parts, reaching } from './lighting.js';
 import { isOver, rimOf, shadowAt, shadowOf } from './shading.js';
 
 const BLOCK = 20; // pixels; lamps are chosen for one block of the picture at a time
@@ -16,6 +16,7 @@ const NO_RIM = [0, 0, 0];
 const SMALLEST_LABELLED = 24; // pixels tall
 const MURKY = 2; // metres; under water, things further off than this are lost
 const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
+const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
 export const facingDegrees = (facing = 'south') => (typeof facing === 'number' ? facing : FACING[facing]);
@@ -49,7 +50,7 @@ export class Renderer {
     const pictureOn = (part) => art.get(part.art)?.frame(stage.time);
     for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0, pictureOn(floor), true);
     for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
-    for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall));
+    for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall), (at) => lightAt(at, room.ambient, lamps, [0, 1, 0]));
     const visible = [...stage.things.values()].filter((thing) => thing.visible);
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
@@ -98,34 +99,63 @@ export class Renderer {
     this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground);
   }
 
-  wall({ from, to, height, base = 0, color: main, trim, doorways = [], repeat, glow }, image) {
+  /** A wall and the inside of its doorways. lightOn(place) tells how lit the floor is there. */
+  wall(wall, image, lightOn) {
+    const { from, to, height, base = 0, color: main, trim, doorways = [], repeat, glow, thick = 0 } = wall;
+    const { focal, eye } = this.view;
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    const [east, north] = [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
+    const [back, side] = [backOf(wall), [eye[0] - from[0], eye[2] - from[1]]];
+    const behind = side[0] * back[0] + side[1] * back[1]; // metres the eye is behind the wall's front
+    const beside = side[0] * east + side[1] * north; // and along it
     const top = base + height;
-    let paint = trim ? skirted(main, trim, base) : solid(main);
-    if (image) {
-      const { focal, eye } = this.view;
-      const away = Math.abs((to[0] - from[0]) * (eye[2] - from[1]) - (to[1] - from[1]) * (eye[0] - from[0])) / length;
+    const paintFrom = (away) => {
+      if (!image) return trim ? skirted(main, trim, base) : solid(main);
       // Rows of copies sit on the floor, so a skirting board lands at the bottom.
       const start = repeat ? Math.ceil(height / repeat[1] - 0.001) * repeat[1] - height : 0;
-      const cover = covering(image, { covers: [length, height + start], repeat, away, focal });
-      paint = (along, y, forward) => cover(along, top - y + start, forward);
-    }
+      const cover = covering(image, { covers: [length, height + start], repeat, away: Math.abs(away), focal });
+      return (along, y, forward) => cover(along, top - y + start, forward);
+    };
+    // `deep` is how far back into the wall a corner is. u and v are its place in the picture.
+    const corner = (along, y, deep, u = along, v = y) => ({
+      at: [from[0] + east * along + back[0] * deep, y, from[1] + north * along + back[1] * deep],
+      u,
+      v,
+    });
+    const near = behind > 0 ? thick : 0; // a thick wall shows its front or its back
+    const seen = thick === 0 || behind <= 0 || behind >= thick;
+    const paint = paintFrom(behind - near);
     const piece = (start, end, bottom, upTo) => {
-      if (end <= start || upTo <= bottom) return;
-      const corner = (along, y) => ({
-        at: [from[0] + ((to[0] - from[0]) * along) / length, y, from[1] + ((to[1] - from[1]) * along) / length],
-        u: along,
-        v: y,
-      });
-      this.shape([corner(start, bottom), corner(end, bottom), corner(end, upTo), corner(start, upTo)], paint, glow);
+      if (!seen || end <= start || upTo <= bottom) return;
+      this.shape([corner(start, bottom, near), corner(end, bottom, near), corner(end, upTo, near), corner(start, upTo, near)], paint, glow);
+    };
+    // The inside of the wall, where it stops: its picture carries on round the corner.
+    const end = (along, way, bottom, upTo) => {
+      if (thick === 0 || (beside - along) * way <= 0 || upTo <= bottom) return;
+      const inside = along - way * thick;
+      const corners = [corner(along, bottom, 0), corner(along, bottom, thick, inside), corner(along, upTo, thick, inside), corner(along, upTo, 0)];
+      this.shape(corners, paintFrom(beside - along), glow);
+    };
+    const over = (start, stop, y) => {
+      if (thick === 0 || eye[1] >= y || y >= top) return;
+      const corners = [corner(start, y, 0), corner(stop, y, 0), corner(stop, y, thick, stop, y + thick), corner(start, y, thick, start, y + thick)];
+      // Lamps hang above it, so all it gets is what comes back up off the floor.
+      const tint = lightOn(corner((start + stop) / 2, 0, thick / 2).at).map((value) => value * BOUNCE);
+      const paint = paintFrom(y - eye[1]);
+      this.shape(corners, glow ? paint : (u, v, forward) => lit(paint(u, v, forward), tint), true);
     };
     let done = 0;
     for (const gap of [...doorways].sort((a, b) => a.along - b.along)) {
       piece(done, gap.along - gap.width / 2, base, top);
       piece(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height, top);
+      end(gap.along - gap.width / 2, 1, base, Math.min(top, base + gap.height));
+      end(gap.along + gap.width / 2, -1, base, Math.min(top, base + gap.height));
+      over(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height);
       done = gap.along + gap.width / 2;
     }
     piece(done, length, base, top);
+    end(INSET, -1, base, top);
+    end(length - INSET, 1, base, top);
   }
 
   /** sidePicture(name) gives the picture for one side of a box, if it has one. */
@@ -392,6 +422,14 @@ export class Renderer {
   }
 }
 
+/** Which way is into a wall from its front, as [east, north]. */
+function backOf({ from, to, facing }) {
+  const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+  const [east, north] = [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
+  const yaw = toRadians(facingDegrees(facing));
+  return -north * Math.sin(yaw) + east * Math.cos(yaw) < 0 ? [north, -east] : [-north, east];
+}
+
 /** The loaded art for one side of a box, such as "front". */
 const sideOf = ({ sides }, side, art) => sides[side] && art.get(lookOf(sides[side]).art);
 
@@ -405,6 +443,8 @@ function normalOf([a, b, c], eye) {
   const toEye = cross.reduce((sum, value, i) => sum + value * (eye[i] - a.at[i]), 0);
   return cross.map((value) => (toEye < 0 ? -value : value) / length);
 }
+
+const lit = (paint, tint) => (paint === CLEAR ? CLEAR : shaded(paint, tint));
 
 const shaded = (paint, [r, g, b]) => solidOf((paint & 255) * r, ((paint >> 8) & 255) * g, ((paint >> 16) & 255) * b);
 

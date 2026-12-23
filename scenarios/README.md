@@ -119,7 +119,7 @@ Each room can have:
 - **`sky`, `ambient`**: the background colour, and light that is everywhere. Leave `ambient` at `#000000` indoors, so that all light comes from lamps. See [Light and shadow](#light-and-shadow).
 - **`lights`**: light with no lamp of its own, such as from a window. It has `at`, `color` and `reach`, and can have the same settings as a lamp.
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`.
-- **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall.
+- **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read.
 - **`spots`**: named places to stand. `look` sets which way to face.
@@ -181,12 +181,25 @@ All are optional. `cross` and `leave` fall back to `walk`, and everything falls 
 
 - Draw them flat and straight on, at about 83 pixels to a metre, the same as people. The wall above is 4 m wide and 5 m high, so its picture is 333 x 417.
 - A repeating picture must join up with itself. Rows of copies start at the bottom of a wall, so a skirting board lands on the floor.
-- The left of a wall's picture is at `from`. From behind, it is mirrored. For a different picture on each side, put two walls 2 cm apart.
+- The left of a wall's picture is at `from`. From behind, it is mirrored. For a different picture on each side, use two walls. See [Thick walls](#thick-walls).
 - The top of a floor's picture is north. Copies start in the north-west corner.
 - See-through pixels are holes, for arches and fences. `doorways` are cut out of the picture.
 - `frames` and `framesPerSecond` work here too, for water.
 - Doors, lamps, windows and curtains are better as `panel` things in front of the wall. A skyline is a wall far away with `glow`.
 - The `color` is used until the picture exists.
+
+### Thick walls
+
+```json
+{ "from": [-27, 7.2], "to": [-27, 32.8], "height": 6, "color": "#aa9885", "thick": 0.4, "facing": "east", "doorways": [{ "along": 3.2, "width": 1.34, "height": 3.2 }] }
+```
+
+Without `thick`, a wall is as thin as paper, which shows wherever someone looks through a doorway or past its end. `thick` is in metres, and `facing` is the way its front looks. The front stays on the line from `from` to `to`, and the rest of the wall is behind it.
+
+- 0.2 to 0.3 suits a wall inside a house, 0.4 a museum, and 0.6 or more an outside wall.
+- The inside of a doorway carries on the wall's picture.
+- For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
+- Doors, signs and lamps go on the front of the wall, not on the middle of it.
 
 ### Pictures of damage and flying pieces
 
