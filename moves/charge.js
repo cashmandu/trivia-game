@@ -23,9 +23,9 @@ export default {
   },
 };
 
-/** How far a box sticks out from its middle in the direction it is heading. */
+/** How far something solid sticks out from its middle in the direction it is heading. */
 function halfDepth(thing, east, north) {
-  if (thing.shape !== 'box') return 0;
+  if (!thing.size[2]) return 0;
   const angle = Math.atan2(east, north) - (thing.yaw * Math.PI) / 180;
   const [width, , depth] = thing.size;
   const toSide = width / 2 / Math.abs(Math.sin(angle));

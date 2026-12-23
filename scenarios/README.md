@@ -84,8 +84,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end |
-| `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so a bigger turn finishes once they stop |
+| `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `slide` | A thing or character glides to a place |
 | `charge` | A thing rushes along the ground and stops right at its target |
@@ -129,11 +129,13 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 | Key | Meaning |
 | --- | --- |
-| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth |
-| `facing` | `north`, `south`, `east` or `west`, for panels and boxes |
+| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. See [3D models](#3d-models) |
+| `facing` | `north`, `south`, `east` or `west`, for panels, boxes, models and people with `views`. Or degrees: 0 is south, 90 west, 180 north and 270 east |
+| `model` | The file with the shape of a `model` |
 | `art` | See below |
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
+| `views` | Pictures of someone from other sides. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `hangs` | Swings from its top instead of its middle |
@@ -171,6 +173,45 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
+
+**People who face one way** can have a picture for each side they are seen from, in `views`. The game shows the one that fits where the person on the feed is standing, so guests in a group keep facing each other as someone walks past:
+
+```json
+"tall guest": {
+  "size": [0.63, 1.84], "at": [2, 9], "facing": "west", "art": "art/tall-guest.png",
+  "views": { "side": "art/tall-guest-side.png", "back": "art/tall-guest-back.png" }
+}
+```
+
+`art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. Someone who walks, poses, or talks towards us shows their `looks` instead.
+
+### 3D models
+
+A `card` always shows the same side, so a statue drawn as one seems to turn on the spot when someone walks past it. A `model` is solid, and lit like one:
+
+```json
+"rearing horse": { "shape": "model", "size": [1.49, 1.9, 0.52], "at": [-6.8, 0.9, 11], "model": "models/rearing-horse.json" }
+```
+
+**From a picture.** Leave out `model` and give it `art`: the cut-out picture is puffed up to the depth in `size`. It keeps the picture exactly and suits anything mostly seen from the front.
+
+**From a model file**, a list of `parts` in metres. The whole is stretched to fit `size`, so keep the same proportions. The front faces south, towards smaller norths.
+
+```json
+{ "parts": [
+  { "name": "egg", "ball": [0.9, 1.2, 0.9], "at": [0, 1, 0], "color": "#b8af9f", "shine": 0.3 },
+  { "name": "stem", "loft": [[0, 0.7, 0.7], [0.1, 0.2, 0.2], [0.5, 0.4, 0.4]], "color": "#a56f40", "shine": 0.6 }
+] }
+```
+
+| Part | Made from |
+| --- | --- |
+| `ball` | `[width, height, depth]` |
+| `block` | `[width, height, depth]`, standing on its `at`. `taper` narrows the top |
+| `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]` |
+| `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
+
+Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
 
 ### Pictures on walls and floors
 

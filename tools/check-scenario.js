@@ -6,13 +6,14 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { allBeats, artPaths, drawnArt, isFile, resolvePath, soundNames, surfacesOf } from '../engine/assets.js';
+import { allBeats, artPaths, drawnArt, isFile, modelArt, modelPaths, resolvePath, soundNames, surfacesOf } from '../engine/assets.js';
 import { autoplay, exits, routes } from '../engine/autoplay.js';
 import { beatType, beatTypes } from '../engine/beats.js';
 import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
-import { LOOKS, lookOf } from '../engine/looks.js';
+import { LOOKS, VIEWS, lookOf } from '../engine/looks.js';
+import { problemsWith } from '../engine/solids.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
@@ -77,10 +78,10 @@ function checkBasics(scenario, rooms, errors) {
     }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
-      const sizes = thing.shape === 'box' ? 3 : 2;
+      const sizes = ['box', 'model'].includes(thing.shape) ? 3 : 2;
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
-      if (thing.shape && !['card', 'panel', 'box'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
+      if (thing.shape && !['card', 'panel', 'box', 'model'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
       for (const [look, value] of Object.entries(thing.looks ?? {})) {
         if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
         if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
@@ -93,6 +94,16 @@ function checkBasics(scenario, rooms, errors) {
         if (!(thing.light.reach > 0)) errors.push(`${where} has a "light" that needs a "reach" in metres`);
         const { aim } = thing.light;
         if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
+      }
+      if (thing.model && thing.shape !== 'model') errors.push(`${where} has a "model", so it needs "shape": "model"`);
+      if (thing.shape === 'model' && !thing.model && !thing.art) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
+      if (thing.views) {
+        for (const [view, path] of Object.entries(thing.views)) {
+          if (!VIEWS[view]) errors.push(`${where} has unknown view "${view}"; use ${list(VIEWS)}`);
+          if (typeof path !== 'string') errors.push(`${where}: the view "${view}" needs an art file`);
+        }
+        if ((thing.shape ?? 'card') !== 'card') errors.push(`${where} has "views", which only a card can have`);
+        if (thing.facing === undefined) errors.push(`${where} has "views", so it needs a "facing"`);
       }
       if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
       for (const [side, value] of Object.entries(thing.sides ?? {})) {
@@ -254,10 +265,24 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       }
     }
   }
+  for (const path of modelPaths(rooms)) {
+    if (!existsSync(onDisk(path))) {
+      errors.push(`the model file ${path} does not exist`);
+      continue;
+    }
+    try {
+      const file = JSON.parse(readFileSync(onDisk(path), 'utf8'));
+      const problems = problemsWith(file);
+      errors.push(...problems.map((problem) => `the model file ${path} ${problem}`));
+      if (!problems.length) art.set(path, modelArt(file));
+    } catch (error) {
+      errors.push(`the model file ${path} is not valid JSON: ${error.message}`);
+    }
+  }
   // A picture of another size would be squashed to fit the thing.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
-    for (const look of Object.values(thing.looks ?? {}).map(lookOf)) {
+    for (const look of Object.values({ ...thing.looks, ...thing.views }).map(lookOf)) {
       const size = imageSize(onDisk, look);
       if (usual && size && String(size) !== String(usual)) {
         errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);
@@ -287,7 +312,7 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
   }
 
   const boxes = Object.values(rooms).flatMap((room) =>
-    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art && !thing.sides).map(([thing]) => thing),
+    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art && !thing.sides && !thing.model).map(([thing]) => thing),
   );
   if (boxes.length) todo.push(`${boxes.length} things have no art yet: ${boxes.join(', ')}`);
   for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
