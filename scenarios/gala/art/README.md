@@ -155,6 +155,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `door` | 1.09 x 2.60 | door | `art` |
 | `door-frame` | 1.36 x 2.76 | its frame | `art` |
 | `double-door` | 2.93 x 3.30 | stand-in for the ornate door at the end of the hallway, made of `door` and `door-frame` | `front` of a box |
+| `hallway-rug` | 9.00 x 3.00 | not here yet: the rug in the hallway. Until it comes, `hallway rug` in `stage.json` is a plain dark red box. 750 x 250 pixels | `top` of a box |
 | `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
 | `marble-head` | 0.89 x 1.40 | marble head | `art` |
 | `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |
