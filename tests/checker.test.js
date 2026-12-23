@@ -60,6 +60,13 @@ const mistakes = {
     ({ scenes }) => scenes.shield.beats.push({ move: 'cover', with: 'cracks', art: 'art/cracks.png' }),
     /cracks.png does not exist/,
   ],
+  'a model with no shape to show': [(_, rooms) => Object.assign(rooms.gatehouse.things.knight, { shape: 'model', size: [1, 1, 1] }), /needs a "model" file/],
+  'a missing model file': [
+    (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { shape: 'model', size: [1, 1, 1], model: 'models/x.json' }),
+    /models\/x.json does not exist/,
+  ],
+  'a view with no way to face': [(_, rooms) => (rooms.gatehouse.things.knight.views = { side: 'art/x.png' }), /needs a "facing"/],
+  'an unknown view': [(_, rooms) => (rooms.gatehouse.things.knight.views = { top: 'art/x.png' }), /unknown view "top"/],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],
 };

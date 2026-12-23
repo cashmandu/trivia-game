@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { modelArt } from '../engine/assets.js';
+import { Renderer } from '../engine/renderer.js';
+import { problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
+import { Stage } from '../engine/stage.js';
+import { CLEAR, Surface } from '../engine/surface.js';
+
+const parts = {
+  ball: { ball: [1, 1, 1] },
+  loft: { loft: [[0, 1, 1], [1, 0.5, 0.5]] },
+  tube: { tube: [[0, 0, 0, 0.2], [1, 1, 0, 0.2], [2, 0, 1, 0.2]] },
+  ring: { tube: [[1, 0, 0, 0.2], [0, 0, 1, 0.2], [-1, 0, 0, 0.2], [0, 0, -1, 0.2]], closed: true },
+  block: { block: [1, 1, 1] },
+};
+
+/** The space inside a solid. It only comes out positive when every side faces out. */
+function volume({ corners, places }) {
+  const point = (i) => [0, 1, 2].map((k) => places[corners[i] * 3 + k]);
+  let total = 0;
+  for (let i = 0; i < corners.length; i += 3) {
+    const [a, b, c] = [point(i), point(i + 1), point(i + 2)];
+    total += (a[0] * (b[1] * c[2] - b[2] * c[1]) + a[1] * (b[2] * c[0] - b[0] * c[2]) + a[2] * (b[0] * c[1] - b[1] * c[0])) / 6;
+  }
+  return total;
+}
+
+test('every kind of part is closed, faces outwards and fits its box', () => {
+  for (const [name, part] of Object.entries(parts)) {
+    for (const facets of [false, true]) {
+      const solid = solidFrom({ parts: [{ ...part, facets }] });
+      assert.ok(volume(solid) > 0.01, `${name} is inside out`);
+      for (const [k, low, high] of [[0, -0.5, 0.5], [1, 0, 1], [2, -0.5, 0.5]]) {
+        const along = solid.places.filter((_, i) => i % 3 === k);
+        assert.ok(Math.abs(Math.min(...along) - low) < 1e-9 && Math.abs(Math.max(...along) - high) < 1e-9, `${name} does not fit`);
+      }
+    }
+  }
+});
+
+test('a model file with mistakes says which part is wrong', () => {
+  assert.deepEqual(problemsWith({ parts: [{ ball: [1, 1, 1], at: [0, 1, 0] }] }), []);
+  assert.match(problemsWith({})[0], /"parts"/);
+  assert.match(problemsWith({ parts: [{ cube: [1, 1, 1] }] })[0], /part 1 needs one of ball/);
+  assert.match(problemsWith({ parts: [{ ball: [1, 1, 1], colour: 'red' }] })[0], /unknown setting "colour"/);
+  assert.match(problemsWith({ parts: [{ loft: [1, 2, 3] }] })[0], /"loft" to be/);
+});
+
+test('a puffed up picture is deep in the middle and thin at its outline', () => {
+  const picture = new Surface(40, 40);
+  for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) if (Math.hypot(x - 19.5, y - 19.5) < 16) picture.pixels[y * 40 + x] = 0xff8080ff;
+  const { places } = puffedUp(picture);
+  let widest = 0;
+  for (let i = 0; i < places.length; i += 3) {
+    widest = Math.max(widest, Math.abs(places[i + 2]));
+    if (Math.hypot(places[i], places[i + 1] - 0.5) > 0.39 && (places[i] || places[i + 1])) assert.ok(Math.abs(places[i + 2]) < 0.2);
+  }
+  assert.ok(widest > 0.45);
+  assert.notEqual(picture.pixels[20 * 40 + 20], CLEAR);
+});
+
+const feedOf = (thing, art, at = [0, 0]) => {
+  const stage = new Stage({ room: { ambient: '#ffffff', spots: { here: { at, look: [0, 1, 4] } }, things: { it: { at: [0, 4], ...thing } } } });
+  stage.enter('room');
+  stage.standAt('here');
+  const renderer = new Renderer(160, 90);
+  renderer.draw(stage, art);
+  return { renderer, wide: new Set([...renderer.owner].flatMap((who, i) => (who ? [i % 160] : []))).size };
+};
+
+test('a model shows its narrow side to someone who walks round it', () => {
+  const art = new Map([['slab.json', modelArt({ parts: [{ block: [2, 2, 0.4] }] })]]);
+  const slab = { shape: 'model', size: [2, 2, 0.4], model: 'slab.json' };
+  const front = feedOf(slab, art).wide;
+  const side = feedOf(slab, art, [4, 4]).wide;
+  assert.ok(front > 45, `${front}`);
+  assert.ok(side > 5 && side < front / 3, `${side}`);
+});
+
+test('a model close enough to pass the eye is cut off cleanly', () => {
+  const art = new Map([['wall.json', modelArt({ parts: [{ block: [6, 4, 6] }] })]]);
+  const { renderer } = feedOf({ shape: 'model', size: [6, 4, 6], model: 'wall.json', at: [3.5, 1] }, art);
+  assert.ok(renderer.owner.includes(1));
+});
+
+test('a model whose file is missing is a labelled box', () => {
+  const { wide } = feedOf({ shape: 'model', size: [1, 1, 1], model: 'gone.json' }, new Map());
+  assert.ok(wide > 10);
+});

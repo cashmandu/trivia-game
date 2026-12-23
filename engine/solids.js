@@ -1,0 +1,343 @@
+// Builds 3D models: solids made of triangles that look right from every side.
+// A model file lists simple parts, each one a ball, a loft, a tube or a block.
+// A picture can also be puffed up into a solid, which keeps the art as it is.
+
+import { CLEAR, Surface, color } from './surface.js';
+import { toRadians } from './camera.js';
+
+const PARTS = {
+  ball: { list: false, about: '[width, height, depth]' },
+  loft: { list: true, about: 'a list of [height, width, depth] slices from the bottom up, and maybe how far each sits east and north' },
+  tube: { list: true, about: 'a list of [east, up, north, thickness] along it, and maybe how many degrees it twists by there' },
+  block: { list: false, about: '[width, height, depth]' },
+};
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper'];
+
+/** Every kind of part a model file can use. */
+export const partKinds = Object.keys(PARTS);
+export const kindOf = (part) => partKinds.find((kind) => part[kind]);
+
+/** What is wrong with a model file, as a list of sentences. */
+export function problemsWith({ parts } = {}) {
+  if (!Array.isArray(parts) || !parts.length) return ['needs a list of "parts"'];
+  return parts.flatMap((part, i) => {
+    const kind = kindOf(part);
+    const say = (text) => `part ${i + 1} ${text}`;
+    if (!kind) return [say(`needs one of ${partKinds.join(', ')}`)];
+    const unknown = Object.keys(part).filter((key) => key !== kind && key !== 'name' && !SETTINGS.includes(key));
+    const numbers = PARTS[kind].list ? part[kind] : [part[kind]];
+    const right = Array.isArray(numbers) && numbers.length >= (PARTS[kind].list ? 2 : 1)
+      && numbers.every((row) => Array.isArray(row) && row.length >= 3 && row.every(Number.isFinite));
+    return [
+      ...unknown.map((key) => say(`has an unknown setting "${key}"; use ${SETTINGS.join(', ')}`)),
+      ...(right ? [] : [say(`needs "${kind}" to be ${PARTS[kind].about}`)]),
+    ];
+  });
+}
+
+/**
+ * A finished solid. Every corner has a place, the way the surface faces there
+ * and where that is on the front picture. Places run from -0.5 to 0.5 across
+ * and in depth, and from 0 to 1 upwards, so it fits a thing of any size.
+ */
+class Mesh {
+  places = [];
+  normals = [];
+  corners = []; // three to a triangle, counted from 0
+  paints = []; // one to a triangle
+  shines = []; // one to a triangle, 0 to 1
+
+  /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
+  sheet(rows, { paint, shine, facets, ring = false, loop = false }) {
+    const wide = rows[0].length;
+    const across = ring ? wide : wide - 1;
+    const down = loop ? rows.length : rows.length - 1;
+    const point = (row, column) => rows[row % rows.length][column % wide];
+    const faces = [];
+    for (let row = 0; row < down; row++) {
+      for (let column = 0; column < across; column++) {
+        const [a, b, c, d] = [[row, column], [row, column + 1], [row + 1, column + 1], [row + 1, column]];
+        for (const face of [[a, c, b], [a, d, c]]) if (face.every(([row, column]) => point(row, column))) faces.push(face);
+      }
+    }
+    if (facets) {
+      for (const face of faces) this.triangle(face.map(([row, column]) => point(row, column)), paint, shine);
+      return;
+    }
+    // Smooth: each corner faces the average way of the triangles round it.
+    const index = ([row, column]) => (row % rows.length) * wide + (column % wide);
+    const facing = Array.from({ length: rows.length * wide }, () => [0, 0, 0]);
+    for (const face of faces) {
+      const normal = squareTo(...face.map(([row, column]) => point(row, column)));
+      for (const corner of face) facing[index(corner)].forEach((value, i, all) => (all[i] = value + normal[i]));
+    }
+    const first = this.places.length / 3;
+    rows.flat().forEach((place, i) => {
+      this.places.push(...(place ?? [0, 0, 0]));
+      this.normals.push(...unit(facing[i]));
+    });
+    for (const face of faces) this.face(face.map((corner) => first + index(corner)), paint, shine);
+  }
+
+  /** One flat triangle that shares nothing with the ones beside it. */
+  triangle(points, paint, shine) {
+    const normal = unit(squareTo(...points));
+    const first = this.places.length / 3;
+    for (const point of points) {
+      this.places.push(...point);
+      this.normals.push(...normal);
+    }
+    this.face([first, first + 1, first + 2], paint, shine);
+  }
+
+  face(corners, paint, shine) {
+    this.corners.push(...corners);
+    this.paints.push(paint);
+    this.shines.push(shine);
+  }
+
+  /** Turn plain lists into fast ones, sized to fill the box exactly. */
+  finished({ fit = true } = {}) {
+    const low = [Infinity, Infinity, Infinity];
+    const high = [-Infinity, -Infinity, -Infinity];
+    this.places.forEach((value, i) => {
+      low[i % 3] = Math.min(low[i % 3], value);
+      high[i % 3] = Math.max(high[i % 3], value);
+    });
+    const size = low.map((value, i) => Math.max(high[i] - value, 1e-6));
+    const places = Float64Array.from(this.places, (value, i) => (fit ? (value - low[i % 3]) / size[i % 3] - (i % 3 === 1 ? 0 : 0.5) : value));
+    return {
+      size: fit ? size : null, // how it was made, in metres
+      places,
+      normals: Float64Array.from(this.normals),
+      corners: Uint32Array.from(this.corners),
+      paints: Uint32Array.from(this.paints),
+      shines: Float32Array.from(this.shines),
+      foot: footOf(places),
+    };
+  }
+}
+
+/** How much of the width and depth touches the ground, for the shadow. */
+function footOf(places) {
+  const reach = [0, 0];
+  for (let i = 0; i < places.length; i += 3) {
+    if (places[i + 1] > 0.06) continue;
+    reach[0] = Math.max(reach[0], Math.abs(places[i]) * 2);
+    reach[1] = Math.max(reach[1], Math.abs(places[i + 2]) * 2);
+  }
+  return reach;
+}
+
+/** Turn a model file into a solid. */
+export function solidFrom({ parts }) {
+  const mesh = new Mesh();
+  for (const part of parts) {
+    const { color: paint = '#c9c2b4', shine = 0, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
+    const style = { paint: color(paint), shine, facets };
+    const move = placer(at, turn);
+    makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => row.map(move)), { ...style, ...joined }));
+  }
+  return mesh.finished();
+}
+
+const makers = {
+  ball({ ball: [width, height, depth], round = 14, steps = 9 }, sheet) {
+    const rows = Array.from({ length: steps + 1 }, (_, i) => {
+      const up = (i / steps) * Math.PI;
+      return circle(round, (width / 2) * Math.sin(up), (depth / 2) * Math.sin(up)).map(([x, z]) => [x, (-Math.cos(up) * height) / 2, z]);
+    });
+    sheet(rows, { ring: true });
+  },
+
+  loft({ loft, round = 16, steps = 3, folds: [count, deep] = [0, 0], bumps = [] }, sheet) {
+    const [low, high] = [loft[0][0], loft.at(-1)[0]];
+    const slices = curve(loft.map((slice) => [...slice, 0, 0].slice(0, 5)), steps, false);
+    const rows = slices.map(([y, width, depth, east, north]) => {
+      const share = deep * (1 - (y - low) / (high - low)); // folds of cloth deepen towards the bottom
+      return circle(round, 1, 1).map(([x, z], i) => {
+        const out = 1 + share * Math.cos((i / round) * Math.PI * 2 * count);
+        return pushed([east + (x * Math.max(0, width) * out) / 2, y, north + (z * Math.max(0, depth) * out) / 2], [x, z], bumps);
+      });
+    });
+    const cap = (row) => row.map(() => middleOf(row));
+    sheet([cap(rows[0]), ...rows, cap(rows.at(-1))], { ring: true });
+  },
+
+  tube({ tube, round = 8, steps = 4, flat = 1, closed = false }, sheet) {
+    const points = curve(tube.map((point) => [...point, 0].slice(0, 5)), steps, closed);
+    const rows = [];
+    let side = null;
+    points.forEach(([x, y, z, thick, twist], i) => {
+      const before = points[closed ? (i + points.length - 1) % points.length : Math.max(0, i - 1)];
+      const after = points[closed ? (i + 1) % points.length : Math.min(points.length - 1, i + 1)];
+      const along = unit([after[0] - before[0], after[1] - before[1], after[2] - before[2]]);
+      // Carry the sideways direction along the tube, so it never twists by itself.
+      side ??= Math.abs(along[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0];
+      const over = side[0] * along[0] + side[1] * along[1] + side[2] * along[2];
+      side = unit(side.map((value, k) => value - over * along[k]));
+      const up = cross(along, side);
+      const angle = toRadians(twist);
+      rows.push(
+        circle(round, thick / 2, (thick / 2) * flat).map(([a, b]) => {
+          const [u, s] = [a * Math.cos(angle) - b * Math.sin(angle), a * Math.sin(angle) + b * Math.cos(angle)];
+          return [x + up[0] * u + side[0] * s, y + up[1] * u + side[1] * s, z + up[2] * u + side[2] * s];
+        }),
+      );
+    });
+    if (closed) return sheet(rows, { ring: true, loop: true });
+    const cap = (row) => row.map(() => middleOf(row));
+    sheet([cap(rows[0]), ...rows, cap(rows.at(-1))], { ring: true });
+  },
+
+  block({ block: [width, height, depth], taper = 1 }, sheet) {
+    const [w, d] = [width / 2, depth / 2];
+    const ring = (y, share) => [[-w, -d], [w, -d], [w, d], [-w, d]].map(([x, z]) => [x * share, y, z * share]);
+    const [low, high] = [ring(0, 1), ring(height, taper)];
+    sheet([low.map(() => [0, 0, 0]), low], { ring: true, facets: true });
+    sheet([low, high], { ring: true, facets: true });
+    sheet([high, high.map(() => [0, height, 0])], { ring: true, facets: true });
+  },
+};
+
+const puffed = new WeakMap(); // solids made from pictures
+const CELLS = 44; // along the longer side of a picture
+const BLEED = 4; // pixels its colours spread past the outline, so no gap shows at the rim
+
+/** A cut-out picture given thickness: deepest in the middle of each shape, thin at its outline. */
+export function puffedUp(picture) {
+  if (!puffed.has(picture)) puffed.set(picture, puffUp(picture));
+  return puffed.get(picture);
+}
+
+function puffUp(picture) {
+  const { width, height } = picture;
+  const cell = Math.max(width, height) / CELLS;
+  const [wide, tall] = [Math.ceil(width / cell), Math.ceil(height / cell)];
+  const edge = distanceToEdge(picture);
+  const deepest = edge.reduce((most, value) => Math.max(most, value), 1);
+  const solidAt = (x, y) => (x < 0 || y < 0 || x >= width ? 0 : edge[Math.min(height - 1, Math.floor(y)) * width + Math.floor(x)]);
+  // The grid goes one step past the picture on three sides, down to the ground.
+  // Its corners just outside the outline are pulled in to sit on it.
+  const spots = Array.from({ length: tall + 2 }, (_, row) =>
+    Array.from({ length: wide + 3 }, (_, column) => {
+      let [x, y] = [(column - 1) * cell, Math.min(height, (row - 1) * cell)];
+      const far = solidAt(x, y);
+      if (!far) {
+        const near = nearestSolid(edge, picture, x, y, cell * 1.5);
+        if (!near) return null;
+        [x, y] = near;
+      }
+      const share = Math.min(1, far / deepest);
+      return [x / width - 0.5, 1 - y / height, -0.5 * Math.sqrt(share * (2 - share))];
+    }),
+  );
+  const mesh = new Mesh();
+  const style = { paint: CLEAR, shine: 0 };
+  const behind = spots.map((row) => row.map((spot) => spot && [spot[0], spot[1], -spot[2]]));
+  mesh.sheet(spots.toReversed(), style);
+  mesh.sheet(behind, style);
+  mesh.sheet([behind.at(-1), spots.at(-1)], style); // what it stands on
+  return { ...mesh.finished({ fit: false }), picture: bled(picture) };
+}
+
+/** The solid pixel closest to a point, if there is one within reach. */
+function nearestSolid(edge, { width, height }, x, y, reach) {
+  let [best, found] = [reach, null];
+  for (let py = Math.max(0, Math.floor(y - reach)); py < Math.min(height, y + reach); py++) {
+    for (let px = Math.max(0, Math.floor(x - reach)); px < Math.min(width, x + reach); px++) {
+      const far = Math.hypot(px + 0.5 - x, py + 0.5 - y);
+      if (edge[py * width + px] && far < best) [best, found] = [far, [px + 0.5, py + 0.5]];
+    }
+  }
+  return found;
+}
+
+/** The picture with its outermost colours spread a few pixels into the clear part. */
+function bled(picture) {
+  const { width, height } = picture;
+  let now = picture;
+  for (let i = 0; i < BLEED; i++) {
+    const next = new Surface(width, height);
+    next.pixels.set(now.pixels);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (now.get(x, y) !== CLEAR) continue;
+        const beside = [now.get(x - 1, y), now.get(x + 1, y), now.get(x, y - 1), now.get(x, y + 1)];
+        next.pixels[y * width + x] = beside.find((paint) => paint !== CLEAR) ?? CLEAR;
+      }
+    }
+    now = next;
+  }
+  return now;
+}
+
+/**
+ * For each pixel, roughly how many pixels it is from the nearest clear one. The
+ * bottom of the picture is not an edge, because that is what a thing stands on.
+ */
+function distanceToEdge({ width, height, pixels }) {
+  const far = new Float32Array(width * height);
+  const at = (x, y) => {
+    if (y >= height) return Infinity;
+    return x < 0 || y < 0 || x >= width ? 0 : far[y * width + x];
+  };
+  const pass = (x, y, step) => {
+    const i = y * width + x;
+    if (pixels[i] === CLEAR) return;
+    far[i] = Math.min(far[i] || Infinity, at(x - step, y) + 1, at(x, y - step) + 1, at(x - step, y - step) + 1.4, at(x + step, y - step) + 1.4);
+  };
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) pass(x, y, 1);
+  for (let y = height - 1; y >= 0; y--) for (let x = width - 1; x >= 0; x--) pass(x, y, -1);
+  return far;
+}
+
+/** Points round an oval, starting at the east and going north. */
+const circle = (count, wide, deep) =>
+  Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2;
+    return [Math.cos(angle) * wide, Math.sin(angle) * deep];
+  });
+
+/** A smooth line through some points, with this many steps between each two. */
+function curve(points, steps, closed) {
+  const last = points.length - 1;
+  const at = (i) => points[closed ? (i + points.length) % points.length : Math.min(last, Math.max(0, i))];
+  const smooth = [];
+  for (let i = 0; i < (closed ? points.length : last); i++) {
+    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    for (let step = 0; step < steps; step++) {
+      const t = step / steps;
+      smooth.push(b.map((_, k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)));
+    }
+  }
+  return closed ? smooth : [...smooth, [...points[last]]];
+}
+
+/** Push a point outwards by the bumps near it. Each is [east, up, north, reach, how far], negative for a dent. */
+function pushed([x, y, z], [east, north], bumps) {
+  let out = 0;
+  for (const [bx, by, bz, reach, far] of bumps) out += far * Math.exp(-((x - bx) ** 2 + (y - by) ** 2 + (z - bz) ** 2) / reach ** 2);
+  return [x + east * out, y, z + north * out];
+}
+
+const middleOf = (row) => [0, 1, 2].map((i) => row.reduce((sum, point) => sum + point[i], 0) / row.length);
+
+/** Turns a point round x, then y, then z (degrees), and moves it. */
+function placer([east, up, north], turn) {
+  const [[sx, cx], [sy, cy], [sz, cz]] = turn.map((degrees) => [Math.sin(toRadians(degrees)), Math.cos(toRadians(degrees))]);
+  return ([x, y, z]) => {
+    [y, z] = [y * cx - z * sx, y * sx + z * cx];
+    [x, z] = [x * cy + z * sy, z * cy - x * sy];
+    [x, y] = [x * cz - y * sz, x * sz + y * cz];
+    return [x + east, y + up, z + north];
+  };
+}
+
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+/** Square to a triangle, longer for bigger ones. */
+const squareTo = (a, b, c) => cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]]);
+const unit = (vector) => {
+  const length = Math.hypot(...vector) || 1;
+  return vector.map((value) => value / length);
+};
