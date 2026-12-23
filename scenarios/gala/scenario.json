@@ -280,16 +280,14 @@
         { "together": [
           { "sound": "whoosh" },
           { "move": "fall", "thing": "copper bell", "seconds": 0.6 },
-          { "move": "look", "at": [-13.5, 1.6, 10.2], "seconds": 0.6 }
+          { "move": "look", "at": [-13.5, 1.6, 10.2], "seconds": 0.4 },
+          { "move": "appear", "thing": "clapper" },
+          { "move": "throw", "thing": "clapper", "arc": -0.6, "turns": 0, "seconds": 0.5 },
+          { "inOrder": [{ "pause": 0.5 }, { "sound": "audio/bell.mp3" }, { "move": "cover", "with": "cracks", "seconds": 0 }] }
         ] },
-        { "sound": "thud" },
         { "pause": 0.5 },
-        { "move": "appear", "thing": "clapper" },
-        { "move": "throw", "thing": "clapper", "arc": -0.2, "turns": 0, "seconds": 0.5 },
-        { "sound": "thud" },
-        { "move": "cover", "with": "cracks", "seconds": 0.2 },
-        { "pause": 0.4 },
         { "move": "cover", "with": "dark", "seconds": 0.4 },
+        { "sound": "audio/body-thud.mp3" },
         { "pause": 1.5 },
         { "sound": "crack" },
         { "pause": 0.6 }
