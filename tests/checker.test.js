@@ -66,6 +66,14 @@ const mistakes = {
     /models\/x.json does not exist/,
   ],
   'a view with no way to face': [(_, rooms) => (rooms.gatehouse.things.knight.views = { side: 'art/x.png' }), /needs a "facing"/],
+  'a gesture for a side that is not there': [
+    (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { idle: true, gestures: [{ view: 'side', steps: [['art/x.png', 1]] }] }),
+    /gesture for the view "side"/,
+  ],
+  'a gesture with no steps': [
+    (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { idle: true, gestures: [{ view: 'front' }] }),
+    /needs "steps"/,
+  ],
   'an unknown view': [(_, rooms) => (rooms.gatehouse.things.knight.views = { top: 'art/x.png' }), /unknown view "top"/],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],

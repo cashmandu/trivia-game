@@ -11,6 +11,7 @@ import { Casting, casterKey } from './casting.js';
 import { covering } from './covering.js';
 import { puffedUp, solidFrom } from './solids.js';
 import { BOUNCE, SWING, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reaching } from './lighting.js';
+import { alive, lifeOf } from './idle.js';
 import { isOver, rimOf, shadowAt, shadowOf } from './shading.js';
 
 const BLOCK = 20; // pixels; lamps are chosen for one block of the picture at a time
@@ -71,7 +72,7 @@ export class Renderer {
       this.drawing = i + 1;
       const solid = solidFor(thing, art, stage.time);
       if (solid) this.model(thing, solid, stage.camera);
-      else this.thing(thing, artFor(thing, art, eye), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
+      else this.thing(thing, artFor(thing, art, eye, stage.time), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
     if (lamps.some((lamp) => lamp.shadows)) {
       this.casters = inRoom.map((thing, i) => casterFor(thing, i + 1, art, stage)).filter(Boolean);
@@ -182,7 +183,10 @@ export class Renderer {
     const [width, height, deep = 0] = thing.size;
     const [, , ahead] = toView(this.view, place(thing, [0, height / 2, 0], stage.camera));
     const perMetre = this.view.focal / Math.max(ahead, this.view.near);
-    const paint = art ? picture(shrunk(art.frame(stage.time, thing), height * perMetre), mirrored) : standIn(thing);
+    const small = art && shrunk(art.frame(stage.time, thing), height * perMetre);
+    const life = small && thing.shape === 'card' && lifeOf(thing, stage.time);
+    const living = life && alive(small, mirrored, life, height);
+    const paint = living ? living.paint : small ? picture(small, mirrored) : standIn(thing);
     const face = (points, side, shade = 1) => {
       const own = side && sidePicture(side);
       const tall = side === 'top' || side === 'bottom' ? deep : height;
@@ -198,6 +202,10 @@ export class Renderer {
     const w = width / 2;
     const d = deep / 2;
     const front = [[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]];
+    if (living) {
+      const { above, beside } = living;
+      return face(front.map(([x, y, z, u, v]) => [x * (1 + 2 * beside), y * (1 + above), z, u + (u * 2 - 1) * beside, v - (1 - v) * above]));
+    }
     if (!isDeep(thing)) return face(front);
     face(front, 'front');
     face([[w, 0, d, 0, 1], [-w, 0, d, 1, 1], [-w, height, d, 1, 0], [w, height, d, 0, 0]], 'back');
