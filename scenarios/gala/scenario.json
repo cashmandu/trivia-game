@@ -249,7 +249,7 @@
           "together": [
             { "speaker": "carter", "line": "Bye! Love the jacket." },
             { "sound": "shared/sounds/heels-7-steps.mp3" },
-            { "move": "walk", "via": ["entrance"], "to": "in the hall", "look": "centre sculpture" }
+            { "move": "walk", "via": ["entrance"], "to": "admiring the hall", "look": "centre sculpture" }
           ]
         },
         { "pause": 0.4 },

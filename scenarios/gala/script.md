@@ -1,6 +1,6 @@
 # The Last Lot
 
-The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. Questions 0 to 4 are built so far; this file is the source for the rest.
+The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. The door and questions 1 to 4 are built so far; this file is the source for the rest.
 
 Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
 
