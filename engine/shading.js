@@ -1,22 +1,29 @@
-// Shadows on the floor and the rim of light on people and props. Both have
-// hard edges and use the same bands of light as the rest of the room.
+// Shadows on the floor and the rim of light on people and props. Both come from
+// the lamps that reach them. A rim is one pixel wide; a shadow fades out.
 
 import { CLEAR } from './surface.js';
 import { toRadians } from './camera.js';
+import { reaching } from './lighting.js';
 
 const HIGHEST = 3; // metres above the floor at which a shadow has shrunk to nothing
-const BOX_MARGIN = 0.12; // metres a shadow sticks out from under a box
-const LEAN = 0.3; // how far a shadow slides away from the lamp, compared with the real thing
+const BOX_MARGIN = 0.35; // metres over which a shadow fades out around a box
+const SOFT = 1.5; // how far a shadow fades out past the feet, compared with their width
+const DARKEST = 0.6; // how much light a shadow takes away in the middle
+const SLIDE = 0.3; // metres a shadow slides away from a lamp low on one side
+const RIM = 140; // how much of a lamp's colour a rim adds, out of 255
+const BRIGHTEST_RIM = 90;
 const SMALLEST_RIM = 30; // pixels tall; on anyone smaller a rim would be all you see
 
-/** The lamp that lights a point most, with how strongly, or null in the dark. */
-export function mainLamp([x, y, z], lamps) {
-  let best = null;
-  for (const lamp of lamps) {
-    const near = (1 - Math.hypot(lamp.at[0] - x, lamp.at[1] - y, lamp.at[2] - z) / lamp.reach) * (lamp.strength ?? 1);
-    if (near > (best?.near ?? 0)) best = { ...lamp, near };
-  }
-  return best;
+/** How strongly each lamp lights the middle of a thing, and from where. */
+function lampsOn(thing, lamps) {
+  const [x, y, z] = [thing.at[0], thing.at[1] + thing.size[1] / 2, thing.at[2]];
+  return lamps
+    .map((lamp) => {
+      const from = [lamp.x - x, lamp.y - y, lamp.z - z];
+      const far = Math.hypot(...from) || 1;
+      return { lamp, amount: reaching(lamp, x, y, z, 0, 0, 0, true), from: from.map((value) => value / far) };
+    })
+    .filter(({ amount }) => amount > 0);
 }
 
 /**
@@ -25,60 +32,74 @@ export function mainLamp([x, y, z], lamps) {
  */
 export function shadowOf(thing, picture, lamps) {
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
-  const [x, base, z] = thing.at;
-  const lamp = mainLamp([x, base + thing.size[1] / 2, z], lamps);
-  let slide = [0, 0];
-  if (lamp) {
-    const [east, north] = [x - lamp.at[0], z - lamp.at[2]];
-    const away = Math.hypot(east, north) || 1;
-    const length = Math.min(0.2, (LEAN * away * thing.size[1]) / Math.max(1, lamp.at[1] - base) / 4);
-    slide = [(east / away) * length, (north / away) * length];
+  // All the lamps push it together, so it never jumps as someone walks.
+  const slide = [0, 0];
+  let total = 0;
+  for (const { lamp, amount, from } of lampsOn(thing, lamps)) {
+    const weight = amount * Math.max(...lamp.tint);
+    total += weight;
+    slide[0] -= from[0] * weight;
+    slide[1] -= from[2] * weight;
   }
+  const [east, north] = slide.map((value) => (total ? (value / total) * SLIDE : 0));
   const yaw = toRadians(thing.yaw);
   return {
-    x: x + slide[0],
-    z: z + slide[1],
-    base,
+    x: thing.at[0] + east,
+    z: thing.at[2] + north,
+    base: thing.at[1],
     sin: Math.sin(yaw),
     cos: Math.cos(yaw),
     // A box has half its width and depth; anything flat has a circle.
-    half: thing.shape === 'box' ? [thing.size[0] / 2 + BOX_MARGIN, thing.size[2] / 2 + BOX_MARGIN] : null,
+    half: thing.shape === 'box' ? [thing.size[0] / 2, thing.size[2] / 2] : null,
     radius: (thing.size[0] / 2) * (picture ? solidWidth(picture) : 1),
   };
 }
 
-/** Is this point on a floor in the shadow? */
-export function inShadow({ x, z, base, sin, cos, half, radius }, px, py, pz) {
+/** How much of the light a shadow takes away at a point on the floor. */
+export function shadowAt({ x, z, base, sin, cos, half, radius }, px, py, pz) {
   const gap = base - py;
-  if (gap < -0.05 || gap > HIGHEST) return false;
+  if (gap < -0.05 || gap > HIGHEST) return 0;
   const size = 1 - Math.max(0, gap) / HIGHEST;
   const [east, north] = [px - x, pz - z];
-  if (!half) return east * east + north * north < (radius * size) ** 2;
-  return Math.abs(east * cos - north * sin) < half[0] * size && Math.abs(east * sin + north * cos) < half[1] * size;
+  let share; // 0 in the middle, 1 where it ends
+  if (half) {
+    const across = Math.max(0, Math.abs(east * cos - north * sin) - half[0] * size);
+    const along = Math.max(0, Math.abs(east * sin + north * cos) - half[1] * size);
+    share = Math.hypot(across, along) / (BOX_MARGIN * size);
+  } else share = Math.hypot(east, north) / (radius * SOFT * size);
+  if (!(share < 1)) return 0;
+  return DARKEST * size * (1 - share * share) ** 2;
+}
+
+/** Could a shadow touch anywhere in a box, from corner low to corner high? */
+export function isOver({ x, z, half, radius }, low, high) {
+  const reach = half ? Math.hypot(...half) + BOX_MARGIN : radius * SOFT;
+  return x + reach > low[0] && x - reach < high[0] && z + reach > low[2] && z - reach < high[2];
 }
 
 /**
- * Which edges of someone face the main lamp, as seen on the feed: side is -1
- * for left, 1 for right, 0 for neither. Null when there should be no rim.
+ * The light that catches the edges of someone, as seen on the feed: a colour
+ * to add on the left, the right and the top. Only lamps that reach them count.
  */
 export function rimOf(thing, camera, focal, lamps) {
   if (thing.shape !== 'card' || thing.glow) return null;
-  const middle = [thing.at[0], thing.at[1] + thing.size[1] / 2, thing.at[2]];
-  const lamp = mainLamp(middle, lamps);
-  if (!lamp) return null;
   const yaw = toRadians(camera.yaw);
   const [ex, , ez] = camera.eye;
-  const ahead = (middle[0] - ex) * Math.sin(yaw) + (middle[2] - ez) * Math.cos(yaw);
+  const ahead = (thing.at[0] - ex) * Math.sin(yaw) + (thing.at[2] - ez) * Math.cos(yaw);
   if ((thing.size[1] * focal) / Math.max(ahead, 0.1) < SMALLEST_RIM) return null;
-  const [east, up, north] = lamp.at.map((value, i) => value - middle[i]);
-  const right = east * Math.cos(yaw) - north * Math.sin(yaw);
-  const far = Math.hypot(east, up, north) || 1;
-  return {
-    side: Math.abs(right) / far > 0.2 ? Math.sign(right) : 0,
-    top: up / far > 0.3,
-    color: lamp.color,
-    near: lamp.near,
-  };
+  const rim = { left: [0, 0, 0], right: [0, 0, 0], top: [0, 0, 0] };
+  for (const { lamp, amount, from } of lampsOn(thing, lamps)) {
+    const right = from[0] * Math.cos(yaw) - from[2] * Math.sin(yaw);
+    const add = (side, share) => lamp.tint.forEach((value, i) => (rim[side][i] += value * amount * share * RIM));
+    add('left', Math.max(0, -right));
+    add('right', Math.max(0, right));
+    add('top', Math.max(0, from[1]));
+  }
+  for (const side of Object.values(rim)) {
+    const bright = Math.max(...side, 1);
+    side.forEach((value, i) => (side[i] = (value / bright) * Math.min(bright, BRIGHTEST_RIM)));
+  }
+  return rim;
 }
 
 const widths = new WeakMap();

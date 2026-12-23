@@ -49,6 +49,11 @@ const mistakes = {
     (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { shape: 'box', size: [1, 1, 1], sides: { inside: 'art/x.png' } }),
     /unknown side "inside"/,
   ],
+  'a light with no reach': [(_, rooms) => (rooms.gatehouse.things.knight.light = {}), /needs a "reach"/],
+  'a light aimed at nothing': [
+    (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 3, aim: 'moon' }),
+    /aims its light at "moon"/,
+  ],
   'sides on something flat': [(_, rooms) => (rooms.gatehouse.things.knight.sides = {}), /only a box can have/],
   'missing art in a beat': [
     ({ scenes }) => scenes.shield.beats.push({ move: 'cover', with: 'cracks', art: 'art/cracks.png' }),

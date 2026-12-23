@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { Renderer } from '../engine/renderer.js';
-import { inShadow, shadowOf } from '../engine/shading.js';
+import { lampsIn } from '../engine/lighting.js';
+import { shadowAt, shadowOf } from '../engine/shading.js';
 import { Stage } from '../engine/stage.js';
 import { Surface } from '../engine/surface.js';
 
@@ -27,17 +28,17 @@ const setUp = (change = () => {}) => {
   stage.standAt('here');
   return { stage, draw: () => new Renderer(FEED.width, FEED.height).draw(stage, art, { standIns: false }) };
 };
-const shadow = (stage) => shadowOf(stage.thing('man'), body, room.lights);
+const shadow = (stage) => shadowOf(stage.thing('man'), body, lampsIn(stage));
 const across = (cast, y = 0) => {
   let count = 0;
-  for (let x = -2; x < 2; x += 0.01) count += inShadow(cast, x, y, cast.z);
+  for (let x = -2; x < 2; x += 0.01) count += shadowAt(cast, x, y, cast.z) > 0;
   return count / 100;
 };
 
-test('a shadow is as wide as what is in the picture, and falls away from the lamp', () => {
+test('a shadow fades out just past what is in the picture, and falls away from the lamp', () => {
   const cast = shadow(setUp().stage);
-  assert.ok(Math.abs(across(cast) - 0.4) < 0.03, `${across(cast)} m`);
-  assert.ok(cast.x < 0 && cast.x > -0.25, `slid ${cast.x} m`);
+  assert.ok(Math.abs(across(cast) - 0.6) < 0.03, `${across(cast)} m`);
+  assert.ok(cast.x < 0 && cast.x > -0.31, `slid ${cast.x} m`);
 });
 
 test('a shadow shrinks as a thing rises and grows as it lands', () => {
@@ -64,15 +65,12 @@ test('panels and glowing things have no shadow', () => {
   }
 });
 
-test('the floor under someone is one flat shade darker, with a hard edge', () => {
-  const { stage, draw } = setUp(({ lights }) => (lights.length = 0));
-  const withShadow = draw().pixels;
-  stage.thing('man').glow = true; // no shadow, everything else the same on the floor
-  const without = draw().pixels;
-  const floor = without[(FEED.height - 1) * FEED.width]; // bottom left corner
-  const shades = new Set(withShadow.filter((paint, i) => without[i] === floor && paint !== floor));
-  assert.equal(shades.size, 1);
-  assert.ok(([...shades][0] & 255) < (floor & 255));
+test('the floor is darkest under someone and fades back smoothly', () => {
+  const { stage } = setUp();
+  const cast = shadow(stage);
+  const along = Array.from({ length: 60 }, (_, i) => shadowAt(cast, cast.x + i * 0.01, 0, cast.z));
+  assert.ok(along[0] > 0.4 && along.at(-1) === 0);
+  along.forEach((value, i) => i && assert.ok(value <= along[i - 1] && along[i - 1] - value < 0.06));
 });
 
 test('a rim is one pixel wide, only on the side facing the lamp', () => {

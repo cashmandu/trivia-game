@@ -195,6 +195,7 @@ function makeThing(name, def) {
     size: def.size,
     color: def.color ?? '#7a8794',
     glow: def.glow ?? false,
+    light: def.light ?? null, // for lamps: reach, and maybe color, strength, aim, spread and up
     frames: def.frames ?? 1,
     framesPerSecond: def.framesPerSecond ?? 6,
     visible: !def.hidden,

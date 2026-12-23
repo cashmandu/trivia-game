@@ -80,6 +80,15 @@ function checkBasics(scenario, rooms, errors) {
         if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
         if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
       }
+      if (thing.light) {
+        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up'];
+        for (const key of Object.keys(thing.light)) {
+          if (!known.includes(key)) errors.push(`${where} has a "light" with an unknown setting "${key}"; use ${known.join(', ')}`);
+        }
+        if (!(thing.light.reach > 0)) errors.push(`${where} has a "light" that needs a "reach" in metres`);
+        const { aim } = thing.light;
+        if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
+      }
       if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
       for (const [side, value] of Object.entries(thing.sides ?? {})) {
         if (!SIDES.includes(side)) errors.push(`${where} has unknown side "${side}"; use ${SIDES.join(', ')}`);
