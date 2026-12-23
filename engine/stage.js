@@ -1,0 +1,112 @@
+// The room Carter (or whoever) is standing in: its things, camera, loose bits
+// and lens. Moves change the stage; the renderer draws it.
+
+import { Camera } from './camera.js';
+import { facingDegrees } from './renderer.js';
+import { clearLens, scatter } from './lens.js';
+
+const GRAVITY = 9.8;
+
+export class Stage {
+  /** rooms: the "rooms" part of a scenario's stage.json. */
+  constructor(rooms) {
+    this.rooms = rooms;
+    this.reset();
+  }
+
+  reset() {
+    this.time = 0;
+    this.camera = new Camera();
+    this.lens = clearLens();
+    this.bits = [];
+    this.things = new Map();
+    this.room = {};
+    this.roomName = null;
+  }
+
+  enter(name) {
+    const room = this.rooms[name];
+    if (!room) throw new Error(`There is no room called "${name}"`);
+    this.room = room;
+    this.roomName = name;
+    this.bits = [];
+    this.lens = clearLens();
+    this.things = new Map(Object.entries(room.things ?? {}).map(([key, def]) => [key, makeThing(key, def)]));
+  }
+
+  /** Put the camera on a named spot at once, facing where the spot faces. */
+  standAt(spotName) {
+    const spot = this.room.spots?.[spotName];
+    if (!spot) throw new Error(`There is no spot called "${spotName}" in ${this.roomName}`);
+    this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
+    if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
+  }
+
+  thing(name) {
+    const thing = this.things.get(name);
+    if (!thing) throw new Error(`There is no thing called "${name}" in ${this.roomName}`);
+    return thing;
+  }
+
+  /**
+   * Where something is, as [x, y, z]. Accepts "camera", a spot, a thing (its
+   * middle), [x, z] on the floor, or [x, y, z].
+   */
+  place(target) {
+    if (Array.isArray(target)) return target.length === 2 ? [target[0], 0, target[1]] : [...target];
+    if (target === 'camera') return this.camera.eye;
+    const spot = this.room.spots?.[target];
+    if (spot) return [spot.at[0], spot.floor ?? 0, spot.at[1]];
+    const thing = this.thing(target);
+    return [thing.at[0], thing.at[1] + thing.size[1] / 2, thing.at[2]];
+  }
+
+  /** Throw loose pieces out from a point: rubble, splinters, gore. */
+  burst({ at, count, color, speed, size }) {
+    for (let i = 0; i < count; i++) {
+      const seed = this.bits.length + i * 7;
+      const angle = scatter(seed, 1) * Math.PI * 2;
+      const push = speed * (0.3 + scatter(seed, 2) * 0.7);
+      this.bits.push({
+        at: [...at],
+        velocity: [Math.cos(angle) * push, push * scatter(seed, 3) * 1.4, Math.sin(angle) * push],
+        color,
+        size: size * (0.5 + scatter(seed, 4)),
+      });
+    }
+  }
+
+  update(seconds) {
+    this.time += seconds;
+    for (const thing of this.things.values()) thing.roll += thing.spin * seconds;
+    for (const bit of this.bits) {
+      if (bit.at[1] <= 0.02 && bit.velocity[1] <= 0) continue; // landed
+      bit.velocity[1] -= GRAVITY * seconds;
+      bit.at = bit.at.map((value, i) => value + bit.velocity[i] * seconds);
+      bit.at[1] = Math.max(0.02, bit.at[1]);
+    }
+  }
+}
+
+function makeThing(name, def) {
+  const [x, y, z] = def.at.length === 2 ? [def.at[0], 0, def.at[1]] : def.at;
+  return {
+    name,
+    label: def.label ?? name,
+    art: def.art,
+    shape: def.shape ?? 'card',
+    size: def.size,
+    color: def.color ?? '#7a8794',
+    glow: def.glow ?? false,
+    frames: def.frames ?? 1,
+    framesPerSecond: def.framesPerSecond ?? 6,
+    visible: !def.hidden,
+    at: [x, y, z], // middle of the base
+    yaw: facingDegrees(def.facing),
+    tip: def.tip ?? 0, // degrees leaning toward the viewer
+    roll: def.roll ?? 0, // degrees turning like a wheel
+    hangs: def.hangs ?? false, // rolls round its top instead of its middle
+    spin: def.spin ?? 0, // degrees of roll per second
+    open: 0, // 0 shut, 1 open, for doors and lids
+  };
+}

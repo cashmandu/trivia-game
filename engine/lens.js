@@ -1,0 +1,52 @@
+// Things that happen to the camera itself: darkness, water, blood, cracks.
+// Each is a number from 0 (none) to 1 (covers the lens).
+
+import { color, mix } from './surface.js';
+
+export const LENS_STYLES = ['dark', 'water', 'blood', 'cracks'];
+export const clearLens = () => Object.fromEntries(LENS_STYLES.map((style) => [style, 0]));
+
+export function drawLens(surface, lens) {
+  const { width, height } = surface;
+  if (lens.water > 0) {
+    const top = Math.round(height * (1 - lens.water));
+    for (let y = top; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const index = y * width + x;
+        surface.pixels[index] = y - top < 2 ? color('#9fe0d8') : mix(surface.pixels[index], '#0c4a55', 0.5);
+      }
+    }
+  }
+  if (lens.blood > 0) {
+    for (let i = 0; i < 26 * lens.blood; i++) {
+      const x = scatter(i, 1) * width;
+      const y = scatter(i, 2) * height * 0.8;
+      const size = 4 + scatter(i, 3) * 20;
+      surface.ellipse(x, y, size, size * 0.8, i % 3 ? '#8a081c' : '#b3122a');
+      surface.rect(x - size / 4, y, size / 2, size * (1 + lens.blood), i % 3 ? '#8a081c' : '#b3122a');
+    }
+  }
+  if (lens.cracks > 0) {
+    const [cx, cy] = [width * 0.55, height * 0.45];
+    for (let i = 0; i < 11; i++) {
+      const angle = (i / 11) * Math.PI * 2 + scatter(i, 4) * 0.5;
+      const reach = lens.cracks * width * (0.3 + scatter(i, 5) * 0.4);
+      const [mx, my] = [cx + Math.cos(angle) * reach * 0.5, cy + Math.sin(angle) * reach * 0.5];
+      const bend = angle + (scatter(i, 6) - 0.5);
+      surface.line(cx, cy, mx, my, '#dfe9ea');
+      surface.line(mx, my, mx + Math.cos(bend) * reach * 0.5, my + Math.sin(bend) * reach * 0.5, '#aebcc0');
+    }
+  }
+  if (lens.dark > 0) {
+    // Closes in from the edges like an eye shutting.
+    const open = Math.round((height / 2) * (1 - lens.dark));
+    surface.rect(0, 0, width, height / 2 - open, '#000000');
+    surface.rect(0, height / 2 + open, width, height, '#000000');
+  }
+}
+
+/** The same "random" number every time, so splats never crawl around. */
+export function scatter(seed, salt) {
+  const value = Math.sin(seed * 127.1 + salt * 311.7) * 43758.5453;
+  return value - Math.floor(value);
+}

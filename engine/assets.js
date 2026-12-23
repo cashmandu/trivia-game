@@ -1,0 +1,112 @@
+// Finds a scenario's art and sound. Art is either an image file or a small
+// JavaScript file that draws pixels; both end up as Surfaces.
+
+import { Surface, CLEAR, pack } from './surface.js';
+import { beatType } from './beats.js';
+
+const SOLID = 128; // image pixels fainter than this become clear
+
+/** Every art path a scenario mentions, without repeats. */
+export function artPaths(scenario, rooms) {
+  const things = Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}));
+  const paths = [
+    ...things.map((thing) => ({ path: thing.art, frames: thing.frames, framesPerSecond: thing.framesPerSecond })),
+    ...Object.values(scenario.people).map((person) => ({ path: person.portrait })),
+    ...Object.values(scenario.desk?.items ?? {}).map((item) => ({ path: item.art })),
+  ].filter(({ path }) => path);
+  return [...new Map(paths.map((entry) => [entry.path, entry])).values()];
+}
+
+/** Every voice and sound a scenario plays. */
+export function soundNames(scenario) {
+  const names = new Set();
+  const visit = (beats = []) => {
+    for (const beat of beats) {
+      if (beat.voice) names.add(beat.voice);
+      if (beatType(beat) === 'sound') names.add(beat.sound);
+      visit(beat.together);
+      visit(beat.inOrder);
+    }
+  };
+  for (const scene of Object.values(scenario.scenes)) {
+    visit(scene.beats);
+    visit(scene.question?.timer?.waiting);
+    for (const option of scene.question?.options ?? []) if (option.voice) names.add(option.voice);
+  }
+  return [...names];
+}
+
+export const isFile = (name) => /\.\w+$/.test(name);
+
+/** "shared/..." means the shared folder; anything else, the scenario's own. */
+export const resolvePath = (scenarioName, path) =>
+  path.startsWith('shared/') ? path : `scenarios/${scenarioName}/${path}`;
+
+/** Wrap an art file's draw() so it hands out finished Surfaces. */
+export function drawnArt({ size, draw }) {
+  return {
+    frame(time = 0, thing = null) {
+      const surface = new Surface(...size);
+      draw(surface, { time, thing });
+      return surface;
+    },
+  };
+}
+
+/** An image, or a strip of equal frames side by side. */
+function imageArt(whole, { frames = 1, framesPerSecond = 6 }) {
+  const width = whole.width / frames;
+  const cut = Array.from({ length: frames }, (_, i) => {
+    const surface = new Surface(width, whole.height);
+    surface.copy(whole, -i * width, 0);
+    return surface;
+  });
+  return { frame: (time = 0) => cut[Math.floor(time * framesPerSecond) % frames] };
+}
+
+/** Browser only: load everything. root is the address of the game folder. */
+export async function loadAssets(scenarioName, scenario, rooms, root) {
+  const art = new Map();
+  const audio = new Map();
+  const address = (path) => new URL(resolvePath(scenarioName, path), root).href;
+  const missing = (path, error) => console.warn(`Using a stand-in for ${path}: ${error.message}`);
+  await Promise.all([
+    ...artPaths(scenario, rooms).map(async (entry) => {
+      try {
+        const loaded = entry.path.endsWith('.js')
+          ? drawnArt(await import(address(entry.path)))
+          : imageArt(await loadImage(address(entry.path)), entry);
+        art.set(entry.path, loaded);
+      } catch (error) {
+        missing(entry.path, error);
+      }
+    }),
+    ...soundNames(scenario).filter(isFile).map(async (path) => {
+      try {
+        const response = await fetch(address(path));
+        if (!response.ok) throw new Error(`the server said ${response.status}`);
+        audio.set(path, await response.arrayBuffer());
+      } catch (error) {
+        missing(path, error);
+      }
+    }),
+  ]);
+  return { art, audio };
+}
+
+async function loadImage(url) {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext('2d');
+  context.drawImage(image, 0, 0);
+  const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
+  const surface = new Surface(width, height);
+  for (let i = 0; i < surface.pixels.length; i++) {
+    surface.pixels[i] = data[i * 4 + 3] < SOLID ? CLEAR : pack(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+  }
+  return surface;
+}

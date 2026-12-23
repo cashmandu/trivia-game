@@ -1,2 +1,26 @@
 # trivia-game
-Browser-based pixel art trivia game where answers shape the story
+
+A dark comedy trivia game in pixel art. You sit at a desk advising someone on a live feed. They do exactly what you say, so a wrong answer is a disaster, and the disasters are the fun part.
+
+## Play it
+
+You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install.
+
+```
+npm start
+```
+
+Then open http://localhost:8080. Click to answer, or press A to D. Space picks up the phone and opens letters. Escape pauses.
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Runs the game, and the scene previewer at http://localhost:8080/tools/preview.html |
+| `npm run check` | Finds mistakes in every scenario and plays all their routes |
+| `npm test` | Tests the engine, the moves and the checker |
+| `npm run new-scenario -- moon-heist` | Starts a new scenario from the template |
+
+## What is here
+
+- `scenarios/gala/`: "The Last Lot". Question 1 is playable with labelled boxes for most of the art. The full story is in its `script.md`.
+- `scenarios/README.md`: how to write a scenario.
+- `CLAUDE.md`: the rules everyone's Claude follows.

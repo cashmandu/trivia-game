@@ -1,0 +1,12 @@
+{
+  "name": "trivia-game",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.js",
+    "check": "node tools/check.js",
+    "test": "node --test tests/*.test.js",
+    "new-scenario": "node tools/new-scenario.js"
+  }
+}

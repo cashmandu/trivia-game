@@ -1,0 +1,169 @@
+{
+  "title": "The Last Lot",
+  "player": "director",
+  "onFeed": "carter",
+  "people": {
+    "director": { "name": "Director", "color": "#ffc532" },
+    "carter": { "name": "Agent Carter", "color": "#48f9dc" },
+    "informant": { "name": "Informant", "color": "#bb7b44" }
+  },
+  "desk": {
+    "colors": {
+      "ink": "#071128",
+      "panel": "#0b2848",
+      "paper": "#fff1cc",
+      "accent": "#48f9dc",
+      "amber": "#ffc532",
+      "red": "#ff5353"
+    },
+    "monitors": {
+      "left": { "title": "TARGET", "lines": ["The Curator", "Sells arms", "Face: none on file"] },
+      "right": { "title": "BCN 23:47", "lines": ["Museum gala", "Carter: in", "Exits: south curb"] }
+    },
+    "items": {
+      "phone": { "kind": "phone", "side": "left" },
+      "invitation": {
+        "kind": "letter",
+        "side": "right",
+        "art": "art/invitation.js",
+        "text": "She waits behind the artist's door.\nOne of four. Come alone."
+      }
+    }
+  },
+  "start": "briefing",
+  "scenes": {
+    "briefing": {
+      "beats": [
+        {
+          "text": [
+            "Barcelona, 23:47.",
+            "The Curator is selling a weapons shipment at a museum gala.",
+            "You’re the CIA director. Guide Carter to the buyer.",
+            "Bring her home."
+          ]
+        }
+      ],
+      "next": "arrival"
+    },
+    "arrival": {
+      "room": "museum",
+      "spot": "curb",
+      "beats": [
+        {
+          "together": [
+            { "move": "walk", "via": ["entrance"], "to": "loop", "look": "doors", "seconds": 6 },
+            { "inOrder": [{ "pause": 4.5 }, { "desk": "ring", "item": "phone" }] }
+          ]
+        },
+        { "waitFor": "phone.answered" },
+        {
+          "speaker": "informant",
+          "line": "Director, listen. Four rooms, four painters. Which room is hers? The invitation tells you. I’ve got to go."
+        },
+        { "desk": "hangUp", "item": "phone" },
+        { "pause": 0.6 },
+        { "desk": "deliver", "item": "invitation" },
+        { "waitFor": "invitation.closed" }
+      ],
+      "next": "doors"
+    },
+    "doors": {
+      "beats": [{ "speaker": "carter", "line": "Which room do I take?" }],
+      "question": {
+        "prompt": "Who painted the melting clocks?",
+        "correct": "C",
+        "options": [
+          { "id": "A", "label": "Pablo Picasso", "reply": "Picasso. First door.", "next": "bust" },
+          { "id": "B", "label": "Vincent van Gogh", "reply": "Van Gogh. Second door.", "next": "sunflower" },
+          { "id": "C", "label": "Salvador Dalí", "reply": "Dalí. Third door.", "next": "salon" },
+          { "id": "D", "label": "Claude Monet", "reply": "Monet. Last door.", "next": "lilies" }
+        ]
+      },
+      "explanation": "Salvador Dalí painted the melting watches in The Persistence of Memory. We gave you all the time in the world."
+    },
+    "bust": {
+      "beats": [
+        { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 2.8 },
+        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "picasso door" }] },
+        { "move": "walk", "to": "inside picasso", "look": "marble head", "seconds": 1.8 },
+        { "speaker": "carter", "line": "I think it’s interactive." },
+        { "sound": "crack" },
+        { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.6 }
+        ] },
+        { "sound": "thud" },
+        { "together": [
+          { "move": "cover", "with": "blood", "seconds": 0.2 },
+          { "move": "sink", "metres": 1.4, "seconds": 0.5 }
+        ] },
+        { "move": "burst", "at": "marble head", "color": "#eae1c6", "count": 60, "seconds": 0.8 },
+        { "move": "cover", "with": "dark", "seconds": 0.5 }
+      ],
+      "result": "failure",
+      "explainFrom": "doors"
+    },
+    "sunflower": {
+      "beats": [
+        { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 2.5 },
+        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "van gogh door" }] },
+        { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "seconds": 1.8 },
+        { "speaker": "carter", "line": "It’s still spinning." },
+        { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
+        { "sound": "crack" },
+        { "together": [
+          { "sound": "whoosh" },
+          { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 }
+        ] },
+        { "sound": "thud" },
+        { "together": [
+          { "move": "cover", "with": "cracks", "seconds": 0.2 },
+          { "move": "cover", "with": "blood", "amount": 0.6, "seconds": 0.2 },
+          { "move": "burst", "at": "brass sunflower", "color": "#ffc532", "count": 50, "seconds": 0.8 }
+        ] },
+        { "move": "cover", "with": "dark", "seconds": 0.5 }
+      ],
+      "result": "failure",
+      "explainFrom": "doors"
+    },
+    "lilies": {
+      "beats": [
+        { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 2.8 },
+        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "monet door" }] },
+        { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.2 },
+        { "speaker": "carter", "line": "The lilies are real." },
+        { "sound": "crack" },
+        { "move": "burst", "at": "footbridge", "color": "#815f46", "count": 40, "speed": 3, "seconds": 0.4 },
+        { "together": [
+          { "move": "sink", "thing": "footbridge", "metres": 3, "seconds": 0.8 },
+          { "move": "sink", "metres": 2.6, "seconds": 0.8 },
+          { "inOrder": [
+            { "pause": 0.55 },
+            { "sound": "splash" },
+            { "move": "cover", "with": "water", "seconds": 0.25 }
+          ] }
+        ] },
+        { "pause": 0.6 },
+        { "together": [
+          { "move": "topple", "thing": "lily pad", "degrees": 0, "seconds": 0.8 },
+          { "move": "throw", "thing": "lily pad", "at": "camera", "arc": 0, "turns": 0.2, "seconds": 1.6 }
+        ] },
+        { "pause": 0.8 },
+        { "move": "cover", "with": "dark", "seconds": 0.6 }
+      ],
+      "result": "failure",
+      "explainFrom": "doors"
+    },
+    "salon": {
+      "beats": [
+        { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 2.4 },
+        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "dali door" }] },
+        { "move": "walk", "to": "inside dali", "look": "red curtain", "seconds": 1.8 },
+        { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." }
+      ],
+      "result": "unfinished",
+      "report": ["Right door. Carter is in.", "Question 2 has not been built yet."]
+    }
+  }
+}
