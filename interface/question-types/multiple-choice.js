@@ -2,7 +2,7 @@
 
 import { textWidth, wrapText, LINE_HEIGHT } from '../../engine/font.js';
 
-const WIDTH = 316;
+const WIDTH = 276; // leaves room for a phone on either side
 const ROW = 15;
 const PADDING = 6;
 const BOTTOM_GAP = 4;
