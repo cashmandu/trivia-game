@@ -28,6 +28,8 @@ export function landing(stage, thing, target) {
   if (target !== 'camera') return [x, y, z];
   // Stop just short of the lens, where the thing still fills it.
   const yaw = (stage.camera.yaw * Math.PI) / 180;
+  const pitch = (stage.camera.pitch * Math.PI) / 180;
   const gap = 0.35 * Math.min(thing.size[0], thing.size[1]) + (thing.shape === 'box' ? thing.size[2] / 2 : 0);
-  return [x + Math.sin(yaw) * gap, y - thing.size[1] / 2, z + Math.cos(yaw) * gap];
+  const ahead = Math.cos(pitch) * gap;
+  return [x + Math.sin(yaw) * ahead, y + Math.sin(pitch) * gap - thing.size[1] / 2, z + Math.cos(yaw) * ahead];
 }

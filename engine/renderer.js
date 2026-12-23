@@ -329,11 +329,20 @@ export class Renderer {
       const width = textWidth(text) + 4;
       const [x, y] = [Math.round(spot.x), Math.round(spot.y)];
       const clash = taken.some((other) => Math.abs(other.x - x) < (other.width + width) / 2 && Math.abs(other.y - y) < 11);
-      if (clash || !this.inFront(x, y, spot.depth)) continue;
+      if (clash || !(this.inFront(x, y, spot.depth) || this.showsAt(x, y, thing, camera))) continue;
       taken.push({ x, y, width });
       this.surface.rect(x - width / 2, y - 5, width, 11, '#0b0b12');
       this.surface.textCentered(text, x, y - 3, '#fff1cc');
     }
+  }
+
+  /** Whether a pixel shows the box itself: nothing there is nearer than its nearest corner. */
+  showsAt(x, y, thing, camera) {
+    if (thing.shape !== 'box') return false;
+    const [width, height, deep] = thing.size;
+    const corners = [-1, 1].flatMap((i) => [0, 1].flatMap((j) => [-1, 1].map((k) => [(i * width) / 2, j * height, (k * deep) / 2])));
+    const nearest = Math.min(...corners.map((corner) => toView(this.view, place(thing, corner, camera))[2]));
+    return nearest > this.view.near && this.inFront(x, y, 0.91 / nearest);
   }
 
   overlayText(text, { x, y, depth }, paint) {
@@ -414,6 +423,8 @@ function standInLabel({ label, pose, talking }) {
   return [label, ...doing].join(': ').toUpperCase();
 }
 
+const UPRIGHT = 35; // degrees up someone can look before cards lean towards them
+
 /** Turn a point on a thing into a point in the room. */
 function place(thing, [x, y, z], camera) {
   const [width, height] = thing.size;
@@ -435,8 +446,15 @@ function place(thing, [x, y, z], camera) {
     const angle = toRadians(thing.tip);
     [y, z] = [y * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - y * Math.sin(angle)];
   }
-  // Cards turn to face the viewer, so flat art never looks squashed.
-  const yaw = toRadians(thing.shape === 'card' ? camera.yaw : thing.yaw);
+  // Cards turn to face the viewer, so flat art never looks squashed. They stay
+  // upright until the viewer looks steeply up, then lean over to meet the look.
+  const card = thing.shape === 'card';
+  if (card && camera.pitch > UPRIGHT) {
+    const lean = toRadians(camera.pitch - UPRIGHT);
+    const dy = y - height / 2;
+    [y, z] = [height / 2 + dy * Math.cos(lean), z - dy * Math.sin(lean)];
+  }
+  const yaw = toRadians(card ? camera.yaw : thing.yaw);
   return [
     thing.at[0] + x * Math.cos(yaw) + z * Math.sin(yaw),
     thing.at[1] + y,
