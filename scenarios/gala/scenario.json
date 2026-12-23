@@ -250,7 +250,7 @@
         {
           "together": [
             { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "seconds": 12.4 },
+            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors", "seconds": 13.4 },
             { "inOrder": [{ "pause": 10.9 }, { "desk": "ring", "item": "phone" }] }
           ]
         },
@@ -709,7 +709,7 @@
       "room": "cloakroom",
       "spot": "in the corridor",
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 0.8, "seconds": 4.4 }] },
+        { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 0.8, "seconds": 5.3 }] },
         { "desk": "deliver", "item": "file" },
         { "waitFor": "file.closed" },
         { "speaker": "captain", "line": "Four delegations. Which one do I follow?" },
