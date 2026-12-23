@@ -167,7 +167,7 @@
         "press plate": {"label": "Paper press", "shape": "box", "size": [0.88, 0.2, 0.88], "at": [-13.5, 0.7, 10.2], "facing": "east", "color": "#5f6478", "hidden": true},
         "last sheet": {"label": "Two flat glove prints", "size": [0.8, 0.6], "at": [-13.2, 3, 10.2], "color": "#fff1cc", "hidden": true},
         "copper bell": {"label": "Copper bell", "shape": "box", "size": [1.2, 2.3, 1.2], "at": [-12.3, 4.2, 10.2], "facing": "east", "color": "#bb6a3a", "hidden": true},
-        "clapper": {"label": "Clapper", "size": [0.35, 0.35], "at": [-12.8, 1.9, 10.2], "color": "#5a2f1a", "hidden": true},
+        "clapper": {"label": "Clapper", "size": [0.35, 0.35], "at": [-12.9, 3.9, 10.2], "color": "#5a2f1a", "hidden": true},
         "footbridge": {"label": "Footbridge", "shape": "box", "size": [4.6, 0.15, 0.8], "at": [-7.2, -0.15, 12.6], "color": "#815f46"},
         "lily pad": {"label": "Lily pad", "size": [0.9, 0.9], "at": [-8.6, -0.85, 12.1], "tip": -85, "color": "#3f8f4f"},
         "far lily pad": {"label": "Lily pad", "size": [0.8, 0.8], "at": [-9.2, -0.85, 13.2], "tip": -85, "color": "#3f8f4f"}

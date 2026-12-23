@@ -92,17 +92,12 @@
     "bust": {
       "beats": [
         { "move": "walk", "to": "outside picasso", "look": "picasso door", "seconds": 2.8 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "picasso door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "inside picasso", "look": "marble head", "seconds": 1.8 },
         { "speaker": "carter", "line": "I think it’s interactive." },
-        { "sound": "crack" },
         { "move": "swing", "thing": "marble head", "degrees": 14, "times": 2, "seconds": 1.2 },
-        { "together": [
-          { "sound": "whoosh" },
-          { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.6 }
-        ] },
-        { "sound": "thud" },
+        { "move": "fall", "thing": "marble head", "onto": "camera", "turns": 0.05, "seconds": 0.6 },
         { "together": [
           { "move": "cover", "with": "blood", "seconds": 0.2 },
           { "move": "sink", "metres": 1.4, "seconds": 0.5 }
@@ -116,17 +111,12 @@
     "sunflower": {
       "beats": [
         { "move": "walk", "to": "outside van gogh", "look": "van gogh door", "seconds": 2.5 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "van gogh door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "seconds": 1.8 },
         { "speaker": "carter", "line": "It’s still spinning." },
         { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
-        { "sound": "crack" },
-        { "together": [
-          { "sound": "whoosh" },
-          { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 }
-        ] },
-        { "sound": "thud" },
+        { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 },
         { "together": [
           { "move": "cover", "with": "cracks", "seconds": 0.2 },
           { "move": "cover", "with": "blood", "amount": 0.6, "seconds": 0.2 },
@@ -140,18 +130,16 @@
     "lilies": {
       "beats": [
         { "move": "walk", "to": "outside monet", "look": "monet door", "seconds": 2.8 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "monet door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "on the bridge", "look": "pond", "seconds": 2.2 },
         { "speaker": "carter", "line": "The lilies are real." },
-        { "sound": "crack" },
         { "move": "burst", "at": "footbridge", "color": "#815f46", "count": 40, "speed": 3, "seconds": 0.4 },
         { "together": [
           { "move": "sink", "thing": "footbridge", "metres": 3, "seconds": 0.8 },
           { "move": "sink", "metres": 2.6, "seconds": 0.8 },
           { "inOrder": [
             { "pause": 0.55 },
-            { "sound": "splash" },
             { "move": "cover", "with": "water", "seconds": 0.25 }
           ] }
         ] },
@@ -169,8 +157,8 @@
     "salon": {
       "beats": [
         { "move": "walk", "to": "outside dali", "look": "dali door", "seconds": 2.4 },
-        { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 },
-        { "together": [{ "sound": "creak" }, { "move": "open", "thing": "dali door" }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
+        { "together": [{ "move": "open", "thing": "dali door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
         { "move": "walk", "to": "salon door", "look": "ceiling painting", "seconds": 3.2 },
         { "move": "walk", "to": "in the salon", "look": "dealer and study", "seconds": 1.6 },
         { "speaker": "carter", "line": "He’s checking the door for fingerprints. His own, I think." },
@@ -196,7 +184,6 @@
         { "move": "appear", "thing": "left roller" },
         { "move": "appear", "thing": "right roller" },
         { "together": [
-          { "sound": "creak" },
           { "move": "open", "thing": "left wall panel" },
           { "move": "open", "thing": "right wall panel" }
         ] },
@@ -207,14 +194,12 @@
         { "move": "appear", "thing": "canvas" },
         { "move": "appear", "thing": "more canvas" },
         { "together": [
-          { "sound": "whoosh" },
           { "move": "circle", "thing": "left roller", "turns": 2, "closeTo": 0.7, "seconds": 3 },
           { "move": "circle", "thing": "right roller", "turns": 2, "closeTo": 0.7, "seconds": 3 },
           { "move": "circle", "thing": "canvas", "turns": 2, "closeTo": 0.4, "seconds": 3 },
           { "move": "circle", "thing": "more canvas", "turns": 2, "closeTo": 0.4, "seconds": 3 },
-          { "inOrder": [{ "pause": 1.2 }, { "sound": "paper" }, { "pause": 1 }, { "move": "cover", "with": "dark", "seconds": 0.8 }] }
+          { "inOrder": [{ "pause": 2.2 }, { "move": "cover", "with": "dark", "seconds": 0.8 }] }
         ] },
-        { "sound": "thud" },
         { "pause": 0.8 }
       ],
       "next": "hung up"
@@ -240,7 +225,6 @@
         { "move": "slide", "thing": "mona lisa", "to": [-13.5, -0.05, 10.2], "seconds": 0.8 },
         { "move": "appear", "thing": "press plate" },
         { "together": [
-          { "sound": "creak" },
           { "move": "slide", "thing": "press plate", "to": [-13.5, 2.05, 10.2], "seconds": 1 },
           { "move": "slide", "thing": "left press post", "to": [-13.5, 0, 9.65], "seconds": 1 },
           { "move": "slide", "thing": "right press post", "to": [-13.5, 0, 10.75], "seconds": 1 }
@@ -252,8 +236,6 @@
         { "pause": 0.3 },
         { "move": "fall", "thing": "press plate", "onto": [-13.5, 1, 10.2], "seconds": 0.25 },
         { "together": [
-          { "sound": "thud" },
-          { "sound": "paper" },
           { "move": "hold", "thing": "carter hands", "amount": 0, "seconds": 0.15 },
           { "move": "burst", "at": [-13, 1.2, 10.2], "color": "#fff1cc", "count": 120, "speed": 3 },
           { "move": "shower", "color": "#fff1cc", "count": 500, "radius": 0.8, "seconds": 2 }
@@ -272,27 +254,19 @@
         { "speaker": "dealer", "line": "That rings a bell." },
         { "move": "appear", "thing": "copper bell" },
         { "move": "look", "at": [-12.6, 3.4, 10.2], "seconds": 0.5 },
-        { "together": [
-          { "sound": "creak" },
-          { "move": "slide", "thing": "ceiling painting", "to": [-17.3, 3.45, 10.2], "seconds": 1.2 }
-        ] },
+        { "move": "slide", "thing": "ceiling painting", "to": [-17.3, 3.45, 10.2], "seconds": 1.2 },
         { "pause": 0.4 },
         { "together": [
-          { "sound": "whoosh" },
           { "move": "fall", "thing": "copper bell", "seconds": 0.6 },
-          { "move": "look", "at": [-13.5, 1.6, 10.2], "seconds": 0.6 }
+          { "move": "look", "at": [-13.5, 1.6, 10.2], "seconds": 0.4 },
+          { "move": "appear", "thing": "clapper" },
+          { "move": "throw", "thing": "clapper", "arc": -0.6, "turns": 0, "seconds": 0.5 },
+          { "inOrder": [{ "pause": 0.5 }, { "sound": "audio/bell.mp3" }, { "move": "cover", "with": "cracks", "seconds": 0 }] }
         ] },
-        { "sound": "thud" },
         { "pause": 0.5 },
-        { "move": "appear", "thing": "clapper" },
-        { "move": "throw", "thing": "clapper", "arc": -0.2, "turns": 0, "seconds": 0.5 },
-        { "sound": "thud" },
-        { "move": "cover", "with": "cracks", "seconds": 0.2 },
-        { "pause": 0.4 },
         { "move": "cover", "with": "dark", "seconds": 0.4 },
-        { "pause": 1.5 },
-        { "sound": "crack" },
-        { "pause": 0.6 }
+        { "sound": "audio/body-thud.mp3" },
+        { "pause": 2.1 }
       ],
       "result": "failure",
       "explainFrom": "salon"
@@ -307,7 +281,7 @@
           { "move": "slide", "thing": "lamp", "to": [-13.7, 7.2], "seconds": 1.4 },
           { "move": "look", "at": "red curtain", "seconds": 1.4 }
         ] },
-        { "together": [{ "sound": "paper" }, { "move": "open", "thing": "red curtain" }] },
+        { "move": "open", "thing": "red curtain" },
         { "speaker": "dealer", "line": "You’re hired." },
         { "move": "walk", "via": ["at the curtain"], "to": "behind the curtain", "look": [-15.4, 1.6, 5.5], "seconds": 3 }
       ],
@@ -317,7 +291,7 @@
       "room": "auction",
       "spot": "behind the curtain",
       "beats": [
-        { "together": [{ "sound": "paper" }, { "move": "open", "thing": "black curtain" }] },
+        { "move": "open", "thing": "black curtain" },
         { "move": "walk", "via": [[-15.4, 3.4]], "to": "back of the hall", "look": "chandelier", "seconds": 3 },
         { "pause": 0.6 },
         { "move": "walk", "to": "in the aisle", "look": "the sale", "seconds": 2.6 },
@@ -334,7 +308,6 @@
         "timer": {
           "seconds": 10,
           "waiting": [
-            { "sound": "thud" },
             { "move": "swing", "thing": "gavel", "degrees": 30, "times": 1, "seconds": 0.6 },
             { "pause": 0.6 },
             { "move": "pose", "thing": "auctioneer", "pose": "point" },
@@ -359,7 +332,6 @@
         { "pause": 0.6 },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
         { "together": [
-          { "sound": "creak" },
           { "move": "slide", "thing": "left stage curtain", "to": [-28.5, 0.6, -2.5], "seconds": 1.6 },
           { "move": "slide", "thing": "right stage curtain", "to": [-28.5, 0.6, 3], "seconds": 1.6 },
           { "move": "look", "at": [-28.5, 2.4, 0.25], "seconds": 1.2 }
@@ -376,23 +348,16 @@
         { "move": "pose", "thing": "auctioneer", "pose": "stand" },
         { "speaker": "auctioneer", "line": "Delivery included." },
         { "move": "look", "at": "piano", "seconds": 0.6 },
-        { "sound": "creak" },
         { "move": "swing", "thing": "piano", "degrees": 6, "times": 2, "seconds": 1.2 },
-        { "sound": "crack" },
         { "move": "hide", "thing": "hoist rope" },
         { "together": [
-          { "sound": "whoosh" },
           { "move": "fall", "thing": "piano", "onto": "camera", "seconds": 0.5 },
           { "move": "look", "at": [-24, 2.2, 0.25], "seconds": 0.5 }
         ] },
-        { "together": [
-          { "sound": "thud" },
-          { "move": "cover", "with": "dark", "seconds": 0.1 }
-        ] },
+        { "move": "cover", "with": "dark", "seconds": 0.1 },
         { "move": "hide", "thing": "piano" },
         { "move": "tumble", "turns": 0, "facing": 35, "seconds": 0.2 },
         { "together": [
-          { "sound": "crack" },
           { "move": "cover", "with": "cracks", "amount": 0.6, "seconds": 0.1 },
           { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.4 },
           { "move": "shower", "color": "#fff1cc", "count": 260, "radius": 1.2, "height": 2.4, "speed": 5, "size": 0.09, "seconds": 1.8 },
@@ -401,7 +366,6 @@
         { "pause": 1 },
         { "move": "appear", "thing": "last key" },
         { "move": "fall", "thing": "last key", "onto": [-29, 0.6, 0.35], "turns": 1.5, "seconds": 1.1 },
-        { "sound": "pick-up" },
         { "move": "cover", "with": "dark", "seconds": 0.4 }
       ],
       "result": "failure",
@@ -422,34 +386,14 @@
           { "inOrder": [
             { "pause": 0.4 },
             { "move": "pose", "thing": "auctioneer", "pose": "point", "seconds": 0 },
-            { "sound": "whoosh" },
             { "move": "throw", "thing": "c4", "at": [-20.5, 1.25, 0.25], "arc": 1, "turns": 2, "seconds": 0.8 },
-            { "sound": "pick-up" },
             { "move": "hold", "thing": "c4", "seconds": 0.15 }
           ] }
         ] },
-        { "pause": 0.4 },
-        { "sound": "pick-up" },
-        { "pause": 0.5 },
-        { "sound": "pick-up" },
-        { "pause": 0.4 },
-        { "together": [
-          { "speaker": "carter", "line": "Oh Fuuuuuuu" },
-          { "inOrder": [
-            { "sound": "pick-up" }, { "pause": 0.3 },
-            { "sound": "pick-up" }, { "pause": 0.25 },
-            { "sound": "pick-up" }, { "pause": 0.2 },
-            { "sound": "pick-up" }, { "pause": 0.15 },
-            { "sound": "pick-up" }, { "pause": 0.1 },
-            { "sound": "pick-up" }, { "pause": 0.1 },
-            { "sound": "pick-up" }
-          ] }
-        ] },
+        { "pause": 1.3 },
+        { "speaker": "carter", "line": "Oh Fuuuuuuu" },
         { "move": "hide", "thing": "c4" },
         { "together": [
-          { "sound": "thud" },
-          { "sound": "crack" },
-          { "sound": "splash" },
           { "move": "flash", "at": "camera", "color": "#ffffff", "reach": 14, "seconds": 0.6 },
           { "move": "cover", "with": "fire", "seconds": 0.15 },
           { "move": "burst", "at": [-20.8, 1.4, 0.25], "color": "#ffc532", "count": 120, "speed": 7, "seconds": 0.8 },
@@ -464,10 +408,7 @@
           { "move": "cover", "with": "cracks", "seconds": 0.1 },
           { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.6 }
         ] },
-        { "together": [
-          { "sound": "creak" },
-          { "move": "swing", "thing": "chandelier", "degrees": 14, "times": 2, "seconds": 2 }
-        ] },
+        { "move": "swing", "thing": "chandelier", "degrees": 14, "times": 2, "seconds": 2 },
         { "pause": 0.5 },
         { "move": "cover", "with": "dark", "seconds": 0.5 }
       ],
@@ -481,29 +422,21 @@
         { "speaker": "auctioneer", "line": "He’s usually asleep." },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
         { "move": "look", "at": "crate lid", "seconds": 0.5 },
-        { "sound": "thud" },
         { "move": "swing", "thing": "crate lid", "degrees": 4, "times": 2, "seconds": 0.6 },
         { "move": "appear", "thing": "crocodile" },
-        { "together": [{ "sound": "crack" }, { "move": "open", "thing": "crate lid", "seconds": 0.3 }] },
+        { "move": "open", "thing": "crate lid", "seconds": 0.3 },
         { "pause": 0.5 },
         { "together": [
           { "move": "throw", "thing": "crocodile", "at": [-25.6, 0.25], "arc": 0.5, "turns": 0, "seconds": 0.5 },
           { "move": "look", "at": [-25.6, 0.6, 0.25], "seconds": 0.5 }
         ] },
-        { "sound": "thud" },
         { "move": "slide", "thing": "crocodile", "to": [-22.4, 0.25], "seconds": 0.8 },
+        { "move": "throw", "thing": "crocodile", "arc": 0.3, "turns": 0, "seconds": 0.4 },
         { "together": [
-          { "sound": "whoosh" },
-          { "move": "throw", "thing": "crocodile", "arc": 0.3, "turns": 0, "seconds": 0.4 }
-        ] },
-        { "together": [
-          { "sound": "crack" },
           { "move": "cover", "with": "blood", "seconds": 0.15 },
           { "move": "cover", "with": "dark", "seconds": 0.3 }
         ] },
-        { "pause": 0.7 },
-        { "sound": "crack" },
-        { "pause": 0.8 }
+        { "pause": 1.5 }
       ],
       "result": "failure",
       "explainFrom": "auction"
@@ -511,16 +444,11 @@
     "going, gone": {
       "beats": [
         { "speaker": "auctioneer", "line": "Going, going… gone." },
-        { "sound": "thud" },
         { "move": "swing", "thing": "gavel", "degrees": 40, "times": 1, "seconds": 0.5 },
-        { "together": [{ "sound": "paper" }, { "move": "hold", "thing": "curator hand", "pose": "grip", "seconds": 0.4 }] },
+        { "move": "hold", "thing": "curator hand", "pose": "grip", "seconds": 0.4 },
         { "pause": 0.9 },
         { "move": "cover", "with": "dark", "seconds": 0.4 },
-        { "pause": 1 },
-        { "sound": "crack" },
-        { "pause": 0.4 },
-        { "sound": "thud" },
-        { "pause": 0.8 }
+        { "pause": 2.2 }
       ],
       "result": "failure",
       "explainFrom": "auction"
@@ -529,7 +457,7 @@
       "beats": [
         { "move": "hold", "thing": "paddle", "seconds": 0.35 },
         { "pause": 0.4 },
-        { "together": [{ "sound": "thud" }, { "move": "swing", "thing": "gavel", "degrees": 40, "times": 1, "seconds": 0.5 }] },
+        { "move": "swing", "thing": "gavel", "degrees": 40, "times": 1, "seconds": 0.5 },
         { "speaker": "auctioneer", "line": "Sold to the lady in black." },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
         { "move": "carry", "thing": "carnation", "by": "buyer" },
