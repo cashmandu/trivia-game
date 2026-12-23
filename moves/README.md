@@ -1,0 +1,41 @@
+# How everything moves
+
+The rules for all movement, in every scenario. The moves in this folder follow them by themselves, and `npm run check` finds the places where a scene breaks them.
+
+## The rules
+
+1. **Everything gets going gently and stops gently.** Nobody is at full speed in one frame and still in the next.
+2. **People have two speeds: usual and hurry.** Everyone walks 2.4 metres a second, Carter included. `"hurry": true` is twice as fast, for running or whipping round.
+3. **Leave out `seconds` for `walk`, `look` and `slide`.** The game works out the time from the distance or the angle. Give `seconds` only to go slower, or to move a prop.
+4. **A head turns as one movement.** A small turn takes half a second, a quarter turn 1.3 and a half turn 2.2. It never goes faster than 160 degrees a second.
+5. **People look where they walk.** They never look more than 45 degrees to the side while walking. The rest of a big turn happens standing still, before setting off or after stopping.
+6. **Corners are round.** Put the places on the way in `via` and use one `walk` or `slide`. Two in a row stop in between.
+7. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
+8. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `charge`, `topple`, `shut` and `tumble` for these, never a quick `slide` or `look`.
+9. **The camera has no head bob, shake or zoom.**
+
+## The numbers
+
+They are all in `pace.js`, so changing one changes the whole game.
+
+| | Usual | Hurry |
+| --- | --- | --- |
+| Walking | 2.4 metres a second, plus 0.6 seconds to get going and stop | Twice as fast |
+| Turning | 0.35 seconds, plus 1 second for every 100 degrees | Twice as fast |
+| Fastest turn at any moment | 160 degrees a second | 320 |
+| Biggest change in turning from one frame to the next | 60 degrees a second | 240 |
+
+| Walk | Seconds | Turn | Seconds |
+| --- | --- | --- | --- |
+| 2 m | 1.4 | 15 degrees | 0.5 |
+| 5 m | 2.7 | 45 degrees | 0.8 |
+| 10 m | 4.8 | 90 degrees | 1.3 |
+| 20 m | 8.9 | 180 degrees | 2.2 |
+
+A walk takes longer if it starts or ends with a big turn. To time a sound, a ringing phone or a line to a walk, count back from these.
+
+## Writing a new move
+
+- Take the time from `t`, which goes from 0 to 1, and shape it with `ease.js`: `smooth` for a short movement, `steady` for a journey, `gravity` for a drop and `settle` for something knocked over. Never use plain `t` for something that starts or ends standing still.
+- If a person makes the move, give it a `pace(stage, settings)` that returns the usual seconds from `pace.js`, and leave its `seconds` without a default.
+- Start from where things are now, never from where they ought to be.

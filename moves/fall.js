@@ -18,8 +18,8 @@ export default {
     const to = onto ? landing(stage, thing, onto, tip + lean) : [from[0], 0, from[2]];
     return (t) => {
       thing.at = betweenPoints(from, to, gravity(t));
-      thing.roll = roll + turns * 360 * t;
-      thing.tip = tip + lean * t;
+      thing.roll = roll + turns * 360 * gravity(t);
+      thing.tip = tip + lean * gravity(t);
     };
   },
 };

@@ -41,6 +41,21 @@ const mistakes = {
   ],
   'a missing punchline': [({ scenes }) => delete scenes.gate.explanation, /needs an "explanation"/],
   'a letter the font cannot draw': [({ scenes }) => (scenes.shield.beats[0].line = 'Catch ☃'), /no "☃"/],
+  'a walk that is too fast': [({ scenes }) => (scenes.inside.beats[1].seconds = 0.5), /walk to "courtyard" takes 0.5 seconds, which is too fast/],
+  'someone turning too fast': [({ scenes }) => scenes.inside.beats.push({ move: 'look', at: 'road', seconds: 0.3 }), /look at "road" takes 0.3 seconds/],
+  'a hurry that is neither true nor false': [({ scenes }) => (scenes.inside.beats[1].hurry = 'yes'), /should be true or false/],
+  'two moves turning the view at once': [
+    ({ scenes }) => (scenes.inside.beats[1] = { together: [scenes.inside.beats[1], { move: 'look', at: 'road' }] }),
+    /both move the view/,
+  ],
+  'a view that stops dead': [
+    ({ scenes }) =>
+      scenes.inside.beats.push({ together: [
+        { move: 'slide', thing: 'knight', to: [60, 60], seconds: 2 },
+        { move: 'look', at: 'knight', seconds: 1 },
+      ] }),
+    /(jerks the view|too fast)/,
+  ],
   'a repeat without two sizes': [(_, rooms) => Object.assign(rooms.gatehouse.floors[0], { art: 'art/x.png', repeat: 2 }), /"repeat" to be/],
   'a desk look that does not exist': [
     ({ desk }) => (Object.values(desk.items)[0].looks = { exploded: 'art/x.png' }),
