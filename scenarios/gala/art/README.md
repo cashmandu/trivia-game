@@ -89,23 +89,26 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 
 ## Guests
 
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `guest-one` | 0.63 x 1.84 | man with a drink | `art` |
-| `guest-two` | 0.63 x 1.84 | woman with a drink | `art` |
-| `guest-three` | 0.63 x 1.84 | the same man, facing us | `art` |
-| `guest-four` | 0.63 x 1.84 | the same woman, facing us | `art` |
+22 men and 22 women, 0.63 x 1.84 m, all recoloured from one man and one woman, so people who stand near each other look different.
+
+| Picture | Shows | Goes in |
+| --- | --- | --- |
+| `guest-man-<number>`, `guest-woman-<number>` | facing us | `art` |
+| `guest-man-<number>-quarter` | half turned, with a drink | view `quarter` |
+| `guest-woman-<number>-quarter-back` | half turned away, with a drink | view `quarterBack` |
 
 ## Bidders
 
-| Picture | Size in metres | Shows | Goes in |
+A letter at the end is the same person with other clothes, hair and skin. They go in `art`.
+
+| Picture | Size in metres | Shows | Also as |
 | --- | --- | --- | --- |
-| `bidder-1` | 0.55 x 1.32 | grey hair, blue dress | `art` |
-| `bidder-2` | 0.61 x 1.52 | man with his paddle up | `art` |
-| `bidder-3` | 0.58 x 1.37 | green dress | `art` |
-| `bidder-4` | 0.57 x 1.36 | white hair | `art` |
-| `bidder-5` | 0.58 x 1.51 | woman with her paddle up | `art` |
-| `bidder-6` | 0.56 x 1.34 | man in plum | `art` |
+| `bidder-1` | 0.55 x 1.32 | grey hair, blue dress | `-a`, `-b`, `-c`, `-d` |
+| `bidder-2` | 0.61 x 1.52 | man with his paddle up | `-a` |
+| `bidder-3` | 0.58 x 1.37 | green dress | `-a`, `-b`, `-c`, `-d`, `-e` |
+| `bidder-4` | 0.57 x 1.36 | white hair | `-a`, `-b`, `-c`, `-d` |
+| `bidder-5` | 0.58 x 1.51 | woman with her paddle up | `-a`, `-b` |
+| `bidder-6` | 0.56 x 1.34 | man in plum | `-a`, `-b`, `-c`, `-d` |
 
 ## Delegations
 
