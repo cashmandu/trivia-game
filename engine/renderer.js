@@ -8,7 +8,7 @@ import { edgesPast, isOutside, toView, turnedToView, project, toRadians } from '
 import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
 import { holeless, shrunk } from './shrink.js';
-import { Casting, casterKey } from './casting.js';
+import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { turned } from './shards.js';
@@ -137,12 +137,14 @@ export class Renderer {
       this.casters = inRoom.filter((thing) => !thing.swims).map((thing) => casterFor(thing, ids.get(thing), art, stage)).filter(Boolean);
       this.casting.light(lamps, this.casters);
     }
-    const shadows = inSight
+    // Something behind what was drawn after it needs no shadow or rim, and then no lamp has to look at it either.
+    const showing = inSight.filter((thing) => thing.held !== null || !this.isOutOfSight(thing));
+    const shadows = showing
       .filter((thing) => !thing.shard && !thing.swims && thing.shape !== 'arm' && thing.held === null)
       .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
       .filter(Boolean);
     const rims = [];
-    for (const thing of inSight) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
+    for (const thing of showing) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     if (!shows) {
@@ -942,20 +944,22 @@ function casterFor(thing, id, art, stage) {
     loose: Boolean(thing.shard),
     at,
     reach: thing.tip || thing.roll || thing.open ? reach * 2 : reach, // it may have swung out
-    get corners() {
+    order: solid.blocking,
+    /** Its points where they are now, and the pieces they make. */
+    get placed() {
       const last = known.get(thing.name);
-      if (last?.key === key && last.size === thing.size.join()) return last.corners;
-      const { places, blocking: order } = solid;
+      if (last?.key === key && last.size === thing.size.join()) return last;
+      const { places } = solid;
       // As in model(), four points tell where all the others are.
       const base = place(thing, [0, 0, 0], stage.camera);
       const [x, y, z] = [[width, 0, 0], [0, height, 0], [0, 0, deep]].map((side) => place(thing, side, stage.camera).map((value, k) => value - base[k]));
-      const corners = new Float64Array(order.length * 3);
-      for (let i = 0; i < order.length; i++) {
-        const from = order[i] * 3;
-        for (let k = 0; k < 3; k++) corners[i * 3 + k] = base[k] + places[from] * x[k] + places[from + 1] * y[k] + places[from + 2] * z[k];
+      const points = new Float64Array(places.length);
+      for (let i = 0; i < places.length; i += 3) {
+        for (let k = 0; k < 3; k++) points[i + k] = base[k] + places[i] * x[k] + places[i + 1] * y[k] + places[i + 2] * z[k];
       }
-      known.set(thing.name, { key, size: thing.size.join(), corners });
-      return corners;
+      const placed = { key, size: thing.size.join(), points, pieces: piecesOf(points, solid.blocking) };
+      known.set(thing.name, placed);
+      return placed;
     },
   };
 }

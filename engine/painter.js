@@ -12,17 +12,19 @@ const PRACTICE = 1500; // milliseconds
 const renderer = new SmoothRenderer(FEED.width, FEED.height);
 let stage;
 let art;
+let asked = false; // for a real picture
 
 self.addEventListener('message', async ({ data }) => {
   try {
     if (data.hire) {
-      const { rooms, files } = data.hire;
+      const { rooms, files, opening } = data.hire;
       stage = new Stage(rooms);
       art = await artFrom(files);
       self.postMessage({ ready: true });
-      practise(rooms);
+      await practise(rooms, opening);
       return;
     }
+    asked = true;
     stage.receive(data);
     const pixels = renderer.draw(stage, art, data.options).pixels.slice();
     self.postMessage({ turn: data.turn, pixels }, [pixels.buffer]);
@@ -31,15 +33,31 @@ self.addEventListener('message', async ({ data }) => {
   }
 });
 
-/** Draw a few rooms that nobody gets to see. The browser takes a while to get up to speed, and this way the first scene does not stutter. */
-function practise(rooms) {
+/**
+ * Draw a few rooms that nobody gets to see. The browser takes a while to get up
+ * to speed, and this way the first scene does not stutter. Its first pictures
+ * come last, because a lot is remembered from one picture to the next. It stops
+ * at once when a real picture is asked for.
+ */
+async function practise(rooms, opening = []) {
   const until = performance.now() + PRACTICE;
   const names = Object.keys(rooms).filter((name) => Object.keys(rooms[name].spots ?? {}).length);
   for (let i = 0; names.length && performance.now() < until; i++) {
+    await pause();
+    if (asked) return;
     const name = names[i % names.length];
     stage.enter(name);
     stage.standAt(Object.keys(rooms[name].spots)[0]);
     renderer.draw(stage, art);
   }
+  for (const picture of opening) {
+    await pause();
+    if (asked) return;
+    stage.receive(picture);
+    renderer.draw(stage, art);
+  }
   stage.reset();
 }
+
+/** Let a message in. */
+const pause = () => new Promise((resolve) => setTimeout(resolve));
