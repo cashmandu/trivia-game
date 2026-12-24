@@ -18,13 +18,7 @@ The plan is that the tanning bed version becomes *the* first mission, with Garre
 
 ## About to be merged
 
-These are finished and tested, and come in one after the other. The guides describe them already.
-
-- **`scenarios/lot-13`**, and with it the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell`, `warp`, and settings for weight, tunnels, puddles and steam.
-- **The concierge's new question** in the gala: a greeting in one of ten languages. It brings takes (`act`) and phrases picked at random (`pools`). Until then the gala asks what "Qanoq ateqarpit?" means.
-- **New pictures of people**: walks, runs and poses of the captain, the buyer, the dealer, the valet and the museum guard.
-- **Repaired pictures of the seated bidders**, who then raise one arm and no longer three.
-- **A quicker start.**
+**`scenarios/lot-13`** is finished and tested. The guides describe it already. With it come the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and settings for weight, tunnels, puddles and steam.
 
 ## Open work of others
 

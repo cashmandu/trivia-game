@@ -6,7 +6,7 @@ For a Claude (or a person) who is going to build, change or rebuild anything. It
 - [`moves/README.md`](../../moves/README.md): the rules and numbers of all movement.
 - [`animation.md`](animation.md): how people, animals and hands are animated.
 
-> **Still arriving.** The newest version of the first mission, `scenarios/lot-13`, is finished and about to be merged, and it brings new moves and settings. These pages describe them already. Until it is in, you won't find: the moves `act`, `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and the settings `takes`, `pools`, `puddles`, `tunnel`, `springs`, `dangles`, `drifts`, `gathers`, `hinge`, `slips` and `streaks`. If a name isn't in [`scenarios/README.md`](../../scenarios/README.md), it isn't in yet.
+> **Still arriving.** The newest version of the first mission, `scenarios/lot-13`, is finished and about to be merged, and it brings new moves and settings. These pages describe them already. Until it is in, you won't find: the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and the settings `puddles`, `tunnel`, `springs`, `dangles`, `drifts`, `gathers`, `hinge`, `slips` and `streaks`. Everything else is there.
 
 What is built, what is only planned and what is still missing is in [`status.md`](../status.md).
 
