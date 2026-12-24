@@ -90,6 +90,7 @@ export function startle(stage, at, power = 1, reach = FRIGHT) {
   const right = [Math.cos(toRadians(stage.camera.yaw)), -Math.sin(toRadians(stage.camera.yaw))];
   for (const thing of stage.things.values()) {
     if (!isSomeone(thing) || !thing.visible || thing.walk.speed > 0) continue;
+    if ((thing.piece ?? null) !== null) continue; // whoever acts in a take saw it coming
     const [east, north] = [thing.at[0] - at[0], thing.at[2] - at[2]];
     const far = Math.hypot(east, north);
     if (far > reach || (thing.scare && stage.time - thing.scare.at < 1.5)) continue;

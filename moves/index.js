@@ -1,6 +1,7 @@
 // Every move a scenario can name. To add one: write moves/<name>.js, list it
 // here, and it works in every scenario, the checker and the previewer.
 
+import act from './act.js';
 import appear from './appear.js';
 import burst from './burst.js';
 import carry from './carry.js';
@@ -38,7 +39,7 @@ import unlatch from './unlatch.js';
 import walk from './walk.js';
 
 const all = [
-  appear, burst, carry, charge, circle, cover, drive, duck, face, fall, flash, hide, hold, keel, launch, look,
+  act, appear, burst, carry, charge, circle, cover, drive, duck, face, fall, flash, hide, hold, keel, launch, look,
   open, pose, reach, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
   tumble, unlatch, walk,
 ];

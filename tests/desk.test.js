@@ -128,6 +128,40 @@ test('a question is in the middle unless something big is on the desk, and is cl
   assert.equal(beside.click, 'B');
 });
 
+const longLabels = ['Welcome in, madam.', 'Good evening, madam. What is your name?', 'How are you tonight, madam?', 'Watch your step, madam.'];
+const asking = (labels) => ({
+  prompt: 'What does “Noswaith dda, madam. Beth yw eich enw chi?” mean?',
+  correct: 'A',
+  options: labels.map((label, i) => ({ id: 'ABCD'[i], label, reply: label, next: `${i}` })),
+});
+
+test('short answers stand two by two, and one long answer puts them all below each other', () => {
+  const room = roomFor(new Desk({}, silence));
+  const areas = (labels) => multipleChoice.layout(asking(labels), room).options.map(({ x, y, width }) => [x, y, width]);
+  assert.deepEqual(areas(['Lot 46', 'Lot 54', 'Lot 64', 'Lot 44']), [[108, 232, 130], [242, 232, 130], [108, 247, 130], [242, 247, 130]]);
+  assert.deepEqual(areas(longLabels), [[108, 202, 264], [108, 217, 264], [108, 232, 264], [108, 247, 264]]);
+});
+
+test('long answers fit between a phone and a letter, and can be clicked and typed', () => {
+  const desk = new Desk({ items: { phone: { kind: 'phone', side: 'left' }, page: letter } }, silence);
+  const room = roomFor(desk);
+  const question = asking(longLabels);
+  assert.deepEqual(multipleChoice.problems(question), []);
+  const panel = multipleChoice.layout(question, room);
+  assert.ok(panel.x >= room.from && panel.x + panel.width <= room.to && panel.y + panel.height <= SCREEN.height);
+  panel.options.forEach((area, i) => {
+    assert.ok(area.y + area.height <= panel.y + panel.height);
+    assert.equal(multipleChoice.click(question, { x: area.x + area.width - 1, y: area.y + area.height - 1 }, room), 'ABCD'[i]);
+    assert.equal(multipleChoice.key(question, String(i + 1)), 'ABCD'[i]);
+  });
+  assert.equal(multipleChoice.click(question, { x: panel.x + 1, y: panel.y + 1 }, room), undefined);
+});
+
+test('an answer too long for the whole width is refused', () => {
+  const [problem] = multipleChoice.problems(asking(['Yes', longLabels.join(' ')]));
+  assert.match(problem, /option B is too long for its button: "Welcome/);
+});
+
 test('the picture of a phone off the hook reaches the edge of the screen, for its cord', () => {
   const looks = { resting: 'phone.png', ringing: 'ringing.png', answered: 'off.png' };
   const bottom = (state, def) => {

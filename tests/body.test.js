@@ -94,6 +94,13 @@ test('something heavy landing makes people near it flinch away, but not a droppe
   assert.equal(glove.thing('left').scare, null);
 });
 
+test('whoever acts in a take does not flinch at what they do themselves', () => {
+  const stage = stageWith({ piano: { shape: 'box', size: [1.5, 1.5, 1], at: [0, 6, 5] }, left: person([-2, 5]), right: person([2, 5]) });
+  stage.thing('left').piece = 3;
+  moves.fall.start(stage, { thing: 'piano', at: [0, 5], turns: 0, lean: 0, seconds: 1 })(1);
+  assert.deepEqual(['left', 'right'].map((name) => Boolean(stage.thing(name).scare)), [false, true]);
+});
+
 test('people recoil when someone rushes past close by, not when they walk', () => {
   const past = (speed) => {
     const stage = stageWith({ runner: person([-4, 5]), near: person([0, 6]), away: person([0, 11]) });

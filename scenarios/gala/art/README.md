@@ -68,12 +68,17 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `concierge` | 0.94 x 1.80 | standing | `art` |
-| `concierge-talk` | 0.94 x 1.80 | talking, a strip of 4 | look `talk` |
-| `concierge-blink` | 0.94 x 1.80 | standing, eyes shut | `blink` |
-| `concierge-cross` | 0.94 x 1.80 | walking sideways, a strip of 8 | look `cross` |
-| `concierge-leave` | 0.94 x 1.80 | walking away, a strip of 8 | look `leave` |
-| `concierge-reach` | 0.94 x 1.80 | welcoming | look `reach` |
+| `concierge-list` | 0.94 x 1.80 | standing, one arm bent to hold the clipboard | `art` |
+| `concierge-list-talk` | 0.94 x 1.80 | talking, a strip of 4 | look `talk` |
+| `concierge-list-blink` | 0.94 x 1.80 | standing, eyes shut | `blink` |
+| `concierge-list-palm` | 0.94 x 1.80 | free hand raised: stop | look `palm` |
+| `concierge-list-palm-talk` | 0.94 x 1.80 | the same, talking, a strip of 4 | `talk` of look `palm` |
+| `concierge-list-reach` | 0.94 x 1.80 | welcoming with his free hand | look `reach` |
+| `concierge-acts` | 1.13 x 1.80 | a strip of 19 for the takes: stands, eyes down, arm lowered, reaches behind his hip, pistol by the hip, raised, aimed, three of the kick, palm, and 8 of a walk with the far arm held out | `strip` |
+| `concierge-grip` | 0.16 x 0.10 | the glove that holds the clipboard, a card of its own in front of it | `art` |
+| `concierge`, `-talk`, `-blink`, `-cross`, `-leave`, `-reach` | 0.94 x 1.80 | the same man without the clipboard | spare; the ones above are made from them |
+
+His arms are flat like the rest of him. They come from the pictures of him, the valet, the guard and the dealer, in his crimson and white. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
 
 ## Dealer
 
@@ -370,8 +375,8 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `guest-list` | 0.24 x 0.32 | the concierge's clipboard from the back | `art` |
-| `pistol-front` | 0.27 x 0.36 | his pistol aimed at us, with his glove and sleeve | `art` |
+| `guest-list` | 0.24 x 0.32 | the concierge's clipboard from the back | spare |
+| `pistol-front` | 0.27 x 0.36 | his pistol aimed at us, with his glove and sleeve | spare |
 | `pistol-side` | 0.28 x 0.20 | the pistol from the side | spare |
 
 ## Question 2

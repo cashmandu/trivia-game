@@ -864,11 +864,36 @@ const isDeep = ({ shape }) => shape === 'box' || shape === 'model';
 function solidFor(thing, art, time = 0) {
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
+  if (thing.line) return ropeThrough(thing);
   const made = art.get(thing.model)?.solid;
+  if (made && thing.shaped) return reshaped(thing, made, art);
   if (made || thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);
   return picture ? puffedUp(picture) : null;
 }
+
+const latest = new Map(); // the last solid made for each thing that changes shape, by its name
+
+/** A solid that only stays the same for as long as key does. */
+function lasting({ name }, key, make) {
+  if (latest.get(name)?.key !== key) latest.set(name, { key, solid: make() });
+  return latest.get(name).solid;
+}
+
+/** A rope or leash, through the points it runs through now. */
+const ropeThrough = (thing) =>
+  lasting(thing, thing.line.join(), () => solidFrom({
+    size: thing.size,
+    parts: [{ tube: thing.line.map((point) => [...point, thing.rope]), round: 6, steps: 2, color: thing.color, thin: true }],
+  }));
+
+/** Something soft, part of the way to its other shapes. They have the same corners, so each corner moves on its own. */
+const reshaped = (thing, usual, art) =>
+  lasting(thing, thing.shaped.join(), () => {
+    const others = thing.shapes.map((path) => art.get(path)?.solid);
+    const mixed = (list) => usual[list].map((value, i) => others.reduce((sum, other, k) => sum + (other ? (other[list][i] - value) * thing.shaped[k] : 0), value));
+    return { ...usual, places: mixed('places'), normals: mixed('normals') };
+  });
 
 const ARM = 0.6; // metres in front of the lens that a solid thing is held
 
@@ -968,7 +993,7 @@ export function place(thing, [x, y, z], camera) {
     const dy = y - middle;
     [y, z] = [middle + dy * Math.cos(lean), z - dy * Math.sin(lean)];
   }
-  const yaw = toRadians(card ? camera.yaw : thing.yaw);
+  const yaw = toRadians(card && !thing.flat ? camera.yaw : thing.yaw);
   return [
     thing.at[0] + x * Math.cos(yaw) + z * Math.sin(yaw),
     thing.at[1] + y,
@@ -979,6 +1004,10 @@ export function place(thing, [x, y, z], camera) {
 /** Where opening, rolling and tipping take a point on a thing, before the thing itself is put in its place. */
 function turnedInPlace(thing, [x, y, z]) {
   const [width, height] = thing.size;
+  if (thing.twist) {
+    const angle = toRadians(thing.twist);
+    [x, z] = [x * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - x * Math.sin(angle)];
+  }
   if (thing.open) {
     // Swing round the left edge, away from whoever is in front.
     const angle = toRadians(thing.open * thing.swing);

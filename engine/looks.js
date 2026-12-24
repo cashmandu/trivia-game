@@ -238,7 +238,9 @@ function between({ change }, art) {
  * "gestures". Without them they show their front.
  */
 export function artFor(thing, art, eye, time) {
-  const { views, shown } = thing;
+  const { views, shown, strip, piece } = thing;
+  const pieces = piece !== null && piece !== undefined && art.get(strip.art);
+  if (pieces) return { picture: { frame: () => pieces.piece(piece) }, mirrored: false }; // in a take
   const has = (name) => art.get(lookOf(views[name])?.art);
   const kept = shown && (shown.name === 'front' || has(shown.name)) ? shown : null;
   const view = eye ? (kept ?? viewOf(thing, eye, has)) : { name: 'front', mirrored: false };

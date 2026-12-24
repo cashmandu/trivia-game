@@ -1,0 +1,120 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { artPaths, imageArt, modelArt } from '../engine/assets.js';
+import { artFor } from '../engine/looks.js';
+import { Renderer } from '../engine/renderer.js';
+import { Stage } from '../engine/stage.js';
+import { CLEAR, Surface } from '../engine/surface.js';
+import { problemsWithTake, withTakes } from '../engine/takes.js';
+import { moves } from '../moves/index.js';
+
+const take = {
+  framesPerSecond: 12,
+  count: 24,
+  marks: { start: [0, 11], end: [12, 23] },
+  things: {
+    dog: { at: Array.from({ length: 24 }, (_, i) => [i, 0, 5]), picture: [0, 1, 2, 3], yaw: [0] },
+    bag: { from: 12, at: [[0, 1, 5], [0, 2, 5]], shape: [[0], [0.5]], twist: [0, 40], shown: [1, 0] },
+  },
+};
+const strip = { art: 'dog.png', frames: 4, rows: 2, size: [2, 1] };
+const things = {
+  dog: { size: [1, 1], at: [0, 5], strip },
+  bag: { shape: 'model', size: [1, 1, 1], at: [0, 5], model: 'bag.json', shapes: ['long.json'] },
+  leash: { shape: 'model', size: [1, 1, 1], at: [0, 1, 3], color: '#ff0000', rope: 0.1 },
+};
+const rooms = { hall: { sky: '#000000', ambient: '#ffffff', spots: {}, takes: { tug: take }, things } };
+
+function playing(settings) {
+  const stage = new Stage(rooms);
+  stage.enter('hall');
+  return [stage, moves.act.start(stage, { take: 'tug', ...settings })];
+}
+
+test('a take shows each picture for a twelfth of a second, at the pace it was rehearsed at', () => {
+  const [stage, step] = playing({});
+  assert.equal(moves.act.pace(stage, { take: 'tug' }), 2);
+  for (let i = 0; i < 24; i++) {
+    step(i / 24);
+    assert.equal(stage.thing('dog').at[0], i);
+  }
+  step(1);
+  assert.equal(stage.thing('dog').at[0], 23);
+  assert.equal(stage.thing('dog').piece, 3); // the last one holds
+  assert.deepEqual(stage.thing('dog').size, strip.size);
+});
+
+test('a part of a take plays only its own pictures', () => {
+  const [stage, step] = playing({ part: 'end' });
+  assert.equal(moves.act.pace(stage, { take: 'tug', part: 'end' }), 1);
+  step(0);
+  assert.equal(stage.thing('dog').at[0], 12);
+  assert.deepEqual([stage.thing('bag').shaped, stage.thing('bag').visible], [[0], true]);
+  step(1);
+  assert.equal(stage.thing('dog').at[0], 23);
+  assert.deepEqual([stage.thing('bag').shaped, stage.thing('bag').twist, stage.thing('bag').visible], [[0.5], 40, false]);
+});
+
+test('takes are read from the files a room names', () => {
+  const read = withTakes({ hall: { takes: { tug: 'takes/tug.json' } }, yard: {} }, (path) => ({ path }));
+  assert.deepEqual(read, { hall: { takes: { tug: { path: 'takes/tug.json' } } }, yard: {} });
+});
+
+test('mistakes in a take are found', () => {
+  assert.deepEqual(problemsWithTake(take, things), []);
+  assert.equal(problemsWithTake({}, things).length, 1);
+  assert.match(problemsWithTake({ ...take, marks: { late: [20, 30] } }, things)[0], /"late"/);
+  assert.match(problemsWithTake(take, { dog: things.dog })[0], /"bag"/);
+  assert.match(problemsWithTake(take, { ...things, dog: { ...things.dog, strip: { ...strip, frames: 2 } } })[0], /"strip"/);
+  assert.match(problemsWithTake(take, { ...things, bag: { ...things.bag, shapes: [] } })[0], /"shapes"/);
+  assert.match(problemsWithTake({ ...take, things: { dog: { mood: [1] } } }, things)[0], /"mood"/);
+});
+
+test('the pictures of a strip can be in rows', () => {
+  const whole = new Surface(4, 4);
+  whole.pixels.forEach((_, i) => (whole.pixels[i] = 1 + (i % 4 >> 1) + 2 * (i >> 3)));
+  const entry = artPaths({ people: {}, desk: {}, scenes: {} }, rooms).find(({ path }) => path === 'dog.png');
+  assert.deepEqual([entry.frames, entry.rows], [4, 2]);
+  const art = new Map([['dog.png', imageArt(whole, entry)]]);
+  const seen = [0, 1, 2, 3].map((piece) => {
+    const picture = artFor({ strip, piece }, art).picture.frame();
+    return [picture.width, picture.height, ...new Set(picture.pixels)];
+  });
+  assert.deepEqual(seen, [[2, 2, 1], [2, 2, 2], [2, 2, 3], [2, 2, 4]]);
+});
+
+/** How far the coloured part of a picture reaches: [wide, high] in pixels. */
+function reachOf({ width, pixels }) {
+  const back = pixels[0];
+  const [across, up] = [[], []];
+  pixels.forEach((pixel, i) => pixel !== back && pixel !== CLEAR && (across.push(i % width), up.push(Math.floor(i / width))));
+  return across.length ? [Math.max(...across) - Math.min(...across) + 1, Math.max(...up) - Math.min(...up) + 1] : [0, 0];
+}
+
+
+test('a model takes on another shape by as much as asked', () => {
+  const stage = new Stage(rooms);
+  stage.enter('hall');
+  stage.thing('dog').visible = stage.thing('leash').visible = false;
+  const fixed = (width) => modelArt({ size: [1, 1, 1], parts: [{ block: [width, 0.4, 0.2], at: [0, 0.3, 0] }] });
+  const art = new Map([['bag.json', fixed(0.2)], ['long.json', fixed(1)]]);
+  const wide = [0, 0.5, 1].map((share) => {
+    stage.thing('bag').shaped = [share];
+    return reachOf(new Renderer(160, 90).draw(stage, art))[0];
+  });
+  assert.ok(wide[0] < wide[1] && wide[1] < wide[2], wide.join());
+  assert.ok(Math.abs(wide[1] * 2 - wide[0] - wide[2]) <= 3, wide.join());
+});
+
+test('a rope runs through its points', () => {
+  const stage = new Stage(rooms);
+  stage.enter('hall');
+  stage.thing('dog').visible = stage.thing('bag').visible = false;
+  const drawn = (line) => {
+    stage.thing('leash').line = line;
+    return reachOf(new Renderer(160, 90).draw(stage, new Map()));
+  };
+  const [flat, sagging] = [drawn([[-1, 0.6, 0], [0, 0.6, 0], [1, 0.6, 0]]), drawn([[-1, 0.6, 0], [0, 0, 0], [1, 0.6, 0]])];
+  assert.ok(flat[0] > 40 && flat[1] < 10, flat.join());
+  assert.ok(sagging[1] > flat[1] + 8, `${flat} ${sagging}`);
+});
