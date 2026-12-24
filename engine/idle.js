@@ -5,7 +5,7 @@
 import { CLEAR } from './surface.js';
 import { project } from './camera.js';
 import { scatter } from './lens.js';
-import { changeOf, headingOf, setOff, sideShown, strideOf, viewOf } from './looks.js';
+import { changeOf, headingOf, isUnderWay, setOff, sideShown, strideOf, viewOf } from './looks.js';
 import { BREATH_IN, HUSH, flinchOf, isSomeone, lookRound, makeWay, seedOf, turnHead, turnRound } from './body.js';
 
 const BREATH = 0.012; // metres the chest and shoulders rise
@@ -139,7 +139,7 @@ export function liven(stage, seconds) {
 
 function showSide(thing, eye, inSight, time) {
   if (thing.idle !== 'seated') {
-    const side = thing.facesCamera ? setOff(thing, eye, inSight, time) : sideShown(thing, eye, inSight);
+    const side = thing.facesCamera || isUnderWay(thing) ? setOff(thing, eye, inSight, time) : sideShown(thing, eye, inSight);
     if (side) turnRound(thing, side, inSight, time);
     return;
   }
