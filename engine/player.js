@@ -41,7 +41,7 @@ export class Player {
 
   clear() {
     this.sound.stopAll();
-    this.show = { subtitle: null, card: null };
+    this.show = { subtitle: null, behind: null, card: null };
     this.question = null;
     this.timeLeft = null;
     this.ending = null;
@@ -150,6 +150,7 @@ export class Player {
       }),
     };
     this.show.subtitle = null;
+    this.show.behind = null;
     this.sound.stopAll();
     this.phase = 'black';
     this.step = startBeat({ pause: SECONDS_OF_BLACK }, this.world);

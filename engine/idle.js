@@ -99,7 +99,7 @@ export function blinksAt(name, time) {
 /** Once a frame: who blinks or glances aside, which side of them shows, and whether someone starts or ends a gesture. */
 export function liven(stage) {
   lookAbout(stage);
-  for (const thing of stage.things.values()) if (thing.blink) thing.blinking = blinksAt(thing.name, stage.time);
+  for (const thing of stage.things.values()) if (thing.blink || thing.views) thing.blinking = blinksAt(thing.name, stage.time);
   const view = stage.camera.view(320, 180);
   for (const thing of stage.things.values()) if (thing.views) thing.shown = sideShown(thing, stage.camera.eye, isInSight(thing, view));
 }
@@ -118,7 +118,10 @@ function lookAbout(stage) {
       else busy++;
       continue; // no looking away in the middle of it
     }
-    if (!ease) continue;
+    if (!ease) {
+      thing.glance = 0; // eyes on whoever they speak to
+      continue;
+    }
     const seed = seedOf(thing.name);
     const aside = thing.views ? resting(seed, 6, time, 4 + scatter(seed, 8) * 6, 0.01) : 0;
     thing.glance = Math.abs(aside) > 0.6 ? Math.sign(aside) * GLANCE : 0;

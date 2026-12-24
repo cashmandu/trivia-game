@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Game } from '../engine/game.js';
+import { silence } from '../engine/sound.js';
 import { TIMEOUT, autoplay, routes } from '../engine/autoplay.js';
 import { readScenario } from '../tools/scenario-files.js';
 
@@ -59,15 +60,37 @@ test('an untimed question freezes the room', () => {
   assert.equal(game.player.phase, 'question');
 });
 
-test('an early phone pickup is remembered and the walk still finishes', () => {
+test('an early phone pickup is remembered and the chat behind it goes on', () => {
   const game = new Game(readScenario('gala'));
-  autoplay(game, ['B', 'D'], ({ desk }) => desk.item('phone').state === 'ringing');
+  autoplay(game, ['B', 'D', 'A'], ({ desk }) => desk.item('phone').state === 'ringing');
   game.desk.use(game.desk.item('phone'));
   assert.equal(game.player.show.subtitle, null);
   autoplay(game, [], ({ player }) => player.show.subtitle?.speaker === 'informant');
-  const [x, , z] = game.stage.camera.at;
-  const [toX, , toZ] = game.stage.place('loop');
-  assert.ok(Math.hypot(x - toX, z - toZ) < 0.001);
+  assert.ok(game.player.show.behind);
+});
+
+test('people chat on in the background until something else is over', () => {
+  const files = readScenario('_moves');
+  const heard = [];
+  const sound = { ...silence, play: (name, volume) => heard.push([name, volume]), stop: (name) => heard.push([name, 'stop']) };
+  const say = (speaker, line, more) => ({ speaker, line, ...more });
+  const long = 'on and on and on and on and on and on and on and on and on and on';
+  files.scenario.scenes.act.beats = [
+    { background: [say('runner', 'Hello.'), say('runner', long, { voice: 'chat.mp3' })], until: [{ pause: 1 }, say('guide', 'Go.'), say('guide', 'Now.')] },
+    { pause: 1 },
+  ];
+  const game = new Game({ ...files, sound });
+  game.player.goTo('act');
+  run(game, 0.5);
+  assert.deepEqual([game.player.show.behind.line, game.player.show.subtitle], ['Hello.', null]);
+  run(game, 1.5);
+  assert.deepEqual([game.player.show.behind.line, game.player.show.subtitle.line], [long, 'Go.']);
+  assert.ok(game.stage.thing('runner').talking);
+  run(game, 2);
+  assert.equal(game.player.show.behind, null);
+  assert.ok(!game.stage.thing('runner').talking);
+  assert.ok(heard[0][1] < 1, 'quieter than a line of its own');
+  assert.deepEqual(heard[1], ['chat.mp3', 'stop']);
 });
 
 test('going again starts from the briefing with a clean room and desk', () => {

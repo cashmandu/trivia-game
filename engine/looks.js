@@ -63,10 +63,12 @@ export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look
 
 /** Every picture of someone besides their everyday one, each as { art, frames, ... }. */
 export function otherPictures({ looks = {}, views = {}, gestures = [], blink }) {
-  const doing = Object.values(looks ?? {}).map(lookOf);
+  const sides = Object.values(views ?? {}).map(lookOf);
+  const doing = [looks, ...sides.map((side) => side?.looks)].flatMap((some) => Object.values(some ?? {}).map(lookOf));
+  const eyes = [blink, ...sides.map((side) => side?.blink)].filter(Boolean).map(lookOf);
   const mouths = doing.flatMap((look) => (look?.talk ? [lookOf(look.talk)] : []));
   const held = gestures.flatMap(({ steps = [] }) => steps.map(([path]) => ({ art: path })));
-  return [...doing, ...mouths, ...Object.values(views ?? {}).map(lookOf), ...held, ...(blink ? [lookOf(blink)] : [])];
+  return [...doing, ...mouths, ...sides, ...held, ...eyes];
 }
 
 /**
@@ -77,10 +79,13 @@ export function otherPictures({ looks = {}, views = {}, gestures = [], blink }) 
  */
 export function artFor(thing, art, eye, time) {
   const { walk, pose, talking, looks, views } = thing;
-  const has = (name) => art.get(views[name]);
+  const has = (name) => art.get(lookOf(views[name])?.art);
   const { shown } = thing;
   const kept = shown && (shown.name === 'front' || has(shown.name)) ? shown : null;
   const view = eye ? (kept ?? viewOf(thing, eye, has)) : { name: 'front', mirrored: false };
+  // The side that shows, with what they can do on that side. Without looks of
+  // its own, someone turns to the front to do something.
+  const side = view.name === 'front' ? { art: thing.art, blink: thing.blink } : lookOf(views[view.name]);
   const wanted = [];
   if (walk.speed > WALKING) {
     if (walk.away > 0.6) wanted.push('leave');
@@ -88,14 +93,14 @@ export function artFor(thing, art, eye, time) {
     wanted.push('walk');
   }
   wanted.push(pose);
-  if (talking && view.name === 'front') wanted.push('talk'); // nobody sees a mouth from behind
+  if (talking && (view.name === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
   for (const name of wanted) {
-    const look = looks[name] && lookOf(looks[name]);
+    const here = side.looks?.[name];
+    const look = lookOf(here ?? looks[name]);
     const speaking = talking && name === pose && look?.talk && art.get(lookOf(look.talk).art);
     const picture = speaking || (look && art.get(look.art));
-    if (picture) return { picture, mirrored: name === 'cross' && walk.across < 0 };
+    if (picture) return { picture, mirrored: here ? view.mirrored : name === 'cross' && walk.across < 0 };
   }
-  const usual = view.name === 'front' ? thing.art : views[view.name];
-  const shut = thing.blinking && view.name === 'front' && art.get(lookOf(thing.blink).art);
-  return { picture: art.get(gesturing(thing, view.name, time)) ?? (shut || art.get(usual)), mirrored: view.mirrored };
+  const shut = thing.blinking && side.blink && art.get(lookOf(side.blink).art);
+  return { picture: art.get(gesturing(thing, view.name, time)) ?? (shut || art.get(side.art)), mirrored: view.mirrored };
 }

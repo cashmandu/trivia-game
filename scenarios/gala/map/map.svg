@@ -273,8 +273,8 @@
 <circle cx="1058.2" cy="286" r="5.5" fill="#c23a20"/>
 <circle cx="1033.56" cy="288.86" r="5.5" fill="#0b0b12"/>
 <circle cx="1048.52" cy="308.88" r="5.5" fill="#8a081c"/>
-<circle cx="1042.8" cy="57.86" r="5.5" fill="#07505b"/>
-<circle cx="1016.84" cy="69.74" r="5.5" fill="#0b2848"/>
+<circle cx="1242.34" cy="384.56" r="5.5" fill="#07505b"/>
+<circle cx="1265.66" cy="372.24" r="5.5" fill="#0b2848"/>
 <circle cx="1196.8" cy="433.18" r="5.5" fill="#c23a20"/>
 <circle cx="1168.64" cy="438.46" r="5.5" fill="#0b0b12"/>
 <circle cx="1212.42" cy="189.86" r="5.5" fill="#8a081c"/>
@@ -683,8 +683,8 @@
 <text x="1711.6" y="70.4" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">Port gate</text>
 </g>
 <g>
-<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1562,675.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
-<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1562,675.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1562,675.4 1320,631.4 1267.2,627 1262.8,558.8 1278.2,424.6 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
+<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1562,675.4 1320,631.4 1267.2,627 1262.8,558.8 1278.2,424.6 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
 <polyline points="1293.6,312.4 1003.2,242 721.6,242" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
@@ -793,6 +793,10 @@
 <g>
 <circle cx="1562" cy="675.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
 <text x="1562" y="683.76" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">½</text>
+</g>
+<g>
+<circle cx="1278.2" cy="424.6" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
+<text x="1278.2" y="432.96" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">¾</text>
 </g>
 <g>
 <circle cx="426.8" cy="631.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>

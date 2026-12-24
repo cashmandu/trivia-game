@@ -63,7 +63,7 @@ test('the checker catches a misspelled look and a missing picture', async () => 
 });
 
 test('someone who faces one way shows the side nearest the eye', () => {
-  const art = new Map(['front', 'side', 'back', 'quarterBack', 'talk'].map((name) => [name, name]));
+  const art = new Map(['front', 'side', 'back', 'quarterBack', 'talk', 'raise'].map((name) => [name, name]));
   const seen = (eye, views, more = {}) => {
     const person = { art: 'front', looks: {}, views, walk: still, pose: 'stand', talking: false, at: [0, 0, 0], yaw: 0, ...more };
     const { picture, mirrored } = artFor(person, art, eye);
@@ -80,6 +80,11 @@ test('someone who faces one way shows the side nearest the eye', () => {
   const talking = { talking: true, looks: { talk: 'talk' } };
   assert.equal(seen([0, 1, -5], both, talking), 'talk');
   assert.equal(seen([-5, 1, 0], both, talking), 'side');
+  const chatty = { side: { art: 'side', blink: 'back', looks: { talk: 'talk', raise: 'raise' } } };
+  assert.equal(seen([-5, 1, 0], chatty), 'side');
+  assert.equal(seen([-5, 1, 0], chatty, { blinking: true }), 'back');
+  assert.equal(seen([-5, 1, 0], chatty, { talking: true }), 'talk');
+  assert.equal(seen([5, 1, 0], chatty, { pose: 'raise' }), 'raise, flipped');
 });
 
 test('someone in sight never flips from one side to one that is not next to it', () => {

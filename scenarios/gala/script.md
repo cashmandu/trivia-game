@@ -4,7 +4,7 @@ The gala story in reading order, as the game plays it now. `scenario.json` is th
 
 Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. After a wrong answer that kills her, the Director chooses to restart from the last line before that question or from the beginning.
 
-The winning answers are B, D, then C, B, D, B, A, C. The questions at the door, in the museum hall and in the back hallway were added later and are numbers 0, ½ and 3½, so that the others keep their numbers.
+The winning answers are B, D, then C, B, D, B, A, C. The questions at the door, in the museum hall, in the four-door room and in the back hallway were added later and are numbers 0, ½, ¾ and 3½, so that the others keep their numbers.
 
 ## Briefing
 
@@ -63,7 +63,7 @@ After every wrong answer the concierge takes what Carter says for her name, look
 
 ### Where is Ljubljana?
 
-No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four doors.
+No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four-door room.
 
 Whatever the Director says, Carter tells the guest: "Oh my God, I LOVE *(that country)*! That’s like my favorite country!"
 
@@ -79,15 +79,95 @@ After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lo
 
 **Punchline:** Ljubljana is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
-## On to the doors
+## Blending in
 
-*She walks on through the hall to the four-door room. The desk phone starts ringing 1.5 seconds before she stops. Accept an early pickup without cutting the walk short.*
+*She walks on through the hall into the four-door room and stops just inside.*
+
+**Director:** Stop there. My informant hasn’t called. Blend in until he does.
+
+**Carter:** On it.
+
+**Director:** No flirting. No touching the art. No telling people you’re a spy.
+
+**Carter:** That was *one* time.
+
+*She walks up to a baron and a baroness, who are in the middle of bragging.*
+
+**Baroness:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
+
+**Baron:** Thirty for the Pollock. We’ve hung it all four ways. It’s no help.
+
+**Baroness:** And half a million for the frames. *(to Carter)* You, dear. Add that up.
+
+**Carter:** *(whispering to the Director)* Director. It’s math.
+
+## Question ¾: by the rectangle
+
+### How much did they spend in total?
+
+No timer. The room freezes. Nobody dies here, and the story goes on whatever the answer.
+
+- **A. $70.5 million** (correct). Director: "Seventy and a half million."
+  - Carter: "Seventy and a half million. I did that in my head."
+  - Baroness: "The half is for the frames. They’re the only part we understand."
+- **B. $70 million**. Director: "Seventy million."
+  - Carter: "Seventy million. Boom."
+- **C. $75 million**. Director: "Seventy-five million."
+  - Carter: "Seventy-five million. Give or take."
+- **D. $120 million**. Director: "A hundred and twenty million."
+  - Carter: "A hundred and twenty million. Math is, like, my thing."
+
+After every wrong answer:
+
+- Baroness: "She must be very rich."
+- Baron, after a sip: "Or just thick, darling."
+
+**Punchline:** Seventy and a half million, frames included. The frames have more depth. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+## The informant calls
+
+*The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, so how much of this is heard depends on how soon the Director picks up.*
+
+- Carter: "So, like, which one’s the Rothko?"
+- Baron: "The quiet one."
+- Baroness: "It goes beautifully with the butler."
+- Carter: "And where’s the Pollock?"
+- Baron: "Back in its vault in Geneva."
+- Baroness: "Someone might LOOK at it."
+- Carter: "I have a poster of a cat."
+- Baroness: "Framed?"
+- Carter: "It’s, like, taped up."
+- Baron: "Taped? How daring. Nine million."
+- Baroness: "We lost a zero this year, you know."
+- Carter: "Oh no. Was it a dog?"
+- Baron: "It was a dark time. We flew with people."
+- Baroness: "Our son is entirely self-made. We gave him one small country."
+- Carter: "And?"
+- Baron: "He made it smaller."
 
 *Wait: phone answered.*
 
-**Informant:** Director, listen. Four rooms, four painters. Which room is hers? The invitation tells you. I’ve got to go.
+**Director:** You’re late.
 
-*The line goes dead. Carter is standing by the bronze loop, facing the four named doors. A sealed invitation arrives on the Director’s desk. Inside is a picture of a melting clock over a branch, and the words “She waits behind the artist’s door. One of four. Come alone.”*
+**Informant:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which one is hers. Got to go.
+
+*The line goes dead. A sealed invitation arrives on the Director’s desk. Inside is a picture of a melting clock over a branch, and the words “She waits behind the artist’s door. One of four. Come alone.”*
+
+**Director:** Carter, look at the doors.
+
+**Carter:** Gotta go! Love your money!
+
+**Baron** *(as she leaves)*: Charming girl. Obviously a spy.
+
+*Carter crosses to the bronze loop, stops, and gazes at a guest’s red dress.*
+
+**Director:** No, the doors.
+
+*Carter keeps looking at the dress.*
+
+**Director:** Carter. Doors.
+
+*Only now does she turn to the four named doors.*
 
 *Wait: invitation read and closed.*
 

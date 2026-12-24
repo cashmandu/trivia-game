@@ -12,6 +12,8 @@
     } },
     "concierge": { "name": "Concierge", "color": "#ff9c8a" },
     "admirer": { "name": "Guest", "color": "#d3a6f2" },
+    "baroness": { "name": "Baroness", "color": "#ff9d8c" },
+    "baron": { "name": "Baron", "color": "#6fc7bd" },
     "informant": { "name": "Informant", "color": "#bb7b44" },
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
@@ -361,38 +363,178 @@
         { "speaker": "carter", "line": "Ew, what the fuck?" },
         {
           "together": [
-            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-            { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
-            { "inOrder": [{ "pause": 0.8 }, { "speaker": "admirer", "line": "Wait, wait! I can pay!" }] },
-            { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
+            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-2-steps.mp3" }] },
+            { "move": "walk", "via": ["hallway", "at the arch"], "to": "in the four-door room", "look": [-20, 2, 20] },
+            { "inOrder": [{ "pause": 0.8 }, { "speaker": "admirer", "line": "Wait, wait! I can pay!" }] }
           ]
         }
       ],
-      "next": "the informant calls"
+      "next": "blend in"
     },
     "on to the doors": {
       "beats": [
         {
           "together": [
-            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-            { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
-            { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
+            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-2-steps.mp3" }] },
+            { "move": "walk", "via": ["hallway", "at the arch"], "to": "in the four-door room", "look": [-20, 2, 20] }
           ]
         }
+      ],
+      "next": "blend in"
+    },
+    "blend in": {
+      "beats": [
+        { "move": "face", "face": "calm" },
+        { "pause": 0.4 },
+        { "speaker": "director", "line": "Stop there. My informant hasn’t called. Blend in until he does." },
+        { "speaker": "carter", "line": "On it." },
+        { "speaker": "director", "line": "No flirting. No touching the art. No telling people you’re a spy." },
+        { "speaker": "carter", "line": "That was ONE time." },
+        { "pause": 0.3 },
+        { "together": [
+          { "sound": "shared/sounds/heels-6-steps.mp3" },
+          { "move": "walk", "to": "by the couple", "look": [-14, 1.5, 17] },
+          { "inOrder": [{ "pause": 1.6 }, { "speaker": "baroness", "line": "Forty million for the Rothko. It’s two rectangles, so that’s twenty each." }] }
+        ] }
+      ],
+      "next": "the couple"
+    },
+    "the couple": {
+      "beats": [
+        { "speaker": "baron", "line": "Thirty for the Pollock. We’ve hung it all four ways. It’s no help." },
+        { "pause": 0.3 },
+        { "speaker": "baroness", "line": "And half a million for the frames." },
+        { "pause": 0.3 },
+        { "speaker": "baroness", "line": "You, dear. Add that up." },
+        { "move": "look", "at": [-13.1, 1.2, 16.6] },
+        { "speaker": "carter", "line": "(whispers) Director. It’s math." }
+      ],
+      "question": {
+        "prompt": "How much did they spend in total?",
+        "correct": "A",
+        "options": [
+          { "id": "A", "label": "$70.5 million", "reply": "Seventy and a half million.", "next": "frames included" },
+          { "id": "B", "label": "$70 million", "reply": "Seventy million.", "next": "no frames" },
+          { "id": "C", "label": "$75 million", "reply": "Seventy-five million.", "next": "rounded up" },
+          { "id": "D", "label": "$120 million", "reply": "A hundred and twenty million.", "next": "way over" }
+        ]
+      },
+      "explanation": "Seventy and a half million, frames included. The frames have more depth."
+    },
+    "frames included": {
+      "beats": [
+        { "move": "look", "at": [-14, 1.5, 17] },
+        { "speaker": "carter", "line": "Seventy and a half million. I did that in my head." },
+        { "speaker": "baroness", "line": "The half is for the frames. They’re the only part we understand." },
+        { "move": "pose", "thing": "baron", "pose": "grip" },
+        { "move": "pose", "thing": "baron", "pose": "raise" },
+        { "pause": 1.2 },
+        { "move": "pose", "thing": "baron", "pose": "grip" },
+        { "move": "pose", "thing": "baron", "pose": "stand" }
+      ],
+      "next": "the informant calls"
+    },
+    "no frames": {
+      "beats": [
+        { "move": "look", "at": [-14, 1.5, 17] },
+        { "speaker": "carter", "line": "Seventy million. Boom." }
+      ],
+      "next": "she must be rich"
+    },
+    "rounded up": {
+      "beats": [
+        { "move": "look", "at": [-14, 1.5, 17] },
+        { "speaker": "carter", "line": "Seventy-five million. Give or take." }
+      ],
+      "next": "she must be rich"
+    },
+    "way over": {
+      "beats": [
+        { "move": "look", "at": [-14, 1.5, 17] },
+        { "speaker": "carter", "line": "A hundred and twenty million. Math is, like, my thing." }
+      ],
+      "next": "she must be rich"
+    },
+    "she must be rich": {
+      "beats": [
+        { "pause": 0.3 },
+        { "speaker": "baroness", "line": "She must be very rich." },
+        { "move": "pose", "thing": "baron", "pose": "grip" },
+        { "move": "pose", "thing": "baron", "pose": "raise" },
+        { "pause": 0.9 },
+        { "move": "pose", "thing": "baron", "pose": "grip" },
+        { "move": "pose", "thing": "baron", "pose": "stand" },
+        { "speaker": "baron", "line": "Or just thick, darling." },
+        { "pause": 0.6 }
       ],
       "next": "the informant calls"
     },
     "the informant calls": {
       "beats": [
-        { "move": "face", "face": "calm" },
-        { "waitFor": "phone.answered" },
         {
-          "speaker": "informant",
-          "line": "Director, listen. Four rooms, four painters. Which room is hers? The invitation tells you. I’ve got to go."
+          "background": [
+            { "speaker": "carter", "line": "So, like, which one’s the Rothko?" },
+            { "speaker": "baron", "line": "The quiet one." },
+            { "speaker": "baroness", "line": "It goes beautifully with the butler." },
+            { "move": "pose", "thing": "baron", "pose": "palm" },
+            { "pause": 1.2 },
+            { "move": "pose", "thing": "baron", "pose": "stand" },
+            { "speaker": "carter", "line": "And where’s the Pollock?" },
+            { "speaker": "baron", "line": "Back in its vault in Geneva." },
+            { "speaker": "baroness", "line": "Someone might LOOK at it." },
+            { "move": "pose", "thing": "baroness", "pose": "grip" },
+            { "move": "pose", "thing": "baroness", "pose": "raise" },
+            { "pause": 1.2 },
+            { "move": "pose", "thing": "baroness", "pose": "grip" },
+            { "move": "pose", "thing": "baroness", "pose": "stand" },
+            { "speaker": "carter", "line": "I have a poster of a cat." },
+            { "speaker": "baroness", "line": "Framed?" },
+            { "speaker": "carter", "line": "It’s, like, taped up." },
+            { "speaker": "baron", "line": "Taped? How daring. Nine million." },
+            { "move": "pose", "thing": "baron", "pose": "grip" },
+            { "move": "pose", "thing": "baron", "pose": "raise" },
+            { "pause": 1.2 },
+            { "move": "pose", "thing": "baron", "pose": "grip" },
+            { "move": "pose", "thing": "baron", "pose": "stand" },
+            { "speaker": "baroness", "line": "We lost a zero this year, you know." },
+            { "speaker": "carter", "line": "Oh no. Was it a dog?" },
+            { "speaker": "baron", "line": "It was a dark time. We flew with people." },
+            { "pause": 0.8 },
+            { "speaker": "baroness", "line": "Our son is entirely self-made. We gave him one small country." },
+            { "speaker": "carter", "line": "And?" },
+            { "speaker": "baron", "line": "He made it smaller." },
+            { "move": "pose", "thing": "baroness", "pose": "palm" },
+            { "pause": 1.2 },
+            { "move": "pose", "thing": "baroness", "pose": "stand" }
+          ],
+          "until": [
+            { "pause": 4 },
+            { "desk": "ring", "item": "phone" },
+            { "waitFor": "phone.answered" },
+            { "pause": 0.3 },
+            { "speaker": "director", "line": "You’re late." },
+            { "speaker": "informant", "line": "I couldn’t find parking. Four rooms, four painters. The invitation tells you which one is hers. Got to go." },
+            { "desk": "hangUp", "item": "phone" },
+            { "pause": 0.6 },
+            { "desk": "deliver", "item": "invitation" }
+          ]
         },
-        { "desk": "hangUp", "item": "phone" },
-        { "pause": 0.6 },
-        { "desk": "deliver", "item": "invitation" },
+        { "move": "pose", "thing": "baroness", "pose": "stand", "seconds": 0 },
+        { "move": "pose", "thing": "baron", "pose": "stand", "seconds": 0 },
+        { "speaker": "director", "line": "Carter, look at the doors." },
+        { "together": [
+          { "sound": "shared/sounds/heels-6-steps.mp3" },
+          { "move": "walk", "to": "loop", "look": [-12.28, 1.1, 23.22], "note": "at a red dress, not at the doors" },
+          { "inOrder": [
+            { "speaker": "carter", "line": "Gotta go! Love your money!" },
+            { "speaker": "baron", "line": "Charming girl. Obviously a spy." }
+          ] }
+        ] },
+        { "pause": 0.8 },
+        { "speaker": "director", "line": "No, the doors." },
+        { "pause": 1 },
+        { "speaker": "director", "line": "Carter. Doors." },
+        { "move": "look", "at": "doors" },
         { "waitFor": "invitation.closed" }
       ],
       "next": "doors"
@@ -1374,7 +1516,7 @@
         { "move": "slide", "thing": "concierge", "to": [1.7, -0.75], "seconds": 0 },
         { "move": "appear", "thing": "collar in the mirror" },
         { "together": [
-          { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-10-steps.mp3" }] },
+          { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-2-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-10-steps.mp3" }] },
           { "move": "walk", "via": [[-21, 6.36], [-11, 5.4], "in the hall", "entrance", [0, -5.6], [0.3, -7.9]], "to": "by the driver's door", "look": "collar in the mirror", "lookOver": 1 }
         ] },
         { "pause": 0.4 },
