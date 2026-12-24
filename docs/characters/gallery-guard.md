@@ -1,25 +1,19 @@
 # The gallery guard
 
-Lets Carter in on the third try and then stands behind her all the time. If she gets the Mona Lisa wrong, he is the one with the cloth.
+Stops Carter at the door, looks her over, softens and lets her in. Then he stands behind her all the time. If she gets the Mona Lisa wrong, he is the one with the cloth.
 
 | | |
 | --- | --- |
-| **Caption colour** | `#b9bcc6` |
+| **Caption colour** | None. He never speaks |
 | **Height** | 1.88 m |
 
 ## How they talk
 
-Formal, old-fashioned, suspicious with one eyebrow.
-
-> “That is close enough, madam.”
->
-> “In you go. Touch nothing.”
->
-> “I did say right behind you.”
+Not at all. He has no lines, and everything he means is in his face and one hand: a palm that says stop, a skeptical look through narrowed eyes, a small smile, and a sweep of the arm to let her in.
 
 ## What they look like
 
-Brown hair, moustache. **Crimson uniform and cap with a gold badge, black visor, black tie, black shoes.** Granite invented him.
+Black hair, a full dark moustache. **Crimson uniform and cap with a gold badge, gold braid and gold buttons, black visor, black tie, black shoes.** Granite invented him, and his face comes from a picture Granite supplied. The badge is on his left.
 
 ## Hands and what they carry
 
@@ -32,4 +26,6 @@ Granite’s. They are in `scenarios/gala/art`, named `gallery-guard…`.
 ## Watch out for
 
 - He isn’t [the museum guard](museum-guard.md) in green.
-- He has no pictures of himself standing sideways in `scenarios/gala`, so once, in the dealer’s room, he turns from his back to his front in one step. Known and left alone.
+- From every side he is as slim as from the front, and it is the same face. From the front, his face is Granite’s picture itself, made small with `pixels.py`. His eyebrows, eyelids and mouth were bent in the large picture first. From the side and half-turned, his head is the museum guard’s, from `C14`, with black hair and in his cap, and his body is the captain’s, made narrower. When the captain gets a new walk, he should too.
+- For a new expression, bend the large picture the same way, and let only the face change. Don’t draw it in small pixels.
+- He has no pictures with a moving mouth. Give him a line only if Granite wants him to speak.

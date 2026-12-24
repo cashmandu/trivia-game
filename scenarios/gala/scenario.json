@@ -14,7 +14,6 @@
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
     "guard": { "name": "Guard", "color": "#9ccf8a" },
-    "gallery guard": { "name": "Gallery guard", "color": "#b9bcc6" },
     "captain": { "name": "Captain", "color": "#8fb4e8" },
     "buyer": { "name": "Buyer", "color": "#fff1cc" },
     "curator": { "name": "The Curator", "color": "#ff5353" },
@@ -856,17 +855,19 @@
           { "inOrder": [{ "pause": 0.75 }, { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "in front of the guard", "look": [-36.5, 1.55, 23.2] }] }] }
         ] },
         { "move": "pose", "thing": "gallery guard", "pose": "palm" },
-        { "speaker": "gallery guard", "line": "That is close enough, madam." },
+        { "pause": 1.2 },
         { "move": "pose", "thing": "gallery guard", "pose": "stand" },
         { "speaker": "carter", "line": "Hi! I’m the restorer? I, like, restore stuff?" },
-        { "pause": 0.5 },
-        { "speaker": "gallery guard", "line": "In those heels." },
+        { "move": "pose", "thing": "gallery guard", "pose": "raise", "seconds": 2.4 },
+        { "pause": 0.4 },
+        { "move": "pose", "thing": "gallery guard", "pose": "surrender", "seconds": 0.7 },
+        { "pause": 1 },
         { "together": [
           { "move": "slide", "thing": "gallery guard", "to": [-36.2, 24.7] },
           { "inOrder": [{ "pause": 0.2 }, { "move": "look", "at": [-36.4, 1.5, 24.0] }] }
         ] },
         { "move": "pose", "thing": "gallery guard", "pose": "reach" },
-        { "speaker": "gallery guard", "line": "In you go. Touch nothing." },
+        { "pause": 0.6 },
         { "together": [
           { "sound": "shared/sounds/heels-5-steps.mp3" },
           { "move": "walk", "to": "in the salon", "look": "dealer and study" }
@@ -878,7 +879,7 @@
           { "move": "look", "at": [-37.55, 1.45, 24.6] },
           { "inOrder": [{ "pause": 0.5 }, { "move": "slide", "thing": "gallery guard", "via": [[-36.6, 24.05], [-37.65, 24.05]], "to": [-37.65, 25.1] }] }
         ] },
-        { "speaker": "gallery guard", "line": "I shall be right behind you." },
+        { "pause": 0.8 },
         { "move": "look", "at": "dealer and study" },
         { "speaker": "carter", "line": "He’s checking the door for, like, fingerprints. His own, I think. Cute, though." },
         { "move": "pose", "thing": "dealer", "pose": "raise" },
@@ -1001,7 +1002,7 @@
           { "inOrder": [{ "pause": 1.8 }, { "sound": "audio/body-thud.mp3" }] }
         ] },
         { "move": "cover", "with": "dark", "amount": 0.35, "seconds": 0.7 },
-        { "speaker": "gallery guard", "line": "I did say right behind you." },
+        { "move": "pose", "thing": "gallery guard", "pose": "raise", "seconds": 2 },
         { "move": "cover", "with": "dark", "seconds": 1 },
         { "pause": 0.4 },
         { "speaker": "carter", "line": "Five more minutes." }
