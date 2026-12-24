@@ -48,7 +48,7 @@ From where we see them, chair drawn too, each time in the same place: still, hea
 
 ### Carter
 
-- **Portrait**, five pictures cropped alike: calm, eyes shut, mouth open, worried, shocked. Claude makes the speech.
+- **Portrait**, one still picture with her mouth closed. It never blinks, talks or changes, as Granite wants it.
 - **Hands**, for each thing they do: starting, half way and holding, seen from her eyes, same glove, bracelet on the right wrist, forearm running off the bottom edge.
 - **Legs**, only if we see them: from behind or from her eyes, standing and one step.
 
@@ -446,9 +446,7 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `carter-portrait` | 26 x 26 pixels | Carter’s portrait | `portrait` in `people` |
-| `carter-blink`, `carter-worried`, `carter-shocked` | 26 x 26 pixels | the same portrait with another face | `faces` of `carter` in `people` |
-| `carter-speaking` | 26 x 26 pixels | the same portrait talking, a strip of 4 | `faces`, `talk` |
+| `carter-portrait` | 26 x 26 pixels | Carter’s portrait, supplied by Granite: long blonde hair, black polo neck. A still picture that never changes, so she has no `faces` | `portrait` in `people` |
 | `invitation-picture` | 148 x 110 pixels | the picture on the invitation | `art` of the invitation in `desk` |
 
 ## Walls, floors and ceilings
