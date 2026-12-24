@@ -683,8 +683,8 @@
 <text x="1711.6" y="70.4" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">Port gate</text>
 </g>
 <g>
-<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1529,642.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
-<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1529,642.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1562,675.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
+<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1562,675.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
 <polyline points="1293.6,312.4 1003.2,242 721.6,242" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
@@ -789,6 +789,10 @@
 <g>
 <circle cx="1562" cy="846" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
 <text x="1562" y="854.36" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">0</text>
+</g>
+<g>
+<circle cx="1562" cy="675.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
+<text x="1562" y="683.76" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">½</text>
 </g>
 <g>
 <circle cx="426.8" cy="631.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
