@@ -117,7 +117,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
-| `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
+| `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
+| `hold` | A thing comes up in front of the lens and stays there, such as somebody else's hand or a map. For the hands of the person on the feed, use `reach`. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
@@ -256,6 +257,36 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
 ```
 
 A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once.
+
+### Hands and arms
+
+The person on the feed has arms, so a hand never floats about on its own. An arm hangs from the shoulder and bends at the elbow and the wrist. It is flat pictures on real bones, drawn in the room at its true size, so the lamps light it and things can be in front of it. Give each room where you see them a `left arm` and a `right arm`:
+
+```json
+"right arm": {
+  "shape": "arm", "hand": "right", "size": [0.252, 0.313], "at": [0, 0], "hidden": true,
+  "art": "shared/art/carter-right-open.png", "limb": "shared/art/carter-arm-right.png",
+  "looks": { "grip": { "art": "shared/art/carter-right-grip.png", "frames": 6, "holds": [-0.006, 0.076] } }
+}
+```
+
+`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the bare arm, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
+
+The move `reach` does the rest:
+
+```json
+{ "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip" },
+{ "together": [{ "move": "swing", "thing": "door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 }, { "move": "open", "thing": "door" }] },
+{ "move": "reach", "thing": "right arm", "away": true }
+```
+
+- `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel.
+- `inFront` holds the hand up in front of the eyes instead, as [right, up, ahead] in metres.
+- `away` lets go and brings the hand down, out of sight. `down` lets the arm hang with whatever is in the hand, such as a case. It swings while they walk, and shows when they look down. `turn` bends the wrist.
+- Leave out `seconds` and the hand takes its usual time. `hurry` is twice as fast, for a fright.
+- An arm is as long as a real one, about 0.65 m from the shoulder to the wrist when it is stretched. So stand close enough: a hand that cannot get there stops short.
+- To put something in a hand, set `"on": "right arm"` on it, measured from the spot the hand holds. To pick something up, `carry` it `"by": "right arm"`.
+- Look at what the hand does. Arms come from below, so what you see of them depends on where the person looks.
 
 ### 3D models
 
