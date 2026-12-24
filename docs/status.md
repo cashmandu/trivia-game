@@ -9,6 +9,8 @@ As of 24 December 2026, evening. **Change this page in the same pull request tha
 | "The Last Lot" | `scenarios/gala` | Find the buyer and stop a weapons shipment | **Playable** from start to end, 9 questions. Run `npm start` |
 | "Lot 13", with the tanning bed | [the script](story/mission-1/script.md), later `scenarios/lot-13` | Bring home a tanning bed that turns out to be a time machine | **Being built, not in `main` yet.** This is the newest story, and it becomes the first mission |
 
+The game opens on a start screen with a button for each folder in `scenarios/`, so Lot 13 gets its button by itself when its folder arrives. Reload the page to come back to it.
+
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions stay word for word. It comes into `main` when its last scene, the coatroom, is built and Cashus has seen it. Until then, don't start a second version of it, and don't delete or rewrite `scenarios/gala`.
 
 There was an earlier Lot 13 with a gold makeup compact in a small case instead of the bed. It isn't in this repository and won't come in. What it had and the bed version doesn't is [saved with all its lines](story/mission-1/saved-for-later.md#dropped-from-lot-13).
@@ -37,7 +39,7 @@ Garret's rebuilt coatroom, with twelve separate delegates, is in the gala. Lot 1
 
 - Every mission after the first. The opening of [mission 2](story/mission-2-ice-age.md) is written, the rest is ideas in [the whole game](story/whole-game.md).
 - Typed answers and numbers. They go in `interface/question-types/`.
-- A main menu, unlocking, and going from one mission to the next.
+- Unlocking, and going from one mission to the next. The start screen only lists what is there.
 - Rules that change between missions.
 - A version on the internet. The game runs from a small server on your own computer.
 

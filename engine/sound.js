@@ -10,10 +10,10 @@ export class Sound {
     this.playing = new Map();
   }
 
-  /** Browsers only allow sound after a click, so call this from one. */
-  async unlock() {
+  /** Browsers only allow sound after a click, so call this from one, or give it a context that was made in one. */
+  async unlock(context = new AudioContext()) {
     if (this.context) return;
-    this.context = new AudioContext();
+    this.context = context;
     await Promise.all(
       [...this.files].map(async ([path, data]) => {
         try {

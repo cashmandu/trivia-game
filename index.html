@@ -9,15 +9,13 @@
       html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
       main { height: 100%; display: grid; place-items: center; }
       canvas { grid-area: 1 / 1; image-rendering: pixelated; touch-action: manipulation; }
-      #start { grid-area: 1 / 1; z-index: 1; display: grid; gap: 16px; color: #fff1cc; font: 18px monospace; }
-      #start button { padding: 14px 28px; font: inherit; color: #fff1cc; background: #0b2848; border: 2px solid #48f9dc; cursor: pointer; }
-      #start button:hover, #start button:focus-visible { color: #071128; background: #48f9dc; }
+      #words { grid-area: 1 / 1; z-index: 1; color: #fff1cc; font: 18px monospace; }
     </style>
   </head>
   <body>
     <main>
       <canvas width="480" height="270" aria-label="Game screen"></canvas>
-      <div id="start">Loading</div>
+      <div id="words">Loading</div>
     </main>
     <script type="module" src="engine/main.js"></script>
   </body>

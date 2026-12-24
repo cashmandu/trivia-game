@@ -80,6 +80,7 @@ A scenario is a set of named scenes. A scene plays its `beats` in order and then
 | --- | --- | --- |
 | **Phone** | Rings until it is clicked. The story can wait for `phone.answered`, and hang up | `interface/desk-items/phone.js` |
 | **Letter** | An invitation, a file, a page of a catalogue. Arrives, blinks, opens and closes as often as wanted | `interface/desk-items/letter.js` |
+| **Start screen** | A button for every scenario on the big screen, and the side monitors of the one that is chosen. The words are its `title` and `about` | `interface/start-screen.js` |
 | **Side monitors** | A title and a few lines or a picture. Background only | `interface/draw.js` |
 | **Portrait** | The person on the feed, in its corner | `interface/portrait.js` |
 | **Question, subtitles** | At the bottom, moved aside just enough to clear what is on the desk | `interface/draw.js` |
