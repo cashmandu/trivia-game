@@ -50,7 +50,7 @@ Everything runs on an ordinary laptop, also on battery. These are the limits:
 node workshop/tools/speed.mjs gala
 ```
 
-Run it on `main` and on your branch in turn, twice each, with nothing else running. SPEEDNOTE
+Run it on `main` and on your branch in turn, twice each, with nothing else running. As a yardstick: on 24 December 2026 a picture of the gala took 133 ms in the middle and 193 ms for a slow one, on a cloud computer with four processors. A Mac laptop on power needs about half of that.
 
 What costs the most, and what to do about it: [Keeping it fast](guides/mechanics.md#keeping-it-fast) and [the table in new-mission.md](guides/new-mission.md#speed). The short version: **work hard things out beforehand** and save the result, hide what a scene is done with, and store no picture twice.
 

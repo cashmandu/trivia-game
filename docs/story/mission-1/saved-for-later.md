@@ -29,7 +29,7 @@ After every wrong answer he takes what Carter says for her name, looks it up, pu
 
 **Punchline:** It is Greenlandic for "What's your name?" In our defense, he was only holding a list of them.
 
-It was replaced in `scenarios/gala` too, on 24 December 2026. The scenes are in Git: `git show 1bf944f:scenarios/gala/scenario.json`, under `the guest list`, `armed`, `the dance`, `the dogs` and `the pistol`.
+A newer question replaces it in `scenarios/gala` too, at the end of December 2026. Its scenes stay in Git: `git show 1bf944f:scenarios/gala/scenario.json`, under `the guest list`, `armed`, `the dance`, `the dogs` and `the pistol`.
 
 ## Dropped from Lot 13
 

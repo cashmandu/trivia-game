@@ -2,7 +2,7 @@
 
 This is the first mission from beginning to end, in reading order, in its newest version: the one in which everyone is after a tanning bed. For one page instead of the whole thing, read the [summary](summary.md).
 
-**Is this in the game yet?** Not with the tanning bed. Two earlier versions are playable: "The Last Lot" (`scenarios/gala`), and Lot 13 with a gold makeup compact in a case (`scenarios/lot-13`), which has [its own script](../../../scenarios/lot-13/script.md). Up to the auction this page and that version are nearly the same. The tanning bed is being built. When it arrives in `scenarios/`, the `script.md` in its folder is the one to trust, and this page is only the plan it came from. More: [status.md](../../status.md).
+**Is this in the game yet?** Not with the tanning bed. Two earlier versions are playable: "The Last Lot" (`scenarios/gala`), and Lot 13 with a gold makeup compact in a case (`scenarios/lot-13`, about to be merged), which has a `script.md` of its own. Up to the auction this page and that version are nearly the same. The tanning bed is being built. When it arrives in `scenarios/`, the `script.md` in its folder is the one to trust, and this page is only the plan it came from. More: [status.md](../../status.md).
 
 | Part | How settled it is |
 | --- | --- |
