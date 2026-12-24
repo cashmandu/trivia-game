@@ -91,7 +91,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 
 ## Guests
 
-22 men and 22 women, 0.63 x 1.84 m, all recoloured from one man and one woman, so people who stand near each other look different.
+45 men and 45 women, 0.63 x 1.84 m, all recoloured from one man and one woman, so people who stand near each other look different.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
@@ -99,9 +99,13 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `guest-man-<number>-quarter` | half turned, with a drink | view `quarter` |
 | `guest-woman-<number>-quarter-back` | half turned away, with a drink | view `quarterBack` |
 
+### The names on the four doors
+
+`name-picasso`, `name-van-gogh`, `name-dali` and `name-monet` are the hand-drawn letters on the signs over the doors. They go on the front of a thin box inside the sign's frame.
+
 ### The admirer
 
-The guest who stops Carter in the museum hall is `guest-man-20`. These pictures of him are not here yet. Until they come he shows `guest-man-20`, or `guest-man-20-quarter` while he walks sideways. All of them must be the same size in pixels, so if the bow needs a wider picture, widen the others to match.
+The guest who stops Carter in the museum hall is `guest-man-20`. These pictures of him are not here yet. Until they come he shows `guest-man-20`. He has no steps yet, so he walks up while Carter looks at a sculpture, and stays when she leaves. Once `admirer-cross` is here, let him `slide` from [3.6, 7.2] to [0.5, 5.65] at the start of `the admirer`, and off to [4.6, 3.2] in `dismissed`. All of them must be the same size in pixels, so if the bow needs a wider picture, widen the others to match.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
@@ -109,7 +113,7 @@ The guest who stops Carter in the museum hall is `guest-man-20`. These pictures 
 | `admirer-walk` | walking toward us | look `walk` |
 | `admirer-cross` | walking sideways, nose in the air | look `cross` |
 | `admirer-leave` | seen from behind | look `leave` |
-| `admirer-bow` | a slight bow. Then take the two `topple` moves out of `the admirer` | look `reach` |
+| `admirer-bow` | a slight bow | look `reach` |
 | `admirer-curious` | an inquisitive face | look `raise` |
 | `admirer-scoff` | scoffing | look `palm` |
 

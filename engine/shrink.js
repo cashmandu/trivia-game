@@ -5,19 +5,25 @@
 import { Surface, CLEAR, pack } from './surface.js';
 
 const CRISPNESS = 0.7; // 0 leaves a copy as soft as shrinking makes it
+const STEPS = 3; // widths to choose from, each time a picture seen from the side gets half as wide
 const copies = new WeakMap(); // for each picture, its copies by height
 
-/** The picture at the height it takes up on screen, never larger than it is. */
-export function shrunk(whole, onScreen) {
-  const height = Math.max(1, Math.round(onScreen));
-  if (height >= whole.height) return whole;
+/**
+ * The picture at the height it takes up on screen, never larger than it is.
+ * narrowed: how much of its width is left when it is seen from the side, 0 to 1.
+ */
+export function shrunk(whole, onScreen, narrowed = 1) {
+  const height = Math.min(whole.height, Math.max(1, Math.round(onScreen)));
+  const steps = Math.min(8, Math.max(0, Math.floor(-Math.log2(Math.max(narrowed, 0.01)) * STEPS))); // a few widths do
+  if (height === whole.height && !steps) return whole;
   if (!copies.has(whole)) copies.set(whole, new Map());
   const made = copies.get(whole);
-  if (!made.has(height)) {
-    const width = Math.max(1, Math.round((whole.width * height) / whole.height));
-    made.set(height, sharpened(averaged(whole, width, height)));
+  const key = height * 10 + steps;
+  if (!made.has(key)) {
+    const width = Math.max(1, Math.round((whole.width * height) / whole.height / 2 ** (steps / STEPS)));
+    made.set(key, sharpened(averaged(whole, width, height)));
   }
-  return made.get(height);
+  return made.get(key);
 }
 
 /** Each pixel is the average of what it covers, or clear if most of that is. */

@@ -214,3 +214,25 @@ test('tinted glass lets the room behind it through, darker from outside than fro
   assert.ok(outside < inside && inside < 128, `${outside} from outside, ${inside} from inside`);
   assert.equal(seen([0, 0, 3], 180, '#ffffff'), 255);
 });
+
+test('a thin rod stays an unbroken line, one pixel wide, however far away it is', () => {
+  const rows = (thin, at, part = { tube: [[0, 0, 0, 0.02], [0, 3, 0, 0.02]], round: 4 }) => {
+    const stage = new Stage({ room: { sky: '#000000', things: { rod: { shape: 'model', size: [0.02, 3, 0.02], model: 'rod', at, glow: true } } } });
+    stage.enter('room');
+    const { pixels } = new Renderer(160, 90).draw(stage, new Map([['rod', modelArt({ parts: [{ ...part, thin, color: '#ffffff' }] })]]));
+    return Array.from({ length: 90 }, (_, y) => pixels.slice(y * 160, (y + 1) * 160).filter((pixel) => (pixel & 255) > 200).length);
+  };
+  const lit = (counts) => counts.slice(counts.findIndex(Boolean), counts.findLastIndex(Boolean) + 1);
+  for (const across of [0.03, 0.11, 0.17]) {
+    const line = lit(rows(true, [across, 12]));
+    assert.ok(line.length > 20 && line.every((count) => count === 1), `${across}: ${line}`);
+    assert.deepEqual(lit(rows(true, [across, 12], { block: [0.02, 3, 0.02] })), line);
+  }
+  assert.ok(!lit(rows(false, [0.11, 12])).length, 'without it, it is lost between the pixels');
+  assert.deepEqual(rows(true, [0, 0.5]), rows(false, [0, 0.5]), 'from close by it is drawn as it is');
+});
+
+test('only a tube or a block can be thin', () => {
+  assert.deepEqual(problemsWith({ parts: [{ ball: [1, 1, 1], thin: true }] }), ['part 1 can only be "thin" if it is a tube or a block']);
+  assert.deepEqual(problemsWith({ parts: [{ block: [1, 1, 1], thin: true }] }), []);
+});

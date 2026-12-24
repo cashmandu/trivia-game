@@ -285,6 +285,7 @@ function makeThing(name, def) {
     pose: 'stand',
     idle: def.idle ?? false, // breathes and shifts about while standing still
     glance: 0, // degrees turned aside, to look at someone
+    shown: null, // for people with views, the side of them that shows
     gestures: def.gestures ?? [], // what they do now and then
     gesture: null, // which of those it is doing, and since when
     restUntil: 0, // no other gesture before then

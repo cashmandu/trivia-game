@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { artPaths } from '../engine/assets.js';
-import { artFor } from '../engine/looks.js';
+import { artFor, sideShown } from '../engine/looks.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { Surface, color } from '../engine/surface.js';
@@ -80,4 +80,16 @@ test('someone who faces one way shows the side nearest the eye', () => {
   const talking = { talking: true, looks: { talk: 'talk' } };
   assert.equal(seen([0, 1, -5], both, talking), 'talk');
   assert.equal(seen([-5, 1, 0], both, talking), 'side');
+});
+
+test('someone in sight never flips from one side to one that is not next to it', () => {
+  const person = { views: { quarterBack: 'a.png' }, at: [0, 0, 0], yaw: 0, shown: null };
+  const from = (eye, inSight) => (person.shown = sideShown(person, eye, inSight)).name;
+  assert.equal(from([0, 1, -5], true), 'front');
+  assert.equal(from([-5, 1, 4], true), 'front', 'there is no picture of the side in between');
+  assert.equal(from([-5, 1, 4], false), 'quarterBack', 'out of sight nobody sees it');
+  person.views = { quarter: 'a.png', side: 'b.png', quarterBack: 'c.png' };
+  person.shown = null;
+  const seen = [0, 45, 90, 135].map((degrees) => from([-5 * Math.sin((degrees * Math.PI) / 180), 1, -5 * Math.cos((degrees * Math.PI) / 180)], true));
+  assert.deepEqual(seen, ['front', 'quarter', 'side', 'quarterBack']);
 });

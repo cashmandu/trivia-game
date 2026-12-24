@@ -30,6 +30,7 @@ const GLINT = 150; // how bright a glint on something polished can get, out of 2
 const ALIKE = 0.998; // two spots on a model this close to facing the same way get the same even light
 const MURKY = 2; // metres; under water, things further off than this are lost
 const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
+const THREAD = 1.42; // pixels; a square rod thinner than this can slip between two rows of pixels
 const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] }); // the shape of a box
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
@@ -233,6 +234,14 @@ export class Renderer {
     end(length - INSET, 1, base, top);
   }
 
+  /** How much of a flat side's width is left from where the eye is: 1 seen straight on, near 0 from the side. */
+  narrowed(thing, [a, b], camera, perMetre) {
+    const [left, right] = [a, b].map(([x, y, z]) => toView(this.view, place(thing, [x, y, z], camera)));
+    if (Math.min(left[2], right[2]) <= this.view.near) return 1;
+    const across = Math.hypot(left[0] / left[2] - right[0] / right[2], left[1] / left[2] - right[1] / right[2]) * this.view.focal;
+    return across / (Math.hypot(a[0] - b[0], a[2] - b[2]) * perMetre);
+  }
+
   /** sidePicture(name) gives the picture for one side of a box, if it has one. */
   thing(thing, { picture: art, mirrored }, stage, sidePicture) {
     const [width, height, deep = 0] = thing.size;
@@ -245,7 +254,7 @@ export class Renderer {
     const face = (points, side, shade = 1) => {
       const own = side && sidePicture(side);
       const tall = side === 'top' || side === 'bottom' ? deep : height;
-      const covered = own ? picture(shrunk(own, tall * perMetre)) : paint;
+      const covered = own ? picture(shrunk(own, tall * perMetre, this.narrowed(thing, points, stage.camera, perMetre))) : paint;
       this.shape(
         points.map(([x, y, z, u, v]) => ({ at: place(thing, [x, y, z], stage.camera), u, v })),
         shade === 1 || thing.glow ? covered : darker(covered, shade),
@@ -271,7 +280,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, picture: art }, camera) {
+  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, threads, picture: art }, camera) {
     const { view, surface, depth, slopes } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
@@ -388,6 +397,42 @@ export class Renderer {
           for (let k = 0; k < 3; k++) slopes[index * 3 + k] = sa * facing[a * 3 + k] + sb * facing[b * 3 + k] + sc * facing[c * 3 + k];
         }
       }
+    }
+    if (threads) for (const thread of threads) this.thread(thread, seen, places, base, axes, thing);
+  }
+
+  /**
+   * A cord or rod that is thinner than a pixel from here. Its triangles would
+   * miss most pixels and flicker as the camera moves, so it is drawn as a line
+   * one pixel wide. From close by its triangles do.
+   */
+  thread({ from, to, thick, paint, shine, mirror, glow }, seen, places, base, axes, thing) {
+    const { view, surface, depth, slopes } = this;
+    const [ax, ay, ad, bx, by, bd] = [from, to].flatMap((i) => [seen[i * 3], seen[i * 3 + 1], seen[i * 3 + 2]]);
+    if (!ad || !bd || Math.min(ad, bd) * thick * view.focal > THREAD) return;
+    const middle = (axis) => axes.reduce((sum, way, k) => sum + (way[axis] * thing.size[k] * (places[from * 3 + k] + places[to * 3 + k])) / 2, base[axis]);
+    const toEye = view.eye.map((value, axis) => value - middle(axis));
+    const steep = Math.abs(by - ay) > Math.abs(bx - ax);
+    const [start, end] = steep ? [ay, by] : [ax, bx];
+    const last = Math.min(steep ? surface.height : surface.width, Math.ceil(Math.max(start, end) - 0.5));
+    for (let step = Math.max(0, Math.ceil(Math.min(start, end) - 0.5)); step < last; step++) {
+      const share = (step + 0.5 - start) / (end - start);
+      const other = Math.floor(steep ? ax + (bx - ax) * share : ay + (by - ay) * share);
+      if (other < 0 || other >= (steep ? surface.width : surface.height)) continue;
+      const middleAt = ad + (bd - ad) * share;
+      if (middleAt * thick * view.focal > THREAD) continue;
+      const d = middleAt / (1 - Math.min(0.5, thick * middleAt * 0.6)); // its near side
+      const index = steep ? step * surface.width + other : other * surface.width + step;
+      if (d <= depth[index]) continue;
+      depth[index] = d;
+      surface.pixels[index] = paint;
+      this.glow[index] = thing.glow || glow ? 1 : 0;
+      this.ground[index] = 0;
+      this.owner[index] = this.drawing;
+      this.shine[index] = shine;
+      this.mirror[index] = mirror;
+      this.facing[index] = 0;
+      for (let k = 0; k < 3; k++) slopes[index * 3 + k] = toEye[k];
     }
   }
 

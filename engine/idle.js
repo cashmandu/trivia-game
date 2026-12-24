@@ -5,7 +5,7 @@
 import { CLEAR } from './surface.js';
 import { project } from './camera.js';
 import { scatter } from './lens.js';
-import { viewOf } from './looks.js';
+import { sideShown, viewOf } from './looks.js';
 
 const BREATH = 0.012; // metres the chest and head rise
 const DEEP = 1 / 14; // how many of a seated person's breaths show; rows of heads bobbing at once look restless
@@ -79,8 +79,20 @@ export function alive(small, mirrored, { rise, sway, still, chest }, tall) {
   return { paint, above: up / height, beside: side / width }; // how much more room it needs
 }
 
-/** Once a frame: who glances aside, and whether someone starts or ends a gesture. */
+/** Is any of someone in the picture? People in front of them don't count. */
+function isInSight(thing, view) {
+  const spot = thing.visible && project(view, thing.at);
+  return Boolean(spot) && Math.abs(spot.x - view.centerX) < view.centerX + thing.size[0] * spot.scale;
+}
+
+/** Once a frame: who glances aside, which side of them shows, and whether someone starts or ends a gesture. */
 export function liven(stage) {
+  lookAbout(stage);
+  const view = stage.camera.view(320, 180);
+  for (const thing of stage.things.values()) if (thing.views) thing.shown = sideShown(thing, stage.camera.eye, isInSight(thing, view));
+}
+
+function lookAbout(stage) {
   const { things, camera, time } = stage;
   let busy = 0;
   const willing = [];
@@ -109,7 +121,7 @@ export function liven(stage) {
     const spot = project(view, thing.at);
     const far = spot && 1 / spot.depth;
     if (!spot || spot.x < 0 || spot.x > 320 || far < NEAREST || far > FURTHEST) return [];
-    const seen = viewOf(thing, camera.eye).name;
+    const seen = (thing.shown ?? viewOf(thing, camera.eye)).name;
     const which = thing.gestures.flatMap((gesture, i) => (gesture.view === seen ? [i] : []));
     return which.length ? [{ thing, which }] : [];
   });
