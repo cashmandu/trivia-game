@@ -187,3 +187,30 @@ test('something solid that is held up stands on the bottom of the picture, which
     assert.ok(!rows(0).includes(true), 'and lowered, it is out of sight');
   }
 });
+
+test('a model with a size of its own keeps its parts where they are', () => {
+  const block = { block: [1, 1, 1], at: [1, 0, 0] };
+  const { places } = solidFrom({ size: [4, 2, 2], parts: [block] });
+  const across = places.filter((_, i) => i % 3 === 0);
+  assert.deepEqual([Math.min(...across), Math.max(...across)], [0.125, 0.375]);
+});
+
+test('tinted glass lets the room behind it through, darker from outside than from inside, but never a lamp less', () => {
+  const pane = { skin: [[[-3, 0, 0], [3, 0, 0]], [[-3, 4, 0], [3, 4, 0]]], glass: 0.8, color: '#ffffff' };
+  const seen = (at, yaw, paint) => {
+    const things = {
+      pane: { shape: 'model', size: [6, 4, 0.01], at: [0, 0], model: 'pane' },
+      wall: { shape: 'box', size: [20, 20, 1], at: [0, -5, yaw ? -6 : 6], color: paint, glow: true },
+    };
+    const stage = new Stage({ room: { ambient: '#000000', things } });
+    stage.enter('room');
+    Object.assign(stage.camera, { at, yaw });
+    const renderer = new Renderer(32, 18);
+    renderer.draw(stage, new Map([['pane', modelArt({ size: [6, 4, 0.01], parts: [pane] })]]));
+    return renderer.surface.pixels[9 * 32 + 16] & 255;
+  };
+  const outside = seen([0, 0, -3], 0, '#808080');
+  const inside = seen([0, 0, 3], 180, '#808080');
+  assert.ok(outside < inside && inside < 128, `${outside} from outside, ${inside} from inside`);
+  assert.equal(seen([0, 0, 3], 180, '#ffffff'), 255);
+});

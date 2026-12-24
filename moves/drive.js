@@ -1,0 +1,82 @@
+import { toDegrees, toRadians, turnBetween } from '../engine/camera.js';
+import { facingOf } from '../engine/mounts.js';
+import { between, journey, smooth } from './ease.js';
+import { bendThrough } from './bend.js';
+
+export const VEHICLE_PARTS = ['wheel', 'front wheel', 'steering wheel'];
+
+const SPEED = 7; // metres a second in town
+const BRAKING = 2; // metres a second lost each second, and gained when pulling away
+const LONGEST_RAMP = 0.8; // most of a drive that goes on braking
+const STEERING = 6; // degrees the steering wheel turns for each degree of the front wheels; less than in a real car, so nobody has to let go of it
+const TAKING_HOLD = 0.6; // seconds until the wheel has caught up with the first bend
+const WHEELBASE = 0.6; // the front wheels to the back ones, for a vehicle without wheels of its own, out of its length
+
+export default {
+  name: 'drive',
+  about: 'A vehicle drives to a place in smooth bends, its nose along the road. Its parts that are a "wheel" or "front wheel" roll and steer with it, and a "steering wheel" turns to match.',
+  settings: {
+    thing: { type: 'thing', required: true },
+    via: { type: 'places', default: [], about: 'places to pass through on the way' },
+    to: { type: 'place', required: true },
+    facing: { type: 'number', about: 'degrees it faces in the end, as in "facing"; leave out to end up along the road' },
+    rollingIn: { type: 'flag', about: 'true if it is already driving when this starts, such as at the start of a scene' },
+    rollingOut: { type: 'flag', about: 'true if it drives on at the end, out of sight' },
+    hurry: { type: 'flag', about: 'true for twice the usual pace' },
+    seconds: { type: 'seconds', about: 'leave out for the usual speed in town' },
+  },
+  pace: (stage, settings) => {
+    const { length } = route(stage, settings);
+    const ramps = (settings.rollingIn ? 0 : 1) + (settings.rollingOut ? 0 : 1);
+    const full = (ramps * SPEED ** 2) / BRAKING / 2; // metres it takes to get up to speed and to stop
+    const usual = length >= full ? length / SPEED + (ramps * SPEED) / BRAKING / 2 : ramps * Math.sqrt((2 * length) / BRAKING / ramps); // or it never gets up to speed
+    return usual / (settings.hurry ? 2 : 1);
+  },
+  start(stage, settings) {
+    const { seconds, hurry } = settings;
+    const vehicle = stage.thing(settings.thing);
+    const bend = route(stage, settings);
+    const parts = partsOf(stage, vehicle);
+    const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut ? 0 : 1);
+    const ramp = ends ? Math.min(LONGEST_RAMP / ends, SPEED / BRAKING / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
+    const base = wheelbase(vehicle, parts);
+    const from = parts.map(({ mount, roll }) => ({ roll, yaw: mount.yaw }));
+    const straight = parts.map(({ mount }, i) => (mount.straight ??= from[i].yaw));
+    let { yaw } = vehicle;
+    return (t) => {
+      const along = journey(t, settings.rollingIn ? 0 : ramp, settings.rollingOut ? 0 : ramp) * bend.length;
+      vehicle.at = bend.at(along);
+      yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
+      vehicle.yaw = yaw;
+      const held = settings.rollingIn ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
+      const steer = toDegrees(Math.atan(base * bend.curve(along))); // more than 0 is to the right
+      parts.forEach((part, i) => {
+        if (part.part === 'steering wheel') {
+          part.roll = between(from[i].roll, -steer * STEERING, held);
+          return;
+        }
+        // A wheel on the left turns the other way round, as seen from its own side.
+        const side = Math.sin(toRadians(straight[i])) > 0 ? -1 : 1;
+        part.roll = from[i].roll + side * toDegrees(along / (part.size[1] / 2));
+        if (part.part === 'front wheel') part.mount.yaw = between(from[i].yaw, straight[i] + steer, held);
+      });
+    };
+  },
+};
+
+const partsOf = (stage, vehicle) => [...stage.things.values()].filter(({ part, mount }) => part && mount?.by === vehicle);
+
+/** Metres from the front wheels to the back ones. */
+function wheelbase(vehicle, parts) {
+  const front = parts.find(({ part }) => part === 'front wheel');
+  const back = parts.find(({ part }) => part === 'wheel');
+  if (front && back) return Math.abs(front.mount.at[2] - back.mount.at[2]);
+  return (vehicle.size[2] ?? vehicle.size[0]) * WHEELBASE;
+}
+
+function route(stage, { thing: name, via, to, facing }) {
+  const vehicle = stage.thing(name);
+  const height = vehicle.at[1];
+  const stops = [vehicle.at, ...[...via, to].map((place) => stage.place(place))].map(([x, , z]) => [x, height, z]);
+  return bendThrough(stops, facingOf(vehicle) + 180, facing === undefined ? null : facing + 180);
+}

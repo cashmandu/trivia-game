@@ -83,3 +83,11 @@ test('routes finds every scene', () => {
   const { scenario } = readScenario('gala');
   assert.deepEqual([...routes(scenario).keys()].sort(), Object.keys(scenario.scenes).sort());
 });
+
+test('what a scene sets up at once is there in its very first picture', () => {
+  const files = readScenario('_template');
+  files.scenario.scenes.gate.beats.unshift({ move: 'cover', with: 'dark', seconds: 0 });
+  const game = new Game(files);
+  autoplay(game, [], ({ player }) => player.sceneId === 'gate');
+  assert.equal(game.player.stage.lens.dark, 1);
+});

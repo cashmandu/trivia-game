@@ -34,6 +34,7 @@ const PAINTED = 0.06; // metres; a model lower than this lies in the floor, like
  * how much of a model's width and depth touches the ground.
  */
 export function shadowOf(thing, picture, lamps, foot) {
+  if (thing.mount || thing.covers === false) return null; // what it is on has one, or it needs none
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
   if (thing.shape === 'model' && thing.size[1] < PAINTED) return null;
   // All the lamps push it together, so it never jumps as someone walks.
@@ -47,6 +48,7 @@ export function shadowOf(thing, picture, lamps, foot) {
   }
   const [east, north] = slide.map((value) => (total ? (value / total) * SLIDE : 0));
   const yaw = toRadians(thing.yaw);
+  const covers = thing.covers ?? (thing.shape === 'box' ? [thing.size[0], thing.size[2]] : null);
   return {
     x: thing.at[0] + east,
     z: thing.at[2] + north,
@@ -54,7 +56,7 @@ export function shadowOf(thing, picture, lamps, foot) {
     sin: Math.sin(yaw),
     cos: Math.cos(yaw),
     // A box has half its width and depth; anything flat has a circle.
-    half: thing.shape === 'box' ? [thing.size[0] / 2, thing.size[2] / 2] : null,
+    half: covers && [covers[0] / 2, covers[1] / 2],
     radius: foot ? Math.max(foot[0] * thing.size[0], foot[1] * thing.size[2]) / 2 : (thing.size[0] / 2) * (picture ? solidWidth(picture) : 1),
   };
 }

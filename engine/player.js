@@ -85,11 +85,17 @@ export class Player {
     this.stage.update(seconds);
     if (!this.step(seconds)) return;
 
-    if (this.phase === 'reply') this.goTo(this.destination);
+    if (this.phase === 'reply') this.moveOn(this.destination);
     else if (this.phase === 'black') this.phase = 'ending';
     else if (this.scene.question) this.ask(this.scene.question);
     else if (this.scene.result) this.end(this.scene.result);
-    else this.goTo(this.scene.next);
+    else this.moveOn(this.scene.next);
+  }
+
+  /** Go to a scene, with what it sets up at once already there in its first picture. */
+  moveOn(sceneId) {
+    this.goTo(sceneId);
+    this.step(0);
   }
 
   ask(question) {

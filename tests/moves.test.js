@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
+import { toDegrees, turnBetween } from '../engine/camera.js';
+import { isShown } from '../engine/mounts.js';
 import { Renderer, place } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
@@ -15,6 +17,10 @@ const room = {
     man: { size: [0.6, 1.8], at: [3, 4] },
     case: { size: [0.4, 0.3], at: [3.4, 0.6, 4] },
     vase: { shape: 'box', size: [0.5, 1, 0.5], at: [-3, 1, 3] },
+    van: { shape: 'box', size: [2, 2, 4], at: [0, -8], facing: 'north' },
+    'front wheel': { shape: 'box', size: [0.8, 0.8, 0.2], on: 'van', part: 'front wheel', at: [0.9, 0, -1.4], facing: 'east' },
+    'back wheel': { shape: 'box', size: [0.8, 0.8, 0.2], on: 'van', part: 'wheel', at: [0.9, 0, 1.4], facing: 'east' },
+    'steering wheel': { shape: 'box', size: [0.4, 0.4, 0.1], on: 'van', part: 'steering wheel', at: [0.4, 1, -0.6] },
   },
 };
 const stageWith = () => {
@@ -342,4 +348,73 @@ test('something that ricochets drops as gravity has it, strikes with its edge an
   fly(1);
   assert.ok(Math.abs(saw.tip - 90) < 1e-6, 'flat');
   middleOf(saw).forEach((value, i) => assert.ok(Math.abs(value - [0, 1, -6][i]) < 1e-6));
+});
+
+test('a vehicle drives with its nose along the road, and ends up where and how it is asked to', () => {
+  const stage = stageWith();
+  const van = stage.thing('van');
+  const beat = { move: 'drive', thing: 'van', via: [[1, 4]], to: [6, 20], facing: 180 };
+  const ways = frames(stage, beat, () => ({ at: [...van.at], yaw: van.yaw }));
+  near(van.at, [6, 0, 20]);
+  assert.ok(Math.abs(turnBetween(van.yaw, 180, 1) - van.yaw) < 1e-6);
+  ways.slice(1).forEach(({ at, yaw }, i) => {
+    const [east, north] = [at[0] - ways[i].at[0], at[2] - ways[i].at[2]];
+    if (Math.hypot(east, north) < 0.1) return;
+    const heading = toDegrees(Math.atan2(east, north));
+    assert.ok(Math.abs(turnBetween(0, yaw - 180 - heading, 1)) < 5, `faces ${yaw} on its way to ${heading}`);
+  });
+  const far = ways.map(({ at }) => at[2]);
+  assert.ok(biggestChange(speeds(far)) < 1, 'it starts or stops with a jolt');
+});
+
+test('wheels roll as far as the road goes, and the front ones and the steering wheel turn into the bend', () => {
+  const stage = stageWith();
+  const [front, back, steering] = ['front wheel', 'back wheel', 'steering wheel'].map((name) => stage.thing(name));
+  const drive = { move: 'drive', thing: 'van', to: [0, 10], facing: 180 };
+  frames(stage, drive, () => {});
+  assert.ok(Math.abs(Math.abs(back.roll) - toDegrees(18 / 0.4)) < 1);
+  assert.ok(Math.abs(steering.roll) < 1e-6);
+  const turns = frames(stage, { move: 'drive', thing: 'van', to: [10, 24] }, () => [steering.roll, front.mount.yaw]);
+  const [most] = [...turns].sort(([a], [b]) => a - b);
+  assert.ok(most[0] < -10, 'the top of the steering wheel goes to the right');
+  assert.ok(most[1] > turns[0][1] + 1, 'the front wheels point to the right');
+});
+
+test('something already driving, or driving on, does not slow down for it', () => {
+  const stage = stageWith();
+  const north = frames(stage, { move: 'drive', thing: 'van', to: [0, 20], rollingIn: true, rollingOut: true }, () => stage.thing('van').at[2]);
+  const pace = speeds(north).slice(1, -2);
+  assert.ok(Math.max(...pace) - Math.min(...pace) < 0.1);
+});
+
+test('parts stay where they are on what they are on, and hide with it', () => {
+  const stage = stageWith();
+  const wheel = stage.thing('front wheel');
+  near(wheel.at, [-0.9, 0, -6.6]); // the van faces north, so its left is in the west
+  start(stage, { move: 'slide', thing: 'van', to: [5, 0] })(1);
+  stage.settle();
+  near(wheel.at, [4.1, 0, 1.4]);
+  assert.ok(isShown(wheel));
+  start(stage, { move: 'hide', thing: 'van' })(1);
+  assert.ok(!isShown(wheel));
+});
+
+test('climbing out of something low goes through with the head down, and ends standing up', () => {
+  const stage = stageWith();
+  const { camera } = stage;
+  Object.assign(camera, { at: [0, -0.2, 0], yaw: 90, pitch: -10 });
+  const down = frames(stage, { move: 'duck', to: 'here', look: 'man' }, () => camera.at[1]);
+  assert.ok(Math.min(...down) < -0.2);
+  assert.ok(biggestChange(speeds(down)) < 1);
+  near(camera.at, [0, 0, 0]);
+  near([camera.pitch], [camera.anglesTo(stage.place('man')).pitch]);
+});
+
+test('a vehicle in a hurry takes half the time, and still pulls away and stops gently', () => {
+  const beat = { move: 'drive', thing: 'van', to: [0, 30] };
+  const time = (more) => moves.drive.pace(stageWith(), withDefaults(moves.drive, { ...beat, ...more }));
+  assert.ok(Math.abs(time({ hurry: true }) - time({}) / 2) < 1e-6);
+  const stage = stageWith();
+  const north = frames(stage, { ...beat, hurry: true }, () => stage.thing('van').at[2]);
+  assert.ok(biggestChange(speeds(north)) < 2);
 });

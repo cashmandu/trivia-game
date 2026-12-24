@@ -4,7 +4,9 @@
 import { Camera, toRadians } from './camera.js';
 import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
+import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
+import { facingOf, mount } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { surfaceOver } from './water.js';
 import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
@@ -61,6 +63,8 @@ export class Stage {
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
     this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, def)]));
+    mount(this.things, room.things ?? {});
+    this.settle();
   }
 
   /** Put the camera on a named spot at once, facing where the spot faces. */
@@ -177,7 +181,7 @@ export class Stage {
     return name === 'camera' ? this.camera : this.thing(name);
   }
 
-  /** Bring everything carried along. Called after the moves of each frame. */
+  /** Bring everything carried along, and the parts of things. Called after the moves of each frame. */
   settle() {
     const done = new Set();
     const bring = (load) => {
@@ -193,7 +197,10 @@ export class Stage {
       load.carried = { by, at: [...by.at], yaw: by.yaw };
     };
     for (const thing of this.things.values()) bring(thing);
-    bring(this.camera);
+    for (const thing of this.things.values()) {
+      if (thing.mount) [thing.at, thing.yaw] = [place(thing, [0, 0, 0], this.camera), facingOf(thing)];
+    }
+    bring(this.camera); // it may ride on one of those
   }
 
   /** How high the floor is under a point. */
@@ -261,6 +268,10 @@ function makeThing(name, def) {
     hangs: def.hangs ?? false, // rolls round its top instead of its middle
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids
+    swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
+    mount: null, // what it is a part of, and where on it
+    part: def.part ?? null, // what it does as a part of a vehicle
+    covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
     carried: null, // what it goes along with
     velocity: null, // metres a second, once it has been launched
     shard: null, // which piece of something broken it is, and how that flies

@@ -37,6 +37,19 @@ const mistakes = {
   'a misspelled setting': [({ scenes }) => (scenes.shield.beats[1].turnz = 2), /has no setting "turnz"/],
   'a move on a missing thing': [({ scenes }) => (scenes.shield.beats[1].thing = 'spoon'), /no thing "spoon"/],
   'a speaker nobody introduced': [({ scenes }) => (scenes.shield.beats[0].speaker = 'bob'), /"bob" speaks/],
+  'a wheel on a car that is not there': [
+    (_, rooms) => (Object.values(rooms)[0].things.wheel = { size: [1, 1], at: [0, 0], on: 'cart' }),
+    /"wheel" in room "\w+" is on "cart", which is not in the room/,
+  ],
+  'two things on each other': [
+    (_, rooms) =>
+      Object.assign(Object.values(rooms)[0].things, {
+        hen: { size: [1, 1], at: [0, 0], on: 'egg' },
+        egg: { size: [1, 1], at: [0, 0], on: 'hen' },
+      }),
+    /"hen" in room "\w+" is on something that is on it/,
+  ],
+  'a wall of stones without a size': [(_, rooms) => (rooms.gatehouse.walls[0].stones = { colors: ['#808080'] }), /"stones" that need a "size"/],
   'a thick wall with no front': [(_, rooms) => delete rooms.gatehouse.walls[0].facing, /needs "facing"/],
   'an action written as prose': [({ scenes }) => scenes.shield.beats.push({ action: 'A piano drops.' }), /does not understand/],
   'waiting for a letter that never arrives': [
