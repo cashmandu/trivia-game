@@ -73,6 +73,7 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I LOVE *(that co
 - **D. Slovenia** (correct). Director: "Slovenia."
   - Guest: "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?"
   - Carter: "Ew, what the fuck?"
+  - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
 
 After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
 
