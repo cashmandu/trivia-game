@@ -12,11 +12,14 @@ import { Casting, casterKey } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { turned } from './shards.js';
-import { BOUNCE, SWING, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reaching, stillReaching } from './lighting.js';
+import { BOUNCE, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reaching, stillReaching } from './lighting.js';
 import { alive, lifeOf } from './idle.js';
 import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawWater } from './water.js';
+import { drawGlass } from './glass.js';
+import { masonry, stoneAt } from './masonry.js';
+import { isShown, ontoCarrier, rollOf } from './mounts.js';
 import { HIGHEST, isOver, rimOf, shadowAt, shadowOf } from './shading.js';
 
 const BLOCK = 20; // pixels; lamps are chosen for one block of the picture at a time
@@ -65,6 +68,7 @@ export class Renderer {
     this.shine.fill(0);
     this.mirror.fill(0);
     this.drawing = 0;
+    this.panes = []; // glass, for when the rest is done
     this.normals = [null]; // which way each flat shape faces; 0 is for models, whose pixels each face their own way
     const lamps = lampsIn(stage);
 
@@ -75,7 +79,7 @@ export class Renderer {
     for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall), (at) => lightAt(at, room.ambient, lamps, [0, 1, 0]));
     const everything = [...stage.things.values()];
     const ids = new Map(everything.map((thing, i) => [thing, i + 1])); // hiding one thing leaves the others theirs
-    const visible = everything.filter((thing) => thing.visible);
+    const visible = everything.filter(isShown);
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
     const inSight = inRoom.filter((thing) => !this.isOutOfSight(thing));
@@ -103,6 +107,7 @@ export class Renderer {
     for (const thing of inSight) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.light(room, lamps, shadows, rims);
     drawWater(this, stage, lamps);
+    drawGlass(this, this.panes, stage, lamps);
     this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
@@ -153,7 +158,7 @@ export class Renderer {
     surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
   }
 
-  flat({ area: [x1, z1, x2, z2], color: base, tiles, speckle, grain, repeat, glow, shine }, height, image, ground = false) {
+  flat({ area: [x1, z1, x2, z2], color: base, tiles, speckle, grain, stones, repeat, glow, shine }, height, image, ground = false) {
     const corners = [[x1, z1], [x2, z1], [x2, z2], [x1, z2]];
     if (image) {
       // Seen from above with north up, starting in the north-west corner.
@@ -161,13 +166,16 @@ export class Renderer {
       const paint = covering(image, { covers: [x2 - x1, z2 - z1], repeat, away: Math.abs(eye[1] - height), focal });
       return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground, false, shine);
     }
-    const paint = speckle ? scattered(speckled({ colors: speckle, grain }), this.view.focal) : tiles ? tiled(base, tiles) : solid(base);
+    const { view } = this;
+    const paint = stones
+      ? paved(masonry(stones), view, Math.abs(view.eye[1] - height))
+      : speckle ? scattered(speckled({ colors: speckle, grain }), view.focal) : tiles ? tiled(base, tiles) : solid(base);
     this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground, false, shine);
   }
 
   /** A wall and the inside of its doorways. lightOn(place) tells how lit the floor is there. */
   wall(wall, image, lightOn) {
-    const { from, to, height, base = 0, color: main, trim, doorways = [], repeat, glow, thick = 0 } = wall;
+    const { from, to, height, base = 0, color: main, trim, stones, doorways = [], repeat, glow, thick = 0 } = wall;
     const { focal, eye } = this.view;
     const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
     const [east, north] = [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
@@ -176,6 +184,7 @@ export class Renderer {
     const beside = side[0] * east + side[1] * north; // and along it
     const top = base + height;
     const paintFrom = (away) => {
+      if (!image && stones) return walled(masonry(stones), focal, Math.abs(away));
       if (!image) return trim ? skirted(main, trim, base) : solid(main);
       // Rows of copies sit on the floor, so a skirting board lands at the bottom.
       const start = repeat ? Math.ceil(height / repeat[1] - 0.001) * repeat[1] - height : 0;
@@ -262,7 +271,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, speckles, picture: art }, camera) {
+  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, picture: art }, camera) {
     const { view, surface, depth, slopes } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
@@ -304,12 +313,17 @@ export class Renderer {
 
     const tall = height * (view.focal / Math.max(middle[2], view.near));
     // Pieces tumble about at every distance, so they share a few sizes of their picture.
-    const grains = speckles?.map((speckle) => coarseness(speckle, Math.max(middle[2], 0.4) / view.focal));
+    const across = Math.max(middle[2], 0.4) / view.focal; // metres in a pixel
+    const grains = speckles?.map((speckle) => (speckle.joint === undefined ? coarseness(speckle, across) : across));
     const small = art && shrunk(art, thing.shard ? 2 ** Math.round(Math.log2(tall)) : tall);
     for (let face = 0; face < paints.length; face++) {
       const a = corners[face * 3];
       const b = corners[face * 3 + 1];
       const c = corners[face * 3 + 2];
+      if (hasGlass && glasses[face]) {
+        this.panes.push(paneOf([a, b, c], places, facing, base, axes, thing.size, glasses[face], paints[face]));
+        continue;
+      }
       const ad = seen[a * 3 + 2];
       const bd = seen[b * 3 + 2];
       const cd = seen[c * 3 + 2];
@@ -354,7 +368,13 @@ export class Renderer {
             const px = (sa * places[a * 3] + sb * places[b * 3] + sc * places[c * 3]) * width;
             const py = (sa * places[a * 3 + 1] + sb * places[b * 3 + 1] + sc * places[c * 3 + 1]) * height;
             const pz = (sa * places[a * 3 + 2] + sb * places[b * 3 + 2] + sc * places[c * 3 + 2]) * deep;
-            paint = speckleAt(speckles[which], px, py, pz, grains[which]);
+            if (speckles[which].joint === undefined) paint = speckleAt(speckles[which], px, py, pz, grains[which]);
+            else {
+              // Stones lie in rows on whichever side this is.
+              const [nx, ny, nz] = [Math.abs(normals[a * 3]), Math.abs(normals[a * 3 + 1]), Math.abs(normals[a * 3 + 2])];
+              const flat = ny > nx && ny > nz;
+              paint = stoneAt(speckles[which], nx > nz && !flat ? pz : px, flat ? pz : py, grains[which]);
+            }
             if (paint === CLEAR) continue;
           }
           depth[index] = d;
@@ -821,7 +841,7 @@ function casterFor(thing, id, art, stage) {
     get corners() {
       const last = worldly.get(thing);
       if (last?.key === key) return last.corners;
-      const { places, corners: order } = solid;
+      const { places, blocking: order } = solid;
       // As in model(), four points tell where all the others are.
       const base = place(thing, [0, 0, 0], stage.camera);
       const [x, y, z] = [[width, 0, 0], [0, height, 0], [0, 0, deep]].map((side) => place(thing, side, stage.camera).map((value, k) => value - base[k]));
@@ -848,10 +868,41 @@ export function place(thing, [x, y, z], camera) {
     const point = place(whole, [x, y, z], camera).map((value, i) => value - middle[i]);
     return turned(point, shard.axis, shard.angle).map((value, i) => value + thing.at[i]);
   }
+  if (thing.mount) {
+    // A part. Work it out where it would be on its own, and then on what it is on.
+    const { by, at } = thing.mount;
+    if (thing.shape !== 'card') return place(by, ontoCarrier(thing, turnedInPlace(thing, [x, y, z])), camera);
+    // A flat picture still faces the viewer. What it is held by is the point it rolls round.
+    const held = [0, thing.hangs ? thing.size[1] : thing.size[1] / 2, 0];
+    const alone = { ...thing, mount: null, at: [0, 0, 0], roll: rollOf(thing) };
+    const off = place(alone, held, camera);
+    alone.at = place(by, at.map((value, i) => value + held[i]), camera).map((value, i) => value - off[i]);
+    return place(alone, [x, y, z], camera);
+  }
+  [x, y, z] = turnedInPlace(thing, [x, y, z]);
+  // Cards turn to face the viewer, so flat art never looks squashed. They stay
+  // upright until the viewer looks steeply up, then lean over to meet the look.
+  const card = thing.shape === 'card';
+  if (card && camera.pitch > UPRIGHT) {
+    const lean = toRadians(camera.pitch - UPRIGHT);
+    const middle = thing.size[1] / 2;
+    const dy = y - middle;
+    [y, z] = [middle + dy * Math.cos(lean), z - dy * Math.sin(lean)];
+  }
+  const yaw = toRadians(card ? camera.yaw : thing.yaw);
+  return [
+    thing.at[0] + x * Math.cos(yaw) + z * Math.sin(yaw),
+    thing.at[1] + y,
+    thing.at[2] - x * Math.sin(yaw) + z * Math.cos(yaw),
+  ];
+}
+
+/** Where opening, rolling and tipping take a point on a thing, before the thing itself is put in its place. */
+function turnedInPlace(thing, [x, y, z]) {
   const [width, height] = thing.size;
   if (thing.open) {
     // Swing round the left edge, away from whoever is in front.
-    const angle = toRadians(thing.open * SWING);
+    const angle = toRadians(thing.open * thing.swing);
     const reach = x + width / 2;
     x = -width / 2 + reach * Math.cos(angle) - z * Math.sin(angle);
     z = reach * Math.sin(angle) + z * Math.cos(angle);
@@ -867,20 +918,17 @@ export function place(thing, [x, y, z], camera) {
     const angle = toRadians(thing.tip);
     [y, z] = [y * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - y * Math.sin(angle)];
   }
-  // Cards turn to face the viewer, so flat art never looks squashed. They stay
-  // upright until the viewer looks steeply up, then lean over to meet the look.
-  const card = thing.shape === 'card';
-  if (card && camera.pitch > UPRIGHT) {
-    const lean = toRadians(camera.pitch - UPRIGHT);
-    const dy = y - height / 2;
-    [y, z] = [height / 2 + dy * Math.cos(lean), z - dy * Math.sin(lean)];
-  }
-  const yaw = toRadians(card ? camera.yaw : thing.yaw);
-  return [
-    thing.at[0] + x * Math.cos(yaw) + z * Math.sin(yaw),
-    thing.at[1] + y,
-    thing.at[2] - x * Math.sin(yaw) + z * Math.cos(yaw),
-  ];
+  return [x, y, z];
+}
+
+/** A pane of glass in the room: a triangle of a model, and which way it faces at each corner. */
+function paneOf(corners, places, facing, base, axes, size, tint, paint) {
+  const points = corners.map((i) => base.map((value, k) => value + axes.reduce((sum, axis, side) => sum + axis[k] * size[side] * places[i * 3 + side], 0)));
+  const normals = corners.map((i) => {
+    const long = Math.hypot(facing[i * 3], facing[i * 3 + 1], facing[i * 3 + 2]) || 1;
+    return [facing[i * 3] / long, facing[i * 3 + 1] / long, facing[i * 3 + 2] / long];
+  });
+  return { points, normals, tint, paint };
 }
 
 function clipNear(points, near) {
@@ -903,6 +951,20 @@ const solid = (paint) => {
 
 /** A floor of small cells of a few colours. */
 const scattered = (speckle, focal) => (u, v, forward) => speckleAt(speckle, u, 0, v, coarseness(speckle, forward / focal));
+
+/** Paving seen from above. A pixel covers more of it the further off it is, most of all straight ahead. */
+const paved = (stones, { focal, sinYaw, cosYaw }, away) => (u, v, forward) => {
+  const pixel = forward / focal;
+  const slant = Math.max(1, forward / Math.max(away, 0.01));
+  const [east, north] = [Math.abs(sinYaw), Math.abs(cosYaw)];
+  return stoneAt(stones, u, v, pixel * (north + slant * east), pixel * (east + slant * north));
+};
+
+/** The same for a wall, which is only ever seen at a slant sideways. */
+const walled = (stones, focal, away) => (along, y, forward) => {
+  const pixel = forward / focal;
+  return stoneAt(stones, along, y, pixel * Math.max(1, forward / Math.max(away, 0.01)), pixel);
+};
 
 const tiled = (base, { color: other, size }) => {
   const [first, second] = [color(base), color(other)];

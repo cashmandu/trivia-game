@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
+import { masonry, stoneAt } from '../engine/masonry.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { color } from '../engine/surface.js';
@@ -38,4 +39,14 @@ test('someone in the doorway of a thick wall sees its inside, and out both ways'
   assert.equal(openings(thick, [0, 5.5], 180), FEED.width);
   assert.ok(openings(thick, [0, 5.5], 90) < FEED.width / 3);
   assert.equal(openings({}, [0, 5], 90), FEED.width);
+});
+
+test('stones have joints between them close by, and melt into one tone far away', () => {
+  const wall = masonry({ size: [0.6, 0.3], joint: 0.03, colors: ['#c0a060'], gap: '#000000', rough: 0 });
+  const brightness = (pixel) => Array.from({ length: 400 }, (_, i) => stoneAt(wall, i * 0.013, 0.15 + (i % 7) * 0.3, pixel) & 255);
+  const close = brightness(0.005);
+  assert.ok(Math.min(...close) < 10 && Math.max(...close) > 150);
+  const far = brightness(2);
+  assert.ok(Math.max(...far) - Math.min(...far) < 60);
+  assert.equal(stoneAt(wall, 1, 1, 0.01), stoneAt(wall, 1, 1, 0.01));
 });

@@ -58,8 +58,8 @@ test('a shadow falls on what is below, not on what is above', () => {
   assert.equal(across(shadow(stage), 1.5), 0);
 });
 
-test('panels and glowing things have no shadow', () => {
-  for (const extra of [{ shape: 'panel' }, { glow: true }]) {
+test('panels, glowing things and things that cover nothing have no shadow', () => {
+  for (const extra of [{ shape: 'panel' }, { glow: true }, { covers: false }]) {
     const { stage } = setUp(({ things }) => Object.assign(things.man, extra));
     assert.equal(shadow(stage), null);
   }

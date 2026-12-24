@@ -96,6 +96,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
+| `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. Without `seconds` it goes 7 metres a second. See [Things with parts](#things-with-parts) |
+| `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
@@ -128,6 +130,7 @@ Each room can have:
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. A `speckle` of a few colours, with a `grain` in metres, makes grass or gravel. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
+- A floor or wall can have **`stones`** instead, for paving or a wall of cut stones. See [Walls and streets of stone](#walls-and-streets-of-stone).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. The letters stand 4 cm in front of `at`.
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`spots`**: named places to stand. `look` sets which way to face.
@@ -151,6 +154,9 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `floats` | Pieces of it float when they end up in water |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
+| `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
+| `part`, `upright`, `covers` | For things with parts. See the same place |
+| `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
 | `glow` | Ignores the room's light. For lamps, screens and windows |
 | `light` | Makes it a lamp. See [Light and shadow](#light-and-shadow) |
 
@@ -217,7 +223,7 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 
 **From a picture.** Leave out `model` and give it `art`: the cut-out picture is puffed up to the depth in `size`. It keeps the picture exactly and suits anything mostly seen from the front.
 
-**From a model file**, a list of `parts` in metres. The whole is stretched to fit `size`, so keep the same proportions. The front faces south, towards smaller norths.
+**From a model file**, a list of `parts` in metres. The whole is stretched to fit `size`, so keep the same proportions. To keep every part exactly where it is instead, give the file a `size` too, `[width, height, depth]` of a box around the middle: for a car door that must fit its car. The front faces south, towards smaller norths.
 
 ```json
 { "parts": [
@@ -238,6 +244,36 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. `mirrored` adds the same part on the other side, west for east, for wheels, arms and wings. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
 
 For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
+
+A part with `glass`, 0 clear to 1 black, is a pane you can see through. Tinted windows look dark from outside, with the street showing in them, and lighter to someone who sits behind them. Lamps shine through any tint. `stones` cuts a part out of stones, as below.
+
+### Things with parts
+
+A car is a body, wheels, a door and a steering wheel. Each part is a thing of its own, so any move can turn it, but it stays with the body and hides with it:
+
+```json
+"van": { "shape": "model", "size": [2, 2, 4.8], "at": [3, -5], "facing": "west", "covers": [1.6, 4.4], "model": "models/van-body.json" },
+"van door": { "shape": "model", "size": [1.2, 1.9, 0.4], "on": "van", "at": [0.9, 0, -0.6], "facing": "east", "swing": -68, "model": "models/van-door.json" },
+"front left wheel": { "shape": "model", "size": [0.7, 0.7, 0.2], "on": "van", "part": "front wheel", "at": [0.8, 0, -1.5], "facing": "east", "model": "models/van-wheel.json" }
+```
+
+- `at` and `facing` of a part are measured from the middle of what it is `on`, as if that faced south. So a car's nose is at smaller norths, and east is the driver's left.
+- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"` or `"steering wheel"`.
+- `covers`, `[width, depth]`, is the ground that the whole keeps in shadow. Any wide model needs it, because without it the shadow is a circle as wide as the model. `false` is for no shadow, such as for the front of a building with a doorway in it.
+- A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
+- A lamp can be a part too. Headlights are a lamp `on` the car, with an `aim` at a hidden thing `on` the car in front of it.
+- To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
+
+The gala's black SUV has all of these.
+
+### Walls and streets of stone
+
+```json
+{ "from": [14, 0], "to": [27, 0], "height": 9.3, "color": "#c0a06a",
+  "stones": { "size": [0.62, 0.31], "colors": ["#c0a06a", "#ab8d5a", "#d0b27c"], "gap": "#58452a", "rough": 0.35 } }
+```
+
+`size` is one stone, `[width, height]` in metres, and `colors` are the tones they come in. `joint` is the gap between two, in metres, and `gap` its colour. `rough` is 0 for smooth to 1 for hewn, and `uneven`, 0 to 1, is how much the widths differ. For a house, put a stone wall behind a model of its windows, doors and ledges, as in the gala's street.
 
 ### Water and fish
 

@@ -2,6 +2,7 @@
 // smoothly, spots have a soft edge, and walls and shut doors stop it.
 
 import { color } from './surface.js';
+import { isShown } from './mounts.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
 export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
@@ -15,14 +16,14 @@ const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in f
 export function lampsIn(stage) {
   const { room, things, flashes } = stage;
   const fromThings = [...things.values()]
-    .filter((thing) => thing.light && thing.visible && thing.held === null)
+    .filter((thing) => thing.light && isShown(thing) && thing.held === null)
     .map((thing) => ({
       color: thing.color,
       ...thing.light,
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
     }));
   const blocking = (room.walls ?? []).filter((wall) => !wall.glow).flatMap(solidParts);
-  for (const thing of things.values()) if (thing.shape === 'panel' && thing.visible && !thing.glow) blocking.push(panelPart(thing));
+  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
   return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking));
 }
 
@@ -199,9 +200,9 @@ function solidParts({ from, to, height, base = 0, doorways = [] }) {
 }
 
 /** A door, curtain or screen. A door blocks light from wherever it has swung to. */
-function panelPart({ at: [x, y, z], size: [width, height], yaw, open }) {
+function panelPart({ at: [x, y, z], size: [width, height], yaw, open, swing }) {
   const shut = (yaw * Math.PI) / 180;
-  const angle = shut - (open * SWING * Math.PI) / 180;
+  const angle = shut - (open * swing * Math.PI) / 180;
   return {
     x: x - (Math.cos(shut) * width) / 2, // the hinge, on its left
     z: z + (Math.sin(shut) * width) / 2,

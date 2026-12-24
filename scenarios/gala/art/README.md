@@ -161,7 +161,9 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `carter-hands-press` | 212 x 162 pixels | under the press plate | look `reach` |
 | `carter-hands-drop` | 128 x 106 pixels | letting go of the keys | a thing that is brought up with `hold` |
 | `carter-hands-wheel` | 320 x 180 pixels | driving, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-wheel-left`, `carter-hand-wheel-right` | 0.28 x 0.56 | one hand each, with its forearm, cut from `carter-hands-wheel` and `carter-hands-grip`; the grip is in the middle of the picture | a card `on` a steering wheel |
 | `carter-hands-ignition` | 320 x 180 pixels | turning the key, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-ignition` | 320 x 180 pixels | only the hand, the key and the lock, cut from `carter-hands-ignition` | a thing that is brought up with `hold` |
 | `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
 | `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |
 
@@ -293,6 +295,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `mirror-back-seat` | 320 x 180 pixels | the empty back seat, fits the mirror in `car-inside` | a thing that is brought up with `hold`, listed before the one with `car-inside` |
 | `mirror-curator` | 320 x 180 pixels | the Curator in that mirror, cut from `curator` | the same |
 | `mirror-curator-talk` | 320 x 180 pixels | talking, cut from `curator-talk` | look `reach` |
+| `rear-mirror-back-seat`, `rear-mirror-curator`, `rear-mirror-curator-talk` | 0.22 x 0.07 | only the glass, cut from the three above | a card `on` a car, just in front of its mirror |
 | `blast-1` | 320 x 180 pixels | explosion through the windshield, fills the feed | a thing that is brought up with `hold` |
 | `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
 | `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |

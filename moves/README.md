@@ -10,19 +10,22 @@ The rules for all movement, in every scenario. The moves in this folder follow t
 4. **A head turns as one movement.** A small turn takes half a second, a quarter turn 1.3 and a half turn 2.2. It never goes faster than 160 degrees a second.
 5. **People look where they walk.** They never look more than 45 degrees to the side while walking. The rest of a big turn happens standing still, before setting off or after stopping.
 6. **Corners are round.** Put the places on the way in `via` and use one `walk` or `slide`. Two in a row stop in between.
-7. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
-8. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `launch`, `ricochet`, `charge`, `topple`, `shut`, `tumble` and `keel` for these, never a quick `slide` or `look`.
-9. **The camera has no head bob, shake or zoom.**
+7. **Cars bend, too.** Use one `drive` with `via`, never a `slide`. If the steering wheel turns more than an eighth of a turn, the bend is too sharp: start it earlier.
+8. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
+9. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `launch`, `ricochet`, `charge`, `topple`, `shut`, `tumble` and `keel` for these, never a quick `slide` or `look`.
+10. **The camera has no head bob, shake or zoom.**
 
 ## The numbers
 
-They are all in `pace.js`, so changing one changes the whole game.
+They are in `pace.js`, and for cars in `drive.js` and `duck.js`, so changing one changes the whole game.
 
 | | Usual | Hurry |
 | --- | --- | --- |
 | Walking | 2.4 metres a second, plus 0.6 seconds to get going and stop | Twice as fast |
 | Turning | 0.35 seconds, plus 1 second for every 100 degrees | Twice as fast |
 | Fastest turn at any moment | 160 degrees a second | 320 |
+| Driving | 7 metres a second, 3.5 seconds to get going or stop | Twice as fast |
+| Climbing out of a car | 1.7 seconds, after turning to the door | Twice as fast |
 | Biggest change in turning from one frame to the next | 60 degrees a second | 240 |
 
 | Walk | Seconds | Turn | Seconds |

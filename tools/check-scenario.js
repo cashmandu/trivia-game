@@ -14,10 +14,12 @@ import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { lettersMissing } from '../engine/lettering.js';
 import { LOOKS, VIEWS, lookOf } from '../engine/looks.js';
+import { problemsWithStones } from '../engine/masonry.js';
 import { problemsWith } from '../engine/solids.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
+import { VEHICLE_PARTS } from '../moves/drive.js';
 import { moves } from '../moves/index.js';
 import { sounds } from '../shared/sounds/index.js';
 import { watchMovement } from './check-movement.js';
@@ -78,6 +80,11 @@ function checkBasics(scenario, rooms, errors) {
       if (!(thick > 0)) errors.push(`a wall in room "${roomName}" needs "thick" to be more than 0 metres`);
       if (!facing) errors.push(`a thick wall in room "${roomName}" needs "facing", the way its front looks`);
     }
+    for (const { stones, art } of [...(room.floors ?? []), ...(room.walls ?? [])]) {
+      if (stones === undefined) continue;
+      problemsWithStones(stones).forEach((text) => errors.push(`a floor or wall in room "${roomName}" ${text}`));
+      if (art) errors.push(`a floor or wall in room "${roomName}" has both "stones" and "art"; use one of them`);
+    }
     for (const { text, font } of room.signs ?? []) {
       const missing = (font === 'ornate' ? lettersMissing : missingLetters)(text ?? '');
       if (![undefined, 'ornate'].includes(font)) errors.push(`the sign "${text}" in room "${roomName}" has unknown font "${font}"; use "ornate" or leave it out`);
@@ -110,6 +117,12 @@ function checkBasics(scenario, rooms, errors) {
         if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
         if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
       }
+      if (thing.on !== undefined && !room.things[thing.on]) errors.push(`${where} is on "${thing.on}", which is not in the room`);
+      if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);
+      if (thing.part !== undefined && !VEHICLE_PARTS.includes(thing.part)) errors.push(`${where} has unknown part "${thing.part}"; use ${VEHICLE_PARTS.join(', ')}`);
+      for (const key of ['part', 'upright']) if (thing[key] !== undefined && !thing.on) errors.push(`${where} has "${key}", so it needs to be "on" something`);
+      if (thing.swing !== undefined && typeof thing.swing !== 'number') errors.push(`${where} needs "swing" in degrees`);
+      if (thing.covers && !(thing.covers.length === 2 && thing.covers.every((metres) => metres > 0))) errors.push(`${where} needs "covers" to be [width, depth] in metres, or false for no shadow`);
       if (thing.model && !['model', 'panel'].includes(thing.shape)) errors.push(`${where} has a "model", so it needs "shape": "model", or "panel" for a door`);
       if (thing.shape === 'model' && !thing.model && !thing.art) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
       if (thing.views) {
@@ -135,6 +148,16 @@ function checkBasics(scenario, rooms, errors) {
       if (room.spots?.[thingName]) errors.push(`${where} has the same name as a spot`);
     }
   }
+}
+
+/** Does following what a thing is on, and what that is on, lead back to it? */
+function isOnItself(things, name) {
+  const seen = new Set();
+  for (let next = name; next !== undefined && things[next]; next = things[next].on) {
+    if (seen.has(next)) return true;
+    seen.add(next);
+  }
+  return false;
 }
 
 function checkScenes(scenario, rooms, errors, todo) {
