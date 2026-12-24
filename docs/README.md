@@ -1,6 +1,6 @@
 # Start here
 
-Everything about this game, for a person or a Claude who has never seen it. Read this page first. It takes five minutes, and at the end you will have built something.
+Everything about this game, for a person or a Claude who has never seen it. Read this page first. It takes five minutes, and at the end you will have built something. **Then read [the shared standard](standard.md)**, one page with what everything we add has in common: how it moves, how fast it runs, and what to check.
 
 ## What this is
 
@@ -29,6 +29,7 @@ It is made by three people, Cashus, Garret and Granite, each with a Claude of th
 
 | You want to | Read |
 | --- | --- |
+| Change anything at all | [The shared standard](standard.md) |
 | Know the first mission | [Summary](story/mission-1/summary.md), one page. [Whole script](story/mission-1/script.md) |
 | Know where the story goes | [The whole game](story/whole-game.md), [mission 2](story/mission-2-ice-age.md) |
 | Know what is built and what isn't | [Status](status.md) |
@@ -54,6 +55,7 @@ It is made by three people, Cashus, Garret and Granite, each with a Claude of th
 | `shared/` | Sounds, models and art for more than one mission, Carter's arms too |
 | `tools/` | Checker, previewer, local server |
 | `tests/` | Run with `npm test` |
+| `scenario-ideas/` | A page where the three collect ideas for the gala, each under their own name. Not everything there is built or agreed |
 | `docs/` | These pages |
 | `workshop/` | Not part of the running game: tools for filming and pictures, original pictures, old scripts |
 
@@ -113,7 +115,7 @@ node workshop/tools/timeline.mjs my-test shield
 
 **5. Break it on purpose.** Change `"onto": "camera"` to `"onto": "nowhere"` and check again. The checker tells you what is wrong in plain words. That is how you work here: change, check, look.
 
-**6. Clean up.** Delete `scenarios/my-test`. It was never committed.
+**6. Clean up.** Delete `scenarios/my-test`, `gate.png` and `shield.png`. They were never committed.
 
 ## Commands
 
@@ -121,13 +123,13 @@ node workshop/tools/timeline.mjs my-test shield
 | --- | --- | --- |
 | `npm start` | Runs the game at `localhost:8080`, with the previewer at `/tools/preview.html` | |
 | `npm run check -- <name>` | Finds mistakes in one scenario and plays all its routes | Seconds for a small one, several minutes for a whole mission, over 20 on a slow cloud computer |
-| `node workshop/tools/quick-check.mjs <name>` | The same check in about a minute, for while you work | 1 to 2 minutes for a whole mission |
+| `node workshop/tools/quick-check.mjs <name>` | The same check, much faster. Without a name: all scenarios | 1 to 2 minutes for a whole mission |
 | `npm test` | Tests everything, all scenarios too | As long as checking all of them |
 | `node --test --test-skip-pattern="has no errors" tests/*.test.js` | All tests but the ones that play every route | About a minute |
 | `node workshop/tools/film.mjs <name> "<scene>" <file>` | Films a scene as a sheet (`.png`) or a video (`.mp4`) | Seconds |
 | `node workshop/tools/timeline.mjs <name> "<scene>"` | What happens when, second by second | Seconds |
 
-Run `npm run check` and `npm test` once in full before a pull request, and start early, because they are slow.
+On a cloud computer use the fast ones, `quick-check.mjs` without a name and the tests without the routes. Together they check the same.
 
 ## If you are stuck
 

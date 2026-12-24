@@ -45,6 +45,7 @@ Write `stage.json`: floors, walls, lamps, spots and things. Leave out `art` and 
 
 - Give people the same name as in `people`. Then the box shows who is talking.
 - Name spots after what happens there: `"at the button"`.
+- **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how `lot-13` uses the gala's people and rooms.
 - Every room needs a lamp, or it is black.
 
 ## 4. The scenes
@@ -60,6 +61,16 @@ Look at it as you go. Run `npm start` and open `http://localhost:8080/tools/prev
 ```
 node workshop/tools/film.mjs ice-age "the gate" gate.png
 ```
+
+Things that aren't obvious at first:
+
+- **A thing as a target means its middle.** For somebody's face, look at a place: `[x, 1.5, z]`.
+- **The names of poses are slots.** Put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt`.
+- **Films leave out the names on the boxes.** Add `--names` to see them.
+- **A film ends when the question appears.** Add `--waiting 5` to see what happens during the first five seconds of thinking.
+- **Lettering on walls is drawn last**, over steam and smoke. Keep it away from them.
+- **A `loft` in a model is closed at both ends.** For something hollow, such as a bell, use two `skin`s, the inner one with its points the other way round.
+- **Not in the script?** The report after winning and the words on the side monitors often aren't. Suggest some, and tell your person.
 
 **The mission is now playable.** Show it to your person before you go on. Everything about the story is cheap to change now and expensive later.
 
@@ -109,9 +120,9 @@ Work through all of it. Fix, and test again from the top of the part you changed
 
 ### Errors
 
-- [ ] `npm run check -- <name>` says "every route plays" with nothing to fix
-- [ ] `npm test` passes
-- [ ] Played once in the browser, all the way, with the browser's console open and no red lines in it
+- [ ] `node workshop/tools/quick-check.mjs <name>` says "every route plays" with nothing to fix
+- [ ] The tests pass
+- [ ] Played once in the browser, all the way, with the browser's console open and no red lines in it. No browser? Say so in the pull request, and somebody else does it
 - [ ] Every wrong answer chosen once. Every timer run out once
 - [ ] After each disaster, both ways back work: from the last words, and from the beginning
 - [ ] Letters opened and closed during a question. The phone picked up late
@@ -128,7 +139,7 @@ Work through all of it. Fix, and test again from the top of the part you changed
 
 Three pictures are drawn at once, so one may take 166 ms on the player's computer. A cloud computer is slower than a laptop, so **compare with `main` on the same computer** instead of looking at the number alone.
 
-- [ ] `node workshop/tools/speed.mjs <name>`: no scene is much slower than the gala's
+- [ ] `node workshop/tools/speed.mjs <name>`: no scene is much slower than the gala's slow ones, measured on the same computer
 - [ ] Files: at most 3 MB for people, and the whole scenario around 12 MB
 - [ ] It starts within a few seconds
 

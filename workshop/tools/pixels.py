@@ -6,6 +6,7 @@
               --colours 28          how many colours all of them share
               --colours-from <art> [art ...]    use the colours of pictures the person already has
               --middle head         put the head in the middle, for walks; otherwise it is the feet
+              --like <art>          the standing picture the person already has: the same height of canvas, feet on the same line
   python3 pixels.py strip   <out> <picture> [picture ...]            pictures side by side, as the game wants them
   python3 pixels.py lock    <standing> <pose or strip> <out>         keeps the standing picture wherever a pose doesn't act
   python3 pixels.py talk    <shut> <half open> <open> <out>          three mouths on one unmoving body
@@ -205,7 +206,7 @@ def paint(small, solid, palette, calm):
     return out
 
 
-def convert(figures, tall=150, colours=28, colours_from=None, middle='feet'):
+def convert(figures, tall=150, colours=28, colours_from=None, middle='feet', like=None):
     """Pictures of one person, all on a canvas of one size with the feet on its last row."""
     ready = []
     for path in figures:
@@ -272,7 +273,19 @@ def convert(figures, tall=150, colours=28, colours_from=None, middle='feet'):
         for_faces = round(colours * FACES)
         palette = np.concatenate([colours_for(faces, for_faces, 0), colours_for(rest, colours - for_faces)])
 
-    return [paint(small, solid, palette, np.where(spot, CALM / 2, CALM)) for small, solid, spot in shrunk]
+    made = [paint(small, solid, palette, np.where(spot, CALM / 2, CALM)) for small, solid, spot in shrunk]
+    if like is None:
+        return made
+    lowest = lambda art: np.flatnonzero(art[..., 3].any(1))[-1]
+    standing = load(like)
+    down = lowest(standing) - max(map(lowest, made))
+    placed = [np.zeros((len(standing), art.shape[1], 4), np.uint8) for art in made]
+    for art, canvas in zip(made, placed):
+        rows = np.flatnonzero(art[..., 3].any(1))
+        if rows[0] + down < 0 or rows[-1] + down >= len(canvas):
+            raise SystemExit(f'A figure does not fit on a canvas as tall as {like}. Make it smaller with --tall')
+        canvas[rows + down] = art[rows]
+    return placed
 
 
 # ---------------------------------------------------------------- from pictures to movement
@@ -350,9 +363,10 @@ def main():
         words.add_argument('--colours', type=int, default=28)
         words.add_argument('--colours-from', nargs='+')
         words.add_argument('--middle', choices=['feet', 'head'], default='feet')
+        words.add_argument('--like')
         given = words.parse_args(rest)
         os.makedirs(given.folder, exist_ok=True)
-        for path, art in zip(given.figures, convert(given.figures, given.tall, given.colours, given.colours_from, given.middle)):
+        for path, art in zip(given.figures, convert(given.figures, given.tall, given.colours, given.colours_from, given.middle, given.like)):
             out = os.path.join(given.folder, os.path.basename(path))
             save(art, out)
             print(out, f'{art.shape[1]} x {art.shape[0]}, {len(np.unique(art[art[..., 3] > 0], axis=0))} colours')

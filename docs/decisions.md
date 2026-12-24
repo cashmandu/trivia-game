@@ -81,6 +81,7 @@ The plot is in [whole-game.md](story/whole-game.md), with what is settled and wh
 
 ## Working together
 
+- Design changes from all three go in as they were meant. Movement and speed are redone where they don't fit [the shared standard](standard.md).
 - Plain JavaScript, no packages, no build step.
 - Three people, three areas. Who owns what is in `CLAUDE.md`, and it is still a draft.
 - Everything in this repository may be read by all three, the final twist too.

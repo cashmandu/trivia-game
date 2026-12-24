@@ -12,6 +12,8 @@ Read this before touching or ordering any picture of a person, an animal or a ha
 
 An earlier version broke the first rule: arms and heads were cut out and turned, and bodies leaned, nodded and breathed as a whole. It looked as if people twitched and changed shape when they talked. It was thrown out. Don't bring it back.
 
+A scene may still ask for more, such as a nod or a bow. Then only that part moves, once, for a reason in the story, and never while the person talks.
+
 ## Timing
 
 The screen shows 12 pictures a second. Not everything uses all of them:
@@ -187,8 +189,8 @@ So a new scene needs three things: the pictures of any new person ([pictures.md]
 Look at it, picture by picture. The tools are in [`workshop/tools`](../../workshop/tools).
 
 - [ ] `film.mjs` the scene. Does it read without sound?
-- [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back
-- [ ] `measure.py`: outside the acting part, 0 pixels change. While talking, only the mouth does
+- [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back. People who start or stop walking are on its list too, and those are meant
+- [ ] `pixels.py measure <strip> <how many pictures>`: outside the acting part, 0 pixels change. While talking, 7 to 14 do. Two different steps of a walk change more than 100%, and that is fine
 - [ ] Clothes, colours, face and shoes match in all of a person's pictures
 - [ ] What people carry stays in its hand
 - [ ] Feet don't slide, and stand on the floor with a shadow under them

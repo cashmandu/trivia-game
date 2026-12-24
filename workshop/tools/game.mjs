@@ -62,10 +62,10 @@ export async function open(name, folder = HERE) {
   const newGame = (more = {}) => new Game({ ...read(), pick: () => 0, ...more });
 
   /** Draw the feed smoothed, as the painters do: on a stage of its own that gets a copy of everything. */
-  const smoothed = (game, art) => {
+  const smoothed = (game, art, names = false) => {
     const painter = new SmoothRenderer(config.FEED.width, config.FEED.height);
     const copy = new Stage(rooms);
-    game.standIns = false;
+    game.standIns = names;
     game.renderer.draw = (stage, _, how) => {
       copy.receive(structuredClone({ state: stage.state, roomName: stage.roomName }));
       return painter.draw(copy, art, how);
@@ -82,10 +82,14 @@ export async function open(name, folder = HERE) {
   return { root, scenario, rooms, config, looks, project, routes, autoplay, TIMEOUT, SmoothRenderer, place, loadArt, newGame, smoothed, answersTo };
 }
 
-/** Plays one scene, getting there quietly. eachFrame(game, n) comes after every picture of it. */
-export function playScene({ autoplay, newGame, answersTo, smoothed }, scene, { art, sound, onMove, eachFrame }) {
+/**
+ * Plays one scene, getting there quietly. eachFrame(game, n) comes after every
+ * picture of it. If the scene ends in a question, "waiting" is how many
+ * seconds the player thinks about it. "names" writes on stand-in boxes what they are.
+ */
+export function playScene({ autoplay, newGame, answersTo, smoothed, config }, scene, { art, sound, onMove, eachFrame, waiting = 0, names }) {
   const game = newGame({ ...(art && { art }), ...(sound && { sound }), onMove: (move) => game.player.sceneId === scene && onMove?.(move, game) });
-  if (art) smoothed(game, art);
+  if (art) smoothed(game, art, names);
   let n = 0;
   let there = false;
   const over = ({ player }) => there && (player.sceneId !== scene || Boolean(player.question) || player.phase === 'ending');
@@ -94,6 +98,13 @@ export function playScene({ autoplay, newGame, answersTo, smoothed }, scene, { a
     there = true;
     eachFrame(game, n++);
   });
+  if (game.player.question) {
+    for (let i = 0; i < waiting * config.FRAMES_PER_SECOND; i++) {
+      game.update(1 / config.FRAMES_PER_SECOND);
+      if (game.player.sceneId !== scene) break;
+      eachFrame(game, n++);
+    }
+  }
   return n;
 }
 

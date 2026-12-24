@@ -151,11 +151,15 @@ Patterns worth copying:
 
 ## Adding a move
 
-1. Try to combine moves that exist. Write down why that fails.
+1. Try to combine moves that exist. If that fails, say why in the pull request.
 2. Copy a similar file in `moves/` and give it a general name: `fall`, not `pianoDrop`.
 3. List it in `moves/index.js`. It then works in every scenario, the checker and the previewer.
-4. Describe it in `scenarios/README.md`, and show it in the `_moves` scenario.
-5. Write a test. `tests/moves.test.js` has helpers that play a move and look at every frame.
+4. If it changes a number that things don't have yet, add the number in `makeThing` in `engine/stage.js`. The painters get it by themselves. Then let `engine/renderer.js` show it. For something that people do, that is `lifeOf` and `alive` in `engine/idle.js`, and `isAtEase` there has to know about it, or they glance aside in the middle.
+5. Speeds and times go into `moves/pace.js`, and into the table in `moves/README.md`.
+6. Describe it in `scenarios/README.md`, and show it in the `_moves` scenario.
+7. Write a test. `tests/moves.test.js` has helpers that play a move and look at every frame.
+
+A new move is a pull request of its own, before the mission that needs it, because it is in another area.
 
 This is all there is to one:
 
@@ -180,6 +184,7 @@ export default {
 };
 ```
 
+- The types a setting can have are in `checkMove` in `tools/check-scenario.js`: `thing`, `number`, `seconds`, `place` and so on.
 - `t` is always shaped by something from `ease.js`. Plain `t` starts and stops with a jerk.
 - A move that people make has a `pace()` instead of default `seconds`, so that everyone moves at one speed.
 - A move that ends in a bang calls `stage.startle(at, power)`, and people near it flinch.

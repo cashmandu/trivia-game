@@ -1,2 +1,8 @@
 node_modules/
 .DS_Store
+# Films and sheets that the workshop's tools leave here
+/*.png
+/*.mp4
+/cut/
+/figures/
+/pixels/

@@ -1,4 +1,4 @@
-// Films a scene without a browser, exactly as the game shows it. Gives a
+// Films a scene without a browser, as the game shows it. Gives a
 // video, or a sheet of pictures side by side to look at one by one.
 //
 //   node workshop/tools/film.mjs <scenario> <scene> bust.mp4
@@ -7,6 +7,8 @@
 // --from, --to   seconds of the scene (all of it if left out)
 // --every        for a sheet: one picture out of so many (6 if left out, two a second)
 // --feed         only the picture on the big screen, without the desk
+// --waiting      if the scene ends in a question: how many seconds of thinking to film too, 0 if left out
+// --names        writes on boxes without art what they are, as the browser does
 // --larger       every pixel so many times as large (3 for a video, 1 for a sheet)
 // --game         the folder of another version of the game
 //
@@ -16,7 +18,7 @@ import { spawn } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { open, options, playScene, writePng } from './game.mjs';
 
-const { words: [name, scene, out], from = 0, to = Infinity, every = 6, feed, larger, game: folder } = options(process.argv.slice(2), ['feed']);
+const { words: [name, scene, out], from = 0, to = Infinity, every = 6, waiting = 0, feed, names, larger, game: folder } = options(process.argv.slice(2), ['feed', 'names']);
 if (!/\.(png|mp4)$/.test(out ?? '')) throw new Error('Usage: node workshop/tools/film.mjs <scenario> <scene> <file.mp4 or file.png>');
 const world = await open(name, folder);
 const { FEED, SCREEN, FRAMES_PER_SECOND } = world.config;
@@ -32,6 +34,8 @@ const ffmpeg = video && spawn('ffmpeg', [
 const pictures = [];
 playScene(world, scene, {
   art: await world.loadArt(),
+  names,
+  waiting: Number(waiting),
   eachFrame(game, n) {
     const time = n / FRAMES_PER_SECOND;
     if (time < Number(from) || time > Number(to) || (!video && n % Number(every))) return;

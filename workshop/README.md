@@ -17,9 +17,10 @@ Run them from the game's folder. The first six need only Node, version 20 or lat
 | `node workshop/tools/timeline.mjs gala bust` | Lists every move, line and sound of a scene with its second | 1 second |
 | `node workshop/tools/film.mjs gala bust sheet.png --from 26 --to 31` | A sheet of pictures, exactly as the game shows them | 10 seconds |
 | `node workshop/tools/film.mjs gala bust bust.mp4` | A film. Needs `ffmpeg` | 1 minute |
+| `node workshop/tools/film.mjs gala doors wait.png --waiting 3` | Also what happens while the player thinks. `--names` writes on boxes what they are | 10 seconds |
 | `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 30 seconds |
 | `node workshop/tools/speed.mjs gala` | How long pictures take to draw, and how much is loaded | 1 to 3 minutes |
-| `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster | 1 minute |
+| `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster. Several names, or none for all scenarios | 1 minute a mission |
 | `node workshop/tools/cut.mjs cut sheet.png` | Takes the background away from a picture | 10 seconds a picture |
 | `python3 workshop/tools/pixels.py` | From a cut-out picture to the game's pixels: split, convert, strip, lock, talk, measure, small | a few seconds |
 

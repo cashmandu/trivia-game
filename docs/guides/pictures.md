@@ -54,19 +54,19 @@ Use the good figures, and ask again for the others with the fault named in the d
 
 ## From a sheet to the game
 
-The tools are in [`workshop/tools`](../../workshop/tools). This is the dealer's walk, from sheet to strip:
+The tools are in [`workshop/tools`](../../workshop/tools), and [what they need](../../workshop/README.md#setting-up-the-two-for-pictures) is installed once. This is the dealer's walk, from sheet to strip:
 
 ```
-node workshop/tools/cut.mjs cut C29-Dealer-walking.png
+CUTTER=../cutter node workshop/tools/cut.mjs cut workshop/pictures/C29-Dealer-walking.webp
 python3 workshop/tools/pixels.py split cut/C29-Dealer-walking.png figures
-python3 workshop/tools/pixels.py convert pixels figures/*.png --middle head --colours-from scenarios/gala/art/dealer.png
+python3 workshop/tools/pixels.py convert pixels figures/*.png --tall 148 --middle head --colours-from scenarios/gala/art/dealer.png --like scenarios/gala/art/dealer.png
 python3 workshop/tools/pixels.py strip dealer-cross.png pixels/*.png
 ```
 
 What happens on the way, and why it looks right:
 
 1. **Cut out.** The background goes, and the rim takes the colour just inside it, so no light grey line stays.
-2. **Same scale for the whole sheet.** The first figure becomes 150 pixels tall for 1.8 m, and the others keep their size next to it.
+2. **Same scale for the whole sheet.** The first figure becomes 150 pixels tall for 1.8 m, and the others keep their size next to it. In a long step people are a little shorter, so a sheet of steps gets `--tall 148`. `--like` puts the feet on the same line as in the standing picture.
 3. **Shrink crisply.** Plain averages look soft. This keeps the contrast between neighbours that the large picture has there.
 4. **Move the grid until the face is clearest.** Where the pixels fall decides whether eyes and mouth can be recognised, so it tries 16 places.
 5. **Few colours, shared.** 28 for all of a person's pictures, 40% of them for the head, and a few extra for a brass button or a red flower. **For pictures that come later, use the colours the person already has.**

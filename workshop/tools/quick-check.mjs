@@ -3,9 +3,9 @@
 // scene that many routes share only once: up to there they are the same,
 // picture by picture.
 //
-//   node workshop/tools/quick-check.mjs <scenario> [--game <folder>]
+//   node workshop/tools/quick-check.mjs [scenario ...] [--game <folder>]
 //
-// Use it while you work, and `npm run check` once before a pull request.
+// Without a name it checks all scenarios, one after the other, as `npm run check` does.
 
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,12 +14,11 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { options } from './game.mjs';
 
-const { words: [name, checker, part], game = fileURLToPath(new URL('../..', import.meta.url)) } = options(process.argv.slice(2));
-if (!name) throw new Error('Usage: node workshop/tools/quick-check.mjs <scenario>');
+const { words, game = fileURLToPath(new URL('../..', import.meta.url)) } = options(process.argv.slice(2));
 const root = resolve(game);
 const PARTS = Math.min(4, cpus().length);
 
-if (part === undefined) {
+if (process.env.PART === undefined) {
   // The checker with two lines changed, outside the game's folder.
   const swaps = [
     ['for (const [id, answers] of routes(scenario)) {', 'const drawn = new Set();\n  let nth = 0;\n  for (const [id, answers] of routes(scenario)) {'],
@@ -37,20 +36,29 @@ if (part === undefined) {
   const folder = mkdtempSync(join(tmpdir(), 'quick-check-'));
   const file = join(folder, 'check.mjs');
   writeFileSync(file, source);
+  const { scenarioNames } = await import(pathToFileURL(join(root, 'tools/scenario-files.js')));
+  for (const name of words.length ? words : scenarioNames({ hidden: true })) await check(name, file);
+  rmSync(folder, { recursive: true });
+} else {
+  await play(...words);
+}
+
+async function check(name, file) {
   const said = await Promise.all(Array.from({ length: PARTS }, (_, n) => new Promise((done) => {
-    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), name, file, String(n), '--game', root], { env: { ...process.env, PART: String(n) }, stdio: ['ignore', 'pipe', 'inherit'] });
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), name, file, '--game', root], { env: { ...process.env, PART: String(n) }, stdio: ['ignore', 'pipe', 'inherit'] });
     let text = '';
     child.stdout.on('data', (data) => (text += data));
     child.on('close', () => done(text));
   })));
-  rmSync(folder, { recursive: true });
   const results = said.map((text) => JSON.parse(text));
   const errors = [...new Set(results.flatMap((one) => one.errors))];
   console.log(`${errors.length ? '✗' : '✓'} ${name}: ${errors.length ? `${errors.length} to fix` : 'every route plays'}`);
   for (const text of errors) console.log(`    fix   ${text}`);
   for (const text of results[0].todo) console.log(`    to do ${text}`);
-  process.exitCode = errors.length ? 1 : 0;
-} else {
+  if (errors.length) process.exitCode = 1;
+}
+
+async function play(name, checker) {
   const { checkScenario } = await import(pathToFileURL(checker));
   const { readScenario } = await import(pathToFileURL(join(root, 'tools/scenario-files.js')));
   let result;
