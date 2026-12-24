@@ -167,6 +167,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `carter-hands-wheel` | 320 x 180 pixels | driving, fills the feed | a thing that is brought up with `hold` |
 | `carter-hand-wheel-left`, `carter-hand-wheel-right` | 0.28 x 0.56 | one hand each, with its forearm, cut from `carter-hands-wheel` and `carter-hands-grip`; the grip is in the middle of the picture | a card `on` a steering wheel |
 | `carter-hands-ignition` | 320 x 180 pixels | turning the key, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-door` | 0.33 x 0.33 | her left hand with hooked fingers, and the cuff of the glove; the forearm ends there, so it should leave the feed at the cuff | a card `on` a door |
 | `carter-hand-ignition` | 320 x 180 pixels | only the hand, the key and the lock, cut from `carter-hands-ignition` | a thing that is brought up with `hold` |
 | `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
 | `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |

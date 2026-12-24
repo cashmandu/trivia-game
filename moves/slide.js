@@ -14,14 +14,17 @@ export default {
   },
   pace: (stage, settings) => walkTime(route(stage, settings).length, settings.hurry),
   start(stage, settings) {
-    const thing = stage.thing(settings.thing);
+    const moving = placed(stage, settings.thing);
     const path = route(stage, settings);
     const ramp = rampOf(path.length, settings.seconds ?? walkTime(path.length, settings.hurry), settings.hurry);
     if (path.length < 0.001) return () => {};
     return (t) => {
-      thing.at = path.at(steady(t, ramp) * path.length);
+      moving.at = path.at(steady(t, ramp) * path.length);
     };
   },
 };
 
-const route = (stage, { thing, via, to }) => pathThrough([stage.thing(thing).at, ...via.map((place) => stage.place(place)), stage.place(to)]);
+/** What holds a thing's place: a part's is where it is on what it belongs to. */
+const placed = (stage, name) => stage.thing(name).mount ?? stage.thing(name);
+
+const route = (stage, { thing, via, to }) => pathThrough([placed(stage, thing).at, ...via.map((place) => stage.place(place)), stage.place(to)]);

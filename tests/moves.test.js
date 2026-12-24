@@ -399,6 +399,18 @@ test('parts stay where they are on what they are on, and hide with it', () => {
   assert.ok(!isShown(wheel));
 });
 
+test('a part that slides goes to a place on what it is on, and stays there as that moves on', () => {
+  const stage = stageWith();
+  const wheel = stage.thing('front wheel');
+  const [x, y, z] = wheel.mount.at;
+  start(stage, { move: 'slide', thing: 'front wheel', to: [x, y + 0.5, z] })(1);
+  stage.settle();
+  near(wheel.at, [-0.9, 0.5, -6.6]);
+  start(stage, { move: 'slide', thing: 'van', to: [5, 0] })(1);
+  stage.settle();
+  near(wheel.at, [4.1, 0.5, 1.4]);
+});
+
 test('climbing out of something low goes through with the head down, and ends standing up', () => {
   const stage = stageWith();
   const { camera } = stage;
