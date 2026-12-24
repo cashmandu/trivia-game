@@ -62,30 +62,21 @@ function gesturing({ gesture, gestures }, view, time) {
 export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look);
 
 /** Every picture of someone besides their everyday one, each as { art, frames, ... }. */
-export function otherPictures({ looks = {}, views = {}, gestures = [], blink }) {
+export function otherPictures({ looks = {}, views = {}, gestures = [], blink, limb, changes = [] }) {
   const sides = Object.values(views ?? {}).map(lookOf);
   const doing = [looks, ...sides.map((side) => side?.looks)].flatMap((some) => Object.values(some ?? {}).map(lookOf));
   const eyes = [blink, ...sides.map((side) => side?.blink)].filter(Boolean).map(lookOf);
   const mouths = doing.flatMap((look) => (look?.talk ? [lookOf(look.talk)] : []));
   const held = gestures.flatMap(({ steps = [] }) => steps.map(([path]) => ({ art: path })));
-  return [...doing, ...mouths, ...sides, ...held, ...eyes];
+  const bare = limb ? [{ art: limb }] : []; // of an arm
+  return [...doing, ...mouths, ...sides, ...held, ...eyes, ...bare, ...changes.map(({ art, frames = 4 }) => ({ art, frames }))];
 }
 
-/**
- * The loaded art to draw a thing with now, or undefined if it has none.
- * mirrored: "cross" is drawn heading right and flipped to go left.
- * eye and time: where it is seen from and when, for people with "views" and
- * "gestures". Without them they show their front.
- */
-export function artFor(thing, art, eye, time) {
-  const { walk, pose, talking, looks, views } = thing;
-  const has = (name) => art.get(lookOf(views[name])?.art);
-  const { shown } = thing;
-  const kept = shown && (shown.name === 'front' || has(shown.name)) ? shown : null;
-  const view = eye ? (kept ?? viewOf(thing, eye, has)) : { name: 'front', mirrored: false };
-  // The side that shows, with what they can do on that side. Without looks of
-  // its own, someone turns to the front to do something.
-  const side = view.name === 'front' ? { art: thing.art, blink: thing.blink } : lookOf(views[view.name]);
+/** The side of someone that shows, with what they can do on that side. Without looks of its own, someone turns to the front to do something. */
+const sideOf = ({ art, blink, views }, name) => (name === 'front' ? { art, blink } : lookOf(views[name]));
+
+/** What someone is doing that has a picture of its own: the name of the look and the look itself, or undefined. */
+function doing({ walk, pose, talking, looks }, side, view, has) {
   const wanted = [];
   if (walk.speed > WALKING) {
     if (walk.away > 0.6) wanted.push('leave');
@@ -93,14 +84,78 @@ export function artFor(thing, art, eye, time) {
     wanted.push('walk');
   }
   wanted.push(pose);
-  if (talking && (view.name === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
+  if (talking && (view === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
   for (const name of wanted) {
-    const here = side.looks?.[name];
-    const look = lookOf(here ?? looks[name]);
-    const speaking = talking && name === pose && look?.talk && art.get(lookOf(look.talk).art);
-    const picture = speaking || (look && art.get(look.art));
-    if (picture) return { picture, mirrored: here ? view.mirrored : name === 'cross' && walk.across < 0 };
+    const own = side.looks?.[name];
+    const look = lookOf(own ?? looks[name]);
+    const mouth = talking && name === pose && look?.talk && has(lookOf(look.talk).art) ? lookOf(look.talk) : null;
+    if (mouth || (look && has(look.art))) return { name, own: Boolean(own), art: look.art, shows: (mouth ?? look).art };
   }
+}
+
+/** The picture of what someone is up to, leaving out mouths and eyes. */
+function poseOf(thing, time) {
+  const view = thing.shown?.name ?? 'front';
+  const side = sideOf(thing, view);
+  return doing(thing, side, view, () => true)?.art ?? gesturing(thing, view, time) ?? side.art;
+}
+
+const USUAL = 1 / 3; // seconds to change from one pose to another
+
+/**
+ * How far someone is in moving from one picture to another, if there are
+ * pictures in between: { art, back, amount } or null. Asked once a frame.
+ */
+export function changeOf(thing, time) {
+  const now = poseOf(thing, time);
+  if (now !== thing.showing) {
+    const found = thing.showing && thing.changes.find(({ from, to }) => (from === thing.showing && to === now) || (from === now && to === thing.showing));
+    const seconds = thing.hurried ?? USUAL;
+    thing.showing = now;
+    thing.hurried = null;
+    if (!found || seconds < 0.05) return null;
+    return { art: found.art, frames: found.frames ?? 4, back: found.to !== now, since: time, seconds, amount: 0 };
+  }
+  const { change } = thing;
+  if (!change) return null;
+  const amount = (time - change.since) / change.seconds;
+  return amount < 0.999 ? { ...change, amount } : null;
+}
+
+/** The picture in between that someone has got to. */
+function between({ change }, art) {
+  const strip = change && art.get(change.art);
+  if (!strip) return null;
+  const at = Math.floor(change.amount * change.frames + 0.01); // the clock's rounding must not hold a picture twice
+  return { frame: () => strip.piece(change.back ? change.frames - 1 - at : at) };
+}
+
+/**
+ * The loaded art to draw a thing with now, or undefined if it has none.
+ * mirrored: "cross" is drawn heading right and flipped to go left.
+ * head: the side their head shows, if that has turned before the rest.
+ * eyes: which way they look, -1 left and 1 right, if they only do that.
+ * eye and time: where it is seen from and when, for people with "views" and
+ * "gestures". Without them they show their front.
+ */
+export function artFor(thing, art, eye, time) {
+  const { views, shown } = thing;
+  const has = (name) => art.get(lookOf(views[name])?.art);
+  const kept = shown && (shown.name === 'front' || has(shown.name)) ? shown : null;
+  const view = eye ? (kept ?? viewOf(thing, eye, has)) : { name: 'front', mirrored: false };
+  const side = sideOf(thing, view.name);
+  const now = doing(thing, side, view.name, (path) => art.get(path));
+  const mirrored = now && !now.own ? now.name === 'cross' && thing.walk.across < 0 : view.mirrored;
+  const changing = eye && between(thing, art);
+  if (changing) return { picture: changing, mirrored };
+  if (now) return { picture: art.get(now.shows), mirrored };
+  const gesture = art.get(gesturing(thing, view.name, time));
+  if (gesture) return { picture: gesture, mirrored };
   const shut = thing.blinking && side.blink && art.get(lookOf(side.blink).art);
-  return { picture: art.get(gesturing(thing, view.name, time)) ?? (shut || art.get(side.art)), mirrored: view.mirrored };
+  const seen = { picture: shut || art.get(side.art), mirrored };
+  if (!eye || !seen.picture) return seen;
+  const { head } = thing;
+  const turned = head && art.get(sideOf(thing, head.name)?.art);
+  if (turned) return { ...seen, head: { picture: turned, mirrored: head.mirrored } };
+  return thing.eyesTo && view.name === 'front' && !shut ? { ...seen, eyes: thing.eyesTo } : seen;
 }

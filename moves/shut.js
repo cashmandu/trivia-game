@@ -12,6 +12,7 @@ export default {
     const from = thing.open;
     return (t) => {
       thing.open = between(from, 0, gravity(t));
+      if (t >= 1) stage.startle(thing.at, 0.4);
     };
   },
 };

@@ -20,6 +20,7 @@ export default {
       thing.at = betweenPoints(from, to, gravity(t));
       thing.roll = roll + turns * 360 * gravity(t);
       thing.tip = tip + lean * gravity(t);
+      if (t >= 1) stage.startle(thing.at, Math.min(1, 0.3 + thing.size[1] / 2));
     };
   },
 };

@@ -14,6 +14,8 @@ import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { turned } from './shards.js';
 import { BOUNCE, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reachingSpot, stillReaching } from './lighting.js';
 import { alive, lifeOf } from './idle.js';
+import { drawArm } from './arms.js';
+import { withEyes, withHead } from './heads.js';
 import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawWater } from './water.js';
@@ -97,7 +99,7 @@ export class Renderer {
     for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
     for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall), (at) => lightAt(at, room.ambient, lamps, [0, 1, 0]));
     const { ids, held, inRoom } = sorted(stage);
-    const inSight = inRoom.filter((thing) => !this.isOutOfSight(thing));
+    const inSight = inRoom.filter((thing) => thing.shape === 'arm' || !this.isOutOfSight(thing));
     for (const thing of held) {
       if (!solidFor(thing, art, stage.time)) continue;
       const near = heldUp(thing, stage.camera, this.view);
@@ -107,8 +109,9 @@ export class Renderer {
     inSight.forEach((thing) => {
       this.drawing = ids.get(thing);
       const solid = solidFor(thing, art, stage.time);
-      if (solid) this.model(thing, solid, stage.camera);
-      else this.thing(thing, artFor(thing, art, eye, stage.time), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
+      if (thing.shape === 'arm') drawArm(this, thing, art, stage.camera);
+      else if (solid) this.model(thing, solid, stage.camera);
+      else this.thing(thing, { ...artFor(thing, art, eye, stage.time), usual: art.get(thing.art) }, stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
     this.paint();
     if (lamps.some((lamp) => lamp.shadows)) {
@@ -116,7 +119,7 @@ export class Renderer {
       this.casting.light(lamps, this.casters);
     }
     const shadows = inSight
-      .filter((thing) => !thing.shard && !thing.swims && thing.held === null)
+      .filter((thing) => !thing.shard && !thing.swims && thing.shape !== 'arm' && thing.held === null)
       .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
       .filter(Boolean);
     const rims = [];
@@ -271,11 +274,15 @@ export class Renderer {
   }
 
   /** sidePicture(name) gives the picture for one side of a box, if it has one. */
-  thing(thing, { picture: art, mirrored }, stage, sidePicture) {
-    const [width, height, deep = 0] = thing.size;
+  thing(thing, { picture: art, mirrored, head, eyes, usual }, stage, sidePicture) {
+    const [, height, deep = 0] = thing.size;
     const [, , ahead] = toView(this.view, place(thing, [0, height / 2, 0], stage.camera));
     const perMetre = this.view.focal / Math.max(ahead, this.view.near);
-    const small = art && shrunk(art.frame(stage.time, thing), height * perMetre);
+    let whole = art?.frame(stage.time, thing);
+    if (head) whole = withHead(whole, head.picture.frame(stage.time, thing), head.mirrored !== mirrored);
+    if (eyes && thing.eyes) whole = withEyes(whole, thing.eyes, eyes);
+    const width = whole ? widthOf(thing, whole, usual) : thing.size[0];
+    const small = whole && shrunk(whole, height * perMetre);
     const life = small && thing.shape === 'card' && lifeOf(thing, stage.time);
     const living = life && alive(small, mirrored, life, height);
     const paint = living ? living.paint : small ? picture(small, mirrored) : standIn(thing);
@@ -945,6 +952,15 @@ function heldStandIn(thing, focal, labelled) {
   return box;
 }
 
+/**
+ * How many metres wide someone is in a picture. One that is as tall as their
+ * everyday picture but wider, to make room for a long step, isn't squeezed.
+ */
+function widthOf({ shape, size }, picture, usual) {
+  const everyday = shape === 'card' && usual ? usual.frame() : picture;
+  return everyday.height === picture.height ? (size[0] * picture.width) / everyday.width : size[0];
+}
+
 /** The name of a stand-in, and what its art would be showing. */
 function standInLabel({ label, pose, talking }) {
   const doing = [pose !== 'stand' && pose, talking && 'talking'].filter(Boolean);
@@ -991,7 +1007,7 @@ const worldly = new WeakMap(); // where the triangles of each solid were last, b
 
 /** What a thing blocks light with: its solid shape, or its outline if it is flat. */
 function casterFor(thing, id, art, stage) {
-  if (thing.glow || thing.shape === 'panel') return null; // panels block light as walls do
+  if (thing.glow || thing.shape === 'panel' || thing.shape === 'arm') return null; // panels block light as walls do
   const [width, height, deep = 0] = thing.size;
   const reach = Math.hypot(width, height, deep) / 2;
   const at = [thing.at[0], thing.at[1] + (thing.shard ? 0 : height / 2), thing.at[2]];

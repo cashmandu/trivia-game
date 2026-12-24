@@ -2,10 +2,13 @@
 // and lens. Moves change the stage; the renderer draws it.
 
 import { Camera, toRadians } from './camera.js';
+import { followHead, moveHands, newArm } from './arms.js';
 import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
+import { isSomeone, newBody, speak, startle } from './body.js';
+import { changeOf } from './looks.js';
 import { facingOf, mount } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { surfaceOver } from './water.js';
@@ -13,6 +16,7 @@ import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
 
 const GRAVITY = 9.8;
 const FASTEST = 5; // metres a second anyone runs; more than this is being put somewhere
+const QUICKEST = 5.8; // steps a second
 const HEAD = 0.4; // metres; no loose piece gets closer to the lens than this
 const KEPT = 0.12; // how much of its speed something keeps when it hits and breaks
 
@@ -36,6 +40,7 @@ export class Stage {
     this.roomName = null;
     this.nextGesture = 0; // when a guest may next make a gesture
     this.gestureCount = 0;
+    this.linesSaid = 0;
     this.face = 'calm'; // the look on the face of the person on the feed
   }
 
@@ -48,8 +53,8 @@ export class Stage {
 
   /** All that changes as the story goes on, not copied. */
   get state() {
-    const { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount } = this;
-    return { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount };
+    const { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount, linesSaid } = this;
+    return { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount, linesSaid };
   }
 
   restore(snapshot) {
@@ -90,6 +95,7 @@ export class Stage {
     this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
     this.camera.lean = 0;
     if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
+    this.camera.body = this.camera.yaw;
   }
 
   thing(name) {
@@ -136,6 +142,7 @@ export class Stage {
     const struck = from ?? centre([0, 0.5, 0]);
     const along = (thing.velocity ?? [0, 0, 0]).map((value) => value * KEPT);
     thing.visible = false;
+    this.startle(struck, 0.8);
     const solids = this.solids();
     for (const piece of piecesOf(thing, { count, centre, from: struck, along, speed })) {
       piece.shard.within = solids.filter((space) => isWithin(piece.at, space)).map((space) => space.name);
@@ -174,10 +181,26 @@ export class Stage {
     };
   }
 
-  /** Someone starts or stops talking. A thing named after them moves its mouth. */
-  talk(person, talking) {
+  /**
+   * Someone starts or stops talking. A thing named after them moves its mouth.
+   * said: the line, how many seconds it takes, and whether they are the person
+   * on the feed, so that whoever is near can listen.
+   */
+  talk(person, talking, said) {
     const thing = this.things.get(person);
     if (thing) thing.talking = talking;
+    if (talking && said) speak(this, person, { ...said, at: thing?.visible ? thing.at : said.onFeed ? this.camera.at : null });
+    if (thing) this.repose(thing);
+  }
+
+  /** Someone has just taken up another pose, or begun or stopped talking. Their arms start on the way there at once. */
+  repose(thing) {
+    if (isSomeone(thing)) thing.change = changeOf(thing, this.time);
+  }
+
+  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1. */
+  startle(at, power) {
+    startle(this, at, power);
   }
 
   /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */
@@ -209,13 +232,21 @@ export class Stage {
       const [east, up, north] = load.at.map((value, i) => value - at[i]);
       load.at = [by.at[0] + east * cos + north * sin, by.at[1] + up, by.at[2] + north * cos - east * sin];
       load.yaw += turn;
+      if (load.body !== undefined) load.body += turn;
       load.carried = { by, at: [...by.at], yaw: by.yaw };
     };
     for (const thing of this.things.values()) bring(thing);
-    for (const thing of this.things.values()) {
-      if (thing.mount) [thing.at, thing.yaw] = [place(thing, [0, 0, 0], this.camera), facingOf(thing)];
-    }
+    const fit = () => {
+      for (const thing of this.things.values()) {
+        if (thing.mount) [thing.at, thing.yaw] = [place(thing, [0, 0, 0], this.camera), facingOf(thing)];
+      }
+    };
+    fit();
     bring(this.camera); // it may ride on one of those
+    moveHands(this, place); // they reach for what has just been put in its place
+    done.clear();
+    for (const thing of this.things.values()) bring(thing); // and what is in them goes along
+    fit();
   }
 
   /** How high the floor is under a point. */
@@ -238,16 +269,17 @@ export class Stage {
 
   update(seconds) {
     this.time += seconds;
+    followHead(this.camera, seconds);
     for (const thing of this.things.values()) {
       thing.roll += thing.spin * seconds;
       thing.walk = this.walkOf(thing, seconds);
-      thing.steps += stepsAt(thing.walk.speed) * seconds;
+      thing.steps += stepsAt(thing.walk.speed, thing.stride) * seconds;
       thing.before = [...thing.at];
     }
     const pieces = [...this.things.values()].filter((thing) => thing.shard && !thing.shard.resting);
     if (pieces.length) flyOn(pieces, this.solids(), seconds, { ground: (at) => this.groundUnder(at), water: (at) => surfaceOver(this.room, at[0], at[2]) });
     swimOn(this, seconds);
-    liven(this);
+    liven(this, seconds);
     for (const bit of this.bits) {
       if (bit.landed) continue;
       if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
@@ -259,8 +291,12 @@ export class Stage {
   }
 }
 
-/** Steps someone takes in a second at some speed. They get longer as well as quicker, as real ones do. */
-const stepsAt = (speed) => 1.7 * Math.sqrt(Math.min(speed, FASTEST));
+/**
+ * Steps someone takes in a second at some speed. With a stride, in metres, just
+ * as many as keep their feet where they were put down. Otherwise the steps get
+ * longer as well as quicker, as real ones do.
+ */
+const stepsAt = (speed, stride) => (stride ? Math.min(speed / stride, QUICKEST) : 1.7 * Math.sqrt(Math.min(speed, FASTEST)));
 
 function makeThing(name, def) {
   const [x, y, z] = def.at.length === 2 ? [def.at[0], 0, def.at[1]] : def.at;
@@ -304,8 +340,25 @@ function makeThing(name, def) {
     talking: false,
     pose: 'stand',
     idle: def.idle ?? false, // breathes and shifts about while standing still
+    stride: def.stride ?? null, // metres of ground a step covers in the pictures of them walking
+    loose: def.loose ?? false, // long clothes, which swing a little late
+    eyes: def.eyes ?? null, // where the eyes are on "art"
     glance: 0, // degrees turned aside, to look at someone
     shown: null, // for people with views, the side of them that shows
+    head: null, // the side their head shows, once that turns before the rest
+    turning: null, // since when they have been turning
+    eyesTo: 0, // which way they look out of the corner of their eyes, -1 left and 1 right
+    looking: null, // what they look at, from when, until when, and whether they turn all the way
+    noticed: false, // that whoever is on the feed is close by
+    body: newBody(), // how they lean and sink, and how fast
+    saying: null, // since when, once they have said something
+    nods: [], // when
+    scare: null, // when they flinch, how badly and which way
+    clock: null, // the time by which their moving pictures run
+    changes: def.changes ?? [], // pictures between two others
+    change: null, // which of those shows, and how far it is
+    showing: null, // the picture of what they are up to
+    hurried: null, // seconds for the next change, if it isn't the usual
     gestures: def.gestures ?? [], // what they do now and then
     gesture: null, // which of those it is doing, and since when
     restUntil: 0, // no other gesture before then
@@ -313,5 +366,6 @@ function makeThing(name, def) {
     blinking: false,
     poseFrom: 'stand',
     poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
+    ...(def.shape === 'arm' && newArm(def)),
   };
 }

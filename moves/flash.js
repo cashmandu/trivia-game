@@ -15,6 +15,7 @@ export default {
     const end = to ? stage.place(to) : from;
     const light = { at: from, color, reach, strength: 1 };
     stage.flashes.add(light);
+    if (!to) stage.startle(from, 0.9);
     return (t) => {
       light.at = betweenPoints(from, end, t);
       // A sweep stays bright for most of its way.

@@ -14,6 +14,7 @@ The rules for all movement, in every scenario. The moves in this folder follow t
 8. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
 9. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `launch`, `ricochet`, `charge`, `topple`, `shut`, `tumble` and `keel` for these, never a quick `slide` or `look`.
 10. **The camera has no head bob, shake or zoom.**
+11. **People carry their weight.** The game leans, nods, turns and settles them by itself, from how they move and what they say, so no scene spells it out. A move that ends in a bang calls `stage.startle(at, power)`, and people near it flinch. The numbers are at the top of `engine/body.js`.
 
 ## The numbers
 

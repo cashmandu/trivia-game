@@ -45,13 +45,23 @@ test('people on chairs keep much calmer than people on their feet', () => {
   assert.ok(seated > 0 && seated < standing / 8, `${seated} and ${standing} breaths`);
 });
 
-test('people stop shifting about while they pose, talk or walk', () => {
-  const stage = stageWith({ guest: guest(0) });
-  const it = stage.thing('guest');
+test('people stop shifting about while they pose, talk or walk, without snapping upright', () => {
+  for (const busy of [{ pose: 'raise' }, { talking: true }]) {
+    const stage = stageWith({ guest: guest(0) });
+    const it = stage.thing('guest');
+    run(stage, 3, () => {});
+    Object.assign(it, busy);
+    const before = it.body.ease;
+    stage.update(1 / 12);
+    assert.ok(it.body.ease > 0 && it.body.ease < before);
+    run(stage, 1, () => {});
+    assert.equal(it.body.ease, 0);
+    assert.equal(Math.abs(lifeOf(it, stage.time).sway), 0);
+  }
+  const it = stageWith({ guest: guest(0) }).thing('guest');
   assert.ok(lifeOf(it, 1));
-  assert.equal(lifeOf({ ...it, pose: 'raise' }, 1), null);
-  assert.equal(lifeOf({ ...it, talking: true }, 1), null);
   assert.equal(lifeOf({ ...it, idle: false }, 1), null);
+  assert.equal(lifeOf({ ...it, held: 1 }, 1), null);
 });
 
 test('moving about keeps every colour whole and both feet planted', () => {

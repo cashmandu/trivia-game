@@ -13,6 +13,7 @@ import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { lettersMissing } from '../engine/lettering.js';
+import { HANDS } from '../engine/arms.js';
 import { LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
 import { problemsWith } from '../engine/solids.js';
@@ -107,8 +108,12 @@ function checkBasics(scenario, rooms, errors) {
       const sizes = ['box', 'model'].includes(thing.shape) || thing.model ? 3 : 2;
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
-      if (thing.shape && !['card', 'panel', 'box', 'model'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
-      checkLooks(thing.looks ?? {}, where, errors);
+      if (thing.shape && !['card', 'panel', 'box', 'model', 'arm'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
+      checkLooks(thing.looks ?? {}, where, errors, thing.shape === 'arm' ? HANDS : LOOKS);
+      if (thing.shape === 'arm') {
+        if (!['left', 'right'].includes(thing.hand)) errors.push(`${where} is an arm, so it needs "hand": "left" or "right"`);
+        for (const [look, value] of Object.entries(thing.looks ?? {})) if (value?.holds && value.holds.length !== 2) errors.push(`${where}: "holds" in the look "${look}" needs to be [right, up] in metres from the wrist`);
+      }
       if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
         const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows'];
@@ -144,6 +149,13 @@ function checkBasics(scenario, rooms, errors) {
         const right = Array.isArray(steps) && steps.length && steps.every(([path, seconds]) => typeof path === 'string' && seconds > 0);
         if (!right) errors.push(`${where} has a gesture that needs "steps", each an art file and its seconds`);
       }
+      for (const { from, to, art, frames = 4 } of thing.changes ?? []) {
+        if (![from, to, art].every((path) => typeof path === 'string') || !(frames > 0)) errors.push(`${where} has one of "changes" that needs "from", "to" and "art", each an art file`);
+        const known = [thing, ...otherPictures({ ...thing, changes: [] })].map((look) => look?.art);
+        for (const path of [from, to]) if (!known.includes(path)) errors.push(`${where} has one of "changes" with ${path}, which it never shows`);
+      }
+      if (thing.stride !== undefined && !(thing.stride > 0)) errors.push(`${where} needs "stride" in metres`);
+      if (thing.eyes && !thing.eyes.every((eye) => eye?.length === 3)) errors.push(`${where} needs "eyes" to be a list of [x, y, how many pixels]`);
       if (![undefined, true, false, 'seated'].includes(thing.idle)) errors.push(`${where} needs "idle" to be true or "seated"`);
       if (thing.gestures && !thing.idle) errors.push(`${where} has "gestures", so it needs "idle": true`);
       if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
@@ -156,9 +168,9 @@ function checkBasics(scenario, rooms, errors) {
   }
 }
 
-function checkLooks(looks, where, errors) {
+function checkLooks(looks, where, errors, known = LOOKS) {
   for (const [look, value] of Object.entries(looks)) {
-    if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
+    if (!known.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${known.join(', ')}`);
     if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
     if (value?.talk && (['walk', 'cross', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
     if (value?.steps !== undefined && !(value.steps > 0 && value.frames > 1)) errors.push(`${where}: the look "${look}" needs "steps" above 0, and more than one of "frames"`);
@@ -294,6 +306,7 @@ function checkMove(beat, { room, problem }) {
     shoal: (value) => Boolean(room.shoals?.[value]) || `there is no shoal "${value}" in this room`,
     place: (value) => isPlace(value) || `there is no spot or thing "${value}" in this room`,
     places: (value) => (Array.isArray(value) && value.every(isPlace)) || `${JSON.stringify(value)} is not a list of places`,
+    point: (value) => (Array.isArray(value) && value.length === 3 && value.every((n) => typeof n === 'number')) || `${JSON.stringify(value)} should be 3 numbers`,
     flag: (value) => typeof value === 'boolean' || `${JSON.stringify(value)} should be true or false`,
     number: (value) => typeof value === 'number' || `${JSON.stringify(value)} should be a number`,
     seconds: (value) => (typeof value === 'number' && value >= 0) || `${JSON.stringify(value)} should be a number of seconds`,
@@ -354,12 +367,14 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       errors.push(`the model file ${path} is not valid JSON: ${error.message}`);
     }
   }
-  // A picture of another size would be squashed to fit the thing.
+  // A picture of another size would be squashed to fit the thing. Only a longer
+  // step may need more room at the sides.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
-    for (const look of otherPictures(thing)) {
+    for (const look of otherPictures({ ...thing, limb: undefined })) { // a bare arm is longer than the hand on it
       const size = imageSize(onDisk, look);
-      if (usual && size && String(size) !== String(usual)) {
+      const longStep = usual && size && look.steps && size[1] === usual[1] && size[0] > usual[0];
+      if (usual && size && String(size) !== String(usual) && !longStep) {
         errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);
       }
     }

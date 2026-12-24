@@ -117,7 +117,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
-| `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
+| `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
+| `hold` | A thing comes up in front of the lens and stays there, such as somebody else's hand or a map. For the hands of the person on the feed, use `reach`. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
@@ -167,6 +168,9 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `blink` | The front of someone again, with their eyes shut. See below |
 | `idle` | `true` for someone who breathes and shifts their weight while they stand still, or `"seated"` on a chair. See below |
 | `gestures` | What someone who is `idle` does now and then. See below |
+| `stride` | Metres that one step covers in the pictures of them walking. See below |
+| `changes` | Pictures in between two others, so that arms move instead of jumping. See below |
+| `eyes`, `loose` | Where their eyes are on `art`, and whether they wear long clothes. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
@@ -207,7 +211,11 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
-For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are enough: a step, the legs passing, the other step, the legs passing.
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Sixteen look smooth. A strip may be wider than `art`, to make room for a long step, but must be as tall.
+
+`stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
+
+The screen shows 12 pictures a second, so give `talk` 24 frames at 12 `framesPerSecond`, which is two seconds of talking. The first frame has the mouth shut: everyone starts there, a breath before their first word.
 
 A pose can have a strip of its own with the mouth moving, in `talk`. It shows when they speak in that pose:
 
@@ -221,6 +229,17 @@ A pose can have a strip of its own with the mouth moving, in `talk`. It shows wh
 `blink` on the thing itself is `art` again with the eyes shut, such as `"blink": "art/dealer-blink.png"`. It shows for a moment every few seconds, while they stand facing us and do nothing else.
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
+
+**Pictures in between** make someone's arms travel from one pose to another. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
+
+```json
+"changes": [
+  { "from": "art/dealer.png", "to": "art/dealer-explain.png", "art": "art/dealer-to-explain.png" },
+  { "from": "art/dealer-explain.png", "to": "art/dealer-loupe.png", "art": "art/dealer-explain-to-loupe.png" }
+]
+```
+
+One strip does for both ways: it plays backward to go back. It takes as long as the `pose` move does. It works for `art`, `looks`, `views` and the pictures in `gestures`, and any two that no strip joins change at once, as before.
 
 **People who face one way** can have a picture for each side they are seen from, in `views`. The game shows the one that fits where the person on the feed is standing, so guests in a group keep facing each other as someone walks past:
 
@@ -246,7 +265,7 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
 }
 ```
 
-**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They stop while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
+**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They calm down while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
 
 ```json
 "gestures": [
@@ -255,7 +274,48 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
 ]
 ```
 
-A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once.
+A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once. Give one where they laugh `"laugh": true`: their shoulders shake, and a friend beside them who has one too joins in a moment later. A look can have it as well.
+
+**What everyone does by themselves.** You never write these in a scenario:
+
+- They lean into a walk, settle after it, and give a little at the knees when their arms come to rest.
+- They breathe in before a line and nod on its long words, its LOUD words and the last word of a sentence. So write the line the way it should sound.
+- Whoever stands within 3.5 metres looks at the one who speaks, and nods now and then if they have a part to play.
+- Eyes go first, then the head, then the shoulders. For someone without `views` only the eyes can, so say where they are in `eyes`: for each, the pixel where its dark row starts and how many pixels it is long, such as `[[35, 10, 3], [40, 10, 4]]`.
+- Some of them look up when the person on the feed comes close.
+- They flinch and look round when something heavy lands, falls over, breaks, slams, flashes, bursts or charges, and recoil when someone rushes past them.
+- With `"loose": true`, for gowns and long coats, the clothes swing a little after the person does.
+- Nobody does any of it at the same moment as anybody else.
+
+### Hands and arms
+
+The person on the feed has arms, so a hand never floats about on its own. An arm hangs from the shoulder and bends at the elbow and the wrist. It is flat pictures on real bones, drawn in the room at its true size, so the lamps light it and things can be in front of it. Give each room where you see them a `left arm` and a `right arm`:
+
+```json
+"right arm": {
+  "shape": "arm", "hand": "right", "size": [0.252, 0.313], "at": [0, 0], "hidden": true,
+  "art": "shared/art/carter-right-open.png", "limb": "shared/art/carter-arm-right.png",
+  "looks": { "grip": { "art": "shared/art/carter-right-grip.png", "frames": 6, "holds": [-0.006, 0.076] } }
+}
+```
+
+`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the bare arm, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
+
+The move `reach` does the rest:
+
+```json
+{ "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip" },
+{ "together": [{ "move": "swing", "thing": "door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 }, { "move": "open", "thing": "door" }] },
+{ "move": "reach", "thing": "right arm", "away": true }
+```
+
+- `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel.
+- `inFront` holds the hand up in front of the eyes instead, as [right, up, ahead] in metres.
+- `away` lets go and brings the hand down, out of sight. `down` lets the arm hang with whatever is in the hand, such as a case. It swings while they walk, and shows when they look down. `turn` bends the wrist.
+- Leave out `seconds` and the hand takes its usual time. `hurry` is twice as fast, for a fright.
+- An arm is as long as a real one, about 0.65 m from the shoulder to the wrist when it is stretched. So stand close enough: a hand that cannot get there stops short.
+- To put something in a hand, set `"on": "right arm"` on it, measured from the spot the hand holds. To pick something up, `carry` it `"by": "right arm"`.
+- Look at what the hand does. Arms come from below, so what you see of them depends on where the person looks.
 
 ### 3D models
 

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FEED } from '../engine/config.js';
+import { toRadians } from '../engine/camera.js';
+import { CAMERA, FEED } from '../engine/config.js';
 import { masonry, stoneAt } from '../engine/masonry.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
@@ -21,17 +22,19 @@ function openings(changes, at, yaw = 0, y = 90) {
 
 const near = (found, expected) => assert.ok(Math.abs(found - expected) <= 1, `${found} pixels, not about ${expected}`);
 const thick = { thick: 1, facing: 'south' };
+/** How wide the doorway looks from so many metres away, in pixels. */
+const doorwayFrom = (away) => (1.2 / away) * (FEED.width / 2 / Math.tan(toRadians(CAMERA.horizontalFieldOfView) / 2));
 
 test('the inside of a thick wall narrows the view through its doorway', () => {
-  near(openings({}, [0.5, 0]), 49); // 1.2 metres wide, 5 away
-  near(openings(thick, [0.5, 0]), 41); // and 6 away at the back
+  near(openings({}, [0.5, 0]), doorwayFrom(5));
+  near(openings(thick, [0.5, 0]), doorwayFrom(6)); // the back is a metre further
 });
 
 test('a thick wall reaches back from its front, whichever way it was drawn', () => {
   const turned = { ...thick, from: wall.to, to: wall.from };
-  near(openings(turned, [0.5, 0]), 41);
-  near(openings(thick, [0.5, 11], 180), 41); // 5 metres from the back
-  near(openings({ ...thick, facing: 'north' }, [0.5, 0]), 49 * 1.25 - 12); // now 4 to 5 metres away
+  near(openings(turned, [0.5, 0]), doorwayFrom(6));
+  near(openings(thick, [0.5, 11], 180), doorwayFrom(6)); // 5 metres from the back
+  near(openings({ ...thick, facing: 'north' }, [0.5, 0]), doorwayFrom(5)); // now 4 to 5 metres away
 });
 
 test('someone in the doorway of a thick wall sees its inside, and out both ways', () => {

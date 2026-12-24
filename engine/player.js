@@ -54,7 +54,7 @@ export class Player {
   }
 
   get world() {
-    return { stage: this.stage, desk: this.desk, sound: this.sound, show: this.show, onMove: this.onMove };
+    return { stage: this.stage, desk: this.desk, sound: this.sound, show: this.show, onMove: this.onMove, people: this.scenario.people };
   }
 
   goTo(sceneId) {

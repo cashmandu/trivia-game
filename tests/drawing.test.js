@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FEED } from '../engine/config.js';
+import { toRadians } from '../engine/camera.js';
+import { CAMERA, FEED } from '../engine/config.js';
 import { missingLetters, textWidth, wrapText } from '../engine/font.js';
 import { lettering, lettersMissing } from '../engine/lettering.js';
 import { Renderer } from '../engine/renderer.js';
@@ -26,8 +27,9 @@ test('near things hide far ones, at the size the lens gives them', () => {
   const surface = new Renderer(FEED.width, FEED.height).draw(stageWith(), new Map(), { standIns: false });
   const row = Array.from({ length: FEED.width }, (_, x) => surface.get(x, 90));
   const red = row.filter((paint) => paint === color('#ff0000')).length;
-  // One metre wide, five away, 76 degree lens: 41 pixels less the darker edge.
-  assert.ok(red >= 34 && red <= 41, `${red} red pixels`);
+  // One metre wide and five away, less the darker edge.
+  const metre = FEED.width / 2 / Math.tan(toRadians(CAMERA.horizontalFieldOfView) / 2) / 5;
+  assert.ok(red >= metre * 0.83 && red <= metre + 1, `${red} red pixels`);
   assert.ok(row.includes(color('#0000ff')));
 });
 
@@ -38,7 +40,7 @@ test('a card high overhead still shows its face to someone looking up at it', ()
   Object.assign(stage.camera, stage.camera.anglesTo(stage.place('crate')));
   const surface = new Renderer(FEED.width, FEED.height).draw(stage, new Map(), { standIns: false });
   const column = Array.from({ length: FEED.height }, (_, y) => surface.get(FEED.width / 2, y));
-  // One metre tall and five away: 41 pixels if it faced them exactly, 9 if it stayed upright.
+  // One metre tall and five away: 36 pixels if it faced them exactly, 8 if it stayed upright.
   assert.ok(column.filter((paint) => paint === color('#ff0000')).length > 24);
 });
 

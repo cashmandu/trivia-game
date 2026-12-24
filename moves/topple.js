@@ -13,6 +13,7 @@ export default {
     const from = thing.tip;
     return (t) => {
       thing.tip = between(from, degrees, gravity(t));
+      if (t >= 1) stage.startle(thing.at, Math.min(1, 0.3 + thing.size[1] / 2));
     };
   },
 };
