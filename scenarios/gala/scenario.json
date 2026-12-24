@@ -338,8 +338,8 @@
           { "sound": "shared/sounds/heels-5-steps.mp3" },
           { "move": "walk", "to": "inside van gogh", "look": "machine face" }
         ] },
-        { "move": "look", "at": "stand here sign" },
-        { "pause": 0.5 },
+        { "move": "look", "at": [-30.03, 0.67, 15.8] },
+        { "pause": 1.1 },
         { "together": [
           { "sound": "shared/sounds/heels-2-steps.mp3" },
           { "move": "walk", "to": "stand here", "look": "machine face", "lookOver": 1 }
@@ -398,10 +398,16 @@
           { "move": "throw", "thing": "petal wheel", "at": [-30.338, 0.97, 16.8], "arc": 0, "turns": 1, "seconds": 0.42 },
           { "inOrder": [{ "pause": 0.45 }, { "move": "hide", "thing": "petal wheel" }] },
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.45, "seconds": 0.4 },
-          { "inOrder": [{ "pause": 0.18 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "tumble", "to": [-28.55, 16.95], "turns": 0, "facing": 12, "seconds": 1.1 }] }
+          { "inOrder": [{ "pause": 0.18 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "keel", "to": [-29.05, 18.05], "look": [-30.2, 0.68, 16.75], "slip": 0.4, "seconds": 1.9 }] }
         ] },
-        { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.045, "count": 70, "speed": 1.8, "seconds": 0.7 },
-        { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.04, "count": 40, "speed": 1.3, "seconds": 0.9 },
+        { "sound": "audio/body-thud.mp3" },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 18, "speed": 2.2, "seconds": 0.3 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.9, "seconds": 0.35 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 16, "speed": 2.1, "seconds": 0.3 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.8, "seconds": 0.4 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.7, "seconds": 0.45 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 8, "speed": 1.4, "seconds": 0.5 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 5, "speed": 1, "seconds": 0.8 },
         { "move": "cover", "with": "dark", "seconds": 0.6 }
       ],
       "result": "failure",

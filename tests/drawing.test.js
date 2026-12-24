@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { missingLetters, textWidth, wrapText } from '../engine/font.js';
+import { lettering, lettersMissing } from '../engine/lettering.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { color } from '../engine/surface.js';
@@ -39,6 +40,35 @@ test('a card high overhead still shows its face to someone looking up at it', ()
   const column = Array.from({ length: FEED.height }, (_, y) => surface.get(FEED.width / 2, y));
   // One metre tall and five away: 41 pixels if it faced them exactly, 9 if it stayed upright.
   assert.ok(column.filter((paint) => paint === color('#ff0000')).length > 24);
+});
+
+test('lying on one side turns the picture a quarter round, lit as before', () => {
+  const lamp = { shape: 'box', size: [0.1, 0.1, 0.1], at: [1, 3, 3], glow: true, light: { reach: 9 } };
+  const things = { crate: { shape: 'box', size: [1, 0.4, 1], at: [0.5, 1.7, 5], color: '#c08040' }, lamp };
+  const stage = new Stage({ room: { sky: '#000000', spots: room.spots, things } });
+  stage.enter('room');
+  stage.standAt('here');
+  const shot = () => new Renderer(100, 100).draw(stage, new Map(), { standIns: false }).pixels.slice();
+  const upright = shot();
+  stage.camera.lean = 90;
+  const lying = shot();
+  const same = upright.filter((paint, i) => paint === lying[(99 - (i % 100)) * 100 + Math.floor(i / 100)]).length;
+  assert.ok(same > 9900, `${same} of 10,000 pixels are where they should be`);
+  assert.ok(new Set(upright).size > 5);
+});
+
+test('ornate signs fill their plate and get smaller with it', () => {
+  const lettersAt = (far) => {
+    const sign = { text: 'DALÍ', font: 'ornate', at: [0, 1.6, far], facing: 'south', size: [3, 1], color: '#ff0000', plate: null, glow: true };
+    const stage = new Stage({ room: { sky: '#000000', spots: room.spots, signs: [sign] } });
+    stage.enter('room');
+    stage.standAt('here');
+    return new Renderer(FEED.width, FEED.height).draw(stage, new Map()).pixels.filter((paint) => paint === color('#ff0000')).length;
+  };
+  assert.ok(lettersAt(5) > 3 * lettersAt(10) && lettersAt(10) > 50, `${lettersAt(5)} and ${lettersAt(10)} pixels`);
+  assert.deepEqual(lettersMissing('Dalí & Picasso, 1937!'), []);
+  assert.deepEqual(lettersMissing('A©'), ['©']);
+  assert.equal(lettering('DALÍ', { color: '#ff0000' }).width, lettering('DALI', { color: '#ff0000' }).width);
 });
 
 test('every pixel is solid', () => {

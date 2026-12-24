@@ -77,12 +77,14 @@ class Pool {
     const under = eyeY < height && eyeX > x1 && eyeX < x2 && eyeZ > z1 && eyeZ < z2;
     const mixed = [0, 0, 0];
     for (let y = 0; y < surface.height; y++) {
-      const up = (view.centerY - y - 0.5) / view.focal;
-      const rise = up * view.cosPitch + view.sinPitch;
-      if (!under && rise >= 0) continue; // it looks over the water
-      const ahead = view.cosPitch - up * view.sinPitch;
+      const above = (view.centerY - y - 0.5) / view.focal;
       for (let x = 0; x < width; x++) {
-        const across = (x + 0.5 - view.centerX) / view.focal;
+        const aside = (x + 0.5 - view.centerX) / view.focal;
+        const up = above * view.cosLean - aside * view.sinLean;
+        const rise = up * view.cosPitch + view.sinPitch;
+        if (!under && rise >= 0) continue; // it looks over the water
+        const ahead = view.cosPitch - up * view.sinPitch;
+        const across = aside * view.cosLean + above * view.sinLean;
         const dx = across * view.cosYaw + ahead * view.sinYaw;
         const dz = ahead * view.cosYaw - across * view.sinYaw;
         const index = y * width + x;
@@ -168,8 +170,9 @@ class Pool {
       const ahead = ox * view.sinYaw + oz * view.cosYaw;
       const forward = ahead * view.cosPitch + oy * view.sinPitch;
       if (forward < view.near) return 0;
-      const px = Math.floor(view.centerX + (right * view.focal) / forward);
-      const py = Math.floor(view.centerY - ((oy * view.cosPitch - ahead * view.sinPitch) * view.focal) / forward);
+      const up = oy * view.cosPitch - ahead * view.sinPitch;
+      const px = Math.floor(view.centerX + ((right * view.cosLean - up * view.sinLean) * view.focal) / forward);
+      const py = Math.floor(view.centerY - ((up * view.cosLean + right * view.sinLean) * view.focal) / forward);
       if (px < 0 || px >= surface.width || py < 0 || py >= surface.height) return 0;
       const index = py * surface.width + px;
       const past = depth[index] ? forward - 1 / depth[index] : -1;

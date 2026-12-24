@@ -69,6 +69,7 @@ export class Stage {
     if (!spot) throw new Error(`There is no spot called "${spotName}" in ${this.roomName}`);
     this.camera.carried = null;
     this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
+    this.camera.lean = 0;
     if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
   }
 

@@ -100,6 +100,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
+| `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
 | `open`, `shut` | Doors and lids |
 | `burst` | Rubble, splinters, sparks or gore |
 | `shower` | Paper, keys, snow or confetti rains down |
@@ -126,7 +127,7 @@ Each room can have:
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. A `speckle` of a few colours, with a `grain` in metres, makes grass or gravel. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
-- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside.
+- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. The letters stand 4 cm in front of `at`.
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`things`**: everything else, props and people alike.
