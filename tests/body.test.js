@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BREATH_IN, bodyOf, stresses } from '../engine/body.js';
+import { BREATH_IN, HUSH, flinchOf, turnHead } from '../engine/body.js';
+import { lifeOf } from '../engine/idle.js';
 import { withEyes, withHead } from '../engine/heads.js';
 import { artFor } from '../engine/looks.js';
 import { Stage } from '../engine/stage.js';
@@ -24,48 +25,43 @@ const run = (stage, seconds, each = () => {}) => {
 const strip = (name) => ({ name, frame: () => name, piece: (n) => `${name} ${n}` });
 const artOf = (...names) => new Map(names.map((name) => [name, strip(name)]));
 
-test('someone leans the way they set off, back again as they stop, and then stands straight', () => {
-  const stage = stageWith({ man: person([0, 5]) });
-  const man = stage.thing('man');
-  const leans = [];
-  const go = (i, speed) => {
-    man.at = [man.at[0] + speed * FRAME, ...man.at.slice(1)];
-  };
-  run(stage, 1, (i) => go(i, Math.min(2.4, i * 0.6)));
-  leans.push(bodyOf(man, 0).lean);
-  let [first, last] = [0, 0];
-  const other = stageWith({ man: person([0, 5]) });
-  const him = other.thing('man');
-  run(other, 2.5, (i) => {
-    him.at = [him.at[0] + (i > 0 && i < 13 ? 2.4 * FRAME : 0), ...him.at.slice(1)];
-    if (i < 8) first = Math.max(first, him.body.lean);
-    else last = Math.min(last, him.body.lean);
-  });
-  assert.ok(first > 0.02 && last < -0.02, `${first} then ${last}`);
-  run(other, 3);
-  assert.ok(Math.abs(him.body.lean) < 0.002);
+test('people who talk, pose or walk keep their outline: nothing leans, nods or breathes', () => {
+  for (const busy of [{ talking: true }, { pose: 'raise' }, { walks: true }]) {
+    const stage = stageWith({ man: person([0, 5]), other: person([1, 5]) });
+    const man = stage.thing('man');
+    run(stage, 2);
+    if (busy.talking) stage.talk('man', true, { line: 'The paddle is YOURS, madam. Bid on the last lot only.', seconds: 5 });
+    else Object.assign(man, busy);
+    run(stage, 4, (i) => {
+      if (busy.walks) man.at = [man.at[0] + 2.4 * FRAME, ...man.at.slice(1)];
+      const { rise, lean, dip } = lifeOf(man, stage.time);
+      if (i > 6) assert.deepEqual([rise, Math.abs(lean), Math.abs(dip)], [0, 0, 0]);
+    });
+  }
 });
 
-test('nods fall on long words, loud words and the ends of sentences, never two at once', () => {
-  const found = stresses('The paddle is yours. Bid on the LAST lot only, madam.', 5);
-  assert.ok(found.length >= 3);
-  assert.ok(found.every((at, i) => at < 5 && (i === 0 || at - found[i - 1] >= 0.55)));
-  assert.deepEqual(stresses('So we go on', 2), []);
-});
-
-test('whoever speaks breathes in first, and their mouth starts on the first picture', () => {
+test('whoever speaks starts and ends with their mouth shut, and keeps their hands up in case they go on', () => {
   const stage = stageWith({ man: person([0, 5]) });
   const man = stage.thing('man');
+  const art = artOf('still', 'talk');
+  const shown = () => artFor(man, art, stage.camera.eye, stage.time).picture.name;
   run(stage, 1);
   stage.talk('man', true, { line: 'Good evening, madam.', seconds: 2 });
   assert.equal(man.clock, 0);
-  assert.ok(bodyOf(man, stage.time + BREATH_IN).rise > 0);
   run(stage, BREATH_IN);
   assert.ok(man.clock < FRAME * 1.01);
+  run(stage, 1);
+  stage.talk('man', false);
+  stage.update(FRAME);
+  assert.deepEqual([man.clock, shown()], [0, 'talk']);
+  run(stage, HUSH - 2 * FRAME);
+  assert.equal(shown(), 'talk');
+  run(stage, 2 * FRAME);
+  assert.equal(shown(), 'still');
 });
 
-test('people nearby look at whoever speaks, each a moment apart, and others do not', () => {
-  const stage = stageWith({ host: person([0, 5]), near: person([1, 5]), beside: person([-1, 5]), far: person([9, 5]) });
+test('those with a part in the conversation look at whoever speaks, each a moment apart, and others do not', () => {
+  const stage = stageWith({ host: person([0, 5]), near: person([1, 5]), beside: person([-1, 5]), far: person([9, 5]), guest: person([1, 6], { looks: {} }) });
   run(stage, 1);
   stage.talk('host', true, { line: 'Welcome to the gala.', seconds: 3 });
   const [near, beside, far] = ['near', 'beside', 'far'].map((name) => stage.thing(name).looking);
@@ -73,6 +69,7 @@ test('people nearby look at whoever speaks, each a moment apart, and others do n
   assert.equal(beside.at, 'host');
   assert.notEqual(near.from, beside.from);
   assert.equal(far, null);
+  assert.equal(stage.thing('guest').looking, null);
   assert.equal(stage.thing('host').looking, null);
 });
 
@@ -88,8 +85,8 @@ test('something heavy landing makes people near it flinch away, but not a droppe
   const stage = flinch([1.5, 1.5, 1]);
   const [left, right, far] = ['left', 'right', 'far'].map((name) => stage.thing(name));
   run(stage, 0.5);
-  assert.ok(bodyOf(left, stage.time).lean < bodyOf(right, stage.time).lean);
-  assert.ok(bodyOf(left, stage.time).dip > 0.01);
+  assert.ok(flinchOf(left, stage.time).lean < flinchOf(right, stage.time).lean);
+  assert.ok(flinchOf(left, stage.time).dip > 0.01);
   assert.equal(far.scare, null);
   assert.ok(flinch([0.2, 0.1, 0.1]).thing('left').scare.power < left.scare.power / 2);
   const glove = stageWith({ glove: { size: [0.2, 0.1], at: [0, 1, 5] }, left: person([-2, 5]) });
@@ -195,4 +192,24 @@ test('someone on a chair only turns their head to look round, and stays as they 
   Object.assign(stage.camera, stage.camera.anglesTo([0, 1, 5]));
   stage.update(1 / 12);
   assert.notEqual(man.shown.name, 'back');
+});
+
+test('a head turned on still shoulders stays that way for a moment', () => {
+  const [back, mirrored, aside] = [180, -180, 135].map((round) => ({ name: 'any', round }));
+  const man = {};
+  let time = 0;
+  const heads = (wanted, seconds) => {
+    const seen = [];
+    for (const end = time + seconds; time < end - 0.001; time += 1 / 12) {
+      turnHead(man, back, wanted, true, time);
+      seen.push(man.head?.round ?? null);
+    }
+    return seen;
+  };
+  assert.deepEqual([...new Set(heads(mirrored, 1))], [null]); // the back is the same from either side
+  assert.deepEqual([...new Set(heads(aside, 0.4))], [null, 135]); // the eyes went first
+  const after = heads(back, 1);
+  assert.equal(after[0], 135);
+  assert.equal(after.at(-1), null);
+  assert.ok(after.filter(Boolean).length >= 4);
 });

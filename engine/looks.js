@@ -58,7 +58,7 @@ function gesturing({ gesture, gestures }, view, time) {
   return null;
 }
 
-/** A look is a path, or { art, frames, framesPerSecond or steps, talk } for an animation. */
+/** A look is a path, or { art, frames, framesPerSecond or steps, talk, left } for an animation. */
 export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look);
 
 /** Every picture of someone besides their everyday one, each as { art, frames, ... }. */
@@ -67,29 +67,30 @@ export function otherPictures({ looks = {}, views = {}, gestures = [], blink, li
   const doing = [looks, ...sides.map((side) => side?.looks)].flatMap((some) => Object.values(some ?? {}).map(lookOf));
   const eyes = [blink, ...sides.map((side) => side?.blink)].filter(Boolean).map(lookOf);
   const mouths = doing.flatMap((look) => (look?.talk ? [lookOf(look.talk)] : []));
+  const lefts = doing.flatMap((look) => (look?.left ? [{ ...look, art: look.left }] : []));
   const held = gestures.flatMap(({ steps = [] }) => steps.map(([path]) => ({ art: path })));
   const bare = limb ? [{ art: limb }] : []; // of an arm
-  return [...doing, ...mouths, ...sides, ...held, ...eyes, ...bare, ...changes.map(({ art, frames = 4 }) => ({ art, frames }))];
+  return [...doing, ...lefts, ...mouths, ...sides, ...held, ...eyes, ...bare, ...changes.map(({ art, frames = 4 }) => ({ art, frames }))];
 }
 
 /** The side of someone that shows, with what they can do on that side. Without looks of its own, someone turns to the front to do something. */
 const sideOf = ({ art, blink, views }, name) => (name === 'front' ? { art, blink } : lookOf(views[name]));
 
 /** What someone is doing that has a picture of its own: the name of the look and the look itself, or undefined. */
-function doing({ walk, pose, talking, looks }, side, view, has) {
+function doing({ walk, pose, talking, hushing, looks }, side, view, has) {
   const wanted = [];
   if (walk.speed > WALKING) {
-    if (walk.away > 0.6) wanted.push('leave');
-    else if (Math.abs(walk.across) > 0.6) wanted.push('cross');
+    if (walk.way === 'away') wanted.push('leave');
+    else if (walk.way === 'across') wanted.push('cross');
     wanted.push('walk');
   }
   wanted.push(pose);
-  if (talking && (view === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
+  if ((talking || hushing) && (view === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
   for (const name of wanted) {
     const own = side.looks?.[name];
     const look = lookOf(own ?? looks[name]);
     const mouth = talking && name === pose && look?.talk && has(lookOf(look.talk).art) ? lookOf(look.talk) : null;
-    if (mouth || (look && has(look.art))) return { name, own: Boolean(own), art: look.art, shows: (mouth ?? look).art };
+    if (mouth || (look && has(look.art))) return { name, own: Boolean(own), art: look.art, shows: (mouth ?? look).art, left: look.left };
   }
 }
 
@@ -132,7 +133,8 @@ function between({ change }, art) {
 
 /**
  * The loaded art to draw a thing with now, or undefined if it has none.
- * mirrored: "cross" is drawn heading right and flipped to go left.
+ * mirrored: "cross" is drawn heading right and flipped to go left, unless it
+ * has a picture for the "left".
  * head: the side their head shows, if that has turned before the rest.
  * eyes: which way they look, -1 left and 1 right, if they only do that.
  * eye and time: where it is seen from and when, for people with "views" and
@@ -148,6 +150,8 @@ export function artFor(thing, art, eye, time) {
   const mirrored = now && !now.own ? now.name === 'cross' && thing.walk.across < 0 : view.mirrored;
   const changing = eye && between(thing, art);
   if (changing) return { picture: changing, mirrored };
+  const left = now && mirrored && !now.own && art.get(now.left);
+  if (left) return { picture: left, mirrored: false };
   if (now) return { picture: art.get(now.shows), mirrored };
   const gesture = art.get(gesturing(thing, view.name, time));
   if (gesture) return { picture: gesture, mirrored };

@@ -7,7 +7,7 @@ import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
-import { isSomeone, newBody, speak, startle } from './body.js';
+import { isSomeone, speak, startle } from './body.js';
 import { changeOf } from './looks.js';
 import { facingOf, mount } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
@@ -168,17 +168,18 @@ export class Stage {
     }
   }
 
-  /** How someone is moving as seen from the camera, for art that walks. */
-  walkOf({ at, before }, seconds) {
+  /** How someone is moving as seen from the camera, for art that walks. Whoever rides on something, or is put somewhere, doesn't walk. */
+  walkOf({ at, before, walk, mount }, seconds) {
     const [east, north] = [(at[0] - before[0]) / seconds, (at[2] - before[2]) / seconds];
     const speed = Math.hypot(east, north);
-    if (!(speed > 0.01)) return { speed: 0, across: 0, away: 0 };
+    if (mount || !(speed > 0.01) || speed > FASTEST * 2) return { speed: 0, across: 0, away: 0 };
     const yaw = toRadians(this.camera.yaw);
-    return {
-      speed, // metres per second
-      across: (east * Math.cos(yaw) - north * Math.sin(yaw)) / speed, // -1 left, 1 right
-      away: (east * Math.sin(yaw) + north * Math.cos(yaw)) / speed, // -1 toward, 1 away
-    };
+    const across = (east * Math.cos(yaw) - north * Math.sin(yaw)) / speed; // -1 left, 1 right
+    const away = (east * Math.sin(yaw) + north * Math.cos(yaw)) / speed; // -1 toward, 1 away
+    // Going slantwise they keep to the side they showed, or they would flip to and fro round a corner.
+    const fits = (part, way) => part > (walk?.way === way ? 0.6 : 0.7);
+    const way = fits(away, 'away') ? 'away' : fits(Math.abs(across), 'across') ? 'across' : 'toward';
+    return { speed, across, away, way }; // the speed is in metres per second
   }
 
   /**
@@ -188,6 +189,7 @@ export class Stage {
    */
   talk(person, talking, said) {
     const thing = this.things.get(person);
+    if (thing) thing.hushing = thing.talking && !talking ? { since: this.time } : null;
     if (thing) thing.talking = talking;
     if (talking && said) speak(this, person, { ...said, at: thing?.visible ? thing.at : said.onFeed ? this.camera.at : null });
     if (thing) this.repose(thing);
@@ -342,7 +344,6 @@ function makeThing(name, def) {
     pose: 'stand',
     idle: def.idle ?? false, // breathes and shifts about while standing still
     stride: def.stride ?? null, // metres of ground a step covers in the pictures of them walking
-    loose: def.loose ?? false, // long clothes, which swing a little late
     eyes: def.eyes ?? null, // where the eyes are on "art"
     glance: 0, // degrees turned aside, to look at someone
     shown: null, // for people with views, the side of them that shows
@@ -351,9 +352,9 @@ function makeThing(name, def) {
     eyesTo: 0, // which way they look out of the corner of their eyes, -1 left and 1 right
     looking: null, // what they look at, from when, until when, and whether they turn all the way
     noticed: false, // that whoever is on the feed is close by
-    body: newBody(), // how they lean and sink, and how fast
+    ease: 1, // how much their breathing shows, 0 to 1
     saying: null, // since when, once they have said something
-    nods: [], // when
+    hushing: null, // since when they have been silent, right after a line
     scare: null, // when they flinch, how badly and which way
     clock: null, // the time by which their moving pictures run
     changes: def.changes ?? [], // pictures between two others

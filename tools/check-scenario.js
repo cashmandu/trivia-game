@@ -173,7 +173,12 @@ function checkLooks(looks, where, errors, known = LOOKS) {
     if (!known.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${known.join(', ')}`);
     if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
     if (value?.talk && (['walk', 'cross', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
+    if (value?.left !== undefined && (look !== 'cross' || typeof value.left !== 'string')) errors.push(`${where}: the "left" in the look "${look}" needs an art file, and only "cross" can have one`);
     if (value?.steps !== undefined && !(value.steps > 0 && value.frames > 1)) errors.push(`${where}: the look "${look}" needs "steps" above 0, and more than one of "frames"`);
+    for (const { frames = 1, order } of [value, value?.talk].filter((one) => one?.order !== undefined)) {
+      const right = Array.isArray(order) && order.length && order.every((n) => Number.isInteger(n) && n >= 0 && n < frames);
+      if (!right) errors.push(`${where}: the look "${look}" has an "order" that must list its "frames", counting from 0`);
+    }
   }
 }
 
