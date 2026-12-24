@@ -2,6 +2,8 @@
 
 A first-person browser trivia game. The player sits at a desk and advises someone on a live feed. Three people work here, each with their own Claude, so these rules keep our work fitting together.
 
+**New here? Read [`docs/README.md`](docs/README.md) first.** It explains the whole game, says what to read for your task, and has you build something small in ten minutes.
+
 ## The one big rule
 
 **The engine never knows about a story.** A new scenario is one new folder in `scenarios/`, with no changes anywhere else. If a story needs something the game cannot do, add it as a reusable piece that any scenario could use, never as a special case.
@@ -17,6 +19,8 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 | `scenarios/<name>/` | `script.md` (the story), `scenario.json` (what happens), `stage.json` (rooms and things), `map/` (floor plan), `art/`, `audio/` |
 | `tools/` | Checker, previewer, local server and the new-scenario command |
 | `tests/` | Tests, run with `npm test` |
+| `docs/` | The story, how everything works and is animated, a sheet for each character, decisions, and what is built (`docs/status.md`) |
+| `workshop/` | Not part of the game: tools for filming, timing and pictures, the original pictures, old scripts |
 
 ## Turning a script into a scenario
 

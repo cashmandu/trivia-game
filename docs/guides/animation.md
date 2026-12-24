@@ -1,0 +1,198 @@
+# How everything is animated
+
+Read this before touching or ordering any picture of a person, an animal or a hand, and before you animate a new scene. The rules hold in every art style. Only the numbers marked "in this style" belong to today's look ([style.md](style.md)).
+
+## The five rules behind everything
+
+1. **Only what acts changes.** From one picture to the next, every pixel without a reason to move is the very same pixel. Copy the last picture and change a part. Never redraw the whole person.
+2. **People are calm.** Body language is natural and sparing unless the story asks for more. Someone who stands about stands still.
+3. **Few clear poses, held.** Get into a pose in one or two pictures, hold it for a second or more, come back.
+4. **Everything has weight.** It gets going gently and stops gently. Only impacts are sudden.
+5. **Every change has a cause.** A guard flinches because a gun went off. Nothing moves to look busy.
+
+An earlier version broke the first rule: arms and heads were cut out and turned, and bodies leaned, nodded and breathed as a whole. It looked as if people twitched and changed shape when they talked. It was thrown out. Don't bring it back.
+
+## Timing
+
+The screen shows 12 pictures a second. Not everything uses all of them:
+
+| What | Pictures a second | Each picture stays |
+| --- | --- | --- |
+| Walking, running, falling, fights, everything thrown | 12 | 1/12 s |
+| Gestures, talking, glances | 6 | 1/6 s |
+| The view, doors, cars, props | 12 | 1/12 s |
+| Breathing | a change every 2 to 3 s | |
+
+No picture ever shows for a single 1/12 second between two others, except in a walk, a run or a fast action.
+
+## People
+
+People are flat painted figures that always face the camera, in a room that is 3D. Everything else is a 3D model: cars, doors, statues, props, furniture.
+
+### Standing
+
+- **Breath:** the chest and shoulders rise by one pixel (0.012 m in this style), hold, and drop again. Once every 4.6 to 6.2 seconds, everybody at a different time. Head and legs don't move.
+- **Blink:** 1/6 second, about every 4 seconds.
+- **A glance or a gesture:** one person in the room at a time, once in 10 to 24 seconds. Never within 2 seconds of walking, talking or posing.
+- These happen by themselves (`engine/idle.js`). A gesture that the player must see is a `pose` in the scene.
+
+### Talking
+
+- **One picture of the body, 3 to 6 pictures of the mouth.** The outline doesn't change by a single pixel.
+- Three mouths are enough: shut, half open, open. Store each once, and list the order they show in with `order`. The order in use is shut, half, open, half, open, shut, half, open, open, half, open, shut.
+- The mouth is shut at the start, in pauses and at the end.
+- **No head bob while talking.**
+- One pose per line. It stays up for 0.8 seconds after the line, in case the person goes on.
+
+### Gestures and poses
+
+- A pose keeps the legs, feet and clothes of the standing picture, to the pixel. Only the arm, the hand and the head differ.
+- A strip is: half way, held. The game plays it forwards, holds the last picture, and plays it backwards.
+- Say in the scene when it ends, with the pose `""`, and give the next thing a moment to breathe.
+
+### Turning
+
+- Eyes, then head, then shoulders, 1/6 second each.
+- Through the side views there are pictures for: front, half-turned, side, half-turned away, back. Never flip from front to back in one picture.
+- When somebody sets off, 1/12 second for each side.
+
+### Walking and running
+
+- 8 pictures for a walk in this style, 4 to 8 for a run, at 12 a second.
+- **Tie the steps to the ground covered, not to the clock.** `stride` is how many metres one round of the strip covers. Feet then never slide, however fast the person goes.
+- The body is lowest as a foot lands and highest as the legs pass each other.
+- Arms swing opposite to the legs, elbows loose. The head and the body keep their shape.
+- In a side view, one leg is in front for half the round, then the other. If both halves show the same leg in front, it looks like limping. It is the most common mistake in generated pictures.
+- Usual speed 2.4 m a second, hurry twice as fast. Everyone, always.
+
+### A fright
+
+One picture to get there, 0.5 to 1 second held, a slow return. It happens by itself near anything that calls `stage.startle(at, power)`, from a power of 0.3. Nothing else makes people jump.
+
+### Falling and being hit
+
+A strip of 5 to 8 pictures at 12 a second. The last one stays. Move the thing with `slide` at the same time if the person ends up somewhere else. Bodies speed up until they land, and stop dead.
+
+### Keeping one person the same person
+
+- Same face, hair, clothes, colours and shoes in every picture. Put all of someone's pictures side by side on a bright plain background to check.
+- All pictures of a person share one palette.
+- **What they carry stays in the same hand** until they put it down or hand it over. Being mirrored doesn't count as handing over.
+- A flower, badge, scarf or case on one side needs its own pictures for the other direction: `left`. Mirroring moves it to the wrong side.
+- All pictures of a person have the same height, with the feet on the same line. They may be wider or narrower.
+- No two people near each other share a face or the colour of their clothes.
+
+## Carter's hands and arms
+
+The player sees through Carter's eyes. When she does something with her hands in view, show it.
+
+- Hands are flat pictures, in life size, on arms with real bones: shoulder, elbow, wrist. The game bends them so that the hand is where it has to be (`engine/arms.js`). Use `reach`, never `hold`, for her hands.
+- Her sleeves are long, matte and black, tucked into the cuffs of shiny black gloves. A gold bracelet sits on the right wrist, in every shot.
+- An arm reaches 0.65 m from the shoulder. Stand about 0.6 m from a door, and look at the hand while it works.
+- The hand moves first and fastest in the first third of the way, then slows down as it gets there. It takes 0.3 seconds, plus 1 second for every 1.5 metres.
+- **A door by hand (`unlatch`):** the hand comes over the handle and presses, the handle is down after 0.4 seconds, the door gives just before, the hand pushes it along for a bit, lets go, and the door swings on alone. These times come from film of real people opening doors.
+- Closed hands show in front of what they hold, so nothing pokes through the fingers.
+
+## Things
+
+| It should | Do this |
+| --- | --- |
+| Fall | `fall`: 9.8 m a second squared. 1 m takes 0.45 s, 5 m a full second |
+| Fly in an arc | `throw`. Someone's hand lets go in the same frame |
+| Break | Swap it for its broken state in the same frame as the `shatter` and the `burst`, and make the sound there too |
+| Swing | `swing` with `settle`: big at first, then less and less |
+| Roll | It turns exactly as far as it has travelled |
+| Hang or lie in something that moves | `dangles`, `springs`, `slips`. They follow by themselves |
+| Close, slam | Speeds up, stops dead, sound in the same frame |
+| Flow, wave, burn | A strip that loops, 6 pictures a second |
+
+- Pieces and drops are thrown by a formula from the moment they start. They land, bounce once or twice and lie still. They stay where they are: the room should look like what happened there.
+- Cloth, crashes and struggles are worked out by a script before the game runs, never during it.
+
+## The view
+
+- Eyes at 1.6 m, 84 degrees, steady. No shake, no zoom, no change of lens, not even in an explosion.
+- A walk bobs by 2.5 cm, once a second, lowest as every other foot lands. `walk` does it by itself.
+- One move at a time turns the view. Fastest turn: 160 degrees a second.
+- **Look before it happens.** Turn the view to where something will happen, wait a moment, then let it happen. The player should see the cause and the start of every disaster.
+- When someone talks to Carter, she looks at them, level, from 1.2 to 2 metres away.
+- Falling over is the one time the view tips: `tumble`, `keel`, `sink`.
+
+## A disaster in seconds
+
+This is the marble bust, with its real times. Every disaster that works has this shape. To see the times of any scene, run `node workshop/tools/timeline.mjs gala bust`.
+
+| Seconds | What happens | Why |
+| --- | --- | --- |
+| before | The reply is spoken, confident | Nothing gives away whether it is right |
+| 0 to 11 | She walks there, opens the door by hand, goes in | A calm start |
+| 11.5 to 20 | She talks to the bust, looks round, and last at the red button | The player sees everything that is about to matter |
+| 23 to 24.4 | The hand comes up, stops for a quarter second, presses | The player's answer causes all that follows |
+| 24.9 | She steps back and looks up at the head | The view is where it will happen, before it happens |
+| 26 to 27.2 | The head wobbles by 4 degrees. "Aw, he's falling for me." | A second to understand it |
+| 28 | The spring pops up, the head flies, the view follows | One sudden movement, straight at the player |
+| 29.2 | Hit: sound, shatter, pieces, cracks, blood and fall, all in one picture | An impact is a single moment |
+| 29.2 to 31.2 | On the floor, among the pieces | Time to see what happened |
+| 31.2 | It gets dark, then black, then the ending | |
+
+## Takes: when bodies and things touch
+
+Moves place each thing on its own. When several of them touch the whole time, such as a dog and a lady pulling at one handbag, moves drift apart. A **take** solves that: one file that says, for each of the 12 pictures a second, where everything is and which picture it shows. The move `act` plays it. The game itself works nothing out.
+
+What is in the file:
+
+```json
+{
+  "framesPerSecond": 12,
+  "count": 189,
+  "marks": { "drag": [0, 60], "fight": [61, 100] },
+  "things": {
+    "dog": { "at": [[-61.9, 0, 19.4]], "picture": [0], "yaw": [270], "shown": [1] },
+    "leash": { "at": [[-61.9, 0.9, 19.1]], "line": [[[0, 0, 0], [0, -0.1, 0.4]]] }
+  }
+}
+```
+
+Each list has one entry per picture, or starts later with `from`. `at` is the place, `picture` the number in the thing's strip, `yaw`, `roll`, `tip` and `twist` how it is turned, `shape` how much a model is bent towards its other shapes, `line` the points of a rope, and `shown` whether it is there. The room names the file under `takes`, and a scene plays a part of it with `{ "move": "act", "take": "tug of war", "part": "drag" }`.
+
+How to make one:
+
+1. **Write a timetable.** Which second, who does what, where the weight is. The handbag scene has four parts: the dog drags her along, they fight over the bag, it tears, the dog is off.
+2. **Simulate the thing in the middle first.** The bag and its handles are pulled from both ends. Where the hands and the teeth must be follows from that.
+3. **Put a skeleton under each body**, 12 times a second: feet planted on the floor, weight leaning against the pull, hips before shoulders before arms.
+4. **Dress the skeleton with painted figures.** Cut the sheet's figures at the joints and bend them after the skeleton, large, and only then shrink them to pixels. Switch between two painted figures only while everything moves fast.
+5. **Cloth last.** A skirt is the painted gown laid over a simulated cloth.
+6. **Save:** a sheet of small pictures for each body, cropped tight, and the take.
+7. **Film it and look at every picture.** Do hands and bag touch? Do feet slide? Does anything pop?
+
+The scripts of that scene are in [`workshop/archive/takes`](../../workshop/archive/takes). Use a take only when bodies and things really touch. For everything else, moves are quicker to make and easier to change.
+
+## Bringing everything over to a new scene
+
+What a new scene gets without any work, as long as it is built from things and moves:
+
+| You write | You get |
+| --- | --- |
+| A thing with a `stand`, `side`, `back` picture | Breathing, blinking, turning through its sides, facing the way it walks |
+| `slide` or `charge` with the name of a person | Steps tied to the ground, setting off and stopping gently |
+| A `line` with a `speaker` | Moving mouth, pose held, the others looking over |
+| `walk`, `look` | Speed, bob, footsteps, no turn too fast |
+| `fall`, `throw`, `burst`, `shatter` with a bang | People near it flinch, pieces stay |
+| `light` on lamps | Shadows, bright edges, bounce, moving light |
+
+So a new scene needs three things: the pictures of any new person ([pictures.md](pictures.md#what-to-ask-for)), models of new things, and the beats.
+
+## Before you call it finished
+
+Look at it, picture by picture. The tools are in [`workshop/tools`](../../workshop/tools).
+
+- [ ] `film.mjs` the scene. Does it read without sound?
+- [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back
+- [ ] `measure.py`: outside the acting part, 0 pixels change. While talking, only the mouth does
+- [ ] Clothes, colours, face and shoes match in all of a person's pictures
+- [ ] What people carry stays in its hand
+- [ ] Feet don't slide, and stand on the floor with a shadow under them
+- [ ] Every impact, its sound and its flash are in the same frame
+- [ ] The player saw the cause before the disaster
+- [ ] `speed.mjs`: no slower than before
+- [ ] `npm run check -- <name>` has nothing left

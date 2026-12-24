@@ -1,0 +1,28 @@
+# Guests, bidders and delegations
+
+## Guests and bidders
+
+90 people in the halls and on the chairs, recoloured from eight painted ones. They breathe, glance and now and then sip. They say nothing.
+
+- Clothes in plain, solid colours. Nobody wears what someone in the story wears: no ivory jacket, no crimson coat, no plum, no long black gown.
+- No two people near each other share a face or the colour of their clothes.
+- A champagne glass in the right hand.
+- Outside the museum the same rule holds for passers-by.
+- On chairs they are quieter still. Whoever bids has a paddle in the hand that is further from the aisle.
+
+**Pictures:** `G1` to `G8` for the eight, `A1` and `A2` for the gestures of the first two, `10` and `C6` for the seated ones, `M8` and `M9` for turning and startled. In [`workshop/pictures`](../../workshop/pictures/README.md).
+
+## The four delegations in the coatroom
+
+Each stands for its country and wears a sash in its colours. The captain has to know which one to follow, and the buyer hides behind the right one.
+
+| Delegation | Sash | Caption colour |
+| --- | --- | --- |
+| Norway | red, white and blue | none, they never speak |
+| Sweden | blue and yellow | `#f2c62c` |
+| Finland | white and blue | `#9fc3f5` |
+| Denmark | red and white | `#ff8f8f` |
+
+Solemn, in dark evening clothes, three to a country, everyone a different age and face. When something happens they raise their hands, all at the same moment and no higher than their chest.
+
+**Pictures:** `11`, `E1` to `E3` and `M1`. In [`workshop/pictures`](../../workshop/pictures/README.md). The coatroom is Garret's.

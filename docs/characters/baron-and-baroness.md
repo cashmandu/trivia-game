@@ -1,0 +1,38 @@
+# The baron and the baroness
+
+They buy paintings by the rectangle. They have never had a problem, and find everyone else’s interesting. The baroness comes to the auction with her dog, [Dividend](dividend.md).
+
+| | |
+| --- | --- |
+| **Caption colour** | `#ff9d8c` |
+| **Height** | 1.80 m, the baron 1.85 m |
+
+## How they talk
+
+Slightly absurd in a stupid, oligarchical way. Flat statements about enormous sums, as if it were the weather. They speak to each other and over Carter’s head. He is drier, she is grander. Never so absurd that it stops being possible: a counsellor who is an octopus was too much.
+
+> Baroness: “Forty million for the Rothko. It’s two rectangles, so that’s twenty each.”
+>
+> Baron: “It was a dark time. We flew with people.”
+>
+> Baroness: “Our son is entirely self-made. We gave him one small country.”
+
+## What they look like
+
+**Baroness:** black hair in a low bun, dark brown skin, gold drop earrings, **long sleeveless coral-red satin gown** with a deep V at the back and a small train.
+
+**Baron:** thick white hair, teal dinner jacket, navy trousers, black bow tie, white pocket square. He is one of the recoloured guests.
+
+## Hands and what they carry
+
+A champagne glass each: she has hers in her right hand. For the handbag scene she has none, and the leash instead.
+
+## Pictures
+
+Baroness: `B1` to `B3`. Baron: `guest-man-42`, recoloured from `G1` and `A1`. In [`workshop/pictures`](../../workshop/pictures/README.md).
+
+## Watch out for
+
+- In `scenarios/gala` she is another woman, `guest-woman-23`. In Lot 13 she looks like `B1` all evening. Don’t mix the two in one mission.
+- Two of the figures on `B3` have a slit in the skirt that she has nowhere else.
+- The baron’s caption is `#6fc7bd`, hers is the one above.
