@@ -243,7 +243,7 @@ No timer. The room freezes. Nobody dies here: after every answer the story goes 
 - **D. $620,000**. Director: "Six hundred and twenty thousand dollars."
   - Carter: "Six hundred and twenty thousand? Does that include the tape?"
 
-After every wrong answer the guard tapes a fresh banana from his jacket to the wall. Guard: "Six point two MILLION, you philistine." Carter: "Oh my God, there’s more?"
+After every wrong answer the guard corrects her. Guard: "Six point two MILLION, you philistine." He tapes a fresh banana from his jacket to the wall. Carter: "Oh my God, there’s more?"
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
