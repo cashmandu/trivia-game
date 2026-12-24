@@ -7,6 +7,9 @@ export const smooth = (t) => t * t * (3 - 2 * t); // starts and stops gently
 export const gravity = (t) => t * t; // keeps getting faster
 export const settle = (t) => 1 - (1 - t) * (1 - t); // knocked into motion, then comes to rest
 
+/** The way a hand goes to something: quickest after a third of the time, and then slower and slower as it gets near. */
+export const reaching = (t) => t * t * t * (35 - 105 * t + 126 * t * t - 70 * t * t * t + 15 * t * t * t * t);
+
 /**
  * Gets up to speed, keeps an even speed, and slows down again, with a time of
  * its own for each: up and down are how much of the whole they take. 0 is for

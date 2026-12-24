@@ -118,6 +118,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
+| `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
 | `hold` | A thing comes up in front of the lens and stays there, such as somebody else's hand or a map. For the hands of the person on the feed, use `reach`. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
@@ -299,15 +300,19 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 
 `art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the bare arm, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
-The move `reach` does the rest:
+The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors:
 
 ```json
 { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip" },
-{ "together": [{ "move": "swing", "thing": "door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 }, { "move": "open", "thing": "door" }] },
-{ "move": "reach", "thing": "right arm", "away": true }
+{ "together": [
+  { "move": "unlatch", "thing": "door", "by": "right arm", "handle": "door handle", "degrees": 40, "lean": 0.75 },
+  { "inOrder": [{ "pause": 0.75 }, { "move": "walk", "to": "inside" }] }
+] }
 ```
 
 - `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel.
+- The hand is quickest early on and slows down for the last bit. It opens on the way, comes over the thing, and closes once it is there. `over` changes how far it comes over it, in metres; less than 0 comes from underneath.
+- `unlatch` opens something by the handle that the hand is on. Leave out `handle` if the handle is part of the door. With `degrees` it turns about its middle, like a lever, and without it opens on its own hinge. The hand goes along until the arm is too short or the door is nearly half open, and then lets go and drops out of sight, so no `away` is needed. `lean` is how much the body goes along. Let them walk on, or climb in, while the door is still opening, as people do.
 - `inFront` holds the hand up in front of the eyes instead, as [right, up, ahead] in metres.
 - `away` lets go and brings the hand down, out of sight. `down` lets the arm hang with whatever is in the hand, such as a case. It swings while they walk, and shows when they look down. `turn` bends the wrist.
 - Leave out `seconds` and the hand takes its usual time. `hurry` is twice as fast, for a fright.
