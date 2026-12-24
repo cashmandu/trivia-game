@@ -2,7 +2,7 @@
 
 ![Floor plan of the gala, with Carter's route and every question and disaster](map.png)
 
-This shows the rooms as they are in `stage.json`, drawn to scale in the same metres, with north at the top. The port gate for question 5 is planned and is not built yet. The cargo pier and the port gate are only reached by a cut, so their place on the map means nothing.
+This shows the rooms as they are in `stage.json`, drawn to scale in the same metres, with north at the top. The cargo pier and the port gate are only reached by a cut, so their place on the map means nothing. The scrapyard, where `5D` ends, is also reached by a cut and is not drawn.
 
 - **Red line:** Carter's route when every answer is right.
 - **Red numbers:** where each question is asked. `0` is the one at the front door, where every wrong answer ends on the spot.
