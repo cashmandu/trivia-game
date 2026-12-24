@@ -31,7 +31,8 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 ## Pixel art rules
 
 - The screen is 480 x 270 and the feed is 320 x 180, copied 1:1 onto it. Only the finished screen is scaled, by whole numbers.
-- One solid colour per pixel. No blur, smoothing or see-through pixels. Draw with `Surface`, never with canvas shapes.
+- Art has one solid colour per pixel, with no blur, smoothing or see-through pixels. Draw with `Surface`, never with canvas shapes.
+- Only the feed is smoothed, on purpose, so thin lines do not flicker. It is drawn at 640 x 360 and each pixel gets the average of four (`engine/smooth.js`). Small lettering, hands held up and what is on the lens go on top, unsmoothed.
 - The picture updates 12 times a second. Timers count real seconds.
 - The camera is steady: no head bob, shake, zoom or lens changes. Eyes are 1.6 m up with a 76 degree view.
 - Sizes and positions are in metres, so things keep their size and place from scene to scene.
