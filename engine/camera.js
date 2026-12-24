@@ -14,6 +14,7 @@ export class Camera {
     this.eyeHeight = CAMERA.eyeHeight;
     this.yaw = 0;
     this.pitch = 0; // degrees, up is positive
+    this.lean = 0; // degrees the head hangs to the right; 90 is lying on that side
     this.carried = null; // what the person is riding on
   }
 
@@ -25,12 +26,15 @@ export class Camera {
   view(width, height) {
     const yaw = toRadians(this.yaw);
     const pitch = toRadians(this.pitch);
+    const lean = toRadians(this.lean);
     return {
       eye: this.eye,
       sinYaw: Math.sin(yaw),
       cosYaw: Math.cos(yaw),
       sinPitch: Math.sin(pitch),
       cosPitch: Math.cos(pitch),
+      sinLean: Math.sin(lean),
+      cosLean: Math.cos(lean),
       focal: width / 2 / Math.tan(toRadians(CAMERA.horizontalFieldOfView) / 2),
       centerX: width / 2,
       centerY: height / 2,
@@ -47,13 +51,14 @@ export class Camera {
 }
 
 /** World position to camera position: right, up, forward. */
-export function toView(view, [x, y, z]) {
-  const dx = x - view.eye[0];
-  const dy = y - view.eye[1];
-  const dz = z - view.eye[2];
-  const right = dx * view.cosYaw - dz * view.sinYaw;
-  const ahead = dx * view.sinYaw + dz * view.cosYaw;
-  return [right, dy * view.cosPitch - ahead * view.sinPitch, ahead * view.cosPitch + dy * view.sinPitch];
+export const toView = (view, [x, y, z]) => turnedToView(view, x - view.eye[0], y - view.eye[1], z - view.eye[2]);
+
+/** The same for a direction, or a step from one place to another. */
+export function turnedToView({ sinYaw, cosYaw, sinPitch, cosPitch, sinLean, cosLean }, dx, dy, dz) {
+  const right = dx * cosYaw - dz * sinYaw;
+  const ahead = dx * sinYaw + dz * cosYaw;
+  const up = dy * cosPitch - ahead * sinPitch;
+  return [right * cosLean - up * sinLean, up * cosLean + right * sinLean, ahead * cosPitch + dy * sinPitch];
 }
 
 /** Where a world position lands on the feed, or null when it is behind. */

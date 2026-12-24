@@ -1,0 +1,15 @@
+{
+  "about": "The glass head of a street lamp.",
+  "parts": [
+    {"name": "glass", "loft": [[0, 0.26, 0.26], [0.2, 0.4, 0.4]], "at": [0, 0, 0], "round": 8, "steps": 1, "facets": true, "color": "#ffdca8", "glow": true},
+    {"name": "rim", "loft": [[0.19, 0.42, 0.42], [0.22, 0.5, 0.5]], "at": [0, 0, 0], "round": 8, "steps": 1, "facets": true, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[0.135, 0, 0.0, 0.02], [0.205, 0.2, 0.0, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[0.095, 0, 0.095, 0.02], [0.145, 0.2, 0.145, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[0.0, 0, 0.135, 0.02], [0.0, 0.2, 0.205, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[-0.095, 0, 0.095, 0.02], [-0.145, 0.2, 0.145, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[-0.135, 0, 0.0, 0.02], [-0.205, 0.2, 0.0, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[-0.095, 0, -0.095, 0.02], [-0.145, 0.2, -0.145, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[-0.0, 0, -0.135, 0.02], [-0.0, 0.2, -0.205, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35},
+    {"name": "bar", "tube": [[0.095, 0, -0.095, 0.02], [0.145, 0.2, -0.145, 0.02]], "round": 3, "steps": 1, "color": "#3a4256", "shine": 0.35}
+  ]
+}

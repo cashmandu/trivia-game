@@ -10,6 +10,7 @@
     "informant": { "name": "Informant", "color": "#bb7b44" },
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
+    "guard": { "name": "Guard", "color": "#9ccf8a" },
     "captain": { "name": "Captain", "color": "#8fb4e8" },
     "buyer": { "name": "Buyer", "color": "#fff1cc" },
     "curator": { "name": "The Curator", "color": "#ff5353" },
@@ -58,6 +59,7 @@
         "kind": "letter",
         "side": "right",
         "pictureOf": "The buyer’s file, mostly blacked out",
+        "art": "art/buyer-file-picture.png",
         "text": "Name: withheld\nLikes: withheld\nHome office: OSLO"
       }
     }
@@ -82,35 +84,38 @@
       "spot": "at the wheel",
       "beats": [
         { "move": "cover", "with": "dark", "seconds": 0 },
-        { "move": "hold", "thing": "hands on the wheel", "seconds": 0 },
-        { "move": "hide", "thing": "suv" },
-        { "move": "slide", "thing": "suv", "to": [34, -5.65], "seconds": 0 },
-        { "move": "slide", "thing": "headlight", "to": [31.7, 0.8, -5.65], "seconds": 0 },
-        { "move": "slide", "thing": "headlight beam", "to": [22.6, 0, -5.65], "seconds": 0 },
+        { "move": "slide", "thing": "suv", "to": [41, -8.4], "seconds": 0 },
+        { "move": "appear", "thing": "left hand" },
+        { "move": "appear", "thing": "right hand" },
         { "move": "appear", "thing": "headlight" },
-        { "move": "carry", "thing": "headlight", "by": "suv" },
-        { "move": "carry", "thing": "headlight beam", "by": "suv" },
+        { "move": "appear", "thing": "small car" },
         { "move": "carry", "by": "suv" },
         { "together": [
           { "move": "cover", "with": "dark", "amount": 0, "seconds": 1 },
-          { "move": "slide", "thing": "suv", "to": [3.4, -5.65], "seconds": 5 },
-          { "inOrder": [{ "pause": 2.4 }, { "move": "look", "at": [0, 0.4, 0], "seconds": 2.4 }] }
+          { "move": "drive", "thing": "suv", "via": [[34.5, -8.6], [27, -8.85], [21.1, -8.52], [15.2, -7.27], [9.3, -5.99]], "to": [3.4, -5.65], "facing": 90, "rollingIn": true },
+          { "move": "drive", "thing": "small car", "to": [40, -12], "rollingIn": true, "rollingOut": true }
         ] },
         { "move": "carry" },
+        { "move": "hide", "thing": "small car" },
+        { "move": "look", "at": [0, 2.2, 0] },
+        { "move": "hide", "thing": "left hand" },
+        { "move": "hide", "thing": "right hand" },
+        { "pause": 0.5 },
+        { "move": "look", "at": [3.6, 0.9, -7.2] },
         { "move": "hide", "thing": "headlight" },
-        { "pause": 0.4 },
+        { "move": "appear", "thing": "ceiling lamp" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "hold", "thing": "hands on the wheel", "amount": 0, "seconds": 0.5 },
-          { "move": "look", "at": [2.8, 1.3, -14] }
+          { "move": "open", "thing": "driver door" }
         ] },
-        { "move": "walk", "to": "beside the car" },
-        { "move": "appear", "thing": "suv" },
-        { "move": "look", "at": [0.4, 3.4, 0] },
-        { "pause": 0.5 },
+        { "move": "duck", "to": "beside the car" },
+        { "move": "look", "at": [3.1, 1, -6.8] },
+        { "move": "shut", "thing": "driver door" },
+        { "move": "hide", "thing": "ceiling lamp" },
+        { "pause": 0.2 },
         { "together": [
           { "inOrder": [{ "pause": 0.4 }, { "sound": "shared/sounds/heels-6-steps.mp3" }] },
-          { "move": "walk", "via": [[0.2, -7.5], [0, -5]], "to": "at the door", "look": "concierge" }
+          { "move": "walk", "via": [[2.6, -8.3], [0.1, -7.6], [0, -5]], "to": "at the door", "look": "concierge" }
         ] }
       ],
       "next": "the guest list"
@@ -203,7 +208,7 @@
       "beats": [
         { "pause": 0.3 },
         { "move": "appear", "thing": "pistol" },
-        { "move": "slide", "thing": "pistol", "to": [0.2, 1.38, -2.05], "seconds": 0.6 },
+        { "move": "slide", "thing": "pistol", "to": [0.2, 1.1, -2.05], "seconds": 0.6 },
         { "pause": 1 },
         { "move": "hold", "thing": "carter hands", "pose": "surrender", "seconds": 0.3 },
         { "pause": 0.5 },
@@ -349,9 +354,17 @@
       "beats": [
         { "speaker": "admirer", "line": "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?" },
         { "pause": 0.4 },
-        { "speaker": "carter", "line": "Ew, what the fuck?" }
+        { "speaker": "carter", "line": "Ew, what the fuck?" },
+        {
+          "together": [
+            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
+            { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
+            { "inOrder": [{ "pause": 0.8 }, { "speaker": "admirer", "line": "Wait, wait! I can pay!" }] },
+            { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
+          ]
+        }
       ],
-      "next": "on to the doors"
+      "next": "the informant calls"
     },
     "on to the doors": {
       "beats": [
@@ -361,7 +374,12 @@
             { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
             { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
           ]
-        },
+        }
+      ],
+      "next": "the informant calls"
+    },
+    "the informant calls": {
+      "beats": [
         { "waitFor": "phone.answered" },
         {
           "speaker": "informant",
@@ -444,19 +462,70 @@
         { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside van gogh", "look": "van gogh door" }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "inside van gogh", "look": "brass sunflower", "lookOver": 1 }] },
+        { "together": [
+          { "sound": "shared/sounds/heels-5-steps.mp3" },
+          { "move": "walk", "to": "inside van gogh", "look": "machine face" }
+        ] },
+        { "move": "look", "at": [-30.03, 0.67, 15.8] },
+        { "pause": 1.1 },
+        { "together": [
+          { "sound": "shared/sounds/heels-2-steps.mp3" },
+          { "move": "walk", "to": "stand here", "look": "machine face", "lookOver": 1 }
+        ] },
         { "speaker": "carter", "line": "Oh my God, you got me flowers?" },
         { "together": [
-          { "move": "spin", "thing": "brass sunflower", "speed": 900, "seconds": 1.2 },
-          { "speaker": "carter", "line": "Loves me. Loves me not. Loves…" }
+          { "speaker": "carter", "line": "Loves me. Loves me not. Loves…" },
+          { "move": "spin", "thing": "machine face", "speed": 420, "seconds": 2 },
+          { "move": "swing", "thing": "left leaf", "degrees": 16, "times": 3, "seconds": 2 },
+          { "move": "swing", "thing": "right leaf", "degrees": -16, "times": 3, "seconds": 2 },
+          { "inOrder": [{ "pause": 0.2 }, { "move": "slide", "thing": "petal 1", "to": [-35.06, 2.48, 16.8], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.36 }, { "move": "slide", "thing": "petal 2", "to": [-35.06, 2.359, 16.35], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.52 }, { "move": "slide", "thing": "petal 3", "to": [-35.06, 2.03, 16.021], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.68 }, { "move": "slide", "thing": "petal 4", "to": [-35.06, 1.581, 15.901], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 0.84 }, { "move": "slide", "thing": "petal 5", "to": [-35.06, 1.131, 16.021], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1 }, { "move": "slide", "thing": "petal 6", "to": [-35.06, 0.802, 16.35], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.16 }, { "move": "slide", "thing": "petal 7", "to": [-35.06, 0.681, 16.8], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.32 }, { "move": "slide", "thing": "petal 8", "to": [-35.06, 0.802, 17.25], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.48 }, { "move": "slide", "thing": "petal 9", "to": [-35.06, 1.131, 17.579], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.64 }, { "move": "slide", "thing": "petal 10", "to": [-35.06, 1.581, 17.7], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.8 }, { "move": "slide", "thing": "petal 11", "to": [-35.06, 2.03, 17.579], "seconds": 0.18 }] },
+          { "inOrder": [{ "pause": 1.96 }, { "move": "slide", "thing": "petal 12", "to": [-35.06, 2.359, 17.25], "seconds": 0.18 }] }
         ] },
-        { "move": "throw", "thing": "brass sunflower", "at": "camera", "turns": 3, "seconds": 0.7 },
+        { "pause": 0.25 },
         { "together": [
-          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.2 },
-          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.6, "seconds": 0.2 },
-          { "move": "burst", "at": "brass sunflower", "color": "#ffc532", "art": "art/debris-brass.png", "frames": 2, "size": 0.25, "count": 50, "seconds": 0.8 }
+          { "move": "hide", "thing": "petal 1" },
+          { "move": "hide", "thing": "petal 2" },
+          { "move": "hide", "thing": "petal 3" },
+          { "move": "hide", "thing": "petal 4" },
+          { "move": "hide", "thing": "petal 5" },
+          { "move": "hide", "thing": "petal 6" },
+          { "move": "hide", "thing": "petal 7" },
+          { "move": "hide", "thing": "petal 8" },
+          { "move": "hide", "thing": "petal 9" },
+          { "move": "hide", "thing": "petal 10" },
+          { "move": "hide", "thing": "petal 11" },
+          { "move": "hide", "thing": "petal 12" },
+          { "move": "appear", "thing": "petal wheel" }
         ] },
-        { "move": "cover", "with": "dark", "seconds": 0.5 }
+        { "move": "spin", "thing": "petal wheel", "speed": 480, "seconds": 0.5 },
+        { "move": "spin", "thing": "petal wheel", "speed": 1600, "seconds": 0.6 },
+        { "together": [
+          { "move": "ricochet", "thing": "petal wheel", "over": [-34.5, 0, 16.8], "to": [-30.338, 0.97, 16.8], "seconds": 0.84 },
+          { "move": "look", "at": [-33.2, 1, 16.8], "seconds": 0.6 },
+          { "inOrder": [{ "pause": 0.42 }, { "move": "burst", "at": [-34.6, 0.03, 16.8], "color": "#ffdf9a", "size": 0.035, "count": 45, "speed": 3.4, "seconds": 0.1 }] },
+          { "inOrder": [{ "pause": 0.68 }, { "together": [{ "sound": "audio/body-thud.mp3" }, { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.45, "seconds": 0.4 }] }] },
+          { "inOrder": [{ "pause": 0.85 }, { "move": "hide", "thing": "petal wheel" }] },
+          { "inOrder": [{ "pause": 0.7 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "keel", "to": [-29.05, 18.05], "look": [-30.2, 0.68, 16.75], "slip": 0.65, "seconds": 2.2 }] }
+        ] },
+        { "sound": "audio/body-thud.mp3" },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 18, "speed": 2.2, "seconds": 0.3 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.9, "seconds": 0.35 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 16, "speed": 2.1, "seconds": 0.3 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.8, "seconds": 0.4 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.7, "seconds": 0.45 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 8, "speed": 1.4, "seconds": 0.5 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 5, "speed": 1, "seconds": 0.8 },
+        { "move": "cover", "with": "dark", "seconds": 0.6 }
       ],
       "result": "failure",
       "explainFrom": "doors"
@@ -466,28 +535,89 @@
         { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] }, { "move": "walk", "to": "outside monet", "look": "monet door" }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
         { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
-        { "together": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "move": "walk", "to": "on the bridge", "look": "pond" }] },
-        { "speaker": "carter", "line": "Aw, the lilies are real. Unlike my lashes." },
-        { "move": "burst", "at": [-32, 0, 29.6], "color": "#815f46", "art": "art/debris-splinters.png", "frames": 6, "size": 0.3, "count": 40, "speed": 3, "seconds": 0.4 },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside monet", "look": "pale wisteria" }] },
+        { "pause": 0.4 },
+        { "move": "swarm", "shoal": "piranhas", "around": [-34.5, -0.12, 30.7] },
         { "together": [
-          { "move": "sink", "thing": "footbridge", "metres": 3, "seconds": 0.8 },
-          { "move": "sink", "thing": "far footbridge", "metres": 3, "seconds": 0.8 },
-          { "move": "sink", "thing": "south rail", "metres": 3, "seconds": 0.8 },
-          { "move": "sink", "thing": "far south rail", "metres": 3, "seconds": 0.8 },
-          { "move": "sink", "thing": "north rail", "metres": 3, "seconds": 0.8 },
-          { "move": "sink", "thing": "far north rail", "metres": 3, "seconds": 0.8 },
-          { "move": "sink", "metres": 2.6, "seconds": 0.8 },
+          { "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-2-steps.mp3" }] },
+          { "move": "walk", "via": ["foot of the bridge", "up the bridge"], "to": "on the bridge", "look": "pond" }
+        ] },
+        { "speaker": "carter", "line": "Whoaaa, those are real fish!" },
+        { "move": "look", "at": [-34.4, -0.12, 31] },
+        { "speaker": "carter", "line": "Are those piranhas?" },
+        { "pause": 0.5 },
+        { "together": [
+          { "move": "sink", "thing": "plank 1", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 2", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 3", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 4", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 5", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 6", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 7", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 8", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 9", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 10", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 11", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 12", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "plank 13", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "beam 1", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "beam 2", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "rail 1", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "rail 2", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "rail 3", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "thing": "rail 4", "metres": 0.09, "seconds": 0.12 },
+          { "move": "sink", "metres": 0.09, "seconds": 0.12 },
+          { "move": "burst", "at": [-34.2, 0.6, 31.6], "color": "#7a5a3c", "art": "art/debris-splinters.png", "frames": 6, "size": 0.12, "count": 16, "speed": 1.6, "seconds": 0.1 }
+        ] },
+        { "pause": 0.55 },
+        { "together": [
+          { "sound": "audio/body-thud.mp3" },
+          { "move": "shatter", "thing": "plank 1", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 2", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 3", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 4", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 5", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 6", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 7", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 8", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 9", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 10", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 11", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 12", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "plank 13", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 2.2 },
+          { "move": "shatter", "thing": "beam 1", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "shatter", "thing": "beam 2", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "shatter", "thing": "rail 1", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "shatter", "thing": "rail 2", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "shatter", "thing": "rail 3", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "shatter", "thing": "rail 4", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "sink", "metres": 2.9, "seconds": 0.76 },
           { "inOrder": [
             { "pause": 0.55 },
-            { "move": "cover", "with": "water", "art": "art/lens-water.png", "seconds": 0.25 }
+            { "move": "burst", "at": [-34.2, -0.05, 31.6], "color": "#dff2f0", "size": 0.05, "count": 90, "speed": 3.4, "seconds": 0.1 },
+            { "move": "swarm", "shoal": "piranhas", "around": "camera", "bite": true }
           ] }
         ] },
-        { "speaker": "carter", "line": "Not my blowout!" },
-        { "move": "hide", "thing": "lily pad" },
-        { "move": "appear", "thing": "sinking lily pad" },
-        { "move": "throw", "thing": "sinking lily pad", "at": "camera", "arc": 0, "turns": 0.2, "seconds": 1.6 },
-        { "pause": 0.8 },
-        { "move": "cover", "with": "dark", "seconds": 0.6 }
+        { "together": [
+          { "inOrder": [{ "move": "look", "at": [-34.5, -0.6, 28], "seconds": 1 }, { "move": "look", "at": [-34.4, -0.76, 30.2], "seconds": 0.8 }] },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "spill", "at": [-34.3, -0.3, 31.7], "metres": 2.4, "seconds": 6 }] },
+          { "inOrder": [
+            { "pause": 0.9 },
+            { "together": [
+              { "move": "sink", "metres": -0.92, "seconds": 0.8 },
+              { "inOrder": [{ "pause": 0.6 }, { "speaker": "carter", "line": "Not my blowout!" }] }
+            ] },
+            { "move": "burst", "at": [-34.3, -0.05, 31.2], "color": "#a3121a", "size": 0.022, "count": 70, "speed": 2.8, "seconds": 0.5 },
+            { "together": [
+              { "move": "burst", "at": [-34, -0.05, 31.1], "color": "#a3121a", "size": 0.022, "count": 60, "speed": 2.4, "seconds": 0.5 },
+              { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.5, "seconds": 0.5 }
+            ] },
+            { "move": "burst", "at": [-34.4, -0.05, 31.2], "color": "#a3121a", "size": 0.022, "count": 60, "speed": 2.6, "seconds": 0.6 },
+            { "move": "sink", "metres": 0.85, "seconds": 1.5 }
+          ] }
+        ] },
+        { "pause": 0.6 },
+        { "move": "cover", "with": "dark", "seconds": 0.7 }
       ],
       "result": "failure",
       "explainFrom": "doors"
@@ -598,12 +728,12 @@
     },
     "copper bell": {
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "close to the study", "look": "dealer" }] },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "under the bell", "look": "dealer" }] },
         { "speaker": "dealer", "line": "That rings a bell." },
         { "move": "appear", "thing": "copper bell" },
         { "move": "appear", "thing": "north shaft light" },
         { "move": "appear", "thing": "south shaft light" },
-        { "move": "look", "at": [-40, 6.4, 23.2] },
+        { "move": "look", "at": [-40.3, 6.4, 23.2] },
         { "move": "slide", "thing": "ceiling painting", "to": [-44.3, 3.45, 23.2], "seconds": 1.2 },
         { "speaker": "carter", "line": "Ooh, giant hat." },
         { "together": [
@@ -611,7 +741,7 @@
           { "inOrder": [
             { "pause": 0.7 },
             { "move": "appear", "thing": "clapper" },
-            { "move": "fall", "thing": "clapper", "onto": [-39, 1.84, 23.2], "seconds": 0.25 },
+            { "move": "fall", "thing": "clapper", "onto": [-39.3, 1.84, 23.2], "seconds": 0.25 },
             { "sound": "audio/bell.mp3" },
             { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0 },
             { "move": "appear", "thing": "inside of the bell" },
@@ -635,11 +765,7 @@
         { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "together": [
           { "move": "slide", "thing": "dealer", "via": [[-41.4, 23]], "to": [-43.4, 20.8] },
-          { "inOrder": [{ "pause": 1 }, { "together": [
-            { "move": "slide", "thing": "lamp", "to": [-40.7, 1, 20.2] },
-            { "move": "slide", "thing": "lamp stand", "to": [-40.7, 20.2] },
-            { "move": "look", "at": "red curtain", "seconds": 1.5 }
-          ] }] }
+          { "inOrder": [{ "pause": 1 }, { "move": "look", "at": "red curtain", "seconds": 1.5 }] }
         ] },
         { "move": "open", "thing": "red curtain" },
         { "speaker": "dealer", "line": "You’re hired." },
@@ -852,16 +978,105 @@
         { "move": "hold", "thing": "ticket in hand", "amount": 0, "seconds": 0.2 },
         { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "pause": 1 }, { "sound": "shared/sounds/heels-2-steps.mp3" }] }, { "move": "walk", "to": [-62, 7.3], "look": [-62, 1.6, 6.62] }] }
       ],
-      "next": "cloakroom"
+      "next": "the banana"
     },
-    "cloakroom": {
+    "the banana": {
       "room": "cloakroom",
       "spot": "behind the side curtain",
       "beats": [
         { "move": "slide", "thing": "side door curtain", "to": [-63.6, 6.62], "seconds": 0.7 },
         { "together": [
-          { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-          { "move": "walk", "via": [[-62, 5.8], [-41.5, 5.8]], "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 1 }
+          { "sound": "shared/sounds/heels-12-steps.mp3" },
+          { "move": "walk", "via": [[-62, 5.8]], "to": "by the banana", "look": "banana" }
+        ] },
+        { "pause": 0.4 },
+        { "speaker": "carter", "line": "Ooh, snacks." },
+        { "move": "hide", "thing": "banana" },
+        { "move": "hide", "thing": "banana tape" },
+        { "move": "hold", "thing": "banana in hand" },
+        { "pause": 0.5 },
+        { "move": "hold", "thing": "banana in hand", "amount": 1.6, "seconds": 0.5 },
+        { "pause": 0.3 },
+        { "move": "hold", "thing": "banana in hand", "amount": 0, "seconds": 0.4 },
+        { "together": [
+          { "move": "slide", "thing": "guard", "to": [-50.2, 5.95], "hurry": true },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "look", "at": [-50.2, 1.5, 5.95] }] }
+        ] },
+        { "move": "pose", "thing": "guard", "pose": "palm" },
+        { "speaker": "guard", "line": "Madam! That is a work of art! Do you have any idea what it’s worth?" },
+        { "move": "pose", "thing": "guard", "pose": "stand" },
+        { "move": "look", "at": [-51, 1.2, 6.57] },
+        { "speaker": "carter", "line": "(whispers) Director, how much was that banana?" }
+      ],
+      "question": {
+        "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
+        "correct": "B",
+        "options": [
+          { "id": "A", "label": "$620", "reply": "Six hundred and twenty dollars.", "next": "a smoothie" },
+          { "id": "B", "label": "$6.2 million", "reply": "Six point two million dollars.", "next": "six million" },
+          { "id": "C", "label": "$62,000", "reply": "Sixty-two thousand dollars.", "next": "a handbag" },
+          { "id": "D", "label": "$620,000", "reply": "Six hundred and twenty thousand dollars.", "next": "tape included" }
+        ]
+      },
+      "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
+    },
+    "a smoothie": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Six hundred and twenty dollars? I’ve had pricier smoothies." }
+      ],
+      "next": "philistine"
+    },
+    "six million": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Six point two million dollars. Wait, WHAT?" }
+      ],
+      "next": "a woman of taste"
+    },
+    "a handbag": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Sixty-two thousand? So, like, a handbag." }
+      ],
+      "next": "philistine"
+    },
+    "tape included": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Six hundred and twenty thousand? Does that include the tape?" }
+      ],
+      "next": "philistine"
+    },
+    "a woman of taste": {
+      "beats": [
+        { "speaker": "guard", "line": "At last, someone who understands art." },
+        { "speaker": "carter", "line": "It was kinda mushy." },
+        { "move": "slide", "thing": "guard", "to": [-50.4, 6.2] }
+      ],
+      "next": "cloakroom"
+    },
+    "philistine": {
+      "beats": [
+        { "speaker": "guard", "line": "Six point two MILLION, you philistine." },
+        { "pause": 0.5 },
+        { "move": "slide", "thing": "guard", "to": [-50.4, 6.2] },
+        { "move": "pose", "thing": "guard", "pose": "reach" },
+        { "move": "look", "at": "banana" },
+        { "move": "appear", "thing": "banana" },
+        { "pause": 0.5 },
+        { "move": "appear", "thing": "banana tape" },
+        { "pause": 0.4 },
+        { "move": "pose", "thing": "guard", "pose": "stand" },
+        { "speaker": "carter", "line": "Oh my God, there’s more?" }
+      ],
+      "next": "cloakroom"
+    },
+    "cloakroom": {
+      "beats": [
+        { "together": [
+          { "sound": "shared/sounds/heels-16-steps.mp3" },
+          { "move": "walk", "via": [[-50.4, 5.4], [-48, 5.8], [-41.5, 5.8]], "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 1 }
         ] },
         { "desk": "deliver", "item": "file" },
         { "waitFor": "file.closed" },
@@ -1138,22 +1353,22 @@
     },
     "back seat": {
       "beats": [
-        { "move": "look", "at": [3.9, 1.2, -5.65] },
-        { "move": "hide", "thing": "suv" },
+        { "move": "walk", "to": "beside the car", "look": [3.1, 1.1, -6.6] },
         { "move": "hide", "thing": "collar in the mirror" },
-        { "move": "appear", "thing": "suv with its door open" },
-        { "sound": "shared/sounds/door-open.mp3" },
-        { "pause": 0.4 },
+        { "move": "appear", "thing": "ceiling lamp" },
         { "together": [
-          { "move": "walk", "to": "in the driver's seat", "look": [-20, 1.1, -6.1] },
-          { "inOrder": [{ "pause": 0.5 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+          { "sound": "shared/sounds/door-open.mp3" },
+          { "move": "open", "thing": "driver door" }
         ] },
-        { "move": "hide", "thing": "suv with its door open" },
-        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
-        { "move": "hold", "thing": "inside the car", "seconds": 0 },
-        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
-        { "pause": 1 },
-        { "move": "hold", "thing": "curator in the mirror", "seconds": 0 },
+        { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] },
+        { "move": "shut", "thing": "driver door" },
+        { "move": "hide", "thing": "ceiling lamp" },
+        { "move": "appear", "thing": "left hand" },
+        { "move": "appear", "thing": "right hand" },
+        { "move": "appear", "thing": "back seat in the mirror" },
+        { "move": "look", "at": "back seat in the mirror" },
+        { "pause": 0.6 },
+        { "move": "appear", "thing": "curator in the mirror" },
         { "pause": 0.8 },
         { "together": [
           { "speaker": "curator", "line": "I thought you’d never ask." },
@@ -1176,26 +1391,24 @@
     },
     "no brakes": {
       "beats": [
-        { "move": "look", "at": [3.9, 1.2, -5.65] },
-        { "move": "hide", "thing": "suv" },
+        { "move": "walk", "to": "beside the car", "look": [3.1, 1.1, -6.6] },
         { "move": "hide", "thing": "collar in the mirror" },
-        { "move": "appear", "thing": "suv with its door open" },
-        { "sound": "shared/sounds/door-open.mp3" },
-        { "pause": 0.4 },
+        { "move": "appear", "thing": "ceiling lamp" },
         { "together": [
-          { "move": "walk", "to": "in the driver's seat", "look": [-20, 1.1, -6.1] },
-          { "inOrder": [{ "pause": 0.5 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+          { "sound": "shared/sounds/door-open.mp3" },
+          { "move": "open", "thing": "driver door" }
         ] },
-        { "move": "hide", "thing": "suv with its door open" },
+        { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] },
+        { "move": "shut", "thing": "driver door" },
+        { "move": "hide", "thing": "ceiling lamp" },
+        { "move": "appear", "thing": "left hand" },
+        { "move": "appear", "thing": "right hand" },
         { "move": "hide", "thing": "valet" },
-        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
-        { "move": "hold", "thing": "inside the car", "seconds": 0 },
-        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
         { "pause": 0.3 },
-        { "move": "carry", "by": "drive" },
+        { "move": "carry", "by": "suv" },
         { "together": [
-          { "move": "charge", "thing": "drive", "at": [-24, -12], "seconds": 2.6 },
-          { "inOrder": [{ "pause": 2.3 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+          { "move": "drive", "thing": "suv", "via": [[-0.9, -5.84], [-5.2, -6.68], [-9.4, -7.87], [-13.7, -8.71], [-18.0, -8.9]], "to": [-26, -8.9], "rollingOut": true, "hurry": true },
+          { "inOrder": [{ "pause": 2.7 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
         ] }
       ],
       "next": "the port gate"
@@ -1204,20 +1417,21 @@
       "room": "port gate",
       "spot": "on the port road",
       "beats": [
-        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
-        { "move": "hold", "thing": "inside the car", "seconds": 0 },
-        { "move": "carry", "by": "drive" },
+        { "move": "appear", "thing": "headlight" },
+        { "move": "appear", "thing": "left hand" },
+        { "move": "appear", "thing": "right hand" },
+        { "move": "carry", "by": "suv" },
         { "together": [
-          { "move": "throw", "thing": "drive", "at": [-0.3, -0.3, 38.5], "arc": 0, "turns": 0, "seconds": 2.9 },
+          { "move": "throw", "thing": "suv", "at": [0, 0, 41], "arc": 0, "turns": 0, "seconds": 2.9 },
           { "inOrder": [{ "pause": 0.5 }, { "speaker": "carter", "line": "Okay, the brakes are, like, so over it." }] }
         ] },
         { "move": "hide", "thing": "shut gate" },
         { "move": "appear", "thing": "broken gate" },
         { "together": [
-          { "move": "flash", "at": [0, 1.5, 41], "color": "#ffffff", "reach": 14, "seconds": 0.25 },
-          { "move": "burst", "at": [0, 1.2, 41], "color": "#8f96a3", "art": "art/debris-splinters.png", "frames": 6, "count": 60, "speed": 7, "size": 0.25 },
+          { "move": "flash", "at": [0, 1.5, 43.5], "color": "#ffffff", "reach": 14, "seconds": 0.25 },
+          { "move": "burst", "at": [0, 1.2, 43.6], "color": "#8f96a3", "art": "art/debris-splinters.png", "frames": 6, "count": 60, "speed": 7, "size": 0.25 },
           { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
-          { "move": "slide", "thing": "drive", "to": [0, -0.3, 41.8], "seconds": 1.3 }
+          { "move": "slide", "thing": "suv", "to": [0, 0, 42.6], "seconds": 1.3 }
         ] },
         { "move": "cover", "with": "dark", "seconds": 0.3 }
       ],
@@ -1226,23 +1440,20 @@
     },
     "crane magnet": {
       "beats": [
-        { "move": "look", "at": [3.9, 1.2, -5.65] },
-        { "move": "hide", "thing": "suv" },
+        { "move": "walk", "to": "beside the car", "look": [3.1, 1.1, -6.6] },
         { "move": "hide", "thing": "collar in the mirror" },
-        { "move": "appear", "thing": "suv with its door open" },
-        { "sound": "shared/sounds/door-open.mp3" },
-        { "pause": 0.4 },
+        { "move": "appear", "thing": "ceiling lamp" },
         { "together": [
-          { "move": "walk", "to": "in the driver's seat", "look": [-20, 1.1, -6.1] },
-          { "inOrder": [{ "pause": 0.5 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+          { "sound": "shared/sounds/door-open.mp3" },
+          { "move": "open", "thing": "driver door" }
         ] },
-        { "move": "hide", "thing": "suv with its door open" },
-        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
-        { "move": "hold", "thing": "inside the car", "seconds": 0 },
-        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
+        { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] },
+        { "move": "shut", "thing": "driver door" },
+        { "move": "hide", "thing": "ceiling lamp" },
+        { "move": "appear", "thing": "left hand" },
         { "together": [
           { "speaker": "carter", "line": "It’s already running. So efficient." },
-          { "inOrder": [{ "pause": 0.8 }, { "move": "hold", "thing": "key in the ignition", "seconds": 0.4 }] }
+          { "inOrder": [{ "pause": 0.4 }, { "move": "hold", "thing": "key in the ignition", "seconds": 0.4 }] }
         ] },
         { "move": "hold", "thing": "key in the ignition", "amount": 0, "seconds": 0.3 },
         { "move": "appear", "thing": "magnet" },
@@ -1252,18 +1463,20 @@
           { "move": "slide", "thing": "magnet", "to": [-3.6, 2.5, -4.5], "seconds": 1.7 },
           { "move": "look", "at": [-20, 2.2, -5.6] }
         ] },
+        { "move": "appear", "thing": "right hand" },
         { "pause": 0.3 },
-        { "move": "slide", "thing": "magnet", "to": [3.1, 2.2, -6.1], "seconds": 0.9 },
-        { "move": "carry", "by": "drive" },
-        { "move": "throw", "thing": "drive", "at": [3.1, -0.3, -6.1], "arc": 0.12, "turns": 0, "seconds": 0.25 },
+        { "move": "slide", "thing": "magnet", "to": [3.4, 1.72, -5.65], "seconds": 0.9 },
+        { "move": "carry", "by": "suv" },
+        { "move": "carry", "thing": "magnet", "by": "suv" },
+        { "move": "throw", "thing": "suv", "at": [3.4, 0, -5.65], "arc": 0.12, "turns": 0, "seconds": 0.25 },
         { "pause": 0.5 },
         { "together": [
           { "speaker": "carter", "line": "Weeeeee! I didn’t know cars could fly." },
-          { "move": "slide", "thing": "drive", "to": [-13, 9.5, -9], "seconds": 3.6 },
-          { "move": "look", "at": [-36, 0.5, -12], "seconds": 3.6 }
+          { "move": "slide", "thing": "suv", "to": [-13, 9.5, -9], "seconds": 3.6 },
+          { "move": "look", "at": [-36, 5, -11.5], "seconds": 3.6 }
         ] },
         { "together": [
-          { "move": "slide", "thing": "drive", "to": [-20, 10, -9], "seconds": 1.2 },
+          { "move": "slide", "thing": "suv", "to": [-20, 10, -9], "seconds": 1.2 },
           { "inOrder": [{ "pause": 0.7 }, { "move": "cover", "with": "dark", "seconds": 0.4 }] }
         ] }
       ],
@@ -1273,13 +1486,13 @@
       "room": "scrapyard",
       "spot": "over the scrapyard",
       "beats": [
-        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
-        { "move": "hold", "thing": "inside the car", "seconds": 0 },
-        { "move": "carry", "by": "drive" },
-        { "move": "slide", "thing": "drive", "to": [0, 4.6, 0], "seconds": 2 },
+        { "move": "appear", "thing": "left hand" },
+        { "move": "appear", "thing": "right hand" },
+        { "move": "carry", "by": "suv" },
+        { "move": "slide", "thing": "suv", "to": [0, 4.6, 0], "seconds": 2 },
         { "move": "look", "at": [0, 6.2, 30] },
-        { "move": "fall", "thing": "drive", "onto": [0, -0.3, 0], "seconds": 0.8 },
-        { "move": "throw", "thing": "drive", "at": [0, -0.3, 0], "arc": 0.15, "turns": 0, "seconds": 0.25 },
+        { "move": "fall", "thing": "suv", "onto": [0, 0, 0], "seconds": 0.8 },
+        { "move": "throw", "thing": "suv", "at": [0, 0, 0], "arc": 0.15, "turns": 0, "seconds": 0.25 },
         { "pause": 0.7 },
         { "together": [
           { "move": "slide", "thing": "crusher front", "to": [0, 1.75], "seconds": 1.8 },
@@ -1300,8 +1513,7 @@
       "spot": "in the row of cubes",
       "beats": [
         { "move": "carry" },
-        { "move": "hide", "thing": "inside the car" },
-        { "move": "hide", "thing": "back seat in the mirror" },
+        { "move": "hide", "thing": "suv" },
         { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
         { "pause": 1.6 },
         { "move": "cover", "with": "dark", "seconds": 0.4 }
@@ -1313,10 +1525,10 @@
       "beats": [
         { "move": "hide", "thing": "collar in the mirror" },
         { "together": [
-          { "move": "slide", "thing": "suv", "to": [-4.3, -7.7], "seconds": 1.6 },
+          { "move": "drive", "thing": "suv", "to": [-4.3, -7.7], "facing": 90, "hurry": true },
           { "move": "slide", "thing": "valet", "to": [1.2, -10.4], "hurry": true },
-          { "move": "look", "at": [-4.3, 0.85, -7.7], "seconds": 1.6 },
-          { "move": "flash", "at": [1, 0.8, -5.6], "to": [-8, 0.8, -8], "reach": 12, "seconds": 1.6 }
+          { "move": "look", "at": [-4.3, 0.85, -7.7], "seconds": 2 },
+          { "move": "flash", "at": [1, 0.8, -5.6], "to": [-8, 0.8, -8], "reach": 12, "seconds": 2 }
         ] },
         { "pause": 0.4 },
         { "speaker": "valet", "line": "¡Cuidado!" },

@@ -78,9 +78,10 @@ test('the shortcuts for speed give the same light as asking them all', () => {
     Object.assign(part, { color: '#808080', glow: false });
     delete part.tiles;
     delete part.trim;
+    delete part.stones;
   }
   museum.signs = [];
-  for (const [name, thing] of Object.entries(museum.things)) if (!thing.glow && thing.shape !== 'panel') delete museum.things[name];
+  for (const [name, thing] of Object.entries(museum.things)) if (thing.on || (!thing.glow && thing.shape !== 'panel')) delete museum.things[name];
   const stage = new Stage({ museum });
   stage.enter('museum');
   const renderer = new Renderer(FEED.width, FEED.height);

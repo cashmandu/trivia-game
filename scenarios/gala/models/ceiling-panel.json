@@ -1,0 +1,7 @@
+{
+  "about": "A flat ceiling light: a glowing panel in a thin metal frame.",
+  "parts": [
+    {"name": "frame", "block": [1.0, 0.04, 1.0], "at": [0.0, 0.02, 0.0], "color": "#8d8d92", "shine": 0.4},
+    {"name": "glass", "block": [0.94, 0.02, 0.94], "at": [0.0, 0, 0.0], "color": "#ffecd0", "glow": true}
+  ]
+}

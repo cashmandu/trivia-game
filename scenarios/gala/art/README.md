@@ -5,6 +5,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 - People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
 - `nothing.png` is empty. Give it to the sides of a box that should not show.
 - For something with holes to see through, such as a door frame or a railing, use a thin box with the picture on its `front`. A `panel` stops light as if it had no holes.
+- Things such as the cars, doors, curtains, chairs, piano and chandelier are 3D models in `models/` now, so their pictures here are spare.
 - Walls, floors and ceilings: the size is what goes in `repeat`, so the pieces fit a room of any size. Stack the pieces of a wall from the floor up, each with its own `base`.
 
 ## Concierge
@@ -112,6 +113,18 @@ The guest who stops Carter in the museum hall is `guest-man-20`. These pictures 
 | `admirer-curious` | an inquisitive face | look `raise` |
 | `admirer-scoff` | scoffing | look `palm` |
 
+### The banana and its guard
+
+None of these pictures are here yet. Until they come, the guard in the back hallway shows as a plain box. The banana, its tape and the peeled one in Carter's hand need no pictures: they are 3D models in `../models/`. Make every picture of the guard the same size in pixels.
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `guard` | 0.70 x 1.85 | standing | `art` |
+| `guard-walk` | the same | hurrying toward us | look `walk` |
+| `guard-talk` | the same | talking | look `talk` |
+| `guard-palm` | the same | horrified, one hand up | look `palm` |
+| `guard-reach` | the same | taping a banana to the wall | look `reach` |
+
 ## Bidders
 
 A letter at the end is the same person with other clothes, hair and skin. They go in `art`.
@@ -148,7 +161,9 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `carter-hands-press` | 212 x 162 pixels | under the press plate | look `reach` |
 | `carter-hands-drop` | 128 x 106 pixels | letting go of the keys | a thing that is brought up with `hold` |
 | `carter-hands-wheel` | 320 x 180 pixels | driving, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-wheel-left`, `carter-hand-wheel-right` | 0.28 x 0.56 | one hand each, with its forearm, cut from `carter-hands-wheel` and `carter-hands-grip`; the grip is in the middle of the picture | a card `on` a steering wheel |
 | `carter-hands-ignition` | 320 x 180 pixels | turning the key, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-ignition` | 320 x 180 pixels | only the hand, the key and the lock, cut from `carter-hands-ignition` | a thing that is brought up with `hold` |
 | `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
 | `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |
 
@@ -169,7 +184,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `door` | 1.09 x 2.60 | door | `art` |
 | `door-frame` | 1.36 x 2.76 | its frame | `art` |
 | `double-door` | 2.93 x 3.30 | stand-in for the ornate door at the end of the hallway, made of `door` and `door-frame` | `front` of a box |
-| `hallway-rug` | 9.00 x 3.00 | not here yet: the rug in the hallway. Until it comes, `hallway rug` in `stage.json` is a plain dark red box. 750 x 250 pixels | `top` of a box |
+| `hallway-rug` | 9.00 x 3.00 | the rug in the hallway | `top` of a box |
 | `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
 | `marble-head` | 0.89 x 1.40 | marble head | `art` |
 | `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |
@@ -187,6 +202,14 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `lily-pad` | 0.91 x 0.90 | lily pad from above | `art` |
 | `lily-pad-under` | 0.90 x 0.90 | and from below | `art` |
 | `lily` | 0.31 x 0.30 | lily flower | `art` |
+
+## Question 0
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `guest-list` | 0.24 x 0.32 | the concierge's clipboard from the back | `art` |
+| `pistol-front` | 0.27 x 0.36 | his pistol aimed at us, with his glove and sleeve | `art` |
+| `pistol-side` | 0.28 x 0.20 | the pistol from the side | spare |
 
 ## Question 2
 
@@ -208,6 +231,11 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `bell-inside` | 1.45 x 1.45 | the bell from below | `sides` of a box |
 | `bell-wall` | 1.20 x 2.30 | its wall from inside | `sides` of a box |
 | `clapper` | 0.35 x 1.20 | its clapper | `art` |
+| `curtain-black` | 1.60 x 2.70 | the curtain into the auction, `curtain` in black | `art` |
+| `wooden-back` | 0.75 x 1.00 | the back of the Mona Lisa | `art` |
+| `ceiling-painting` | 3.70 x 3.70 | the salon's carved and painted ceiling | `bottom` of a box |
+| `plate-1`, `plate-2`, `plate-3` | 0.40 x 0.40 | plates on the salon shelf | `art` |
+| `glove-prints` | 0.80 x 0.60 | what the paper press leaves of Carter's gloves | `art` |
 
 ## Question 3
 
@@ -235,6 +263,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `crocodile-crate-top` | 1.80 x 1.20 | the top | `sides` of a box |
 | `crocodile` | 1.70 x 1.20 | crocodile, head on | `art` |
 | `crocodile-cross` | 2.57 x 0.60 | crocodile from the side | look `cross` |
+| `c4` | 0.34 x 0.22 | a block of C4 with three seconds left | `art` |
 
 ## Question 4
 
@@ -250,6 +279,10 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `rope-swag` | 1.05 x 0.43 | the velvet rope between two of them, 0.44 m up | `art` |
 | `shipping-crate` | 1.28 x 2.20 | shipping crate | `art` |
 | `shipping-crate-inside` | 320 x 180 pixels | from inside, fills the feed | a thing that is brought up with `hold` |
+| `fur-coat-1` to `fur-coat-4` | 0.80 x 1.45 | fur coats on hangers | `art` |
+| `rope-stretched` | 320 x 64 pixels | the velvet rope pulled across the view | a thing that is brought up with `hold` |
+| `crocodile-eye-barely` | 0.11 x 0.034 | one crocodile eye in the dark, barely open | `art` |
+| `crocodile-eye-open` | 0.11 x 0.08 | the same, open | `art` |
 
 ## Question 5
 
@@ -262,6 +295,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `mirror-back-seat` | 320 x 180 pixels | the empty back seat, fits the mirror in `car-inside` | a thing that is brought up with `hold`, listed before the one with `car-inside` |
 | `mirror-curator` | 320 x 180 pixels | the Curator in that mirror, cut from `curator` | the same |
 | `mirror-curator-talk` | 320 x 180 pixels | talking, cut from `curator-talk` | look `reach` |
+| `rear-mirror-back-seat`, `rear-mirror-curator`, `rear-mirror-curator-talk` | 0.22 x 0.07 | only the glass, cut from the three above | a card `on` a car, just in front of its mirror |
 | `blast-1` | 320 x 180 pixels | explosion through the windshield, fills the feed | a thing that is brought up with `hold` |
 | `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
 | `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |
@@ -365,3 +399,4 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `catalogue` | 51 x 32 pixels | open catalogue | desk look `sealed` |
 | `catalogue-page` | 136 x 176 pixels | its page held up, with a slip of paper | desk look `open` |
 | `catalogue-picture` | 66 x 112 pixels | lot number circled in red | `art` of a letter |
+| `buyer-file-picture` | 148 x 110 pixels | the buyer's file, mostly blacked out | `art` of a letter |

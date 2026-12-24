@@ -2,6 +2,7 @@
 // smoothly, spots have a soft edge, and walls and shut doors stop it.
 
 import { color } from './surface.js';
+import { isShown } from './mounts.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
 export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
@@ -15,14 +16,14 @@ const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in f
 export function lampsIn(stage) {
   const { room, things, flashes } = stage;
   const fromThings = [...things.values()]
-    .filter((thing) => thing.light && thing.visible && thing.held === null)
+    .filter((thing) => thing.light && isShown(thing) && thing.held === null)
     .map((thing) => ({
       color: thing.color,
       ...thing.light,
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
     }));
   const blocking = (room.walls ?? []).filter((wall) => !wall.glow).flatMap(solidParts);
-  for (const thing of things.values()) if (thing.shape === 'panel' && thing.visible && !thing.glow) blocking.push(panelPart(thing));
+  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
   return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking));
 }
 
@@ -126,15 +127,20 @@ export function gleam(lamp, x, y, z, nx, ny, nz, eye) {
 }
 
 /** The lamps that can reach into a box, from corner low to corner high, each with the walls that may block it. */
-export function lampsReaching(lamps, low, high) {
+export const lampsReaching = (lamps, low, high) => stillReaching(lamps.map((lamp) => ({ lamp, walls: lamp.walls })), low, high);
+
+/** The same for a smaller box inside one that has been looked at: only what was found there can matter. */
+export function stillReaching(candidates, low, high) {
   const found = [];
-  for (const lamp of lamps) {
-    const gaps = [lamp.x, lamp.y, lamp.z].map((value, i) => Math.max(low[i] - value, 0, value - high[i]));
-    if (Math.hypot(...gaps) >= lamp.reach) continue;
+  for (const { lamp, walls: before } of candidates) {
+    const east = Math.max(low[0] - lamp.x, 0, lamp.x - high[0]);
+    const up = Math.max(low[1] - lamp.y, 0, lamp.y - high[1]);
+    const north = Math.max(low[2] - lamp.z, 0, lamp.z - high[2]);
+    if (east * east + up * up + north * north >= lamp.reach * lamp.reach) continue;
     if (lamp.toward && lamp.bounce === 0 && !inBeam(lamp, low, high)) continue;
     const walls = [];
     let reaches = true;
-    for (const wall of lamp.walls) {
+    for (const wall of before) {
       const shade = shades(wall, lamp, low, high);
       if (shade === 'all') reaches = false;
       if (shade === 'some') walls.push(wall);
@@ -194,9 +200,9 @@ function solidParts({ from, to, height, base = 0, doorways = [] }) {
 }
 
 /** A door, curtain or screen. A door blocks light from wherever it has swung to. */
-function panelPart({ at: [x, y, z], size: [width, height], yaw, open }) {
+function panelPart({ at: [x, y, z], size: [width, height], yaw, open, swing }) {
   const shut = (yaw * Math.PI) / 180;
-  const angle = shut - (open * SWING * Math.PI) / 180;
+  const angle = shut - (open * swing * Math.PI) / 180;
   return {
     x: x - (Math.cos(shut) * width) / 2, // the hinge, on its left
     z: z + (Math.sin(shut) * width) / 2,
