@@ -527,19 +527,18 @@ New pictures again, not copies. Their frames are 3D models of the same shape. A 
 
 ### The guard at the entrance
 
-All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is put together from the banana's `guard`, `captain-cross`, `captain-leave` and the arm of `concierge-reach`, in charcoal, with dark hair and one raised eyebrow.
+All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is put together from the banana's `guard`, `captain-cross`, `captain-leave` and the arm of `concierge-reach`, in crimson with a black visor, tie and shoes, so nobody takes him for the captain, with dark hair and one raised eyebrow.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
 | `gallery-guard` | standing, not convinced | `art` |
 | `gallery-guard-blink` | the same, eyes shut | `blink` |
-| `gallery-guard-talk` | talking, a strip of 24 | look `talk` |
-| `gallery-guard-walk` | toward us, a strip of 16 | look `walk` |
-| `gallery-guard-cross` | to the right, a strip of 16 | look `cross` |
-| `gallery-guard-leave` | from behind, a strip of 16 | look `leave` |
-| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 24 | look `palm` |
-| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 24 | look `reach` |
-| `gallery-guard-to-palm` and `-to-reach` | his arm on its way there, strips of 4 and 2 | `changes` |
+| `gallery-guard-talk` | talking, a strip of 3 | look `talk` |
+| `gallery-guard-walk` | toward us, a strip of 8 | look `walk` |
+| `gallery-guard-cross` | to the right, a strip of 8 | look `cross` |
+| `gallery-guard-leave` | from behind, a strip of 8 | look `leave` |
+| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 3 | look `palm` |
+| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 3 | look `reach` |
 
 ## Rooms for questions 4 and 5
 
