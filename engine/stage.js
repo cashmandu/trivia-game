@@ -12,6 +12,7 @@ import { surfaceOver } from './water.js';
 import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
 
 const GRAVITY = 9.8;
+const FASTEST = 5; // metres a second anyone runs; more than this is being put somewhere
 const HEAD = 0.4; // metres; no loose piece gets closer to the lens than this
 const KEPT = 0.12; // how much of its speed something keeps when it hits and breaks
 
@@ -228,6 +229,7 @@ export class Stage {
     for (const thing of this.things.values()) {
       thing.roll += thing.spin * seconds;
       thing.walk = this.walkOf(thing, seconds);
+      thing.steps += stepsAt(thing.walk.speed) * seconds;
       thing.before = [...thing.at];
     }
     const pieces = [...this.things.values()].filter((thing) => thing.shard && !thing.shard.resting);
@@ -244,6 +246,9 @@ export class Stage {
     if (this.room.water) this.bits = this.bits.filter(({ at, velocity }) => velocity[1] > 0 || !(at[1] < (surfaceOver(this.room, at[0], at[2]) ?? -Infinity)));
   }
 }
+
+/** Steps someone takes in a second at some speed. They get longer as well as quicker, as real ones do. */
+const stepsAt = (speed) => 1.7 * Math.sqrt(Math.min(speed, FASTEST));
 
 function makeThing(name, def) {
   const [x, y, z] = def.at.length === 2 ? [def.at[0], 0, def.at[1]] : def.at;
@@ -282,6 +287,7 @@ function makeThing(name, def) {
     held: null, // 0 to 1 once held up to the lens, how far up it is
     // What someone is doing, for stand-in labels and for art drawn by code:
     walk: { speed: 0, across: 0, away: 0 },
+    steps: 0, // how many it has taken, for pictures of someone walking
     before: [x, y, z], // where it was a frame ago
     talking: false,
     pose: 'stand',
@@ -291,6 +297,8 @@ function makeThing(name, def) {
     gestures: def.gestures ?? [], // what they do now and then
     gesture: null, // which of those it is doing, and since when
     restUntil: 0, // no other gesture before then
+    blink: def.blink ?? null, // the front again, with the eyes shut
+    blinking: false,
     poseFrom: 'stand',
     poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
   };

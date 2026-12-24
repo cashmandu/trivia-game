@@ -18,6 +18,8 @@ const AT_ONCE = 2; // gestures in one room
 const BETWEEN = [6, 14]; // seconds from one gesture to the next, shortest and longest
 export const FIRST = 3; // seconds in a room before the first gesture
 const REST = 40; // seconds before the same person makes another
+const BLINK = 0.17; // seconds, two pictures
+const OPEN = 4; // seconds from one blink to the next, more or less
 const NEAREST = 1.5; // metres; closer than this a gesture would be in the way
 const FURTHEST = 14; // further than this nobody would notice it
 
@@ -85,9 +87,19 @@ function isInSight(thing, view) {
   return Boolean(spot) && Math.abs(spot.x - view.centerX) < view.centerX + thing.size[0] * spot.scale;
 }
 
-/** Once a frame: who glances aside, which side of them shows, and whether someone starts or ends a gesture. */
+/** Everyone blinks in their own time, never quite evenly. */
+export function blinksAt(name, time) {
+  const seed = seedOf(name);
+  const at = time / OPEN + scatter(seed, 10);
+  const turn = Math.floor(at);
+  const since = (at - turn - scatter(seed + turn * 19, 11) * 0.7) * OPEN;
+  return since >= 0 && since < BLINK;
+}
+
+/** Once a frame: who blinks or glances aside, which side of them shows, and whether someone starts or ends a gesture. */
 export function liven(stage) {
   lookAbout(stage);
+  for (const thing of stage.things.values()) if (thing.blink) thing.blinking = blinksAt(thing.name, stage.time);
   const view = stage.camera.view(320, 180);
   for (const thing of stage.things.values()) if (thing.views) thing.shown = sideShown(thing, stage.camera.eye, isInSight(thing, view));
 }

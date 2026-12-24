@@ -163,6 +163,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
 | `views` | Pictures of someone from other sides. See below |
+| `blink` | The front of someone again, with their eyes shut. See below |
 | `idle` | `true` for someone who breathes and shifts their weight while they stand still, or `"seated"` on a chair. See below |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
@@ -204,6 +205,19 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `leave` | Walking away, seen from behind |
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
+
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are enough: a step, the legs passing, the other step, the legs passing.
+
+A pose can have a strip of its own with the mouth moving, in `talk`. It shows when they speak in that pose:
+
+```json
+"looks": {
+  "cross": { "art": "art/dealer-cross.png", "frames": 4, "steps": 2 },
+  "point": { "art": "art/dealer-explain.png", "talk": { "art": "art/dealer-explain-talk.png", "frames": 2, "framesPerSecond": 5 } }
+}
+```
+
+`blink` on the thing itself is `art` again with the eyes shut, such as `"blink": "art/dealer-blink.png"`. It shows for a moment every few seconds, while they stand facing us and do nothing else.
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 

@@ -13,7 +13,7 @@ import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { lettersMissing } from '../engine/lettering.js';
-import { LOOKS, VIEWS, lookOf } from '../engine/looks.js';
+import { LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
 import { problemsWith } from '../engine/solids.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
@@ -111,7 +111,10 @@ function checkBasics(scenario, rooms, errors) {
       for (const [look, value] of Object.entries(thing.looks ?? {})) {
         if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
         if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
+        if (value?.talk && (['walk', 'cross', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
+        if (value?.steps !== undefined && !(value.steps > 0 && value.frames > 1)) errors.push(`${where}: the look "${look}" needs "steps" above 0, and more than one of "frames"`);
       }
+      if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
         const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows'];
         for (const key of Object.keys(thing.light)) {
@@ -334,7 +337,7 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
   // A picture of another size would be squashed to fit the thing.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
-    for (const look of [...Object.values({ ...thing.looks, ...thing.views }), ...(thing.gestures ?? []).flatMap(({ steps = [] }) => steps.map(([path]) => path))].map(lookOf)) {
+    for (const look of otherPictures(thing)) {
       const size = imageSize(onDisk, look);
       if (usual && size && String(size) !== String(usual)) {
         errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);

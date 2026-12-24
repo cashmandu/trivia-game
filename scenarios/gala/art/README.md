@@ -8,13 +8,66 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 - Things such as the cars, doors, curtains, chairs, piano and chandelier are 3D models in `models/` now, so their pictures here are spare.
 - Walls, floors and ceilings: the size is what goes in `repeat`, so the pieces fit a room of any size. Stack the pieces of a wall from the floor up, each with its own `base`.
 
+## Frames every new character needs
+
+Ask for all of a character's pictures at once, on one sheet, before any of them is used. What Claude makes from them is not asked for.
+
+### Every picture of one character
+
+- One sheet, in the same painted style, on a plain light grey background with no shadow and no text.
+- The same face, hair, outfit, light (soft, from the upper left) and height. At least 600 pixels tall, feet on one line.
+- Whole figure, nothing cut off, clear gaps between figures. Arms and legs clear of the body where the pose allows, so they can be cut at the joints.
+- Mouth closed unless the picture is of talking. Sideways and half-turned pictures face right.
+
+### Guest in the background
+
+| Ask for | Claude makes from it |
+| --- | --- |
+| Standing: front, half-turned to us, side, half-turned away, back | the same facing left, blinks, breathing, other clothes and hair |
+| If they gesture, half-turned to us: glass raised, sipping, laughing, talking | the way into the gesture and back |
+
+### Character who speaks
+
+| Ask for | Claude makes from it |
+| --- | --- |
+| Front, standing | blinks |
+| Front, talking, mouth open, one hand moving | a moving mouth, in every other pose too |
+| Side, in the middle of a long step, both arms swinging clear | the legs passing, the other step, facing left |
+| Front, walking to us, one foot ahead | the other step |
+| Back, walking away, one foot lifted so its sole shows | the other step |
+| Half-turned to us and half-turned away, standing | turning round |
+| Each pose of the story: half way into it, and held | the mouth while they speak in it |
+| Startled, front | |
+| Only if they run: side, one leg folded behind, arms bent | the other three pictures of the run |
+
+Whatever they carry is in their hands in every picture. A group is drawn with a gap between people.
+
+### Someone on a chair
+
+From where we see them, chair drawn too, each time in the same place: still, head turned, and each pose, such as a paddle down, half way and up. Claude makes the breathing and other clothes and hair.
+
+### Carter
+
+- **Portrait**, five pictures cropped alike: calm, eyes shut, mouth open, worried, shocked. Claude makes the speech.
+- **Hands**, for each thing they do: starting, half way and holding, seen from her eyes, same glove, bracelet on the right wrist, forearm running off the bottom edge.
+- **Legs**, only if we see them: from behind or from her eyes, standing and one step.
+
+### Words for the image generator
+
+> Character sheet of one person on a plain light grey background, no shadows, no text. [Who they are, age, hair, face, outfit, what they carry.] The same person [number] times in a row, identical face, clothes, light and height, feet on one line, clear gaps between figures, whole body visible, arms and legs clear of the body. Detailed painted illustration, soft light from the upper left. From left to right: 1. [view, what the legs do, what the arms do, mouth closed or open]. 2. ...
+
+Say what each leg and arm does in every picture, or the generator repeats the same step.
+
+Strips of someone walking, and the pictures with moving mouths and shut eyes, are built this way from the pictures below.
+
 ## Concierge
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `concierge` | 0.94 x 1.80 | standing | `art` |
-| `concierge-talk` | 0.94 x 1.80 | talking | look `talk` |
-| `concierge-cross` | 0.94 x 1.80 | walking sideways | look `cross` |
+| `concierge-talk` | 0.94 x 1.80 | talking, a strip of 2 | look `talk` |
+| `concierge-blink` | 0.94 x 1.80 | standing, eyes shut | `blink` |
+| `concierge-cross` | 0.94 x 1.80 | walking sideways, a strip of 4 | look `cross` |
 | `concierge-leave` | 0.94 x 1.80 | seen from behind | look `leave` |
 | `concierge-reach` | 0.94 x 1.80 | welcoming | look `reach` |
 
@@ -24,13 +77,16 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | --- | --- | --- | --- |
 | `dealer` | 0.84 x 1.82 | standing | `art` |
 | `dealer-talk` | 0.84 x 1.82 | talking, a strip of 2 | look `talk` |
-| `dealer-cross` | 0.84 x 1.82 | walking sideways | look `cross` |
-| `dealer-leave` | 0.84 x 1.82 | seen from behind | look `leave` |
+| `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
+| `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 4 | look `cross` |
+| `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 4 | look `leave` |
 | `dealer-raise` | 0.84 x 1.82 | with his loupe | look `raise` |
 | `dealer-reach` | 0.84 x 1.82 | parting the curtain | look `reach` |
 | `dealer-loupe` | 0.84 x 1.82 | lowering his loupe | look `grip` |
 | `dealer-explain` | 0.84 x 1.82 | explaining, a finger up | look `point` |
+| `dealer-explain-talk` | 0.84 x 1.82 | the same, talking, a strip of 2 | `talk` of the look `point` |
 | `dealer-bow` | 0.84 x 1.82 | a small bow | look `palm` |
+| `dealer-bow-talk` | 0.84 x 1.82 | the same, talking, a strip of 2 | `talk` of the look `palm` |
 
 ## Auctioneer
 
@@ -52,9 +108,10 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `buyer` | 1.25 x 1.87 | standing | `art` |
-| `buyer-talk` | 1.25 x 1.87 | talking | look `talk` |
-| `buyer-cross` | 1.25 x 1.87 | running with the case | look `cross` |
-| `buyer-leave` | 1.25 x 1.87 | seen from behind | look `leave` |
+| `buyer-talk` | 1.25 x 1.87 | talking, a strip of 2 | look `talk` |
+| `buyer-blink` | 1.25 x 1.87 | holding the case, eyes shut | `blink` |
+| `buyer-cross` | 1.25 x 1.87 | running with the case, a strip of 4 | look `cross` |
+| `buyer-leave` | 1.25 x 1.87 | walking away, a strip of 4 | look `leave` |
 | `buyer-grip` | 1.25 x 1.87 | holding the case | look `grip` |
 | `buyer-raise` | 1.25 x 1.87 | swinging the case | look `raise` |
 | `buyer-bolt` | 1.25 x 1.87 | the same, heading left | look `bolt` |
@@ -62,7 +119,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `buyer-surrender` | 1.25 x 1.87 | giving up, hands raised | look `surrender` |
 | `buyer-smug` | 1.25 x 1.87 | a smug smile | a gesture, view `front` |
 | `buyer-tie` | 1.25 x 1.87 | straightening his tie | a gesture, view `front` |
-| `buyer-away` | 1.25 x 1.87 | running away with the case | look `leave` |
+| `buyer-away` | 1.25 x 1.87 | running away with the case, a strip of 4 | look `leave` |
 | `buyer-swung` | 1.25 x 1.87 | the case swung through | look `reach` |
 
 ## Captain
@@ -71,13 +128,17 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | --- | --- | --- | --- |
 | `captain` | 0.82 x 1.86 | standing | `art` |
 | `captain-talk` | 0.82 x 1.86 | talking, a strip of 2 | look `talk` |
-| `captain-cross` | 0.82 x 1.86 | walking sideways | look `cross` |
-| `captain-leave` | 0.82 x 1.86 | seen from behind | look `leave` |
+| `captain-walk` | 0.82 x 1.86 | walking toward us, a strip of 4 | look `walk` |
+| `captain-blink` | 0.82 x 1.86 | standing, eyes shut | `blink` |
+| `captain-cross` | 0.82 x 1.86 | walking sideways, a strip of 4 | look `cross` |
+| `captain-leave` | 0.82 x 1.86 | walking away, a strip of 4 | look `leave` |
 | `captain-raise` | 0.82 x 1.86 | showing his badge | look `raise` |
+| `captain-raise-talk` | 0.82 x 1.86 | the same, talking, a strip of 2 | `talk` of the look `raise` |
 | `captain-point` | 0.82 x 1.86 | pointing | look `point` |
 | `captain-grip` | 0.82 x 1.86 | holding the case | look `grip` |
 | `captain-badge` | 0.82 x 1.86 | taking his badge out | look `reach` |
 | `captain-radio` | 0.82 x 1.86 | speaking into his radio | look `palm` |
+| `captain-radio-talk` | 0.82 x 1.86 | the same, talking, a strip of 2 | `talk` of the look `palm` |
 | `captain-sigh` | 0.82 x 1.86 | pushing his cap up | a gesture, view `front` |
 
 ## Valet
@@ -86,7 +147,8 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | --- | --- | --- | --- |
 | `valet` | 0.91 x 1.81 | standing | `art` |
 | `valet-talk` | 0.91 x 1.81 | shouting, palm up, a strip of 2 | look `talk` |
-| `valet-cross` | 0.91 x 1.81 | walking sideways | look `cross` |
+| `valet-blink` | 0.91 x 1.81 | standing, eyes shut | `blink` |
+| `valet-cross` | 0.91 x 1.81 | walking sideways, a strip of 4 | look `cross` |
 | `valet-leave` | 0.91 x 1.81 | seen from behind | look `leave` |
 | `valet-palm` | 0.91 x 1.81 | out of breath, palm up | look `palm` |
 | `valet-calm` | 0.91 x 1.81 | talking calmly | spare, for look `talk` |
@@ -104,6 +166,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `curator-leave` | 0.82 x 1.81 | seen from behind | look `leave` |
 | `curator-walk` | 0.82 x 1.81 | walking toward us, a strip of 2 | look `walk` |
 | `curator-grip` | 0.82 x 1.81 | pulling the rope | look `grip` |
+| `curator-grip-talk` | 0.82 x 1.81 | the same, talking, a strip of 2 | `talk` of the look `grip` |
 | `curator-surrender` | 0.82 x 1.81 | hands up | look `surrender` |
 | `curator-ring` | 0.82 x 1.81 | turning her signet ring | look `palm` |
 | `curator-smile` | 0.82 x 1.81 | a thin smile | look `reach` |
@@ -132,12 +195,14 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | --- | --- | --- |
 | `admirer` | standing | `art` |
 | `admirer-talk` | talking, a strip of 2 | look `talk` |
+| `admirer-blink` | standing, eyes shut | `blink` |
 | `admirer-walk` | walking toward us, a strip of 2 | look `walk` |
 | `admirer-cross` | walking sideways, a strip of 2 | look `cross` |
 | `admirer-leave` | seen from behind | look `leave` |
 | `admirer-bow-half` | half way into his bow | look `grip` |
 | `admirer-bow` | bowing | look `reach` |
 | `admirer-curious` | an inquisitive face | look `raise` |
+| `admirer-curious-talk` | the same, talking, a strip of 2 | `talk` of the look `raise` |
 | `admirer-scoff` | scoffing | look `palm` |
 
 ### The banana and its guard
@@ -149,7 +214,9 @@ All pictures of the guard are 78 x 154 pixels, a strip of two is twice as wide. 
 | `guard` | standing | `art` |
 | `guard-walk` | hurrying toward us, a strip of 2 | look `walk` |
 | `guard-talk` | talking, a strip of 2 | look `talk` |
+| `guard-blink` | standing, eyes shut | `blink` |
 | `guard-palm` | horrified, one hand up | look `palm` |
+| `guard-palm-talk` | the same, talking, a strip of 2 | `talk` of the look `palm` |
 | `guard-reach` | taping a banana to the wall on his right, seen from the side | look `reach` |
 
 ### Carter's legs
@@ -174,10 +241,14 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `delegation-sweden` | 1.50 x 1.87 | blue and yellow sashes | `art` |
+| `delegation-sweden-walk` | 1.50 x 1.87 | the same group walking, cases in hand, a strip of 4 | look `walk` |
 | `delegation-finland` | 1.46 x 1.86 | blue and white sashes | `art` |
+| `delegation-finland-walk` | 1.46 x 1.86 | the same group walking, cases in hand, a strip of 4 | look `walk` |
 | `delegation-denmark` | 1.39 x 1.86 | red and white sashes | `art` |
+| `delegation-denmark-walk` | 1.39 x 1.86 | the same group walking, cases in hand, a strip of 4 | look `walk` |
 | `delegation-norway` | 1.93 x 1.86 | red, white and blue sashes | `art` |
-| `delegation-sweden-leaving` | 2.17 x 1.87 | the Swedish group walking away | `art`, on a thing that appears in place of the first |
+| `delegation-norway-walk` | 1.93 x 1.86 | the same group walking, cases in hand, a strip of 4 | look `walk` |
+| `delegation-sweden-leaving` | 2.17 x 1.87 | the Swedish group walking away, a strip of 4 | `art`, on a thing that appears in place of the first |
 
 ## Hands
 

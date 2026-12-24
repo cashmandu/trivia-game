@@ -4,7 +4,7 @@
 import { Surface, CLEAR, pack } from './surface.js';
 import { solidFrom } from './solids.js';
 import { beatType } from './beats.js';
-import { lookOf } from './looks.js';
+import { lookOf, otherPictures } from './looks.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
@@ -21,15 +21,14 @@ export function artPaths(scenario, rooms) {
     ...things,
     ...Object.values(rooms).flatMap(surfacesOf),
     ...items,
-    ...[...things, ...items].flatMap((one) => Object.values({ ...one.looks, ...one.sides, ...one.views }).map(lookOf)),
-    ...things.flatMap(({ gestures = [] }) => gestures.flatMap(({ steps = [] }) => steps.map(([art]) => ({ art })))),
+    ...[...things, ...items].flatMap((one) => [...otherPictures(one), ...Object.values(one.sides ?? {}).map(lookOf)]),
     ...allBeats(scenario).filter((beat) => beat.move),
     desk,
     ...Object.values(desk.monitors ?? {}),
     ...Object.values(scenario.people).flatMap(({ faces }) => Object.values(faces ?? {}).map(lookOf)),
   ];
   const paths = [
-    ...withArt.map(({ art, frames, framesPerSecond }) => ({ path: art, frames, framesPerSecond })),
+    ...withArt.map(({ art, frames, framesPerSecond, steps }) => ({ path: art, frames, framesPerSecond, steps })),
     ...Object.values(scenario.people).map((person) => ({ path: person.portrait })),
   ].filter(({ path }) => path);
   return [...new Map(paths.map((entry) => [entry.path, entry])).values()];
@@ -76,8 +75,8 @@ export function drawnArt({ size, draw }) {
   return { frame, piece: () => frame() };
 }
 
-/** An image, or a strip of equal frames side by side. */
-function imageArt(whole, { frames = 1, framesPerSecond = 6 }) {
+/** An image, or a strip of equal frames side by side. With steps, it goes on as whoever it shows walks. */
+export function imageArt(whole, { frames = 1, framesPerSecond = 6, steps }) {
   const width = whole.width / frames;
   const cut = Array.from({ length: frames }, (_, i) => {
     const surface = new Surface(width, whole.height);
@@ -85,7 +84,7 @@ function imageArt(whole, { frames = 1, framesPerSecond = 6 }) {
     return surface;
   });
   return {
-    frame: (time = 0) => cut[Math.floor(time * framesPerSecond) % frames],
+    frame: (time = 0, thing = null) => cut[Math.floor(steps ? ((thing?.steps ?? 0) / steps) * frames : time * framesPerSecond) % frames],
     piece: (n) => cut[n % frames],
   };
 }
