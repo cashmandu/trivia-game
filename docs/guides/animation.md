@@ -2,7 +2,7 @@
 
 Read this before touching or ordering any picture of a person, an animal or a hand, and before you animate a new scene. The rules hold in every art style. Only the numbers marked "in this style" belong to today's look ([style.md](style.md)).
 
-> **Still arriving.** The newest version of the first mission, `scenarios/lot-13`, is finished and about to be merged, and it brings new moves and settings. These pages describe them already. Until it is in, you won't find: the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and the settings `puddles`, `tunnel`, `springs`, `dangles`, `drifts`, `gathers`, `hinge`, `slips` and `streaks`. Everything else is there.
+> **Still arriving.** The newest version of the first mission, "Lot 13" with the tanning bed, isn't in `main` yet, and it brings new moves and settings. These pages describe them already. Until `scenarios/lot-13` is there, you won't find: the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and the settings `puddles`, `tunnel`, `springs`, `dangles`, `drifts`, `gathers`, `hinge`, `slips` and `streaks`. Everything else is there.
 
 ## The five rules behind everything
 

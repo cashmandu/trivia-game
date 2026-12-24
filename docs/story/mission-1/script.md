@@ -2,14 +2,13 @@
 
 This is the first mission from beginning to end, in reading order, in its newest version: the one in which everyone is after a tanning bed. For one page instead of the whole thing, read the [summary](summary.md).
 
-**Is this in the game yet?** Not with the tanning bed. Two earlier versions are playable: "The Last Lot" (`scenarios/gala`), and Lot 13 with a gold makeup compact in a case (`scenarios/lot-13`, about to be merged), which has a `script.md` of its own. Up to the auction this page and that version are nearly the same. The tanning bed is being built. When it arrives in `scenarios/`, the `script.md` in its folder is the one to trust, and this page is only the plan it came from. More: [status.md](../../status.md).
+**Is this in the game yet?** No, it is being built. `main` still has the first version, "The Last Lot" (`scenarios/gala`). This one brings both together: the new plot, and the questions Garret wrote for the first version. It goes into `scenarios/lot-13` when its last scene is built and Cashus has seen it. From then on, the `script.md` in that folder is the one to trust. More: [status.md](../../status.md).
 
 | Part | How settled it is |
 | --- | --- |
-| Briefing to "Hired" | Written, built and playable in `scenarios/lot-13` |
-| The handbag | Written. In `scenarios/lot-13` Carter runs after the dog, and here she stays in the hall |
-| Lot 13 to the banana, and the curb to the end | Being built. The stage directions may still change, the questions won't |
-| The coatroom | Built last, because Garret is rebuilding that room. Garret's question and its four outcomes stay |
+| Briefing to the handbag | Written and built |
+| Lot 13 to the banana, and out of the museum to the end | Being built. The words are final unless Cashus changes something |
+| The coatroom | Built last, with the room Garret is rebuilding. Garret's question and its four outcomes stay |
 
 **How to read it**
 
@@ -346,23 +345,35 @@ No timer. The room freezes.
 
 ## Question 3: Lot 13
 
-*Carter stands right in front of the stage, next to the buyer.*
+*A ramp for the heavy lots is let down on the left of the stage, with a wooden thud.*
 
 **Auctioneer:** And now, the last four lots.
 
-*The stage curtain opens. Four things are waiting, each with a number board: a grand piano hanging in its straps (XLVI), a mantel clock on a pedestal (LIV), a stuffed crocodile in an open crate (LXIV) and a tanning bed on wheels (XLIV).*
+*The stage curtain opens under the banner THE LAST LOTS. Four things are waiting, each with a number card: a grand piano hanging from a hoist (XLVI), a mantel clock on a stand (LIV), a crate (LXIV) and a tanning bed on wheels (XLIV). Carter steps back until she sees all of them.*
 
-**Auctioneer:** A piano. A clock. A crocodile, stuffed. And a tanning bed, offered by the Curator.
+**Auctioneer:** A piano.
 
-**Carter** *(to the auctioneer)*: Does it work?
+**Auctioneer:** A clock.
+
+*The lid of the crate opens.*
+
+**Auctioneer:** A crocodile, stuffed.
+
+**Auctioneer:** And a tanning bed. Offered by the Curator.
+
+**Carter:** Does it work?
 
 **Auctioneer:** The house did not ask.
 
-**Auctioneer:** One of them is really thirteen. We do not say that number here.
+**Auctioneer:** One of these is lot thir… We do not say the number here. It’s bad luck.
+
+**Auctioneer:** Ten million. Fifteen.
+
+*Carter looks at the buyer, who is standing at the foot of the ramp.*
 
 **Buyer:** Thirty million.
 
-**Carter** *(whispering to the Director)*: Which one is ours?
+**Carter:** *(whispering to the Director)* So which one is ours?
 
 **Director:** Pay grade, Carter.
 
@@ -377,7 +388,7 @@ No timer. The room freezes.
 Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at Carter, again and again. XLIV stays visible.
 
 - **A. Lot 46**. Director: "Forty-six."
-  - The auctioneer summons Carter up to the grand piano that hangs in its straps.
+  - The auctioneer summons Carter up. The hoist pulls the piano higher while she walks.
   - Auctioneer: "Do come up."
   - Carter, on the way: "Oh my God, did I win?"
   - Carter climbs the steps and stops under it.
@@ -385,15 +396,16 @@ Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at 
   - Carter, looking up: "Aw, I don’t even play."
   - The hoist snaps and the piano lands on Carter, showering the lens with ivory keys.
 - **B. Lot 54**. Director: "Fifty-four."
+  - Carter steps up to the stage. The auctioneer picks up the clock.
   - Auctioneer: "Think quick."
-  - He takes the mantel clock off its pedestal and throws it to Carter. She catches it. A block of C4 is taped to its back.
+  - He throws it. It turns over in the air, and Carter catches it. A block of C4 is taped to its back.
   - Carter: "Quick? I can, like, barely think slow."
   - Carter: "Oh Fuuuuuuu"
   - It explodes and throws her all the way back under the chandelier. It swings, but does not fall.
   - Carter, looking up at it: "Is my eyeliner okay?"
 - **C. Lot 64**. Director: "Sixty-four."
   - Auctioneer: "He’s usually asleep."
-  - The stuffed crocodile in the open crate is not stuffed. It leaps out and lands beside the buyer, who does not move.
+  - Carter steps up to the crate. The stuffed crocodile opens its mouth, and with one jump it is on the ramp beside the buyer, who does not move.
   - Carter, before it jumps at her: "Ooh, another cute bag!"
   - Carter, in the dark: "Okay, not a bag."
 - **D. Lot 44** (correct). Director: "Forty-four. Raise it."
@@ -407,13 +419,13 @@ Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at 
 
 ## After the sale
 
-*Carter raises her paddle.*
+*Carter raises her paddle. Lot XLIV, the tanning bed on wheels, stands on the open stage with the three other lots. A loading ramp leads along the front of the stage to the side door.*
 
 **Auctioneer:** Sold! To the lady in black.
 
 **Carter:** Oh my God, I never win anything!
 
-*The buyer leaps onto the stage, puts his shoulder to the tanning bed and pushes it down the loading ramp and out through the side door curtain.*
+*The buyer runs past her, leaps onto the stage, gets behind the tanning bed and pushes: out between the stage curtains, left before the steps, down the ramp, faster and faster, and out through the side door curtain.*
 
 **Carter:** Um, excuse me? I won that!
 
@@ -421,11 +433,11 @@ Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at 
 
 **Carter:** In THESE?
 
-*She runs after him into the long back hallway. He is far ahead, pushing the bed on its squeaking wheels. A guard flattens himself against the wall.*
+*She runs after him, through the side door curtain and into the long back hallway. He is a few metres ahead, pushing the bed on its squeaking wheels. A guard steps against the wall.*
 
 **Guard:** No running in the museum!
 
-*Man and bed disappear into the coatroom at the far end. Carter is catching up. Then she passes a banana taped to the wall, and stops.*
+*Carter is catching up. Then she passes a banana taped to the wall, stops and looks at it, while the squeaking gets fainter: man and bed disappear into the coatroom at the far end.*
 
 ## Question 3½: the banana
 
@@ -505,9 +517,21 @@ No timer. The room freezes.
 
 *She puts the key in her hand on the bed’s rail and pushes it out herself.*
 
+## Out of the museum
+
+*Carter pushes the tanning bed out herself, both hands on it: along the hallway, where somebody has opened the velvet rope, across the hall between the guests, over the red carpet and round the back of the black SUV. One wheel squeaks. She parks it there, not quite straight.*
+
+**Carter:** Excuse me. Sorry. Wide load.
+
+**Director:** Straight to the curb, Carter.
+
+**Carter:** It, like, has a mind of its own.
+
+**Director:** It has wheels.
+
 ## Question 5: the curb
 
-*Carter pushes the bed through the museum hall, past the staring guests, and out to the curb. She parks it on the pavement behind the black SUV. Someone in a crimson collar sits at the wheel, behind the dark glass.*
+*She walks round to the driver's door. Someone in a crimson collar sits at the wheel, behind the dark glass.*
 
 **Carter:** Same car. Different driver. Ooh, cuter. (G)
 
@@ -520,7 +544,7 @@ No timer. The room freezes.
 Timer: 8 seconds. While waiting: The valet keeps his palm raised. The Spanish warning stays visible in the question.
 
 - **A. Get in the car**. Director: "Get in."
-  - Carter opens the door with her left hand, gets in and shuts it. The Curator appears in the rear-view mirror.
+  - Carter opens the door, gets in and shuts it. The Curator appears in the rear-view mirror.
   - Curator: "I thought you’d never ask."
   - Carter: "Buckle up, handsome."
   - A glove covers the camera.
@@ -544,41 +568,59 @@ Timer: 8 seconds. While waiting: The valet keeps his palm raised. The Spanish wa
 
 ## Carter clear
 
-*Carter drops the keys in a puddle. The Curator steps out of the SUV in a crimson collar and signet ring. The captain moves in, shows his badge, and her hands go up.*
+*Carter holds the keys out over a puddle and lets go. The driver's door opens. The Curator steps out in a crimson collar and signet ring, and the captain is there already. Her hands go up.*
 
 **Captain:** Buyer and Curator in custody. That thing is all yours.
+
+*Carter looks over at the bed.*
 
 **Carter:** Director? I, like, totally owe you a drink. (G)
 
 **Director:** Make it two. One for the man who called. (G)
 
+*She looks at the valet.*
+
 ## Five minutes
 
-*The street is empty. Carter looks at the bed.*
+*Later. The car and the people are gone. The bed stands under a street lamp.*
 
 **Carter:** My feet are, like, done.
 
 **Director:** Van’s on its way. Stay with it.
 
-*She lifts the lid. Two rows of dark tubes, a small dial, and a plug lying loose on its cord.*
-
 **Carter:** I’m just gonna lie down for, like, five minutes.
 
 **Director:** Carter.
 
+*The cord is looped over the rail. She holds the plug up to the camera.*
+
 **Carter:** It’s not even plugged in.
 
-*She lies down. Stars, then the lid comes down over her. It clicks. One by one the tubes light up.*
+*She walks round to the front, lifts the lid with both hands, sits down among the dark tubes and lies back.*
+
+**Carter:** Ooh. Stars.
+
+*The lid comes down by itself and clicks. It is dark.*
+
+**Carter:** Hey. It, like, closed.
+
+*One tube blinks and comes on. In front of her hangs a small green panel: a dial from minus to plus, and a counter that says 0.*
 
 **Carter:** Ooh. It’s, like, warming up.
 
+*One after the other the rest come on. The hum climbs. The needle goes over to minus, and the counter reads -450, then -3 200, then -12 000.*
+
 **Director:** Carter, get off the merchandise.
 
-**Carter:** The dial says, like, minus something. Is that hot? Is it supposed to—
+**Carter:** The dial says, like, minus something. Is that hot?
+
+*The tubes bend, then twist, and are pulled into a hole in the middle of the picture.*
+
+**Carter:** Is it supposed to—
 
 ## The time warp
 
-*The tubes run together into a tunnel of days and nights going by, faster and faster. A coat, a flip-flop and the plug tumble past her.*
+*She falls through a tunnel of days and nights going by, faster and faster. The plug, a flip-flop, a fur coat and a pair of tanning goggles tumble past her.*
 
 **Director:** Carter? Car—
 
@@ -590,4 +632,4 @@ Timer: 8 seconds. While waiting: The valet keeps his palm raised. The Spanish wa
 
 *It opens up around her until there is only the forest. A moment of quiet. Cut to black. The report reads: Lot 13: recovered. Agent Carter: out of range.*
 
-*Nobody says what the bed was. The [next mission](../mission-2-ice-age.md) starts in those woods.*
+*Nobody says what the object is. The next mission starts in those woods.*

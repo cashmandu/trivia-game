@@ -22,7 +22,7 @@
 
 ## What the engine has for this already
 
-- **The warp and the forest:** a tunnel of days and nights, with a picture at its end, and the way out of it (`tunnel` and the move `warp`). The end of `scenarios/lot-13` shows it: scene `the time warp`.
+- **The warp and the forest:** a tunnel of days and nights, with a picture at its end, and the way out of it (`tunnel` and the move `warp`). The end of Lot 13 uses it, so it comes into `main` with that version.
 - **Animals that touch people and things:** the dog's fight over the handbag was built with [takes](../guides/animation.md#takes-when-bodies-and-things-touch). A leaping cat and a body falling over her need the same.
 - **Hands with a pistol, falling and lying on the back:** Carter's arms and the moves `fall`, `point` and `aside`.
 

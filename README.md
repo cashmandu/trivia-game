@@ -23,7 +23,7 @@ Then open http://localhost:8080. Click to answer, or press A to D. Space picks u
 
 ## What is here
 
-- `scenarios/gala/`: "The Last Lot". Question 1 is playable with labelled boxes for most of the art. The full story is in its `script.md`.
+- `scenarios/gala/`: "The Last Lot", the first mission. Playable from start to end.
 - `scenarios/README.md`: how to write a scenario.
 - `CLAUDE.md`: the rules everyone's Claude follows.
 - `workshop/`: tools for filming, timing and pictures, and the original pictures. The game itself doesn't use it.
