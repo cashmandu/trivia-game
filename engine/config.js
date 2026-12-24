@@ -9,6 +9,6 @@ export const FEED = { x: 80, y: 24, width: 320, height: 180 };
 export const FRAMES_PER_SECOND = 12;
 
 export const CAMERA = {
-  horizontalFieldOfView: 76, // degrees
+  horizontalFieldOfView: 84, // degrees
   eyeHeight: 1.6, // metres
 };

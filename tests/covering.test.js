@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FEED } from '../engine/config.js';
+import { toRadians } from '../engine/camera.js';
+import { CAMERA, FEED } from '../engine/config.js';
 import { covering } from '../engine/covering.js';
 import { Game } from '../engine/game.js';
 import { Renderer } from '../engine/renderer.js';
@@ -37,8 +38,9 @@ test('a repeated picture starts at the bottom left, and doorways cut through it'
     { walls: [{ ...wall, repeat: [2, 3], doorways: [{ along: 4, width: 1, height: 2 }] }] },
     { wall: quarters },
   );
-  // 41 pixels a metre at 5 m, so the wall runs from x = -4, and the floor line is at y = 172.
-  const at = (along, up) => surface.get(Math.round(160 + (along - 4) * 40.96), Math.round(90 + (1.6 + 0.4 - up) * 40.96));
+  // The wall is 5 m away and runs from x = -4. Its foot is 0.4 m below the floor.
+  const metre = FEED.width / 2 / Math.tan(toRadians(CAMERA.horizontalFieldOfView) / 2) / 5; // in pixels, that far away
+  const at = (along, up) => surface.get(Math.round(160 + (along - 4) * metre), Math.round(90 + (1.6 + 0.4 - up) * metre));
   assert.equal(at(0.5, 0.5), blue);
   assert.equal(at(1.5, 0.5), white);
   assert.equal(at(2.5, 0.5), blue);

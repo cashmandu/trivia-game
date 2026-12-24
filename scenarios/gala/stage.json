@@ -1186,7 +1186,7 @@
       }
     },
     "rooftops": {
-      "sky": "#13233c",
+      "sky": "#142334",
       "ambient": "#4a5474",
       "floors": [
         {"area": [-63.2, 5, -40, 6.6], "height": 3.3, "color": "#8b93a6", "art": "art/slabs.png", "repeat": [1.8, 2.4]},
@@ -2463,7 +2463,7 @@
         {"from": [19.8, -36.95], "to": [19.0, -36.95], "height": 1.1, "base": 8.2, "color": "#ffc880", "glow": true},
         {"from": [16.2, -36.95], "to": [15.4, -36.95], "height": 1.1, "base": 8.2, "color": "#ffc880", "glow": true},
         {"from": [10.8, -36.95], "to": [10.0, -36.95], "height": 1.1, "base": 8.2, "color": "#ffecd0", "glow": true},
-        {"from": [40, -85], "to": [-110, -85], "height": 43.9, "base": -3, "color": "#0b2848", "art": "art/harbour.png", "glow": true}
+        {"from": [190, -85], "to": [-260, -85], "height": 43.9, "base": -3, "color": "#0b2848", "art": "art/harbour.png", "repeat": [150, 43.9], "glow": true}
       ],
       "spots": {
         "out of the skylight": {"at": [-34.5, 4.5], "floor": 3, "look": [-20, 4, 4.5]}
@@ -2486,15 +2486,15 @@
       }
     },
     "pier": {
-      "sky": "#0a1c33",
+      "sky": "#142334",
       "ambient": "#0a0f18",
       "floors": [
         {"area": [-14, -7, 12, 7], "color": "#3a4152", "art": "art/pavement.png", "repeat": [2.4, 2.4]},
         {"area": [-60, -30, 60, 60], "height": -1.5, "color": "#0b1a2c", "glow": true}
       ],
       "walls": [
-        {"from": [46, -50], "to": [46, 50], "height": 29.3, "base": -5, "color": "#0b2848", "art": "art/harbour.png", "glow": true},
-        {"from": [-46, 50], "to": [-46, -50], "height": 29.3, "base": -5, "color": "#0b2848", "art": "art/harbour.png", "glow": true}
+        {"from": [46, -150], "to": [46, 150], "height": 29.3, "base": -5, "color": "#0b2848", "art": "art/harbour.png", "repeat": [100, 29.3], "glow": true},
+        {"from": [-46, 150], "to": [-46, -150], "height": 29.3, "base": -5, "color": "#0b2848", "art": "art/harbour.png", "repeat": [100, 29.3], "glow": true}
       ],
       "spots": {
         "on the pier": {"at": [-6.5, 1.2], "look": [0.6, 1.3, 0]},
