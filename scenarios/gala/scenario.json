@@ -351,9 +351,17 @@
       "beats": [
         { "speaker": "admirer", "line": "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?" },
         { "pause": 0.4 },
-        { "speaker": "carter", "line": "Ew, what the fuck?" }
+        { "speaker": "carter", "line": "Ew, what the fuck?" },
+        {
+          "together": [
+            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
+            { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
+            { "inOrder": [{ "pause": 0.8 }, { "speaker": "admirer", "line": "Wait, wait! I can pay!" }] },
+            { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
+          ]
+        }
       ],
-      "next": "on to the doors"
+      "next": "the informant calls"
     },
     "on to the doors": {
       "beats": [
@@ -363,7 +371,12 @@
             { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
             { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
           ]
-        },
+        }
+      ],
+      "next": "the informant calls"
+    },
+    "the informant calls": {
+      "beats": [
         { "waitFor": "phone.answered" },
         {
           "speaker": "informant",
