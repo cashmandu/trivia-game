@@ -58,6 +58,7 @@
         "kind": "letter",
         "side": "right",
         "pictureOf": "The buyer’s file, mostly blacked out",
+        "art": "art/buyer-file-picture.png",
         "text": "Name: withheld\nLikes: withheld\nHome office: OSLO"
       }
     }
@@ -203,7 +204,7 @@
       "beats": [
         { "pause": 0.3 },
         { "move": "appear", "thing": "pistol" },
-        { "move": "slide", "thing": "pistol", "to": [0.2, 1.38, -2.05], "seconds": 0.6 },
+        { "move": "slide", "thing": "pistol", "to": [0.2, 1.1, -2.05], "seconds": 0.6 },
         { "pause": 1 },
         { "move": "hold", "thing": "carter hands", "pose": "surrender", "seconds": 0.3 },
         { "pause": 0.5 },
@@ -598,12 +599,12 @@
     },
     "copper bell": {
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "close to the study", "look": "dealer" }] },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "under the bell", "look": "dealer" }] },
         { "speaker": "dealer", "line": "That rings a bell." },
         { "move": "appear", "thing": "copper bell" },
         { "move": "appear", "thing": "north shaft light" },
         { "move": "appear", "thing": "south shaft light" },
-        { "move": "look", "at": [-40, 6.4, 23.2] },
+        { "move": "look", "at": [-40.3, 6.4, 23.2] },
         { "move": "slide", "thing": "ceiling painting", "to": [-44.3, 3.45, 23.2], "seconds": 1.2 },
         { "speaker": "carter", "line": "Ooh, giant hat." },
         { "together": [
@@ -611,7 +612,7 @@
           { "inOrder": [
             { "pause": 0.7 },
             { "move": "appear", "thing": "clapper" },
-            { "move": "fall", "thing": "clapper", "onto": [-39, 1.84, 23.2], "seconds": 0.25 },
+            { "move": "fall", "thing": "clapper", "onto": [-39.3, 1.84, 23.2], "seconds": 0.25 },
             { "sound": "audio/bell.mp3" },
             { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0 },
             { "move": "appear", "thing": "inside of the bell" },
@@ -635,11 +636,7 @@
         { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "together": [
           { "move": "slide", "thing": "dealer", "via": [[-41.4, 23]], "to": [-43.4, 20.8] },
-          { "inOrder": [{ "pause": 1 }, { "together": [
-            { "move": "slide", "thing": "lamp", "to": [-40.7, 1, 20.2] },
-            { "move": "slide", "thing": "lamp stand", "to": [-40.7, 20.2] },
-            { "move": "look", "at": "red curtain", "seconds": 1.5 }
-          ] }] }
+          { "inOrder": [{ "pause": 1 }, { "move": "look", "at": "red curtain", "seconds": 1.5 }] }
         ] },
         { "move": "open", "thing": "red curtain" },
         { "speaker": "dealer", "line": "You’re hired." },
