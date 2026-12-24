@@ -200,7 +200,9 @@ No timer. The room freezes.
 
 ## Question 2: the salon
 
-*Carter walks to the third door and enters the conservation salon, a wood-panelled room with a fireplace and a painted ceiling. The dealer stands beside a study of the Mona Lisa on a pedestal, with a lamp close to it. The back of the painting stays hidden.*
+*Carter walks through the third door into a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
+
+*She goes on into the conservation salon, a wood-panelled room with a fireplace and a painted ceiling. The dealer stands beside a study of the Mona Lisa on a pedestal, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
 
 **Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
 

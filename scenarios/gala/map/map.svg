@@ -300,9 +300,11 @@
 <circle cx="763.4" cy="123.2" r="9" fill="#6fbf6f"/>
 </g>
 <g>
-<ellipse cx="851.4" cy="202.4" rx="28" ry="20" fill="#fff" stroke="#8a6a3a" stroke-width="4"/>
-<polyline points="851.4,189.2 851.4,202.4 864.6,206.8" fill="none" stroke="#1a1512" stroke-width="3"/>
-<text x="922.9" y="206.8" font-size="13.5" fill="#1a1512" text-anchor="middle">Melting watch</text>
+<rect x="833.2" y="188.7" width="45.1" height="25.3" fill="#fff" stroke="#8d7f66" stroke-width="3" transform="rotate(-38 855.8 201.3)"/>
+<rect x="836.5" y="276.6" width="16.5" height="27.5" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<rect x="757.4" y="279.9" width="38.5" height="20.9" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<rect x="812.9" y="174.9" width="13.2" height="13.2" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<text x="916.3" y="212.3" font-size="13.5" fill="#1a1512" text-anchor="middle">Elephant</text>
 <rect x="661.1" y="232.1" width="19.8" height="19.8" fill="#815f46"/>
 <text x="633.6" y="270.6" font-size="15" fill="#1a1512" text-anchor="middle">Mona Lisa</text>
 <circle cx="671" cy="213.4" r="7" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
