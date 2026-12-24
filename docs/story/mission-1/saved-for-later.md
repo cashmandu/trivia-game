@@ -33,7 +33,7 @@ A newer question replaced it in `scenarios/gala` too, on 24 December 2026. Its s
 
 ## Dropped from Lot 13
 
-Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup compact in it. That version is finished and playable in `scenarios/lot-13`. These parts of it are not in the newest script.
+Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup compact in it. That version was finished, but it never came into this repository. These parts of it are not in the newest script.
 
 ### Which flag flies over Oslo?
 
@@ -68,7 +68,7 @@ Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup 
 
 **Punchline:** Oslo is in Norway, and Norway's flag is red with a blue cross. It was also on the sash of everyone standing behind it.
 
-*It went out because the first version's question, "Which country is Oslo in?", is back. The self-building wardrobe, the travel sauna and the toy bricks are all built, so they could serve another mission.*
+*It went out because the first version's question, "Which country is Oslo in?", is back. The self-building wardrobe, the travel sauna and the toy bricks were all built, but they are not in this repository. Ask Cashus for them if another mission needs them.*
 
 ### The alley
 

@@ -59,7 +59,8 @@ What was decided, what was tried and turned down, and what is still open. It is 
 ## The first mission
 
 - The goal is an object, not a person, and nobody says what it is. Before that it was about finding a buyer and stopping a weapons shipment.
-- The object is a **tanning bed**. Before that it was a gold makeup compact in a brass case.
+- The object is a **tanning bed**. Before that it was a gold makeup compact in a brass case. That earlier version is finished, but only the one with the bed goes into this repository.
+- **It brings both stories together:** the plot is the new one, and the questions Garret wrote for the first version stay in it word for word.
 - The dog runs off with the handbag, Carter doesn't run after it, and nobody mentions the bag again for now.
 - The auction question has four things on stage with four different Roman numerals. One is the bed.
 - The buyer pushes the bed down the hallway on its wheels.

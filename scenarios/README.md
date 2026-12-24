@@ -75,7 +75,7 @@ After a `failure` the player chooses to restart from the checkpoint or from the 
 | `{ "together": [ … ] }` | Plays beats at once and waits for the slowest |
 | `{ "inOrder": [ … ] }` | A sequence inside a `together` |
 | `{ "background": [ … ], "until": [ … ] }` | People chat on in the background while something else goes on, such as a phone call. Their lines are small and dim, along the bottom of the feed. When the beats in `until` are over, they are cut off, even in the middle of a line. If they run out of things to say first, they fall silent, so write enough. Only lines, pauses, and the moves `pose` and `face` can be in the background |
-| `{ "text": ["…", "…"] }` | Fades in lines on black |
+| `{ "text": ["…", "…"] }` | Fades in lines on black, one every 2.2 seconds or every `secondsPerLine` |
 | `{ "desk": "ring", "item": "phone" }` | A phone can `ring` or `hangUp`. A letter can `deliver` |
 | `{ "waitFor": "phone.answered" }` | Also `<letter>.opened` and `<letter>.closed`. It counts if it already happened |
 | `{ "sound": "audio/x.mp3" }` | A recording in the scenario, or a shared one such as `shared/sounds/door-open.mp3` |
@@ -133,7 +133,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle, so for somebody's face give a place: `[x, 1.5, z]` |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `launch` | A spring, a kick or a blast throws a thing up, and it comes down under real gravity, turning evenly. More `seconds` throw it higher. Aim and `lean` work as for `fall` |
 | `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens. With `count` 1 it only comes loose, whole: for the planks of a collapsing bridge |
@@ -148,7 +148,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. Without `seconds` it goes 7 metres a second. See [Things with parts](#things-with-parts) |
 | `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
-| `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
+| `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box. The names are only slots: put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt` |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
 | `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
@@ -181,10 +181,10 @@ Each room can have:
 - **`sky`, `ambient`**: the background colour, and light that is everywhere. Leave `ambient` at `#000000` indoors, so that all light comes from lamps. See [Light and shadow](#light-and-shadow).
 - **`lights`**: light with no lamp of its own, such as from a window. It has `at`, `color` and `reach`, and can have the same settings as a lamp.
 - **`floors`, `ceilings`**: an `area` of `[west, south, east, north]`, a `color`, a `height` and optional `tiles`. A `speckle` of a few colours, with a `grain` in metres, makes grass or gravel. `shine`, 0 to 1, polishes a floor so that lamps glint in it.
-- **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls).
+- **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls). `base` lets it start higher up, in metres.
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - A floor or wall can have **`stones`** instead, for paving or a wall of cut stones. See [Walls and streets of stone](#walls-and-streets-of-stone).
-- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. The letters stand 4 cm in front of `at`.
+- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. The letters stand 4 cm in front of `at`. Lettering is drawn last, over steam and smoke, so keep it away from them.
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
@@ -225,7 +225,16 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 - **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`. With `order`, such as `[0, 1, 2, 1]`, they show in that order and can come back.
-- **Code**, such as `art/clock.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
+- **Code**, such as `art/clock.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`. `size` is `[width, height]`, and `surface` can do `rect`, `frame`, `line`, `ellipse`, `polygon`, `text` and `textCentered` (`engine/surface.js`):
+
+  ```js
+  export const size = [40, 30];
+  export function draw(surface, { time }) {
+    surface.rect(0, 0, 40, 30, '#d8e4e2');
+    surface.line(20, 15, 20 + 10 * Math.cos(time), 15 + 10 * Math.sin(time), '#3a6f7c');
+  }
+  ```
+
 
 **People and hands** can have a picture for each thing they do, in `looks`:
 
@@ -400,7 +409,7 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 | `ball` | `[width, height, depth]` |
 | `block` | `[width, height, depth]`, standing on its `at`. `taper` narrows the top |
 | `vault` | `[width, height, depth]` of one bay of arched ceiling, seen from below. `at` is where its arches start |
-| `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]` |
+| `loft` | Slices from the bottom up, each `[height, width, depth]`, and maybe how far east and north it sits. For pots, stems and bodies. `folds` `[how many, how deep]` hangs it like cloth, and `bumps` push it out or in, each `[east, up, north, reach, how far]`. Both ends are closed, so make something hollow, such as a bell, from two `skin`s, the inner one facing in |
 | `tube` | Points along it, each `[east, up, north, thickness]`, and maybe degrees of twist. For limbs, ribbons and rings. `flat` squashes it, and `closed` joins the ends |
 | `skin` | Rows of points, each `[east, up, north]`, from the bottom row up and from left to right as seen from outside. For anything the others can't make: car bodies, sails, curtains. It only shows from outside, so cloth needs a second one facing the other way |
 
