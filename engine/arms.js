@@ -65,7 +65,7 @@ export function followHead(camera, seconds) {
 function fromEyes(camera, yaw, pitch, [right, up, ahead]) {
   const [turn, lean] = [toRadians(yaw), toRadians(pitch)];
   const level = ahead * Math.cos(lean) - up * Math.sin(lean);
-  const [x, y, z] = camera.eye;
+  const [x, y, z] = camera.viewpoint;
   return [x + right * Math.cos(turn) + level * Math.sin(turn), y + up * Math.cos(lean) + ahead * Math.sin(lean), z - right * Math.sin(turn) + level * Math.cos(turn)];
 }
 
@@ -115,7 +115,7 @@ export function bonesOf(thing, camera, view, holds, ahead = 0) {
   const body = camera.body ?? camera.yaw;
   const joint = fromEyes(camera, body, 0, sideways(thing, SHOULDER));
   let shoulder = joint;
-  const pole = less(fromEyes(camera, body, 0, sideways(thing, ELBOW)), camera.eye);
+  const pole = less(fromEyes(camera, body, 0, sideways(thing, ELBOW)), camera.viewpoint);
   const ray = unit(less(thing.at, view.eye));
   const held = add(thing.at, ray, -CLEARS);
   const { sinYaw, cosYaw, sinPitch, cosPitch } = view;
