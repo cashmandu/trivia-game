@@ -6,7 +6,7 @@ import { CLEAR } from './surface.js';
 import { project } from './camera.js';
 import { scatter } from './lens.js';
 import { changeOf, sideShown, viewOf } from './looks.js';
-import { BREATH_IN, bodyOf, carryWeight, isSomeone, lookRound, makeWay, NECK, seedOf, settle, turnRound } from './body.js';
+import { BREATH_IN, bodyOf, carryWeight, isSomeone, lookRound, makeWay, NECK, seedOf, settle, turnHead, turnRound } from './body.js';
 
 const BREATH = 0.012; // metres the chest and head rise
 const DEEP = 1 / 14; // how many of a seated person's breaths show; rows of heads bobbing at once look restless
@@ -16,6 +16,7 @@ const CHEST = 0.55; // what is above this rises with a breath
 const SWAY = 0.022; // metres the body moves over one foot or the other
 const LATE = 0.35; // seconds that long clothes swing behind
 const GLANCE = 35; // degrees someone turns to look at the person beside them
+const CALM = 4; // how many times longer someone on a chair looks the same way
 const AT_ONCE = 2; // gestures in one room
 const BETWEEN = [6, 14]; // seconds from one gesture to the next, shortest and longest
 export const FIRST = 3; // seconds in a room before the first gesture
@@ -130,7 +131,7 @@ export function liven(stage, seconds) {
   const view = stage.camera.view(320, 180);
   for (const thing of people) {
     if (thing.blink || thing.views) thing.blinking = blinksAt(thing.name, time);
-    if (thing.views) turnRound(thing, sideShown(thing, stage.camera.eye, isInSight(thing, view)), isInSight(thing, view), time);
+    if (thing.views) showSide(thing, stage.camera.eye, isInSight(thing, view), time);
     carryWeight(thing, seconds, isAtEase(thing));
     // Moving pictures of someone run on a clock of their own: from the breath
     // before their first word, or else never quite together with anyone's.
@@ -139,6 +140,12 @@ export function liven(stage, seconds) {
     thing.change = changeOf(thing, time);
     if (changing && !thing.change) settle(thing);
   }
+}
+
+function showSide(thing, eye, inSight, time) {
+  if (thing.idle !== 'seated') return turnRound(thing, sideShown(thing, eye, inSight), inSight, time);
+  const side = sideShown({ ...thing, glance: 0 }, eye, inSight);
+  turnHead(thing, side, sideShown({ ...thing, shown: side }, eye, inSight), inSight, time);
 }
 
 function lookAbout(stage, people) {
@@ -161,7 +168,7 @@ function lookAbout(stage, people) {
       continue;
     }
     const seed = seedOf(thing.name);
-    const aside = thing.views && !looks ? resting(seed, 6, time, 4 + scatter(seed, 8) * 6, 0.01) : 0;
+    const aside = thing.views && !looks ? resting(seed, 6, time, (4 + scatter(seed, 8) * 6) * (thing.idle === 'seated' ? CALM : 1), 0.01) : 0;
     if (!looks) thing.glance = Math.abs(aside) > 0.6 ? Math.sign(aside) * GLANCE : 0;
     if (thing.gestures.length && time >= thing.restUntil) willing.push(thing);
   }

@@ -265,7 +265,7 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
 }
 ```
 
-**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They calm down while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
+**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They calm down while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. Give them `views` as well if the camera moves past them: they then stay as they sit, and only their head turns to look round. For the odd bigger gesture, add pictures and how many seconds each is held:
 
 ```json
 "gestures": [

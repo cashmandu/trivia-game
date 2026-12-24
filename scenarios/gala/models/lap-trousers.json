@@ -1,0 +1,10 @@
+{
+  "about": "The legs of someone in dark trousers on a chair, knees bent. The rest of them is a picture.",
+  "size": [0.5, 0.62, 1.2],
+  "parts": [
+    {"name": "left leg", "tube": [[-0.081, 0.52, 0.12, 0.15], [-0.09, 0.535, -0.3, 0.14], [-0.09, 0.5, -0.37, 0.13], [-0.09, 0.1, -0.37, 0.1]], "round": 6, "steps": 1, "color": "#1c1b20"},
+    {"name": "left shoe", "ball": [0.09, 0.09, 0.26], "at": [-0.09, 0.045, -0.42], "round": 6, "steps": 4, "color": "#0e0d11", "shine": 0.4},
+    {"name": "right leg", "tube": [[0.081, 0.52, 0.12, 0.15], [0.09, 0.535, -0.3, 0.14], [0.09, 0.5, -0.37, 0.13], [0.09, 0.1, -0.37, 0.1]], "round": 6, "steps": 1, "color": "#1c1b20"},
+    {"name": "right shoe", "ball": [0.09, 0.09, 0.26], "at": [0.09, 0.045, -0.42], "round": 6, "steps": 4, "color": "#0e0d11", "shine": 0.4}
+  ]
+}
