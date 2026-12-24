@@ -295,19 +295,15 @@ The auction does not use these any more. Their chair is part of the picture, so 
 
 ## Delegations
 
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `delegation-sweden` | 1.50 x 1.87 | blue and yellow sashes | `art` |
-| `delegation-sweden-walk` | 1.50 x 1.87 | the same group walking, cases in hand, a strip of 8 | look `walk` |
-| `delegation-finland` | 1.46 x 1.86 | blue and white sashes | `art` |
-| `delegation-finland-walk` | 1.46 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
-| `delegation-finland-leaving` | 1.46 x 1.86 | the group walking away, a strip of 8 | look `leave` |
-| `delegation-finland-turning` | 1.46 x 1.86 | the group turning round one after the other, a strip of 3 | `changes` |
-| `delegation-denmark` | 1.39 x 1.86 | red and white sashes | `art` |
-| `delegation-denmark-walk` | 1.39 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
-| `delegation-norway` | 1.93 x 1.86 | red, white and blue sashes | `art` |
-| `delegation-norway-walk` | 1.93 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
-| `delegation-sweden-leaving` | 2.17 x 1.87 | the Swedish group walking away, a strip of 8 | `art`, on a thing that appears in place of the first |
+Twelve delegates, each a figure of their own who can turn: `delegate-swede-1` to `-3`, `delegate-finn-1` to `-3`, `delegate-dane-1` to `-3` and `delegate-norwegian-1` to `-3`. All pictures are 0.77 x 1.875 m, 64 x 156 pixels. The fronts are cut from the group pictures below. The other sides are made from the guests and the admirer, in the colours of each delegate, with the sash put on. Their briefcases are 3D models.
+
+| Picture | Shows | Goes in |
+| --- | --- | --- |
+| `delegate-<who>` | facing us | `art` |
+| the same with `-quarter`, `-side`, `-quarter-back` or `-back` | seen from there, heading right | the view of that name |
+| the same with `-walk`, `-cross` or `-leave` | walking toward us, sideways or away, a strip of 16 | the look of that name |
+
+The groups of three in one picture are spare now: `delegation-sweden`, `delegation-finland`, `delegation-denmark` and `delegation-norway`, each also with `-walk`, `delegation-sweden-leaving`, `delegation-finland-leaving` and `delegation-finland-turning`.
 
 ## Hands
 
@@ -581,8 +577,8 @@ All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `green-tiles` | 0.48 x 0.48 | cloakroom tiles | a wall, with `repeat` |
-| `coats` | 4.21 x 2.50 | cloakroom wall with four racks of coats | a wall |
-| `counter` | 1.44 x 0.96 | one panel of the counter | a wall, with `repeat` |
+| `coats` | 4.21 x 2.50 | cloakroom wall with four racks of coats | spare, 3D models now |
+| `counter` | 1.44 x 0.96 | one panel of the counter | spare, a 3D model now |
 | `step-front` | 2.83 x 0.17 | one stair, its front, with the red runner | `sides` of a box |
 | `step-top` | 2.80 x 0.30 | the same, its top | `sides` of a box |
 | `harbour` | 448 x 131 pixels | ship, crane and containers against the night sky | a wall far away |
