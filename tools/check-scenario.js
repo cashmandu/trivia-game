@@ -23,6 +23,7 @@ import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { FACE_PICTURES } from '../interface/portrait.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
+import { fitsButton } from '../interface/start-screen.js';
 import { VEHICLE_PARTS } from '../moves/drive.js';
 import { moves } from '../moves/index.js';
 import { sounds } from '../shared/sounds/index.js';
@@ -59,6 +60,12 @@ function checkBasics(scenario, rooms, errors) {
       if (!FACE_PICTURES.includes(face)) errors.push(`${id} in "people" has unknown face "${face}"; use ${FACE_PICTURES.join(', ')}`);
       if (typeof lookOf(value)?.art !== 'string') errors.push(`${id} in "people": the face "${face}" needs an art file`);
     }
+  }
+  for (const key of ['title', 'about']) {
+    const text = scenario[key] ?? '';
+    const missing = missingLetters(text);
+    if (missing.length) errors.push(`the lettering has no ${quoted(missing)} in the "${key}" "${text}"`);
+    if (!fitsButton(text)) errors.push(`the "${key}" is too long for its button on the start screen: "${text}"`);
   }
   checkPools(scenario, errors);
   if (!scenario.scenes[scenario.start]) errors.push(`"start" is "${scenario.start}", which is not a scene`);
@@ -180,7 +187,7 @@ function checkBasics(scenario, rooms, errors) {
   }
 }
 
-function checkPools({ pools = {}, title, people, desk }, errors) {
+function checkPools({ pools = {}, title, about, people, desk }, errors) {
   for (const [name, entries] of Object.entries(pools)) {
     if (!Array.isArray(entries) || !entries.length) {
       errors.push(`the pool "${name}" has no entries; it needs a list of at least one`);
@@ -200,7 +207,7 @@ function checkPools({ pools = {}, title, people, desk }, errors) {
       }
     });
   }
-  for (const { blank } of blanksIn({ title, people, desk })) errors.push(`${blank} is not in a scene; only the words in scenes can use a pool`);
+  for (const { blank } of blanksIn({ title, about, people, desk })) errors.push(`${blank} is not in a scene; only the words in scenes can use a pool`);
 }
 
 /** Does this {pool.key} name something that every entry has? A voice can still be missing. */

@@ -118,5 +118,5 @@ Cashus has said no to these. Don't offer them again.
 - The pairs for the Middle Ages, the Old West, Normandy and Hollywood, and whether the Renaissance is locked as it is.
 - What the world looks like at the end.
 - What the machine looks like in each time. In mission 1 it is a tanning bed.
-- How the missions are linked in the game. There is no menu yet, and no way to go from one scenario to the next.
+- How the missions are linked in the game. The start screen has a button for each, but none leads to the next.
 - A title for the whole game.

@@ -17,6 +17,17 @@ async function json(path) {
 
 export const listScenarios = () => json('scenarios/index.json');
 
+/** Only what the start screen shows of a scenario: its words and its desk. One that cannot be read still gets a button. */
+export async function glimpse(name) {
+  try {
+    const scenario = await json(`scenarios/${name}/scenario.json`);
+    const { art, monitors } = scenario.desk ?? {};
+    return { name, scenario, art: await artFrom(await fetchArt(name, { people: {}, desk: { art, monitors } }, {}, ROOT)) };
+  } catch {
+    return { name, scenario: { title: name, about: 'This one has a mistake in it' }, art: new Map() };
+  }
+}
+
 export async function loadScenario(name) {
   const [scenario, stage] = await Promise.all([
     json(`scenarios/${name}/scenario.json`),

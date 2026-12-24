@@ -14,7 +14,8 @@ Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gal
 
 | Key | Meaning |
 | --- | --- |
-| `title` | Shown on the start button |
+| `title` | Shown on its button on the start screen |
+| `about` | A few words under the title on that button, optional, such as "The original mission" |
 | `player` | Who the player is. This person speaks the answers |
 | `onFeed` | Whose view is on the main monitor |
 | `people` | Everyone who speaks: `name`, `color`, and an optional 26 x 26 `portrait`. For a portrait that lives, add `faces`. See [A live portrait](#a-live-portrait) |

@@ -10,7 +10,7 @@ As of 24 December 2026, evening. **Change this page in the same pull request tha
 | "Lot 13", gold compact | `scenarios/lot-13` | Bring home a small locked case. In it is a makeup compact that turns out to be a time machine | **Finished, being merged.** Until the folder is there, it isn't in yet. 9 questions, playable from start to end. Then open `/?scenario=lot-13`. Winning answers: B, D, A, C, B, D, B, A, C |
 | "Lot 13", tanning bed | [the script](story/mission-1/script.md) | Bring home a tanning bed. Same machine, another shape | **Planned.** This is the newest story. It is being built outside this repository and isn't in any folder here |
 
-`npm start` shows a button for each playable mission.
+The game opens on a start screen with a button for each folder in `scenarios/`, so Lot 13 gets its button by itself when its folder arrives. Reload the page to come back to it.
 
 The plan is that the tanning bed version becomes *the* first mission, with Garret's questions word for word. How the versions are put together is Cashus's choice, so don't merge stories or delete a version by yourself.
 
@@ -38,7 +38,7 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 
 - Every mission after the first. The opening of [mission 2](story/mission-2-ice-age.md) is written, the rest is ideas in [the whole game](story/whole-game.md).
 - Typed answers and numbers. They go in `interface/question-types/`.
-- A main menu, unlocking, and going from one mission to the next.
+- Unlocking, and going from one mission to the next. The start screen only lists what is there.
 - Rules that change between missions.
 - A version on the internet. The game runs from a small server on your own computer.
 

@@ -89,7 +89,7 @@ function standOn(surface, picture, { x, y, width, height }) {
 }
 
 /** The wall, desk and monitors, then what is on the side monitors. */
-function drawRoom(surface, scenario, art, { colors, time }) {
+export function drawRoom(surface, scenario, art, { colors, time }) {
   const backdrop = art.get(scenario.desk?.art)?.frame(time);
   if (backdrop) surface.copy(backdrop, 0, 0);
   else drawPlainRoom(surface, colors);
@@ -118,6 +118,7 @@ function drawPlainRoom(surface, colors) {
   const bezel = 5;
   surface.rect(FEED.x - bezel - 1, FEED.y - bezel - 1, FEED.width + bezel * 2 + 2, FEED.height + bezel * 2 + 2, colors.ink);
   surface.rect(FEED.x - bezel, FEED.y - bezel, FEED.width + bezel * 2, FEED.height + bezel * 2, colors.metal);
+  surface.rect(FEED.x, FEED.y, FEED.width, FEED.height, colors.ink);
   const { width, height } = SIDE_SIZE;
   for (const { x, y } of Object.values(SIDE_MONITORS)) {
     surface.rect(x - 4, y - 4, width + 8, height + 8, colors.ink);

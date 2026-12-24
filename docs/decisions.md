@@ -91,7 +91,7 @@ The plot is in [whole-game.md](story/whole-game.md), with what is settled and wh
 ## Still open
 
 - The game's title.
-- The menu, and how missions are linked and unlocked.
+- How missions are linked and unlocked. For now the start screen has a button for each of them.
 - Whether a retry repeats the same questions, mixes them, or draws from a larger pool.
 - Typed answers and numbers. Only multiple choice works.
 - Rules that change from one mission to the next.

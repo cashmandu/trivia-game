@@ -10,7 +10,7 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to ins
 npm start
 ```
 
-Then open http://localhost:8080. Click to answer, or press A to D. Space picks up the phone and opens letters. Escape pauses.
+Then open http://localhost:8080 and choose a mission. Click to answer, or press A to D. Space picks up the phone and opens letters. Escape pauses.
 
 | Command | What it does |
 | --- | --- |
