@@ -2,7 +2,8 @@
 // and lens. Moves change the stage; the renderer draws it.
 
 import { Camera, toRadians } from './camera.js';
-import { followHead, moveHands, newArm } from './arms.js';
+import { sway } from './curtains.js';
+import { carryLevel, followHead, moveHands, newArm, usesHands } from './arms.js';
 import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 import { SWING } from './lighting.js';
@@ -11,12 +12,20 @@ import { isSomeone, speak, startle } from './body.js';
 import { changeOf } from './looks.js';
 import { facingOf, mount } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
+import { enterTunnel, flyThrough, tunnelOf } from './tunnel.js';
+import { driftOn } from './steam.js';
 import { surfaceOver } from './water.js';
+import { isOver, newRing, puddleAt } from './puddles.js';
+import { dragged, newRide, rideOn, shake } from './ride.js';
 import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
 
 const GRAVITY = 9.8;
 const FASTEST = 5; // metres a second anyone runs; more than this is being put somewhere
 const QUICKEST = 5.8; // steps a second
+const BOUNCES = 0.8; // metres a second; a loose bit that lands slower than this stays where it is
+const MOST_RINGS = 9;
+const SPLASHES = 14; // how strong a ring a drop of a metre would send out over a puddle
+const GRIP = 0.7; // how much of its speed along the ground it keeps when it bounces
 const HEAD = 0.4; // metres; no loose piece gets closer to the lens than this
 const KEPT = 0.12; // how much of its speed something keeps when it hits and breaks
 
@@ -32,9 +41,14 @@ export class Stage {
     this.camera = new Camera();
     this.lens = clearLens();
     this.bits = [];
+    this.puffs = []; // of steam and smoke
     this.flashes = new Set(); // lights that come and go
     this.swarms = {}; // what each shoal of fish is after
     this.spills = []; // clouds of something in the water
+    this.rings = []; // on the puddles
+    this.warp = null; // where the picture is draining away to, and how far it has got
+    this.flight = null; // through which tunnel, how far and how fast
+    this.pull = null; // where everything loose is being dragged to, and how hard
     this.things = new Map();
     this.room = {};
     this.roomName = null;
@@ -53,8 +67,8 @@ export class Stage {
 
   /** All that changes as the story goes on, not copied. */
   get state() {
-    const { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount, linesSaid } = this;
-    return { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount, linesSaid };
+    const { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, nextGesture, gestureCount, linesSaid } = this;
+    return { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, nextGesture, gestureCount, linesSaid };
   }
 
   restore(snapshot) {
@@ -74,15 +88,21 @@ export class Stage {
     if (!room) throw new Error(`There is no room called "${name}"`);
     this.room = room;
     this.roomName = name;
-    this.bits = [];
+    this.bits = litterIn(room);
+    this.puffs = [];
     this.flashes.clear();
     this.swarms = {};
     this.spills = [];
+    this.rings = [];
+    // A flight seen through a warp goes on without a break in the room of the tunnel.
+    if (room.tunnel && !(this.warp && this.flight?.room === name)) this.flight = enterTunnel(name, room);
+    this.warp = null;
+    this.pull = null;
     this.camera.carried = null;
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
     this.face = 'calm';
-    this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, def)]));
+    this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, def.gathers ? { ...def, swing: 0 } : def)]));
     mount(this.things, room.things ?? {});
     this.settle();
   }
@@ -118,7 +138,7 @@ export class Stage {
   }
 
   /** Throw loose pieces out from a point: rubble, splinters, gore. */
-  burst({ at, count, color, speed, size, art, frames = 1 }) {
+  burst({ at, count, color, speed, size, art, frames = 1, lasts, wet, bounces, streaks, form }) {
     for (let i = 0; i < count; i++) {
       const seed = this.bits.length + i * 7;
       const angle = scatter(seed, 1) * Math.PI * 2;
@@ -130,6 +150,11 @@ export class Stage {
         art,
         piece: Math.floor(scatter(seed, 8) * frames),
         size: size * (0.5 + scatter(seed, 4)),
+        ...(lasts && { until: this.time + lasts * (0.4 + scatter(seed, 9) * 1.2) }),
+        ...(wet && { wet }),
+        ...(bounces && { bounces }),
+        ...(streaks && { streaks }),
+        ...(form && form !== 'chip' && { form, seed }),
       });
     }
   }
@@ -169,13 +194,14 @@ export class Stage {
   }
 
   /** How someone is moving as seen from the camera, for art that walks. Whoever rides on something, or is put somewhere, doesn't walk. */
-  walkOf({ at, before, walk, mount }, seconds) {
+  walkOf({ at, before, walk, mount, pushing }, seconds) {
     const [east, north] = [(at[0] - before[0]) / seconds, (at[2] - before[2]) / seconds];
     const speed = Math.hypot(east, north);
-    if (mount || !(speed > 0.01) || speed > FASTEST * 2) return { speed: 0, across: 0, away: 0 };
+    if (mount || !(speed > 0.01 || pushing) || speed > FASTEST * 2) return { speed: 0, across: 0, away: 0 };
+    const [right, ahead] = pushing ?? [east / speed, north / speed];
     const yaw = toRadians(this.camera.yaw);
-    const across = (east * Math.cos(yaw) - north * Math.sin(yaw)) / speed; // -1 left, 1 right
-    const away = (east * Math.sin(yaw) + north * Math.cos(yaw)) / speed; // -1 toward, 1 away
+    const across = right * Math.cos(yaw) - ahead * Math.sin(yaw); // -1 left, 1 right
+    const away = right * Math.sin(yaw) + ahead * Math.cos(yaw); // -1 toward, 1 away
     // Going slantwise they keep to the side they showed, or they would flip to and fro round a corner.
     const fits = (part, way) => part > (walk?.way === way ? 0.6 : 0.7);
     const way = fits(away, 'away') ? 'away' : fits(Math.abs(across), 'across') ? 'across' : 'toward';
@@ -200,9 +226,18 @@ export class Stage {
     if (isSomeone(thing)) thing.change = changeOf(thing, this.time);
   }
 
+  /** Something falls into a puddle, if there is one here, and sends out rings. power is 0 to 1. */
+  ripple(at, power) {
+    if (!puddleAt(this.room, at[0], at[2])) return;
+    this.rings.push(newRing(at, power, this.time));
+    // More would only blur each other. The weakest makes room.
+    if (this.rings.length > MOST_RINGS) this.rings.splice(this.rings.indexOf(this.rings.reduce((a, b) => (b.power < a.power ? b : a))), 1);
+  }
+
   /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1. */
   startle(at, power) {
     startle(this, at, power);
+    shake(this, at, power);
   }
 
   /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */
@@ -261,6 +296,12 @@ export class Stage {
     return highest ?? 0;
   }
 
+  /** How high the ceiling is over a point, or null under the open sky. */
+  roofOver([x, y, z]) {
+    const over = (this.room.ceilings ?? []).filter(({ area: [x1, z1, x2, z2], height }) => x >= x1 && x <= x2 && z >= z1 && z <= z2 && height > y - 0.05);
+    return over.length ? Math.min(...over.map(({ height }) => height)) : null;
+  }
+
   /** The space taken up by everything that a loose piece can land on, the head of the person on the feed included. */
   solids() {
     const solid = ({ shape, shard, visible, held }) => visible && !shard && held === null && (shape === 'box' || shape === 'model');
@@ -272,26 +313,49 @@ export class Stage {
   update(seconds) {
     this.time += seconds;
     this.camera.bob = 0; // a walk sets it again every frame
-    followHead(this.camera, seconds);
+    followHead(this.camera, seconds, { busy: usesHands(this), shows: [...this.things.values()].some(({ shape, visible }) => shape === 'arm' && visible) });
+    carryLevel(this, seconds);
     for (const thing of this.things.values()) {
       thing.roll += thing.spin * seconds;
+      if (thing.drifts) drift(thing, this.time);
+      if (thing.hem) sway(thing, seconds);
       thing.walk = this.walkOf(thing, seconds);
-      thing.steps += stepsAt(thing.walk.speed, thing.stride) * seconds;
+      thing.steps = thing.leaping ? Math.round(thing.steps) : thing.steps + stepsAt(thing.walk.speed, thing.stride) * seconds; // in the air their legs are far apart, as at the start of a step
       thing.before = [...thing.at];
     }
     const pieces = [...this.things.values()].filter((thing) => thing.shard && !thing.shard.resting);
     if (pieces.length) flyOn(pieces, this.solids(), seconds, { ground: (at) => this.groundUnder(at), water: (at) => surfaceOver(this.room, at[0], at[2]) });
+    if (this.flight) flyThrough(this.flight, tunnelOf(this.rooms[this.flight.room]), seconds);
+    rideOn(this, (thing, point) => place(thing, point, this.camera), seconds);
     swimOn(this, seconds);
     liven(this, seconds);
+    this.puffs = driftOn(this.puffs, seconds, { ground: (at) => this.groundUnder(at), roof: (at) => this.roofOver(at) });
     for (const bit of this.bits) {
+      if (this.pull) dragged(bit, this.pull, seconds);
       if (bit.landed) continue;
       if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
       bit.at = bit.at.map((value, i) => value + bit.velocity[i] * seconds);
       const lowest = this.groundUnder(bit.at) + 0.02;
-      if (bit.at[1] <= lowest && bit.velocity[1] <= 0) [bit.at[1], bit.landed] = [lowest, true];
+      if (bit.at[1] > lowest || bit.velocity[1] > 0) continue;
+      bit.at[1] = lowest;
+      if (bit.bounces && bit.velocity[1] < -BOUNCES) bit.velocity = [bit.velocity[0] * GRIP, -bit.velocity[1] * bit.bounces, bit.velocity[2] * GRIP];
+      else bit.landed = true;
+      if (bit.wet) this.ripple(bit.at, Math.min(0.5, bit.size * SPLASHES));
     }
+    if (this.rings.length) this.rings = this.rings.filter((ring) => !isOver(ring, this.time));
+    this.bits = this.bits.filter(({ until = Infinity, wet, landed, gone }) => this.time < until && !(wet && landed) && !gone);
     if (this.room.water) this.bits = this.bits.filter(({ at, velocity }) => velocity[1] > 0 || !(at[1] < (surfaceOver(this.room, at[0], at[2]) ?? -Infinity)));
   }
+}
+
+/** What hangs on a wire is never quite still: it turns a little this way and that, and never the same twice. */
+function drift(thing, time) {
+  const [degrees, seconds] = thing.drifts;
+  const swing = (time / seconds) * Math.PI * 2;
+  const turned = degrees * (0.7 * Math.sin(swing) + 0.3 * Math.sin(swing * 0.618 + 1));
+  const on = thing.mount ?? thing;
+  on.yaw += turned - thing.adrift;
+  thing.adrift = turned;
 }
 
 /**
@@ -300,6 +364,23 @@ export class Stage {
  * longer as well as quicker, as real ones do.
  */
 const stepsAt = (speed, stride) => (stride ? Math.min(speed / stride, QUICKEST) : 1.7 * Math.sqrt(Math.min(speed, FASTEST)));
+
+/** The leaves that lie about in a room from the start: bits that have landed. */
+const litterIn = ({ litter = [] }) =>
+  litter.flatMap(({ area: [x1, z1, x2, z2], height = 0, count, colors, size = 0.04 }, n) =>
+    Array.from({ length: count }, (_, i) => {
+      const seed = n * 97 + i;
+      return {
+        at: [x1 + scatter(seed, 21) * (x2 - x1), height + 0.02, z1 + scatter(seed, 22) * (z2 - z1)],
+        velocity: [0, 0, 0],
+        color: colors[Math.floor(scatter(seed, 23) * colors.length)],
+        size: size * (0.6 + scatter(seed, 24) * 0.8),
+        landed: true,
+        form: 'leaf',
+        seed,
+      };
+    }),
+  );
 
 function makeThing(name, def) {
   const [x, y, z] = def.at.length === 2 ? [def.at[0], 0, def.at[1]] : def.at;
@@ -328,11 +409,15 @@ function makeThing(name, def) {
     wide: def.wide ?? 1, // and how many times more it shows, because it bulges
     hangs: def.hangs ?? false, // rolls round its top instead of its middle
     spin: def.spin ?? 0, // degrees of roll per second
+    drifts: def.drifts ?? null, // [degrees, seconds]: how far it turns to and fro on its wire, and how long that takes
+    adrift: 0, // degrees it is turned by that now
     open: 0, // 0 shut, 1 open, for doors and lids
+    hinge: def.hinge ?? 'left', // or "back", for a lid
     swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
     mount: null, // what it is a part of, and where on it
     part: def.part ?? null, // what it does as a part of a vehicle
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
+    ride: newRide(def), // how its body gives, for a car with springs, what hangs and what lies loose
     carried: null, // what it goes along with
     velocity: null, // metres a second, once it has been launched
     shard: null, // which piece of something broken it is, and how that flies
@@ -342,6 +427,8 @@ function makeThing(name, def) {
     // What someone is doing, for stand-in labels and for art drawn by code:
     walk: { speed: 0, across: 0, away: 0 },
     steps: 0, // how many it has taken, for pictures of someone walking
+    leaping: false, // is it in the air, in the middle of a run?
+    pushing: null, // the way [east, north] to what they push, while they do
     before: [x, y, z], // where it was a frame ago
     talking: false,
     pose: 'stand',
@@ -349,6 +436,17 @@ function makeThing(name, def) {
     stride: def.stride ?? null, // metres of ground a step covers in the pictures of them walking
     eyes: def.eyes ?? null, // where the eyes are on "art"
     glance: 0, // degrees turned aside, to look at someone
+    gathers: def.gathers ?? null, // "left" or "right", for a curtain: the side it is drawn to as it opens, seen from its front
+    hem: def.gathers ? { open: 0, drawn: 0, speed: 0 } : null, // how far that has come along at the bottom
+    strip: def.strip ?? null, // every picture it needs for the takes it acts in
+    piece: null, // which of the pictures in its strip shows, in a take
+    flat: false, // whether a card keeps its yaw, instead of facing the viewer
+    twist: 0, // degrees turned round its own upright middle, before anything else
+    shapes: def.shapes ?? null, // other forms of its model, with the same parts
+    shaped: null, // how much of each there is in it, 0 to 1
+    line: null, // for a rope, the points it runs through, from its "at"
+    rope: def.rope ?? null, // for a rope, how thick it is, in metres
+    rim: def.rim ?? false, // for a solid thing that catches light on its edges, as people do
     shown: null, // for people with views, the side of them that shows
     head: null, // the side their head shows, once that turns before the rest
     turning: null, // since when they have been turning

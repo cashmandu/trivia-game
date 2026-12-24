@@ -1,6 +1,6 @@
 # Lot 13: the short version
 
-One page about the first mission. Every line and every outcome is in the [whole script](script.md).
+One page about the first mission. Every line and every outcome is in the [whole script](script.md). To play it, run `npm start`, open http://localhost:8080 and choose Lot 13.
 
 **In one sentence:** the CIA talks an airheaded agent through a museum gala to win a tanning bed that nobody will explain, and it turns out to be a time machine.
 
@@ -20,7 +20,7 @@ Carter parks outside the museum and talks her way past the concierge. In the hal
 
 On the stage is a green handbag, the only one ever made. The baroness's dog runs off with it. The Director goes quiet for a moment, then carries on.
 
-Then come the last four lots: a piano, a clock, a crocodile and a tanning bed. The house never says the number thirteen, so Lot 13 is listed as XLIV. Carter wins the bed. The buyer pushes it out of the side door and runs, and she goes after him, past a banana taped to a wall, to the coatroom. The captain catches the buyer. Carter pushes the bed to the curb, where the Curator is waiting at the wheel of Carter's own car. She and the buyer are arrested.
+Then come the last four lots: a piano, a clock, a crocodile and a tanning bed. The house never says the number thirteen, so Lot 13 is listed as XLIV. Carter wins the bed. The buyer pushes it out of the side door and runs, and she goes after him, past a banana taped to a wall, to the coatroom, where the bed has vanished. The captain catches the buyer, and the bed turns up under a heap of coats. Carter pushes it to the curb, where the Curator is waiting at the wheel of Carter's own car. She and the buyer are arrested.
 
 Alone in the street, her feet hurting, Carter lies down in the tanning bed for five minutes. The lid clicks, the tubes light up, and she falls through time into a snowy forest. The report reads: Lot 13: recovered. Agent Carter: out of range.
 

@@ -1,0 +1,9 @@
+{
+  "about": "The plug of the tanning bed, hanging from the end of its cord. 36 cm.",
+  "parts": [
+    {"name": "cord", "thin": true, "tube": [[0.01, 0.36, 0, 0.011], [-0.004, 0.2, 0.012, 0.011], [0, 0.093, 0.0, 0.011]], "round": 5, "steps": 2, "color": "#1f2024", "shine": 0.2},
+    {"name": "plug", "loft": [[0.028, 0.03, 0.034], [0.063, 0.032, 0.038], [0.093, 0.014, 0.014]], "round": 8, "steps": 1, "color": "#d8d5cc", "shine": 0.4},
+    {"name": "pin", "block": [0.005, 0.028, 0.005], "at": [0, 0, -0.009], "color": "#a9adb3", "shine": 0.95, "mirror": 0.55},
+    {"name": "pin", "block": [0.005, 0.028, 0.005], "at": [0, 0, 0.009], "color": "#a9adb3", "shine": 0.95, "mirror": 0.55}
+  ]
+}

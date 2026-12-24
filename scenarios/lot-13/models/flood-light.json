@@ -1,0 +1,10 @@
+{
+  "about": "A square floodlight in a metal frame, shining both ways.",
+  "parts": [
+    {"name": "glass", "block": [0.36, 0.36, 0.1], "at": [0.0, 0.03, 0.0], "color": "#ffecd0", "glow": true},
+    {"name": "frame", "block": [0.03, 0.42, 0.12], "at": [-0.195, 0, 0.0], "color": "#3a3a40", "shine": 0.4},
+    {"name": "frame", "block": [0.03, 0.42, 0.12], "at": [0.195, 0, 0.0], "color": "#3a3a40", "shine": 0.4},
+    {"name": "frame", "block": [0.42, 0.03, 0.12], "at": [0.0, 0, 0.0], "color": "#3a3a40", "shine": 0.4},
+    {"name": "frame", "block": [0.42, 0.03, 0.12], "at": [0.0, 0.39, 0.0], "color": "#3a3a40", "shine": 0.4}
+  ]
+}

@@ -5,7 +5,7 @@
 
 import { CLEAR, pack } from './surface.js';
 import { eased, gleam, lampsReaching, misses, parts, reachingSpot, stillReaching } from './lighting.js';
-import { isOver, shadowAt } from './shading.js';
+import { isOver, leftBy } from './shading.js';
 
 const AREA = 80; // pixels; lamps are first chosen for a part of the picture this big,
 const BLOCK = 20; // and from those for a smaller part
@@ -352,20 +352,26 @@ export class RoomLight {
     const red = base[0] + light[i];
     const green = base[1] + light[i + 1];
     const blue = base[2] + light[i + 2];
-    let kept = eased(red, green, blue); // and what shadows leave of it
-    if (ground[index]) {
-      for (let k = 0; k < dark.length; k++) kept *= 1 - shadowAt(dark[k], places[i], places[i + 1], places[i + 2]);
-    }
+    const bright = Math.max(red, green, blue);
+    let kept = bright <= 1 ? 1 : eased(red, green, blue); // and what shadows leave of it
+    if (ground[index] && dark.length) kept *= leftBy(dark, places, i);
     if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * this.mirrorAt(renderer, index, view.eye);
-    const edge = this.rimAt(renderer, index, x, y);
-    const colour = solidOf(
-      (paint & 255) * red * kept + edge[0] + sheen[i] * GLINT,
-      ((paint >> 8) & 255) * green * kept + edge[1] + sheen[i + 1] * GLINT,
-      ((paint >> 16) & 255) * blue * kept + edge[2] + sheen[i + 2] * GLINT,
-    );
+    const rim = this.rims[renderer.owner[index] - 1];
+    const edge = rim ? this.rimAt(renderer, rim, index, x, y) : NO_RIM;
+    let r = (paint & 255) * red * kept + edge[0] + sheen[i] * GLINT;
+    let g = ((paint >> 8) & 255) * green * kept + edge[1] + sheen[i + 1] * GLINT;
+    let b = ((paint >> 16) & 255) * blue * kept + edge[2] + sheen[i + 2] * GLINT;
+    if (r > 255 || g > 255 || b > 255) {
+      // Too bright for the screen: as in solidOf(), but this runs for every pixel.
+      const over = Math.max(r, g, b) / 255;
+      r /= over;
+      g /= over;
+      b /= over;
+    }
+    surface.pixels[index] = pack(r, g, b);
     this.paint[index] = paint;
-    this.result[index] = this.rims[renderer.owner[index] - 1] ? CLEAR : colour;
-    surface.pixels[index] = colour;
+    if (rim) this.result[index] = CLEAR;
+    else this.result[index] = surface.pixels[index];
   }
 
   /** How bright the room is that a polished pixel shows. */
@@ -381,9 +387,7 @@ export class RoomLight {
   }
 
   /** The light that a pixel at the edge of someone or something gets from behind it. */
-  rimAt({ owner, depth, surface: { width } }, index, x, y) {
-    const rim = this.rims[owner[index] - 1];
-    if (!rim) return NO_RIM;
+  rimAt({ owner, depth, surface: { width } }, rim, index, x, y) {
     // Is the next pixel over something further away than this one?
     const open = (next) => owner[next] !== owner[index] && depth[next] < depth[index];
     if (x > 0 && open(index - 1)) return rim.left;

@@ -12,6 +12,7 @@ const ASIDE = 0.22; // and how much more at a slant
 const GLINT = 70; // how bright a lamp glints in it, out of 255
 const DAZZLING = 205; // a lamp this bright, out of 255, shines through any tint
 const SPOT = new Float64Array(6); // a place on the glass, and which way it faces there
+const HERE = new Float64Array(6); // the same for the pixel being drawn, as seen from the eye: right, up, forward, and the way the glass faces
 const STREET = [150, 132, 108]; // what is around it, in full light
 
 /**
@@ -35,10 +36,18 @@ export function drawGlass(renderer, panes, { room }, lamps) {
     const middle = [0, 1, 2].map((k) => (points[0][k] + points[1][k] + points[2][k]) / 3);
     let light; // on a pane seen from outside, and the lamps near it, once some of it turns out to show
     let near;
-    fill(seen, view, surface, (index, right, up, forward, nx, ny, nz) => {
+    fill(seen, view, surface, (index) => {
+      const forward = HERE[2];
       if (1 / forward <= depth[index]) return;
+      const right = HERE[0];
+      const up = HERE[1];
+      const nx = HERE[3];
+      const ny = HERE[4];
+      const nz = HERE[5];
       const under = surface.pixels[index];
-      let [red, green, blue] = [under & 255, (under >> 8) & 255, (under >> 16) & 255];
+      let red = under & 255;
+      let green = (under >> 8) & 255;
+      let blue = (under >> 16) & 255;
       const dazzles = Math.max(0, (Math.min(red, green, blue) - DAZZLING) / (255 - DAZZLING));
       red *= through[0] + (1 - through[0]) * dazzles;
       green *= through[1] + (1 - through[1]) * dazzles;
@@ -87,7 +96,7 @@ export function drawGlass(renderer, panes, { room }, lamps) {
 
 const far = ({ seen }) => seen[0][2] + seen[1][2] + seen[2][2];
 
-/** Visit every pixel of a triangle, with its place seen from the eye (right, up and forward) and the way the glass faces there. */
+/** Visit every pixel of a triangle. HERE then holds its place seen from the eye and the way the glass faces there. */
 function fill(corners, view, surface, visit) {
   const points = cutOff(corners, view.near).map(([right, up, forward, nx, ny, nz]) => ({
     x: view.centerX + (right * view.focal) / forward,
@@ -111,15 +120,13 @@ function fill(corners, view, surface, visit) {
         const wc = ((b.x - a.x) * (y + 0.5 - a.y) - (x + 0.5 - a.x) * (b.y - a.y)) / area;
         const wa = 1 - wb - wc;
         const forward = 1 / (wa * a.d + wb * b.d + wc * c.d);
-        visit(
-          y * surface.width + x,
-          ((x + 0.5 - view.centerX) * forward) / view.focal,
-          ((view.centerY - y - 0.5) * forward) / view.focal,
-          forward,
-          (wa * a.nx + wb * b.nx + wc * c.nx) * forward,
-          (wa * a.ny + wb * b.ny + wc * c.ny) * forward,
-          (wa * a.nz + wb * b.nz + wc * c.nz) * forward,
-        );
+        HERE[0] = ((x + 0.5 - view.centerX) * forward) / view.focal;
+        HERE[1] = ((view.centerY - y - 0.5) * forward) / view.focal;
+        HERE[2] = forward;
+        HERE[3] = (wa * a.nx + wb * b.nx + wc * c.nx) * forward;
+        HERE[4] = (wa * a.ny + wb * b.ny + wc * c.ny) * forward;
+        HERE[5] = (wa * a.nz + wb * b.nz + wc * c.nz) * forward;
+        visit(y * surface.width + x);
       }
     }
   }

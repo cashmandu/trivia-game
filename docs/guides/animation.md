@@ -2,8 +2,6 @@
 
 Read this before touching or ordering any picture of a person, an animal or a hand, and before you animate a new scene. The rules hold in every art style. Only the numbers marked "in this style" belong to today's look ([style.md](style.md)).
 
-> **Still arriving.** The newest version of the first mission, "Lot 13" with the tanning bed, isn't in `main` yet, and it brings new moves and settings. These pages describe them already. Until `scenarios/lot-13` is there, you won't find: the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and the settings `puddles`, `tunnel`, `springs`, `dangles`, `drifts`, `gathers`, `hinge`, `slips` and `streaks`. Everything else is there.
-
 ## The five rules behind everything
 
 1. **Only what acts changes.** From one picture to the next, every pixel without a reason to move is the very same pixel. Copy the last picture and change a part. Never redraw the whole person.
@@ -106,6 +104,7 @@ The player sees through Carter's eyes. When she does something with her hands in
 | Break | Swap it for its broken state in the same frame as the `shatter` and the `burst`, and make the sound there too |
 | Swing | `swing` with `settle`: big at first, then less and less |
 | Roll | It turns exactly as far as it has travelled |
+| Be pushed on wheels | `push`, never a `slide`. The front end leads and the rest trails after it. Whoever pushes stays behind it, hands on the rail, and it comes to rest as gently as it set off |
 | Hang or lie in something that moves | `dangles`, `springs`, `slips`. They follow by themselves |
 | Close, slam | Speeds up, stops dead, sound in the same frame |
 | Flow, wave, burn | A strip that loops, 6 pictures a second |
@@ -120,7 +119,7 @@ The player sees through Carter's eyes. When she does something with her hands in
 - One move at a time turns the view. Fastest turn: 160 degrees a second.
 - **Look before it happens.** Turn the view to where something will happen, wait a moment, then let it happen. The player should see the cause and the start of every disaster.
 - When someone talks to Carter, she looks at them, level, from 1.2 to 2 metres away.
-- Falling over is the one time the view tips: `tumble`, `keel`, `sink`.
+- The view tips only when she falls over or lies down: `tumble`, `keel`, `sink`, `recline`.
 
 ## A disaster in seconds
 

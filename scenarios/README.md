@@ -135,18 +135,25 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | --- | --- |
 | `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle, so for somebody's face give a place: `[x, 1.5, z]` |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
+| `drop` | A thing is let go of or knocked off something. It falls as fast as a real one, bounces, rocks and lies still. `lean` 90 is on its front, `bounce` is 0.1 for a sack to 0.5 for a coin. What was held in a hand comes off it. See [Weight](#weight) |
+| `roll` | Something round and flat rolls away on its edge, slows down, and goes round and round on its rim until it lies flat: a hubcap, a coin, a plate |
 | `launch` | A spring, a kick or a blast throws a thing up, and it comes down under real gravity, turning evenly. More `seconds` throw it higher. Aim and `lean` work as for `fall` |
 | `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens. With `count` 1 it only comes loose, whole: for the planks of a collapsing bridge |
 | `swarm` | A shoal of fish closes in on something and circles it. With `bite` they dart in one after another. See [Water and fish](#water-and-fish) |
 | `spill` | Something spreads through water as a cloud, such as blood |
-| `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
+| `swell` | A thing grows or shrinks about its middle, and its light with it: a balloon, a flame, a lamp coming on |
+| `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning. With `"falls": true`, a `topple` goes the way something tall really does: hardly at first, then all at once, with a small bounce |
+| `steam` | Steam or smoke shoots out, slows down, swells, rises, and rolls along a floor or ceiling |
 | `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
-| `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat |
+| `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat. With `"evenly": true` it neither starts nor stops, for what is already drifting. A part does it on what it belongs to: a car window going down into its door |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
-| `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. Without `seconds` it goes 7 metres a second. See [Things with parts](#things-with-parts) |
+| `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. With `"crashes": true` something stops it all at once at the end. Without `seconds` it goes 7 metres a second. See [Things with parts](#things-with-parts) |
+| `push` | Someone, or the person on the feed if you leave out `by`, pushes something on wheels, such as a trolley or a bed. `via` and `to` are where its front end goes, and the rest trails after it round the corners. Give the top and the foot of a ramp with their heights, such as `[4, 1, 2]` and `[8, 0, 2]`: it tips there and rolls down faster. `rollingIn` and `rollingOut` as for `drive` |
 | `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
+| `recline` | The person on the feed, sitting, lies back until their head is at rest, or sits up again: a bed, a sofa, the grass. Use `duck` first to sit down there |
+| `hang` | A car with `springs` is picked up, and swings from a chain as it is moved. See [Weight](#weight) |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box. The names are only slots: put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt` |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
@@ -156,11 +163,15 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
-| `open`, `shut` | Doors and lids |
-| `burst` | Rubble, splinters, sparks or gore |
+| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way |
+| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines |
+| `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
+| `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |
 | `shower` | Paper, keys, snow or confetti rains down |
 | `flash` | A gunshot, lightning or explosion lights the room, or headlights sweep across it |
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
+| `warp` | The whole picture twists into one place, like water down a drain, and the tunnel of another room opens up there. See [Tunnels and warps](#tunnels-and-warps) |
+| `fly` | The flight through a tunnel gets faster or slower, its ribs twist more or less, or its end comes nearer |
 | `appear`, `hide` | A thing is suddenly there, or gone |
 | `act` | Several things play a rehearsed scene together, frame by frame, such as a struggle over a bag. `part` plays one stretch of it. See [Takes](#takes) |
 
@@ -184,8 +195,12 @@ Each room can have:
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls). `base` lets it start higher up, in metres.
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - A floor or wall can have **`stones`** instead, for paving or a wall of cut stones. See [Walls and streets of stone](#walls-and-streets-of-stone).
-- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. The letters stand 4 cm in front of `at`. Lettering is drawn last, over steam and smoke, so keep it away from them.
+- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. With `"font": "either"` it is ornate from close by and in plain letters, which are clearer, from afar. The letters stand 4 cm in front of `at`. Lettering is drawn last, over steam and smoke, so keep it away from them. A sign that is `on` a thing, such as the number on a car, goes, turns and hides with it, and its `at` and `facing` are measured like those of [a part](#things-with-parts).
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
+- **`puddles`**: rain left on a street or a drink on a floor: `[{ "at": [1.9, -7.2], "size": [1.5, 1], "turn": 25 }]`, with a `height` if the floor has one. The edge is uneven and damp, and what stands around shows in it, people left out. A thing that falls in sends out rings, and so does every drop of a `burst` that is `wet`.
+- **`litter`**: small loose things that lie about, such as leaves, paper or shavings: `[{ "area": [0, 0, 4, 3], "count": 40, "colors": ["#8a7a30"], "size": 0.05 }]`. They cost next to nothing until a `pull` or a bang moves them.
+- **`tunnel`**: in place of a sky, a tunnel to fly through. See [Tunnels and warps](#tunnels-and-warps).
+- **`soles`**: `true` puts a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. The gala does without.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
 - **`things`**: everything else, props and people alike.
@@ -213,10 +228,14 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `floats` | Pieces of it float when they end up in water |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
+| `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
-| `part`, `upright`, `covers` | For things with parts. See the same place |
-| `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
+| `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
+| `part`, `upright`, `covers` | For things with parts. See the same place |
+| `hinge` | What it turns round on `open`: its `left` edge, like a door, or its `back` edge, like a lid, where `swing` 100 is a little past upright |
+| `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
+| `gathers` | `left` or `right`, for a `panel` with the `model` of a curtain. `open` then draws it to that side, seen from its front, into deeper folds, and its hem swings after it. `shut` draws it back |
 | `glow` | Ignores the room's light. For lamps, screens and windows |
 | `light` | Makes it a lamp. See [Light and shadow](#light-and-shadow) |
 
@@ -255,6 +274,7 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `walk` | Walking, mostly toward the viewer |
 | `cross` | Walking sideways. Draw them heading right; it is flipped for left. Someone with a flower or a badge on one side needs a second strip, heading left, with it where it belongs, in `left`, such as `"left": "art/buyer-cross-left.png"` |
 | `leave` | Walking away, seen from behind |
+| `leap` | In the air, seen from behind, for a `slide` away from us with a `leap`. Without it they keep the stride they left the ground with |
 | `run` | Running sideways, drawn heading right, above 3.2 metres a second. Without it, `cross` shows |
 | `lookBack` | The same as `cross` or `run`, with their head turned to look behind them. Shows for two steps and a half out of seven |
 | `startled` | Hands up in fright. Shows for a moment when something heavy lands or breaks close by |
@@ -349,7 +369,7 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 }
 ```
 
-`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
+`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop`, `tug`, `palm` (something small lies in the hand) and `pen` (held between finger and thumb to write or draw, or for a lipstick). An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
 The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors:
 
@@ -368,7 +388,7 @@ The moves `reach` and `unlatch` do the rest. They are timed from films of real p
 - `away` lets go and brings the hand down, out of sight. `down` lets the arm hang with whatever is in the hand, such as a case. It swings while they walk, and shows when they look down. `turn` bends the wrist.
 - Leave out `seconds` and the hand takes its usual time. `hurry` is twice as fast, for a fright.
 - An arm is as long as a real one, about 0.65 m from the shoulder to the wrist when it is stretched. So stand close enough: a hand that cannot get there stops short.
-- To put something in a hand, set `"on": "right arm"` on it, measured from the spot the hand holds. To pick something up, `carry` it `"by": "right arm"`.
+- To put something in a hand, set `"on": "right arm"` on it, measured from the spot the hand holds. A `grip` on something that hangs under it, such as a case, comes from above by itself. To pick something up, `carry` it `"by": "right arm"`.
 - Look at what the hand does. Arms come from below, so what you see of them depends on where the person looks.
 
 ### Mirrors
@@ -466,6 +486,18 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
 
+### Weight
+
+Three keys give a thing some weight. Nothing else has to be said: how it leans, swings or slides follows from how it, or what it is `on`, sets off, stops and turns. They cost nothing while everything stands still.
+
+| Key | What it does |
+| --- | --- |
+| `"springs": true` | The body leans on its springs, back as it sets off, forward as it brakes and outward in bends, and rocks when something hits it. For cars, carts and prams. Its `wheel` and `front wheel` parts stay on the road |
+| `"dangles": true` | It hangs from the middle of its top and swings when that moves: keys, a lantern, a coat hanger, a case held by its handle. A number instead, 0 to 1, is how soon it hangs still: 0.07 is `true`, and 0.3 to 0.4 is for what a hand holds. A hand with the pose `grip` holds it back, so it swings less than half as far. It hangs straight down, even from a shelf that tips over |
+| `"slips": [0.1, 0.2]` | It lies loose on what it is `on`, and slides up to so many metres to the sides and to the front and back when that brakes or turns hard |
+
+A `drive` with `crashes`, an `open` with `hits` and anything that lands with a bang shake what `springs` or `dangles` close by. To let go of something that dangles, `drop` it. When a crane picks up a car with springs, `hang` it: then it swings from `chain` metres of chain until `hang` with a `chain` of 0 lets it go.
+
 ### Walls and streets of stone
 
 ```json
@@ -489,6 +521,47 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 - Someone who sinks below the surface sees it from underneath.
 - A shoal swims about by itself inside its `area`, between its two `depths`, with the lowest first. Its model faces south, the way it swims. The fish are things named after the shoal, such as `piranhas 1`.
 - `swarm` sends them after something. Without `bite` they only circle it, which is a good warning. `spill` colours the water, and `burst` adds splashes: bits that land in water sink.
+
+### Tunnels and warps
+
+A room with a `tunnel` shows it wherever nothing stands. They fly along it by themselves, so the room needs no walls or floors, only a spot and the things that float along:
+
+```json
+"time tunnel": {
+  "sky": "#000000",
+  "ambient": "#404040",
+  "tunnel": { "speed": 12, "sun": "#fffbe6", "moon": "#dfe6f2", "stars": "#e8ecff", "light": 0.6, "end": { "size": 0.04, "colors": ["#bcd3e6", "#f9cfae"] } },
+  "spots": { "flying": { "at": [0, 0], "look": [0, 1.6, 100] } },
+  "things": {}
+}
+```
+
+| Setting | Meaning |
+| --- | --- |
+| `colors` | The rings that rush past, in the order they come. The usual ones are a night, a dawn, a day and a dusk |
+| `length` | Metres until the colours start again |
+| `ribs`, `rib` | How many ribs go round the wall, and their colour |
+| `twist` | Degrees the ribs turn for each metre, so they spiral |
+| `bend` | Metres the tunnel snakes to either side |
+| `speed` | Metres a second. Past four times the `length` it looks no faster |
+| `end` | The light at the far end: its `size`, 0 out of sight to 1 all of the picture, and its `colors` from the top down. With `art` it is a picture of where the tunnel leads. Save that at 320 x 180, the size of the feed: it is small and round at first, comes nearer as the end does, and at 1 it fills the feed pixel for pixel. The haze round it takes the middle one of the `colors`, so pick those from the picture |
+| `sun`, `moon`, `stars` | Their colours. Suns are on the lightest ring, moons on the darkest and stars on all dark ones. Leave them out for none |
+| `light` | 0 to 1, how much of the light on things comes from the rings around them |
+| `toward` | The place the end is at. North, level with the eyes, if left out |
+
+`fly` changes the `speed`, the `twist` and the size of the `end` on the way.
+
+`warp` gets someone into a tunnel and out again:
+
+```json
+{ "move": "warp", "at": "mirror", "through": "time tunnel", "near": 0.8, "seconds": 3 }
+```
+
+- The picture drains into `at`, and the tunnel opens there. With `near`, things closer than that many metres hold on longest, such as what is in their hands.
+- End the scene there. The next one starts in the room of the tunnel, on a spot that looks at its end, and the flight goes on without a break.
+- To come out somewhere, start that scene with `"seconds": 0`, and then the same with `"amount": 0`.
+- `fly` works during a `warp` too.
+- Lettering on walls cannot twist, so it goes as the warp begins.
 
 ### Pictures on walls and floors
 
@@ -522,6 +595,7 @@ Without `thick`, a wall is as thin as paper, which shows wherever someone looks 
 ### Pictures of damage and flying pieces
 
 - **`cover`** takes `art`, a 320 x 180 picture of the water, blood, cracks or fire, see-through where the person can still see out. It comes into view by itself: water rises, blood runs down, cracks spread and fire climbs. `dark` has no picture. Under water, a thing nearer than 2 metres looms up through the picture, so something can still drift onto the lens.
+- `burst` with `"form": "drop"` throws blood, wine or water: the drops are round, and each leaves a stain on the floor where it lands, drawn out the way it came in. With `"wet": true` as well they leave none. Add `"streaks": 0.04` for fast ones.
 - **`burst`** and **`shower`** take `art`, a strip of different pieces side by side, and `frames`, how many there are. Each piece thrown is one of them, picked at random. Its `size` is the height of a typical piece in metres, so draw pieces at about 83 pixels to a metre, or larger if they pass close to the camera.
 
 ### Pictures on the desk

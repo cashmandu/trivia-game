@@ -9,10 +9,13 @@ import charge from './charge.js';
 import circle from './circle.js';
 import cover from './cover.js';
 import drive from './drive.js';
+import drop from './drop.js';
 import duck from './duck.js';
 import face from './face.js';
 import fall from './fall.js';
 import flash from './flash.js';
+import fly from './fly.js';
+import hang from './hang.js';
 import hide from './hide.js';
 import hold from './hold.js';
 import keel from './keel.js';
@@ -20,8 +23,11 @@ import launch from './launch.js';
 import look from './look.js';
 import open from './open.js';
 import pose from './pose.js';
+import pull from './pull.js';
+import push from './push.js';
 import reach from './reach.js';
 import ricochet from './ricochet.js';
+import roll from './roll.js';
 import shatter from './shatter.js';
 import shower from './shower.js';
 import shut from './shut.js';
@@ -29,7 +35,10 @@ import sink from './sink.js';
 import slide from './slide.js';
 import spill from './spill.js';
 import spin from './spin.js';
+import steam from './steam.js';
+import swallow from './swallow.js';
 import swarm from './swarm.js';
+import swell from './swell.js';
 import swing from './swing.js';
 import throwMove from './throw.js';
 import tilt from './tilt.js';
@@ -37,11 +46,13 @@ import topple from './topple.js';
 import tumble from './tumble.js';
 import unlatch from './unlatch.js';
 import walk from './walk.js';
+import warp from './warp.js';
+import recline from './recline.js';
 
 const all = [
-  act, appear, burst, carry, charge, circle, cover, drive, duck, face, fall, flash, hide, hold, keel, launch, look,
-  open, pose, reach, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
-  tumble, unlatch, walk,
+  act, appear, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, fly, hang, hide, hold, keel,
+  launch, look, open, pose, pull, push, reach, ricochet, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
+  swarm, swell, swing, throwMove, tilt, topple, tumble, unlatch, walk, warp, recline,
 ];
 
 export const moves = Object.fromEntries(all.map((move) => [move.name, move]));

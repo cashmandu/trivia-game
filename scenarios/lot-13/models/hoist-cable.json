@@ -1,0 +1,16 @@
+{
+ "about": "A steel cable. Its upper end is above the ceiling.",
+ "parts": [
+  {
+   "name": "cable",
+   "block": [
+    0.03,
+    6,
+    0.03
+   ],
+   "color": "#6d7178",
+   "shine": 0.6,
+   "thin": true
+  }
+ ]
+}
