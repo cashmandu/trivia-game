@@ -30,7 +30,7 @@ export function artPaths(scenario, rooms) {
     ...Object.values(scenario.people).flatMap(({ faces }) => Object.values(faces ?? {}).map(lookOf)),
   ];
   const paths = [
-    ...withArt.map(({ art, frames, framesPerSecond, steps }) => ({ path: art, frames, framesPerSecond, steps })),
+    ...withArt.map(({ art, frames, order, framesPerSecond, steps }) => ({ path: art, frames, order, framesPerSecond, steps })),
     ...Object.values(scenario.people).map((person) => ({ path: person.portrait })),
   ].filter(({ path }) => path);
   return [...new Map(paths.map((entry) => [entry.path, entry])).values()];
@@ -78,15 +78,16 @@ export function drawnArt({ size, draw }) {
 }
 
 /** An image, or a strip of equal frames side by side. With steps, it goes on as whoever it shows walks. */
-export function imageArt(whole, { frames = 1, framesPerSecond = 6, steps }) {
+export function imageArt(whole, { frames = 1, order, framesPerSecond = 6, steps }) {
   const width = whole.width / frames;
   const cut = Array.from({ length: frames }, (_, i) => {
     const surface = new Surface(width, whole.height);
     surface.copy(whole, -i * width, 0);
     return surface;
   });
+  const turns = order ? order.map((n) => cut[n]) : cut; // a picture that shows more than once is kept once
   return {
-    frame: (time = 0, thing = null) => cut[Math.floor(steps ? ((thing?.steps ?? 0) / steps) * frames : (thing?.clock ?? time) * framesPerSecond + 1e-6) % frames],
+    frame: (time = 0, thing = null) => turns[Math.floor(steps ? ((thing?.steps ?? 0) / steps) * turns.length : (thing?.clock ?? time) * framesPerSecond + 1e-6) % turns.length],
     piece: (n) => cut[n % frames],
   };
 }

@@ -302,8 +302,8 @@ export class Renderer {
     const d = deep / 2;
     const front = [[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]];
     if (living) {
-      const { above, beside } = living;
-      return face(front.map(([x, y, z, u, v]) => [x * (1 + 2 * beside), y * (1 + above), z, u + (u * 2 - 1) * beside, v - (1 - v) * above]));
+      const { beside } = living;
+      return face(front.map(([x, y, z, u, v]) => [x * (1 + 2 * beside), y, z, u + (u * 2 - 1) * beside, v]));
     }
     if (!isDeep(thing)) return face(front);
     face(front, 'front');

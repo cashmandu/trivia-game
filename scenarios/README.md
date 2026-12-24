@@ -166,11 +166,11 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `looks` | Other pictures, for when it is doing something. See below |
 | `views` | Pictures of someone from other sides. See below |
 | `blink` | The front of someone again, with their eyes shut. See below |
-| `idle` | `true` for someone who breathes and shifts their weight while they stand still, or `"seated"` on a chair. See below |
+| `idle` | `true` for someone who breathes, blinks and looks aside now and then while they stand still, or `"seated"` on a chair. See below |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `stride` | Metres that one step covers in the pictures of them walking. See below |
-| `changes` | Pictures in between two others, so that arms move instead of jumping. See below |
-| `eyes`, `loose` | Where their eyes are on `art`, and whether they wear long clothes. See below |
+| `changes` | Pictures in between two others, such as someone turning round. See below |
+| `eyes` | Where their eyes are on `art`. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
@@ -186,7 +186,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
-- **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`.
+- **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`. With `order`, such as `[0, 1, 2, 1]`, they show in that order and can come back.
 - **Code**, such as `art/clock.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
 
 **People and hands** can have a picture for each thing they do, in `looks`:
@@ -206,23 +206,23 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | Look | Shown while they are |
 | --- | --- |
 | `walk` | Walking, mostly toward the viewer |
-| `cross` | Walking sideways. Draw them heading right; it is flipped for left |
+| `cross` | Walking sideways. Draw them heading right; it is flipped for left. Someone with a flower or a badge on one side needs a second strip, heading left, with it where it belongs, in `left`, such as `"left": "art/buyer-cross-left.png"` |
 | `leave` | Walking away, seen from behind |
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
-For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Sixteen look smooth. A strip may be wider than `art`, to make room for a long step, but must be as tall.
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. A strip may be wider than `art`, to make room for a long step, but must be as tall.
 
 `stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
 
-The screen shows 12 pictures a second, so give `talk` 24 frames at 12 `framesPerSecond`, which is two seconds of talking. The first frame has the mouth shut: everyone starts there, a breath before their first word.
+Give `talk` 6 `framesPerSecond`. Store each different mouth once, three to six of them, and say in `order` which one shows when, counting from 0, for two seconds or more. **Only the mouth and the eyes may differ from frame to frame**, so nobody changes shape while they talk. The first frame has the mouth shut: everyone starts there, and goes back to it for a moment after their last word.
 
 A pose can have a strip of its own with the mouth moving, in `talk`. It shows when they speak in that pose:
 
 ```json
 "looks": {
   "cross": { "art": "art/dealer-cross.png", "frames": 4, "steps": 2 },
-  "point": { "art": "art/dealer-explain.png", "talk": { "art": "art/dealer-explain-talk.png", "frames": 2, "framesPerSecond": 5 } }
+  "point": { "art": "art/dealer-explain.png", "talk": { "art": "art/dealer-explain-talk.png", "frames": 3, "order": [0, 1, 2, 1, 0, 2, 2, 1, 2, 0, 1, 0], "framesPerSecond": 6 } }
 }
 ```
 
@@ -230,16 +230,15 @@ A pose can have a strip of its own with the mouth moving, in `talk`. It shows wh
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
-**Pictures in between** make someone's arms travel from one pose to another. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
+**Pictures in between** take someone from one picture to another in steps, such as half-turned on the way round. Use whole pictures of them, not ones pieced together from cut-out arms, and leave them out if you have none. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
 
 ```json
 "changes": [
-  { "from": "art/dealer.png", "to": "art/dealer-explain.png", "art": "art/dealer-to-explain.png" },
-  { "from": "art/dealer-explain.png", "to": "art/dealer-loupe.png", "art": "art/dealer-explain-to-loupe.png" }
+  { "from": "art/dealer.png", "to": "art/dealer-back.png", "art": "art/dealer-turning.png", "frames": 3 }
 ]
 ```
 
-One strip does for both ways: it plays backward to go back. It takes as long as the `pose` move does. It works for `art`, `looks`, `views` and the pictures in `gestures`, and any two that no strip joins change at once, as before.
+One strip does for both ways: it plays backward to go back. It takes as long as the `pose` move does. It works for `art`, `looks`, `views` and the pictures in `gestures`, and any two that no strip joins change at once.
 
 **People who face one way** can have a picture for each side they are seen from, in `views`. The game shows the one that fits where the person on the feed is standing, so guests in a group keep facing each other as someone walks past:
 
@@ -259,13 +258,13 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
   "quarter": {
     "art": "art/baron-quarter.png",
     "blink": "art/baron-quarter-blink.png",
-    "looks": { "talk": { "art": "art/baron-quarter-speaking.png", "frames": 2, "framesPerSecond": 5 }, "raise": "art/baron-quarter-sip.png" }
+    "looks": { "talk": { "art": "art/baron-quarter-speaking.png", "frames": 3, "order": [0, 1, 2, 1, 2, 0], "framesPerSecond": 6 }, "raise": "art/baron-quarter-sip.png" }
   },
   "back": "art/baron-back.png"
 }
 ```
 
-**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They calm down while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. Give them `views` as well if the camera moves past them: they then stay as they sit, and only their head turns to look round. For the odd bigger gesture, add pictures and how many seconds each is held:
+**People who wait about** come alive with `"idle": true`. They breathe slowly and, if they have `views`, glance aside once in a while, each in their own time. While they walk, talk or pose they don't even do that. With `"idle": "seated"` they are calmer still and only the top 30% of the picture moves, so draw the back of their chair lower than that. Give them `views` as well if the camera moves past them: they then stay as they sit, and only their head turns to look round. For the odd bigger gesture, add pictures and how many seconds each is held:
 
 ```json
 "gestures": [
@@ -274,17 +273,16 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
 ]
 ```
 
-A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once. Give one where they laugh `"laugh": true`: their shoulders shake, and a friend beside them who has one too joins in a moment later. A look can have it as well.
+A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 10 to 24 seconds, by someone in the picture and close enough to notice, and one person at a time. Give one where they laugh `"laugh": true`, and a friend beside them who has one too joins in a moment later.
 
 **What everyone does by themselves.** You never write these in a scenario:
 
-- They lean into a walk, settle after it, and give a little at the knees when their arms come to rest.
-- They breathe in before a line and nod on its long words, its LOUD words and the last word of a sentence. So write the line the way it should sound.
-- Whoever stands within 3.5 metres looks at the one who speaks, and nods now and then if they have a part to play.
+- They keep still. While they talk or hold a pose, their outline doesn't change at all.
+- After a line they hold their pose for a moment, in case they go on.
+- Whoever has a part in the conversation and stands within 3.5 metres looks at the one who speaks.
 - Eyes go first, then the head, then the shoulders. For someone without `views` only the eyes can, so say where they are in `eyes`: for each, the pixel where its dark row starts and how many pixels it is long, such as `[[35, 10, 3], [40, 10, 4]]`.
-- Some of them look up when the person on the feed comes close.
+- A few of them look up when the person on the feed comes close.
 - They flinch and look round when something heavy lands, falls over, breaks, slams, flashes, bursts or charges, and recoil when someone rushes past them.
-- With `"loose": true`, for gowns and long coats, the clothes swing a little after the person does.
 - Nobody does any of it at the same moment as anybody else.
 
 ### Hands and arms

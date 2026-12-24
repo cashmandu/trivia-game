@@ -17,7 +17,7 @@ const shown = (doing, only = looks) => {
   const { picture, mirrored } = artFor({ art: 'usual.png', looks: only, walk: still, pose: 'stand', talking: false, ...doing }, art);
   return picture.name + (mirrored ? ' mirrored' : '');
 };
-const going = (across, away) => ({ walk: { speed: 1, across, away } });
+const going = (across, away) => ({ walk: { speed: 1, across, away, way: across ? 'across' : away > 0 ? 'away' : 'toward' } });
 
 test('each thing someone does has its own picture', () => {
   assert.equal(shown({}), 'usual');
@@ -27,6 +27,15 @@ test('each thing someone does has its own picture', () => {
   assert.equal(shown(going(0, 1)), 'leave');
   assert.equal(shown(going(1, 0)), 'cross');
   assert.equal(shown(going(-1, 0)), 'cross mirrored');
+});
+
+test('someone with a flower on one side has pictures of their own for going left', () => {
+  const flower = { cross: { art: 'cross.png', left: 'walk.png', frames: 8, steps: 2 } };
+  assert.equal(shown(going(1, 0), flower), 'cross');
+  assert.equal(shown(going(-1, 0), flower), 'walk');
+  assert.equal(shown(going(-1, 0), { cross: { ...flower.cross, left: 'not-loaded.png' } }), 'cross mirrored');
+  const loaded = artPaths({ people: {} }, { room: { things: { man: { art: 'usual.png', looks: flower } } } });
+  assert.deepEqual(loaded.at(-1), { ...loaded.at(-2), path: 'walk.png' });
 });
 
 test('missing pictures fall back', () => {
@@ -43,7 +52,7 @@ test('someone crossing to the left is drawn flipped', () => {
   const stage = new Stage({ room: { spots: {}, things: { man: { size: [1, 2], at: [0, 0.6, 4], looks: { cross: 'half.png' } } } } });
   stage.enter('room');
   const leftSide = (across) => {
-    stage.thing('man').walk = { speed: 1, across, away: 0 };
+    stage.thing('man').walk = { speed: 1, across, away: 0, way: 'across' };
     const feed = new Renderer(FEED.width, FEED.height).draw(stage, new Map([['half.png', { frame: () => half }]]));
     return feed.get(FEED.width / 2 - 10, 90);
   };
@@ -107,6 +116,17 @@ test('someone who talks in a pose moves their mouth, if there are pictures of it
   assert.equal(shown({ ...going(0, -1), talking: true }, { walk: { art: 'walk.png' }, ...inPose }), 'walk');
 });
 
+test('a strip can show its pictures in any order, more than once', () => {
+  const strip = new Surface(3, 1);
+  for (let i = 0; i < 3; i++) strip.rect(i, 0, 1, 1, `#0000${i}0`);
+  const picture = imageArt(strip, { frames: 3, order: [0, 1, 2, 1], framesPerSecond: 2 });
+  const showing = (time) => [0, 1, 2].find((i) => picture.frame(time).get(0, 0) === color(`#0000${i}0`));
+  assert.deepEqual([0, 0.5, 1, 1.5, 2].map(showing), [0, 1, 2, 1, 0]);
+  const talk = { art: 'c.png', frames: 3, order: [0, 1, 2, 1] };
+  const rooms = { room: { things: { man: { art: 'a.png', looks: { raise: { art: 'b.png', talk } } } } } };
+  assert.deepEqual(artPaths({ people: {} }, rooms).at(-1).order, talk.order);
+});
+
 test('steps keep time with how fast someone walks', () => {
   const strip = new Surface(8, 1);
   for (let i = 0; i < 4; i++) strip.rect(i * 2, 0, 2, 1, `#0000${i}0`);
@@ -131,6 +151,6 @@ test('the pictures of mouths and shut eyes are loaded, and the checker looks at 
   const man = { art: 'a.png', blink: 'b.png', looks: { palm: { art: 'c.png', talk: { art: 'd.png', frames: 2 } } } };
   assert.deepEqual(artPaths({ people: {} }, { room: { things: { man } } }).map(({ path }) => path), ['a.png', 'c.png', 'd.png', 'b.png']);
   const files = readScenario('_template');
-  files.rooms.gatehouse.things.knight.looks = { walk: { art: 'art/a.png', talk: 'art/b.png' }, cross: { art: 'art/a.png', steps: 2 } };
-  assert.match((await checkScenario('_template', files)).errors.join(), /"talk" in the look "walk".*needs "steps" above 0/s);
+  files.rooms.gatehouse.things.knight.looks = { walk: { art: 'art/a.png', talk: 'art/b.png', left: 'art/b.png' }, cross: { art: 'art/a.png', steps: 2 } };
+  assert.match((await checkScenario('_template', files)).errors.join(), /"talk" in the look "walk".*"left" in the look "walk".*needs "steps" above 0/s);
 });
