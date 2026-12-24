@@ -1,0 +1,42 @@
+# The workshop
+
+What the game is made with. **Nothing here is part of the game**: it never loads these files, and it runs without them.
+
+| Folder | Holds |
+| --- | --- |
+| `tools/` | Filming, timing, speed, twitch and checking tools, and the tools that turn a picture into the game's pixels |
+| `pictures/` | The original pictures of everybody and everything, and the words they were made with |
+| `archive/` | The scripts that made what is in the game today, to read and learn from |
+
+## The tools
+
+Run them from the game's folder. The first six need only Node, version 20 or later, like the game.
+
+| Command | Does | Takes about |
+| --- | --- | --- |
+| `node workshop/tools/timeline.mjs gala bust` | Lists every move, line and sound of a scene with its second | 1 second |
+| `node workshop/tools/film.mjs gala bust sheet.png --from 26 --to 31` | A sheet of pictures, exactly as the game shows them | 10 seconds |
+| `node workshop/tools/film.mjs gala bust bust.mp4` | A film. Needs `ffmpeg` | 1 minute |
+| `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 30 seconds |
+| `node workshop/tools/speed.mjs gala` | How long pictures take to draw, and how much is loaded | 1 to 3 minutes |
+| `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster | 1 minute |
+| `node workshop/tools/cut.mjs cut sheet.png` | Takes the background away from a picture | 10 seconds a picture |
+| `python3 workshop/tools/pixels.py` | From a cut-out picture to the game's pixels: split, convert, strip, lock, talk, measure, small | a few seconds |
+
+How long things take was measured on a cloud computer with four processors. Every tool explains itself in its first lines.
+
+`game.mjs` is what the others share: it runs the real game without a browser. Use it for a tool of your own.
+
+### Setting up the two for pictures
+
+The game needs no packages, and neither do the first six tools. Only these two do, and **they are installed outside the game's folder**, so that nothing gets into the game:
+
+```
+pip install numpy scipy scikit-image scikit-learn pillow
+mkdir ../cutter && cd ../cutter && npm init -y && npm install @imgly/background-removal-node@1.4.5 && cd -
+CUTTER=../cutter node workshop/tools/cut.mjs cut sheet.png
+```
+
+The second one is 760 MB, because the program that finds the people is in it. It works without the internet afterwards.
+
+Which tool to use when: [pictures.md](../docs/guides/pictures.md) and [animation.md](../docs/guides/animation.md).
