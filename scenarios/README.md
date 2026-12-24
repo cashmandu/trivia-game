@@ -287,7 +287,7 @@ A gesture only plays while its `view` is the side that shows, so make its pictur
 
 ### Hands and arms
 
-The person on the feed has arms, so a hand never floats about on its own. An arm hangs from the shoulder and bends at the elbow and the wrist. It is flat pictures on real bones, drawn in the room at its true size, so the lamps light it and things can be in front of it. Give each room where you see them a `left arm` and a `right arm`:
+The person on the feed has arms, so a hand never floats about on its own. An arm hangs from the shoulder and bends at the elbow and the wrist. It is flat pictures on real bones, drawn in the room at its true size, so the lamps light it and things can be in front of it. Its pixels are as large as those of the scene, however fine its pictures are. Give each room where you see them a `left arm` and a `right arm`:
 
 ```json
 "right arm": {

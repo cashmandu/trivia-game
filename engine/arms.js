@@ -37,6 +37,7 @@ const LIFT = 0.05; // metres a hand rises on its way, for every metre it goes
 const CLEARS = 0.012; // metres a hand stays in front of what it holds
 const SWAY = 0.0035; // metres a hand that holds nothing moves about
 const ROUND = 9; // pixels from the edge of a picture before it faces the viewer
+const COARSE = 1.5; // pixels of the feed for each pixel of an arm, about as many as for people close by
 const FLATTER = 0.8; // how round an arm looks; the pictures have some shading of their own
 
 const add = (a, b, by = 1) => [a[0] + b[0] * by, a[1] + b[1] * by, a[2] + b[2] * by];
@@ -174,15 +175,15 @@ export function drawArm(renderer, thing, art, camera) {
   const { shoulder, elbow, wrist, up } = bonesOf(thing, camera, view, holds, ahead);
   const [upper, fore] = [unit(less(elbow, shoulder)), unit(less(wrist, elbow))];
   const [width, height] = thing.size;
-  const perMetre = view.focal / Math.max(toView(view, wrist)[2], 0.2);
+  const inAMetre = view.focal / Math.max(toView(view, wrist)[2], 0.2) / renderer.looks; // of the feed, how many there are in a metre
   const [handUp, handDown] = [height * WRIST, height * (1 - WRIST)];
   const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / height }));
   const [bareWidth, bareHeight] = [width * BARE[0], height * BARE[1]];
   const top = BARE_WRIST * bareHeight;
   const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
-  ribbon(renderer, bare, bareWidth, shrunk(skin, bareHeight * perMetre), CLEARS * 1.5);
-  ribbon(renderer, hand, width, shrunk(picture ?? plain(thing.color, 0.4), height * perMetre), 0);
+  ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
+  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), height * inAMetre, 0);
 }
 
 const plains = new Map();
@@ -200,9 +201,14 @@ function plain(paint, wide) {
   return plains.get(key);
 }
 
-/** A picture along a bent line, from its bottom to its top, turned to the viewer everywhere. back: metres to put it further away. */
-function ribbon(renderer, spots, width, picture, back) {
+/**
+ * A picture along a bent line, from its bottom to its top, turned to the viewer everywhere. The outline comes
+ * from the picture itself, and the colours from a copy with pixels as large as those of the feed.
+ * onScreen: how many of those it is tall. back: metres to put it further away.
+ */
+function ribbon(renderer, spots, width, outline, onScreen, back) {
   const { view } = renderer;
+  const picture = shrunk(outline, onScreen / COARSE);
   const shape = roundness(picture);
   const edge = spots.map(({ at, way, v }) => {
     const ray = unit(less(at, view.eye));
@@ -218,21 +224,25 @@ function ribbon(renderer, spots, width, picture, back) {
     if (below.left.near || below.right.near || above.left.near || above.right.near) continue;
     // Towards the viewer is away along the ray.
     const lights = { side: above.side, way: spots[i].way, out: unit(less(view.eye, spots[i].at)) };
-    fill(renderer, [below.left, below.right, above.right], picture, shape, lights);
-    fill(renderer, [below.left, above.right, above.left], picture, shape, lights);
+    fill(renderer, [below.left, below.right, above.right], outline, picture, shape, lights);
+    fill(renderer, [below.left, above.right, above.left], outline, picture, shape, lights);
   }
 }
 
-function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slopes, drawing }, [a, b, c], picture, shape, { side, way, out }) {
+const pixelAt = ({ width, height }, u, v) => Math.min(height - 1, Math.max(0, Math.floor(v * height))) * width + Math.min(width - 1, Math.max(0, Math.floor(u * width)));
+
+/** Paint a triangle. All the looks that fall in one pixel of the feed get the same colour, so an arm has pixels as clear as people have. */
+function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slopes, drawing, looks }, [a, b, c], outline, picture, shape, { side, way, out }) {
   const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
   if (Math.abs(area) < 1e-9) return;
-  const left = Math.max(0, Math.floor(Math.min(a.x, b.x, c.x)));
-  const right = Math.min(surface.width - 1, Math.ceil(Math.max(a.x, b.x, c.x)));
-  const top = Math.max(0, Math.floor(Math.min(a.y, b.y, c.y)));
-  const bottom = Math.min(surface.height - 1, Math.ceil(Math.max(a.y, b.y, c.y)));
+  const left = Math.max(0, Math.floor(Math.min(a.x, b.x, c.x)) - looks);
+  const right = Math.min(surface.width - 1, Math.ceil(Math.max(a.x, b.x, c.x)) + looks);
+  const top = Math.max(0, Math.floor(Math.min(a.y, b.y, c.y)) - looks);
+  const bottom = Math.min(surface.height - 1, Math.ceil(Math.max(a.y, b.y, c.y)) + looks);
   for (let y = top; y <= bottom; y++) {
+    const py = (Math.floor(y / looks) + 0.5) * looks;
     for (let x = left; x <= right; x++) {
-      const [px, py] = [x + 0.5, y + 0.5];
+      const px = (Math.floor(x / looks) + 0.5) * looks;
       const wb = ((px - a.x) * (c.y - a.y) - (c.x - a.x) * (py - a.y)) / area;
       const wc = ((b.x - a.x) * (py - a.y) - (px - a.x) * (b.y - a.y)) / area;
       const wa = 1 - wb - wc;
@@ -242,9 +252,10 @@ function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slop
       if (d <= depth[index]) continue;
       const u = (wa * a.u * a.d + wb * b.u * b.d + wc * c.u * c.d) / d;
       const v = (wa * a.v * a.d + wb * b.v * b.d + wc * c.v * c.d) / d;
-      const from = Math.min(picture.height - 1, Math.max(0, Math.floor(v * picture.height))) * picture.width + Math.min(picture.width - 1, Math.max(0, Math.floor(u * picture.width)));
-      const paint = picture.pixels[from];
-      if (paint === CLEAR) continue;
+      const own = outline.pixels[pixelAt(outline, u, v)];
+      if (own === CLEAR) continue;
+      const from = pixelAt(picture, u, v);
+      const paint = picture.pixels[from] === CLEAR ? own : picture.pixels[from];
       surface.pixels[index] = paint;
       depth[index] = d;
       owner[index] = drawing;
@@ -277,16 +288,18 @@ function roundness(picture) {
   const high = inside.map((far) => Math.sqrt(1 - (1 - far / reach) ** 2) * reach);
   const shape = new Float32Array(pixels.length * 2);
   const at = (x, y) => high[Math.min(height - 1, Math.max(0, y)) * width + Math.min(width - 1, Math.max(0, x))];
+  const off = Math.max(1, Math.round(height / 72)); // how far to the sides to look, so that coarse pictures are as round as fine ones
+  const apart = 6 * off;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       let [dx, dy] = [0, 0];
       for (let k = -1; k <= 1; k++) {
-        dx += at(x - 2, y + k) - at(x + 2, y + k);
-        dy += at(x + k, y + 2) - at(x + k, y - 2);
+        dx += at(x - off, y + k) - at(x + off, y + k);
+        dy += at(x + k, y + off) - at(x + k, y - off);
       }
-      const slope = Math.hypot(dx / 12, dy / 12, 1);
-      shape[(y * width + x) * 2] = (FLATTER * dx) / 12 / slope;
-      shape[(y * width + x) * 2 + 1] = (FLATTER * dy) / 12 / slope;
+      const slope = Math.hypot(dx / apart, dy / apart, 1);
+      shape[(y * width + x) * 2] = (FLATTER * dx) / apart / slope;
+      shape[(y * width + x) * 2 + 1] = (FLATTER * dy) / apart / slope;
     }
   }
   shapes.set(picture, shape);

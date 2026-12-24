@@ -12,7 +12,7 @@ The winning answers are B, D, then C, B, D, B, A, C. The questions at the door, 
 
 ## Outside the museum
 
-*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb. She climbs out, shuts the door and walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb. She climbs out, the door closes by itself, and she walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
 
 **Concierge:** Qanoq ateqarpit?
 

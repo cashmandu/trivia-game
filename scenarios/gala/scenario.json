@@ -117,11 +117,9 @@
         ] },
         { "move": "duck", "to": "beside the car" },
         { "move": "look", "at": [2.95, 0.95, -7.25] },
-        { "move": "reach", "thing": "left arm", "to": [0.5, 1.0, 0.06], "on": "driver door", "pose": "grip" },
         { "together": [
           { "move": "shut", "thing": "driver door" },
-          { "move": "look", "at": [3.1, 1, -6.8] },
-          { "inOrder": [{ "pause": 0.25 }, { "move": "reach", "thing": "left arm", "away": true }] }
+          { "move": "look", "at": [3.1, 1, -6.8] }
         ] },
         { "move": "hide", "thing": "ceiling lamp" },
         { "pause": 0.2 },
