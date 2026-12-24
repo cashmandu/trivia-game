@@ -295,13 +295,19 @@ The auction does not use these any more. Their chair is part of the picture, so 
 
 ## Delegations
 
-Twelve delegates, each a figure of their own who can turn: `delegate-swede-1` to `-3`, `delegate-finn-1` to `-3`, `delegate-dane-1` to `-3` and `delegate-norwegian-1` to `-3`. All pictures are 0.77 x 1.875 m, 64 x 156 pixels. The fronts are cut from the group pictures below. The other sides are made from the guests and the admirer, in the colours of each delegate, with the sash put on. Their briefcases are 3D models.
+Twelve delegates, each a figure of their own who can turn: `delegate-swede-1` to `-3`, `delegate-finn-1` to `-3`, `delegate-dane-1` to `-3` and `delegate-norwegian-1` to `-3`. All pictures are 64 x 156 pixels, 0.77 x 1.875 m; the men's `-cross` is 92 wide, for their stride. Their briefcases are 3D models, so nobody holds anything.
+
+The fronts are cut from pictures E1 to E3 of the image list, the Norwegians from their group picture. All else is made from Cashus's pictures in each delegate's own colours: the men from the dealer (standing and from behind) and the flirty guest (walking sideways), the women from the two in the Finnish delegation walking away, the guests with the bun and with the bob, and the stride of the woman in red.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
 | `delegate-<who>` | facing us | `art` |
-| the same with `-quarter`, `-side`, `-quarter-back` or `-back` | seen from there, heading right | the view of that name |
-| the same with `-walk`, `-cross` or `-leave` | walking toward us, sideways or away, a strip of 16 | the look of that name |
+| the same with `-quarter`, `-side` or `-quarter-back` | seen from there, heading right | the view of that name |
+| the same with `-walk`, `-cross` or `-leave` | walking toward us, sideways or away, a strip of 8 | the look of that name |
+| any of these with `-left` | the same heading left | `left` of that view or look |
+
+- A sash goes from the right shoulder to the left hip, so it looks different from the left than from the right. Whoever is seen from both sides has a `-left` picture too. Whoever is seen from their left only has that picture under the plain name, and the game turns it round.
+- Only what the scenes show is here. If a scene shows someone from a new side, that picture has to be made; until then the nearest one is used, and the sash may be on the other shoulder.
 
 The groups of three in one picture are spare now: `delegation-sweden`, `delegation-finland`, `delegation-denmark` and `delegation-norway`, each also with `-walk`, `delegation-sweden-leaving`, `delegation-finland-leaving` and `delegation-finland-turning`.
 

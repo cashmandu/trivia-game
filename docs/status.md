@@ -19,7 +19,9 @@ There was an earlier Lot 13 with a gold makeup compact in a small case instead o
 
 ## Open work of others
 
-Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls) before you start. When this was written, Garret was rebuilding the gala's coatroom, with twelve separate delegates instead of four groups. Lot 13 gets that room too.
+Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls) before you start.
+
+Garret's rebuilt coatroom, with twelve separate delegates, is in the gala. Lot 13 gets that room too.
 
 ## Missing in the first mission
 
