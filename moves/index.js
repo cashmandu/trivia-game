@@ -16,6 +16,7 @@ import launch from './launch.js';
 import look from './look.js';
 import open from './open.js';
 import pose from './pose.js';
+import ricochet from './ricochet.js';
 import shatter from './shatter.js';
 import shower from './shower.js';
 import shut from './shut.js';
@@ -33,8 +34,8 @@ import walk from './walk.js';
 
 const all = [
   appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, keel, launch, look, open,
-  pose, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple, tumble,
-  walk,
+  pose, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
+  tumble, walk,
 ];
 
 export const moves = Object.fromEntries(all.map((move) => [move.name, move]));

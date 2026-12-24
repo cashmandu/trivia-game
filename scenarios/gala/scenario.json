@@ -503,26 +503,15 @@
           { "move": "hide", "thing": "petal 12" },
           { "move": "appear", "thing": "petal wheel" }
         ] },
-        { "move": "spin", "thing": "petal wheel", "speed": 480, "seconds": 0.7 },
+        { "move": "spin", "thing": "petal wheel", "speed": 480, "seconds": 0.5 },
+        { "move": "spin", "thing": "petal wheel", "speed": 1600, "seconds": 0.6 },
         { "together": [
-          { "move": "slide", "thing": "petal wheel", "to": [-34.61, 0.681, 16.8], "seconds": 0.6 },
-          { "move": "spin", "thing": "petal wheel", "speed": 840, "seconds": 0.6 }
-        ] },
-        { "together": [
-          { "move": "tilt", "thing": "petal wheel", "degrees": 90, "to": [-34.4, 0.97, 16.8], "seconds": 1 },
-          { "move": "look", "at": [-34.4, 0.97, 16.8], "seconds": 1 }
-        ] },
-        { "pause": 0.4 },
-        { "together": [
-          { "move": "fall", "thing": "petal wheel", "onto": [-33.069, 0.97, 16.8], "turns": 2.1, "seconds": 0.95 },
-          { "move": "look", "at": [-31.7, 0.9, 16.8], "seconds": 0.95 }
-        ] },
-        { "together": [
-          { "sound": "audio/body-thud.mp3" },
-          { "move": "throw", "thing": "petal wheel", "at": [-30.338, 0.97, 16.8], "arc": 0, "turns": 1, "seconds": 0.42 },
-          { "inOrder": [{ "pause": 0.45 }, { "move": "hide", "thing": "petal wheel" }] },
-          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.45, "seconds": 0.4 },
-          { "inOrder": [{ "pause": 0.18 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "keel", "to": [-29.05, 18.05], "look": [-30.2, 0.68, 16.75], "slip": 0.65, "seconds": 2.2 }] }
+          { "move": "ricochet", "thing": "petal wheel", "over": [-34.5, 0, 16.8], "to": [-30.338, 0.97, 16.8], "seconds": 0.84 },
+          { "move": "look", "at": [-33.2, 1, 16.8], "seconds": 0.6 },
+          { "inOrder": [{ "pause": 0.42 }, { "move": "burst", "at": [-34.6, 0.03, 16.8], "color": "#ffdf9a", "size": 0.035, "count": 45, "speed": 3.4, "seconds": 0.1 }] },
+          { "inOrder": [{ "pause": 0.68 }, { "together": [{ "sound": "audio/body-thud.mp3" }, { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.45, "seconds": 0.4 }] }] },
+          { "inOrder": [{ "pause": 0.85 }, { "move": "hide", "thing": "petal wheel" }] },
+          { "inOrder": [{ "pause": 0.7 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "keel", "to": [-29.05, 18.05], "look": [-30.2, 0.68, 16.75], "slip": 0.65, "seconds": 2.2 }] }
         ] },
         { "sound": "audio/body-thud.mp3" },
         { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 18, "speed": 2.2, "seconds": 0.3 },

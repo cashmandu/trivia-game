@@ -4,6 +4,7 @@ import { FEED } from '../engine/config.js';
 import { Renderer, place } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
+import { middleOf } from '../moves/launch.js';
 
 const room = {
   ambient: '#404040',
@@ -316,4 +317,29 @@ test('something tilting turns about its own middle, which stays put or drifts to
   assert.equal(vase.tip, 90);
   start(stage, { move: 'tilt', thing: 'vase', degrees: 0, to: [1, 2, 3] })(1);
   near(middle(), [1, 2, 3]);
+});
+
+test('something that ricochets drops as gravity has it, strikes with its edge and arrives flat, spinning all the way', () => {
+  const stage = new Stage({ yard: { things: { saw: { shape: 'box', size: [2, 2, 0.1], at: [0, 1, 0], facing: 'south' } } } });
+  stage.enter('yard');
+  const saw = stage.thing('saw');
+  const seconds = 1;
+  const fly = start(stage, { move: 'ricochet', thing: 'saw', over: [0, 0, -1], to: [0, 1, -6], lean: 30, seconds });
+  const bounce = Math.sqrt((2 * (2 - Math.cos(Math.PI / 6))) / 9.8);
+  const lowest = () => middleOf(saw)[1] - Math.abs(Math.cos((saw.tip * Math.PI) / 180));
+  fly(bounce / 2);
+  assert.ok(Math.abs(middleOf(saw)[1] - (2 - (9.8 * (bounce / 2) ** 2) / 2)) < 1e-9);
+  fly(bounce);
+  assert.ok(Math.abs(lowest()) < 1e-6, 'its edge is on the floor');
+  assert.ok(Math.abs(middleOf(saw)[2] + 1) < 1e-6);
+  let before = saw.roll;
+  for (let t = bounce + 0.01; t <= 1; t += 0.01) {
+    fly(t);
+    assert.ok(lowest() > -1e-6, `above the floor at ${t}`);
+    assert.ok(saw.roll > before);
+    before = saw.roll;
+  }
+  fly(1);
+  assert.ok(Math.abs(saw.tip - 90) < 1e-6, 'flat');
+  middleOf(saw).forEach((value, i) => assert.ok(Math.abs(value - [0, 1, -6][i]) < 1e-6));
 });

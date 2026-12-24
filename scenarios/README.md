@@ -91,6 +91,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `swarm` | A shoal of fish closes in on something and circles it. With `bite` they dart in one after another. See [Water and fish](#water-and-fish) |
 | `spill` | Something spreads through water as a cloud, such as blood |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
+| `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
 | `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
