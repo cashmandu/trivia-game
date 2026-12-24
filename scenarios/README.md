@@ -166,7 +166,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `art` | See below |
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
-| `views` | Pictures of someone from other sides. See below |
+| `views` | Pictures of someone from other sides. With them, `"facing"` can also be `"camera"`. See below |
 | `blink` | The front of someone again, with their eyes shut. See below |
 | `idle` | `true` for someone who breathes, blinks and looks aside now and then while they stand still, or `"seated"` on a chair. See below |
 | `gestures` | What someone who is `idle` does now and then. See below |
@@ -210,10 +210,13 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `walk` | Walking, mostly toward the viewer |
 | `cross` | Walking sideways. Draw them heading right; it is flipped for left. Someone with a flower or a badge on one side needs a second strip, heading left, with it where it belongs, in `left`, such as `"left": "art/buyer-cross-left.png"` |
 | `leave` | Walking away, seen from behind |
+| `run` | Running sideways, drawn heading right, above 3.2 metres a second. Without it, `cross` shows |
+| `lookBack` | The same as `cross` or `run`, with their head turned to look behind them. Shows for two steps and a half out of seven |
+| `startled` | Hands up in fright. Shows for a moment when something heavy lands or breaks close by |
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
-For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. A strip may be wider than `art`, to make room for a long step, but must be as tall.
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. A strip may be wider than `art`, to make room for a long step, but must be as tall. A strip can have a `stride` of its own, such as for a run.
 
 `stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
 
@@ -252,6 +255,8 @@ One strip does for both ways: it plays backward to go back. It takes as long as 
 ```
 
 `art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. While someone is in sight they never skip a side, so with only some of the pictures they keep the one they show until they are out of the picture. Someone who walks, poses, or talks towards us shows their `looks` instead.
+
+**People who face us** and then go somewhere turn round on the way with `"facing": "camera"`. Give them `views` too. They face whoever is on the feed, and when they set off to a side or away, or stop, they turn through the pictures of the sides in between, one each frame, instead of flipping. A view can have a picture for `left` too, for a flower or a badge that must not change sides: `"quarter": { "art": "art/buyer-quarter.png", "left": "art/buyer-quarter-left.png" }`.
 
 Someone who faces a friend can also talk and pose without turning to us. Give that view its own `looks`, and `blink` if you have it, made from that side and flipped along with it:
 

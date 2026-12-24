@@ -84,6 +84,10 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
 | `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 8 | look `cross` |
 | `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 8 | look `leave` |
+| `dealer-quarter` | 0.84 x 1.82 | half-turned to us | view `quarter` |
+| `dealer-side` | 0.84 x 1.82 | from the side | view `side` |
+| `dealer-quarter-back` | 0.84 x 1.82 | half-turned away | view `quarterBack` |
+| `dealer-startled` | 0.84 x 1.82 | hands up in fright | look `startled` |
 | `dealer-raise` | 0.84 x 1.82 | with his loupe | look `raise` |
 | `dealer-reach` | 0.84 x 1.82 | parting the curtain | look `reach` |
 | `dealer-loupe` | 0.84 x 1.82 | lowering his loupe | look `grip` |
@@ -120,6 +124,12 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `buyer-cross` | 1.25 x 1.87 | running with the case, a strip of 8 | look `cross` |
 | `buyer-cross-left` | 1.25 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 8 | `left` of the look `cross` |
 | `buyer-leave` | 1.25 x 1.87 | walking away, a strip of 8 | look `leave` |
+| `buyer-quarter` | 1.25 x 1.87 | half-turned to us | view `quarter` |
+| `buyer-quarter-left` | 1.25 x 1.87 | the same to the left, with the flower and the case where they were | `left` of the view `quarter` |
+| `buyer-side` | 1.25 x 1.87 | from the side | view `side` |
+| `buyer-quarter-back` | 1.25 x 1.87 | half-turned away | view `quarterBack` |
+| `buyer-cross-back` | 1.25 x 1.87 | running with the case, looking behind him, a strip of 8 | look `lookBack` |
+| `buyer-cross-back-left` | 1.25 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 8 | `left` of the look `lookBack` |
 | `buyer-leave-case` | 1.25 x 1.87 | walking away with the case, a strip of 8 | look `leave` in the cloakroom |
 | `buyer-grip` | 1.25 x 1.87 | holding the case | look `grip` |
 | `buyer-grip-talk` | 1.25 x 1.87 | the same, talking, a strip of 2 | look `talk` while he has the case |
@@ -142,6 +152,12 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `captain-blink` | 0.82 x 1.86 | standing, eyes shut | `blink` |
 | `captain-cross` | 0.82 x 1.86 | walking sideways, a strip of 8 | look `cross` |
 | `captain-leave` | 0.82 x 1.86 | walking away, a strip of 8 | look `leave` |
+| `captain-quarter` | 0.82 x 1.86 | half-turned to us | view `quarter` |
+| `captain-quarter-left` | 0.82 x 1.86 | the same to the left, with the badge where it was | `left` of the view `quarter` |
+| `captain-side` | 0.82 x 1.86 | from the side | view `side` |
+| `captain-quarter-back` | 0.82 x 1.86 | half-turned away | view `quarterBack` |
+| `captain-run` | 0.82 x 1.86 | running, a strip of 8 | look `run` |
+| `captain-run-left` | 0.82 x 1.86 | the same heading left, with the badge on his left, a strip of 8 | `left` of the look `run` |
 | `captain-raise` | 0.82 x 1.86 | showing his badge | look `raise` |
 | `captain-raise-talk` | 0.82 x 1.86 | the same, talking, a strip of 4 | `talk` of the look `raise` |
 | `captain-point` | 0.82 x 1.86 | pointing | look `point` |
@@ -161,6 +177,10 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `valet-blink` | 0.91 x 1.81 | standing, eyes shut | `blink` |
 | `valet-cross` | 0.91 x 1.81 | walking sideways, a strip of 8 | look `cross` |
 | `valet-leave` | 0.91 x 1.81 | walking away, a strip of 8 | look `leave` |
+| `valet-quarter` | 0.91 x 1.81 | half-turned to us | view `quarter` |
+| `valet-side` | 0.91 x 1.81 | from the side | view `side` |
+| `valet-quarter-back` | 0.91 x 1.81 | half-turned away | view `quarterBack` |
+| `valet-startled` | 0.91 x 1.81 | hands up in fright | look `startled` |
 | `valet-palm` | 0.91 x 1.81 | out of breath, palm up | look `palm` |
 | `valet-calm` | 0.91 x 1.81 | talking calmly | spare, for look `talk` |
 | `valet-run` | 0.91 x 1.81 | running toward us, a strip of 8 | look `walk` |
@@ -267,6 +287,8 @@ The auction does not use these any more. Their chair is part of the picture, so 
 | `delegation-sweden-walk` | 1.50 x 1.87 | the same group walking, cases in hand, a strip of 8 | look `walk` |
 | `delegation-finland` | 1.46 x 1.86 | blue and white sashes | `art` |
 | `delegation-finland-walk` | 1.46 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
+| `delegation-finland-leaving` | 1.46 x 1.86 | the group walking away, a strip of 8 | look `leave` |
+| `delegation-finland-turning` | 1.46 x 1.86 | the group turning round one after the other, a strip of 3 | `changes` |
 | `delegation-denmark` | 1.39 x 1.86 | red and white sashes | `art` |
 | `delegation-denmark-walk` | 1.39 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
 | `delegation-norway` | 1.93 x 1.86 | red, white and blue sashes | `art` |
