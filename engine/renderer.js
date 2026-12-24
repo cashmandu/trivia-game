@@ -144,6 +144,8 @@ export class Renderer {
       .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
       .filter(Boolean);
     const rims = [];
+    this.soft = new Uint8Array(ids.size + 1); // by number, the solid things that are lit as people are
+    for (const thing of showing) if (thing.soft) this.soft[ids.get(thing)] = 1;
     for (const thing of showing) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);

@@ -454,7 +454,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
 
-`"rim": true` gives a model the bright edge that people have, so the two look lit alike.
+`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
 
 ### Walls and streets of stone
 

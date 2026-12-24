@@ -289,7 +289,9 @@ The auction does not use these any more. Their chair is part of the picture, so 
 `seated-man-<number>` and `seated-woman-<number>` are the guests with the same number from the waist up, for someone on a chair, with the same five sides (`-quarter`, `-side`, `-quarter-back`, `-back`). There are 15 men and 15 women. Each picture is as big as the standing one and empty below the waist, so:
 
 - Give it the same `size`, and put it 0.245 times its height under the floor, in the middle of the seat. The head is then where it is on someone sitting.
-- The chair, the lap (`models/lap-trousers.json`, `models/lap-gown-<colour>.json`) and a raised paddle (`models/raised-paddle-<sleeve>.json`) are 3D models at the same place, facing the same way.
+- The chair and the lap (`models/lap-trousers.json`, `models/lap-gown-<colour>.json`) are 3D models at the same place, facing the same way.
+- Whoever bids holds up an arm with a paddle, which is a model too: `models/raised-paddle-<sleeve>.json` for the left arm, and the same with `-right`. Give it `"rim": true, "soft": true`. `seated-man-16`, `seated-woman-1` and `seated-woman-15` have pictures without the arm that would hang on that side, called `-bidding`, `-bidding-quarter`, `-bidding-quarter-back` and `-bidding-back`. From the side it doesn't show, so `-side` stays.
+- Raise the arm that is further from Carter: the right one for whoever she sees from their left. Those have `-bidding-left` as their `art`, the front the other way round.
 
 ## Delegations
 
