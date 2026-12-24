@@ -4,7 +4,7 @@ export default {
   settings: {
     thing: { type: 'thing', required: true },
     from: { type: 'place', about: 'where it was struck, such as "camera"; pieces fly away from there. Its middle if left out' },
-    count: { type: 'number', default: 24, about: 'how many pieces' },
+    count: { type: 'number', default: 24, about: 'how many pieces; 1 lets it come loose in one piece, such as a plank' },
     speed: { type: 'number', default: 2, about: 'metres per second' },
     seconds: { type: 'seconds', default: 0.6, about: 'time to wait before the next beat' },
   },

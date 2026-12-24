@@ -4,7 +4,11 @@
 import { Camera, toRadians } from './camera.js';
 import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
+import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
+import { facingOf, mount } from './mounts.js';
+import { fishIn, swimOn } from './shoal.js';
+import { surfaceOver } from './water.js';
 import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
 
 const GRAVITY = 9.8;
@@ -24,6 +28,8 @@ export class Stage {
     this.lens = clearLens();
     this.bits = [];
     this.flashes = new Set(); // lights that come and go
+    this.swarms = {}; // what each shoal of fish is after
+    this.spills = []; // clouds of something in the water
     this.things = new Map();
     this.room = {};
     this.roomName = null;
@@ -33,9 +39,9 @@ export class Stage {
 
   /** A copy of how everything stands now, to go back to with restore(). */
   snapshot() {
-    const { time, camera, lens, bits, flashes, things, room, roomName, nextGesture, gestureCount } = this;
+    const { time, camera, lens, bits, flashes, swarms, spills, things, room, roomName, nextGesture, gestureCount } = this;
     // Copied in one go, so things being carried stay with their carrier.
-    return { ...structuredClone({ time, camera, lens, bits, flashes, things, nextGesture, gestureCount }), room, roomName };
+    return { ...structuredClone({ time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount }), room, roomName };
   }
 
   restore(snapshot) {
@@ -51,10 +57,14 @@ export class Stage {
     this.roomName = name;
     this.bits = [];
     this.flashes.clear();
+    this.swarms = {};
+    this.spills = [];
     this.camera.carried = null;
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
-    this.things = new Map(Object.entries(room.things ?? {}).map(([key, def]) => [key, makeThing(key, def)]));
+    this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, def)]));
+    mount(this.things, room.things ?? {});
+    this.settle();
   }
 
   /** Put the camera on a named spot at once, facing where the spot faces. */
@@ -63,6 +73,7 @@ export class Stage {
     if (!spot) throw new Error(`There is no spot called "${spotName}" in ${this.roomName}`);
     this.camera.carried = null;
     this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
+    this.camera.lean = 0;
     if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
   }
 
@@ -170,7 +181,7 @@ export class Stage {
     return name === 'camera' ? this.camera : this.thing(name);
   }
 
-  /** Bring everything carried along. Called after the moves of each frame. */
+  /** Bring everything carried along, and the parts of things. Called after the moves of each frame. */
   settle() {
     const done = new Set();
     const bring = (load) => {
@@ -186,7 +197,20 @@ export class Stage {
       load.carried = { by, at: [...by.at], yaw: by.yaw };
     };
     for (const thing of this.things.values()) bring(thing);
-    bring(this.camera);
+    for (const thing of this.things.values()) {
+      if (thing.mount) [thing.at, thing.yaw] = [place(thing, [0, 0, 0], this.camera), facingOf(thing)];
+    }
+    bring(this.camera); // it may ride on one of those
+  }
+
+  /** How high the floor is under a point. */
+  groundUnder([x, y, z]) {
+    let highest = null;
+    for (const { area: [x1, z1, x2, z2], height = 0 } of this.room.floors ?? []) {
+      if (x < x1 || x > x2 || z < z1 || z > z2 || height > Math.max(0, y) + 0.05) continue;
+      highest = Math.max(highest ?? -Infinity, height);
+    }
+    return highest ?? 0;
   }
 
   /** The space taken up by everything that a loose piece can land on, the head of the person on the feed included. */
@@ -205,14 +229,17 @@ export class Stage {
       thing.before = [...thing.at];
     }
     const pieces = [...this.things.values()].filter((thing) => thing.shard && !thing.shard.resting);
-    if (pieces.length) flyOn(pieces, this.solids(), seconds);
+    if (pieces.length) flyOn(pieces, this.solids(), seconds, { ground: (at) => this.groundUnder(at), water: (at) => surfaceOver(this.room, at[0], at[2]) });
+    swimOn(this, seconds);
     liven(this);
     for (const bit of this.bits) {
-      if (bit.at[1] <= 0.02 && bit.velocity[1] <= 0) continue; // landed
+      if (bit.landed) continue;
       if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
       bit.at = bit.at.map((value, i) => value + bit.velocity[i] * seconds);
-      bit.at[1] = Math.max(0.02, bit.at[1]);
+      const lowest = this.groundUnder(bit.at) + 0.02;
+      if (bit.at[1] <= lowest && bit.velocity[1] <= 0) [bit.at[1], bit.landed] = [lowest, true];
     }
+    if (this.room.water) this.bits = this.bits.filter(({ at, velocity }) => velocity[1] > 0 || !(at[1] < (surfaceOver(this.room, at[0], at[2]) ?? -Infinity)));
   }
 }
 
@@ -241,9 +268,15 @@ function makeThing(name, def) {
     hangs: def.hangs ?? false, // rolls round its top instead of its middle
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids
+    swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
+    mount: null, // what it is a part of, and where on it
+    part: def.part ?? null, // what it does as a part of a vehicle
+    covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
     carried: null, // what it goes along with
     velocity: null, // metres a second, once it has been launched
     shard: null, // which piece of something broken it is, and how that flies
+    floats: def.floats ?? false, // for pieces of it that end up in water
+    swims: def.swims ? { ...def.swims } : null, // for a fish, what it is up to
     held: null, // 0 to 1 once held up to the lens, how far up it is
     // What someone is doing, for stand-in labels and for art drawn by code:
     walk: { speed: 0, across: 0, away: 0 },

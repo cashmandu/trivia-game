@@ -14,6 +14,9 @@ const parts = {
   block: { block: [1, 1, 1] },
 };
 
+/** A square that faces south, from its two bottom corners. */
+const sail = { skin: [[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]]] };
+
 /** The space inside a solid. It only comes out positive when every side faces out. */
 function volume({ corners, places }) {
   const point = (i) => [0, 1, 2].map((k) => places[corners[i] * 3 + k]);
@@ -44,6 +47,8 @@ test('a model file with mistakes says which part is wrong', () => {
   assert.match(problemsWith({ parts: [{ cube: [1, 1, 1] }] })[0], /part 1 needs one of ball/);
   assert.match(problemsWith({ parts: [{ ball: [1, 1, 1], colour: 'red' }] })[0], /unknown setting "colour"/);
   assert.match(problemsWith({ parts: [{ loft: [1, 2, 3] }] })[0], /"loft" to be/);
+  assert.deepEqual(problemsWith({ parts: [sail] }), []);
+  assert.match(problemsWith({ parts: [{ skin: [sail.skin[0], [[0, 1, 0]]] }] })[0], /"skin" to be/);
 });
 
 test('a puffed up picture is deep in the middle and thin at its outline', () => {
@@ -143,4 +148,69 @@ test('a broken solid comes apart into closed pieces that cover all of its outsid
     const spots = spotsOf(whole, i);
     if (new Set(spots).size === 3) assert.ok(seen.has(spots.sort().join(' '))); // some at the ends are flat as a line
   }
+});
+
+test('a skin faces the way its rows say, and its mirror image faces the same way', () => {
+  const { normals, paints, size } = solidFrom({ parts: [{ ...sail, mirrored: true }] });
+  assert.equal(paints.length, 4);
+  assert.equal(size[0], 2);
+  for (let i = 0; i < normals.length; i += 3) assert.ok(normals[i + 2] < -0.99, 'every corner should face south');
+});
+
+test('a panel can have a model, which swings with it', () => {
+  const art = new Map([['door.json', modelArt({ parts: [{ block: [2, 2, 0.1], color: '#ff0000', glow: true }] })]]);
+  const redness = (open) => {
+    const door = { shape: 'panel', size: [2, 2, 0.1], model: 'door.json', at: [0, 0.6, 3], facing: 'south' };
+    const stage = new Stage({ room: { sky: '#000000', things: { door } } });
+    stage.enter('room');
+    stage.thing('door').open = open;
+    const { pixels } = new Renderer(160, 90).draw(stage, art);
+    return pixels.filter((paint) => (paint & 255) > 200).length;
+  };
+  assert.ok(redness(0) > 1000, 'shut, it fills the middle of the picture');
+  assert.ok(redness(1) < redness(0) / 2, 'open, only its edge and side show');
+});
+
+test('something solid that is held up stands on the bottom of the picture, whichever way they look', () => {
+  const art = new Map([['brick.json', modelArt({ parts: [{ block: [0.2, 0.2, 0.05], color: '#ff0000', glow: true }] })]]);
+  for (const [yaw, pitch] of [[0, 0], [130, 25], [-60, -40]]) {
+    const stage = new Stage({ room: { sky: '#000000', things: { brick: { shape: 'model', size: [0.2, 0.2, 0.05], model: 'brick.json', at: [0, 0] } } } });
+    stage.enter('room');
+    Object.assign(stage.camera, { yaw, pitch });
+    const rows = (held) => {
+      stage.thing('brick').held = held;
+      const { pixels } = new Renderer(160, 90).draw(stage, art);
+      return Array.from({ length: 90 }, (_, y) => (pixels[y * 160 + 80] & 255) > 200);
+    };
+    const up = rows(1);
+    assert.ok(up[89] && up[70] && !up[20], `looking ${yaw}, ${pitch}`);
+    assert.ok(!rows(0).includes(true), 'and lowered, it is out of sight');
+  }
+});
+
+test('a model with a size of its own keeps its parts where they are', () => {
+  const block = { block: [1, 1, 1], at: [1, 0, 0] };
+  const { places } = solidFrom({ size: [4, 2, 2], parts: [block] });
+  const across = places.filter((_, i) => i % 3 === 0);
+  assert.deepEqual([Math.min(...across), Math.max(...across)], [0.125, 0.375]);
+});
+
+test('tinted glass lets the room behind it through, darker from outside than from inside, but never a lamp less', () => {
+  const pane = { skin: [[[-3, 0, 0], [3, 0, 0]], [[-3, 4, 0], [3, 4, 0]]], glass: 0.8, color: '#ffffff' };
+  const seen = (at, yaw, paint) => {
+    const things = {
+      pane: { shape: 'model', size: [6, 4, 0.01], at: [0, 0], model: 'pane' },
+      wall: { shape: 'box', size: [20, 20, 1], at: [0, -5, yaw ? -6 : 6], color: paint, glow: true },
+    };
+    const stage = new Stage({ room: { ambient: '#000000', things } });
+    stage.enter('room');
+    Object.assign(stage.camera, { at, yaw });
+    const renderer = new Renderer(32, 18);
+    renderer.draw(stage, new Map([['pane', modelArt({ size: [6, 4, 0.01], parts: [pane] })]]));
+    return renderer.surface.pixels[9 * 32 + 16] & 255;
+  };
+  const outside = seen([0, 0, -3], 0, '#808080');
+  const inside = seen([0, 0, 3], 180, '#808080');
+  assert.ok(outside < inside && inside < 128, `${outside} from outside, ${inside} from inside`);
+  assert.equal(seen([0, 0, 3], 180, '#ffffff'), 255);
 });

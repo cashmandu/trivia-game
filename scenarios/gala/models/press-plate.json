@@ -1,0 +1,16 @@
+{
+  "about": "The heavy iron plate of a paper press, with ribs and bolts.",
+  "parts": [
+    {"name": "plate", "block": [0.88, 0.08, 0.88], "at": [0.0, 0, 0.0], "color": "#3b3835", "shine": 0.35, "speckle": ["#3b3835", "#46423d", "#4c3a30"], "grain": 0.04},
+    {"name": "rim", "block": [0.9, 0.03, 0.9], "at": [0.0, 0.02, 0.0], "color": "#2c2a28", "shine": 0.3},
+    {"name": "rib", "block": [0.06, 0.08, 0.84], "at": [-0.3, 0.08, 0.0], "color": "#3b3835", "shine": 0.35, "speckle": ["#3b3835", "#46423d", "#4c3a30"], "grain": 0.04},
+    {"name": "rib", "block": [0.06, 0.08, 0.84], "at": [0.0, 0.08, 0.0], "color": "#3b3835", "shine": 0.35, "speckle": ["#3b3835", "#46423d", "#4c3a30"], "grain": 0.04},
+    {"name": "rib", "block": [0.06, 0.08, 0.84], "at": [0.3, 0.08, 0.0], "color": "#3b3835", "shine": 0.35, "speckle": ["#3b3835", "#46423d", "#4c3a30"], "grain": 0.04},
+    {"name": "cross rib", "block": [0.84, 0.06, 0.08], "at": [0.0, 0.08, 0.0], "color": "#3b3835", "shine": 0.35, "speckle": ["#3b3835", "#46423d", "#4c3a30"], "grain": 0.04},
+    {"name": "socket", "loft": [[0.08, 0.2, 0.2], [0.2, 0.16, 0.16]], "at": [0, 0, 0], "round": 10, "steps": 1, "color": "#3b3835", "shine": 0.35, "speckle": ["#3b3835", "#46423d", "#4c3a30"], "grain": 0.04},
+    {"name": "bolt", "loft": [[0.08, 0.06, 0.06], [0.11, 0.06, 0.06]], "at": [-0.38, 0, -0.38], "round": 6, "steps": 1, "color": "#5a5550", "shine": 0.5},
+    {"name": "bolt", "loft": [[0.08, 0.06, 0.06], [0.11, 0.06, 0.06]], "at": [-0.38, 0, 0.38], "round": 6, "steps": 1, "color": "#5a5550", "shine": 0.5},
+    {"name": "bolt", "loft": [[0.08, 0.06, 0.06], [0.11, 0.06, 0.06]], "at": [0.38, 0, -0.38], "round": 6, "steps": 1, "color": "#5a5550", "shine": 0.5},
+    {"name": "bolt", "loft": [[0.08, 0.06, 0.06], [0.11, 0.06, 0.06]], "at": [0.38, 0, 0.38], "round": 6, "steps": 1, "color": "#5a5550", "shine": 0.5}
+  ]
+}

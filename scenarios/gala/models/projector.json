@@ -1,0 +1,8 @@
+{
+  "about": "A black projector hung from a ceiling, lens to the south.",
+  "parts": [
+    {"block": [0.5, 0.3, 0.42], "color": "#1c1b20", "shine": 0.3},
+    {"tube": [[0, 0.3, 0, 0.05], [0, 0.75, 0, 0.05]], "round": 4, "steps": 1, "color": "#1c1b20"},
+    {"name": "lens", "ball": [0.18, 0.18, 0.1], "at": [0.08, 0.14, -0.21], "round": 8, "steps": 5, "color": "#fff6dc", "glow": true}
+  ]
+}

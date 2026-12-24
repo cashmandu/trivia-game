@@ -129,6 +129,18 @@
         { "move": "launch", "thing": "vase", "lean": 40, "seconds": 1 },
         { "move": "shatter", "thing": "vase", "from": "camera", "seconds": 1.6 }
       ],
+      "next": "swarm and spill"
+    },
+    "swarm and spill": {
+      "room": "pool",
+      "spot": "edge",
+      "beats": [
+        { "pause": 1 },
+        { "move": "swarm", "shoal": "fish", "around": "raft", "seconds": 2 },
+        { "move": "shatter", "thing": "raft", "count": 1, "speed": 0.5, "seconds": 0.5 },
+        { "move": "swarm", "shoal": "fish", "around": "middle of the pool", "bite": true, "seconds": 1 },
+        { "move": "spill", "at": "middle of the pool", "seconds": 2 }
+      ],
       "next": "shower"
     },
     "shower": {

@@ -33,7 +33,7 @@ export default {
 };
 
 /** Where the middle of a thing is, which tips about its base. */
-function middleOf({ at, size, tip, yaw }) {
+export function middleOf({ at, size, tip, yaw }) {
   const [lean, turn, half] = [toRadians(tip), toRadians(yaw), size[1] / 2];
   const forward = -Math.sin(lean) * half;
   return [at[0] + Math.sin(turn) * forward, at[1] + Math.cos(lean) * half, at[2] + Math.cos(turn) * forward];

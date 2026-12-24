@@ -8,11 +8,13 @@ const GRAVITY = 9.8; // metres a second, gained each second
 const BOUNCE = 0.3; // how much of its speed a piece keeps when it bounces
 const GRIP = 0.55; // how much of its speed along the ground it keeps then
 const RESTING = 0.4; // metres a second; slower than this after a bounce, it stays put
+const DRAG = 3.5; // share of its speed that water takes away each second
 const STEPS = 6; // for each frame, so that nothing flies through a table between two
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
 /** The middle of each piece: spread evenly over an egg that fills the thing, then nudged about. Across and deep -0.5 to 0.5, up 0 to 1. */
 export function middles(count) {
+  if (count === 1) return [[0, 0.5, 0]]; // it only came loose
   return Array.from({ length: count }, (_, i) => {
     const up = 1 - (2 * (i + 0.5)) / count;
     const round = GOLDEN * i + (scatter(i, 11) - 0.5) * 0.9;
@@ -70,17 +72,28 @@ export function piecesOf(thing, { count, centre, from, along, speed }) {
   });
 }
 
-/** Move every loose piece on. boxes: the space each solid thing takes up, by name. */
-export function flyOn(pieces, boxes, seconds) {
+/**
+ * Move every loose piece on. boxes: the space each solid thing takes up, by
+ * name. ground(at) and water(at) are how high the floor and the surface of any
+ * water are there.
+ */
+export function flyOn(pieces, boxes, seconds, { ground = () => 0, water = () => null } = {}) {
   const step = seconds / STEPS;
-  for (const { at, shard } of pieces) {
+  for (const { at, shard, floats } of pieces) {
+    const [floor, surface] = [ground(at), water(at)];
     for (let i = 0; i < STEPS && !shard.resting; i++) {
-      shard.velocity[1] -= GRAVITY * step;
+      const under = surface === null ? 0 : Math.min(1, Math.max(0, (surface + shard.around * 0.5 - at[1]) / shard.around));
+      shard.velocity[1] -= GRAVITY * step * (1 - under * (floats ? 2 : 0.8));
+      if (under) {
+        const slowed = 1 - Math.min(1, under * DRAG * step);
+        for (let k = 0; k < 3; k++) shard.velocity[k] *= slowed;
+        shard.turning *= slowed;
+      }
       for (let k = 0; k < 3; k++) at[k] += shard.velocity[k] * step;
       shard.angle += shard.turning * step;
-      const low = shard.around * 0.6; // it lies on a flat side
+      const low = floor + shard.around * 0.6; // it lies on a flat side
       if (at[1] < low) hit(at, shard, 1, low);
-      for (const box of boxes) if (!shard.within.includes(box.name)) bump(at, shard, box, low);
+      for (const box of boxes) if (!shard.within.includes(box.name)) bump(at, shard, box, shard.around * 0.6);
     }
   }
 }

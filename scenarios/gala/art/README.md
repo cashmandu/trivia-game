@@ -5,6 +5,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 - People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
 - `nothing.png` is empty. Give it to the sides of a box that should not show.
 - For something with holes to see through, such as a door frame or a railing, use a thin box with the picture on its `front`. A `panel` stops light as if it had no holes.
+- Things such as the cars, doors, curtains, chairs, piano and chandelier are 3D models in `models/` now, so their pictures here are spare.
 - Walls, floors and ceilings: the size is what goes in `repeat`, so the pieces fit a room of any size. Stack the pieces of a wall from the floor up, each with its own `base`.
 
 ## Concierge
@@ -114,7 +115,7 @@ The guest who stops Carter in the museum hall is `guest-man-20`. These pictures 
 
 ### The banana and its guard
 
-None of these pictures are here yet. Until they come, the guard and the banana in the back hallway show as plain boxes. Make every picture of the guard the same size in pixels.
+None of these pictures are here yet. Until they come, the guard in the back hallway shows as a plain box. The banana, its tape and the peeled one in Carter's hand need no pictures: they are 3D models in `../models/`. Make every picture of the guard the same size in pixels.
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
@@ -123,8 +124,6 @@ None of these pictures are here yet. Until they come, the guard and the banana i
 | `guard-talk` | the same | talking | look `talk` |
 | `guard-palm` | the same | horrified, one hand up | look `palm` |
 | `guard-reach` | the same | taping a banana to the wall | look `reach` |
-| `banana` | 0.22 x 0.12 | the banana on the wall | `art`, on a `card` or `panel` in place of the box |
-| `banana-in-hand` | 109 x 36 pixels or larger | in Carter's hand, peeled | `art` of `banana in hand`, brought up with `hold` |
 
 ## Bidders
 
@@ -162,7 +161,9 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `carter-hands-press` | 212 x 162 pixels | under the press plate | look `reach` |
 | `carter-hands-drop` | 128 x 106 pixels | letting go of the keys | a thing that is brought up with `hold` |
 | `carter-hands-wheel` | 320 x 180 pixels | driving, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-wheel-left`, `carter-hand-wheel-right` | 0.28 x 0.56 | one hand each, with its forearm, cut from `carter-hands-wheel` and `carter-hands-grip`; the grip is in the middle of the picture | a card `on` a steering wheel |
 | `carter-hands-ignition` | 320 x 180 pixels | turning the key, fills the feed | a thing that is brought up with `hold` |
+| `carter-hand-ignition` | 320 x 180 pixels | only the hand, the key and the lock, cut from `carter-hands-ignition` | a thing that is brought up with `hold` |
 | `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
 | `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |
 
@@ -294,6 +295,7 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `mirror-back-seat` | 320 x 180 pixels | the empty back seat, fits the mirror in `car-inside` | a thing that is brought up with `hold`, listed before the one with `car-inside` |
 | `mirror-curator` | 320 x 180 pixels | the Curator in that mirror, cut from `curator` | the same |
 | `mirror-curator-talk` | 320 x 180 pixels | talking, cut from `curator-talk` | look `reach` |
+| `rear-mirror-back-seat`, `rear-mirror-curator`, `rear-mirror-curator-talk` | 0.22 x 0.07 | only the glass, cut from the three above | a card `on` a car, just in front of its mirror |
 | `blast-1` | 320 x 180 pixels | explosion through the windshield, fills the feed | a thing that is brought up with `hold` |
 | `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
 | `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |

@@ -1,0 +1,12 @@
+{
+  "about": "One half of a skylight: dark glass in an iron frame.",
+  "parts": [
+    {"name": "glass", "block": [1.06, 0.02, 2.26], "at": [0.0, 0.02, 0.0], "color": "#16375c", "glow": true},
+    {"name": "frame", "block": [0.06, 0.06, 2.3], "at": [-0.53, 0, 0.0], "color": "#3a4256", "shine": 0.35},
+    {"name": "frame", "block": [0.06, 0.06, 2.3], "at": [0.53, 0, 0.0], "color": "#3a4256", "shine": 0.35},
+    {"name": "frame", "block": [1.1, 0.055, 0.05], "at": [0.0, 0, -1.13], "color": "#3a4256", "shine": 0.35},
+    {"name": "frame", "block": [1.1, 0.055, 0.05], "at": [0.0, 0, -0.38], "color": "#3a4256", "shine": 0.35},
+    {"name": "frame", "block": [1.1, 0.055, 0.05], "at": [0.0, 0, 0.38], "color": "#3a4256", "shine": 0.35},
+    {"name": "frame", "block": [1.1, 0.055, 0.05], "at": [0.0, 0, 1.13], "color": "#3a4256", "shine": 0.35}
+  ]
+}

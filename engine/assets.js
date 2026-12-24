@@ -91,7 +91,12 @@ function imageArt(whole, { frames = 1, framesPerSecond = 6 }) {
 
 /** The 3D shapes a scenario uses, each a model file. */
 export const modelPaths = (rooms) => [
-  ...new Set(Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}).map(({ model }) => model).filter(Boolean))),
+  ...new Set(
+    Object.values(rooms)
+      .flatMap(({ things = {}, shoals = {} }) => [...Object.values(things), ...Object.values(shoals)])
+      .map(({ model }) => model)
+      .filter(Boolean),
+  ),
 ];
 
 /** A model file, read and ready to draw. It is kept with the art, under its path. */
