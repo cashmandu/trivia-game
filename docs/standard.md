@@ -27,7 +27,7 @@ The whole guide is [animation.md](guides/animation.md), and the numbers are in [
 3. **While someone talks, only the mouth and the eyes move.**
 4. Gestures and talking use 6 pictures a second. Walking, running and falling use 12.
 5. **Nobody flips from front to back.** They turn through their side views.
-6. **Walks are 4 to 8 pictures**, two different steps, tied to the ground with `stride`, so that feet don't slide.
+6. **A walk is 8 pictures, a run 4 to 8**, with two different steps, tied to the ground with `stride`, so that feet don't slide.
 7. Everything starts and stops gently, except impacts. On an impact, sound, flash, pieces and shake of whatever was hit come in the same picture.
 8. One move at a time turns the view. Leave out `seconds` for `walk`, `look` and `slide`.
 9. Things that are not alive are 3D models in real sizes. People are flat pictures, 150 pixels for 1.8 m.
