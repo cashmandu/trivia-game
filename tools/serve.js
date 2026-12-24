@@ -32,8 +32,10 @@ createServer(async (request, response) => {
       return reply(404, 'text/plain', 'Not found');
     }
     reply(200, type, await readFile(file));
-  } catch {
-    reply(404, 'text/plain', 'Not found');
+  } catch (error) {
+    if (error.code === 'ENOENT') return reply(404, 'text/plain', 'Not found');
+    console.error(error.message);
+    reply(500, 'text/plain', 'Could not read it'); // the page tries again
   }
 }).listen(PORT, '127.0.0.1', () => {
   console.log(`Play:    http://localhost:${PORT}`);

@@ -84,5 +84,5 @@ function drawPaused(game) {
 }
 
 open().catch((error) => {
-  start.textContent = `${error.message}. Run "npm run check" to see what is wrong.`;
+  start.textContent = `${error.message}. ${error.unreachable ? 'Reload the page to try again.' : 'Run "npm run check" to see what is wrong.'}`;
 });

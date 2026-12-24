@@ -8,6 +8,8 @@ import { lookOf, otherPictures } from './looks.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
+const AT_ONCE = 16; // files being fetched
+const PAUSES = [0.2, 0.5, 1, 2, 4]; // seconds before each new try to fetch one
 
 /** A room's floors, ceilings and walls. */
 export const surfacesOf = ({ floors = [], ceilings = [], walls = [] }) => [...floors, ...ceilings, ...walls];
@@ -102,58 +104,99 @@ export const modelPaths = (rooms) => [
 /** A model file, read and ready to draw. It is kept with the art, under its path. */
 export const modelArt = (file) => ({ solid: solidFrom(file) });
 
-/** Browser only: load everything. root is the address of the game folder. */
-export async function loadAssets(scenarioName, scenario, rooms, root) {
-  const art = new Map();
-  const audio = new Map();
+/**
+ * Browser only: fetch every picture and model. What comes back can be handed to
+ * a painter, so that nobody has to fetch it again. artFrom() makes it art. root
+ * is the address of the game folder.
+ */
+export async function fetchArt(scenarioName, scenario, rooms, root) {
+  const files = new Map();
   const address = (path) => new URL(resolvePath(scenarioName, path), root).href;
-  const missing = (path, error) => console.warn(`Using a stand-in for ${path}: ${error.message}`);
-  await Promise.all([
-    ...artPaths(scenario, rooms).map(async (entry) => {
-      try {
-        const loaded = entry.path.endsWith('.js')
-          ? drawnArt(await import(address(entry.path)))
-          : imageArt(await loadImage(address(entry.path)), entry);
-        art.set(entry.path, loaded);
-      } catch (error) {
-        missing(entry.path, error);
-      }
-    }),
-    ...modelPaths(rooms).map(async (path) => {
-      try {
-        const response = await fetch(address(path));
-        if (!response.ok) throw new Error(`the server said ${response.status}`);
-        art.set(path, modelArt(await response.json()));
-      } catch (error) {
-        missing(path, error);
-      }
-    }),
-    ...soundNames(scenario).filter(isFile).map(async (path) => {
-      try {
-        const response = await fetch(address(path));
-        if (!response.ok) throw new Error(`the server said ${response.status}`);
-        audio.set(path, await response.arrayBuffer());
-      } catch (error) {
-        missing(path, error);
-      }
-    }),
-  ]);
-  return { art, audio };
+  const wanted = [...artPaths(scenario, rooms), ...modelPaths(rooms).map((path) => ({ path, model: true }))];
+  await fetchEach(wanted, async (entry) => {
+    const { path, model } = entry;
+    if (model) files.set(path, { model: await fetched(address(path), 'json') });
+    else if (path.endsWith('.js')) files.set(path, { code: address(path) });
+    else files.set(path, { entry, image: await imageIn(await fetched(address(path), 'blob')) });
+  });
+  return files;
 }
 
-async function loadImage(url) {
-  const image = new Image();
-  image.src = url;
-  await image.decode();
+/** Everything fetchArt() found, ready to draw. */
+export async function artFrom(files) {
+  const art = new Map();
+  for (const [path, { model, code, entry, image }] of files) {
+    try {
+      if (model) art.set(path, modelArt(model));
+      else if (code) art.set(path, drawnArt(await import(code)));
+      else art.set(path, imageArt(Object.assign(new Surface(0, 0), image), entry));
+    } catch (error) {
+      missing(path, error);
+    }
+  }
+  return art;
+}
+
+/** Browser only: fetch every sound that is a file. */
+export async function fetchSounds(scenarioName, scenario, root) {
+  const audio = new Map();
+  const wanted = soundNames(scenario).filter(isFile).map((path) => ({ path }));
+  await fetchEach(wanted, async ({ path }) => {
+    audio.set(path, await fetched(new URL(resolvePath(scenarioName, path), root), 'arrayBuffer'));
+  });
+  return audio;
+}
+
+const missing = (path, error) => console.warn(`Using a stand-in for ${path}: ${error.message}`);
+
+/**
+ * Do this for every file, a number of them at a time. A browser asked for
+ * thousands at once refuses some. A file that does not exist gets a stand-in.
+ * One that cannot be reached stops everything: better no game than half of one.
+ */
+async function fetchEach(wanted, work) {
+  const left = [...wanted];
+  const next = async () => {
+    while (left.length) {
+      const entry = left.shift();
+      try {
+        await work(entry);
+      } catch (error) {
+        if (error.unreachable) throw error;
+        missing(entry.path, error);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE }, next));
+}
+
+/** What is in one file, read with "json", "blob" or "arrayBuffer". Keeps trying for a while if it does not get through. */
+export async function fetched(url, how, pauses = PAUSES) {
+  for (const pause of [...pauses, null]) {
+    try {
+      const response = await fetch(url);
+      if (response.ok) return await response[how]();
+      if (response.status < 500) return Promise.reject(new Error(`the server said ${response.status}`));
+    } catch (error) {
+      if (error instanceof SyntaxError) throw error; // it came, but it is not JSON
+    }
+    if (pause !== null) await new Promise((go) => setTimeout(go, pause * 1000));
+  }
+  throw Object.assign(new Error(`Could not load ${url}, and tried ${pauses.length + 1} times`), { unreachable: true });
+}
+
+/** The width, height and pixels of an image file. */
+async function imageIn(blob) {
+  const image = await createImageBitmap(blob);
+  const { width, height } = image;
   const canvas = document.createElement('canvas');
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
+  Object.assign(canvas, { width, height });
   const context = canvas.getContext('2d');
   context.drawImage(image, 0, 0);
-  const { data, width, height } = context.getImageData(0, 0, canvas.width, canvas.height);
-  const surface = new Surface(width, height);
-  for (let i = 0; i < surface.pixels.length; i++) {
-    surface.pixels[i] = data[i * 4 + 3] < SOLID ? CLEAR : pack(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+  const { data } = context.getImageData(0, 0, width, height);
+  const pixels = new Uint32Array(width * height);
+  for (let i = 0; i < pixels.length; i++) {
+    pixels[i] = data[i * 4 + 3] < SOLID ? CLEAR : pack(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
   }
-  return surface;
+  return { width, height, pixels };
 }

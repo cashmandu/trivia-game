@@ -275,7 +275,7 @@ Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shi
 
 For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
 
-Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": true`. They then stay an unbroken line, one pixel wide, however far away they are. Without it, anything thinner than a pixel breaks up and flickers.
+Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": true`. They then stay an unbroken, thin line however far away they are. Without it, anything thinner than a pixel breaks up and flickers.
 
 A part with `glass`, 0 clear to 1 black, is a pane you can see through. Tinted windows look dark from outside, with the street showing in them, and lighter to someone who sits behind them. Lamps shine through any tint. `stones` cuts a part out of stones, as below.
 

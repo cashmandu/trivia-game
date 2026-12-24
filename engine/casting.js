@@ -140,13 +140,16 @@ class LampView {
   }
 
   /**
-   * How much of the lamp shows from a point, 0 to 1. It is worked out between
+   * How much of the lamp shows from a spot, 0 to 1. The spot is [x, y, z] and
+   * the way it faces, and is looked at from `off` metres in front of it. It is worked out between
    * the four nearest pixels of the picture. `self` is a flat thing the point is
    * on, which cannot shade itself.
    */
-  shows(x, y, z, self) {
+  shows(spot, off, self) {
     if (this.waiting) this.take();
-    const [dx, dy, dz] = [x - this.from[0], y - this.from[1], z - this.from[2]];
+    const dx = spot[0] + spot[3] * off - this.from[0];
+    const dy = spot[1] + spot[4] * off - this.from[1];
+    const dz = spot[2] + spot[5] * off - this.from[2];
     const { toward, side, over, near, who } = this;
     const ahead = dx * toward[0] + dy * toward[1] + dz * toward[2];
     if (ahead < NEAREST) return 1;
@@ -164,7 +167,8 @@ class LampView {
     const c = clear(index + SIZE);
     const d = clear(index + SIZE + 1);
     if (a === b && b === c && c === d) return a;
-    const [u, v] = [across - left, down - top];
+    const u = across - left;
+    const v = down - top;
     return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
   }
 }

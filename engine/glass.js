@@ -11,6 +11,7 @@ const STRAIGHT_ON = 0.08; // how much shows in glass seen from straight ahead
 const ASIDE = 0.45; // and how much more at a slant
 const GLINT = 190; // how bright a lamp glints in it, out of 255
 const DAZZLING = 205; // a lamp this bright, out of 255, shines through any tint
+const SPOT = new Float64Array(6); // a place on the glass, and which way it faces there
 const STREET = [150, 132, 108]; // what is around it, in full light
 
 /**
@@ -61,8 +62,14 @@ export function drawGlass(renderer, panes, { room }, lamps) {
         red += (shows(0) - red) * amount;
         green += (shows(1) - green) * amount;
         blue += (shows(2) - blue) * amount;
+        SPOT[0] = view.eye[0] + x;
+        SPOT[1] = view.eye[1] + y;
+        SPOT[2] = view.eye[2] + z;
+        SPOT[3] = nx;
+        SPOT[4] = ny;
+        SPOT[5] = nz;
         for (const lamp of near) {
-          const glint = gleam(lamp, view.eye[0] + x, view.eye[1] + y, view.eye[2] + z, nx, ny, nz, view.eye);
+          const glint = gleam(lamp, SPOT, view.eye);
           const strong = glint * glint * GLINT;
           if (strong < 1) continue;
           red += lamp.tint[0] * strong;

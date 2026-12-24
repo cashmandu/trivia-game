@@ -17,13 +17,15 @@ const SMALLEST_RIM = 30; // pixels tall; on anyone smaller a rim would be all yo
 /** How strongly each lamp lights the middle of a thing, and from where. */
 function lampsOn(thing, lamps) {
   const [x, y, z] = [thing.at[0], thing.at[1] + thing.size[1] / 2, thing.at[2]];
-  return lamps
-    .map((lamp) => {
-      const from = [lamp.x - x, lamp.y - y, lamp.z - z];
-      const far = Math.hypot(...from) || 1;
-      return { lamp, amount: reaching(lamp, x, y, z, 0, 0, 0, true), from: from.map((value) => value / far) };
-    })
-    .filter(({ amount }) => amount > 0);
+  const found = [];
+  for (const lamp of lamps) {
+    const amount = reaching(lamp, x, y, z, 0, 0, 0, true);
+    if (amount <= 0) continue; // most are too far away
+    const from = [lamp.x - x, lamp.y - y, lamp.z - z];
+    const far = Math.hypot(...from) || 1;
+    found.push({ lamp, amount, from: from.map((value) => value / far) });
+  }
+  return found;
 }
 
 const PAINTED = 0.06; // metres; a model lower than this lies in the floor, like a circle painted on it
@@ -66,13 +68,18 @@ export function shadowAt({ x, z, base, sin, cos, half, radius }, px, py, pz) {
   const gap = base - py;
   if (gap < -0.05 || gap > HIGHEST) return 0;
   const size = 1 - Math.max(0, gap) / HIGHEST;
-  const [east, north] = [px - x, pz - z];
+  const east = px - x;
+  const north = pz - z;
   let share; // 0 in the middle, 1 where it ends
   if (half) {
     const across = Math.max(0, Math.abs(east * cos - north * sin) - half[0] * size);
     const along = Math.max(0, Math.abs(east * sin + north * cos) - half[1] * size);
     share = Math.hypot(across, along) / (BOX_MARGIN * size);
-  } else share = Math.hypot(east, north) / (radius * SOFT * size);
+  } else {
+    const end = radius * SOFT * size;
+    if (Math.abs(east) > end || Math.abs(north) > end) return 0; // most are this far off
+    share = Math.hypot(east, north) / end;
+  }
   if (!(share < 1)) return 0;
   return DARKEST * size * (1 - share * share) ** 2;
 }

@@ -41,14 +41,26 @@ export class Stage {
 
   /** A copy of how everything stands now, to go back to with restore(). */
   snapshot() {
-    const { time, camera, lens, bits, flashes, swarms, spills, things, room, roomName, nextGesture, gestureCount, face } = this;
+    const { room, roomName, face, state } = this;
     // Copied in one go, so things being carried stay with their carrier.
-    return { ...structuredClone({ time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount }), room, roomName, face };
+    return { ...structuredClone(state), room, roomName, face };
+  }
+
+  /** All that changes as the story goes on, not copied. */
+  get state() {
+    const { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount } = this;
+    return { time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount };
   }
 
   restore(snapshot) {
     const { room, roomName, ...state } = snapshot;
     Object.assign(this, structuredClone(state), { room, roomName });
+    Object.setPrototypeOf(this.camera, Camera.prototype); // copying drops its methods
+  }
+
+  /** Take over the state of another stage with the same rooms, already copied on its way here. */
+  receive({ state, roomName }) {
+    Object.assign(this, state, { roomName, room: this.rooms[roomName] ?? {} });
     Object.setPrototypeOf(this.camera, Camera.prototype); // copying drops its methods
   }
 
