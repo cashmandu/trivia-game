@@ -5,6 +5,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 - People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
 - `nothing.png` is empty. Give it to the sides of a box that should not show.
 - For something with holes to see through, such as a door frame or a railing, use a thin box with the picture on its `front`. A `panel` stops light as if it had no holes.
+- Things such as the cars, doors, curtains, chairs, piano and chandelier are 3D models in `models/` now, so their pictures here are spare.
 - Walls, floors and ceilings: the size is what goes in `repeat`, so the pieces fit a room of any size. Stack the pieces of a wall from the floor up, each with its own `base`.
 
 ## Concierge

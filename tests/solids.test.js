@@ -156,3 +156,34 @@ test('a skin faces the way its rows say, and its mirror image faces the same way
   assert.equal(size[0], 2);
   for (let i = 0; i < normals.length; i += 3) assert.ok(normals[i + 2] < -0.99, 'every corner should face south');
 });
+
+test('a panel can have a model, which swings with it', () => {
+  const art = new Map([['door.json', modelArt({ parts: [{ block: [2, 2, 0.1], color: '#ff0000', glow: true }] })]]);
+  const redness = (open) => {
+    const door = { shape: 'panel', size: [2, 2, 0.1], model: 'door.json', at: [0, 0.6, 3], facing: 'south' };
+    const stage = new Stage({ room: { sky: '#000000', things: { door } } });
+    stage.enter('room');
+    stage.thing('door').open = open;
+    const { pixels } = new Renderer(160, 90).draw(stage, art);
+    return pixels.filter((paint) => (paint & 255) > 200).length;
+  };
+  assert.ok(redness(0) > 1000, 'shut, it fills the middle of the picture');
+  assert.ok(redness(1) < redness(0) / 2, 'open, only its edge and side show');
+});
+
+test('something solid that is held up stands on the bottom of the picture, whichever way they look', () => {
+  const art = new Map([['brick.json', modelArt({ parts: [{ block: [0.2, 0.2, 0.05], color: '#ff0000', glow: true }] })]]);
+  for (const [yaw, pitch] of [[0, 0], [130, 25], [-60, -40]]) {
+    const stage = new Stage({ room: { sky: '#000000', things: { brick: { shape: 'model', size: [0.2, 0.2, 0.05], model: 'brick.json', at: [0, 0] } } } });
+    stage.enter('room');
+    Object.assign(stage.camera, { yaw, pitch });
+    const rows = (held) => {
+      stage.thing('brick').held = held;
+      const { pixels } = new Renderer(160, 90).draw(stage, art);
+      return Array.from({ length: 90 }, (_, y) => (pixels[y * 160 + 80] & 255) > 200);
+    };
+    const up = rows(1);
+    assert.ok(up[89] && up[70] && !up[20], `looking ${yaw}, ${pitch}`);
+    assert.ok(!rows(0).includes(true), 'and lowered, it is out of sight');
+  }
+});

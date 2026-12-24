@@ -98,7 +98,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `circle` | A thing goes round a place, closing in if asked |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
-| `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 |
+| `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
@@ -137,7 +137,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 | Key | Meaning |
 | --- | --- |
-| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. See [3D models](#3d-models) |
+| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. A `panel` can have a `model` as well, for a door or curtain that swings and keeps light out. See [3D models](#3d-models) |
 | `facing` | `north`, `south`, `east` or `west`, for panels, boxes, models and people with `views`. Or degrees: 0 is south, 90 west, 180 north and 270 east |
 | `model` | The file with the shape of a `model` |
 | `art` | See below |

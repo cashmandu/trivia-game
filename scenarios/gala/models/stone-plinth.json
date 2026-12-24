@@ -1,0 +1,10 @@
+{
+  "about": "A plinth of pale stone, with a foot and a cap.",
+  "parts": [
+    {"name": "foot", "block": [1.0, 0.07, 1.0], "at": [0.0, 0, 0.0], "color": "#a99f8c", "shine": 0.1, "speckle": ["#a99f8c", "#b1a795", "#a09681"], "grain": 0.05},
+    {"name": "foot step", "block": [0.95, 0.04, 0.95], "at": [0.0, 0.07, 0.0], "color": "#a99f8c", "shine": 0.1, "speckle": ["#a99f8c", "#b1a795", "#a09681"], "grain": 0.05},
+    {"name": "body", "block": [0.9, 0.77, 0.9], "at": [0.0, 0.11, 0.0], "color": "#a99f8c", "shine": 0.1, "speckle": ["#a99f8c", "#b1a795", "#a09681"], "grain": 0.05},
+    {"name": "cap step", "block": [0.95, 0.05, 0.95], "at": [0.0, 0.88, 0.0], "color": "#a99f8c", "shine": 0.1, "speckle": ["#a99f8c", "#b1a795", "#a09681"], "grain": 0.05},
+    {"name": "cap", "block": [1.0, 0.07, 1.0], "at": [0.0, 0.93, 0.0], "color": "#a99f8c", "shine": 0.1, "speckle": ["#a99f8c", "#b1a795", "#a09681"], "grain": 0.05}
+  ]
+}
