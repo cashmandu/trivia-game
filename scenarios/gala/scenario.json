@@ -101,12 +101,16 @@
         { "move": "hide", "thing": "left hand" },
         { "move": "hide", "thing": "right hand" },
         { "pause": 0.5 },
-        { "move": "look", "at": [3.6, 0.9, -7.2] },
+        { "move": "look", "at": [2.56, 1.04, -6.37] },
+        { "move": "appear", "thing": "hand on the door" },
+        { "move": "slide", "thing": "hand on the door", "to": [-0.185, 0.69, 0.195] },
+        { "pause": 0.2 },
         { "move": "hide", "thing": "headlight" },
         { "move": "appear", "thing": "ceiling lamp" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "open", "thing": "driver door" }
+          { "move": "open", "thing": "driver door" },
+          { "inOrder": [{ "pause": 0.15 }, { "move": "slide", "thing": "hand on the door", "to": [-0.67, 0.32, 0.76] }, { "move": "hide", "thing": "hand on the door" }] }
         ] },
         { "move": "duck", "to": "beside the car" },
         { "move": "look", "at": [3.1, 1, -6.8] },

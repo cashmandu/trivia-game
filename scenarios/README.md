@@ -263,6 +263,7 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 - `part` tells `drive` what to turn: `"wheel"`, `"front wheel"` or `"steering wheel"`.
 - `covers`, `[width, depth]`, is the ground that the whole keeps in shadow. Any wide model needs it, because without it the shadow is a circle as wide as the model. `false` is for no shadow, such as for the front of a building with a doorway in it.
 - A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
+- A part can `slide` as well. The places are then measured like its `at`, so a hand that slides to a handle `on` a door goes along as the door opens.
 - A lamp can be a part too. Headlights are a lamp `on` the car, with an `aim` at a hidden thing `on` the car in front of it.
 - To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
 
