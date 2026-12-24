@@ -803,6 +803,8 @@
           { "move": "walk", "to": "in the salon", "look": "dealer and study" }
         ] },
         { "move": "pose", "thing": "gallery guard", "pose": "stand" },
+        { "move": "look", "at": [-38.9, 1.5, 20.1] },
+        { "speaker": "carter", "line": "Ooh, she’s got drawers! So, like, a dresser?" },
         { "together": [
           { "move": "look", "at": [-37.55, 1.45, 24.6] },
           { "inOrder": [{ "pause": 0.5 }, { "move": "slide", "thing": "gallery guard", "via": [[-36.6, 24.05], [-37.65, 24.05]], "to": [-37.65, 25.1] }] }
@@ -916,11 +918,13 @@
         { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "move": "face", "face": "shocked" },
         { "together": [
-          { "move": "hold", "thing": "hand with cloth", "amount": 0.78, "seconds": 0.3 },
-          { "move": "look", "at": [-40.5, 1.9, 23.5], "seconds": 0.6 }
+          { "move": "hold", "thing": "hand with cloth", "amount": 0.77, "seconds": 0.3 },
+          { "move": "look", "at": [-40.5, 1.75, 23.5], "seconds": 0.6 }
         ] },
         { "speaker": "carter", "line": "Ooh, is that, like, lavender?" },
-        { "move": "cover", "with": "dark", "amount": 0.75, "seconds": 1.4 },
+        { "move": "cover", "with": "dark", "amount": 0.55, "seconds": 0.6 },
+        { "move": "cover", "with": "dark", "amount": 0.2, "seconds": 0.5 },
+        { "move": "cover", "with": "dark", "amount": 0.75, "seconds": 1.1 },
         { "move": "hold", "thing": "hand with cloth", "amount": 0, "seconds": 0.3 },
         { "together": [
           { "move": "keel", "to": [-39.2, 22.5], "look": [-37.5, 0.95, 23.25], "slip": -0.3, "seconds": 1.9 },
