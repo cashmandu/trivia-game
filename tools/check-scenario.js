@@ -16,7 +16,9 @@ import { lettersMissing } from '../engine/lettering.js';
 import { HANDS } from '../engine/arms.js';
 import { LOOKS, SIDEWAYS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
+import { blanksIn, everyFilling } from '../engine/pools.js';
 import { problemsWith } from '../engine/solids.js';
+import { problemsWithTake } from '../engine/takes.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { FACE_PICTURES } from '../interface/portrait.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
@@ -39,6 +41,7 @@ export async function checkScenario(name, { scenario, rooms }) {
   if (errors.length === 0) checkScenes(scenario, rooms, errors, todo);
   const art = await checkFiles(name, scenario, rooms, errors, todo);
   if (errors.length === 0) playEveryRoute(scenario, rooms, art, errors);
+  if (errors.length === 0) playOtherEntries(scenario, rooms, art, errors);
   return { errors, todo };
 }
 
@@ -57,6 +60,7 @@ function checkBasics(scenario, rooms, errors) {
       if (typeof lookOf(value)?.art !== 'string') errors.push(`${id} in "people": the face "${face}" needs an art file`);
     }
   }
+  checkPools(scenario, errors);
   if (!scenario.scenes[scenario.start]) errors.push(`"start" is "${scenario.start}", which is not a scene`);
   const sides = new Map();
   for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
@@ -94,7 +98,7 @@ function checkBasics(scenario, rooms, errors) {
     for (const { text, font } of room.signs ?? []) {
       const missing = (font === 'ornate' ? lettersMissing : missingLetters)(text ?? '');
       if (![undefined, 'ornate'].includes(font)) errors.push(`the sign "${text}" in room "${roomName}" has unknown font "${font}"; use "ornate" or leave it out`);
-      if (missing.length) errors.push(`the lettering has no ${missing.map((letter) => `"${letter}"`).join(', ')} in the sign "${text}" in room "${roomName}"`);
+      if (missing.length) errors.push(`the lettering has no ${quoted(missing)} in the sign "${text}" in room "${roomName}"`);
     }
     for (const { area, color, clear = 1 } of room.water ?? []) {
       if (area?.length !== 4 || !color || !(clear > 0)) errors.push(`the "water" in room "${roomName}" needs an "area", a "color" and "clear" above 0 metres`);
@@ -102,6 +106,9 @@ function checkBasics(scenario, rooms, errors) {
     for (const [shoalName, { model, count, size, area, depths }] of Object.entries(room.shoals ?? {})) {
       const right = typeof model === 'string' && count > 0 && size?.length === 3 && area?.length === 4 && depths?.length === 2;
       if (!right) errors.push(`shoal "${shoalName}" in room "${roomName}" needs a "model", a "count", a "size" of 3 numbers, an "area" of 4 and "depths" of 2`);
+    }
+    for (const [takeName, take] of Object.entries(room.takes ?? {})) {
+      errors.push(...problemsWithTake(take, room.things ?? {}).map((text) => `the take "${takeName}" in room "${roomName}" ${text}`));
     }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
@@ -116,6 +123,8 @@ function checkBasics(scenario, rooms, errors) {
         if (!['left', 'right'].includes(thing.hand)) errors.push(`${where} is an arm, so it needs "hand": "left" or "right"`);
         for (const [look, value] of Object.entries(thing.looks ?? {})) if (value?.holds && value.holds.length !== 2) errors.push(`${where}: "holds" in the look "${look}" needs to be [right, up] in metres from the wrist`);
       }
+      if (thing.strip && !(thing.strip.frames > 0 && thing.strip.size?.length === 2 && typeof thing.strip.art === 'string')) errors.push(`${where} needs its "strip" to have "art", "frames" and a "size" in metres`);
+      if (thing.shapes && !thing.model) errors.push(`${where} has "shapes", so it needs a "model" they are changes of`);
       if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
         const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows'];
@@ -134,7 +143,7 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.swing !== undefined && typeof thing.swing !== 'number') errors.push(`${where} needs "swing" in degrees`);
       if (thing.covers && !(thing.covers.length === 2 && thing.covers.every((metres) => metres > 0))) errors.push(`${where} needs "covers" to be [width, depth] in metres, or false for no shadow`);
       if (thing.model && !['model', 'panel'].includes(thing.shape)) errors.push(`${where} has a "model", so it needs "shape": "model", or "panel" for a door`);
-      if (thing.shape === 'model' && !thing.model && !thing.art) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
+      if (thing.shape === 'model' && !thing.model && !thing.art && !thing.rope) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
       if (thing.views) {
         for (const [view, path] of Object.entries(thing.views)) {
           if (!VIEWS[view]) errors.push(`${where} has unknown view "${view}"; use ${list(VIEWS)}`);
@@ -171,6 +180,42 @@ function checkBasics(scenario, rooms, errors) {
   }
 }
 
+function checkPools({ pools = {}, title, people, desk }, errors) {
+  for (const [name, entries] of Object.entries(pools)) {
+    if (!Array.isArray(entries) || !entries.length) {
+      errors.push(`the pool "${name}" has no entries; it needs a list of at least one`);
+      continue;
+    }
+    entries.forEach((entry, i) => {
+      const where = `entry ${i + 1} in the pool "${name}"`;
+      if (entry === null || typeof entry !== 'object' || Array.isArray(entry)) return errors.push(`${where} should look like { "text": "…" }`);
+      for (const [key, words] of Object.entries(entry)) {
+        if (typeof words !== 'string' || !words.trim()) {
+          errors.push(`${where} needs "${key}" to be words`);
+          continue;
+        }
+        const missing = key === 'voice' ? [] : missingLetters(words);
+        if (missing.length) errors.push(`the lettering has no ${quoted(missing)} in "${words}", ${where}`);
+        if (blanksIn(words).length) errors.push(`${where} has braces in "${key}"; only the words in scenes can use a pool`);
+      }
+    });
+  }
+  for (const { blank } of blanksIn({ title, people, desk })) errors.push(`${blank} is not in a scene; only the words in scenes can use a pool`);
+}
+
+/** Does this {pool.key} name something that every entry has? A voice can still be missing. */
+function checkBlank({ pool, key, blank }, pools, problem) {
+  const entries = pools[pool];
+  if (!pool) return problem(`${blank} should name a pool and what to take from it, such as {greeting.text}`);
+  if (!entries) return problem(`there is no pool "${pool}" for ${blank}${Object.keys(pools).length ? `; the pools are ${list(pools)}` : ''}`);
+  if (key === 'voice') return;
+  const without = entries.flatMap((entry, i) => (key in entry ? [] : [i + 1]));
+  if (without.length === entries.length) {
+    const known = [...new Set(entries.flatMap(Object.keys))];
+    problem(`the pool "${pool}" has no "${key}" for ${blank}; it has ${known.join(', ')}`);
+  } else if (without.length) problem(`${blank} needs "${key}" in every entry of the pool "${pool}"; it is missing in ${without.join(', ')}`);
+}
+
 function checkLooks(looks, where, errors, known = LOOKS) {
   for (const [look, value] of Object.entries(looks)) {
     if (!known.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${known.join(', ')}`);
@@ -198,14 +243,16 @@ function isOnItself(things, name) {
 function checkScenes(scenario, rooms, errors, todo) {
   const reached = routes(scenario);
   const inRoom = roomsByScene(scenario, reached);
+  const { pools = {} } = scenario;
 
   for (const [id, scene] of Object.entries(scenario.scenes)) {
     const problem = (text) => errors.push(`scene "${id}": ${text}`);
     const words = (text) => {
       const missing = missingLetters(text ?? '');
-      if (missing.length) problem(`the lettering has no ${missing.map((letter) => `"${letter}"`).join(', ')} in "${text}"`);
+      if (missing.length) problem(`the lettering has no ${quoted(missing)} in "${text}"`);
     };
     if (!reached.has(id)) problem('nothing leads here');
+    for (const blank of blanksIn(scene)) checkBlank(blank, pools, problem);
     if (scene.room && !rooms[scene.room]) problem(`there is no room "${scene.room}" in stage.json`);
 
     const room = rooms[inRoom.get(id)];
@@ -229,13 +276,18 @@ function checkScenes(scenario, rooms, errors, todo) {
       (scene.report ?? []).forEach(words);
     }
   }
+  for (const { pool, key } of blanksIn(scenario.scenes)) {
+    const silent = key === 'voice' ? (pools[pool] ?? []).filter(({ voice }) => !voice).length : 0;
+    if (silent) todo.push(`${silent} ${silent === 1 ? 'phrase' : 'phrases'} in the pool "${pool}" ${silent === 1 ? 'has' : 'have'} no voice yet`);
+  }
 }
 
 function checkQuestion(scene, { problem, words, ...context }) {
   const { question } = scene;
   const type = questionTypes[typeOf(question)];
   if (!type) return problem(`unknown question type "${question.type}"; use ${list(questionTypes)}`);
-  type.problems(question).forEach((text) => problem(`the question ${text}`));
+  const found = everyFilling(question, context.scenario.pools).flatMap((filled) => type.problems(filled));
+  new Set(found).forEach((text) => problem(`the question ${text}`));
   if (!question.prompt) problem('the question has no "prompt"');
   if (!scene.explanation) problem('needs an "explanation", the punchline after a wrong answer');
   [question.prompt, scene.explanation, ...question.options.flatMap((o) => [o.label, o.reply])].forEach(words);
@@ -312,6 +364,8 @@ function checkMove(beat, { room, problem }) {
   const tests = {
     thing: (value) => Boolean(room.things?.[value]) || `there is no thing "${value}" in this room`,
     shoal: (value) => Boolean(room.shoals?.[value]) || `there is no shoal "${value}" in this room`,
+    take: (value) => Boolean(room.takes?.[value]) || `there is no take "${value}" in this room`,
+    part: (value) => Boolean(room.takes?.[beat.take]?.marks?.[value]) || `the take "${beat.take}" has no mark "${value}"`,
     place: (value) => isPlace(value) || `there is no spot or thing "${value}" in this room`,
     places: (value) => (Array.isArray(value) && value.every(isPlace)) || `${JSON.stringify(value)} is not a list of places`,
     point: (value) => (Array.isArray(value) && value.length === 3 && value.every((n) => typeof n === 'number')) || `${JSON.stringify(value)} should be 3 numbers`,
@@ -375,16 +429,15 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       errors.push(`the model file ${path} is not valid JSON: ${error.message}`);
     }
   }
-  // A picture of another size would be squashed to fit the thing. Only a longer
-  // step, or turning round, may need more room at the sides.
+  // A picture of another height would be squashed to fit the thing. Its width may
+  // differ, for a long step or an arm held out: the middle stays where it is.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
     for (const look of otherPictures({ ...thing, limb: undefined })) { // a bare arm is longer than the hand on it
       const size = imageSize(onDisk, look);
-      const moving = look.steps || thing.changes?.some(({ art }) => art === look.art);
-      const wider = usual && size && moving && size[1] === usual[1] && size[0] > usual[0];
-      if (usual && size && String(size) !== String(usual) && !wider) {
-        errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);
+      const fits = usual && size && (isFlat(thing) ? size[1] === usual[1] : String(size) === String(usual));
+      if (usual && size && !fits) {
+        errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; ${isFlat(thing) ? 'they must be as tall' : 'they must match'}`);
       }
     }
   }
@@ -411,7 +464,7 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
   }
 
   const boxes = Object.values(rooms).flatMap((room) =>
-    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art && !thing.sides && !thing.model).map(([thing]) => thing),
+    Object.entries(room.things ?? {}).filter(([, thing]) => !thing.art && !thing.sides && !thing.model && !thing.strip && !thing.rope).map(([thing]) => thing),
   );
   if (boxes.length) todo.push(`${boxes.length} things have no art yet: ${boxes.join(', ')}`);
   for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
@@ -425,17 +478,21 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
 }
 
 /** Width and height of one frame of a PNG, or null if this is not one. */
+/** People and pictures: they are drawn as wide as their picture asks for. */
+const isFlat = ({ shape = 'card' }) => shape === 'card';
+
 function imageSize(onDisk, { art, frames = 1 }) {
   if (!art?.endsWith('.png') || !existsSync(onDisk(art))) return null;
   const file = readFileSync(onDisk(art));
   return [file.readUInt32BE(16) / frames, file.readUInt32BE(20)];
 }
 
+/** With the first entry of every pool. playOtherEntries() tries the rest. */
 function playEveryRoute(scenario, rooms, art, errors) {
   for (const [id, answers] of routes(scenario)) {
     if (!scenario.scenes[id].result) continue;
     const movement = watchMovement((text) => errors.includes(text) || errors.push(text));
-    const game = new Game({ scenario, rooms, art, onMove: (move) => movement.starts(game, move) });
+    const game = new Game({ scenario, rooms, art, onMove: (move) => movement.starts(game, move), pick: () => 0 });
     let frame = 0;
     try {
       // Drawing every frame is slow; a couple a second still catches mistakes.
@@ -450,4 +507,29 @@ function playEveryRoute(scenario, rooms, art, errors) {
   }
 }
 
+/** Each entry after the first, on the shortest route through the first scene that needs its pool. */
+function playOtherEntries(scenario, rooms, art, errors) {
+  const { scenes, pools = {} } = scenario;
+  const paths = routes(scenario);
+  for (const [name, entries] of Object.entries(pools)) {
+    const scene = [...paths.keys()].find((id) => blanksIn(scenes[id]).some(({ pool }) => pool === name));
+    const [, onward] = [...routes({ scenes, start: scene })].find(([id]) => scenes[id]?.result) ?? [];
+    if (!onward) continue;
+    for (let entry = 1; entry < entries.length; entry++) {
+      const game = new Game({ scenario, rooms, art, pick: (pool) => (pool === name ? entry : 0) });
+      let asked = null;
+      try {
+        autoplay(game, [...paths.get(scene), ...onward], ({ player }) => player.phase === 'ending', ({ player }) => {
+          if (player.question && player.question !== asked) game.draw();
+          asked = player.question;
+        });
+        game.draw();
+      } catch (error) {
+        errors.push(`playing with entry ${entry + 1} of the pool "${name}": ${error.message}`);
+      }
+    }
+  }
+}
+
 const list = (object) => Object.keys(object).join(', ');
+const quoted = (letters) => letters.map((letter) => `"${letter}"`).join(', ');

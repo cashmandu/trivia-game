@@ -293,7 +293,7 @@ export class RoomLight {
 
   /** Ask the lamps for the light on a pixel, and note for its group what each edged one shows of itself there. */
   ask(renderer, index, group) {
-    const { owner, facing, normals, slopes, shine, view } = renderer;
+    const { owner, facing, normals, slopes, shine, view, soft } = renderer;
     const { places, light, sheen, spot, sum, glint, even, edged } = this;
     const i = index * 3;
     this.note(renderer, index);
@@ -302,6 +302,7 @@ export class RoomLight {
     if (round) {
       const length = Math.sqrt(slopes[i] ** 2 + slopes[i + 1] ** 2 + slopes[i + 2] ** 2) || 1;
       for (let k = 0; k < 3; k++) spot[3 + k] = slopes[i + k] / length;
+      upright = soft[owner[index]] === 1;
     } else {
       const flat = normals[facing[index]];
       for (let k = 0; k < 3; k++) spot[3 + k] = flat.normal[k];

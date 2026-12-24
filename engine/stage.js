@@ -373,6 +373,16 @@ function makeThing(name, def) {
     blink: def.blink ?? null, // the front again, with the eyes shut
     blinking: false,
     poseFrom: 'stand',
+    strip: def.strip ?? null, // every picture it needs for the takes it acts in
+    piece: null, // which of the pictures in its strip shows, in a take
+    flat: false, // whether a card keeps its yaw, instead of facing the viewer
+    twist: 0, // degrees turned round its own upright middle, before anything else
+    shapes: def.shapes ?? null, // other forms of its model, with the same parts
+    shaped: null, // how much of each there is in it, 0 to 1
+    line: null, // for a rope, the points it runs through, from its "at"
+    rope: def.rope ?? null, // for a rope, how thick it is, in metres
+    rim: def.rim ?? false, // for a solid thing that catches light on its edges, as people do
+    soft: def.soft ?? false, // for a solid thing that is part of a person, lit from every side as their pictures are
     poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
     ...(def.shape === 'arm' && newArm(def)),
   };

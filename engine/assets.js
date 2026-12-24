@@ -5,6 +5,7 @@ import { Surface, CLEAR, pack } from './surface.js';
 import { solidFrom } from './solids.js';
 import { beatType, beatsInside } from './beats.js';
 import { lookOf, otherPictures } from './looks.js';
+import { blanksIn, everyFilling } from './pools.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 
 const SOLID = 128; // image pixels fainter than this become clear
@@ -21,6 +22,7 @@ export function artPaths(scenario, rooms) {
   const items = Object.values(desk.items ?? {});
   const withArt = [
     ...things,
+    ...things.flatMap(({ strip }) => strip ?? []),
     ...Object.values(rooms).flatMap(surfacesOf),
     ...items,
     ...[...things, ...items].flatMap((one) => [...otherPictures(one), ...Object.values(one.sides ?? {}).map(lookOf)]),
@@ -30,7 +32,7 @@ export function artPaths(scenario, rooms) {
     ...Object.values(scenario.people).flatMap(({ faces }) => Object.values(faces ?? {}).map(lookOf)),
   ];
   const paths = [
-    ...withArt.map(({ art, frames, order, framesPerSecond, steps }) => ({ path: art, frames, order, framesPerSecond, steps })),
+    ...withArt.map(({ art, frames, order, framesPerSecond, steps, rows }) => ({ path: art, frames, order, framesPerSecond, steps, rows })),
     ...Object.values(scenario.people).map((person) => ({ path: person.portrait })),
   ].filter(({ path }) => path);
   return [...new Map(paths.map((entry) => [entry.path, entry])).values()];
@@ -45,15 +47,19 @@ export function allBeats(scenario) {
   ]);
 }
 
-/** Every voice and sound a scenario plays, with those of the things on its desk. */
+/** Every voice and sound a scenario plays, with those of its pools and of the things on its desk. */
 export function soundNames(scenario) {
-  const names = new Set();
+  const { pools = {} } = scenario;
+  const names = new Set(Object.values(pools).flat().map((entry) => entry?.voice).filter((voice) => typeof voice === 'string'));
+  const addVoice = (voice) => {
+    for (const name of everyFilling(voice, pools)) if (name && !blanksIn(name).length) names.add(name);
+  };
   for (const beat of allBeats(scenario)) {
-    if (beat.voice) names.add(beat.voice);
+    addVoice(beat.voice);
     if (beatType(beat) === 'sound') names.add(beat.sound);
   }
   for (const { question } of Object.values(scenario.scenes)) {
-    for (const option of question?.options ?? []) if (option.voice) names.add(option.voice);
+    for (const option of question?.options ?? []) addVoice(option.voice);
   }
   for (const { kind } of Object.values(scenario.desk?.items ?? {})) {
     for (const sound of itemKinds[kind]?.sounds ?? []) names.add(sound);
@@ -77,12 +83,13 @@ export function drawnArt({ size, draw }) {
   return { frame, piece: () => frame() };
 }
 
-/** An image, or a strip of equal frames side by side. With steps, it goes on as whoever it shows walks. */
-export function imageArt(whole, { frames = 1, order, framesPerSecond = 6, steps }) {
-  const width = whole.width / frames;
+/** An image, or a strip of equal frames side by side, in one or more rows. With steps, it goes on as whoever it shows walks. */
+export function imageArt(whole, { frames = 1, order, framesPerSecond = 6, steps, rows = 1 }) {
+  const columns = Math.ceil(frames / rows);
+  const [width, height] = [whole.width / columns, whole.height / rows];
   const cut = Array.from({ length: frames }, (_, i) => {
-    const surface = new Surface(width, whole.height);
-    surface.copy(whole, -i * width, 0);
+    const surface = new Surface(width, height);
+    surface.copy(whole, -(i % columns) * width, -Math.floor(i / columns) * height);
     return surface;
   });
   const turns = order ? order.map((n) => cut[n]) : cut; // a picture that shows more than once is kept once
@@ -97,7 +104,7 @@ export const modelPaths = (rooms) => [
   ...new Set(
     Object.values(rooms)
       .flatMap(({ things = {}, shoals = {} }) => [...Object.values(things), ...Object.values(shoals)])
-      .map(({ model }) => model)
+      .flatMap(({ model, shapes = [] }) => [model, ...shapes])
       .filter(Boolean),
   ),
 ];

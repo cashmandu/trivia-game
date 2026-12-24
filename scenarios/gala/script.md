@@ -12,38 +12,50 @@ The winning answers are B, D, then C, B, D, B, A, C. The questions at the door, 
 
 ## Outside the museum
 
-*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb. She climbs out, the door closes by itself, and she walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb. She climbs out, the door closes by itself, and she walks up the red carpet. The concierge stops her at the door. He holds a clipboard still in one hand, and we only see the back of it.*
 
-**Concierge:** Qanoq ateqarpit?
+**Concierge** (in a language picked at random each time): Good evening madam, what is your name?
 
 **Carter:** Uhhh… *(for a very long time, looking at him, the list, her shoes and the sky)*
 
 ## Question 0: the guest list
 
-### What does “Qanoq ateqarpit?” mean?
+### What does “…” mean?
 
-No timer. The room freezes. The phrase is Greenlandic. The clue is the list in his hand.
+No timer. The room freezes. The phrase is what he just said, in the language that was picked:
 
-After every wrong answer the concierge takes what Carter says for her name, looks it up, pulls out a Desert Eagle and shoots her in the face. He looks back at his list. Concierge: "Next, please."
+- Greenlandic: Unnukkut. Qanoq ateqarpit?
+- Basque: Gabon, andrea. Nola duzu izena?
+- Welsh: Noswaith dda, fadam. Beth yw’ch enw chi?
+- Estonian: Tere õhtust, proua. Mis teie nimi on?
+- Icelandic: Gott kvöld, frú. Hvað heitir þú?
+- Albanian: Mirëmbrëma, zonjë. Si quheni?
+- Hungarian: Jó estét kívánok, asszonyom. Hogy hívják?
+- Maltese: Bonswa, sinjura. X’jismek?
+- Irish: Tráthnóna maith duit, a bhean uasal. Cad is ainm duit?
+- Swahili: Habari za jioni, mama. Jina lako ni nani?
 
-- **A. Are you armed?** Director: "He asked if you’re armed."
-  - Carter: "Always."
-  - Concierge: "Hmm… no way that’s a real name."
-- **B. What’s your name?** (correct). Director: "He asked what your name was."
-- **C. Shall we dance?** Director: "He asked you to dance."
-  - Carter: "Only if I lead."
-  - Concierge: "Miss Only-If-I-Lead. You are not on the list."
-- **D. Do you like dogs?** Director: "He asked if you like dogs."
-  - Carter: "Just the big ones."
-  - Concierge: "Miss Big-Ones. Also not on the list."
+The clue is the list in his hand, although it only shows its back.
 
-**Punchline:** It is Greenlandic for “What’s your name?” In our defense, he was only holding a list of them.
+- **A. Welcome in, madam.** Director: "He said welcome in."
+  - *She walks past him.*
+- **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
+- **C. How are you tonight, madam?** Director: "He asked how you are tonight."
+  - Carter (bubbly): "I’m great!"
+  - *She walks past him.*
+- **D. Watch your step, madam.** Director: "He told you to watch your step."
+  - *She steps very carefully over nothing, right past him and into the hall.*
+  - Carter: "Okay… thank you."
+
+*After every wrong answer the concierge raises his free hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip, pulls out a Desert Eagle, and shoots her with the hand that does not hold the clipboard. A bright muzzle flash, a heavy kick, an empty case in the air, and she goes down backwards. He puts it away.* Concierge: "Next, please."
+
+**Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, he was only holding a list of them.
 
 ## Arrival
 
 **Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-*The concierge glances at his list, steps aside and motions her in.*
+*The concierge glances at his list, steps aside with it and motions her in.*
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
 

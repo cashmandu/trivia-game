@@ -44,33 +44,36 @@ class Pool {
     this.paint = channels(color(paint));
     this.before = surface.pixels.slice(); // what the surface reflects
     this.bright = [0, 0, 0]; // the light on the pixel being worked on
-    this.light = this.lightOn(stage.room.ambient, lamps);
+    this.light = new Float32Array((PATCHES + 1) ** 2 * 3); // how lit the surface is at a grid of places, each three numbers
+    this.lit = new Uint8Array((PATCHES + 1) ** 2); // 1 where that is known
+    this.ambient = stage.room.ambient;
+    const [x1, z1, x2, z2] = area;
+    this.lamps = lamps.filter(({ x, z, reach }) => x > x1 - reach && x < x2 + reach && z > z1 - reach && z < z2 + reach);
     this.spills = (stage.spills ?? []).map((spill) => ({ ...spill, paint: channels(color(spill.color)) }));
     this.stirred = stirredBy(stage, height);
   }
 
-  /** How lit the surface is at a grid of places, each three numbers. */
-  lightOn(ambient, lamps) {
+  /** Work out the light at one place of the grid, once something near it shows. */
+  lightUp(place) {
+    if (this.lit[place]) return;
+    this.lit[place] = 1;
     const [x1, z1, x2, z2] = this.area;
-    const near = lamps.filter(({ x, z, reach }) => x > x1 - reach && x < x2 + reach && z > z1 - reach && z < z2 + reach);
-    const light = new Float32Array((PATCHES + 1) ** 2 * 3);
-    for (let i = 0; i <= PATCHES; i++) {
-      for (let j = 0; j <= PATCHES; j++) {
-        const at = [x1 + ((x2 - x1) * i) / PATCHES, this.height, z1 + ((z2 - z1) * j) / PATCHES];
-        light.set(lightAt(at, ambient, near, [0, 1, 0]), (i * (PATCHES + 1) + j) * 3);
-      }
-    }
-    return light;
+    const [i, j] = [Math.floor(place / (PATCHES + 1)), place % (PATCHES + 1)];
+    const at = [x1 + ((x2 - x1) * i) / PATCHES, this.height, z1 + ((z2 - z1) * j) / PATCHES];
+    this.light.set(lightAt(at, this.ambient, this.lamps, [0, 1, 0]), place * 3);
   }
 
   /** Put the light at one place in this.bright: red, green and blue. */
   litAt(x, z) {
-    const { area, light, bright } = this;
+    const { area, light, lit, bright } = this;
     const across = Math.min(PATCHES - 0.001, Math.max(0, ((x - area[0]) / (area[2] - area[0])) * PATCHES));
     const along = Math.min(PATCHES - 0.001, Math.max(0, ((z - area[1]) / (area[3] - area[1])) * PATCHES));
     const s = across - Math.floor(across);
     const t = along - Math.floor(along);
-    const first = (Math.floor(across) * (PATCHES + 1) + Math.floor(along)) * 3;
+    const place = Math.floor(across) * (PATCHES + 1) + Math.floor(along);
+    const beside = place + PATCHES + 1;
+    if (!lit[place] || !lit[place + 1] || !lit[beside] || !lit[beside + 1]) for (const corner of [place, place + 1, beside, beside + 1]) this.lightUp(corner);
+    const first = place * 3;
     const next = first + (PATCHES + 1) * 3;
     for (let k = 0; k < 3; k++) {
       bright[k] = (light[first + k] * (1 - s) + light[next + k] * s) * (1 - t) + (light[first + 3 + k] * (1 - s) + light[next + 3 + k] * s) * t;

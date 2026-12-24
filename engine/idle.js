@@ -15,6 +15,7 @@ const SEAT = 0.7; // the same on a chair: its back is part of their picture, so 
 const CHEST = 0.64; // what is above this rises with a breath
 const NECK = 0.86; // and what is above this doesn't: a head keeps still
 const GLANCE = 35; // degrees someone turns to look at the person beside them
+const PATIENT = 3; // how many times longer someone on a chair looks the same way; in a full room there is always a head turning
 const CALM = 0.4; // seconds for someone's breathing to settle once they do something
 const AT_ONCE = 1; // gestures in one room
 const BETWEEN = [10, 24]; // seconds from one gesture to the next, shortest and longest
@@ -167,8 +168,9 @@ function lookAbout(stage, people) {
       continue;
     }
     const seed = seedOf(thing.name);
-    const aside = thing.views && !looks ? resting(seed, 6, time, 14 + scatter(seed, 8) * 20, 0.01) : 0;
-    if (!looks) thing.glance = Math.abs(aside) > 0.7 ? Math.sign(aside) * GLANCE : 0;
+    const seated = thing.idle === 'seated';
+    const aside = thing.views && !looks ? resting(seed, 6, time, (14 + scatter(seed, 8) * 20) * (seated ? PATIENT : 1), 0.01) : 0;
+    if (!looks) thing.glance = Math.abs(aside) > (seated ? 0.85 : 0.7) ? Math.sign(aside) * GLANCE : 0;
     if (thing.gestures.length && time >= thing.restUntil) willing.push(thing);
   }
   joinIn(stage, people, willing);

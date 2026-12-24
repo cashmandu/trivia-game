@@ -19,6 +19,20 @@
     "curator": { "name": "The Curator", "color": "#ff5353" },
     "valet": { "name": "Valet", "color": "#ff9a4a" }
   },
+  "pools": {
+    "greeting": [
+      { "language": "Greenlandic", "text": "Unnukkut. Qanoq ateqarpit?" },
+      { "language": "Basque", "text": "Gabon, andrea. Nola duzu izena?" },
+      { "language": "Welsh", "text": "Noswaith dda, fadam. Beth yw’ch enw chi?" },
+      { "language": "Estonian", "text": "Tere õhtust, proua. Mis teie nimi on?" },
+      { "language": "Icelandic", "text": "Gott kvöld, frú. Hvað heitir þú?" },
+      { "language": "Albanian", "text": "Mirëmbrëma, zonjë. Si quheni?" },
+      { "language": "Hungarian", "text": "Jó estét kívánok, asszonyom. Hogy hívják?" },
+      { "language": "Maltese", "text": "Bonswa, sinjura. X’jismek?" },
+      { "language": "Irish", "text": "Tráthnóna maith duit, a bhean uasal. Cad is ainm duit?" },
+      { "language": "Swahili", "text": "Habari za jioni, mama. Jina lako ni nani?" }
+    ]
+  },
   "desk": {
     "art": "art/desk.png",
     "colors": {
@@ -132,7 +146,7 @@
       "beats": [
         { "together": [
           { "inOrder": [
-            { "speaker": "concierge", "line": "Qanoq ateqarpit?" },
+            { "speaker": "concierge", "line": "{greeting.text}", "voice": "{greeting.voice}" },
             { "pause": 0.5 },
             { "move": "face", "face": "worried" },
             { "speaker": "carter", "line": "Uhhh…" },
@@ -142,7 +156,7 @@
           ] },
           { "inOrder": [
             { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 },
-            { "pause": 1.9 },
+            { "pause": 3 },
             { "move": "look", "at": "guest list", "seconds": 0.5 },
             { "pause": 0.5 },
             { "move": "look", "at": [0.9, 0.3, -2.2] },
@@ -154,89 +168,128 @@
         ] }
       ],
       "question": {
-        "prompt": "What does “Qanoq ateqarpit?” mean?",
+        "prompt": "What does “{greeting.text}” mean?",
         "correct": "B",
         "options": [
-          { "id": "A", "label": "Are you armed?", "reply": "He asked if you’re armed.", "next": "armed" },
-          { "id": "B", "label": "What’s your name?", "reply": "He asked what your name was.", "next": "on the list" },
-          { "id": "C", "label": "Shall we dance?", "reply": "He asked you to dance.", "next": "the dance" },
-          { "id": "D", "label": "Do you like dogs?", "reply": "He asked if you like dogs.", "next": "the dogs" }
+          { "id": "A", "label": "Welcome in, madam.", "reply": "He said welcome in.", "next": "welcome in" },
+          { "id": "B", "label": "Good evening madam, what is your name?", "reply": "He asked what your name was.", "next": "on the list" },
+          { "id": "C", "label": "How are you tonight, madam?", "reply": "He asked how you are tonight.", "next": "feeling great" },
+          { "id": "D", "label": "Watch your step, madam.", "reply": "He told you to watch your step.", "next": "watching her step" }
         ]
       },
-      "explanation": "It is Greenlandic for “What’s your name?” In our defense, he was only holding a list of them."
+      "explanation": "It is {greeting.language} for “Good evening madam, what is your name?” In our defense, he was only holding a list of them."
     },
-    "armed": {
+    "welcome in": {
       "beats": [
-        { "speaker": "carter", "line": "Always." },
-        { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
-          { "move": "look", "at": "guest list", "seconds": 0.5 }
-        ] },
-        { "pause": 1.1 },
-        { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
-          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
-        ] },
-        { "speaker": "concierge", "line": "Hmm… no way that’s a real name." }
+        { "move": "face", "face": "calm" },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "past the concierge", "look": [0.9, 1.5, 4] }] }
       ],
-      "next": "the pistol"
+      "next": "a private event"
     },
-    "the dance": {
+    "feeling great": {
       "beats": [
-        { "speaker": "carter", "line": "Only if I lead." },
-        { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
-          { "move": "look", "at": "guest list", "seconds": 0.5 }
-        ] },
-        { "pause": 1.1 },
-        { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
-          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
-        ] },
-        { "speaker": "concierge", "line": "Miss Only-If-I-Lead. You are not on the list." }
+        { "move": "face", "face": "calm" },
+        { "speaker": "carter", "line": "I’m great!" },
+        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "past the concierge", "look": [0.9, 1.5, 4] }] }
       ],
-      "next": "the pistol"
+      "next": "a private event"
     },
-    "the dogs": {
+    "a private event": {
       "beats": [
-        { "speaker": "carter", "line": "Just the big ones." },
         { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
-          { "move": "look", "at": "guest list", "seconds": 0.5 }
+          { "move": "pose", "thing": "concierge", "pose": "palm" },
+          { "speaker": "concierge", "line": "Whoa, whoa. This is a private event." },
+          { "inOrder": [{ "pause": 0.2 }, { "move": "look", "at": [0, 1.45, -1.1] }] }
         ] },
-        { "pause": 1.1 },
-        { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
-          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
-        ] },
-        { "speaker": "concierge", "line": "Miss Big-Ones. Also not on the list." }
-      ],
-      "next": "the pistol"
-    },
-    "the pistol": {
-      "beats": [
-        { "pause": 0.3 },
-        { "move": "appear", "thing": "pistol" },
+        { "pause": 0.5 },
+        { "move": "act", "take": "the shot", "part": "draw" },
         { "move": "face", "face": "shocked" },
-        { "move": "slide", "thing": "pistol", "to": [0.2, 1.1, -2.05], "seconds": 0.6 },
-        { "pause": 1 },
+        { "pause": 0.25 },
         { "together": [
           { "move": "reach", "thing": "left arm", "inFront": [-0.27, -0.09, 0.46], "pose": "spread" },
           { "move": "reach", "thing": "right arm", "inFront": [0.27, -0.09, 0.46], "pose": "spread" }
         ] },
         { "pause": 0.5 },
         { "together": [
-          { "move": "flash", "at": [0.25, 1.5, -2.2], "color": "#fff1cc", "reach": 12, "seconds": 0.25 },
-          { "move": "burst", "at": [0.22, 1.5, -2.1], "color": "#ffc532", "size": 0.025, "count": 40, "speed": 2, "seconds": 0.2 },
-          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
-          { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.7, "seconds": 0.25 },
-          { "move": "reach", "thing": "left arm", "away": true, "hurry": true },
-          { "move": "reach", "thing": "right arm", "away": true, "hurry": true },
-          { "move": "tumble", "to": [0.85, -4.6], "turns": 0, "facing": 8, "seconds": 0.6 }
+          { "move": "act", "take": "the shot", "part": "shoot" },
+          { "move": "flash", "at": [-0.4, 1.45, -1.25], "color": "#ffe2a8", "reach": 12, "seconds": 0.25 },
+          { "inOrder": [
+            { "pause": 0.16 },
+            { "together": [
+              { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.7, "seconds": 0.25 },
+              { "move": "reach", "thing": "left arm", "away": true, "hurry": true },
+              { "move": "reach", "thing": "right arm", "away": true, "hurry": true }
+            ] }
+          ] },
+          { "inOrder": [
+            { "pause": 0.34 },
+            { "move": "tumble", "to": [1.05, -4.3], "turns": 0, "facing": 8, "seconds": 0.6 },
+            { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 }
+          ] }
         ] },
         { "pause": 0.4 },
-        { "move": "slide", "thing": "pistol", "to": [-0.35, 0.85, -1.2], "seconds": 0.5 },
-        { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.4 },
+        { "move": "pose", "thing": "concierge", "pose": "stand" },
+        { "move": "act", "take": "the shot", "part": "put it away" },
+        { "speaker": "concierge", "line": "Next, please." },
+        { "move": "cover", "with": "dark", "seconds": 0.6 }
+      ],
+      "result": "failure",
+      "explainFrom": "the guest list"
+    },
+    "watching her step": {
+      "beats": [
+        { "move": "face", "face": "worried" },
+        { "move": "look", "at": [0.85, 0, -1.35] },
+        { "pause": 0.5 },
+        { "move": "walk", "to": [0.85, -2.5], "look": [0.95, 0, -0.5], "seconds": 1.7 },
+        { "pause": 0.3 },
+        { "move": "walk", "to": [1, -1.5], "look": [1, 0, 0.6], "seconds": 2 },
+        { "pause": 0.3 },
+        { "move": "face", "face": "calm" },
+        { "together": [
+          { "speaker": "carter", "line": "Okay… thank you." },
+          { "sound": "shared/sounds/heels-2-steps.mp3" },
+          { "move": "walk", "to": "inside the door", "look": [0.9, 1.5, 6] }
+        ] }
+      ],
+      "next": "a private event inside"
+    },
+    "a private event inside": {
+      "beats": [
+        { "together": [
+          { "move": "pose", "thing": "concierge", "pose": "palm" },
+          { "speaker": "concierge", "line": "Whoa, whoa. This is a private event." },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "look", "at": [0, 1.45, -1.1] }] }
+        ] },
+        { "pause": 0.5 },
+        { "move": "act", "take": "the shot inside", "part": "draw" },
+        { "move": "face", "face": "shocked" },
+        { "pause": 0.25 },
+        { "together": [
+          { "move": "reach", "thing": "left arm", "inFront": [-0.27, -0.09, 0.46], "pose": "spread" },
+          { "move": "reach", "thing": "right arm", "inFront": [0.27, -0.09, 0.46], "pose": "spread" }
+        ] },
+        { "pause": 0.5 },
+        { "together": [
+          { "move": "act", "take": "the shot inside", "part": "shoot" },
+          { "move": "flash", "at": [0.35, 1.45, -0.95], "color": "#ffe2a8", "reach": 12, "seconds": 0.25 },
+          { "inOrder": [
+            { "pause": 0.16 },
+            { "together": [
+              { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.7, "seconds": 0.25 },
+              { "move": "reach", "thing": "left arm", "away": true, "hurry": true },
+              { "move": "reach", "thing": "right arm", "away": true, "hurry": true }
+            ] }
+          ] },
+          { "inOrder": [
+            { "pause": 0.34 },
+            { "move": "tumble", "to": [1.15, 2.6], "turns": 0, "facing": 8, "seconds": 0.6 },
+            { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 }
+          ] }
+        ] },
+        { "pause": 0.4 },
+        { "move": "pose", "thing": "concierge", "pose": "stand" },
+        { "move": "act", "take": "the shot inside", "part": "put it away" },
         { "speaker": "concierge", "line": "Next, please." },
         { "move": "cover", "with": "dark", "seconds": 0.6 }
       ],
@@ -248,19 +301,16 @@
         { "move": "face", "face": "calm" },
         { "speaker": "carter", "line": "Agent C-... I mean, I’m Cornucopia Vanderschnoot." },
         { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
-          { "move": "look", "at": "guest list", "seconds": 0.5 }
+          { "move": "act", "take": "stepping aside", "part": "reading" },
+          { "inOrder": [{ "move": "look", "at": "guest list", "seconds": 0.5 }, { "pause": 0.7 }, { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.5 }] }
         ] },
-        { "pause": 1.3 },
+        { "pause": 0.3 },
         { "together": [
-          { "move": "slide", "thing": "guest list", "to": [0.2, 0.98, -1.18], "seconds": 0.4 },
-          { "move": "look", "at": [0, 1.5, -1.1], "seconds": 0.4 }
+          { "move": "act", "take": "stepping aside", "part": "walking" },
+          { "move": "pose", "thing": "concierge", "pose": "reach" },
+          { "inOrder": [{ "pause": 0.3 }, { "move": "look", "at": [1.1, 1.45, -0.9] }] }
         ] },
-        { "pause": 0.5 },
-        { "move": "carry", "thing": "guest list", "by": "concierge" },
-        { "move": "slide", "thing": "concierge", "to": [1.7, -0.75] },
-        { "move": "pose", "thing": "concierge", "pose": "reach" },
-        { "pause": 0.6 }
+        { "pause": 0.9 }
       ],
       "next": "arrival"
     },
@@ -298,6 +348,8 @@
         { "move": "pose", "thing": "admirer", "pose": "raise" },
         { "pause": 0.5 },
         { "speaker": "admirer", "line": "Interesting." },
+        { "move": "pose", "thing": "admirer", "pose": "point", "note": "he straightens his cuff" },
+        { "pause": 1 },
         { "move": "pose", "thing": "admirer", "pose": "stand" },
         { "speaker": "admirer", "line": "Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!" },
         { "move": "look", "at": [-0.5, 1.2, 5.5] },
@@ -402,13 +454,17 @@
     },
     "the couple": {
       "beats": [
+        { "move": "pose", "thing": "baroness", "pose": "point", "note": "a hand to her hair" },
         { "speaker": "baron", "line": "Thirty for the Pollock. We’ve hung it all four ways. It’s no help." },
+        { "move": "pose", "thing": "baroness", "pose": "stand" },
         { "pause": 0.3 },
         { "speaker": "baroness", "line": "And half a million for the frames." },
         { "pause": 0.3 },
         { "speaker": "baroness", "line": "You, dear. Add that up." },
         { "move": "look", "at": [-13.1, 1.2, 16.6] },
-        { "speaker": "carter", "line": "(whispers) Director. It’s math." }
+        { "move": "pose", "thing": "baron", "pose": "reach", "note": "he looks at his watch" },
+        { "speaker": "carter", "line": "(whispers) Director. It’s math." },
+        { "move": "pose", "thing": "baron", "pose": "stand" }
       ],
       "question": {
         "prompt": "How much did they spend in total?",
@@ -954,6 +1010,7 @@
     },
     "hired": {
       "beats": [
+        { "move": "pose", "thing": "dealer", "pose": "surrender", "note": "he tugs at his glove" },
         { "speaker": "carter", "line": "Poplar, obviously. And yours is, like, way too close to the lamp." },
         { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "together": [
@@ -1567,7 +1624,6 @@
       "room": "museum",
       "beats": [
         { "move": "hide", "thing": "velvet rope 3" },
-        { "move": "hide", "thing": "guest list" },
         { "move": "slide", "thing": "concierge", "to": [1.7, -0.75], "seconds": 0 },
         { "move": "appear", "thing": "curator in the car" },
         { "together": [
