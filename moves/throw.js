@@ -1,6 +1,8 @@
 import { betweenPoints } from './ease.js';
 import { landing } from './fall.js';
 
+const HEAVY = 0.6; // metres tall; nobody jumps at a dropped glove
+
 export default {
   name: 'throw',
   about: 'A thing hurtles in an arc. Aim it at "camera" to hit the lens.',
@@ -22,6 +24,7 @@ export default {
       thing.at = betweenPoints(from, to, t);
       thing.at[1] += Math.sin(Math.PI * t) * arc;
       thing.roll = roll + turns * 360 * t;
+      if (t >= 1 && thing.size[1] >= HEAVY) stage.startle(thing.at, Math.min(1, thing.size[1]));
     };
   },
 };

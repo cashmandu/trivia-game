@@ -149,6 +149,13 @@ function checkBasics(scenario, rooms, errors) {
         const right = Array.isArray(steps) && steps.length && steps.every(([path, seconds]) => typeof path === 'string' && seconds > 0);
         if (!right) errors.push(`${where} has a gesture that needs "steps", each an art file and its seconds`);
       }
+      for (const { from, to, art, frames = 4 } of thing.changes ?? []) {
+        if (![from, to, art].every((path) => typeof path === 'string') || !(frames > 0)) errors.push(`${where} has one of "changes" that needs "from", "to" and "art", each an art file`);
+        const known = [thing, ...otherPictures({ ...thing, changes: [] })].map((look) => look?.art);
+        for (const path of [from, to]) if (!known.includes(path)) errors.push(`${where} has one of "changes" with ${path}, which it never shows`);
+      }
+      if (thing.stride !== undefined && !(thing.stride > 0)) errors.push(`${where} needs "stride" in metres`);
+      if (thing.eyes && !thing.eyes.every((eye) => eye?.length === 3)) errors.push(`${where} needs "eyes" to be a list of [x, y, how many pixels]`);
       if (![undefined, true, false, 'seated'].includes(thing.idle)) errors.push(`${where} needs "idle" to be true or "seated"`);
       if (thing.gestures && !thing.idle) errors.push(`${where} has "gestures", so it needs "idle": true`);
       if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
@@ -360,12 +367,14 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       errors.push(`the model file ${path} is not valid JSON: ${error.message}`);
     }
   }
-  // A picture of another size would be squashed to fit the thing.
+  // A picture of another size would be squashed to fit the thing. Only a longer
+  // step may need more room at the sides.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
     for (const look of otherPictures({ ...thing, limb: undefined })) { // a bare arm is longer than the hand on it
       const size = imageSize(onDisk, look);
-      if (usual && size && String(size) !== String(usual)) {
+      const longStep = usual && size && look.steps && size[1] === usual[1] && size[0] > usual[0];
+      if (usual && size && String(size) !== String(usual) && !longStep) {
         errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);
       }
     }

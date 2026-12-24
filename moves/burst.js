@@ -13,6 +13,7 @@ export default {
   },
   start(stage, { at, seconds, ...pieces }) {
     stage.burst({ at: stage.place(at), ...pieces });
+    stage.startle(stage.place(at), 0.7);
     return () => {};
   },
 };
