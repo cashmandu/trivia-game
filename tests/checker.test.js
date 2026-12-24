@@ -23,6 +23,10 @@ const mistakes = {
     ({ scenes }) => (scenes.gate.question.options[0].next = 'dragon'),
     /leads to "dragon", which does not exist/,
   ],
+  'a sign with a letter the ornate font lacks': [
+    (_, rooms) => (Object.values(rooms)[0].signs = [{ text: 'EXIT ©', font: 'ornate' }]),
+    /no "©" in the sign "EXIT ©"/,
+  ],
   'a scene nothing leads to': [({ scenes }) => (scenes.lost = { beats: [], result: 'success' }), /"lost": nothing leads here/],
   'a correct answer that is not an option': [({ scenes }) => (scenes.gate.question.correct = 'Z'), /"correct" is "Z"/],
   'two options sharing one disaster': [

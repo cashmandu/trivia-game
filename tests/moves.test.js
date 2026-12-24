@@ -4,6 +4,7 @@ import { FEED } from '../engine/config.js';
 import { Renderer, place } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
+import { middleOf } from '../moves/launch.js';
 
 const room = {
   ambient: '#404040',
@@ -213,6 +214,21 @@ test('a tumble ends lying on the ground of the place, looking up', () => {
   assert.equal(stage.camera.pitch, 30);
 });
 
+test('someone who keels over slides aside first, then lies on their side looking where they are told', () => {
+  const stage = stageWith();
+  const { camera } = stage;
+  const [x, , z] = camera.at;
+  const step = start(stage, { move: 'keel', to: [2, 1], look: [2, 0.24, 5], slip: 0.4 });
+  step(0.42);
+  near(camera.at, [x + 0.4 * Math.cos((camera.yaw * Math.PI) / 180), camera.at[1], z - 0.4 * Math.sin((camera.yaw * Math.PI) / 180)]);
+  assert.equal(camera.lean, 0);
+  step(1);
+  near(camera.eye, [2, camera.eye[1], 1]);
+  assert.ok(camera.eye[1] < 0.4);
+  assert.equal(camera.lean, 90);
+  near([camera.yaw % 360, camera.pitch], [0, 0]);
+});
+
 test('a shower drops exactly the count asked for', () => {
   const stage = stageWith();
   const step = start(stage, { move: 'shower', count: 50 });
@@ -286,4 +302,44 @@ test('something shattered leaves pieces that bounce, land on what is there and l
     assert.ok(at[1] > (overCar ? 1.5 : 0), `${at} is inside something`);
   }
   assert.ok(pieces.some(({ at }) => at[1] > 1.5));
+});
+
+test('something tilting turns about its own middle, which stays put or drifts to a place', () => {
+  const stage = stageWith();
+  const vase = stage.thing('vase');
+  const middle = () => place(vase, [0, 0.5, 0], stage.camera);
+  const before = middle();
+  const tilt = start(stage, { move: 'tilt', thing: 'vase', degrees: 90 });
+  for (const t of [0.3, 0.7, 1]) {
+    tilt(t);
+    near(middle(), before);
+  }
+  assert.equal(vase.tip, 90);
+  start(stage, { move: 'tilt', thing: 'vase', degrees: 0, to: [1, 2, 3] })(1);
+  near(middle(), [1, 2, 3]);
+});
+
+test('something that ricochets drops as gravity has it, strikes with its edge and arrives flat, spinning all the way', () => {
+  const stage = new Stage({ yard: { things: { saw: { shape: 'box', size: [2, 2, 0.1], at: [0, 1, 0], facing: 'south' } } } });
+  stage.enter('yard');
+  const saw = stage.thing('saw');
+  const seconds = 1;
+  const fly = start(stage, { move: 'ricochet', thing: 'saw', over: [0, 0, -1], to: [0, 1, -6], lean: 30, seconds });
+  const bounce = Math.sqrt((2 * (2 - Math.cos(Math.PI / 6))) / 9.8);
+  const lowest = () => middleOf(saw)[1] - Math.abs(Math.cos((saw.tip * Math.PI) / 180));
+  fly(bounce / 2);
+  assert.ok(Math.abs(middleOf(saw)[1] - (2 - (9.8 * (bounce / 2) ** 2) / 2)) < 1e-9);
+  fly(bounce);
+  assert.ok(Math.abs(lowest()) < 1e-6, 'its edge is on the floor');
+  assert.ok(Math.abs(middleOf(saw)[2] + 1) < 1e-6);
+  let before = saw.roll;
+  for (let t = bounce + 0.01; t <= 1; t += 0.01) {
+    fly(t);
+    assert.ok(lowest() > -1e-6, `above the floor at ${t}`);
+    assert.ok(saw.roll > before);
+    before = saw.roll;
+  }
+  fly(1);
+  assert.ok(Math.abs(saw.tip - 90) < 1e-6, 'flat');
+  middleOf(saw).forEach((value, i) => assert.ok(Math.abs(value - [0, 1, -6][i]) < 1e-6));
 });

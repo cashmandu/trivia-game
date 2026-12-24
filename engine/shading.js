@@ -5,7 +5,7 @@ import { CLEAR } from './surface.js';
 import { toRadians } from './camera.js';
 import { reaching } from './lighting.js';
 
-const HIGHEST = 3; // metres above the floor at which a shadow has shrunk to nothing
+export const HIGHEST = 3; // metres above the floor at which a shadow has shrunk to nothing
 const BOX_MARGIN = 0.35; // metres over which a shadow fades out around a box
 const SOFT = 1.5; // how far a shadow fades out past the feet, compared with their width
 const DARKEST = 0.6; // how much light a shadow takes away in the middle
@@ -26,6 +26,8 @@ function lampsOn(thing, lamps) {
     .filter(({ amount }) => amount > 0);
 }
 
+const PAINTED = 0.06; // metres; a model lower than this lies in the floor, like a circle painted on it
+
 /**
  * The shadow a thing drops on whatever floor is under it, or null. It shrinks
  * as the thing rises. Panels are part of the walls, so they have none. foot is
@@ -33,6 +35,7 @@ function lampsOn(thing, lamps) {
  */
 export function shadowOf(thing, picture, lamps, foot) {
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
+  if (thing.shape === 'model' && thing.size[1] < PAINTED) return null;
   // All the lamps push it together, so it never jumps as someone walks.
   const slide = [0, 0];
   let total = 0;

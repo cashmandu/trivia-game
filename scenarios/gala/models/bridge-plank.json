@@ -1,0 +1,6 @@
+{
+  "about": "One plank of a footbridge.",
+  "parts": [
+    {"block": [0.2, 0.05, 1.3], "color": "#7a5a3c", "speckle": ["#7a5a3c", "#866544", "#7a5a3c", "#6c4e33"], "grain": [0.03, 0.05, 0.22]}
+  ]
+}

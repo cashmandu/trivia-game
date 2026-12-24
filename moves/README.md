@@ -11,7 +11,7 @@ The rules for all movement, in every scenario. The moves in this folder follow t
 5. **People look where they walk.** They never look more than 45 degrees to the side while walking. The rest of a big turn happens standing still, before setting off or after stopping.
 6. **Corners are round.** Put the places on the way in `via` and use one `walk` or `slide`. Two in a row stop in between.
 7. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
-8. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `launch`, `charge`, `topple`, `shut` and `tumble` for these, never a quick `slide` or `look`.
+8. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `launch`, `ricochet`, `charge`, `topple`, `shut`, `tumble` and `keel` for these, never a quick `slide` or `look`.
 9. **The camera has no head bob, shake or zoom.**
 
 ## The numbers

@@ -5,8 +5,9 @@ import { turnBetween } from '../engine/camera.js';
 import { FRAMES_PER_SECOND } from '../engine/config.js';
 import { FASTEST_TURN, SHARPEST_CHANGE } from '../moves/pace.js';
 
-const TURNS_VIEW = ['walk', 'look', 'tumble'];
-const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'launch', 'throw'];
+const KNOCKED = ['tumble', 'keel']; // these may be as sudden as they like
+const TURNS_VIEW = ['walk', 'look', ...KNOCKED];
+const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'launch', 'ricochet', 'throw', 'tilt'];
 const LEEWAY = 0.1; // seconds quicker than usual that nobody notices
 
 /** Things only a person or an animal has; crates and curtains may glide at any speed. */
@@ -49,7 +50,7 @@ export function watchMovement(problem) {
     if (passed > 0) now.speed = Math.hypot(turnBetween(0, yaw - before.yaw, 1), pitch - before.pitch) / passed;
     // One frame longer than the move, to see it stop.
     const inMove = turning?.scene === player.sceneId && stage.time <= turning.until + 2 / FRAMES_PER_SECOND;
-    if (passed > 0 && inMove && !turning.told && turning.beat.move !== 'tumble') {
+    if (passed > 0 && inMove && !turning.told && !KNOCKED.includes(turning.beat.move)) {
       const { hurry } = turning.beat;
       const tooFast = now.speed > FASTEST_TURN * (hurry ? 2 : 1);
       const jerks = Math.abs(now.speed - before.speed) > SHARPEST_CHANGE * (hurry ? 4 : 1);

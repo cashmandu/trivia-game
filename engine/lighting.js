@@ -126,15 +126,20 @@ export function gleam(lamp, x, y, z, nx, ny, nz, eye) {
 }
 
 /** The lamps that can reach into a box, from corner low to corner high, each with the walls that may block it. */
-export function lampsReaching(lamps, low, high) {
+export const lampsReaching = (lamps, low, high) => stillReaching(lamps.map((lamp) => ({ lamp, walls: lamp.walls })), low, high);
+
+/** The same for a smaller box inside one that has been looked at: only what was found there can matter. */
+export function stillReaching(candidates, low, high) {
   const found = [];
-  for (const lamp of lamps) {
-    const gaps = [lamp.x, lamp.y, lamp.z].map((value, i) => Math.max(low[i] - value, 0, value - high[i]));
-    if (Math.hypot(...gaps) >= lamp.reach) continue;
+  for (const { lamp, walls: before } of candidates) {
+    const east = Math.max(low[0] - lamp.x, 0, lamp.x - high[0]);
+    const up = Math.max(low[1] - lamp.y, 0, lamp.y - high[1]);
+    const north = Math.max(low[2] - lamp.z, 0, lamp.z - high[2]);
+    if (east * east + up * up + north * north >= lamp.reach * lamp.reach) continue;
     if (lamp.toward && lamp.bounce === 0 && !inBeam(lamp, low, high)) continue;
     const walls = [];
     let reaches = true;
-    for (const wall of lamp.walls) {
+    for (const wall of before) {
       const shade = shades(wall, lamp, low, high);
       if (shade === 'all') reaches = false;
       if (shade === 'some') walls.push(wall);
