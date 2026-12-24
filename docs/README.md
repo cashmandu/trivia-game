@@ -8,6 +8,8 @@ A dark comedy trivia game in the browser, in pixel art. **You sit at a desk, wea
 
 In the first mission you are the Director of the CIA. Agent Carter is at a museum gala in Barcelona and has to bring home "Lot 13", and nobody will tell her what that is.
 
+**That mission exists twice for now:** as Lot 13 (`scenarios/lot-13`), which we are working on, and as the original (`scenarios/gala`). **Every change names its version. If nobody names one, it is Lot 13.** [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
+
 **The whole game:** each mission is in another time. Lot 13 turns out to be a time machine, Carter gets lost in history, and every mission brings her closer to home. What it is all really about comes out at the end: [the plot of the whole game](story/whole-game.md).
 
 It is made by three people, Cashus, Garret and Granite, each with a Claude of their own. They may not know Git, so their Claudes run the commands.

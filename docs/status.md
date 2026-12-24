@@ -15,11 +15,9 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word. [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
 
-**So where do changes go?** Lot 13 has its own copies of the gala's rooms, pictures and questions, so a change to one doesn't reach the other.
+**So where do changes go? Into Lot 13, unless someone names the original.** Every change says which version it is for, until the two are merged into one. Each has its own copies of the rooms, pictures and questions, so a change to one doesn't reach the other, and nothing is copied over unless someone asks. Changes to `engine/`, `moves/`, `interface/` and `shared/` reach both, so check both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
 
-- A mistake that is in both: mend it in both, in the same pull request.
-- A new idea for the first mission: Lot 13, because that is the newest story. Which plot wins is Cashus's choice, so ask before you change the story itself.
-- `scenarios/gala` stays in the repository as the first story. Don't delete it, and don't turn it into Lot 13.
+Don't delete `scenarios/gala`, and don't turn it into Lot 13. How the two become one is Cashus's choice.
 
 There was an earlier Lot 13 with a gold makeup compact in a small case instead of the bed. It isn't in this repository and won't come in. What it had and the bed version doesn't is [saved with all its lines](story/mission-1/saved-for-later.md#dropped-from-lot-13).
 
