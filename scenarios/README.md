@@ -17,7 +17,7 @@ Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gal
 | `title` | Shown on the start button |
 | `player` | Who the player is. This person speaks the answers |
 | `onFeed` | Whose view is on the main monitor |
-| `people` | Everyone who speaks: `name`, `color`, and an optional 26 x 26 `portrait` |
+| `people` | Everyone who speaks: `name`, `color`, and an optional 26 x 26 `portrait`. For a portrait that lives, add `faces`. See [A live portrait](#a-live-portrait) |
 | `desk.colors` | Any colours to change from `interface/theme.js` |
 | `desk.art` | A picture of the whole desk. See [Pictures on the desk](#pictures-on-the-desk) |
 | `desk.monitors` | `left` and `right`, each with a `title`, and `lines`, `art` or both |
@@ -26,6 +26,21 @@ Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gal
 | `scenes` | Every scene, by name |
 
 A letter can have `text` and `art` (up to 148 x 110 pixels). Until the art exists, describe it in `pictureOf`.
+
+### A live portrait
+
+The person on the feed has their portrait in the corner. `faces` are more pictures of the same size, all optional:
+
+```json
+"faces": {
+  "blink": "art/carter-blink.png",
+  "talk": { "art": "art/carter-speaking.png", "frames": 4, "framesPerSecond": 8 },
+  "worried": "art/carter-worried.png",
+  "shocked": "art/carter-shocked.png"
+}
+```
+
+They blink by themselves and talk during their own lines. The `face` move sets `worried`, `shocked` or `calm`, which stays until the next one or another room.
 
 ### Scenes
 
@@ -100,6 +115,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
+| `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `hold` | A thing comes up in front of the lens and stays there, such as the hands of the person on the feed. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |

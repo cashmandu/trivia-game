@@ -9,6 +9,7 @@ import circle from './circle.js';
 import cover from './cover.js';
 import drive from './drive.js';
 import duck from './duck.js';
+import face from './face.js';
 import fall from './fall.js';
 import flash from './flash.js';
 import hide from './hide.js';
@@ -35,8 +36,8 @@ import tumble from './tumble.js';
 import walk from './walk.js';
 
 const all = [
-  appear, burst, carry, charge, circle, cover, drive, duck, fall, flash, hide, hold, keel, launch, look, open,
-  pose, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
+  appear, burst, carry, charge, circle, cover, drive, duck, face, fall, flash, hide, hold, keel, launch, look,
+  open, pose, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
   tumble, walk,
 ];
 

@@ -17,6 +17,7 @@ import { LOOKS, VIEWS, lookOf } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
 import { problemsWith } from '../engine/solids.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
+import { FACE_PICTURES } from '../interface/portrait.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 import { VEHICLE_PARTS } from '../moves/drive.js';
@@ -50,6 +51,10 @@ function checkBasics(scenario, rooms, errors) {
   }
   for (const [id, person] of Object.entries(scenario.people)) {
     if (!person.name || !person.color) errors.push(`${id} in "people" needs a name and a color`);
+    for (const [face, value] of Object.entries(person.faces ?? {})) {
+      if (!FACE_PICTURES.includes(face)) errors.push(`${id} in "people" has unknown face "${face}"; use ${FACE_PICTURES.join(', ')}`);
+      if (typeof lookOf(value)?.art !== 'string') errors.push(`${id} in "people": the face "${face}" needs an art file`);
+    }
   }
   if (!scenario.scenes[scenario.start]) errors.push(`"start" is "${scenario.start}", which is not a scene`);
   const sides = new Map();

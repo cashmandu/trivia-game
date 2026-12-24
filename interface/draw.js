@@ -7,6 +7,7 @@ import { mix } from '../engine/surface.js';
 import { LINE_HEIGHT, textWidth, wrapText } from '../engine/font.js';
 import { itemKinds } from './desk-items/index.js';
 import { inside, leftOf } from './question-types/multiple-choice.js';
+import { faceOf } from './portrait.js';
 import { questionTypes, typeOf } from './question-types/index.js';
 import { drawRestartChoices } from './restart.js';
 
@@ -53,7 +54,7 @@ export function drawScreen(surface, game) {
 
   drawRoom(surface, scenario, art, context);
   surface.copy(game.feed(), FEED.x, FEED.y);
-  drawBadge(surface, scenario, art, context);
+  drawBadge(surface, game, context);
   for (const item of desk.items) {
     if (!desk.isOut(item)) continue;
     const area = itemArea(item);
@@ -125,12 +126,14 @@ function drawPlainRoom(surface, colors) {
 }
 
 /** Portrait, name and LIVE light in the corners of the feed. */
-function drawBadge(surface, scenario, art, { colors, time }) {
+function drawBadge(surface, { scenario, art, player }, { colors, time }) {
   const person = scenario.people[scenario.onFeed];
   const [x, y] = [FEED.x + 6, FEED.y + 6];
   surface.rect(x - 1, y - 1, 28, 28, colors.ink);
   surface.rect(x, y, 26, 26, person.color);
-  const portrait = art.get(person.portrait)?.frame(time);
+  const talking = player.show.subtitle?.speaker === scenario.onFeed;
+  const face = faceOf(person, { talking, face: player.stage.face, time });
+  const portrait = (art.get(lookOf(face)?.art) ?? art.get(person.portrait))?.frame(time);
   if (portrait) surface.copy(portrait, x, y);
   else surface.textCentered(person.name[0], x + 13, y + 9, colors.ink);
   surface.rect(x + 28, y - 1, textWidth(person.name) + 6, 12, colors.ink);

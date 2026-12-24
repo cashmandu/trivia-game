@@ -26,6 +26,7 @@ export function artPaths(scenario, rooms) {
     ...allBeats(scenario).filter((beat) => beat.move),
     desk,
     ...Object.values(desk.monitors ?? {}),
+    ...Object.values(scenario.people).flatMap(({ faces }) => Object.values(faces ?? {}).map(lookOf)),
   ];
   const paths = [
     ...withArt.map(({ art, frames, framesPerSecond }) => ({ path: art, frames, framesPerSecond })),
