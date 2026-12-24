@@ -35,6 +35,19 @@ test('a hand goes to a place, with its arm behind it, and away again', () => {
   assert.equal(look(), empty);
 });
 
+test('a hand held up goes along with the bob of a walk, and one that holds on to something in the room does not', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', inFront: [0.1, -0.1, 0.4] });
+  play({ move: 'reach', thing: 'left arm', to: [-0.1, 1.4, 0.5] });
+  const heights = () => ['right arm', 'left arm'].map((name) => stage.thing(name).at[1]);
+  const [up, still] = heights();
+  stage.camera.bob = 0.02;
+  stage.settle();
+  const [now, same] = heights();
+  assert.ok(Math.abs(now - up - 0.02) < 1e-9);
+  assert.equal(same, still);
+});
+
 test('the bones of an arm keep their length, wherever the hand is', () => {
   const { stage, renderer, look, play } = setUp();
   for (const to of [[0.1, 1.4, 0.5], [0.3, 1.1, 0.3], [-0.2, 1.7, 0.4], [0.2, 0.9, 0.5]]) {

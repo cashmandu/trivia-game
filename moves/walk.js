@@ -1,16 +1,17 @@
 import { turnBetween } from '../engine/camera.js';
 import { between, smooth, steady } from './ease.js';
-import { rampOf, turnTime, walkTime } from './pace.js';
+import { BOB_TIME, rampOf, turnTime, walkTime } from './pace.js';
 import { pathThrough } from './path.js';
 
 const LOOK_OVER = 0.35; // part of the last stretch spent turning to "look"
 const SIDEWAYS = 45; // degrees someone looks away from where they walk; the rest is turned standing still
 const FEW_STEPS = 2; // metres; on a walk this short nobody looks at the way there
+const BOB = 0.025; // metres the eyes go up and down from their usual height
 const SLOWEST_TURN = 2; // times the usual time for a turn, if there is a long way to do it in
 
 export default {
   name: 'walk',
-  about: 'The person on the feed walks to a place, looking where they go. No bob, steady pace.',
+  about: 'The person on the feed walks to a place, looking where they go. Steady pace, with a slight bob.',
   settings: {
     to: { type: 'place', required: true, about: 'where to stop' },
     via: { type: 'places', default: [], about: 'places to pass through on the way; corners are rounded off' },
@@ -23,12 +24,14 @@ export default {
   start(stage, settings) {
     const { camera } = stage;
     const { path, seconds, off, arrive, away, aside, from, target } = plan(stage, settings);
-    // Taking longer than usual slows all of it down alike.
+    // Taking longer than usual slows all of it down alike, except the footsteps.
+    const slower = (settings.seconds ?? seconds) / seconds;
     return (t) => {
       const now = t * seconds;
       const walked = part(now, off, arrive);
       const along = steady(walked, rampOf(path.length, arrive - off, settings.hurry)) * path.length;
       camera.at = path.length ? path.at(along) : [...from.at];
+      camera.bob = path.length ? bobAt(now * slower, off * slower, arrive * slower) : 0;
       const heading = path.heading ? path.heading(along) : from.yaw;
       const [left, turned] = [1 - smooth(part(now, 0, away.seconds)), smooth(part(now, aside.start, aside.start + aside.seconds))];
       camera.yaw = heading + away.yaw * left + aside.yaw * turned;
@@ -92,6 +95,17 @@ function plan(stage, { to, via, look, lookOver, hurry }) {
     away: { yaw: away, seconds: leaving },
     aside: { yaw: aside, start, seconds: turning },
   };
+}
+
+/**
+ * How far the eyes are above their usual height, in metres, some seconds into a
+ * walk. They are lowest as every other foot lands, counted from the first step,
+ * and the bob comes and goes gently as the walk starts and stops.
+ */
+function bobAt(time, off, arrive) {
+  const fade = Math.min(BOB_TIME, arrive - off) / 2;
+  const amount = smooth(part(time, off, off + fade)) * (1 - smooth(part(time, arrive - fade, arrive)));
+  return -BOB * amount * Math.cos(((time - off) / BOB_TIME) * Math.PI * 2);
 }
 
 /** How far a time is from start to end, 0 to 1. */
