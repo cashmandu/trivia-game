@@ -269,6 +269,7 @@ export class Stage {
 
   update(seconds) {
     this.time += seconds;
+    this.camera.bob = 0; // a walk sets it again every frame
     followHead(this.camera, seconds);
     for (const thing of this.things.values()) {
       thing.roll += thing.spin * seconds;

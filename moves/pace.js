@@ -6,6 +6,7 @@ const SETTING_OFF = 0.6; // seconds that getting going and stopping add to a wal
 const TURNING = 100; // degrees a second in a long turn
 const STARTING_TO_TURN = 0.35; // seconds that starting and stopping add to a turn
 const LONGEST_RAMP = 1 / 3; // most of a journey's time that goes on getting up to speed
+const FOOTSTEP = 0.5; // seconds from one footstep to the next, as in the heels recordings
 const PULLING_AWAY = 3; // metres a second gained each second, for things faster than people
 
 /** The fastest a view may turn at any moment, in degrees a second. */
@@ -19,6 +20,9 @@ export const walkTime = (metres, hurry) => (metres > 0.01 ? SETTING_OFF + metres
 
 /** Seconds it takes to turn some degrees. */
 export const turnTime = (degrees, hurry) => (degrees > 0.5 ? STARTING_TO_TURN + degrees / TURNING : 0) / (hurry ? 2 : 1);
+
+/** Seconds from one dip of a walking head to the next: every other footstep. */
+export const BOB_TIME = 2 * FOOTSTEP;
 
 /** How much of a journey goes on getting up to speed, and as much again on slowing down. */
 export function rampOf(metres, seconds, hurry) {

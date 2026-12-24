@@ -12,6 +12,7 @@ export class Camera {
   constructor() {
     this.at = [0, 0, 0]; // where the feet are
     this.eyeHeight = CAMERA.eyeHeight;
+    this.bob = 0; // metres the view is above the eyes for a moment, in the rhythm of a walk
     this.yaw = 0;
     this.pitch = 0; // degrees, up is positive
     this.lean = 0; // degrees the head hangs to the right; 90 is lying on that side
@@ -22,13 +23,19 @@ export class Camera {
     return [this.at[0], this.at[1] + this.eyeHeight, this.at[2]];
   }
 
+  /** Where the picture is taken from, and what the body goes along with: the eyes with the bob of a walk. */
+  get viewpoint() {
+    const [x, y, z] = this.eye;
+    return [x, y + this.bob, z];
+  }
+
   /** Everything the renderer needs for one frame, worked out once. */
   view(width, height) {
     const yaw = toRadians(this.yaw);
     const pitch = toRadians(this.pitch);
     const lean = toRadians(this.lean);
     return {
-      eye: this.eye,
+      eye: this.viewpoint,
       sinYaw: Math.sin(yaw),
       cosYaw: Math.cos(yaw),
       sinPitch: Math.sin(pitch),

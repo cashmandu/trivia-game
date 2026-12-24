@@ -124,6 +124,26 @@ test('a hurry is twice as fast', () => {
   assert.ok(Math.abs(Math.max(...pace) - 4.8) < 0.5, `runs at ${Math.max(...pace)} m a second`);
 });
 
+test('the view bobs slightly in time with every other footstep, and is level before and after', () => {
+  const stage = stageWith();
+  const bobs = frames(stage, { move: 'walk', to: [0, 12] }, ({ camera }) => camera.view(320, 180).eye[1] - 1.6);
+  assert.ok(Math.abs(bobs[0]) < 1e-9 && Math.abs(bobs.at(-1)) < 1e-9, 'level at both ends');
+  assert.ok(Math.max(...bobs.map(Math.abs)) < 0.03, 'only slight');
+  const dips = bobs.flatMap((bob, i) => (bob < -0.02 && bob <= bobs[i - 1] && bob < bobs[i + 1] ? [i] : []));
+  assert.deepEqual(dips, [12, 24, 36, 48, 60], 'once a second, from the first step');
+  assert.equal(stage.camera.eye[1], 1.6); // where things aim for stays put
+});
+
+test('someone who only turns, or is no longer walking, does not bob', () => {
+  const turning = frames(stageWith(), { move: 'walk', to: 'here', look: 'man' }, ({ camera }) => camera.bob);
+  assert.ok(turning.every((bob) => bob === 0));
+  const stage = stageWith();
+  start(stage, { move: 'walk', to: [0, 12], seconds: 5.6 })(0.5);
+  assert.notEqual(stage.camera.bob, 0);
+  stage.update(1 / 12);
+  assert.equal(stage.camera.bob, 0);
+});
+
 test('a look never jerks, however far it turns', () => {
   for (const at of [[1, 1.6, 8], [8, 1.6, 0], [1, 1.6, -8], [0.2, 9, 0.2]]) {
     const turning = speeds(frames(stageWith(), { move: 'look', at }, ({ camera }) => Math.hypot(camera.yaw, camera.pitch)));
