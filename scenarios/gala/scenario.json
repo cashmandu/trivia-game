@@ -4,12 +4,7 @@
   "onFeed": "carter",
   "people": {
     "director": { "name": "Director", "color": "#ffc532" },
-    "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png", "faces": {
-      "blink": "art/carter-blink.png",
-      "talk": { "art": "art/carter-speaking.png", "frames": 4, "framesPerSecond": 8 },
-      "worried": "art/carter-worried.png",
-      "shocked": "art/carter-shocked.png"
-    } },
+    "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png" },
     "concierge": { "name": "Concierge", "color": "#ff9c8a" },
     "admirer": { "name": "Guest", "color": "#d3a6f2" },
     "baroness": { "name": "Baroness", "color": "#ff9d8c" },
