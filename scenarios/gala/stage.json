@@ -1061,6 +1061,7 @@
       ],
       "spots": {
         "behind the side curtain": {"at": [-62, 7.3], "look": [-62, 1.6, 6.62]},
+        "by the banana": {"at": [-51.6, 5.5]},
         "facing the counter": {"at": [-34, 6.7]},
         "at the doorway": {"at": [-30, 4.5]},
         "by the valet key": {"at": [-29.3, 2.7]},
@@ -1077,6 +1078,10 @@
         "delegations spot 2": {"label": "Spot", "shape": "model", "size": [0.15, 0.432, 0.143], "at": [-32, 3.568, 5.6], "color": "#17161b", "model": "models/track-spot.json", "light": {"aim": [-32, 1, 2.1], "spread": 64, "reach": 7, "strength": 0.8, "up": -0.03, "color": "#ffecd0"}},
         "side passage light": {"label": "Wall light", "shape": "model", "size": [0.156, 0.42, 0.156], "at": [-60.8, 2, 7.3], "color": "#ffc880", "model": "models/wall-sconce.json", "light": {"reach": 4, "strength": 0.9, "up": 0.21}},
         "side door curtain": {"label": "Curtain", "shape": "panel", "size": [1.58, 2.7, 0.203], "at": [-62, 6.62], "facing": "north", "color": "#8a081c", "model": "models/red-curtain.json"},
+        "banana": {"label": "Banana", "shape": "box", "size": [0.22, 0.07, 0.05], "at": [-51, 1.5, 6.57], "roll": 25, "color": "#ffd83a"},
+        "banana tape": {"label": "Taped banana", "shape": "box", "size": [0.05, 0.2, 0.02], "at": [-51, 1.435, 6.53], "roll": 25, "color": "#a9adb2"},
+        "banana in hand": {"label": "Banana", "size": [0.3, 0.1], "at": [0, 0], "color": "#ffd83a", "hidden": true},
+        "guard": {"label": "Guard", "size": [0.7, 1.85], "at": [-42.4, 5.95], "color": "#2f4a38", "idle": true},
         "corridor light 1": {"label": "Ceiling light", "shape": "model", "size": [1.2, 0.06, 0.6], "at": [-59, 2.93, 5.8], "color": "#ffecd0", "model": "models/ceiling-panel.json", "light": {"reach": 7, "strength": 0.8, "up": -0.02}},
         "corridor light 2": {"label": "Ceiling light", "shape": "model", "size": [1.2, 0.06, 0.6], "at": [-51, 2.93, 5.8], "color": "#ffecd0", "model": "models/ceiling-panel.json", "light": {"reach": 7, "strength": 0.8, "up": -0.02}},
         "corridor light 3": {"label": "Ceiling light", "shape": "model", "size": [1.2, 0.06, 0.6], "at": [-43.6, 2.93, 5.8], "color": "#ffecd0", "model": "models/ceiling-panel.json", "light": {"reach": 7, "strength": 0.8, "up": -0.02}},

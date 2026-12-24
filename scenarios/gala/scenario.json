@@ -10,6 +10,7 @@
     "informant": { "name": "Informant", "color": "#bb7b44" },
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
+    "guard": { "name": "Guard", "color": "#9ccf8a" },
     "captain": { "name": "Captain", "color": "#8fb4e8" },
     "buyer": { "name": "Buyer", "color": "#fff1cc" },
     "curator": { "name": "The Curator", "color": "#ff5353" },
@@ -974,16 +975,105 @@
         { "move": "hold", "thing": "ticket in hand", "amount": 0, "seconds": 0.2 },
         { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "pause": 1 }, { "sound": "shared/sounds/heels-2-steps.mp3" }] }, { "move": "walk", "to": [-62, 7.3], "look": [-62, 1.6, 6.62] }] }
       ],
-      "next": "cloakroom"
+      "next": "the banana"
     },
-    "cloakroom": {
+    "the banana": {
       "room": "cloakroom",
       "spot": "behind the side curtain",
       "beats": [
         { "move": "slide", "thing": "side door curtain", "to": [-63.6, 6.62], "seconds": 0.7 },
         { "together": [
-          { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
-          { "move": "walk", "via": [[-62, 5.8], [-41.5, 5.8]], "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 1 }
+          { "sound": "shared/sounds/heels-12-steps.mp3" },
+          { "move": "walk", "via": [[-62, 5.8]], "to": "by the banana", "look": "banana" }
+        ] },
+        { "pause": 0.4 },
+        { "speaker": "carter", "line": "Ooh, snacks." },
+        { "move": "hide", "thing": "banana" },
+        { "move": "hide", "thing": "banana tape" },
+        { "move": "hold", "thing": "banana in hand" },
+        { "pause": 0.5 },
+        { "move": "hold", "thing": "banana in hand", "amount": 1.6, "seconds": 0.5 },
+        { "pause": 0.3 },
+        { "move": "hold", "thing": "banana in hand", "amount": 0, "seconds": 0.4 },
+        { "together": [
+          { "move": "slide", "thing": "guard", "to": [-50.2, 5.95], "hurry": true },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "look", "at": [-50.2, 1.5, 5.95] }] }
+        ] },
+        { "move": "pose", "thing": "guard", "pose": "palm" },
+        { "speaker": "guard", "line": "Madam! That is a work of art! Do you have any idea what it’s worth?" },
+        { "move": "pose", "thing": "guard", "pose": "stand" },
+        { "move": "look", "at": [-51, 1.2, 6.57] },
+        { "speaker": "carter", "line": "(whispers) Director, how much was that banana?" }
+      ],
+      "question": {
+        "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
+        "correct": "B",
+        "options": [
+          { "id": "A", "label": "$620", "reply": "Six hundred and twenty dollars.", "next": "a smoothie" },
+          { "id": "B", "label": "$6.2 million", "reply": "Six point two million dollars.", "next": "six million" },
+          { "id": "C", "label": "$62,000", "reply": "Sixty-two thousand dollars.", "next": "a handbag" },
+          { "id": "D", "label": "$620,000", "reply": "Six hundred and twenty thousand dollars.", "next": "tape included" }
+        ]
+      },
+      "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
+    },
+    "a smoothie": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Six hundred and twenty dollars? I’ve had pricier smoothies." }
+      ],
+      "next": "philistine"
+    },
+    "six million": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Six point two million dollars. Wait, WHAT?" }
+      ],
+      "next": "a woman of taste"
+    },
+    "a handbag": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Sixty-two thousand? So, like, a handbag." }
+      ],
+      "next": "philistine"
+    },
+    "tape included": {
+      "beats": [
+        { "move": "look", "at": [-50.2, 1.5, 5.95] },
+        { "speaker": "carter", "line": "Six hundred and twenty thousand? Does that include the tape?" }
+      ],
+      "next": "philistine"
+    },
+    "a woman of taste": {
+      "beats": [
+        { "speaker": "guard", "line": "At last, someone who understands art." },
+        { "speaker": "carter", "line": "It was kinda mushy." },
+        { "move": "slide", "thing": "guard", "to": [-50.4, 6.2] }
+      ],
+      "next": "cloakroom"
+    },
+    "philistine": {
+      "beats": [
+        { "speaker": "guard", "line": "Six point two MILLION, you philistine." },
+        { "pause": 0.5 },
+        { "move": "slide", "thing": "guard", "to": [-50.4, 6.2] },
+        { "move": "pose", "thing": "guard", "pose": "reach" },
+        { "move": "look", "at": "banana" },
+        { "move": "appear", "thing": "banana" },
+        { "pause": 0.5 },
+        { "move": "appear", "thing": "banana tape" },
+        { "pause": 0.4 },
+        { "move": "pose", "thing": "guard", "pose": "stand" },
+        { "speaker": "carter", "line": "Oh my God, there’s more?" }
+      ],
+      "next": "cloakroom"
+    },
+    "cloakroom": {
+      "beats": [
+        { "together": [
+          { "sound": "shared/sounds/heels-16-steps.mp3" },
+          { "move": "walk", "via": [[-50.4, 5.4], [-48, 5.8], [-41.5, 5.8]], "to": "facing the counter", "look": [-34, 1.25, 2.1], "lookOver": 1 }
         ] },
         { "desk": "deliver", "item": "file" },
         { "waitFor": "file.closed" },
