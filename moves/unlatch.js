@@ -11,7 +11,7 @@ const LETS_GO = 0.42; // part of the way the door has gone when the hand leaves 
 const TOO_SHORT = 0.03; // metres; when an arm is this much too short to go on, the hand lets go
 const LEAVING = 0.75; // seconds the hand takes to come away
 const SPRINGS_BACK = 0.2; // seconds the handle takes to come up again
-const OPENS = 0.45; // part of the time a hand takes to leave in which its fingers let go
+const OPENS = 0.2; // seconds in which the fingers let go: half of them before the hand leaves, half after
 const RELAXED = 0.45; // how far the fingers of a hand that does nothing are bent
 const GIVES = 0.28; // seconds in which the wrist comes back once the handle is let go
 const FURTHEST = 0.3; // metres the body goes along at most
@@ -68,8 +68,9 @@ export default {
       arm.turn = from.turn + (now < leaves ? 0 : bent * (1 - smooth(part(now, leaves, leaves + GIVES))));
       if (now >= leaves) {
         arm.reach = { from: { at: last }, to: {}, amount: smooth(left), over: 0 };
-        arm.grasp = { from: pose, to: 'open', amount: (1 - RELAXED) * smooth(Math.min(1, left / OPENS)) };
       }
+      const opened = part(now, leaves - OPENS / 2, leaves + OPENS / 2);
+      if (opened > 0) arm.grasp = { from: pose, to: 'open', amount: (1 - RELAXED) * smooth(opened) };
       if (t >= 1) arm.visible = false;
     };
   },
