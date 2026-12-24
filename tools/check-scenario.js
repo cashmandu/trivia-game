@@ -12,6 +12,7 @@ import { beatType, beatTypes } from '../engine/beats.js';
 import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
+import { lettersMissing } from '../engine/lettering.js';
 import { LOOKS, VIEWS, lookOf } from '../engine/looks.js';
 import { problemsWith } from '../engine/solids.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
@@ -76,6 +77,11 @@ function checkBasics(scenario, rooms, errors) {
       if (thick === undefined) continue;
       if (!(thick > 0)) errors.push(`a wall in room "${roomName}" needs "thick" to be more than 0 metres`);
       if (!facing) errors.push(`a thick wall in room "${roomName}" needs "facing", the way its front looks`);
+    }
+    for (const { text, font } of room.signs ?? []) {
+      const missing = (font === 'ornate' ? lettersMissing : missingLetters)(text ?? '');
+      if (![undefined, 'ornate'].includes(font)) errors.push(`the sign "${text}" in room "${roomName}" has unknown font "${font}"; use "ornate" or leave it out`);
+      if (missing.length) errors.push(`the lettering has no ${missing.map((letter) => `"${letter}"`).join(', ')} in the sign "${text}" in room "${roomName}"`);
     }
     for (const { area, color, clear = 1 } of room.water ?? []) {
       if (area?.length !== 4 || !color || !(clear > 0)) errors.push(`the "water" in room "${roomName}" needs an "area", a "color" and "clear" above 0 metres`);

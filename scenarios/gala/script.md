@@ -1,10 +1,10 @@
 # The Last Lot
 
-The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. The door and questions 1 to 4 are built so far; this file is the source for the rest.
+The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. All of it is built.
 
 Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
 
-The winning answers are B, then C, B, D, A, C. The first question, at the door, was added later and is number 0, so that the others keep their numbers.
+The winning answers are B, D, then C, B, D, A, C. The first two questions, at the door and in the museum hall, were added later and are numbers 0 and ½, so that the others keep their numbers.
 
 ## Briefing
 
@@ -43,9 +43,44 @@ After every wrong answer the concierge takes what Carter says for her name, look
 
 **Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-*The concierge glances at his list, steps aside and motions her in. She walks through the hall to the four-door room. The desk phone starts ringing 1.5 seconds before she stops. Accept an early pickup without cutting the walk short.*
+*The concierge glances at his list, steps aside and motions her in.*
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
+
+*She walks into the museum hall, stops and admires it: the ceiling, the sculptures, the guests.*
+
+## Question ½: the admirer
+
+*A guest with white hair and a plum dinner jacket walks up to Carter and makes a slight bow.*
+
+**Guest:** Madam, you look absolutely ravishing tonight.
+
+**Carter:** Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup.
+
+**Guest:** *(with an inquisitive face)* Interesting. Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!
+
+**Carter:** *(whispering to the Director through her microphone)* Where is that?
+
+### Where is Ljubljana?
+
+No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four doors.
+
+Whatever the Director says, Carter tells the guest: "Oh my God, I LOVE *(that country)*! That’s like my favorite country!"
+
+- **A. Slovakia**. Director: "Slovakia."
+- **B. Croatia**. Director: "Croatia."
+- **C. Latvia**. Director: "Latvia."
+- **D. Slovenia** (correct). Director: "Slovenia."
+  - Guest: "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?"
+  - Carter: "Ew, what the fuck?"
+
+After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
+
+**Punchline:** Ljubljana is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+## On to the doors
+
+*She walks on through the hall to the four-door room. The desk phone starts ringing 1.5 seconds before she stops. Accept an early pickup without cutting the walk short.*
 
 *Wait: phone answered.*
 
@@ -230,7 +265,9 @@ Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm
 - **C. Don’t get in** (correct). Director: "Don’t get in. Drop the keys."
 - **D. Start the engine**. Director: "Start the engine."
   - Carter: "It’s already running. So efficient."
-  - Carter turns the key in the already-running SUV and an orange blast fills the windshield.
+  - Carter turns the key anyway. A harbour crane’s magnet swings over the SUV and lifts it off the curb with her inside.
+  - Carter: "Weeeeee! I didn’t know cars could fly."
+  - It drops her into the crusher at the scrapyard, which folds the SUV into a neat cube and leaves her facing a stack of others.
 - **Time runs out**
   - Valet: "¡Cuidado!"
   - Carter: "Aw, you too!"

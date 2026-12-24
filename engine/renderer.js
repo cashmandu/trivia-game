@@ -3,7 +3,8 @@
 
 import { Surface, CLEAR, color, pack, mix } from './surface.js';
 import { drawText, textWidth } from './font.js';
-import { toView, project, toRadians } from './camera.js';
+import { lettering } from './lettering.js';
+import { toView, turnedToView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
 import { shrunk } from './shrink.js';
@@ -278,12 +279,8 @@ export class Renderer {
     const seen = new Float64Array(count * 3); // across, down, 1 / distance
     const facing = new Float64Array(count * 3);
     const centre = toView(view, base);
-    const { sinYaw, cosYaw, sinPitch, cosPitch } = view;
     // What one step along each side of the thing adds to right, up and forward.
-    const steps = axes.map(([x, y, z], k) => {
-      const ahead = x * sinYaw + z * cosYaw;
-      return [x * cosYaw - z * sinYaw, y * cosPitch - ahead * sinPitch, ahead * cosPitch + y * sinPitch].map((value) => value * thing.size[k]);
-    });
+    const steps = axes.map(([x, y, z], k) => turnedToView(view, x, y, z).map((value) => value * thing.size[k]));
     const [[xr, xu, xf], [yr, yu, yf], [zr, zu, zf]] = steps;
     // Stretching a solid one way flattens its slopes the other way.
     const [[xe, xh, xn], [ye, yh, yn], [ze, zh, zn]] = axes.map((axis, k) => axis.map((value) => value / thing.size[k]));
@@ -458,8 +455,10 @@ export class Renderer {
             const index = y * width + x;
             if (depth[index] === 0 || glow[index]) continue;
             const forward = 1 / depth[index];
-            const across = ((x + 0.5 - view.centerX) * forward) / view.focal;
-            const up = ((view.centerY - y - 0.5) * forward) / view.focal;
+            const aside = ((x + 0.5 - view.centerX) * forward) / view.focal;
+            const above = ((view.centerY - y - 0.5) * forward) / view.focal;
+            const across = aside * view.cosLean + above * view.sinLean;
+            const up = above * view.cosLean - aside * view.sinLean;
             const ahead = forward * view.cosPitch - up * view.sinPitch;
             const worldX = (places[index * 3] = eyeX + across * view.cosYaw + ahead * view.sinYaw);
             const worldY = (places[index * 3 + 1] = eyeY + up * view.cosPitch + forward * view.sinPitch);
@@ -593,8 +592,11 @@ export class Renderer {
     glint[2] += tint[2] * share;
   }
 
-  /** Lettering stays at its real pixel size and appears once it fits its plate. */
-  sign({ text, at, facing, size, color: paint = '#0b0b12', plate = '#eae1c6', glow = false }, ambient, lamps) {
+  /**
+   * Plain lettering stays at its real pixel size and appears once it fits its
+   * plate. Ornate lettering is part of the plate and fills it.
+   */
+  sign({ text, font, at, facing, size, color: paint = '#0b0b12', light, shade, plate = '#eae1c6', glow = false }, ambient, lamps) {
     const yaw = toRadians(facingDegrees(facing));
     const outward = [-Math.sin(yaw) * 0.04, -Math.cos(yaw) * 0.04];
     const corner = (x, y) => [
@@ -604,11 +606,32 @@ export class Renderer {
     ];
     const [w, h] = [size[0] / 2, size[1] / 2];
     const tint = glow ? [1, 1, 1] : lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]);
-    this.shape(
-      [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => ({ at: corner(x, y), u: 0, v: 0 })),
-      solid(shaded(color(plate), tint)),
-      true,
-    );
+    if (plate) {
+      this.shape(
+        [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => ({ at: corner(x, y), u: 0, v: 0 })),
+        solid(shaded(color(plate), tint)),
+        true,
+      );
+    }
+    if (font === 'ornate') {
+      const { width, height, pixels } = lettering(text, { color: paint, light, shade });
+      const dot = Math.min(size[0] / width, size[1] / height); // metres
+      const [across, up] = [(width * dot) / 2, (height * dot) / 2];
+      const proud = [-Math.sin(yaw) * 0.004, 0, -Math.cos(yaw) * 0.004]; // so that it lies on the plate
+      this.shape(
+        [[-across, -up, 0, height], [across, -up, width, height], [across, up, width, 0], [-across, up, 0, 0]].map(([x, y, u, v]) => ({
+          at: corner(x, y).map((value, i) => value + proud[i]),
+          u,
+          v,
+        })),
+        (u, v) => {
+          const dotted = pixels[Math.min(height - 1, Math.max(0, Math.floor(v))) * width + Math.min(width - 1, Math.max(0, Math.floor(u)))];
+          return dotted === CLEAR ? CLEAR : shaded(dotted, tint);
+        },
+        true,
+      );
+      return;
+    }
     const left = project(this.view, corner(-w, 0));
     const right = project(this.view, corner(w, 0));
     const middle = project(this.view, corner(0, 0));

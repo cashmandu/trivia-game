@@ -6,12 +6,14 @@
     "director": { "name": "Director", "color": "#ffc532" },
     "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png" },
     "concierge": { "name": "Concierge", "color": "#ff9c8a" },
+    "admirer": { "name": "Guest", "color": "#d3a6f2" },
     "informant": { "name": "Informant", "color": "#bb7b44" },
     "dealer": { "name": "Dealer", "color": "#eae1c6" },
     "auctioneer": { "name": "Auctioneer", "color": "#e84122" },
     "captain": { "name": "Captain", "color": "#8fb4e8" },
     "buyer": { "name": "Buyer", "color": "#fff1cc" },
-    "curator": { "name": "The Curator", "color": "#ff5353" }
+    "curator": { "name": "The Curator", "color": "#ff5353" },
+    "valet": { "name": "Valet", "color": "#ff9a4a" }
   },
   "desk": {
     "art": "art/desk.png",
@@ -247,9 +249,117 @@
         {
           "together": [
             { "speaker": "carter", "line": "Bye! Love the jacket." },
-            { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-16-steps.mp3" }] },
-            { "move": "walk", "via": ["entrance", "in the hall", "hallway", "at the arch"], "to": "loop", "look": "doors" },
-            { "inOrder": [{ "pause": 13 }, { "desk": "ring", "item": "phone" }] }
+            { "sound": "shared/sounds/heels-7-steps.mp3" },
+            { "move": "walk", "via": ["entrance"], "to": "admiring the hall", "look": "centre sculpture" }
+          ]
+        },
+        { "pause": 0.4 },
+        { "move": "look", "at": [0, 4.4, 9.5] },
+        { "pause": 1 },
+        { "move": "look", "at": [-6.8, 2.6, 11] },
+        { "pause": 1 },
+        { "move": "look", "at": [2.4, 1.9, 9] }
+      ],
+      "next": "the admirer"
+    },
+    "the admirer": {
+      "beats": [
+        { "together": [
+          { "move": "slide", "thing": "admirer", "to": [0.5, 5.65] },
+          { "inOrder": [
+            { "move": "look", "at": [3, 1.6, 6.8] },
+            { "pause": 0.2 },
+            { "move": "look", "at": [0.5, 1.5, 5.65] }
+          ] }
+        ] },
+        { "pause": 0.3 },
+        { "move": "pose", "thing": "admirer", "pose": "reach" },
+        { "together": [
+          { "speaker": "admirer", "line": "Madam, you look absolutely ravishing tonight." },
+          { "inOrder": [
+            { "move": "topple", "thing": "admirer", "degrees": 14, "seconds": 0.6, "note": "a stand-in for the bow until the picture for the pose above exists" },
+            { "pause": 0.9 },
+            { "move": "topple", "thing": "admirer", "degrees": 0, "seconds": 0.6 }
+          ] }
+        ] },
+        { "move": "pose", "thing": "admirer", "pose": "stand" },
+        { "speaker": "carter", "line": "Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup." },
+        { "move": "pose", "thing": "admirer", "pose": "raise" },
+        { "pause": 0.5 },
+        { "speaker": "admirer", "line": "Interesting." },
+        { "move": "pose", "thing": "admirer", "pose": "stand" },
+        { "speaker": "admirer", "line": "Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!" },
+        { "move": "look", "at": [-0.5, 1.2, 5.5] },
+        { "speaker": "carter", "line": "(whispers) Where is that?" }
+      ],
+      "question": {
+        "prompt": "Where is Ljubljana?",
+        "correct": "D",
+        "options": [
+          { "id": "A", "label": "Slovakia", "reply": "Slovakia.", "next": "loves slovakia" },
+          { "id": "B", "label": "Croatia", "reply": "Croatia.", "next": "loves croatia" },
+          { "id": "C", "label": "Latvia", "reply": "Latvia.", "next": "loves latvia" },
+          { "id": "D", "label": "Slovenia", "reply": "Slovenia.", "next": "loves slovenia" }
+        ]
+      },
+      "explanation": "Ljubljana is the capital of Slovenia. He would have shown you the photographs."
+    },
+    "loves slovakia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Slovakia! That’s like my favorite country!" }
+      ],
+      "next": "dismissed"
+    },
+    "loves croatia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Croatia! That’s like my favorite country!" }
+      ],
+      "next": "dismissed"
+    },
+    "loves latvia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Latvia! That’s like my favorite country!" }
+      ],
+      "next": "dismissed"
+    },
+    "loves slovenia": {
+      "beats": [
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
+        { "speaker": "carter", "line": "Oh my God, I LOVE Slovenia! That’s like my favorite country!" }
+      ],
+      "next": "charmed"
+    },
+    "dismissed": {
+      "beats": [
+        { "move": "pose", "thing": "admirer", "pose": "palm" },
+        { "pause": 1.1 },
+        { "together": [
+          { "speaker": "admirer", "line": "A shame, the lower classes truly must educate themselves. I despise peasants." },
+          { "move": "slide", "thing": "admirer", "to": [4.6, 3.2], "seconds": 5 },
+          { "inOrder": [{ "pause": 0.4 }, { "move": "look", "at": [1, 1.5, 5.65], "seconds": 1.2 }] }
+        ] },
+        { "move": "pose", "thing": "admirer", "pose": "stand" }
+      ],
+      "next": "on to the doors"
+    },
+    "charmed": {
+      "beats": [
+        { "speaker": "admirer", "line": "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?" },
+        { "pause": 0.4 },
+        { "speaker": "carter", "line": "Ew, what the fuck?" }
+      ],
+      "next": "on to the doors"
+    },
+    "on to the doors": {
+      "beats": [
+        {
+          "together": [
+            { "inOrder": [{ "pause": 0.8 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }] },
+            { "move": "walk", "via": ["hallway", "at the arch"], "to": "loop", "look": "doors" },
+            { "inOrder": [{ "pause": 11.1 }, { "desk": "ring", "item": "phone" }] }
           ]
         },
         { "waitFor": "phone.answered" },
@@ -338,8 +448,8 @@
           { "sound": "shared/sounds/heels-5-steps.mp3" },
           { "move": "walk", "to": "inside van gogh", "look": "machine face" }
         ] },
-        { "move": "look", "at": "stand here sign" },
-        { "pause": 0.5 },
+        { "move": "look", "at": [-30.03, 0.67, 15.8] },
+        { "pause": 1.1 },
         { "together": [
           { "sound": "shared/sounds/heels-2-steps.mp3" },
           { "move": "walk", "to": "stand here", "look": "machine face", "lookOver": 1 }
@@ -398,10 +508,16 @@
           { "move": "throw", "thing": "petal wheel", "at": [-30.338, 0.97, 16.8], "arc": 0, "turns": 1, "seconds": 0.42 },
           { "inOrder": [{ "pause": 0.45 }, { "move": "hide", "thing": "petal wheel" }] },
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "amount": 0.45, "seconds": 0.4 },
-          { "inOrder": [{ "pause": 0.18 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "tumble", "to": [-28.55, 16.95], "turns": 0, "facing": 12, "seconds": 1.1 }] }
+          { "inOrder": [{ "pause": 0.18 }, { "move": "appear", "thing": "severed legs" }, { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.05, "count": 120, "speed": 2.6, "seconds": 0.1 }, { "move": "keel", "to": [-29.05, 18.05], "look": [-30.2, 0.68, 16.75], "slip": 0.65, "seconds": 2.2 }] }
         ] },
-        { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.045, "count": 70, "speed": 1.8, "seconds": 0.7 },
-        { "move": "burst", "at": [-30.2, 1.02, 16.8], "color": "#a3121a", "size": 0.04, "count": 40, "speed": 1.3, "seconds": 0.9 },
+        { "sound": "audio/body-thud.mp3" },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 18, "speed": 2.2, "seconds": 0.3 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.9, "seconds": 0.35 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 16, "speed": 2.1, "seconds": 0.3 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.8, "seconds": 0.4 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 12, "speed": 1.7, "seconds": 0.45 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 8, "speed": 1.4, "seconds": 0.5 },
+        { "move": "burst", "at": [-30.2, 1.06, 16.8], "color": "#a3121a", "size": 0.034, "count": 5, "speed": 1, "seconds": 0.8 },
         { "move": "cover", "with": "dark", "seconds": 0.6 }
       ],
       "result": "failure",
@@ -1079,8 +1195,306 @@
         { "pause": 0.2 },
         { "speaker": "captain", "line": "I’ve got him. Sending the ship’s name to the port." }
       ],
-      "result": "unfinished",
-      "report": ["Right answer. The captain has the buyer and the brass case.", "Question 5 has not been built yet."]
+      "next": "the valet key"
+    },
+    "the valet key": {
+      "beats": [
+        { "move": "appear", "thing": "valet key" },
+        { "move": "look", "at": "valet key" },
+        { "together": [
+          { "sound": "shared/sounds/heels-7-steps.mp3" },
+          { "move": "walk", "via": [[-29.2, 6]], "to": "by the valet key", "look": "valet key" }
+        ] },
+        { "move": "hide", "thing": "valet key" },
+        { "move": "hold", "thing": "key in hand", "amount": 1.4, "seconds": 0.3 },
+        { "speaker": "carter", "line": "Um, I didn’t ask for my car. But, like, thank you?" },
+        { "together": [
+          { "sound": "shared/sounds/heels-6-steps.mp3" },
+          { "move": "walk", "via": [[-29, 5.2]], "to": "through the hallway door", "look": [-25.3, 0, 5.4], "lookOver": 1 },
+          { "inOrder": [{ "pause": 1.6 }, { "move": "hold", "thing": "key in hand", "amount": 0, "seconds": 0.5 }] }
+        ] }
+      ],
+      "next": "the way out"
+    },
+    "the way out": {
+      "room": "museum",
+      "beats": [
+        { "move": "hide", "thing": "velvet rope 3" },
+        { "move": "hide", "thing": "guest list" },
+        { "move": "slide", "thing": "concierge", "to": [1.7, -0.75], "seconds": 0 },
+        { "move": "appear", "thing": "collar in the mirror" },
+        { "together": [
+          { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-10-steps.mp3" }] },
+          { "move": "walk", "via": [[-21, 6.36], [-11, 5.4], "in the hall", "entrance", [0, -5.6], [0.3, -7.9]], "to": "by the driver's door", "look": "collar in the mirror", "lookOver": 1 }
+        ] },
+        { "pause": 0.4 },
+        { "speaker": "carter", "line": "Same car. Different driver. Ooh, cuter." }
+      ],
+      "next": "the warning"
+    },
+    "the warning": {
+      "beats": [
+        { "move": "appear", "thing": "valet" },
+        { "together": [
+          { "speaker": "valet", "line": "¡Señora! ¡No subas al coche!" },
+          { "move": "slide", "thing": "valet", "to": [0.1, -6.9], "hurry": true },
+          { "move": "look", "at": [0.1, 1.4, -6.9], "hurry": true }
+        ] },
+        { "move": "pose", "thing": "valet", "pose": "palm" }
+      ],
+      "question": {
+        "prompt": "What does “¡No subas al coche!” mean?",
+        "correct": "C",
+        "timer": {
+          "seconds": 8,
+          "waiting": [{ "move": "swing", "thing": "valet", "degrees": 2, "times": 1, "seconds": 1.2 }],
+          "next": "reversing"
+        },
+        "options": [
+          { "id": "A", "label": "Get in the car", "reply": "Get in.", "next": "back seat" },
+          { "id": "B", "label": "Drive away now", "reply": "Drive away now.", "next": "no brakes" },
+          { "id": "C", "label": "Don’t get in", "reply": "Don’t get in. Drop the keys.", "next": "keys dropped" },
+          { "id": "D", "label": "Start the engine", "reply": "Start the engine.", "next": "crane magnet" }
+        ]
+      },
+      "explanation": "The valet said “Don’t get in the car.” That first word was doing a lot of work."
+    },
+    "back seat": {
+      "beats": [
+        { "move": "look", "at": [3.9, 1.2, -5.65] },
+        { "move": "hide", "thing": "suv" },
+        { "move": "hide", "thing": "collar in the mirror" },
+        { "move": "appear", "thing": "suv with its door open" },
+        { "sound": "shared/sounds/door-open.mp3" },
+        { "pause": 0.4 },
+        { "together": [
+          { "move": "walk", "to": "in the driver's seat", "look": [-20, 1.1, -6.1] },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+        ] },
+        { "move": "hide", "thing": "suv with its door open" },
+        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
+        { "move": "hold", "thing": "inside the car", "seconds": 0 },
+        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
+        { "pause": 1 },
+        { "move": "hold", "thing": "curator in the mirror", "seconds": 0 },
+        { "pause": 0.8 },
+        { "together": [
+          { "speaker": "curator", "line": "I thought you’d never ask." },
+          { "inOrder": [
+            { "move": "pose", "thing": "curator in the mirror", "pose": "reach", "seconds": 0.2 },
+            { "move": "pose", "thing": "curator in the mirror", "pose": "stand", "seconds": 0.2 },
+            { "move": "pose", "thing": "curator in the mirror", "pose": "reach", "seconds": 0.3 },
+            { "move": "pose", "thing": "curator in the mirror", "pose": "stand", "seconds": 0.2 },
+            { "move": "pose", "thing": "curator in the mirror", "pose": "reach", "seconds": 0.3 },
+            { "move": "pose", "thing": "curator in the mirror", "pose": "stand", "seconds": 0 }
+          ] }
+        ] },
+        { "speaker": "carter", "line": "Buckle up, handsome." },
+        { "move": "hold", "thing": "curator glove", "seconds": 0.35 },
+        { "pause": 0.25 },
+        { "move": "cover", "with": "dark", "seconds": 0.3 }
+      ],
+      "result": "failure",
+      "explainFrom": "the warning"
+    },
+    "no brakes": {
+      "beats": [
+        { "move": "look", "at": [3.9, 1.2, -5.65] },
+        { "move": "hide", "thing": "suv" },
+        { "move": "hide", "thing": "collar in the mirror" },
+        { "move": "appear", "thing": "suv with its door open" },
+        { "sound": "shared/sounds/door-open.mp3" },
+        { "pause": 0.4 },
+        { "together": [
+          { "move": "walk", "to": "in the driver's seat", "look": [-20, 1.1, -6.1] },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+        ] },
+        { "move": "hide", "thing": "suv with its door open" },
+        { "move": "hide", "thing": "valet" },
+        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
+        { "move": "hold", "thing": "inside the car", "seconds": 0 },
+        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
+        { "pause": 0.3 },
+        { "move": "carry", "by": "drive" },
+        { "together": [
+          { "move": "charge", "thing": "drive", "at": [-24, -12], "seconds": 2.6 },
+          { "inOrder": [{ "pause": 2.3 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+        ] }
+      ],
+      "next": "the port gate"
+    },
+    "the port gate": {
+      "room": "port gate",
+      "spot": "on the port road",
+      "beats": [
+        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
+        { "move": "hold", "thing": "inside the car", "seconds": 0 },
+        { "move": "carry", "by": "drive" },
+        { "together": [
+          { "move": "throw", "thing": "drive", "at": [-0.3, -0.3, 38.5], "arc": 0, "turns": 0, "seconds": 2.9 },
+          { "inOrder": [{ "pause": 0.5 }, { "speaker": "carter", "line": "Okay, the brakes are, like, so over it." }] }
+        ] },
+        { "move": "hide", "thing": "shut gate" },
+        { "move": "appear", "thing": "broken gate" },
+        { "together": [
+          { "move": "flash", "at": [0, 1.5, 41], "color": "#ffffff", "reach": 14, "seconds": 0.25 },
+          { "move": "burst", "at": [0, 1.2, 41], "color": "#8f96a3", "art": "art/debris-splinters.png", "frames": 6, "count": 60, "speed": 7, "size": 0.25 },
+          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
+          { "move": "slide", "thing": "drive", "to": [0, -0.3, 41.8], "seconds": 1.3 }
+        ] },
+        { "move": "cover", "with": "dark", "seconds": 0.3 }
+      ],
+      "result": "failure",
+      "explainFrom": "the warning"
+    },
+    "crane magnet": {
+      "beats": [
+        { "move": "look", "at": [3.9, 1.2, -5.65] },
+        { "move": "hide", "thing": "suv" },
+        { "move": "hide", "thing": "collar in the mirror" },
+        { "move": "appear", "thing": "suv with its door open" },
+        { "sound": "shared/sounds/door-open.mp3" },
+        { "pause": 0.4 },
+        { "together": [
+          { "move": "walk", "to": "in the driver's seat", "look": [-20, 1.1, -6.1] },
+          { "inOrder": [{ "pause": 0.5 }, { "move": "cover", "with": "dark", "seconds": 0.3 }] }
+        ] },
+        { "move": "hide", "thing": "suv with its door open" },
+        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
+        { "move": "hold", "thing": "inside the car", "seconds": 0 },
+        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
+        { "together": [
+          { "speaker": "carter", "line": "It’s already running. So efficient." },
+          { "inOrder": [{ "pause": 0.8 }, { "move": "hold", "thing": "key in the ignition", "seconds": 0.4 }] }
+        ] },
+        { "move": "hold", "thing": "key in the ignition", "amount": 0, "seconds": 0.3 },
+        { "move": "appear", "thing": "magnet" },
+        { "move": "appear", "thing": "magnet chain" },
+        { "move": "carry", "thing": "magnet chain", "by": "magnet" },
+        { "together": [
+          { "move": "slide", "thing": "magnet", "to": [-3.6, 2.5, -4.5], "seconds": 1.7 },
+          { "move": "look", "at": [-20, 2.2, -5.6] }
+        ] },
+        { "pause": 0.3 },
+        { "move": "slide", "thing": "magnet", "to": [3.1, 2.2, -6.1], "seconds": 0.9 },
+        { "move": "carry", "by": "drive" },
+        { "move": "throw", "thing": "drive", "at": [3.1, -0.3, -6.1], "arc": 0.12, "turns": 0, "seconds": 0.25 },
+        { "pause": 0.5 },
+        { "together": [
+          { "speaker": "carter", "line": "Weeeeee! I didn’t know cars could fly." },
+          { "move": "slide", "thing": "drive", "to": [-13, 9.5, -9], "seconds": 3.6 },
+          { "move": "look", "at": [-36, 0.5, -12], "seconds": 3.6 }
+        ] },
+        { "together": [
+          { "move": "slide", "thing": "drive", "to": [-20, 10, -9], "seconds": 1.2 },
+          { "inOrder": [{ "pause": 0.7 }, { "move": "cover", "with": "dark", "seconds": 0.4 }] }
+        ] }
+      ],
+      "next": "the crusher"
+    },
+    "the crusher": {
+      "room": "scrapyard",
+      "spot": "over the scrapyard",
+      "beats": [
+        { "move": "hold", "thing": "back seat in the mirror", "seconds": 0 },
+        { "move": "hold", "thing": "inside the car", "seconds": 0 },
+        { "move": "carry", "by": "drive" },
+        { "move": "slide", "thing": "drive", "to": [0, 4.6, 0], "seconds": 2 },
+        { "move": "look", "at": [0, 6.2, 30] },
+        { "move": "fall", "thing": "drive", "onto": [0, -0.3, 0], "seconds": 0.8 },
+        { "move": "throw", "thing": "drive", "at": [0, -0.3, 0], "arc": 0.15, "turns": 0, "seconds": 0.25 },
+        { "pause": 0.7 },
+        { "together": [
+          { "move": "slide", "thing": "crusher front", "to": [0, 1.75], "seconds": 1.8 },
+          { "move": "slide", "thing": "crusher west side", "to": [-0.95, 0], "seconds": 1.8 },
+          { "move": "slide", "thing": "crusher east side", "to": [0.95, 0], "seconds": 1.8 },
+          { "inOrder": [
+            { "pause": 1 },
+            { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
+            { "move": "burst", "at": [0, 1.4, 1.4], "color": "#8fb4e8", "art": "art/debris-crystals.png", "frames": 6, "count": 40, "speed": 2, "size": 0.12, "seconds": 0.4 },
+            { "move": "cover", "with": "dark", "seconds": 0.3 }
+          ] }
+        ] },
+        { "pause": 0.6 }
+      ],
+      "next": "neat cube"
+    },
+    "neat cube": {
+      "spot": "in the row of cubes",
+      "beats": [
+        { "move": "carry" },
+        { "move": "hide", "thing": "inside the car" },
+        { "move": "hide", "thing": "back seat in the mirror" },
+        { "move": "cover", "with": "dark", "amount": 0, "seconds": 0.4 },
+        { "pause": 1.6 },
+        { "move": "cover", "with": "dark", "seconds": 0.4 }
+      ],
+      "result": "failure",
+      "explainFrom": "the warning"
+    },
+    "reversing": {
+      "beats": [
+        { "move": "hide", "thing": "collar in the mirror" },
+        { "together": [
+          { "move": "slide", "thing": "suv", "to": [-4.3, -7.7], "seconds": 1.6 },
+          { "move": "slide", "thing": "valet", "to": [1.2, -10.4], "hurry": true },
+          { "move": "look", "at": [-4.3, 0.85, -7.7], "seconds": 1.6 },
+          { "move": "flash", "at": [1, 0.8, -5.6], "to": [-8, 0.8, -8], "reach": 12, "seconds": 1.6 }
+        ] },
+        { "pause": 0.4 },
+        { "speaker": "valet", "line": "¡Cuidado!" },
+        { "together": [
+          { "speaker": "carter", "line": "Aw, you too!" },
+          { "inOrder": [{ "pause": 0.35 }, { "move": "charge", "thing": "suv", "seconds": 0.9 }] }
+        ] },
+        { "together": [
+          { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
+          { "move": "tumble", "to": [6.5, -8.2], "turns": -1, "facing": 50, "seconds": 0.8 }
+        ] },
+        { "pause": 0.4 },
+        { "move": "cover", "with": "dark", "seconds": 0.5 }
+      ],
+      "result": "failure",
+      "explainFrom": "the warning"
+    },
+    "keys dropped": {
+      "beats": [
+        { "move": "look", "at": "puddle with keys" },
+        { "move": "appear", "thing": "falling keys" },
+        { "move": "hold", "thing": "hand letting go", "seconds": 0.2 },
+        { "move": "fall", "thing": "falling keys", "onto": [1.9, 0.1, -7.15], "turns": 1, "seconds": 0.5 },
+        { "move": "hide", "thing": "falling keys" },
+        { "move": "appear", "thing": "puddle with keys" },
+        { "move": "burst", "at": [1.9, 0.1, -7.15], "color": "#8fb4e8", "count": 24, "speed": 1.6, "size": 0.03, "seconds": 0.5 },
+        { "move": "hold", "thing": "hand letting go", "amount": 0, "seconds": 0.3 },
+        { "pause": 0.4 },
+        { "sound": "shared/sounds/door-open.mp3" },
+        { "move": "hide", "thing": "collar in the mirror" },
+        { "move": "appear", "thing": "curator" },
+        { "move": "appear", "thing": "captain" },
+        { "together": [
+          { "move": "look", "at": [4.7, 1.3, -7.6] },
+          { "move": "slide", "thing": "curator", "to": [4.9, -7.7] },
+          { "move": "slide", "thing": "captain", "via": [[6.9, -6.6]], "to": [5.9, -7.2] }
+        ] },
+        { "move": "pose", "thing": "captain", "pose": "raise" },
+        { "move": "pose", "thing": "curator", "pose": "surrender" },
+        { "move": "appear", "thing": "signet ring" },
+        { "speaker": "captain", "line": "Buyer and Curator in custody. Port team has the shipment." },
+        { "move": "pose", "thing": "valet", "pose": "stand" },
+        { "speaker": "carter", "line": "Director? I, like, totally owe you a drink." },
+        { "together": [
+          { "speaker": "director", "line": "Make it two. One for the man who called." },
+          { "inOrder": [{ "pause": 0.8 }, { "move": "look", "at": [0.1, 1.4, -6.9] }] }
+        ] },
+        { "pause": 0.6 },
+        { "move": "cover", "with": "dark", "seconds": 0.6 },
+        { "pause": 0.8 },
+        { "desk": "ring", "item": "phone" },
+        { "pause": 2.2 }
+      ],
+      "result": "success",
+      "report": ["Buyer detained.", "Shipment seized.", "Carter clear."]
     }
   }
 }

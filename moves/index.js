@@ -11,6 +11,7 @@ import fall from './fall.js';
 import flash from './flash.js';
 import hide from './hide.js';
 import hold from './hold.js';
+import keel from './keel.js';
 import launch from './launch.js';
 import look from './look.js';
 import open from './open.js';
@@ -31,8 +32,8 @@ import tumble from './tumble.js';
 import walk from './walk.js';
 
 const all = [
-  appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, launch, look, open, pose,
-  shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple, tumble,
+  appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, keel, launch, look, open,
+  pose, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple, tumble,
   walk,
 ];
 
