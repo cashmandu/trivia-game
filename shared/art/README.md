@@ -4,7 +4,7 @@ Pictures that more than one scenario can use. How the arms work is in `scenarios
 
 ## Carter's arms
 
-Cut from Cashus's pictures of her hands, straightened, and bent into the steps in between. 460 pixels are a metre. Each hand is 116 x 144 pixels with the wrist at 58, 94, and a strip has six of them, from open to closed. The bare arm is 64 x 262 pixels. The gold bracelet is on the right wrist.
+Cut from Cashus's pictures of her hands, straightened, and bent into the steps in between. 460 pixels are a metre. Each hand is 116 x 144 pixels with the wrist at 58, 94, and a strip has six of them, from open to closed. The bare arm is 64 x 262 pixels: the arm of the guest in the vermilion gown, a little slimmer and in the skin of Carter's own forearm, until there is a picture of Carter's. The gold bracelet is on the right wrist.
 
 | Picture | Shows | Used for |
 | --- | --- | --- |

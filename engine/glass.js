@@ -6,10 +6,10 @@ import { pack } from './surface.js';
 import { toView } from './camera.js';
 import { gleam, lampsReaching, lightAt, parts } from './lighting.js';
 
-const FROM_INSIDE = 0.45; // how much of the tint someone behind the glass notices, whose eyes are used to it
+const FROM_INSIDE = 0.62; // how much of the tint someone behind the glass notices, whose eyes are used to it
 const STRAIGHT_ON = 0.08; // how much shows in glass seen from straight ahead
-const ASIDE = 0.45; // and how much more at a slant
-const GLINT = 190; // how bright a lamp glints in it, out of 255
+const ASIDE = 0.22; // and how much more at a slant
+const GLINT = 70; // how bright a lamp glints in it, out of 255
 const DAZZLING = 205; // a lamp this bright, out of 255, shines through any tint
 const SPOT = new Float64Array(6); // a place on the glass, and which way it faces there
 const STREET = [150, 132, 108]; // what is around it, in full light

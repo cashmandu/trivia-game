@@ -121,6 +121,22 @@ test('everything about an arm survives the trip to a worker', () => {
   assert.doesNotThrow(() => structuredClone(stage.thing('left arm')));
 });
 
+test('an arm is made of whole pixels of the feed, also when that is drawn at twice the size', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], turn: 25 });
+  const fine = new Renderer(FEED.width * 2, FEED.height * 2, { looks: 2 });
+  fine.drawRoom(stage, new Map());
+  let painted = 0;
+  for (let y = 0; y < FEED.height * 2; y += 2) {
+    for (let x = 0; x < FEED.width * 2; x += 2) {
+      const four = [0, 1, FEED.width * 2, FEED.width * 2 + 1].map((off) => fine.owner[y * FEED.width * 2 + x + off]);
+      assert.equal(new Set(four).size, 1, `the pixel at ${x / 2}, ${y / 2}`);
+      painted += Number(four[0] > 0);
+    }
+  }
+  assert.ok(painted > 300, `${painted} pixels`);
+});
+
 test('only an arm can reach', () => {
   const { play } = setUp({ handle: { size: [0.1, 0.1], at: [0, 1], color: '#ffff00' } });
   assert.throws(() => play({ move: 'reach', thing: 'handle', away: true }), /cannot reach/);
