@@ -482,8 +482,8 @@
 <g>
 <rect x="1589.3" y="854.5" width="95" height="44.4" fill="#0b0b12" rx="10"/>
 <text x="1732" y="882" font-size="15" fill="#fff" text-anchor="middle">Black SUV</text>
-<circle cx="1542.2" cy="783.2" r="7" fill="#1f7a55" stroke="#fff" stroke-width="2"/>
-<text x="1513.6" y="792" font-size="14" fill="#fff" text-anchor="middle">Valet</text>
+<circle cx="1530" cy="904" r="7" fill="#1f7a55" stroke="#fff" stroke-width="2"/>
+<text x="1500" y="909" font-size="14" fill="#fff" text-anchor="middle">Valet</text>
 </g>
 <g>
 <rect x="609.4" y="319" width="50.6" height="26.4" fill="none" stroke="#1b2b45" stroke-width="7"/>
@@ -681,11 +681,10 @@
 <rect x="1878.8" y="121" width="37.4" height="37.4" fill="#e3d3b4"/>
 <text x="1898.6" y="178.2" font-size="15" fill="#fff" text-anchor="middle">Guard hut</text>
 <text x="1711.6" y="70.4" font-size="19" fill="#fff" text-anchor="middle" font-weight="600">Port gate</text>
-<text x="1812.8" y="184" font-size="13" fill="#c9d2e3" text-anchor="middle">Not built yet</text>
 </g>
 <g>
-<polyline points="1625.8,924 1566.4,917.4 1562,870 1574,826 1562,741.4 1529,642.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
-<polyline points="1625.8,924 1566.4,917.4 1562,870 1574,826 1562,741.4 1529,642.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1529,642.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
+<polyline points="1672,926 1621,926 1566.4,917.4 1562,870 1574,826 1562,741.4 1529,642.4 1320,631.4 1267.2,627 1267.2,565.4 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
 <polyline points="1293.6,312.4 1003.2,242 721.6,242" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
@@ -700,8 +699,8 @@
 <polyline points="475.2,394.9 198,394.9 198,624.8 761,624.8 814,605" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
-<polyline points="814,605 925,653 1320,657.8 1570.8,677.6 1562,800.8 1669.8,807.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
-<polyline points="814,605 925,653 1320,657.8 1570.8,677.6 1562,800.8 1669.8,807.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="814,605 925,653 1320,657.8 1570.8,677.6 1556,741 1556,905 1575,926 1621,926" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
+<polyline points="814,605 925,653 1320,657.8 1570.8,677.6 1556,741 1556,905 1575,926 1621,926" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
 <circle cx="827.2" cy="523.6" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
@@ -764,8 +763,8 @@
 <text x="1660" y="881.98" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">5D</text>
 </g>
 <g>
-<circle cx="1621" cy="828" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
-<text x="1621" y="833.28" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">5T</text>
+<circle cx="1540" cy="938" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
+<text x="1540" y="943.28" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">5T</text>
 </g>
 <g>
 <circle cx="1817.2" cy="132" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
@@ -796,12 +795,12 @@
 <text x="814" y="613.36" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">4</text>
 </g>
 <g>
-<circle cx="1669.8" cy="807.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
-<text x="1669.8" y="815.76" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">5</text>
+<circle cx="1621" cy="926" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
+<text x="1621" y="934.36" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">5</text>
 </g>
 <g>
-<circle cx="1625.8" cy="924" r="9" fill="#e8401f" stroke="#fff" stroke-width="3"/>
-<text x="1668" y="930" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">Start</text>
+<circle cx="1672" cy="926" r="9" fill="#e8401f" stroke="#fff" stroke-width="3"/>
+<text x="1712" y="932" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">Start</text>
 </g>
 <polyline points="1738,943.8 1848,943.8" fill="none" stroke="#fff" stroke-width="3"/>
 <text x="1793" y="937.2" font-size="15" fill="#fff" text-anchor="middle">5 metres</text>
