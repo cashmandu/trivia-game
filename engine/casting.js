@@ -7,6 +7,9 @@
 import { CLEAR } from './surface.js';
 
 const SIZE = 192; // pixels across a lamp's picture
+const TILE = 8; // and across a part of it, to look up quickly how near anything in there is
+const TILES = SIZE / TILE;
+const MARGIN = 0.04; // metres; how far in front of a surface its light is judged
 const NEAREST = 0.35; // metres; the lamp itself is closer than this
 const SLACK = 0.05; // metres; how much further off counts as behind something
 const STEP = 0.05; // metres; someone swaying less than this keeps the same shadow
@@ -34,6 +37,7 @@ class LampView {
     this.slope = Math.tan(half + 0.02);
     this.near = new Float32Array(SIZE * SIZE); // 1 / distance, 0 for nothing
     this.who = new Uint16Array(SIZE * SIZE);
+    this.tiles = new Float32Array(TILES * TILES); // the largest of near in each part
     this.still = null; // the same two, with only the things that have not moved
     this.restless = new Set(); // names of the things that have
     this.keys = new Map(); // what each thing looked like last time
@@ -71,6 +75,48 @@ class LampView {
       this.who.set(this.still.who);
     }
     this.add(moving);
+    this.tiles.fill(0);
+    for (let i = 0; i < this.near.length; i++) {
+      const tile = Math.floor(i / SIZE / TILE) * TILES + Math.floor((i % SIZE) / TILE);
+      if (this.near[i] > this.tiles[tile]) this.tiles[tile] = this.near[i];
+    }
+  }
+
+  /** Is nothing at all between the lamp and any spot in a box, from corner low to corner high? When in doubt it says no. */
+  isClear(low, high) {
+    if (this.waiting) this.take();
+    const { from, toward, side, over, near, tiles } = this;
+    let [left, right, top, bottom, furthest] = [Infinity, -Infinity, Infinity, -Infinity, 0];
+    for (let corner = 0; corner < 8; corner++) {
+      const dx = (corner & 1 ? high[0] + MARGIN : low[0] - MARGIN) - from[0];
+      const dy = (corner & 2 ? high[1] + MARGIN : low[1] - MARGIN) - from[1];
+      const dz = (corner & 4 ? high[2] + MARGIN : low[2] - MARGIN) - from[2];
+      const ahead = dx * toward[0] + dy * toward[1] + dz * toward[2];
+      if (ahead < NEAREST) return false;
+      const share = this.scale / ahead;
+      const across = SIZE / 2 - 0.5 + (dx * side[0] + dy * side[1] + dz * side[2]) * share;
+      const down = SIZE / 2 - 0.5 + (dx * over[0] + dy * over[1] + dz * over[2]) * share;
+      if (across < left) left = across;
+      if (across > right) right = across;
+      if (down < top) top = down;
+      if (down > bottom) bottom = down;
+      if (ahead > furthest) furthest = ahead;
+    }
+    left = Math.max(0, Math.floor(left));
+    top = Math.max(0, Math.floor(top));
+    right = Math.min(SIZE - 1, Math.floor(right) + 1);
+    bottom = Math.min(SIZE - 1, Math.floor(bottom) + 1);
+    const limit = 1 / (furthest - SLACK);
+    for (let y = Math.floor(top / TILE); y * TILE <= bottom; y++) {
+      for (let x = Math.floor(left / TILE); x * TILE <= right; x++) {
+        if (tiles[y * TILES + x] <= limit) continue;
+        // Something here is near enough. Is it in the part that counts?
+        for (let py = Math.max(top, y * TILE); py <= Math.min(bottom, y * TILE + TILE - 1); py++) {
+          for (let px = Math.max(left, x * TILE); px <= Math.min(right, x * TILE + TILE - 1); px++) if (near[py * SIZE + px] > limit) return false;
+        }
+      }
+    }
+    return true;
   }
 
   add(casters) {
@@ -191,6 +237,7 @@ export class Casting {
       if (old?.now !== now) view.waiting = inLight;
       this.views.set(place, { view, now });
       lamp.view = view;
+      lamp.shade = now; // changes when what the lamp sees does
     }
   }
 }
