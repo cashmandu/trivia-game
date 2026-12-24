@@ -67,6 +67,7 @@ export function drawScreen(surface, game) {
       surface.frame(area.x - 2, area.y - 2, area.width + 4, area.height + 4, colors.accent);
     }
   }
+  if (player.show.behind) drawChatter(surface, player.show.behind, scenario, context);
   if (desk.reading) {
     const { reading } = desk;
     const pictures = { art: art.get(reading.def.art)?.frame(time), page: itemPicture(reading, 'open', game) };
@@ -131,7 +132,7 @@ function drawBadge(surface, { scenario, art, player }, { colors, time }) {
   const [x, y] = [FEED.x + 6, FEED.y + 6];
   surface.rect(x - 1, y - 1, 28, 28, colors.ink);
   surface.rect(x, y, 26, 26, person.color);
-  const talking = player.show.subtitle?.speaker === scenario.onFeed;
+  const talking = [player.show.subtitle, player.show.behind].some((words) => words?.speaker === scenario.onFeed);
   const face = faceOf(person, { talking, face: player.stage.face, time });
   const portrait = (art.get(lookOf(face)?.art) ?? art.get(person.portrait))?.frame(time);
   if (portrait) surface.copy(portrait, x, y);
@@ -155,6 +156,20 @@ function drawSubtitle(surface, { speaker, line }, scenario, { colors, room }) {
   surface.rect(x, y, width, height, colors.ink);
   surface.textCentered(person.name, middle, y + 4, person.color);
   rows.forEach((row, i) => surface.textCentered(row, middle, y + 15 + i * LINE_HEIGHT, colors.paper));
+}
+
+/** What people say in the background: small and dim, along the bottom of the feed. */
+function drawChatter(surface, { speaker, line }, scenario, { colors, room }) {
+  const { name, color } = scenario.people[speaker];
+  const free = { ...room, from: Math.max(room.from, FEED.x + 4), to: Math.min(room.to, FEED.x + FEED.width - 4) };
+  const rows = wrapText(`${name}: ${line}`, free.to - free.from - 10);
+  const height = rows.length * LINE_HEIGHT + 4;
+  const width = Math.max(...rows.map(textWidth)) + 10;
+  const x = leftOf(width, free);
+  const y = FEED.y + FEED.height - height - 4;
+  surface.rect(x, y, width, height, colors.ink);
+  rows.forEach((row, i) => surface.text(row, x + 5, y + 3 + i * LINE_HEIGHT, mix(colors.ink, colors.paper, 0.6)));
+  surface.text(`${name}:`, x + 5, y + 3, mix(colors.ink, color, 0.75));
 }
 
 function drawQuestion(surface, player, context) {

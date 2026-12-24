@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { allBeats, artPaths, drawnArt, isFile, modelArt, modelPaths, resolvePath, soundNames, surfacesOf } from '../engine/assets.js';
 import { autoplay, exits, routes } from '../engine/autoplay.js';
-import { beatType, beatTypes } from '../engine/beats.js';
+import { beatType, beatTypes, beatsInside } from '../engine/beats.js';
 import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
@@ -108,12 +108,7 @@ function checkBasics(scenario, rooms, errors) {
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
       if (thing.shape && !['card', 'panel', 'box', 'model'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
-      for (const [look, value] of Object.entries(thing.looks ?? {})) {
-        if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
-        if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
-        if (value?.talk && (['walk', 'cross', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
-        if (value?.steps !== undefined && !(value.steps > 0 && value.frames > 1)) errors.push(`${where}: the look "${look}" needs "steps" above 0, and more than one of "frames"`);
-      }
+      checkLooks(thing.looks ?? {}, where, errors);
       if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
         const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows'];
@@ -136,7 +131,10 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.views) {
         for (const [view, path] of Object.entries(thing.views)) {
           if (!VIEWS[view]) errors.push(`${where} has unknown view "${view}"; use ${list(VIEWS)}`);
-          if (typeof path !== 'string') errors.push(`${where}: the view "${view}" needs an art file`);
+          const { art, looks = {}, blink } = lookOf(path) ?? {};
+          if (typeof art !== 'string') errors.push(`${where}: the view "${view}" needs an art file`);
+          if (blink !== undefined && typeof lookOf(blink)?.art !== 'string') errors.push(`${where}: the view "${view}" needs "blink" to be an art file`);
+          checkLooks(looks, `${where}, seen from the view "${view}"`, errors);
         }
         if ((thing.shape ?? 'card') !== 'card') errors.push(`${where} has "views", which only a card can have`);
         if (thing.facing === undefined) errors.push(`${where} has "views", so it needs a "facing"`);
@@ -155,6 +153,15 @@ function checkBasics(scenario, rooms, errors) {
       }
       if (room.spots?.[thingName]) errors.push(`${where} has the same name as a spot`);
     }
+  }
+}
+
+function checkLooks(looks, where, errors) {
+  for (const [look, value] of Object.entries(looks)) {
+    if (!LOOKS.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${LOOKS.join(', ')}`);
+    if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
+    if (value?.talk && (['walk', 'cross', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
+    if (value?.steps !== undefined && !(value.steps > 0 && value.frames > 1)) errors.push(`${where}: the look "${look}" needs "steps" above 0, and more than one of "frames"`);
   }
 }
 
@@ -238,6 +245,10 @@ function checkBeat(beat, context) {
     case 'together':
     case 'inOrder':
       return beat[type].forEach((inner) => checkBeat(inner, context));
+    case 'background':
+      if (!isBeats(beat.background) || !isBeats(beat.until)) return problem('"background" and "until" must both be lists of beats');
+      if (beat.background.some(isMoreThanChat)) problem('people in the "background" are cut off at any moment, so they can only use lines, pauses, and the moves pose and face');
+      return beatsInside(beat).forEach((inner) => checkBeat(inner, context));
     case 'desk': {
       const item = items[beat.item];
       if (!item) return problem(`there is no "${beat.item}" on the desk`);
@@ -256,6 +267,15 @@ function checkBeat(beat, context) {
       return checkMove(beat, context);
   }
 }
+
+const isBeats = (beats) => Array.isArray(beats) && beats.length > 0;
+
+/** Would it look wrong to break this off half way? */
+const isMoreThanChat = (beat) => {
+  const type = beatType(beat);
+  if (['together', 'inOrder'].includes(type)) return beat[type].some(isMoreThanChat);
+  return !['line', 'pause'].includes(type) && !['pose', 'face'].includes(beat.move);
+};
 
 function checkMove(beat, { room, problem }) {
   const move = moves[beat.move];

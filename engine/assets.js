@@ -3,7 +3,7 @@
 
 import { Surface, CLEAR, pack } from './surface.js';
 import { solidFrom } from './solids.js';
-import { beatType } from './beats.js';
+import { beatType, beatsInside } from './beats.js';
 import { lookOf, otherPictures } from './looks.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 
@@ -38,7 +38,7 @@ export function artPaths(scenario, rooms) {
 
 /** Every beat in a scenario, including those inside others. */
 export function allBeats(scenario) {
-  const inside = (beats = []) => beats.flatMap((beat) => [beat, ...inside(beat.together), ...inside(beat.inOrder)]);
+  const inside = (beats = []) => beats.flatMap((beat) => [beat, ...inside(beatsInside(beat))]);
   return Object.values(scenario.scenes ?? {}).flatMap(({ beats, question }) => [
     ...inside(beats),
     ...inside(question?.timer?.waiting),

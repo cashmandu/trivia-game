@@ -72,6 +72,7 @@ After a `failure` the player chooses to restart from the checkpoint or from the 
 | `{ "move": "fall", "thing": "piano", "onto": "camera" }` | Plays a move |
 | `{ "together": [ … ] }` | Plays beats at once and waits for the slowest |
 | `{ "inOrder": [ … ] }` | A sequence inside a `together` |
+| `{ "background": [ … ], "until": [ … ] }` | People chat on in the background while something else goes on, such as a phone call. Their lines are small and dim, along the bottom of the feed. When the beats in `until` are over, they are cut off, even in the middle of a line. If they run out of things to say first, they fall silent, so write enough. Only lines, pauses, and the moves `pose` and `face` can be in the background |
 | `{ "text": ["…", "…"] }` | Fades in lines on black |
 | `{ "desk": "ring", "item": "phone" }` | A phone can `ring` or `hangUp`. A letter can `deliver` |
 | `{ "waitFor": "phone.answered" }` | Also `<letter>.opened` and `<letter>.closed`. It counts if it already happened |
@@ -231,6 +232,19 @@ All are optional. `cross` and `leave` fall back to `walk`, and everything falls 
 ```
 
 `art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. While someone is in sight they never skip a side, so with only some of the pictures they keep the one they show until they are out of the picture. Someone who walks, poses, or talks towards us shows their `looks` instead.
+
+Someone who faces a friend can also talk and pose without turning to us. Give that view its own `looks`, and `blink` if you have it, made from that side and flipped along with it:
+
+```json
+"views": {
+  "quarter": {
+    "art": "art/baron-quarter.png",
+    "blink": "art/baron-quarter-blink.png",
+    "looks": { "talk": { "art": "art/baron-quarter-speaking.png", "frames": 2, "framesPerSecond": 5 }, "raise": "art/baron-quarter-sip.png" }
+  },
+  "back": "art/baron-back.png"
+}
+```
 
 **People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They stop while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
 

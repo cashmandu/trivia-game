@@ -106,6 +106,10 @@ const mistakes = {
     (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { idle: true, gestures: [{ view: 'front' }] }),
     /needs "steps"/,
   ],
+  'a walk in the background': [
+    ({ scenes }) => (scenes.inside.beats[1] = { background: [{ move: 'look', at: 'road' }], until: [{ pause: 1 }] }),
+    /people in the "background" are cut off/,
+  ],
   'an unknown view': [(_, rooms) => (rooms.gatehouse.things.knight.views = { top: 'art/x.png' }), /unknown view "top"/],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],

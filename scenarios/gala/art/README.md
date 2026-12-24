@@ -180,6 +180,8 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `guest-man-<number>`, `guest-woman-<number>` | facing us | `art` |
 | the same with `-quarter`, `-side`, `-quarter-back` or `-back` | seen from there, heading right | the view of that name |
 | the same with `-quarter-lift`, `-quarter-sip`, `-quarter-laugh` or `-quarter-talk` | raising a glass, sipping, laughing, talking | a gesture, view `quarter` |
+| `guest-man-42-quarter-speaking`, `guest-woman-23-quarter-speaking` | talking, a strip of 2, for the baron and baroness | `talk` in the `looks` of the view `quarter` |
+| the same two with `-quarter-blink` | eyes shut | `blink` of the view `quarter` |
 
 Only the guests recoloured from two of the eight, a clean-shaven man with short hair and a woman in a sleeveless gown, have the gestures.
 

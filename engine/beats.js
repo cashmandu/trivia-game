@@ -6,18 +6,21 @@ import { moves, withDefaults } from '../moves/index.js';
 
 const WORDS_PER_SECOND = 2.9;
 const PAUSE_AFTER_LINE = 0.25;
+const BEHIND_VOLUME = 0.35; // from 0 to 1, for people chatting in the background
 
 export const beatTypes = {
   // { "speaker": "carter", "line": "Which room do I take?", "voice": "audio/x.mp3" }
-  line(beat, { stage, sound, show }) {
-    const spoken = beat.voice && sound.lengthOf(beat.voice);
-    const length = spoken || Math.max(1.1, beat.line.split(/\s+/).length / WORDS_PER_SECOND);
-    if (beat.voice) sound.play(beat.voice);
-    show.subtitle = { speaker: beat.speaker, line: beat.line };
-    stage.talk(beat.speaker, true);
+  line(beat, { stage, sound, show, behind }) {
+    const { speaker, line, voice } = beat;
+    const spoken = voice && sound.lengthOf(voice);
+    const length = spoken || Math.max(1.1, line.split(/\s+/).length / WORDS_PER_SECOND);
+    if (voice) sound.play(voice, behind ? BEHIND_VOLUME : 1);
+    const place = behind ? 'behind' : 'subtitle';
+    show[place] = { speaker, line, voice };
+    stage.talk(speaker, true);
     return countdown(length + PAUSE_AFTER_LINE, () => {
-      show.subtitle = null;
-      stage.talk(beat.speaker, false);
+      show[place] = null;
+      stage.talk(speaker, false);
     });
   },
 
@@ -53,6 +56,25 @@ export const beatTypes = {
 
   // { "inOrder": [ ...beats ] } is for a sequence inside a "together".
   inOrder: (beat, world) => sequence(beat.inOrder, world),
+
+  // { "background": [ ...beats ], "until": [ ...beats ] } lets people chat on
+  // quietly while something else goes on, and cuts them off when that is over.
+  background(beat, world) {
+    const { stage, sound, show } = world;
+    const chat = sequence(beat.background, { ...world, behind: true });
+    const main = sequence(beat.until, world);
+    let chatting = true;
+    return (seconds) => {
+      const over = main(seconds);
+      if (!over && chatting) chatting = !chat(seconds);
+      if (over && show.behind) {
+        stage.talk(show.behind.speaker, false);
+        if (show.behind.voice) sound.stop(show.behind.voice);
+        show.behind = null;
+      }
+      return over;
+    };
+  },
 
   // { "text": ["Barcelona, 23:47."] } fades lines in, one by one, on black.
   text(beat, { show }) {
@@ -94,8 +116,11 @@ export function startBeat(beat, world) {
   return beatTypes[type](beat, world);
 }
 
+/** The beats inside this one, if it is the kind that has any. */
+export const beatsInside = ({ together = [], inOrder = [], background = [], until = [] }) => [...together, ...inOrder, ...background, ...until];
+
 /** Does anyone speak during this beat? */
-export const hasLine = (beat) => 'line' in beat || (beat.together ?? beat.inOrder ?? []).some(hasLine);
+export const hasLine = (beat) => 'line' in beat || beatsInside(beat).some(hasLine);
 
 /**
  * Run beats one after another. `from` skips to a later beat, and
