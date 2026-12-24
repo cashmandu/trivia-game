@@ -115,7 +115,7 @@ The guest who stops Carter in the museum hall is `guest-man-20`. These pictures 
 
 ### The banana and its guard
 
-None of these pictures are here yet. Until they come, the guard and the banana in the back hallway show as plain boxes. Make every picture of the guard the same size in pixels.
+None of these pictures are here yet. Until they come, the guard in the back hallway shows as a plain box. The banana, its tape and the peeled one in Carter's hand need no pictures: they are 3D models in `../models/`. Make every picture of the guard the same size in pixels.
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
@@ -124,8 +124,6 @@ None of these pictures are here yet. Until they come, the guard and the banana i
 | `guard-talk` | the same | talking | look `talk` |
 | `guard-palm` | the same | horrified, one hand up | look `palm` |
 | `guard-reach` | the same | taping a banana to the wall | look `reach` |
-| `banana` | 0.22 x 0.12 | the banana on the wall | `art`, on a `card` or `panel` in place of the box |
-| `banana-in-hand` | 109 x 36 pixels or larger | in Carter's hand, peeled | `art` of `banana in hand`, brought up with `hold` |
 
 ## Bidders
 
