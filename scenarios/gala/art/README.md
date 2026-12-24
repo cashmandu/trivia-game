@@ -105,29 +105,35 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 
 ### The admirer
 
-The guest who stops Carter in the museum hall is `guest-man-20`. These pictures of him are not here yet. Until they come he shows `guest-man-20`. He has no steps yet, so he walks up while Carter looks at a sculpture, and stays when she leaves. Once `admirer-cross` is here, let him `slide` from [3.6, 7.2] to [0.5, 5.65] at the start of `the admirer`, and off to [4.6, 3.2] in `dismissed`. All of them must be the same size in pixels, so if the bow needs a wider picture, widen the others to match.
+The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels, a strip of two is twice as wide. `guest-man-20`, the guest he was made from, is free for someone else.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
-| `admirer-talk` | talking | look `talk` |
-| `admirer-walk` | walking toward us | look `walk` |
-| `admirer-cross` | walking sideways, nose in the air | look `cross` |
+| `admirer` | standing | `art` |
+| `admirer-talk` | talking, a strip of 2 | look `talk` |
+| `admirer-walk` | walking toward us, a strip of 2 | look `walk` |
+| `admirer-cross` | walking sideways, a strip of 2 | look `cross` |
 | `admirer-leave` | seen from behind | look `leave` |
-| `admirer-bow` | a slight bow | look `reach` |
+| `admirer-bow-half` | half way into his bow | look `grip` |
+| `admirer-bow` | bowing | look `reach` |
 | `admirer-curious` | an inquisitive face | look `raise` |
 | `admirer-scoff` | scoffing | look `palm` |
 
 ### The banana and its guard
 
-None of these pictures are here yet. Until they come, the guard in the back hallway shows as a plain box. The banana, its tape and the peeled one in Carter's hand need no pictures: they are 3D models in `../models/`. Make every picture of the guard the same size in pixels.
+All pictures of the guard are 78 x 154 pixels, a strip of two is twice as wide. The banana, its tape and the peeled one in Carter's hand need no pictures: they are 3D models in `../models/`.
 
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `guard` | 0.70 x 1.85 | standing | `art` |
-| `guard-walk` | the same | hurrying toward us | look `walk` |
-| `guard-talk` | the same | talking | look `talk` |
-| `guard-palm` | the same | horrified, one hand up | look `palm` |
-| `guard-reach` | the same | taping a banana to the wall | look `reach` |
+| Picture | Shows | Goes in |
+| --- | --- | --- |
+| `guard` | standing | `art` |
+| `guard-walk` | hurrying toward us, a strip of 2 | look `walk` |
+| `guard-talk` | talking, a strip of 2 | look `talk` |
+| `guard-palm` | horrified, one hand up | look `palm` |
+| `guard-reach` | taping a banana to the wall on his right, seen from the side | look `reach` |
+
+### Carter's legs
+
+`carter-legs`, 0.43 x 1.05 m, seen from behind with blood along the top, is what stays standing at the end of `sunflower`.
 
 ## Bidders
 
@@ -169,6 +175,10 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `carter-hands-ignition` | 320 x 180 pixels | turning the key, fills the feed | a thing that is brought up with `hold` |
 | `carter-hand-door` | 0.33 x 0.33 | her left hand with hooked fingers, and the cuff of the glove; the forearm ends there, so it should leave the feed at the cuff | a card `on` a door |
 | `carter-hand-ignition` | 320 x 180 pixels | only the hand, the key and the lock, cut from `carter-hands-ignition` | a thing that is brought up with `hold` |
+| `carter-hands-taking` | 232 x 143 pixels | reaching for something, her fingers in the middle of the feed | a thing that is brought up with `hold` |
+| `carter-hands-catching` | 121 x 143 pixels | both palms up, side by side | a thing that is brought up with `hold` |
+| `carter-hands-shielding` | 198 x 136 pixels | both hands up against something that falls | a thing that is brought up with `hold` |
+| `carter-hands-glove` | 180 x 149 pixels | tugging at a glove | a thing that is brought up with `hold` |
 | `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
 | `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |
 
@@ -190,6 +200,8 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `door-frame` | 1.36 x 2.76 | its frame | `art` |
 | `double-door` | 2.93 x 3.30 | stand-in for the ornate door at the end of the hallway, made of `door` and `door-frame` | `front` of a box |
 | `hallway-rug` | 9.00 x 3.00 | the rug in the hallway | `top` of a box |
+| `cubist-portrait` | 1.50 x 1.90 | the large painting in the Picasso room | `front` of a box |
+| `cubist-still-life` | 1.40 x 1.00 | the small painting in the Picasso room | `front` of a box |
 | `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
 | `marble-head` | 0.89 x 1.40 | marble head | `art` |
 | `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |

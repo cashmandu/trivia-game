@@ -266,18 +266,23 @@
         { "move": "look", "at": [0, 4.4, 9.5] },
         { "pause": 1 },
         { "move": "look", "at": [-6.8, 2.6, 11] },
-        { "pause": 1 },
-        { "move": "appear", "thing": "admirer", "note": "he walks up while she looks away, until there are pictures of him walking" }
+        { "pause": 1 }
       ],
       "next": "the admirer"
     },
     "the admirer": {
       "beats": [
-        { "move": "look", "at": [0.5, 1.5, 5.65] },
-        { "pause": 0.3 },
+        { "together": [
+          { "move": "slide", "thing": "admirer", "to": [0.5, 5.65] },
+          { "inOrder": [{ "pause": 0.2 }, { "move": "look", "at": [0.5, 1.5, 5.65] }] }
+        ] },
+        { "pause": 0.2 },
+        { "move": "pose", "thing": "admirer", "pose": "grip", "note": "half way into his bow, and half way out of it below" },
         { "move": "pose", "thing": "admirer", "pose": "reach" },
-        { "speaker": "admirer", "line": "Madam, you look absolutely ravishing tonight." },
+        { "pause": 0.7 },
+        { "move": "pose", "thing": "admirer", "pose": "grip" },
         { "move": "pose", "thing": "admirer", "pose": "stand" },
+        { "speaker": "admirer", "line": "Madam, you look absolutely ravishing tonight." },
         { "speaker": "carter", "line": "Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup." },
         { "move": "pose", "thing": "admirer", "pose": "raise" },
         { "pause": 0.5 },
@@ -333,6 +338,7 @@
         { "pause": 1.1 },
         { "together": [
           { "speaker": "admirer", "line": "A shame, the lower classes truly must educate themselves. I despise peasants." },
+          { "inOrder": [{ "pause": 1.8 }, { "move": "slide", "thing": "admirer", "to": [4.6, 3.2] }] },
           { "inOrder": [{ "pause": 0.4 }, { "move": "look", "at": [1, 1.5, 5.65], "seconds": 1.2 }] }
         ] },
         { "move": "pose", "thing": "admirer", "pose": "stand" }
@@ -382,7 +388,12 @@
       "next": "doors"
     },
     "doors": {
-      "beats": [{ "speaker": "carter", "line": "Okay, so many doors. Which room do I take, babe?" }],
+      "beats": [
+        { "move": "hold", "thing": "hands on her glove" },
+        { "pause": 0.7 },
+        { "move": "hold", "thing": "hands on her glove", "amount": 0 },
+        { "speaker": "carter", "line": "Okay, so many doors. Which room do I take, babe?" }
+      ],
       "question": {
         "prompt": "Who painted the melting clocks?",
         "correct": "C",
@@ -829,9 +840,13 @@
           { "speaker": "carter", "line": "Aw, I don’t even play." }
         ] },
         { "move": "hide", "thing": "hoist rope" },
-        { "move": "fall", "thing": "piano from below", "onto": "camera", "seconds": 1 },
+        { "together": [
+          { "move": "fall", "thing": "piano from below", "onto": "camera", "seconds": 1 },
+          { "inOrder": [{ "pause": 0.35 }, { "move": "hold", "thing": "shielding hands", "seconds": 0.3 }] }
+        ] },
         { "move": "cover", "with": "dark", "seconds": 0.1 },
         { "move": "hide", "thing": "piano from below" },
+        { "move": "hide", "thing": "shielding hands" },
         { "move": "tumble", "turns": 0, "facing": 35, "seconds": 0.2 },
         { "together": [
           { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "amount": 0.6, "seconds": 0.1 },
@@ -862,12 +877,14 @@
             { "pause": 0.4 },
             { "move": "pose", "thing": "auctioneer", "pose": "point", "seconds": 0 },
             { "move": "throw", "thing": "c4", "at": [-50.1, 1.25, 16.25], "arc": 2, "turns": 3, "seconds": 1.2 },
-            { "move": "hold", "thing": "c4", "seconds": 0.15 }
-          ] }
+            { "move": "hold", "thing": "c4", "amount": 1.45, "seconds": 0.15 }
+          ] },
+          { "inOrder": [{ "pause": 1.1 }, { "move": "hold", "thing": "catching hands", "amount": 0.38, "seconds": 0.4 }] }
         ] },
         { "speaker": "carter", "line": "Quick? I can, like, barely think slow." },
         { "speaker": "carter", "line": "Oh Fuuuuuuu" },
         { "move": "hide", "thing": "c4" },
+        { "move": "hide", "thing": "catching hands" },
         { "together": [
           { "move": "flash", "at": "camera", "color": "#ffffff", "reach": 14, "seconds": 0.6 },
           { "move": "cover", "with": "fire", "seconds": 0.15 },
@@ -980,8 +997,11 @@
         ] },
         { "pause": 0.4 },
         { "speaker": "carter", "line": "Ooh, snacks." },
+        { "move": "hold", "thing": "taking hand", "amount": 0.72 },
+        { "pause": 0.15 },
         { "move": "hide", "thing": "banana" },
         { "move": "hide", "thing": "banana tape" },
+        { "move": "hold", "thing": "taking hand", "amount": 0, "seconds": 0.3 },
         { "move": "hold", "thing": "banana in hand" },
         { "pause": 0.5 },
         { "move": "hold", "thing": "banana in hand", "amount": 1.6, "seconds": 0.5 },
