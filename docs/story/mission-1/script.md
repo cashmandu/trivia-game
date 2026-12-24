@@ -2,14 +2,13 @@
 
 This is the first mission from beginning to end, in reading order, in its newest version: the one in which everyone is after a tanning bed. For one page instead of the whole thing, read the [summary](summary.md).
 
-**Is this in the game yet?** Not with the tanning bed. Two earlier versions are playable: "The Last Lot" (`scenarios/gala`), and Lot 13 with a gold makeup compact in a case (`scenarios/lot-13`, about to be merged), which has a `script.md` of its own. Up to the auction this page and that version are nearly the same. The tanning bed is being built. When it arrives in `scenarios/`, the `script.md` in its folder is the one to trust, and this page is only the plan it came from. More: [status.md](../../status.md).
+**Is this in the game yet?** No, it is being built. `main` still has the first version, "The Last Lot" (`scenarios/gala`). This one brings both together: the new plot, and the questions Garret wrote for the first version. It goes into `scenarios/lot-13` when its last scene is built and Cashus has seen it. From then on, the `script.md` in that folder is the one to trust. More: [status.md](../../status.md).
 
 | Part | How settled it is |
 | --- | --- |
-| Briefing to "Hired" | Written, built and playable in `scenarios/lot-13` |
-| The handbag | Written. In `scenarios/lot-13` Carter runs after the dog, and here she stays in the hall |
+| Briefing to the handbag | Written and built |
 | Lot 13 to the banana, and out of the museum to the end | Being built. The words are final unless Cashus changes something |
-| The coatroom | Built last, because Garret is rebuilding that room. Garret's question and its four outcomes stay |
+| The coatroom | Built last, with the room Garret is rebuilding. Garret's question and its four outcomes stay |
 
 **How to read it**
 

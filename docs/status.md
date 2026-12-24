@@ -2,27 +2,24 @@
 
 As of 24 December 2026, evening. **Change this page in the same pull request that changes what it says.** When it disagrees with the game, the game is right.
 
-## The first mission exists three times
+## The first mission: what is playable, and what comes next
 
 | Version | Where | Goal | State |
 | --- | --- | --- | --- |
-| "The Last Lot" | `scenarios/gala` | Find the buyer and stop a weapons shipment | **Playable** from start to end, 9 questions. Open `/?scenario=gala` |
-| "Lot 13", gold compact | `scenarios/lot-13` | Bring home a small locked case. In it is a makeup compact that turns out to be a time machine | **Finished, being merged.** Until the folder is there, it isn't in yet. 9 questions, playable from start to end. Then open `/?scenario=lot-13`. Winning answers: B, D, A, C, B, D, B, A, C |
-| "Lot 13", tanning bed | [the script](story/mission-1/script.md) | Bring home a tanning bed. Same machine, another shape | **Planned.** This is the newest story. It is being built outside this repository and isn't in any folder here |
+| "The Last Lot" | `scenarios/gala` | Find the buyer and stop a weapons shipment | **Playable** from start to end, 9 questions. Run `npm start` |
+| "Lot 13", with the tanning bed | [the script](story/mission-1/script.md), later `scenarios/lot-13` | Bring home a tanning bed that turns out to be a time machine | **Being built, not in `main` yet.** This is the newest story, and it becomes the first mission |
 
-`npm start` shows a button for each playable mission.
+**Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions stay word for word. It comes into `main` when its last scene, the coatroom, is built and Cashus has seen it. Until then, don't start a second version of it, and don't delete or rewrite `scenarios/gala`.
 
-The plan is that the tanning bed version becomes *the* first mission, with Garret's questions word for word. How the versions are put together is Cashus's choice, so don't merge stories or delete a version by yourself.
+There was an earlier Lot 13 with a gold makeup compact in a small case instead of the bed. It isn't in this repository and won't come in. What it had and the bed version doesn't is [saved with all its lines](story/mission-1/saved-for-later.md#dropped-from-lot-13).
 
-**So where do changes go?** A mistake in a scene goes into the version it is in. If both have the scene, say so in the pull request: `lot-13` has its own copies of the gala's rooms, pictures and questions, and a change to one doesn't reach the other.
+**With Lot 13 come new moves and settings**, which the guides describe already: `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and settings for weight, tunnels, puddles and steam.
 
-## About to be merged
-
-**`scenarios/lot-13`** is finished and tested. The guides describe it already. With it come the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and settings for weight, tunnels, puddles and steam.
+**So where do changes go now?** Into `scenarios/gala`. Say in the pull request if the change belongs in Lot 13 too, because that version has its own copies of the rooms, pictures and questions.
 
 ## Open work of others
 
-Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls) before you start. When this was written, Garret was rebuilding the gala's coatroom, with twelve separate delegates instead of four groups. The coatroom of the tanning bed version waits for that.
+Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls) before you start. When this was written, Garret was rebuilding the gala's coatroom, with twelve separate delegates instead of four groups. Lot 13 gets that room too.
 
 ## Missing in the first mission
 
@@ -44,7 +41,7 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 
 ## What the engine can do since this week
 
-Newer than most of the game, so older scenes don't use it yet. All of it works in any mission. Some of it comes with [what is about to be merged](#about-to-be-merged). How: [`scenarios/README.md`](../scenarios/README.md), [`moves/README.md`](../moves/README.md).
+Newer than most of the game, so older scenes don't use it yet. All of it works in any mission. Some of it comes with [Lot 13](#the-first-mission-what-is-playable-and-what-comes-next). How: [`scenarios/README.md`](../scenarios/README.md), [`moves/README.md`](../moves/README.md).
 
 - **Takes:** moments worked out picture by picture, for bodies and things that touch.
 - **A tunnel through time**, with a picture at its end, and the way in and out of it (`tunnel`, `warp`, `swallow`).
