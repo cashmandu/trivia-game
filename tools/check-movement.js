@@ -7,7 +7,8 @@ import { FASTEST_TURN, SHARPEST_CHANGE } from '../moves/pace.js';
 
 const KNOCKED = ['tumble', 'keel']; // these may be as sudden as they like
 const TURNS_VIEW = ['walk', 'look', 'duck', ...KNOCKED];
-const TRAVELS = ['slide', 'charge', 'circle', 'drive', 'fall', 'launch', 'ricochet', 'throw', 'tilt'];
+const TRAVELS = ['slide', 'charge', 'circle', 'drive', 'drop', 'fall', 'launch', 'push', 'ricochet', 'roll', 'swallow', 'throw', 'tilt'];
+const WEIGHT = ['drop', 'topple']; // the usual time is what a real one takes, and a shorter one is no mistake
 const LEEWAY = 0.1; // seconds quicker than usual that nobody notices
 
 /** Things only a person or an animal has; crates and curtains may glide at any speed. */
@@ -24,7 +25,7 @@ export function watchMovement(problem) {
     const say = (text) => problem(`scene "${player.sceneId}": ${text}`);
     const what = describe(beat);
 
-    const moved = TURNS_VIEW.includes(beat.move) ? 'the view' : TRAVELS.includes(beat.move) ? `"${beat.thing}"` : null;
+    const moved = TURNS_VIEW.includes(beat.move) || (beat.move === 'push' && !beat.by) ? 'the view' : TRAVELS.includes(beat.move) ? `"${beat.thing}"` : null;
     if (moved) {
       const other = busy.get(moved);
       if (other && other.scene === player.sceneId && other.until > stage.time + 0.01) {
@@ -35,6 +36,7 @@ export function watchMovement(problem) {
 
     if (seconds === 0 || usual === undefined || seconds >= usual - LEEWAY) return;
     if (beat.move === 'slide' && !isSomeone(stage.thing(beat.thing))) return;
+    if (WEIGHT.includes(beat.move)) return;
     if (moved === 'the view') busy.get(moved).told = true;
     const advice = beat.hurry ? 'even in a hurry' : 'or add "hurry": true if they really would';
     say(`${what} takes ${seconds} seconds, which is too fast; leave out "seconds" for the usual ${usual.toFixed(1)}, ${advice}`);

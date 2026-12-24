@@ -1,0 +1,9 @@
+{
+  "about": "A slim black lamp that hangs over the top of a picture and shines down it.",
+  "parts": [
+    {"name": "wall plate", "block": [0.05, 0.07, 0.012], "at": [0, 0.0, 0.112], "color": "#17161b", "shine": 0.5},
+    {"name": "arm", "tube": [[0, 0.035, 0.11, 0.014], [0, 0.085, 0.05, 0.012], [0, 0.1, -0.03, 0.012], [0, 0.085, -0.085, 0.012]], "round": 6, "steps": 3, "color": "#17161b", "shine": 0.6},
+    {"name": "shade", "tube": [[-0.16, 0.07, -0.1, 0.036], [0.16, 0.07, -0.1, 0.036]], "round": 10, "steps": 1, "color": "#17161b", "shine": 0.65, "mirror": 0.1},
+    {"name": "glow", "block": [0.29, 0.01, 0.02], "at": [0, 0.045, -0.095], "color": "#fff0cc", "glow": true}
+  ]
+}

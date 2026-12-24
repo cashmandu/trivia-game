@@ -45,7 +45,7 @@ Write `stage.json`: floors, walls, lamps, spots and things. Leave out `art` and 
 
 - Give people the same name as in `people`. Then the box shows who is talking.
 - Name spots after what happens there: `"at the button"`.
-- **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how Lot 13 uses the gala's people and rooms.
+- **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how `lot-13` uses the gala's people and rooms.
 - Every room needs a lamp, or it is black.
 
 ## 4. The scenes

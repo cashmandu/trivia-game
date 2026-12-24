@@ -6,8 +6,6 @@ For a Claude (or a person) who is going to build, change or rebuild anything. It
 - [`moves/README.md`](../../moves/README.md): the rules and numbers of all movement.
 - [`animation.md`](animation.md): how people, animals and hands are animated.
 
-> **Still arriving.** The newest version of the first mission, "Lot 13" with the tanning bed, isn't in `main` yet, and it brings new moves and settings. These pages describe them already. Until `scenarios/lot-13` is there, you won't find: the moves `drop`, `fly`, `hang`, `pull`, `roll`, `steam`, `swallow`, `swell` and `warp`, and the settings `puddles`, `tunnel`, `springs`, `dangles`, `drifts`, `gathers`, `hinge`, `slips` and `streaks`. Everything else is there.
-
 What is built, what is only planned and what is still missing is in [`status.md`](../status.md).
 
 ## What the player does
@@ -101,7 +99,8 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Somebody else walks, runs, charges | `slide`, `charge` | Their pictures pick themselves from how they move |
 | Somebody takes up a pose | `pose` | Hold one pose for a whole line |
 | A car drives | `drive` with `via` | Wheels and steering wheel turn by themselves. `carry` puts the camera in the driver's seat |
-| Getting in or out of a car | `duck` | |
+| Something on wheels is pushed, such as a bed or a trolley | `push` with `via` | By somebody, or by the person on the feed if you leave out `by`. The front end leads, the rest trails round the corners, and on a ramp it tips and speeds up |
+| Getting in or out of a car, sitting down, lying back | `duck`, `recline` | `duck` to sit down first, then `recline` |
 | Something falls, is thrown, is launched | `fall`, `throw`, `launch`, `drop` | Aim at `"camera"` to hit the lens |
 | Something breaks | `shatter`, `burst`, `shower` | Pieces bounce, land and lie there. In water some float |
 | Something tips, swings, spins, rolls | `topple`, `swing`, `spin`, `tilt`, `ricochet`, `roll` | |
@@ -112,6 +111,8 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Going along with something | `carry`, `hang` | A thing by a thing, or the camera by a car, a hook, a crate |
 | Water, fish | `water` and `shoals` in the room, `swarm`, `spill` | |
 | Light | `light` on any thing | Only lamps you can see give light |
+| A number or a name on a thing | `signs` with `on` | It goes, turns and hides with the thing. `"font": "either"` is ornate from close by and plain from afar |
+| People who stand firmly on the floor | the room's `soles` | A dark patch under each foot |
 | Mirrors, puddles, steam, sparks, tunnels, a time warp | `"shape": "mirror"`, `puddles`, `steam`, `burst` with `streaks`, `tunnel`, `warp`, `fly` | |
 | A curtain that is pulled, a thing that swells or is swallowed | `gathers` with `pull`, `swell`, `swallow` | |
 | People, animals and things that touch the whole time | a take, played with `act` | See [animation.md](animation.md#takes-when-bodies-and-things-touch) |
@@ -138,6 +139,20 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `the pier` | Boarded up in a crate | Planks `appear` one by one, the lamp goes out, two eyes open |
 | `crane magnet`, `the crusher` | A crane lifts the car into a crusher | She sits in the car (`carry` by the car), and the car is carried by the magnet. Walls `slide` in from three sides |
 | `reversing` | The car runs her over | The car `drive`s round, headlights `flash` across, a short pause, `charge` |
+
+Lot 13 has the same disasters, some of them built anew, and these scenes of its own. Their names are those in `scenarios/lot-13/scenario.json`:
+
+| Scene | What happens | Recipe |
+| --- | --- | --- |
+| `the handbag` | A dog and a lady fight over a bag | One take in four parts, played with `act`. [How takes are made](animation.md#takes-when-bodies-and-things-touch) |
+| `sold`, `the banana` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |
+| `think quick` | A clock with explosives | Its flight is a take, so it turns over in the air and lands in both hands (`reach` with the pose `cup`), and from there it is `carry`ed by the camera. `flash`, `burst`s with `streaks`, on her back under a swinging chandelier |
+| `claim ticket` | Rammed with the bed | `push` straight at her with `hurry` and `rollingOut`. As it arrives, the camera is `carry`ed by an invisible hook, which is `throw`n over the counter and then `slide`s along the rail |
+| `norway` | The bed is found | It stands there all along under a heap of coats. The heap is one thing, and a short `throw` lets it slide to the floor |
+| `the way out` | Carter pushes the bed herself | Both arms `reach` for the rail `on` the bed with the pose `grip`, then one `push` without `by`, 22 seconds long, with the whole route in `via` |
+| `five minutes` | She lies down in it | The bed is swapped for a base and a lid with its `hinge` at the back. Both hands `take` the lid, `open`, `duck` to sit, `recline`, `shut` |
+| `warming up` | The machine starts | Tubes `appear`, go out and come on for good, one after the other, each with a sound. The light `swell`s, a needle `spin`s, a counter is swapped from number to number, and `warp` drains the picture into the room of the tunnel |
+| `the time warp` | The flight through time | Loose things `tilt` `evenly` past her, `fly` changes the speed twice and brings the `end` up to 1, where a picture fills the feed |
 
 To see the exact timing of any scene, second by second:
 

@@ -1,0 +1,10 @@
+{
+  "about": "A painted sign for the Dal\u00ed door: a white board in a black frame. The name on it is a picture.",
+  "parts": [
+    {"name": "board", "block": [2.092, 0.93, 0.06], "at": [0.0, 0, 0.0], "color": "#f3f0e8", "shine": 0.1, "speckle": ["#f3f0e8", "#efebe1", "#f6f4ee"], "grain": 0.03},
+    {"name": "frame", "block": [2.252, 0.08, 0.085], "at": [0.0, -0.08, -0.013], "color": "#1d1c1f", "shine": 0.45},
+    {"name": "frame", "block": [2.252, 0.08, 0.085], "at": [0.0, 0.93, -0.013], "color": "#1d1c1f", "shine": 0.45},
+    {"name": "frame", "block": [0.08, 0.93, 0.085], "at": [-1.086, 0, -0.013], "color": "#1d1c1f", "shine": 0.45},
+    {"name": "frame", "block": [0.08, 0.93, 0.085], "at": [1.086, 0, -0.013], "color": "#1d1c1f", "shine": 0.45}
+  ]
+}

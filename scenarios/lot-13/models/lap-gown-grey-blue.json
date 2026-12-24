@@ -1,0 +1,8 @@
+{
+  "about": "The lap and skirt of someone in a grey blue gown on a chair. The rest of them is a picture.",
+  "size": [0.5, 0.62, 1.2],
+  "parts": [
+    {"name": "lap", "ball": [0.4, 0.2, 0.62], "at": [0, 0.5, -0.1], "round": 8, "steps": 5, "color": "#80929f"},
+    {"name": "skirt", "loft": [[0, 0.46, 0.3, 0, -0.36], [0.3, 0.38, 0.2, 0, -0.33], [0.5, 0.36, 0.16, 0, -0.3], [0.57, 0.26, 0.08, 0, -0.28]], "round": 14, "steps": 1, "folds": [7, 0.08], "color": "#80929f"}
+  ]
+}

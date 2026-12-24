@@ -1,0 +1,34 @@
+{
+ "about": "A card in a thin brass frame, for the number of a lot. The number itself is a sign of the room.",
+ "parts": [
+  {
+   "name": "frame",
+   "block": [
+    0.82,
+    0.34,
+    0.02
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "color": "#b98a3e",
+   "shine": 0.8
+  },
+  {
+   "name": "card",
+   "block": [
+    0.78,
+    0.3,
+    0.01
+   ],
+   "at": [
+    0,
+    0.02,
+    -0.012
+   ],
+   "color": "#f1e6cb"
+  }
+ ]
+}

@@ -14,6 +14,7 @@ const NEEDLE = 7; // degrees the needle of a dial turns for each metre a second
 const FULL = 200; // and the furthest it goes
 const INSTANT = 0.01; // part of a drive over which its speed is measured
 const WHEELBASE = 0.6; // the front wheels to the back ones, for a vehicle without wheels of its own, out of its length
+const CRUSH = 0.7; // metres it still goes once it has hit something
 
 export default {
   name: 'drive',
@@ -25,12 +26,13 @@ export default {
     facing: { type: 'number', about: 'degrees it faces in the end, as in "facing"; leave out to end up along the road' },
     rollingIn: { type: 'flag', about: 'true if it is already driving when this starts, such as at the start of a scene' },
     rollingOut: { type: 'flag', about: 'true if it drives on at the end, out of sight' },
+    crashes: { type: 'flag', about: 'true if something stops it at the end, all at once: a wall, a gate, a street that gets too narrow' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual speed in town' },
   },
   pace: (stage, settings) => {
     const { length } = route(stage, settings);
-    const ramps = (settings.rollingIn ? 0 : 1) + (settings.rollingOut ? 0 : 1);
+    const ramps = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
     const full = (ramps * SPEED ** 2) / BRAKING / 2; // metres it takes to get up to speed and to stop
     const usual = length >= full ? length / SPEED + (ramps * SPEED) / BRAKING / 2 : ramps * Math.sqrt((2 * length) / BRAKING / ramps); // or it never gets up to speed
     return usual / (settings.hurry ? 2 : 1);
@@ -40,13 +42,14 @@ export default {
     const vehicle = stage.thing(settings.thing);
     const bend = route(stage, settings);
     const parts = partsOf(stage, vehicle);
-    const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut ? 0 : 1);
+    const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
     const ramp = ends ? Math.min(LONGEST_RAMP / ends, SPEED / BRAKING / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
+    const stopping = settings.crashes ? Math.min(0.5, (2 * CRUSH) / bend.length) : settings.rollingOut ? 0 : ramp;
     const base = wheelbase(vehicle, parts);
     const from = parts.map(({ mount, roll }) => ({ roll, yaw: mount.yaw }));
     const straight = parts.map(({ mount }, i) => (mount.straight ??= from[i].yaw));
     parts.forEach((part) => (part.rests ??= part.roll));
-    const metres = (t) => journey(t, settings.rollingIn ? 0 : ramp, settings.rollingOut ? 0 : ramp) * bend.length;
+    const metres = (t) => journey(t, settings.rollingIn ? 0 : ramp, stopping) * bend.length;
     let { yaw } = vehicle;
     return (t) => {
       const along = metres(t);
@@ -71,11 +74,18 @@ export default {
         part.roll = from[i].roll + side * toDegrees(along / (part.size[1] / 2));
         if (part.part === 'front wheel') part.mount.yaw = between(from[i].yaw, straight[i] + steer, held);
       });
+      if (settings.crashes && t >= 1) stage.startle(noseOf(vehicle), 1);
     };
   },
 };
 
 const partsOf = (stage, vehicle) => [...stage.things.values()].filter(({ part, mount }) => part && mount?.by === vehicle);
+
+/** The place in the room of the front of a vehicle. */
+function noseOf({ at, yaw, size }) {
+  const long = (size[2] ?? 0) / 2;
+  return [at[0] - Math.sin(toRadians(yaw)) * long, at[1], at[2] - Math.cos(toRadians(yaw)) * long];
+}
 
 /** Metres from the front wheels to the back ones. */
 function wheelbase(vehicle, parts) {

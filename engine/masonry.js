@@ -13,7 +13,7 @@ const PALEST = 1.1; // how light the upper edge of a stone is, where light catch
  * for smooth, 1 for hewn. uneven: how much the widths differ, 0 to 1.
  */
 export function masonry({ size: [width, height], joint = 0.02, colors, gap = '#2a221a', rough = 0.3, uneven = 0.5 }) {
-  return { width, height, joint, paints: colors.map(channels), gap: channels(gap), rough, uneven };
+  return { width, height, joint, paints: colors.map(channels), gap: channels(gap), rough, uneven, last: new Float64Array(12).fill(NaN) };
 }
 
 /** What is wrong with "stones", as a list of ends of sentences. */
@@ -24,13 +24,27 @@ export function problemsWithStones({ size, colors } = {}) {
   return problems;
 }
 
+// Next to one pixel there is usually another on the same stone. So the wall
+// remembers what it worked out last, in stones.last, and where that was.
+const [ROW, SHIFT, PAIR, SPLIT, STONE, PAINT, TONE, BUMP_ROW, BUMP_SHIFT, BUMP_CELL, BUMP] = Array.from({ length: 11 }, (_, i) => i);
+
 /** The colour at a place on the wall, in metres, where a pixel covers this many metres each way. */
-export function stoneAt({ width, height, joint, paints, gap, rough, uneven }, across, up, wide, tall = wide) {
+export function stoneAt(stones, across, up, wide, tall = wide) {
+  const { width, height, joint, paints, gap, rough, uneven, last } = stones;
   const row = Math.floor(up / height);
+  if (row !== last[ROW]) {
+    last[ROW] = row;
+    last[SHIFT] = noise(row, 7) * 0.4;
+    last[PAIR] = last[STONE] = NaN;
+  }
   // Every row starts somewhere else, and pairs of stones share their width unevenly.
-  const along = across / width + (row & 1) * 0.5 + noise(row, 7) * 0.4;
+  const along = across / width + (row & 1) * 0.5 + last[SHIFT];
   const pair = Math.floor(along / 2);
-  const split = 1 + (noise(pair, row) - 0.5) * uneven;
+  if (pair !== last[PAIR]) {
+    last[PAIR] = pair;
+    last[SPLIT] = 1 + (noise(pair, row) - 0.5) * uneven;
+  }
+  const split = last[SPLIT];
   const inPair = along - pair * 2;
   const second = inPair >= split;
   const left = second ? split : 0;
@@ -40,16 +54,33 @@ export function stoneAt({ width, height, joint, paints, gap, rough, uneven }, ac
   const below = up - row * height;
   const open = Math.max(covered(beside, joint / 2, wide), covered(Math.min(above, below), joint / 2, tall));
   const stone = pair * 2 + (second ? 1 : 0);
-  const paint = paints[Math.floor(noise(stone, row * 3 + 1) * paints.length)];
-  let tone = 0.9 + noise(stone, row * 5 + 2) * 0.2;
+  if (stone !== last[STONE]) {
+    last[STONE] = stone;
+    last[PAINT] = Math.floor(noise(stone, row * 3 + 1) * paints.length);
+    last[TONE] = 0.9 + noise(stone, row * 5 + 2) * 0.2;
+  }
+  const paint = paints[last[PAINT]];
+  let tone = last[TONE];
   const pixel = Math.max(wide, tall);
   if (rough && pixel < ROUGH) {
-    const bump = noise(Math.floor(across / ROUGH + noise(Math.floor(up / ROUGH), 3)), Math.floor(up / ROUGH) + 91);
-    tone *= 1 + (bump - 0.5) * rough * (1 - pixel / ROUGH);
+    const line = Math.floor(up / ROUGH);
+    if (line !== last[BUMP_ROW]) {
+      last[BUMP_ROW] = line;
+      last[BUMP_SHIFT] = noise(line, 3);
+      last[BUMP_CELL] = NaN;
+    }
+    const cell = Math.floor(across / ROUGH + last[BUMP_SHIFT]);
+    if (cell !== last[BUMP_CELL]) {
+      last[BUMP_CELL] = cell;
+      last[BUMP] = noise(cell, line + 91);
+    }
+    tone *= 1 + (last[BUMP] - 0.5) * rough * (1 - pixel / ROUGH);
   }
   if (above < joint * 2) tone *= 1 + (PALEST - 1) * (1 - open);
-  const mix = (k) => Math.min(255, paint[k] * tone + (gap[k] - paint[k] * tone) * open);
-  return pack(mix(0), mix(1), mix(2));
+  const red = paint[0] * tone;
+  const green = paint[1] * tone;
+  const blue = paint[2] * tone;
+  return pack(Math.min(255, red + (gap[0] - red) * open), Math.min(255, green + (gap[1] - green) * open), Math.min(255, blue + (gap[2] - blue) * open));
 }
 
 /** How much of a pixel this wide lies within `half` of a line it is `away` from. */

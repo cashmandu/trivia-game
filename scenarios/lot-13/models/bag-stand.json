@@ -1,0 +1,14 @@
+{
+  "about": "A cream stone stand with a brass edge and a dark cushion.",
+  "size": [0.42, 0.75, 0.42],
+  "parts": [
+    {"name": "foot", "color": "#ddd2bb", "block": [0.42, 0.045, 0.42], "at": [0, 0, 0], "taper": 1},
+    {"name": "foot, bevel", "color": "#ddd2bb", "block": [0.42, 0.015, 0.42], "at": [0, 0.045, 0], "taper": 0.9},
+    {"name": "column", "color": "#ddd2bb", "block": [0.36, 0.605, 0.36], "at": [0, 0.06, 0], "taper": 0.97},
+    {"name": "head, bevel", "color": "#ddd2bb", "block": [0.352, 0.025, 0.352], "at": [0, 0.665, 0], "taper": 1.193},
+    {"name": "brass edge", "color": "#c79a4e", "shine": 0.7, "mirror": 0.15, "block": [0.42, 0.032, 0.42], "at": [0, 0.69, 0], "taper": 1},
+    {"name": "top", "color": "#e8dec8", "block": [0.4, 0.016, 0.4], "at": [0, 0.722, 0], "taper": 1},
+    {"name": "cushion", "color": "#2b2430", "block": [0.33, 0.012, 0.33], "at": [0, 0.738, 0], "taper": 0.93},
+    {"name": "brass plate", "color": "#c79a4e", "shine": 0.7, "mirror": 0.15, "block": [0.12, 0.05, 0.006], "at": [0, 0.5, -0.1785]}
+  ]
+}

@@ -12,7 +12,7 @@ import { facingOf } from './mounts.js';
 import { shrunk } from './shrink.js';
 
 /** What a hand can be doing. Each is a look of an arm; "open" is its everyday picture. */
-export const HANDS = ['open', 'spread', 'point', 'grip', 'hold', 'pinch', 'take', 'press', 'steer', 'cup', 'drop', 'tug'];
+export const HANDS = ['open', 'spread', 'point', 'grip', 'hold', 'pinch', 'take', 'press', 'steer', 'cup', 'drop', 'tug', 'palm', 'pen'];
 
 // Every picture of a hand has its wrist in the same place, and so has every picture of an arm.
 const WRIST = 94 / 144; // of the way down a picture of a hand
@@ -22,6 +22,7 @@ const BARE = [64 / 116, 262 / 144]; // the size of a bare arm, compared with tha
 const FOREARM = 0.25; // metres from the elbow to the wrist
 const UPPER = 0.29; // and from the shoulder to the elbow
 const STRETCHED = 0.97; // how straight an arm gets before the body leans along
+const CUFF = 0.05; // metres of bare arm that the glove hides, which would come through it where the hand is bent far
 const LEAN = 0.12; // metres the shoulder and the body go along at most; a hand that has to go further does not get there
 const GOES_ALONG = 0.38; // metres from the shoulder; for anything further away it starts to go along
 const SHOULDER = [0.17, -0.25, -0.08]; // metres to the side, up and ahead of the eyes
@@ -31,6 +32,7 @@ const SWINGS = 0.13; // metres a hanging hand swings to the front and back
 const ELBOW = [0.45, -1, -0.25]; // which way elbows point: aside, up, ahead
 const TWIST = 50; // degrees the head can turn before the shoulders come along
 const CATCHING_UP = 5; // how quickly the shoulders turn to where someone walks
+const WITH_HANDS = 12; // and to what her hands are doing
 const BEYOND = 0.15; // metres an arm goes on past the shoulder, so that its end is never seen
 const BENDS = 0.032; // metres on each side of a joint that bend with it
 const PIECE = 0.02; // metres; an arm is drawn in strips no longer than this
@@ -42,6 +44,11 @@ const ASIDE = 0.07; // and metres it swings out to its own side
 const FULL_CURVE = 0.4; // metres; on a shorter way than this it comes over things less
 const CLEARS = 0.012; // metres a hand stays in front of what it holds
 const FOLLOWS = 0.6; // how much of the turning of a wheel or a handle the wrist of a hand on it goes along with
+const LEVEL = 0.25; // how much the hand rises when something heavy hangs from it, 0 being level and 1 straight up
+const HANGS = 0.05; // metres that something which hangs from a hand comes above the spot the hand holds, at most
+const HIGH_UP = [0.35, 0.75]; // how far up the eyes look at a hand that starts to be too high for that, and at one that is, 1 being straight up
+const MOST_AHEAD = Math.PI / 3; // how far a hand points away for that; a flat picture turned any further is only a line
+const TURNS = 9; // how quickly it gets that way
 const SWAY = 0.0035; // metres a hand that holds nothing moves about
 const ROUND = 9; // pixels from the edge of a picture before it faces the viewer
 const COARSE = 1.5; // pixels of the feed for each pixel of an arm, about as many as for people close by
@@ -56,19 +63,24 @@ const unit = (a) => add([0, 0, 0], a, 1 / (Math.hypot(...a) || 1));
 const mixed = (a, b, t) => a.map((value, i) => value + (b[i] - value) * t);
 const sideways = (thing, [x, y, z]) => [thing.hand === 'left' ? -x : x, y, z];
 
-/** Someone's shoulders stay where they are while they look about, up to a point, and follow when they walk. Call it once a frame. */
-export function followHead(camera, seconds) {
+/** Someone's shoulders stay where they are while they look about, up to a point, and follow when they walk or do something with their hands. Call it once a frame. */
+export function followHead(camera, seconds, { busy = false, shows = false } = {}) {
   const { at, before = at, yaw } = camera;
   camera.body ??= yaw;
   let off = turnBetween(0, camera.body - yaw, 1);
   const walked = camera.carried ? 0 : Math.hypot(at[0] - before[0], at[2] - before[2]);
   const walks = walked > 0.2 * seconds;
-  if (walks) off *= Math.exp(-CATCHING_UP * seconds);
+  if (walks || busy) off *= Math.exp(-(busy ? WITH_HANDS : CATCHING_UP) * seconds);
+  camera.showed = shows;
   camera.strides = (camera.strides ?? 0) + walked / STRIDE;
   camera.pace = (camera.pace ?? 0) + (Number(walks) - (camera.pace ?? 0)) * (1 - Math.exp(-CATCHING_UP * seconds));
   camera.body = yaw + Math.min(TWIST, Math.max(-TWIST, off));
   camera.before = [...at];
 }
+
+/** Does someone hold something in front of their eyes, or reach for a spot in the room? Not in a seat: there the shoulders stay. */
+export const usesHands = ({ things, camera }) =>
+  !camera.carried && [...things.values()].some(({ shape, visible, reach }) => shape === 'arm' && visible && Boolean(reach.to.inFront || (reach.to.at && !reach.to.on)));
 
 /** A point given in metres to the right, up and ahead of the eyes, for a body that faces some way. */
 function fromEyes(camera, yaw, pitch, [right, up, ahead]) {
@@ -91,6 +103,8 @@ function whereIs(end, thing, { camera, time }, place) {
 
 /** Put every hand where it has got to. */
 export function moveHands(stage, place) {
+  // Nobody saw her shoulders until now, so a hand comes up from the right place at once.
+  if (!stage.camera.showed && usesHands(stage)) stage.camera.body = stage.camera.yaw;
   for (const thing of stage.things.values()) {
     if (thing.shape !== 'arm' || !thing.visible) continue;
     const { from, to, amount, over = 0 } = thing.reach;
@@ -112,6 +126,25 @@ function turnedSince({ on, rolled }, { eye }) {
   const yaw = toRadians(facingOf(on));
   const inFront = (on.at[0] - eye[0]) * Math.sin(yaw) + (on.at[2] - eye[2]) * Math.cos(yaw) > 0;
   return (on.roll - rolled) * (inFront ? -1 : 1); // a thing rolls the other way for whoever is behind it
+}
+
+/** A hand grips what hangs from it from above, so its wrist is not in the way of that. Call it once a frame. */
+export function carryLevel(stage, seconds) {
+  for (const arm of stage.things.values()) {
+    if (arm.shape !== 'arm') continue;
+    const holds = ({ visible, mount, size }) => visible && mount?.by === arm && mount.at[1] + size[1] < HANGS; // and nothing of it is over the hand
+    const helps = arm.reach.to.on?.mount?.by.shape === 'arm'; // it holds what is in the other hand
+    const carries = arm.grasp.to === 'grip' && (helps || [...stage.things.values()].some(holds));
+    arm.level = arm.visible ? arm.level + (Number(carries) - arm.level) * (1 - Math.exp(-TURNS * seconds)) : 0;
+  }
+}
+
+/** Point a hand away from the viewer until it is level, or part of the way. Not one that is held high up: the arm is under that. up: which way it points without this. */
+function levelled(up, ray, share) {
+  const most = Math.hypot(up[1], ray[1]);
+  const low = Math.min(1, Math.max(0, (HIGH_UP[1] - ray[1]) / (HIGH_UP[1] - HIGH_UP[0])));
+  const by = Math.min(MOST_AHEAD, Math.max(0, Math.atan2(ray[1], up[1]) + Math.acos(Math.min(1, LEVEL / most)))) * share * low;
+  return add(up.map((value) => value * Math.cos(by)), ray, Math.sin(by));
 }
 
 /** How far from the wrist a hand holds things now, as metres to the right and up. */
@@ -183,6 +216,7 @@ export function bonesOf(thing, camera, view, holds, ahead = 0) {
     const angle = Math.atan2(x, y) + toRadians(thing.turn + thing.follows);
     const flat = add(right.map((value) => value * Math.sin(angle)), upright, Math.cos(angle));
     up = add(flat.map((value) => value * Math.cos(toRadians(ahead))), ray, Math.sin(toRadians(ahead)));
+    if (thing.level > 0) up = levelled(up, ray, thing.level);
   }
   return { shoulder, elbow, wrist, up };
 }
@@ -214,7 +248,7 @@ export function drawArm(renderer, thing, art, camera) {
   const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / height }));
   const [bareWidth, bareHeight] = [width * BARE[0], height * BARE[1]];
   const top = BARE_WRIST * bareHeight;
-  const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
+  const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top - (top + CUFF) * thing.level).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
   ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
   ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), height * inAMetre, -thick);
@@ -273,31 +307,50 @@ function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slop
   const last = (size, ...values) => Math.min(size / looks - 1, Math.ceil(Math.max(...values) / looks) + 1);
   const [left, right] = [first(a.x, b.x, c.x), last(surface.width, a.x, b.x, c.x)];
   const [top, bottom] = [first(a.y, b.y, c.y), last(surface.height, a.y, b.y, c.y)];
+  // This runs for every pixel of an arm, so everything it needs is taken out of its lists first.
+  const { width, pixels } = surface;
+  const [acx, acy, abx, aby] = [c.x - a.x, c.y - a.y, b.x - a.x, b.y - a.y];
+  const [au, bu, cu, av, bv, cv] = [a.u, b.u, c.u, a.v, b.v, c.v];
+  const [ad, bd, cd] = [a.d, b.d, c.d];
+  const [sideX, sideY, sideZ] = side;
+  const [wayX, wayY, wayZ] = way;
+  const [outX, outY, outZ] = out;
   for (let row = top; row <= bottom; row++) {
-    const y = (row + 0.5) * looks;
+    const dy = (row + 0.5) * looks - a.y;
+    let entered = false;
     for (let column = left; column <= right; column++) {
-      const x = (column + 0.5) * looks;
-      const wb = ((x - a.x) * (c.y - a.y) - (c.x - a.x) * (y - a.y)) / area;
-      const wc = ((b.x - a.x) * (y - a.y) - (x - a.x) * (b.y - a.y)) / area;
+      const dx = (column + 0.5) * looks - a.x;
+      const wb = (dx * acy - acx * dy) / area;
+      const wc = (abx * dy - dx * aby) / area;
       const wa = 1 - wb - wc;
-      if (wa < 0 || wb < 0 || wc < 0) continue;
-      const d = wa * a.d + wb * b.d + wc * c.d;
-      const u = (wa * a.u * a.d + wb * b.u * b.d + wc * c.u * c.d) / d;
-      const v = (wa * a.v * a.d + wb * b.v * b.d + wc * c.v * c.d) / d;
+      if (wa < 0 || wb < 0 || wc < 0) {
+        if (entered) break; // out on the other side
+        continue;
+      }
+      entered = true;
+      const d = wa * ad + wb * bd + wc * cd;
+      const u = (wa * au * ad + wb * bu * bd + wc * cu * cd) / d;
+      const v = (wa * av * ad + wb * bv * bd + wc * cv * cd) / d;
       const own = outline.pixels[pixelAt(outline, u, v)];
       if (own === CLEAR) continue;
       const from = pixelAt(picture, u, v);
       const paint = picture.pixels[from] === CLEAR ? own : picture.pixels[from];
-      const [across, along] = [shape[from * 2], shape[from * 2 + 1]];
+      const across = shape[from * 2];
+      const along = shape[from * 2 + 1];
       const ahead = Math.sqrt(1 - across * across - along * along);
+      const facesX = sideX * across + wayX * along + outX * ahead;
+      const facesY = sideY * across + wayY * along + outY * ahead;
+      const facesZ = sideZ * across + wayZ * along + outZ * ahead;
       for (let look = 0; look < looks * looks; look++) {
-        const index = (row * looks + Math.floor(look / looks)) * surface.width + column * looks + (look % looks);
+        const index = (row * looks + Math.floor(look / looks)) * width + column * looks + (look % looks);
         if (d <= depth[index]) continue;
-        surface.pixels[index] = paint;
+        pixels[index] = paint;
         depth[index] = d;
         owner[index] = drawing;
         glow[index] = ground[index] = shine[index] = mirror[index] = facing[index] = 0;
-        for (let k = 0; k < 3; k++) slopes[index * 3 + k] = side[k] * across + way[k] * along + out[k] * ahead;
+        slopes[index * 3] = facesX;
+        slopes[index * 3 + 1] = facesY;
+        slopes[index * 3 + 2] = facesZ;
       }
     }
   }
@@ -370,5 +423,6 @@ export const newArm = ({ hand = 'right', limb }) => ({
   reach: { from: {}, to: {}, amount: 1, over: 0 }, // the journey its hand is on, and the metres it comes over things
   grasp: { from: 'open', to: 'open', amount: 1 }, // and what its fingers are doing
   turn: 0, // degrees the hand is bent aside at the wrist
+  level: 0, // 0 to 1, how far it has turned level, over something that hangs from it
   follows: 0, // and how many more because what it holds turns
 });

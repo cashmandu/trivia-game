@@ -1,0 +1,13 @@
+{
+  "about": "The edges of a square glass case. The panes are too clear to see.",
+  "parts": [
+    {"block": [0.02, 0.7, 0.02], "at": [-0.3, 0, -0.3], "color": "#d6e6e2", "shine": 0.6},
+    {"block": [0.02, 0.7, 0.02], "at": [-0.3, 0, 0.3], "color": "#d6e6e2", "shine": 0.6},
+    {"block": [0.02, 0.7, 0.02], "at": [0.3, 0, -0.3], "color": "#d6e6e2", "shine": 0.6},
+    {"block": [0.02, 0.7, 0.02], "at": [0.3, 0, 0.3], "color": "#d6e6e2", "shine": 0.6},
+    {"block": [0.62, 0.02, 0.02], "at": [0, 0.69, -0.3], "color": "#dbe8e6", "shine": 0.6},
+    {"block": [0.62, 0.02, 0.02], "at": [0, 0.69, 0.3], "color": "#dbe8e6", "shine": 0.6},
+    {"block": [0.02, 0.02, 0.58], "at": [-0.3, 0.69, 0], "color": "#dbe8e6", "shine": 0.6},
+    {"block": [0.02, 0.02, 0.58], "at": [0.3, 0.69, 0], "color": "#dbe8e6", "shine": 0.6}
+  ]
+}

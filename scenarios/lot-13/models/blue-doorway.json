@@ -1,0 +1,8 @@
+{
+  "about": "A bright doorway of blue light in a dark frame.",
+  "parts": [
+    {"block": [1.5, 2.5, 0.08], "color": "#0b1430"},
+    {"block": [1.26, 2.2, 0.1], "at": [0, 0, -0.01], "color": "#6fc4ff", "glow": true},
+    {"block": [1.26, 0.24, 0.11], "at": [0, 1.96, -0.01], "color": "#1f8cf0", "glow": true}
+  ]
+}

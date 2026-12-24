@@ -5,8 +5,8 @@ Cashus makes these. When one arrives, convert it as [pictures.md](../../docs/gui
 | Picture | For | What the game shows until then |
 | --- | --- | --- |
 | C33, the auctioneer in one outfit | Every version of the mission | His jacket is open when he talks, and buttoned when he laughs, raises the gavel, taps, throws or is startled |
-| C21, the buyer running left with the case | The versions with a case | He has the case in his other hand when he runs left |
-| The buyer pushing the bed, three pictures | The version with the tanning bed | He runs behind the bed with swinging arms |
+| C21, the buyer running left with the case | `scenarios/gala`, where he carries a case | He has the case in his other hand when he runs left |
+| The buyer pushing the bed, three pictures | Lot 13 | He runs behind the bed with swinging arms |
 
 ## C33. The auctioneer in one outfit
 

@@ -352,8 +352,8 @@ export class Casting {
 }
 
 /** Changes whenever a thing has moved far enough for its shadow to. */
-export const casterKey = ({ name, at, yaw, tip, roll, open, size, shard, mount }, id, extra = '') =>
-  [mount ? casterKey(mount.by, 0) : '', name, id, ...at.map((value) => Math.round(value / STEP)), Math.round(yaw), Math.round(tip), Math.round(roll), open.toFixed(2), size[1], extra, shard ? Math.round(shard.angle) : ''].join();
+export const casterKey = ({ name, at, yaw, tip, roll, open, size, shard, mount, ride }, id, extra = '') =>
+  [mount ? casterKey(mount.by, 0) : '', name, id, ...at.map((value) => Math.round(value / STEP)), Math.round(yaw), Math.round(tip), Math.round(roll), open.toFixed(2), size[1], extra, shard ? Math.round(shard.angle) : '', ride ? `${Math.round(ride.pitch)} ${Math.round(ride.roll)}` : ''].join();
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const unit = (vector) => {

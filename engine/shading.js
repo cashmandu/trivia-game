@@ -9,6 +9,10 @@ export const HIGHEST = 3; // metres above the floor at which a shadow has shrunk
 const BOX_MARGIN = 0.35; // metres over which a shadow fades out around a box
 const SOFT = 1.5; // how far a shadow fades out past the feet, compared with their width
 const DARKEST = 0.6; // how much light a shadow takes away in the middle
+const LIGHTER = 0.42; // the same under someone standing near enough to see how dark it is right under their feet
+const SOLE = { back: 0.05, deep: 0.04, margin: 0.09, dark: 0.55 }; // metres the middle of a foot is behind its toes and to its sides, how far the dark round it fades out, and how dark it is
+const TREADS = 0.07; // metres; a foot held higher than this in a picture is in the air
+const NEAR = [6, 9]; // metres away at which the dark under feet starts to fade, and is too small to see
 const SLIDE = 0.3; // metres a shadow slides away from a lamp low on one side
 const RIM = 140; // how much of a lamp's colour a rim adds, out of 255
 const BRIGHTEST_RIM = 90;
@@ -35,7 +39,7 @@ const PAINTED = 0.06; // metres; a model lower than this lies in the floor, like
  * as the thing rises. Panels are part of the walls, so they have none. foot is
  * how much of a model's width and depth touches the ground.
  */
-export function shadowOf(thing, picture, lamps, foot) {
+export function shadowOf(thing, picture, lamps, foot, grounded = 0) {
   if (thing.mount || thing.covers === false) return null; // what it is on has one, or it needs none
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
   if (thing.shape === 'model' && thing.size[1] < PAINTED) return null;
@@ -60,11 +64,41 @@ export function shadowOf(thing, picture, lamps, foot) {
     // A box has half its width and depth; anything flat has a circle.
     half: covers && [covers[0] / 2, covers[1] / 2],
     radius: foot ? Math.max(foot[0] * thing.size[0], foot[1] * thing.size[2]) / 2 : (thing.size[0] / 2) * (picture ? solidWidth(picture) : 1),
+    margin: BOX_MARGIN,
+    dark: DARKEST + (LIGHTER - DARKEST) * grounded,
   };
 }
 
+/**
+ * The dark right under each foot of someone, where no light gets in. It is what
+ * makes them stand on the floor and not over it. Each foot is found in their
+ * picture, and lies on the floor where the picture shows it. grounded is how
+ * much of this there is, from 0 to 1: far away it is too small to see.
+ */
+export function solesOf(thing, picture, mirrored, camera, grounded) {
+  if (!grounded) return [];
+  const { at: [x, y, z], size: [width, height] } = thing;
+  const yaw = toRadians(camera.yaw);
+  const [sin, cos] = [Math.sin(yaw), Math.cos(yaw)];
+  const away = Math.hypot(x - camera.at[0], z - camera.at[2]);
+  return feetIn(picture).flatMap(({ middle, half, up }) => {
+    const lifted = up * height;
+    if (lifted >= TREADS) return [];
+    const across = (mirrored ? -middle : middle) * width;
+    const back = SOLE.back + (away * lifted) / Math.max(0.5, camera.at[1] - y - lifted); // further off on the floor is higher up in the picture
+    return [{ x: x + across * cos + back * sin, z: z - across * sin + back * cos, base: y, sin, cos, half: [half * width, SOLE.deep], radius: 0, margin: SOLE.margin, dark: SOLE.dark * grounded * (1 - lifted / TREADS) }];
+  });
+}
+
+/** How much of the dark under someone's feet there is, from how far away they are. */
+export function groundedAt(thing, camera) {
+  if (thing.shape !== 'card' || thing.mount || thing.glow || thing.tip || thing.covers === false) return 0;
+  const away = Math.hypot(thing.at[0] - camera.at[0], thing.at[2] - camera.at[2]);
+  return Math.min(1, Math.max(0, (NEAR[1] - away) / (NEAR[1] - NEAR[0])));
+}
+
 /** How much of the light a shadow takes away at a point on the floor. */
-export function shadowAt({ x, z, base, sin, cos, half, radius }, px, py, pz) {
+export function shadowAt({ x, z, base, sin, cos, half, radius, margin, dark }, px, py, pz) {
   const gap = base - py;
   if (gap < -0.05 || gap > HIGHEST) return 0;
   const size = 1 - Math.max(0, gap) / HIGHEST;
@@ -74,19 +108,26 @@ export function shadowAt({ x, z, base, sin, cos, half, radius }, px, py, pz) {
   if (half) {
     const across = Math.max(0, Math.abs(east * cos - north * sin) - half[0] * size);
     const along = Math.max(0, Math.abs(east * sin + north * cos) - half[1] * size);
-    share = Math.hypot(across, along) / (BOX_MARGIN * size);
+    share = Math.sqrt(across * across + along * along) / (margin * size);
   } else {
     const end = radius * SOFT * size;
     if (Math.abs(east) > end || Math.abs(north) > end) return 0; // most are this far off
-    share = Math.hypot(east, north) / end;
+    share = Math.sqrt(east * east + north * north) / end;
   }
   if (!(share < 1)) return 0;
-  return DARKEST * size * (1 - share * share) ** 2;
+  return dark * size * (1 - share * share) ** 2;
+}
+
+/** How much of the light some shadows together leave at point i of a list of places. Every pixel of a floor asks this. */
+export function leftBy(shadows, places, i) {
+  let left = 1;
+  for (let k = 0; k < shadows.length; k++) left *= 1 - shadowAt(shadows[k], places[i], places[i + 1], places[i + 2]);
+  return left;
 }
 
 /** Could a shadow touch anywhere in a box, from corner low to corner high? */
-export function isOver({ x, z, half, radius }, low, high) {
-  const reach = half ? Math.hypot(...half) + BOX_MARGIN : radius * SOFT;
+export function isOver({ x, z, half, radius, margin }, low, high) {
+  const reach = half ? Math.hypot(half[0], half[1]) + margin : radius * SOFT;
   return x + reach > low[0] && x - reach < high[0] && z + reach > low[2] && z - reach < high[2];
 }
 
@@ -129,4 +170,32 @@ function solidWidth(picture) {
     widths.set(picture, Math.max(0, right - left) / picture.width);
   }
   return widths.get(picture);
+}
+
+const feet = new WeakMap();
+const LOWEST = 0.05; // part of a picture's height in which its feet are
+
+/**
+ * The feet of someone in a picture, or the hem of a dress: how far the middle
+ * of each is from the middle of the picture, half its width and how high up it
+ * is, all as parts of the picture's size.
+ */
+function feetIn(picture) {
+  if (!feet.has(picture)) {
+    const { width, height, pixels } = picture;
+    const lowest = Math.ceil(height * LOWEST);
+    const drops = Array.from({ length: width }, (_, x) => {
+      for (let up = 0; up < lowest; up++) if (pixels[(height - 1 - up) * width + x] !== CLEAR) return up;
+      return lowest;
+    });
+    const found = [];
+    let from = 0;
+    for (let x = 1; x <= width; x++) {
+      if (x < width && drops[x] < lowest === drops[from] < lowest) continue;
+      if (drops[from] < lowest && x - from > 1) found.push({ middle: (from + x) / 2 / width - 0.5, half: (x - from) / 2 / width, up: Math.min(...drops.slice(from, x)) / height });
+      from = x;
+    }
+    feet.set(picture, found.toSorted((a, b) => b.half - a.half).slice(0, 2));
+  }
+  return feet.get(picture);
 }

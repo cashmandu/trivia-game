@@ -1,0 +1,10 @@
+{
+  "about": "A black ceiling track for spotlights, 9 m long.",
+  "parts": [
+    {"block": [9, 0.05, 0.06], "color": "#26252c", "shine": 0.3},
+    {"tube": [[-3.6, 0.05, 0, 0.02], [-3.6, 0.75, 0, 0.02]], "thin": true, "round": 4, "steps": 1, "color": "#26252c"},
+    {"tube": [[-1.2, 0.05, 0, 0.02], [-1.2, 0.75, 0, 0.02]], "thin": true, "round": 4, "steps": 1, "color": "#26252c"},
+    {"tube": [[1.2, 0.05, 0, 0.02], [1.2, 0.75, 0, 0.02]], "thin": true, "round": 4, "steps": 1, "color": "#26252c"},
+    {"tube": [[3.6, 0.05, 0, 0.02], [3.6, 0.75, 0, 0.02]], "thin": true, "round": 4, "steps": 1, "color": "#26252c"}
+  ]
+}

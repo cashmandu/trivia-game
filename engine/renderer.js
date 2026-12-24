@@ -11,6 +11,7 @@ import { holeless, shrunk } from './shrink.js';
 import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
+import { hanging } from './curtains.js';
 import { turned } from './shards.js';
 import { BOUNCE, lampsIn, lightAt } from './lighting.js';
 import { RoomLight, solidOf } from './room-light.js';
@@ -19,15 +20,21 @@ import { drawArm } from './arms.js';
 import { withEyes, withHead } from './heads.js';
 import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
+import { drawTunnel, lightOfTunnel, tunnelOf } from './tunnel.js';
+import { drawWarp } from './warp.js';
+import { drawPuddles } from './puddles.js';
 import { drawWater } from './water.js';
+import { drawStain } from './stains.js';
 import { drawGlass } from './glass.js';
+import { drawSteam } from './steam.js';
 import { drawMirrors } from './mirrors.js';
 import { Hidden } from './hidden.js';
 import { Rows } from './rows.js';
 import { Still } from './still.js';
 import { masonry, stoneAt } from './masonry.js';
-import { isShown, ontoCarrier, rollOf } from './mounts.js';
-import { HIGHEST, rimOf, shadowOf } from './shading.js';
+import { facingOf, isShown, ontoCarrier, rollOf } from './mounts.js';
+import { swayed } from './ride.js';
+import { HIGHEST, groundedAt, rimOf, shadowOf, solesOf } from './shading.js';
 
 const SMALLEST_LABELLED = 24; // pixels tall
 const MURKY = 2; // metres; under water, things further off than this are lost
@@ -39,9 +46,19 @@ const THREAD = 1.42; // pixels; a square rod thinner than this can slip between 
 const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] }); // the shape of a box
 const LETTERS = '#0b0b12'; // the colour of the letters on a sign
+const ORNATE = 220; // how many times the size of its dots away a sign with "either" lettering is still ornate
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
 export const facingDegrees = (facing = 'south') => (typeof facing === 'number' ? facing : FACING[facing]);
+
+/** The room, in the light that the rings of its tunnel throw on it now. */
+function litRoom({ room, flight }) {
+  const tunnel = tunnelOf(room);
+  return tunnel?.light ? { ...room, ambient: lightOfTunnel(flight, tunnel, room.ambient) } : room;
+}
+
+/** Which way the end of the tunnel is. */
+const wayThrough = ({ tunnel }, stage) => (tunnel.toward ? stage.place(tunnel.toward).map((value, i) => value - stage.camera.eye[i]) : [0, 0, 1]);
 
 export class Renderer {
   /** looks: how many of its pixels go side by side in one of the picture on the feed. */
@@ -78,7 +95,7 @@ export class Renderer {
    */
   drawRoom(stage, art, { shows, lamps = lampsIn(stage) } = {}) {
     const { surface } = this;
-    const { room } = stage;
+    const room = litRoom(stage);
     this.view = stage.camera.view(surface.width, surface.height);
     this.hidden.clear();
     this.used = 0;
@@ -138,25 +155,39 @@ export class Renderer {
       this.casting.light(lamps, this.casters);
     }
     // Something behind what was drawn after it needs no shadow or rim, and then no lamp has to look at it either.
-    const showing = inSight.filter((thing) => thing.held !== null || !this.isOutOfSight(thing));
+    const showing = inSight.filter((thing) => thing.held !== null || thing.shape === 'arm' || !this.isOutOfSight(thing));
     const shadows = showing
       .filter((thing) => !thing.shard && !thing.swims && thing.shape !== 'arm' && thing.held === null)
-      .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
+      .flatMap((thing) => {
+        const { picture, mirrored } = artFor(thing, art, eye, stage.time);
+        const grounded = picture && room.soles ? groundedAt(thing, stage.camera) : 0;
+        return [
+          shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot, grounded),
+          ...(grounded ? solesOf(thing, picture.frame(stage.time, thing), mirrored, stage.camera, grounded) : []),
+        ];
+      })
       .filter(Boolean);
     const rims = [];
     this.soft = new Uint8Array(ids.size + 1); // by number, the solid things that are lit as people are
     for (const thing of showing) if (thing.soft) this.soft[ids.get(thing)] = 1;
     for (const thing of showing) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
-    for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
+    for (const sign of signsOf(stage)) this.sign(sign, room.ambient, lamps, stage);
     if (!shows) {
       const mirrors = inRoom.filter((thing) => thing.shape === 'mirror').map((thing) => ({ thing, id: ids.get(thing) }));
       drawMirrors(this, mirrors, { stage, art, lamps, place, another: (width, height) => new Renderer(width, height) });
     }
+    if (room.tunnel) drawTunnel(this, room, stage.flight, { toward: wayThrough(room, stage), art });
     drawWater(this, stage, lamps);
+    if (!shows) drawPuddles(this, stage, art, lamps);
     drawGlass(this, this.panes, stage, lamps);
+    drawSteam(this, stage.puffs, room.ambient, lamps);
     this.drawing = 0;
-    for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
+    const lit = (place) => lightAt(place, room.ambient, lamps);
+    for (const bit of stage.bits.map((one) => (one.form === 'drop' ? { ...one, color: shaded(color(one.color), lit(one.at)) } : one))) {
+      for (const at of bit.streaks ? streakOf(bit, this.view) : [bit.at]) this.bit(bit.streaks ? { ...bit, at } : bit, art.get(bit.art), lit);
+    }
+    if (stage.warp && !shows) drawWarp(this, stage, (thing) => place(thing, [0, thing.size[1] / 2, 0], stage.camera), art);
   }
 
   /**
@@ -168,8 +199,9 @@ export class Renderer {
     const { room } = stage;
     const { ids, held, inRoom } = sorted(stage);
     const lamps = lampsIn(stage);
-    for (const sign of room.signs ?? []) this.lettersOn(sign, room.ambient, lamps);
-    if (standIns) this.labels(inRoom.filter((thing) => thing.shape !== 'mirror' && !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
+    const steady = !(stage.warp?.amount > 0); // letters cannot twist along with the room, so they are gone
+    if (steady) for (const sign of signsOf(stage)) this.lettersOn(sign, room.ambient, lamps, stage);
+    if (standIns && steady) this.labels(inRoom.filter((thing) => thing.shape !== 'mirror' && !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
     for (const thing of held) if (!solidFor(thing, art, stage.time)) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
     drawLens(
       surface,
@@ -210,7 +242,7 @@ export class Renderer {
     const source = art ? art.frame(stage.time, thing) : heldStandIn(thing, view.focal, standIns);
     // Light a copy: an image file hands out the same picture every frame.
     const picture = new Surface(source.width, source.height);
-    const tint = thing.glow ? [1, 1, 1] : lightAt(view.eye, stage.room.ambient, lamps);
+    const tint = thing.glow ? [1, 1, 1] : lightAt(view.eye, litRoom(stage).ambient, lamps);
     picture.pixels = source.pixels.map((paint) => (paint === CLEAR ? CLEAR : shaded(paint, tint)));
     const top = surface.height - Math.round(picture.height * thing.held);
     surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
@@ -637,9 +669,9 @@ export class Renderer {
   }
 
   /** The plate of a sign. Ornate lettering is part of the plate and fills it. */
-  sign(sign, ambient, lamps) {
+  sign(sign, ambient, lamps, stage) {
     const { text, font, size, color: paint = LETTERS, light, shade, plate = '#eae1c6' } = sign;
-    const { yaw, corner, tint } = signIn(sign, ambient, lamps);
+    const { yaw, corner, tint } = signIn(sign, ambient, lamps, stage);
     const [w, h] = [size[0] / 2, size[1] / 2];
     if (plate) {
       this.shape(
@@ -648,7 +680,7 @@ export class Renderer {
         true,
       );
     }
-    if (font !== 'ornate') return;
+    if (font === undefined || (font === 'either' && !this.closeTo(sign, corner))) return;
     const { width, height, pixels } = lettering(text, { color: paint, light, shade });
     const dot = Math.min(size[0] / width, size[1] / height); // metres
     const [across, up] = [(width * dot) / 2, (height * dot) / 2];
@@ -667,11 +699,19 @@ export class Renderer {
     );
   }
 
+  /** Is a sign near enough for ornate capitals? Plain letters are clearer until then. Turning the eyes makes no difference. */
+  closeTo({ text, size, color: paint = LETTERS }, corner) {
+    const { width, height } = lettering(text, { color: paint });
+    const away = Math.hypot(...corner(0, 0).map((value, i) => value - this.view.eye[i]));
+    return away < ORNATE * Math.min(size[0] / width, size[1] / height);
+  }
+
   /** Plain lettering stays at its real pixel size and appears once it fits its plate. */
-  lettersOn(sign, ambient, lamps) {
+  lettersOn(sign, ambient, lamps, stage) {
     const { text, font, size, color: paint = LETTERS } = sign;
     if (font === 'ornate') return;
-    const { corner, tint } = signIn(sign, ambient, lamps);
+    const { corner, tint } = signIn(sign, ambient, lamps, stage);
+    if (font === 'either' && this.closeTo(sign, corner)) return;
     const left = project(this.view, corner(-size[0] / 2, 0));
     const right = project(this.view, corner(size[0] / 2, 0));
     const middle = project(this.view, corner(0, 0));
@@ -721,15 +761,22 @@ export class Renderer {
   }
 
   /** A loose bit. One with a picture is lit by the room, which lightOn(place) tells it. */
-  bit({ at, color: paint, size, piece }, art, lightOn) {
+  bit(whole, art, lightOn) {
+    const { at, color: paint, size, piece, form, seed, landed } = whole;
+    if (form === 'drop' && landed) return drawStain(this, whole, paint);
     const spot = project(this.view, at);
     if (!spot) return;
     if (art && size * spot.scale >= SMALLEST_PIECE * this.looks) return this.piece(art.piece(piece), size * spot.scale, spot, lightOn(at));
     const width = Math.max(this.looks, Math.min(24 * this.looks, Math.round(size * spot.scale)));
     const left = Math.round(spot.x - width / 2);
     const top = Math.round(spot.y - width / 2);
+    // From about four pixels on it is worth showing what shape it has.
+    const cut = form && width > 3 * this.looks ? outlineOf(form, seed, landed, at) : null;
+    const middle = left + width / 2;
+    const centre = top + width / 2;
     for (let y = top; y < top + width; y++) {
       for (let x = left; x < left + width; x++) {
+        if (cut && !cut((x + 0.5 - middle) / (width / 2), (y + 0.5 - centre) / (width / 2))) continue;
         if (x < 0 || y < 0 || x >= this.surface.width || y >= this.surface.height) continue;
         if (this.depth[y * this.surface.width + x] <= spot.depth) this.surface.set(x, y, paint);
       }
@@ -747,6 +794,26 @@ export class Renderer {
       if (this.depth[py * surface.width + px] <= depth) surface.pixels[py * surface.width + px] = shaded(paint, tint);
     });
   }
+}
+
+/** Which places within a loose bit, from -1 to 1 across and down, are part of it. A leaf turns over as it goes. */
+function outlineOf(form, seed, landed, at) {
+  if (form === 'ball' || form === 'drop') return (x, y) => x * x + y * y <= 1;
+  const [sin, cos] = [Math.sin(seed * 2.4), Math.cos(seed * 2.4)];
+  const thin = landed ? 0.38 : 0.14 + 0.44 * Math.abs(Math.sin(seed + (at[0] + at[1] + at[2]) * 5));
+  return (x, y) => (x * cos + y * sin) ** 2 + ((y * cos - x * sin) / thin) ** 2 <= 1;
+}
+
+const MOST_DOTS = 24; // in one streak
+
+/** The places of a quick bit from where it is back to where it was a moment ago, one for each of its own widths. */
+function streakOf({ at, velocity, landed, streaks, size }, view) {
+  if (landed) return [at];
+  const back = velocity.map((speed) => -speed * streaks);
+  const [here, there] = [project(view, at), project(view, at.map((value, i) => value + back[i]))];
+  if (!here || !there) return [at];
+  const dots = Math.min(MOST_DOTS, 1 + Math.floor(Math.hypot(there.x - here.x, there.y - here.y) / Math.max(1, size * here.scale)));
+  return Array.from({ length: dots }, (_, i) => at.map((value, k) => value + (back[k] * i) / dots));
 }
 
 /** Everything to draw, and the number each has in Renderer.owner. */
@@ -790,16 +857,20 @@ function lookNow(thing, id, art, { camera, time }) {
 }
 
 /** Which way a sign faces, where places on it are in the room, and the light on it. */
-function signIn({ at, facing, glow = false }, ambient, lamps) {
-  const yaw = toRadians(facingDegrees(facing));
-  const outward = [-Math.sin(yaw) * 0.04, -Math.cos(yaw) * 0.04];
-  const corner = (x, y) => [
-    at[0] + x * Math.cos(yaw) + outward[0],
-    at[1] + y,
-    at[2] - x * Math.sin(yaw) + outward[1],
-  ];
+function signIn({ at, facing, on, glow = false }, ambient, lamps, stage) {
+  const board = on && stage.thing(on);
+  const turned = toRadians(facingDegrees(facing));
+  const yaw = turned + (board ? toRadians(facingOf(board)) : 0);
+  const outward = [-Math.sin(turned) * 0.04, -Math.cos(turned) * 0.04];
+  const corner = (x, y) => {
+    const point = [at[0] + x * Math.cos(turned) + outward[0], at[1] + y, at[2] - x * Math.sin(turned) + outward[1]];
+    return board ? place(board, point, stage.camera) : point;
+  };
   return { yaw, corner, tint: glow ? [1, 1, 1] : lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]) };
 }
+
+/** The signs to be seen. One that is on a thing comes and goes with it. */
+const signsOf = (stage) => (stage.room.signs ?? []).filter(({ on }) => !on || isShown(stage.thing(on)));
 
 /** Which way is into a wall from its front, as [east, north]. */
 function backOf({ from, to, facing }) {
@@ -866,6 +937,7 @@ const isDeep = ({ shape }) => shape === 'box' || shape === 'model';
 
 /** The solid to draw a model with: from its model file, or else its picture puffed up. */
 function solidFor(thing, art, time = 0) {
+  if (thing.gathers) return hanging(solidFor({ ...thing, gathers: null }, art, time), thing);
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
   if (thing.line) return ropeThrough(thing);
@@ -945,7 +1017,7 @@ function casterFor(thing, id, art, stage) {
     key,
     loose: Boolean(thing.shard),
     at,
-    reach: thing.tip || thing.roll || thing.open ? reach * 2 : reach, // it may have swung out
+    reach: thing.tip || thing.roll || thing.open || thing.ride ? reach * 2 : reach, // it may have swung out
     order: solid.blocking,
     /** Its points where they are now, and the pieces they make. */
     get placed() {
@@ -1014,7 +1086,12 @@ function turnedInPlace(thing, [x, y, z]) {
     const angle = toRadians(thing.twist);
     [x, z] = [x * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - x * Math.sin(angle)];
   }
-  if (thing.open) {
+  if (thing.open && thing.hinge === 'back') {
+    // A lid: up and over, round the back of its base.
+    const angle = toRadians(thing.open * thing.swing);
+    const reach = (thing.size[2] ?? 0) / 2 - z;
+    [y, z] = [y * Math.cos(angle) + reach * Math.sin(angle), z + reach * (1 - Math.cos(angle)) + y * Math.sin(angle)];
+  } else if (thing.open) {
     // Swing round the left edge, away from whoever is in front.
     const angle = toRadians(thing.open * thing.swing);
     const reach = x + width / 2;
@@ -1032,6 +1109,7 @@ function turnedInPlace(thing, [x, y, z]) {
     const angle = toRadians(thing.tip);
     [y, z] = [y * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - y * Math.sin(angle)];
   }
+  if (thing.ride) return swayed(thing.ride, [x, y, z], height);
   return [x, y, z];
 }
 

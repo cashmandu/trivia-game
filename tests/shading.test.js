@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { Renderer } from '../engine/renderer.js';
 import { lampsIn } from '../engine/lighting.js';
-import { shadowAt, shadowOf } from '../engine/shading.js';
+import { groundedAt, shadowAt, shadowOf, solesOf } from '../engine/shading.js';
 import { Stage } from '../engine/stage.js';
 import { Surface } from '../engine/surface.js';
 
@@ -89,4 +89,22 @@ test('a rim is one pixel wide, only on the side facing the lamp', () => {
   };
   assert.deepEqual(edges(4), { left: false, right: true, wide: false });
   assert.deepEqual(edges(-4), { left: true, right: false, wide: false });
+});
+
+test('someone near stands on a dark patch under each foot, where their picture shows it', () => {
+  // Two feet of 6 pixels on a picture of 40, the left one a pixel higher.
+  const standing = new Surface(40, 100);
+  standing.rect(10, 0, 20, 90, '#334455');
+  standing.rect(6, 90, 6, 9, '#111111');
+  standing.rect(26, 90, 6, 10, '#111111');
+  const man = { shape: 'card', at: [0, 0, 0], size: [0.8, 2], tip: 0, mount: null, covers: null };
+  const camera = (away) => ({ at: [0, 1.6, away], yaw: 0 });
+  const soles = (away, mirrored = false) => solesOf(man, standing, mirrored, camera(away), groundedAt(man, camera(away)));
+  const [left, right] = soles(-3).toSorted((a, b) => a.x - b.x);
+  assert.ok(Math.abs(left.x - -0.22) < 1e-6 && Math.abs(right.x - 0.18) < 1e-6);
+  assert.ok(left.z > right.z, 'the higher foot is further off');
+  assert.ok(shadowAt(right, right.x, 0, right.z) > 0.3);
+  assert.equal(shadowAt(right, 0, 0, right.z), 0, 'no dark between the feet');
+  assert.ok(soles(-3, true).some(({ x }) => Math.abs(x - 0.22) < 1e-6), 'a mirrored picture has mirrored feet');
+  assert.equal(soles(-12).length, 0, 'too small to see');
 });
