@@ -1,6 +1,7 @@
 import { betweenPoints, gravity } from './ease.js';
 
 const GAP = 0.3; // metres left between it and the target
+const SEEN_COMING = 0.45; // how far into the charge people jump
 
 export default {
   name: 'charge',
@@ -17,8 +18,12 @@ export default {
     const distance = Math.hypot(x - from[0], z - from[2]);
     const reach = Math.max(0, distance - GAP - halfDepth(thing, x - from[0], z - from[2])) / (distance || 1);
     const to = [from[0] + (x - from[0]) * reach, from[1], from[2] + (z - from[2]) * reach];
+    let seen = false;
     return (t) => {
       thing.at = betweenPoints(from, to, gravity(t));
+      if (seen || t < SEEN_COMING) return;
+      seen = true;
+      stage.startle(thing.at, 0.8);
     };
   },
 };

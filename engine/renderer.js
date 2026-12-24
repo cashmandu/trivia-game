@@ -15,6 +15,7 @@ import { turned } from './shards.js';
 import { BOUNCE, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reachingSpot, stillReaching } from './lighting.js';
 import { alive, lifeOf } from './idle.js';
 import { drawArm } from './arms.js';
+import { withEyes, withHead } from './heads.js';
 import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawWater } from './water.js';
@@ -110,7 +111,7 @@ export class Renderer {
       const solid = solidFor(thing, art, stage.time);
       if (thing.shape === 'arm') drawArm(this, thing, art, stage.camera);
       else if (solid) this.model(thing, solid, stage.camera);
-      else this.thing(thing, artFor(thing, art, eye, stage.time), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
+      else this.thing(thing, { ...artFor(thing, art, eye, stage.time), usual: art.get(thing.art) }, stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
     this.paint();
     if (lamps.some((lamp) => lamp.shadows)) {
@@ -273,11 +274,15 @@ export class Renderer {
   }
 
   /** sidePicture(name) gives the picture for one side of a box, if it has one. */
-  thing(thing, { picture: art, mirrored }, stage, sidePicture) {
-    const [width, height, deep = 0] = thing.size;
+  thing(thing, { picture: art, mirrored, head, eyes, usual }, stage, sidePicture) {
+    const [, height, deep = 0] = thing.size;
     const [, , ahead] = toView(this.view, place(thing, [0, height / 2, 0], stage.camera));
     const perMetre = this.view.focal / Math.max(ahead, this.view.near);
-    const small = art && shrunk(art.frame(stage.time, thing), height * perMetre);
+    let whole = art?.frame(stage.time, thing);
+    if (head) whole = withHead(whole, head.picture.frame(stage.time, thing), head.mirrored !== mirrored);
+    if (eyes && thing.eyes) whole = withEyes(whole, thing.eyes, eyes);
+    const width = whole ? widthOf(thing, whole, usual) : thing.size[0];
+    const small = whole && shrunk(whole, height * perMetre);
     const life = small && thing.shape === 'card' && lifeOf(thing, stage.time);
     const living = life && alive(small, mirrored, life, height);
     const paint = living ? living.paint : small ? picture(small, mirrored) : standIn(thing);
@@ -945,6 +950,15 @@ function heldStandIn(thing, focal, labelled) {
   box.frame(0, 0, box.width, box.height, mix(paint, '#0b0b12', 0.55));
   if (labelled) box.textCentered(standInLabel(thing), box.width / 2, box.height / 2 - 3, '#fff1cc');
   return box;
+}
+
+/**
+ * How many metres wide someone is in a picture. One that is as tall as their
+ * everyday picture but wider, to make room for a long step, isn't squeezed.
+ */
+function widthOf({ shape, size }, picture, usual) {
+  const everyday = shape === 'card' && usual ? usual.frame() : picture;
+  return everyday.height === picture.height ? (size[0] * picture.width) / everyday.width : size[0];
 }
 
 /** The name of a stand-in, and what its art would be showing. */

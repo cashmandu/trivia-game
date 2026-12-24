@@ -10,14 +10,14 @@ const BEHIND_VOLUME = 0.35; // from 0 to 1, for people chatting in the backgroun
 
 export const beatTypes = {
   // { "speaker": "carter", "line": "Which room do I take?", "voice": "audio/x.mp3" }
-  line(beat, { stage, sound, show, behind }) {
+  line(beat, { stage, sound, show, behind, people }) {
     const { speaker, line, voice } = beat;
     const spoken = voice && sound.lengthOf(voice);
     const length = spoken || Math.max(1.1, line.split(/\s+/).length / WORDS_PER_SECOND);
     if (voice) sound.play(voice, behind ? BEHIND_VOLUME : 1);
     const place = behind ? 'behind' : 'subtitle';
     show[place] = { speaker, line, voice };
-    stage.talk(speaker, true);
+    stage.talk(speaker, true, { line, seconds: length, onFeed: Boolean(people?.[speaker]?.portrait) });
     return countdown(length + PAUSE_AFTER_LINE, () => {
       show[place] = null;
       stage.talk(speaker, false);

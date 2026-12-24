@@ -86,7 +86,7 @@ export function imageArt(whole, { frames = 1, framesPerSecond = 6, steps }) {
     return surface;
   });
   return {
-    frame: (time = 0, thing = null) => cut[Math.floor(steps ? ((thing?.steps ?? 0) / steps) * frames : time * framesPerSecond) % frames],
+    frame: (time = 0, thing = null) => cut[Math.floor(steps ? ((thing?.steps ?? 0) / steps) * frames : (thing?.clock ?? time) * framesPerSecond + 1e-6) % frames],
     piece: (n) => cut[n % frames],
   };
 }
