@@ -1,0 +1,1 @@
+set -e; export OMP_NUM_THREADS=1 LOT=1; cd WORK/build; [ "$1" = dog ] && python3 dane.py bake >/dev/null; python3 act.py >/dev/null; python3 bag.py >/dev/null; python3 assemble.py | grep -v "^leash"; python3 part.py; bash syncb.sh | tail -1; bash filmb.sh real 96 304 1 | tail -1

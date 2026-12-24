@@ -1,0 +1,100 @@
+# Decisions
+
+What was decided, what was tried and turned down, and what is still open. It is here so that nobody spends a day on something that already has an answer. Decisions are Cashus's unless another name is there. **Newer beats older.** Add a line when something is decided, and take a line out of "Still open".
+
+## What the game should be
+
+- A dark comedy. Picking the wrong answer on purpose, to see what happens, is part of the fun.
+- Everyone takes ridiculous things seriously. Satire, adult humor and pixel gore are fine. The violence is absurd, never cruel.
+- First person at a desk. The player is never named or shown. The desk stays recognizable from mission to mission, while its room and the things on it change.
+- The big screen shows what the person out there sees. Never their face or body, hands and feet only.
+- The player mostly watches, listens and answers. One click opens a phone call, a letter or a clue.
+- A mission is short: a silent text to begin with, about five to ten questions, a few minutes.
+- One mistake ends the run. A few questions are only for laughs, and nobody dies.
+- Nothing says "right" or "wrong" when the player picks. The whole consequence plays, the screen goes black, and then come the answer and one dry line.
+- Difficulty jumps around on purpose.
+- It has to stay affordable to make, and run on an ordinary laptop without installing anything.
+
+## Look
+
+| Decided | Instead of |
+| --- | --- |
+| Cinematic pixel art with one crisp grid, 12 pictures a second | Video, or a smooth modern 3D look |
+| **The current look stays.** Only the feed is smoothed a little, so thin lines don't flicker | A version without any smoothing was built too, and not chosen |
+| **People are flat pictures** made from painted sheets | 3D people were studied for a day: blocks, faceted shapes, pixel skin on a skeleton. All turned down |
+| **Everything else is a 3D model** | Flat cut-outs of furniture and statues, which seemed to turn on the spot |
+| Light comes only from lamps one can see, falls off softly, and the picture is bright | Dithered light (dot patterns), and gloom |
+| Steady camera, 84 degrees wide, eyes at 1.6 m | 76 degrees felt narrow. No shake, no zoom |
+| A slight bob of 2.5 cm while walking (Granite) | At first there was none. Cashus chose to keep Granite's |
+| Rooms follow photos of real places that Cashus chose | Invented rooms |
+| Rooms where something falls on Carter have high ceilings, so the fall is seen from the start | |
+| Claude draws no people, places or paintings. It converts pictures that Cashus sends, and builds objects as models | |
+| Carter is blonde and wears a black turtleneck (Granite) | Dark hair and an evening gown, in the first pictures |
+| The gallery guard wears red, so nobody takes him for the captain | A dark uniform |
+
+**Paused, not dropped:** a full-resolution look, drawn by the graphics chip, in which the whole world is made of 4 cm blocks. Cashus liked it, and then preferred to keep the game as it looks. Don't pick it up again without being asked.
+
+## Movement
+
+| Decided | Why |
+| --- | --- |
+| People stay calm. Only what acts moves, and everything else keeps the very same pixels | The first version at 12 pictures a second cut arms and heads out of the pictures and turned them, while bodies swayed, nodded and breathed. People seemed to change shape when they talked |
+| Gestures and talking at 6 pictures a second, walking and fast moments at 12 | More looked nervous |
+| Body language is natural, unless a scene asks for more | |
+| Large gestures of guests are rare | |
+| All movement starts and ends softly, except impacts | |
+| Movement that isn't needed isn't computed: takes and simple formulas instead of simulation | The game has to stay fast |
+| All pictures a person needs are asked for at once | Pictures that come later never match |
+| Chairs stay still, and so do seated guests, except for a few heads | |
+
+## Voices and jokes
+
+- **Carter** is slightly airheaded, not plain stupid. She makes the jokes, without knowing it.
+- **The Director** is a woman. She sounds smart but not nerdy, and she is fed up with Carter. She jokes rarely, and then mostly while giving an order. Turned down on the way: witty and eloquent jokes, classical references, and jokes between the questions.
+- **The Curator** is a woman, in every scene.
+- Rich guests are a little absurd in a stupid, oligarchical way. Not too absurd: a counselor who is an octopus was turned down.
+- Scenes are short.
+- Everyone gets a voice made by AI, with subtitles, and the Director's changes with the mission's hero. There is no narrator.
+
+## The first mission
+
+- The goal is an object, not a person, and nobody says what it is. Before that it was about finding a buyer and stopping a weapons shipment.
+- The object is a **tanning bed**. Before that it was a gold makeup compact in a brass case.
+- The dog runs off with the handbag, Carter doesn't run after it, and nobody mentions the bag again for now.
+- The auction question has four things on stage with four different Roman numerals. One is the bed.
+- The buyer pushes the bed down the hallway on its wheels.
+- **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word.
+- The house never says "thirteen", so Lot 13 is printed as XLIV. (Claude's idea, not turned down.)
+- The concierge asks for her name in a language picked at random.
+- In the small talk, wrong answers have no real consequence. The same goes for the admirer and the banana.
+- The first version stays in its own folder, `scenarios/gala`. New versions never change it.
+
+## The whole game
+
+The plot is in [whole-game.md](story/whole-game.md), with what is settled and what isn't.
+
+- The player must not find out what the Director wants until the last mission. Before that there are only hints.
+- When it comes out, the player should laugh.
+- How the bag is destroyed is shown at the very end, if at all, never after a mission.
+- Settled: the Ice Age (the dog and the first wolf), Egypt (paper) and the place for Normandy (a château on the cliff, with the invasion through the window).
+- Turned down, so don't offer them again: a burning wig, a clock tower and a stage light as accidents; Carter talking a pharaoh out of wigs, a soldier who opens a bakery, Carter taking a film star's part; a film star who trips.
+
+## Working together
+
+- Design changes from all three go in as they were meant. Movement and speed are redone where they don't fit [the shared standard](standard.md).
+- Plain JavaScript, no packages, no build step.
+- Three people, three areas. Who owns what is in `CLAUDE.md`, and it is still a draft.
+- Everything in this repository may be read by all three, the final twist too.
+- Before a pull request, look at what the others have open, and fit in. If two people changed the same thing, stop and ask your person.
+- Finished things are merged when their person says so.
+
+## Still open
+
+- The game's title.
+- The menu, and how missions are linked and unlocked.
+- Whether a retry repeats the same questions, mixes them, or draws from a larger pool.
+- Typed answers and numbers. Only multiple choice works.
+- Rules that change from one mission to the next.
+- Which program makes the voices.
+- Putting the game online. Today it runs from a small local server, which also lists the scenarios.
+- From [the whole game](story/whole-game.md): the Middle Ages, the Old West, Normandy and Hollywood, and what changes in the world because of Carter.

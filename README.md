@@ -19,8 +19,11 @@ Then open http://localhost:8080. Click to answer, or press A to D. Space picks u
 | `npm test` | Tests the engine, the moves and the checker |
 | `npm run new-scenario -- moon-heist` | Starts a new scenario from the template |
 
+**Want to understand or build something? Start with [`docs/README.md`](docs/README.md).** The story, how everything works, how it is animated, what is built, and one page of rules that all our work follows.
+
 ## What is here
 
 - `scenarios/gala/`: "The Last Lot". Question 1 is playable with labelled boxes for most of the art. The full story is in its `script.md`.
 - `scenarios/README.md`: how to write a scenario.
 - `CLAUDE.md`: the rules everyone's Claude follows.
+- `workshop/`: tools for filming, timing and pictures, and the original pictures. The game itself doesn't use it.
