@@ -7,6 +7,8 @@ import { toDegrees, turnBetween } from './camera.js';
 
 const WALKING = 0.2; // metres per second; slower than this is standing still
 
+const ONE_SIDE = 60; // degrees; a bigger step than this skips a side
+
 /** Every name "looks" can use. */
 export const LOOKS = ['walk', 'cross', 'leave', 'talk', ...POSES.filter((pose) => pose !== 'stand')];
 
@@ -31,6 +33,20 @@ export function viewOf({ at, yaw, views, glance = 0 }, eye, has = (name) => view
   return { name: nearest, mirrored: nearest !== 'front' && round < 0 };
 }
 
+/**
+ * The side of someone to show now. Pictures of the sides between two others may
+ * be missing, and then someone seen from further and further round would flip
+ * from one to the other in a single picture. So as long as they are in sight
+ * they keep the side they show, and only change to one next to it.
+ */
+export function sideShown(thing, eye, inSight) {
+  const view = viewOf(thing, eye);
+  const round = (VIEWS[view.name] ?? 0) * (view.mirrored ? -1 : 1);
+  const { shown } = thing;
+  if (shown && inSight && Math.abs(turnBetween(0, round - shown.round, 1)) > ONE_SIDE) return shown;
+  return { ...view, round };
+}
+
 /** The picture someone's gesture has got to, if it suits the side that shows. */
 function gesturing({ gesture, gestures }, view, time) {
   if (!gesture || gestures[gesture.which].view !== view) return null;
@@ -53,7 +69,10 @@ export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look
  */
 export function artFor(thing, art, eye, time) {
   const { walk, pose, talking, looks, views } = thing;
-  const view = eye ? viewOf(thing, eye, (name) => art.get(views[name])) : { name: 'front', mirrored: false };
+  const has = (name) => art.get(views[name]);
+  const { shown } = thing;
+  const kept = shown && (shown.name === 'front' || has(shown.name)) ? shown : null;
+  const view = eye ? (kept ?? viewOf(thing, eye, has)) : { name: 'front', mirrored: false };
   const wanted = [];
   if (walk.speed > WALKING) {
     if (walk.away > 0.6) wanted.push('leave');

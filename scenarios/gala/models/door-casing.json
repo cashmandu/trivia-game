@@ -1,17 +1,17 @@
 {
-  "about": "A walnut frame round a door, moulded in steps, for a door 1.34 m wide and 3.2 m high.",
+  "about": "A walnut frame round a door, in three shades of wood, for a door 1.34 m wide and 3.2 m high.",
   "parts": [
-    {"name": "inner post", "block": [0.05, 3.25, 0.09], "at": [-0.695, 0, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "post", "block": [0.08, 3.33, 0.14], "at": [-0.76, 0, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.03, 0.4, 0.03]},
-    {"name": "bead", "block": [0.02, 3.35, 0.17], "at": [-0.81, 0, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "foot", "block": [0.115, 0.24, 0.18], "at": [-0.772, 0, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "inner post", "block": [0.05, 3.25, 0.09], "at": [0.695, 0, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "post", "block": [0.08, 3.33, 0.14], "at": [0.76, 0, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.03, 0.4, 0.03]},
-    {"name": "bead", "block": [0.02, 3.35, 0.17], "at": [0.81, 0, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "foot", "block": [0.115, 0.24, 0.18], "at": [0.772, 0, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "inner lintel", "block": [1.44, 0.05, 0.09], "at": [0.0, 3.2, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "lintel", "block": [1.6, 0.08, 0.14], "at": [0.0, 3.25, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.4, 0.03, 0.03]},
-    {"name": "cornice", "block": [1.68, 0.04, 0.2], "at": [0.0, 3.33, 0.0], "color": "#5a3822", "shine": 0.3},
-    {"name": "cornice top", "block": [1.74, 0.03, 0.24], "at": [0.0, 3.37, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.4, 0.03, 0.03]}
+    {"name": "inner post", "block": [0.054, 3.25, 0.176], "at": [-0.693, 0, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "post", "block": [0.08, 3.33, 0.176], "at": [-0.76, 0, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.03, 0.4, 0.03]},
+    {"name": "bead", "block": [0.02, 3.35, 0.176], "at": [-0.81, 0, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "foot", "block": [0.115, 0.24, 0.2], "at": [-0.772, 0, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "inner post", "block": [0.054, 3.25, 0.176], "at": [0.693, 0, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "post", "block": [0.08, 3.33, 0.176], "at": [0.76, 0, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.03, 0.4, 0.03]},
+    {"name": "bead", "block": [0.02, 3.35, 0.176], "at": [0.81, 0, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "foot", "block": [0.115, 0.24, 0.2], "at": [0.772, 0, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "inner lintel", "block": [1.44, 0.05, 0.176], "at": [0.0, 3.2, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "lintel", "block": [1.6, 0.08, 0.176], "at": [0.0, 3.25, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.4, 0.03, 0.03]},
+    {"name": "cornice", "block": [1.68, 0.04, 0.176], "at": [0.0, 3.33, 0.0], "color": "#5a3822", "shine": 0.3},
+    {"name": "cornice top", "block": [1.74, 0.03, 0.176], "at": [0.0, 3.37, 0.0], "color": "#70472b", "shine": 0.35, "speckle": ["#70472b", "#7a4f31", "#653f25"], "grain": [0.4, 0.03, 0.03]}
   ]
 }

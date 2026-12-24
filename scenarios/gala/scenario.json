@@ -263,30 +263,16 @@
         { "pause": 1 },
         { "move": "look", "at": [-6.8, 2.6, 11] },
         { "pause": 1 },
-        { "move": "look", "at": [2.4, 1.9, 9] }
+        { "move": "appear", "thing": "admirer", "note": "he walks up while she looks away, until there are pictures of him walking" }
       ],
       "next": "the admirer"
     },
     "the admirer": {
       "beats": [
-        { "together": [
-          { "move": "slide", "thing": "admirer", "to": [0.5, 5.65] },
-          { "inOrder": [
-            { "move": "look", "at": [3, 1.6, 6.8] },
-            { "pause": 0.2 },
-            { "move": "look", "at": [0.5, 1.5, 5.65] }
-          ] }
-        ] },
+        { "move": "look", "at": [0.5, 1.5, 5.65] },
         { "pause": 0.3 },
         { "move": "pose", "thing": "admirer", "pose": "reach" },
-        { "together": [
-          { "speaker": "admirer", "line": "Madam, you look absolutely ravishing tonight." },
-          { "inOrder": [
-            { "move": "topple", "thing": "admirer", "degrees": 14, "seconds": 0.6, "note": "a stand-in for the bow until the picture for the pose above exists" },
-            { "pause": 0.9 },
-            { "move": "topple", "thing": "admirer", "degrees": 0, "seconds": 0.6 }
-          ] }
-        ] },
+        { "speaker": "admirer", "line": "Madam, you look absolutely ravishing tonight." },
         { "move": "pose", "thing": "admirer", "pose": "stand" },
         { "speaker": "carter", "line": "Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup." },
         { "move": "pose", "thing": "admirer", "pose": "raise" },
@@ -343,7 +329,6 @@
         { "pause": 1.1 },
         { "together": [
           { "speaker": "admirer", "line": "A shame, the lower classes truly must educate themselves. I despise peasants." },
-          { "move": "slide", "thing": "admirer", "to": [4.6, 3.2], "seconds": 5 },
           { "inOrder": [{ "pause": 0.4 }, { "move": "look", "at": [1, 1.5, 5.65], "seconds": 1.2 }] }
         ] },
         { "move": "pose", "thing": "admirer", "pose": "stand" }
@@ -408,9 +393,9 @@
     },
     "bust": {
       "beats": [
-        { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] }, { "move": "walk", "to": "outside picasso", "look": "picasso door" }] },
+        { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] }, { "move": "walk", "to": "outside picasso", "look": [-27, 1.4, 10.78] }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
-        { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "move": "open", "thing": "picasso door", "seconds": 1.4 }, { "inOrder": [{ "pause": 0.45 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] }] },
         { "together": [{ "sound": "shared/sounds/heels-6-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head" }] },
         { "speaker": "carter", "line": "Oh my God, both his eyes are on me." },
         { "move": "look", "at": "large painting" },
@@ -459,9 +444,9 @@
     },
     "sunflower": {
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside van gogh", "look": "van gogh door" }] },
+        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside van gogh", "look": [-27, 1.4, 17.18] }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
-        { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "move": "open", "thing": "van gogh door", "seconds": 1.4 }, { "inOrder": [{ "pause": 0.45 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] }] },
         { "together": [
           { "sound": "shared/sounds/heels-5-steps.mp3" },
           { "move": "walk", "to": "inside van gogh", "look": "machine face" }
@@ -532,9 +517,9 @@
     },
     "lilies": {
       "beats": [
-        { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] }, { "move": "walk", "to": "outside monet", "look": "monet door" }] },
+        { "together": [{ "inOrder": [{ "sound": "shared/sounds/heels-7-steps.mp3" }, { "pause": 3.5 }, { "sound": "shared/sounds/heels-7-steps.mp3" }] }, { "move": "walk", "to": "outside monet", "look": [-27, 1.4, 29.98] }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
-        { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "move": "open", "thing": "monet door", "seconds": 1.4 }, { "inOrder": [{ "pause": 0.45 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] }] },
         { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside monet", "look": "pale wisteria" }] },
         { "pause": 0.4 },
         { "move": "swarm", "shoal": "piranhas", "around": [-34.5, -0.12, 30.7] },
@@ -624,9 +609,9 @@
     },
     "salon": {
       "beats": [
-        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside dali", "look": "dali door" }] },
+        { "together": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "move": "walk", "to": "outside dali", "look": [-27, 1.4, 23.58] }] },
         { "together": [{ "sound": "shared/sounds/door-open.mp3" }, { "move": "hold", "thing": "carter hands", "pose": "palm", "seconds": 0.35 }] },
-        { "together": [{ "move": "open", "thing": "dali door", "seconds": 1.4 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] },
+        { "together": [{ "move": "open", "thing": "dali door", "seconds": 1.4 }, { "inOrder": [{ "pause": 0.45 }, { "move": "hold", "thing": "carter hands", "amount": 0 }] }] },
         { "together": [
           { "sound": "shared/sounds/heels-10-steps.mp3" },
           { "move": "walk", "to": "salon door", "look": "ceiling painting" }

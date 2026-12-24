@@ -16,7 +16,7 @@ const PARTS = {
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
   skin: { list: true, rows: true, about: 'at least two rows of [east, up, north] points, all rows equally long' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -39,6 +39,7 @@ export function problemsWith({ parts, size } = {}) {
     return [
       ...(part.stones ? problemsWithStones(part.stones).map(say) : []),
       ...unknown.map((key) => say(`has an unknown setting "${key}"; use ${SETTINGS.join(', ')}`)),
+      ...(part.thin && kind !== 'tube' && kind !== 'block' ? [say('can only be "thin" if it is a tube or a block')] : []),
       ...(right ? [] : [say(`needs "${kind}" to be ${PARTS[kind].about}`)]),
     ];
   });
@@ -59,6 +60,7 @@ class Mesh {
   glows = []; // one to a triangle, 1 for a part that gives light
   specks = []; // one to a triangle, which of the solid's speckles it has, counted from 1, or 0
   glasses = []; // one to a triangle, how dark the glass is, or 0 for what is no glass
+  threads = []; // what must stay a line however far away it is: { from, to, thick } and the style of its triangles
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
   sheet(rows, { facets, ring = false, loop = false, ...style }) {
@@ -112,6 +114,18 @@ class Mesh {
     this.glasses.push(glass);
   }
 
+  /** The middle of something thin, from end to end, so it can still be drawn where it is thinner than a pixel. */
+  thread(points, thick, { paint, shine = 0, mirror = 0, glow = false }) {
+    const first = this.places.length / 3;
+    for (const point of points) {
+      this.places.push(...point);
+      this.normals.push(0, 0, 0);
+    }
+    for (let i = 1; i < points.length; i++) {
+      this.threads.push({ from: first + i - 1, to: first + i, thick: (thick[i - 1] + thick[i]) / 2, paint, shine, mirror, glow });
+    }
+  }
+
   /** Turn plain lists into fast ones, sized to fill the box exactly, or to stay where they are in a box of a given size. */
   finished({ fit = true, within = null } = {}) {
     if (within) {
@@ -138,6 +152,7 @@ class Mesh {
       specks: Uint8Array.from(this.specks),
       glasses: Float32Array.from(this.glasses),
       hasGlass: this.glasses.some(Boolean),
+      threads: this.threads,
       blocking: Uint32Array.from(this.corners.filter((_, i) => !this.glasses[Math.floor(i / 3)])), // the corners of what light can't pass
       foot: footOf(places),
     };
@@ -171,9 +186,25 @@ export function solidFrom({ parts, size }) {
     const move = placer(at, turn);
     const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
     make((row) => row);
+    if (part.thin) {
+      const along = lengthwise(part);
+      mesh.thread(along.map(move), along.map(([, , , thick]) => thick), style);
+    }
     if (part.mirrored) make((row) => row.map(([east, up, north]) => [-east, up, north]).reverse());
   }
   return { ...mesh.finished({ within: size }), speckles };
+}
+
+/** The middle of a tube from end to end: [east, up, north, thickness, twist]. */
+const alongTube = ({ tube, steps = 4, closed = false }) => curve(tube.map((point) => [...point, 0].slice(0, 5)), steps, closed);
+
+/** The same for anything that can be thin: through a block it runs the longest way. */
+function lengthwise(part) {
+  if (part.tube) return alongTube(part);
+  const [width, height, depth] = part.block;
+  const [thick, , longest] = [...part.block].sort((a, b) => a - b);
+  const end = (way) => [longest === width ? (way * width) / 2 : 0, longest === height ? (height * (way + 1)) / 2 : height / 2, longest === depth ? (way * depth) / 2 : 0, thick];
+  return [end(-1), end(1)];
 }
 
 const makers = {
@@ -199,8 +230,9 @@ const makers = {
     sheet([cap(rows[0]), ...rows, cap(rows.at(-1))], { ring: true });
   },
 
-  tube({ tube, round = 8, steps = 4, flat = 1, closed = false }, sheet) {
-    const points = curve(tube.map((point) => [...point, 0].slice(0, 5)), steps, closed);
+  tube(part, sheet) {
+    const { round = 8, flat = 1, closed = false } = part;
+    const points = alongTube(part);
     const rows = [];
     let side = null;
     points.forEach(([x, y, z, thick, twist], i) => {
