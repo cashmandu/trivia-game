@@ -62,13 +62,14 @@ function gesturing({ gesture, gestures }, view, time) {
 export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look);
 
 /** Every picture of someone besides their everyday one, each as { art, frames, ... }. */
-export function otherPictures({ looks = {}, views = {}, gestures = [], blink }) {
+export function otherPictures({ looks = {}, views = {}, gestures = [], blink, limb }) {
   const sides = Object.values(views ?? {}).map(lookOf);
   const doing = [looks, ...sides.map((side) => side?.looks)].flatMap((some) => Object.values(some ?? {}).map(lookOf));
   const eyes = [blink, ...sides.map((side) => side?.blink)].filter(Boolean).map(lookOf);
   const mouths = doing.flatMap((look) => (look?.talk ? [lookOf(look.talk)] : []));
   const held = gestures.flatMap(({ steps = [] }) => steps.map(([path]) => ({ art: path })));
-  return [...doing, ...mouths, ...sides, ...held, ...eyes];
+  const bare = limb ? [{ art: limb }] : []; // of an arm
+  return [...doing, ...mouths, ...sides, ...held, ...eyes, ...bare];
 }
 
 /**

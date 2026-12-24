@@ -254,6 +254,8 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 
 ## Hands
 
+Carter's arms and gloved hands are in `shared/art/`, because every scenario she is in can use them. The pictures here whose names begin with `carter-hand` are spare since she has them.
+
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `carter-hands-palm` | 212 x 162 pixels | pushing a door | `art` and look `palm` |

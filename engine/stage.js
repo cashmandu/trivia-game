@@ -2,6 +2,7 @@
 // and lens. Moves change the stage; the renderer draws it.
 
 import { Camera, toRadians } from './camera.js';
+import { followHead, moveHands, newArm } from './arms.js';
 import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 import { SWING } from './lighting.js';
@@ -90,6 +91,7 @@ export class Stage {
     this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
     this.camera.lean = 0;
     if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
+    this.camera.body = this.camera.yaw;
   }
 
   thing(name) {
@@ -209,13 +211,21 @@ export class Stage {
       const [east, up, north] = load.at.map((value, i) => value - at[i]);
       load.at = [by.at[0] + east * cos + north * sin, by.at[1] + up, by.at[2] + north * cos - east * sin];
       load.yaw += turn;
+      if (load.body !== undefined) load.body += turn;
       load.carried = { by, at: [...by.at], yaw: by.yaw };
     };
     for (const thing of this.things.values()) bring(thing);
-    for (const thing of this.things.values()) {
-      if (thing.mount) [thing.at, thing.yaw] = [place(thing, [0, 0, 0], this.camera), facingOf(thing)];
-    }
+    const fit = () => {
+      for (const thing of this.things.values()) {
+        if (thing.mount) [thing.at, thing.yaw] = [place(thing, [0, 0, 0], this.camera), facingOf(thing)];
+      }
+    };
+    fit();
     bring(this.camera); // it may ride on one of those
+    moveHands(this, place); // they reach for what has just been put in its place
+    done.clear();
+    for (const thing of this.things.values()) bring(thing); // and what is in them goes along
+    fit();
   }
 
   /** How high the floor is under a point. */
@@ -238,6 +248,7 @@ export class Stage {
 
   update(seconds) {
     this.time += seconds;
+    followHead(this.camera, seconds);
     for (const thing of this.things.values()) {
       thing.roll += thing.spin * seconds;
       thing.walk = this.walkOf(thing, seconds);
@@ -313,5 +324,6 @@ function makeThing(name, def) {
     blinking: false,
     poseFrom: 'stand',
     poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
+    ...(def.shape === 'arm' && newArm(def)),
   };
 }

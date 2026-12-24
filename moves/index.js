@@ -19,6 +19,7 @@ import launch from './launch.js';
 import look from './look.js';
 import open from './open.js';
 import pose from './pose.js';
+import reach from './reach.js';
 import ricochet from './ricochet.js';
 import shatter from './shatter.js';
 import shower from './shower.js';
@@ -37,7 +38,7 @@ import walk from './walk.js';
 
 const all = [
   appear, burst, carry, charge, circle, cover, drive, duck, face, fall, flash, hide, hold, keel, launch, look,
-  open, pose, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
+  open, pose, reach, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
   tumble, walk,
 ];
 

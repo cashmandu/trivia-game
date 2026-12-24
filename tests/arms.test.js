@@ -1,0 +1,114 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { HANDS, bonesOf } from '../engine/arms.js';
+import { FEED } from '../engine/config.js';
+import { Renderer } from '../engine/renderer.js';
+import { Stage } from '../engine/stage.js';
+import { moves, withDefaults } from '../moves/index.js';
+
+const arm = (hand) => ({ shape: 'arm', hand, size: [0.25, 0.31], at: [0, 0], color: '#c08040', hidden: true });
+
+const setUp = (things = {}) => {
+  const stage = new Stage({ room: { spots: {}, things: { 'left arm': arm('left'), 'right arm': arm('right'), ...things } } });
+  stage.enter('room');
+  const renderer = new Renderer(FEED.width, FEED.height);
+  return {
+    stage,
+    renderer,
+    look: () => renderer.draw(stage, new Map()).pixels.join(),
+    play: (beat, t = 1) => {
+      moves[beat.move].start(stage, withDefaults(moves[beat.move], beat))(t);
+      stage.settle();
+    },
+  };
+};
+const near = (a, b, metres, what) => assert.ok(Math.hypot(...a.map((value, i) => value - b[i])) < metres, `${what}: ${a} is not at ${b}`);
+const far = (a, b) => Math.hypot(...a.map((value, i) => value - b[i]));
+
+test('a hand goes to a place, with its arm behind it, and away again', () => {
+  const { stage, look, play } = setUp();
+  const empty = look();
+  play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], pose: 'grip' });
+  near(stage.thing('right arm').at, [0.1, 1.4, 0.5], 0.001, 'the hand');
+  assert.notEqual(look(), empty);
+  play({ move: 'reach', thing: 'right arm', away: true });
+  assert.equal(look(), empty);
+});
+
+test('the bones of an arm keep their length, wherever the hand is', () => {
+  const { stage, renderer, look, play } = setUp();
+  for (const to of [[0.1, 1.4, 0.5], [0.3, 1.1, 0.3], [-0.2, 1.7, 0.4], [0.2, 0.9, 0.5]]) {
+    for (const pose of HANDS) {
+      play({ move: 'reach', thing: 'right arm', to, pose });
+      look();
+      const { shoulder, elbow, wrist } = bonesOf(stage.thing('right arm'), stage.camera, renderer.view, [0, 0.1], pose === 'point' ? 50 : 0);
+      assert.ok(Math.abs(far(shoulder, elbow) - 0.29) < 0.001, `the upper arm of a hand at ${to}`);
+      assert.ok(Math.abs(far(elbow, wrist) - 0.25) < 0.03, `the forearm of a hand at ${to}`);
+    }
+  }
+});
+
+test('a hand that cannot reach something stops short of it', () => {
+  const { stage, renderer, look, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', to: [0, 1.2, 3], pose: 'grip' });
+  look();
+  const { wrist } = bonesOf(stage.thing('right arm'), stage.camera, renderer.view, [0, 0.1]);
+  assert.ok(far(wrist, stage.camera.eye) < 0.9);
+});
+
+test('a hand goes along with what it holds, and what is in it goes along with the hand', () => {
+  const { stage, play } = setUp({
+    lid: { shape: 'model', size: [1, 2, 0.1], at: [0, 0.6], swing: 60, color: '#808080' },
+    ticket: { size: [0.1, 0.1], at: [0, 0, 0], on: 'right arm', color: '#ffffff' },
+  });
+  play({ move: 'reach', thing: 'right arm', to: [0.3, 1.2, -0.05], on: 'lid', pose: 'grip' });
+  const before = [...stage.thing('right arm').at];
+  near(before, [0.3, 1.2, 0.55], 0.001, 'the hand on the lid');
+  play({ move: 'open', thing: 'lid' });
+  assert.ok(far(stage.thing('right arm').at, before) > 0.3);
+  near(stage.thing('ticket').at, stage.thing('right arm').at, 0.06, 'the ticket');
+});
+
+test('something picked up goes along with the hand in the same picture', () => {
+  const { stage, play } = setUp({ fruit: { shape: 'model', size: [0.1, 0.1, 0.1], at: [0.1, 1.4, 0.5], color: '#ffff00' } });
+  play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], pose: 'take' });
+  play({ move: 'carry', thing: 'fruit', by: 'right arm' });
+  play({ move: 'reach', thing: 'right arm', inFront: [0, -0.1, 0.4] });
+  near(stage.thing('fruit').at, stage.thing('right arm').at, 0.02, 'the fruit');
+});
+
+test('shoulders stay put while the head turns, and follow when it turns far', () => {
+  const { stage } = setUp();
+  stage.update(1 / 12);
+  stage.camera.yaw = 30;
+  stage.update(1 / 12);
+  assert.equal(Math.round(stage.camera.body), 0);
+  stage.camera.yaw = 120;
+  stage.update(1 / 12);
+  assert.equal(Math.round(stage.camera.body), 70);
+});
+
+test('an arm that hangs down swings while they walk', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'left arm', down: true, pose: 'grip' });
+  assert.ok(stage.thing('left arm').visible);
+  const ahead = [];
+  for (let i = 0; i < 24; i++) {
+    stage.camera.at = [0, 0, i * 0.2];
+    stage.update(1 / 12);
+    stage.settle();
+    ahead.push(stage.thing('left arm').at[2] - stage.camera.at[2]);
+  }
+  assert.ok(Math.max(...ahead) - Math.min(...ahead) > 0.15);
+});
+
+test('everything about an arm survives the trip to a worker', () => {
+  const { stage, play } = setUp({ handle: { shape: 'model', size: [0.1, 0.1, 0.1], at: [0.1, 1.2, 0.5], color: '#ffff00' } });
+  play({ move: 'reach', thing: 'left arm', to: [0, 0, 0], on: 'handle', pose: 'grip' }, 0.5);
+  assert.doesNotThrow(() => structuredClone(stage.thing('left arm')));
+});
+
+test('only an arm can reach', () => {
+  const { play } = setUp({ handle: { size: [0.1, 0.1], at: [0, 1], color: '#ffff00' } });
+  assert.throws(() => play({ move: 'reach', thing: 'handle', away: true }), /cannot reach/);
+});

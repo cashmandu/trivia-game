@@ -14,6 +14,7 @@ import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { turned } from './shards.js';
 import { BOUNCE, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reachingSpot, stillReaching } from './lighting.js';
 import { alive, lifeOf } from './idle.js';
+import { drawArm } from './arms.js';
 import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawWater } from './water.js';
@@ -97,7 +98,7 @@ export class Renderer {
     for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
     for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall), (at) => lightAt(at, room.ambient, lamps, [0, 1, 0]));
     const { ids, held, inRoom } = sorted(stage);
-    const inSight = inRoom.filter((thing) => !this.isOutOfSight(thing));
+    const inSight = inRoom.filter((thing) => thing.shape === 'arm' || !this.isOutOfSight(thing));
     for (const thing of held) {
       if (!solidFor(thing, art, stage.time)) continue;
       const near = heldUp(thing, stage.camera, this.view);
@@ -107,7 +108,8 @@ export class Renderer {
     inSight.forEach((thing) => {
       this.drawing = ids.get(thing);
       const solid = solidFor(thing, art, stage.time);
-      if (solid) this.model(thing, solid, stage.camera);
+      if (thing.shape === 'arm') drawArm(this, thing, art, stage.camera);
+      else if (solid) this.model(thing, solid, stage.camera);
       else this.thing(thing, artFor(thing, art, eye, stage.time), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
     this.paint();
@@ -116,7 +118,7 @@ export class Renderer {
       this.casting.light(lamps, this.casters);
     }
     const shadows = inSight
-      .filter((thing) => !thing.shard && !thing.swims && thing.held === null)
+      .filter((thing) => !thing.shard && !thing.swims && thing.shape !== 'arm' && thing.held === null)
       .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
       .filter(Boolean);
     const rims = [];
@@ -991,7 +993,7 @@ const worldly = new WeakMap(); // where the triangles of each solid were last, b
 
 /** What a thing blocks light with: its solid shape, or its outline if it is flat. */
 function casterFor(thing, id, art, stage) {
-  if (thing.glow || thing.shape === 'panel') return null; // panels block light as walls do
+  if (thing.glow || thing.shape === 'panel' || thing.shape === 'arm') return null; // panels block light as walls do
   const [width, height, deep = 0] = thing.size;
   const reach = Math.hypot(width, height, deep) / 2;
   const at = [thing.at[0], thing.at[1] + (thing.shard ? 0 : height / 2), thing.at[2]];
