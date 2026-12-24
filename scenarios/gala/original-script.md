@@ -1,0 +1,190 @@
+# The Last Lot
+
+The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. Only question 1 is built so far; this file is the source for the rest.
+
+Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
+
+The winning answers are C, B, D, A, C.
+
+## Briefing
+
+*Fade in silent text. Barcelona, 23:47. The Curator is selling a weapons shipment at a museum gala. You’re the CIA director. Guide Carter to the buyer. Bring her home.*
+
+## Arrival
+
+*Carter leaves the black SUV, passes the concierge and enters the gallery. The desk phone starts ringing 4.5 seconds into the six-second arrival. Accept an early pickup without cutting the walk short.*
+
+*Wait: phone answered.*
+
+**Informant:** Director, listen. Four rooms, four painters. Which room is hers? The invitation tells you. I’ve got to go.
+
+*The line goes dead. Carter stops by the bronze loop and looks left toward the four named doors. Enable the sealed invitation on the Director’s desk.*
+
+*Wait: invitation read and closed.*
+
+## Question 1: the four doors
+
+**Carter:** Which room do I take?
+
+### Who painted the melting clocks?
+
+No timer. The room freezes.
+
+- **A. Pablo Picasso**. Director: "Picasso. First door."
+  - Carter: "I think it’s interactive."
+  - A marble cubist head topples off its pedestal and crushes Carter.
+- **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
+  - Carter: "It’s still spinning."
+  - A spinning brass sunflower breaks loose and hurtles straight at Carter.
+- **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
+- **D. Claude Monet**. Director: "Monet. Last door."
+  - Carter: "The lilies are real."
+  - The footbridge collapses and a lily pad covers the submerged camera.
+
+**Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. We gave you all the time in the world.
+
+## Question 2: the salon
+
+*Walk to the third door and enter the conservation salon. The dealer stands beside a study of the Mona Lisa. Keep the backing hidden.*
+
+**Carter:** He’s checking the door for fingerprints. His own, I think.
+
+*The dealer raises his brass loupe.*
+
+**Dealer:** A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on?
+
+### What is the original Mona Lisa painted on?
+
+No timer. The room freezes.
+
+- **A. Canvas**. Director: "Canvas."
+  - Dealer: "Allow me to demonstrate."
+  - Two rollers wind a sheet of primed canvas around Carter until the view goes dark.
+- **B. Wood** (correct). Director: "Wood. Poplar."
+- **C. Linen paper**. Director: "Linen paper."
+  - Dealer: "Mind your sleeves."
+  - The paper press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
+- **D. Copper**. Director: "Copper."
+  - Dealer: "That rings a bell."
+  - A copper bell drops over Carter and its clapper swings into the lens.
+
+**Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. A promising eight seconds in the restoration business.
+
+## Question 3: the auction
+
+**Carter:** Poplar. You’ve got yours too close to the lamp.
+
+*The dealer moves the lamp, lowers the loupe and parts the red curtain.*
+
+**Dealer:** You’re hired.
+
+*Enter the auction. Show the Director a catalogue entry with XLIV circled and the note LET HIM LOSE. In front of Carter, the buyer wears a white jacket and red carnation and holds a brass case.*
+
+**Auctioneer:** Write the lot number on your paddle. Bids close at the bell.
+
+**Carter:** Which lot do I bid on?
+
+### Which lot is XLIV?
+
+Timer: 10 seconds. While waiting: The auctioneer taps the lectern and raises an eyebrow. Keep XLIV visible.
+
+- **A. Lot 46**. Director: "Forty-six."
+  - Auctioneer: "Delivery included."
+  - The hoist snaps and a grand piano showers the lens with ivory keys.
+- **B. Lot 54**. Director: "Fifty-four."
+  - Auctioneer: "Do catch it."
+  - A chandelier drops into the seats and a crystal fills the frame.
+- **C. Lot 64**. Director: "Sixty-four."
+  - Auctioneer: "He’s usually asleep."
+  - An auction crate springs open and a crocodile lunges between the seats.
+- **D. Lot 44** (correct). Director: "Forty-four. Raise it."
+- **Time runs out**
+  - Auctioneer: "Going, going… gone."
+  - The Curator’s signet covers the lens as the sale closes, followed by a shot in the dark.
+
+**Punchline:** XL is 40 and IV is 4. Lot 44 was the one we needed. Rome sends its regrets.
+
+## Question 4: the cloakroom
+
+**Auctioneer:** Sold to the lady in black.
+
+*The buyer bolts with the case. His dropped ticket leads to the cloakroom. The Director receives the buyer’s redacted file. OSLO is legible.*
+
+**Captain:** Four delegations. Which one do I follow?
+
+**Carter:** Director, give him the country.
+
+### Which country is Oslo in?
+
+No timer. The room freezes.
+
+- **A. Norway** (correct). Director: "Norway. White jacket, red flower."
+- **B. Sweden**. Director: "Sweden."
+  - Buyer: "Let me get your luggage."
+  - The captain follows the wrong delegation and the buyer swings his brass case into Carter.
+- **C. Finland**. Director: "Finland."
+  - Curator: "Watch your step."
+  - The Curator pulls a velvet rope taut and sends Carter tumbling down the stairs.
+- **D. Denmark**. Director: "Denmark."
+  - Buyer: "Send this one by sea."
+  - Carter follows the buyer to the pier and ends up sealed inside a shipping crate.
+
+**Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
+
+## Question 5: the curb
+
+*The captain shows his badge and secures the buyer’s brass case.*
+
+**Captain:** I’ve got him. Sending the ship’s name to the port.
+
+*A valet key appears at the counter. The gold crescent on its fob matches the clasp.*
+
+**Carter:** I didn’t ask for my car.
+
+*Return to the same south curb and black SUV. A crimson collar catches the light in the mirror.*
+
+**Carter:** Same car. Different driver.
+
+**Valet:** ¡Señora! ¡No subas al coche!
+
+### What does “¡No subas al coche!” mean?
+
+Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm raised. Keep the Spanish warning visible.
+
+- **A. Get in the car**. Director: "Get in."
+  - Curator: "I thought you’d never ask."
+  - The SUV locks and the Curator appears in the mirror before a glove covers the camera.
+- **B. Drive away now**. Director: "Drive away now."
+  - Carter: "Brakes would’ve been nice."
+  - The brakes fail and the SUV crashes through the port gate.
+- **C. Don’t get in** (correct). Director: "Don’t get in. Drop the keys."
+- **D. Start the engine**. Director: "Start the engine."
+  - Carter: "It’s already running."
+  - Carter turns the key in the already-running SUV and an orange blast fills the windshield.
+- **Time runs out**
+  - Valet: "¡Cuidado!"
+  - The SUV reverses toward Carter as headlights sweep across the curb.
+
+**Punchline:** The valet said “Don’t get in the car.” That first word was doing a lot of work.
+
+## Ending: Carter clear
+
+*The keys land in a puddle. The Curator steps out in a crimson collar and crescent signet. The captain moves in.*
+
+**Captain:** Buyer and Curator in custody. Port team has the shipment.
+
+**Carter:** Director? I owe you a drink.
+
+**Director:** Make it two. One for the man who called.
+
+*Cut to black. The desk phone rings once. Show the report. Buyer detained. Shipment seized. Carter clear.*
+
+## Look of the gala
+
+| Use | Colours |
+| --- | --- |
+| Museum | ivory #EAE1C6, limestone #AA9885, walnut #815F46, bronze #BB7B44 |
+| People | navy #0B2848, tuxedo #0B0B12, vermilion #E84122, crimson #8A081C |
+| Panels | ink #071128, teal #07505B, paper #FFF1CC, mint #48F9DC, amber #FFC532, red #FF5353 |
+
+These are reference swatches, not a limit on the number of colours. The door plaques read PICASSO, VAN GOGH, DALÍ, MONET, in that order.
