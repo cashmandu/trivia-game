@@ -71,7 +71,7 @@ The clue is the list in his hand, although it only shows its back.
 
 **Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-*The concierge glances at his list, steps aside and motions her in.*
+*The concierge glances at his list, steps aside with it and motions her in.*
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
 
