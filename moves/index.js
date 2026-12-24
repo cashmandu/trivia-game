@@ -34,12 +34,13 @@ import throwMove from './throw.js';
 import tilt from './tilt.js';
 import topple from './topple.js';
 import tumble from './tumble.js';
+import unlatch from './unlatch.js';
 import walk from './walk.js';
 
 const all = [
   appear, burst, carry, charge, circle, cover, drive, duck, face, fall, flash, hide, hold, keel, launch, look,
   open, pose, reach, ricochet, shatter, shower, shut, sink, slide, spill, spin, swarm, swing, throwMove, tilt, topple,
-  tumble, walk,
+  tumble, unlatch, walk,
 ];
 
 export const moves = Object.fromEntries(all.map((move) => [move.name, move]));

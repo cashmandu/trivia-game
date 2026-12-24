@@ -5,6 +5,7 @@
 // on something round. The move "reach" says where a hand goes.
 
 import { toRadians, toView, turnBetween } from './camera.js';
+import { FEED } from './config.js';
 import { CLEAR, Surface, color, mix } from './surface.js';
 import { lookOf } from './looks.js';
 import { shrunk } from './shrink.js';
@@ -20,7 +21,8 @@ const BARE = [64 / 116, 262 / 144]; // the size of a bare arm, compared with tha
 const FOREARM = 0.25; // metres from the elbow to the wrist
 const UPPER = 0.29; // and from the shoulder to the elbow
 const STRETCHED = 0.97; // how straight an arm gets before the body leans along
-const LEAN = 0.12; // metres the body leans at most; a hand that has to go further does not get there
+const LEAN = 0.12; // metres the shoulder and the body go along at most; a hand that has to go further does not get there
+const GOES_ALONG = 0.38; // metres from the shoulder; for anything further away it starts to go along
 const SHOULDER = [0.17, -0.25, -0.08]; // metres to the side, up and ahead of the eyes
 const RESTING = [0.21, -0.78, 0.12]; // where a hand hangs when it is not doing anything
 const STRIDE = 1.2; // metres she walks while an arm swings from back to front
@@ -34,10 +36,13 @@ const PIECE = 0.02; // metres; an arm is drawn in strips no longer than this
 const NEAR = 0.06; // metres in front of the eye
 const AHEAD = { point: 50, pinch: 20, take: 20 }; // degrees that a hand which touches things with its fingertips points away from the viewer
 const LIFT = 0.05; // metres a hand rises on its way, for every metre it goes
+const ASIDE = 0.07; // and metres it swings out to its own side
+const FULL_CURVE = 0.4; // metres; on a shorter way than this it comes over things less
 const CLEARS = 0.012; // metres a hand stays in front of what it holds
 const SWAY = 0.0035; // metres a hand that holds nothing moves about
 const ROUND = 9; // pixels from the edge of a picture before it faces the viewer
 const COARSE = 1.5; // pixels of the feed for each pixel of an arm, about as many as for people close by
+const SIZES = 12; // copies of a picture to choose from, for each time it gets twice as large; more would only take time to make
 const FLATTER = 0.8; // how round an arm looks; the pictures have some shading of their own
 
 const add = (a, b, by = 1) => [a[0] + b[0] * by, a[1] + b[1] * by, a[2] + b[2] * by];
@@ -85,12 +90,27 @@ function whereIs(end, thing, { camera, time }, place) {
 export function moveHands(stage, place) {
   for (const thing of stage.things.values()) {
     if (thing.shape !== 'arm' || !thing.visible) continue;
-    const { from, to, amount } = thing.reach;
+    const { from, to, amount, over = 0 } = thing.reach;
     const [start, end] = [from, to].map((point) => whereIs(point, thing, stage, place));
+    const far = Math.hypot(...less(end, start));
+    const half = Math.sin(Math.PI * amount);
+    const landing = (amount ** 4 * (1 - amount)) / 0.08192; // 1 when four fifths of the way is done
+    const body = toRadians(stage.camera.body ?? stage.camera.yaw);
     thing.at = mixed(start, end, amount);
-    thing.at[1] += Math.hypot(...less(end, start)) * LIFT * Math.sin(Math.PI * amount);
+    thing.at[1] += far * LIFT * half + over * Math.min(1, far / FULL_CURVE) * landing;
+    thing.at = add(thing.at, [Math.cos(body), 0, -Math.sin(body)], far * ASIDE * half * (thing.hand === 'left' ? -1 : 1));
     thing.yaw = stage.camera.yaw;
   }
+}
+
+/** How far from the wrist a hand holds things now, as metres to the right and up. */
+const holdsNow = ({ grasp: { from, to, amount }, looks }) => mixed(lookOf(looks[from])?.holds ?? [0, 0.1], lookOf(looks[to])?.holds ?? [0, 0.1], amount);
+
+/** How many metres an arm is too short for where its hand should be. */
+export function shortOf(thing, camera) {
+  const holds = holdsNow(thing);
+  const { wrist, up } = bonesOf(thing, camera, camera.view(FEED.width, FEED.height), holds);
+  return Math.max(0, Math.hypot(...less(add(wrist, up, holds[1]), thing.at)) - Math.hypot(CLEARS, holds[0]));
 }
 
 /** The picture of a hand now, how far from the wrist it holds things, as metres to the right and up, and how many degrees it points ahead. */
@@ -100,7 +120,7 @@ function handNow({ grasp: { from, to, amount }, looks, art: everyday }, art) {
     const { frames = 1 } = look;
     return { picture: (art.get(look.art) ?? art.get(everyday))?.piece(Math.round(share * (frames - 1))) };
   };
-  const holds = mixed(lookOf(looks[from])?.holds ?? [0, 0.1], lookOf(looks[to])?.holds ?? [0, 0.1], amount);
+  const holds = holdsNow({ grasp: { from, to, amount }, looks });
   const ahead = (AHEAD[from] ?? 0) * (1 - amount) + (AHEAD[to] ?? 0) * amount;
   if (from === to || from === 'open') return { ...looksLike(to, amount), holds, ahead };
   if (to === 'open') return { ...looksLike(from, 1 - amount), holds, ahead };
@@ -134,12 +154,11 @@ export function bonesOf(thing, camera, view, holds, ahead = 0) {
     let far = Math.hypot(...line);
     const longest = (FOREARM + UPPER) * STRETCHED;
     line = unit(line);
-    if (far > longest) {
-      const lean = Math.min(LEAN, far - longest);
-      shoulder = add(joint, line, lean);
-      wrist = add(wrist, line, longest + lean - far);
-      far = longest;
-    }
+    const stretch = Math.min(1, Math.max(0, (far - GOES_ALONG) / (longest + LEAN - GOES_ALONG)));
+    const lean = LEAN * stretch * stretch * (3 - 2 * stretch);
+    shoulder = add(joint, line, lean);
+    if (far - lean > longest) wrist = add(wrist, line, longest + lean - far);
+    far = Math.min(longest, far - lean);
     const along = (UPPER ** 2 - FOREARM ** 2 + far ** 2) / (2 * far);
     const aside = unit(add(pole, line, -dot(pole, line)));
     elbow = add(add(shoulder, line, along), aside, Math.sqrt(Math.max(0, UPPER ** 2 - along ** 2)));
@@ -208,7 +227,7 @@ function plain(paint, wide) {
  */
 function ribbon(renderer, spots, width, outline, onScreen, back) {
   const { view } = renderer;
-  const picture = shrunk(outline, onScreen / COARSE);
+  const picture = shrunk(outline, 2 ** (Math.round(Math.log2(onScreen / COARSE) * SIZES) / SIZES));
   const shape = roundness(picture);
   const edge = spots.map(({ at, way, v }) => {
     const ray = unit(less(at, view.eye));
@@ -235,34 +254,36 @@ const pixelAt = ({ width, height }, u, v) => Math.min(height - 1, Math.max(0, Ma
 function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slopes, drawing, looks }, [a, b, c], outline, picture, shape, { side, way, out }) {
   const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
   if (Math.abs(area) < 1e-9) return;
-  const left = Math.max(0, Math.floor(Math.min(a.x, b.x, c.x)) - looks);
-  const right = Math.min(surface.width - 1, Math.ceil(Math.max(a.x, b.x, c.x)) + looks);
-  const top = Math.max(0, Math.floor(Math.min(a.y, b.y, c.y)) - looks);
-  const bottom = Math.min(surface.height - 1, Math.ceil(Math.max(a.y, b.y, c.y)) + looks);
-  for (let y = top; y <= bottom; y++) {
-    const py = (Math.floor(y / looks) + 0.5) * looks;
-    for (let x = left; x <= right; x++) {
-      const px = (Math.floor(x / looks) + 0.5) * looks;
-      const wb = ((px - a.x) * (c.y - a.y) - (c.x - a.x) * (py - a.y)) / area;
-      const wc = ((b.x - a.x) * (py - a.y) - (px - a.x) * (b.y - a.y)) / area;
+  const first = (...values) => Math.max(0, Math.floor(Math.min(...values) / looks) - 1);
+  const last = (size, ...values) => Math.min(size / looks - 1, Math.ceil(Math.max(...values) / looks) + 1);
+  const [left, right] = [first(a.x, b.x, c.x), last(surface.width, a.x, b.x, c.x)];
+  const [top, bottom] = [first(a.y, b.y, c.y), last(surface.height, a.y, b.y, c.y)];
+  for (let row = top; row <= bottom; row++) {
+    const y = (row + 0.5) * looks;
+    for (let column = left; column <= right; column++) {
+      const x = (column + 0.5) * looks;
+      const wb = ((x - a.x) * (c.y - a.y) - (c.x - a.x) * (y - a.y)) / area;
+      const wc = ((b.x - a.x) * (y - a.y) - (x - a.x) * (b.y - a.y)) / area;
       const wa = 1 - wb - wc;
       if (wa < 0 || wb < 0 || wc < 0) continue;
       const d = wa * a.d + wb * b.d + wc * c.d;
-      const index = y * surface.width + x;
-      if (d <= depth[index]) continue;
       const u = (wa * a.u * a.d + wb * b.u * b.d + wc * c.u * c.d) / d;
       const v = (wa * a.v * a.d + wb * b.v * b.d + wc * c.v * c.d) / d;
       const own = outline.pixels[pixelAt(outline, u, v)];
       if (own === CLEAR) continue;
       const from = pixelAt(picture, u, v);
       const paint = picture.pixels[from] === CLEAR ? own : picture.pixels[from];
-      surface.pixels[index] = paint;
-      depth[index] = d;
-      owner[index] = drawing;
-      glow[index] = ground[index] = shine[index] = mirror[index] = facing[index] = 0;
       const [across, along] = [shape[from * 2], shape[from * 2 + 1]];
       const ahead = Math.sqrt(1 - across * across - along * along);
-      for (let k = 0; k < 3; k++) slopes[index * 3 + k] = side[k] * across + way[k] * along + out[k] * ahead;
+      for (let look = 0; look < looks * looks; look++) {
+        const index = (row * looks + Math.floor(look / looks)) * surface.width + column * looks + (look % looks);
+        if (d <= depth[index]) continue;
+        surface.pixels[index] = paint;
+        depth[index] = d;
+        owner[index] = drawing;
+        glow[index] = ground[index] = shine[index] = mirror[index] = facing[index] = 0;
+        for (let k = 0; k < 3; k++) slopes[index * 3 + k] = side[k] * across + way[k] * along + out[k] * ahead;
+      }
     }
   }
 }
@@ -292,6 +313,7 @@ function roundness(picture) {
   const apart = 6 * off;
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
+      if (!(at(x, y) || at(x - off, y) || at(x + off, y) || at(x, y - off) || at(x, y + off))) continue; // empty all around
       let [dx, dy] = [0, 0];
       for (let k = -1; k <= 1; k++) {
         dx += at(x - off, y + k) - at(x + off, y + k);
@@ -310,7 +332,7 @@ function roundness(picture) {
 export const newArm = ({ hand = 'right', limb }) => ({
   hand,
   limb, // the picture of its bare arm
-  reach: { from: {}, to: {}, amount: 1 }, // the journey its hand is on
+  reach: { from: {}, to: {}, amount: 1, over: 0 }, // the journey its hand is on, and the metres it comes over things
   grasp: { from: 'open', to: 'open', amount: 1 }, // and what its fingers are doing
   turn: 0, // degrees the hand is bent aside at the wrist
 });
