@@ -11,9 +11,11 @@ import fall from './fall.js';
 import flash from './flash.js';
 import hide from './hide.js';
 import hold from './hold.js';
+import launch from './launch.js';
 import look from './look.js';
 import open from './open.js';
 import pose from './pose.js';
+import shatter from './shatter.js';
 import shower from './shower.js';
 import shut from './shut.js';
 import sink from './sink.js';
@@ -26,8 +28,8 @@ import tumble from './tumble.js';
 import walk from './walk.js';
 
 const all = [
-  appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, look, open, pose,
-  shower, shut, sink, slide, spin, swing, throwMove, topple, tumble, walk,
+  appear, burst, carry, charge, circle, cover, fall, flash, hide, hold, launch, look, open, pose,
+  shatter, shower, shut, sink, slide, spin, swing, throwMove, topple, tumble, walk,
 ];
 
 export const moves = Object.fromEntries(all.map((move) => [move.name, move]));

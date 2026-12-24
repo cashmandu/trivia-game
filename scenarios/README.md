@@ -86,6 +86,8 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | --- | --- |
 | `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
+| `launch` | A spring, a kick or a blast throws a thing up, and it comes down under real gravity, turning evenly. More `seconds` throw it higher. Aim and `lean` work as for `fall` |
+| `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
@@ -269,11 +271,11 @@ These are copied pixel for pixel, so sizes are exact. `npm run check` tells you 
 | --- | --- | --- |
 | `desk.art` | The room, the desk and the monitor frames, with nothing on them | 480 x 270 |
 | `art` of a monitor in `desk.monitors` | What is on that side monitor. The title goes over the top 11 rows | 64 x 96 |
-| `looks` of a `phone` | `resting` (also between rings), `ringing`, `answered` | Up to 96 x 72 |
+| `looks` of a `phone` | `resting` (also between rings), `ringing`, `answered` | Up to 128 x 96 |
 | `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
 | `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
 
-In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the items lie at the two ends. A letter ends at row 258, centred at 40 or 440 across. A phone ends at row 266, 2 pixels from the side of the screen.
+In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the items lie at the two ends. A letter ends at row 258, centred at 40 or 440 across. A phone ends at row 266, 2 pixels from the side of the screen. Its `answered` picture ends at row 270, the edge of the screen, so that the cord can run off it to the player: draw the phone in it 4 pixels higher than in the others. Questions and subtitles are centred, and move over just enough to clear what is on the desk. They fit between a phone and a letter, but not between two phones.
 
 An item without a picture for what it is doing shows its first one, and the drawn one if it has none.
 

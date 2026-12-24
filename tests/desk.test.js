@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { SCREEN } from '../engine/config.js';
 import { Desk } from '../interface/desk.js';
 import { itemKinds } from '../interface/desk-items/index.js';
-import { itemArea } from '../interface/draw.js';
+import { itemArea, roomFor } from '../interface/draw.js';
 import multipleChoice from '../interface/question-types/multiple-choice.js';
 import { silence } from '../engine/sound.js';
 import { checkScenario } from '../tools/check-scenario.js';
@@ -97,14 +97,44 @@ test('the checker lets letters share a side, but not a phone', async () => {
 
 test('everything on the desk stays on the screen and beside the question', () => {
   const options = ['A', 'B', 'C', 'D'].map((id) => ({ id, label: id }));
-  const panel = multipleChoice.layout({ prompt: 'Which?', options }, SCREEN);
   const outline = 2; // drawn around an item under the pointer, and around the question
-  for (const kind of Object.keys(itemKinds)) {
-    const left = itemArea({ def: { kind, side: 'left' } });
-    const right = itemArea({ def: { kind, side: 'right' } });
-    assert.ok(left.x >= outline && right.x + right.width <= SCREEN.width - outline, kind);
-    assert.ok(left.x + left.width + outline <= panel.x - outline, kind);
-    assert.ok(right.x - outline >= panel.x + panel.width + outline, kind);
-    assert.ok(left.y + left.height + outline <= SCREEN.height, kind);
+  for (const [left, right] of [['phone', 'letter'], ['letter', 'phone'], ['letter', 'letter'], ['phone'], ['letter']]) {
+    const items = { one: { kind: left, side: 'left' }, ...(right && { two: { kind: right, side: 'right' } }) };
+    const desk = new Desk({ items }, silence);
+    const panel = multipleChoice.layout({ prompt: 'Which?', options }, roomFor(desk));
+    const name = `${left} and ${right}`;
+    const [one, two] = desk.items.map(itemArea);
+    assert.ok(one.x >= outline && one.x + one.width + outline <= panel.x - outline, name);
+    assert.ok(one.y + one.height + outline <= SCREEN.height, name);
+    assert.ok(panel.x + panel.width + outline <= SCREEN.width, name);
+    if (!two) continue;
+    assert.ok(two.x - outline >= panel.x + panel.width + outline, name);
+    assert.ok(two.x + two.width <= SCREEN.width - outline, name);
   }
+});
+
+test('a question is in the middle unless something big is on the desk, and is clicked where it is drawn', () => {
+  const options = ['A', 'B'].map((id) => ({ id, label: id }));
+  const place = (items) => {
+    const room = roomFor(new Desk({ items }, silence));
+    const { x, width, options: areas } = multipleChoice.layout({ prompt: 'Which?', options }, room);
+    const click = multipleChoice.click({ prompt: 'Which?', options }, areas[1], room);
+    return { middle: x + width / 2, click };
+  };
+  assert.deepEqual(place({}), { middle: SCREEN.width / 2, click: 'B' });
+  assert.deepEqual(place({ note: { ...letter, side: 'left' }, page: letter }), { middle: SCREEN.width / 2, click: 'B' });
+  const beside = place({ phone: { kind: 'phone', side: 'left' }, page: letter });
+  assert.ok(beside.middle > SCREEN.width / 2);
+  assert.equal(beside.click, 'B');
+});
+
+test('the picture of a phone off the hook reaches the edge of the screen, for its cord', () => {
+  const looks = { resting: 'phone.png', ringing: 'ringing.png', answered: 'off.png' };
+  const bottom = (state, def) => {
+    const { y, height } = itemArea({ state, def: { kind: 'phone', side: 'left', ...def } });
+    return y + height;
+  };
+  assert.equal(bottom('answered', { looks }), SCREEN.height);
+  assert.equal(bottom('resting', { looks }), bottom('ringing', { looks }));
+  assert.equal(bottom('answered', {}), bottom('resting', {}), 'without a picture it stays where it stands');
 });

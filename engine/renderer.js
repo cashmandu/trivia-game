@@ -9,7 +9,8 @@ import { artFor, lookOf } from './looks.js';
 import { shrunk } from './shrink.js';
 import { Casting, casterKey } from './casting.js';
 import { covering } from './covering.js';
-import { puffedUp, solidFrom } from './solids.js';
+import { brokenUp, puffedUp, solidFrom } from './solids.js';
+import { turned } from './shards.js';
 import { BOUNCE, SWING, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reaching } from './lighting.js';
 import { alive, lifeOf } from './idle.js';
 import { isOver, rimOf, shadowAt, shadowOf } from './shading.js';
@@ -67,21 +68,24 @@ export class Renderer {
     for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0, pictureOn(floor), true);
     for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
     for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall), (at) => lightAt(at, room.ambient, lamps, [0, 1, 0]));
-    const visible = [...stage.things.values()].filter((thing) => thing.visible);
+    const everything = [...stage.things.values()];
+    const ids = new Map(everything.map((thing, i) => [thing, i + 1])); // hiding one thing leaves the others theirs
+    const visible = everything.filter((thing) => thing.visible);
     const held = visible.filter((thing) => thing.held !== null);
     const inRoom = visible.filter((thing) => thing.held === null);
-    inRoom.forEach((thing, i) => {
-      this.drawing = i + 1;
+    inRoom.forEach((thing) => {
+      this.drawing = ids.get(thing);
       const solid = solidFor(thing, art, stage.time);
       if (solid) this.model(thing, solid, stage.camera);
       else this.thing(thing, artFor(thing, art, eye, stage.time), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
     if (lamps.some((lamp) => lamp.shadows)) {
-      this.casters = inRoom.map((thing, i) => casterFor(thing, i + 1, art, stage)).filter(Boolean);
+      this.casters = inRoom.map((thing) => casterFor(thing, ids.get(thing), art, stage)).filter(Boolean);
       this.casting.light(lamps, this.casters);
     }
-    const shadows = inRoom.map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot)).filter(Boolean);
-    const rims = inRoom.map((thing) => rimOf(thing, stage.camera, this.view.focal, lamps));
+    const shadows = inRoom.filter((thing) => !thing.shard).map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot)).filter(Boolean);
+    const rims = [];
+    for (const thing of inRoom) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.light(room, lamps, shadows, rims);
     this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
@@ -261,7 +265,9 @@ export class Renderer {
       facing[i + 2] = nx * xn + ny * yn + nz * zn;
     }
 
-    const small = art && shrunk(art, height * (view.focal / Math.max(middle[2], view.near)));
+    const tall = height * (view.focal / Math.max(middle[2], view.near));
+    // Pieces tumble about at every distance, so they share a few sizes of their picture.
+    const small = art && shrunk(art, thing.shard ? 2 ** Math.round(Math.log2(tall)) : tall);
     for (let face = 0; face < paints.length; face++) {
       const a = corners[face * 3];
       const b = corners[face * 3 + 1];
@@ -298,7 +304,7 @@ export class Renderer {
           const sb = (wb * bd) / d;
           const sc = (wc * cd) / d;
           let paint = paints[face];
-          if (small) {
+          if (small && paint === CLEAR) {
             const u = sa * places[a * 3] + sb * places[b * 3] + sc * places[c * 3] + 0.5;
             const v = 1 - (sa * places[a * 3 + 1] + sb * places[b * 3 + 1] + sc * places[c * 3 + 1]);
             const px = Math.min(small.width - 1, Math.max(0, Math.floor(u * small.width)));
@@ -329,7 +335,7 @@ export class Renderer {
     if (toEye[0] * facing[0] + toEye[1] * facing[1] + toEye[2] * facing[2] <= 0) return; // its back is turned
     this.shape(
       at.map((point, i) => ({ at: point, u: places[corners[i] * 3] + 0.5, v: 1 - places[corners[i] * 3 + 1] })),
-      art ? picture(art) : () => paints[face],
+      art && paints[face] === CLEAR ? picture(art) : () => paints[face],
       thing.glow || glows[face] === 1,
     );
   }
@@ -673,11 +679,20 @@ const isDeep = ({ shape }) => shape === 'box' || shape === 'model';
 
 /** The solid to draw a model with: from its model file, or else its picture puffed up. */
 function solidFor(thing, art, time = 0) {
+  if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model') return null;
   const made = art.get(thing.model)?.solid;
   if (made || thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);
   return picture ? puffedUp(picture) : null;
+}
+
+const eggs = new Map(); // by colour
+
+/** What something without art breaks into pieces of. */
+function plainEgg(paint) {
+  if (!eggs.has(paint)) eggs.set(paint, solidFrom({ parts: [{ ball: [1, 1, 1], color: paint, round: 18, steps: 12 }] }));
+  return eggs.get(paint);
 }
 
 const worldly = new WeakMap(); // where the triangles of each solid were last, and for which thing
@@ -687,7 +702,7 @@ function casterFor(thing, id, art, stage) {
   if (thing.glow || thing.shape === 'panel') return null; // panels block light as walls do
   const [width, height, deep = 0] = thing.size;
   const reach = Math.hypot(width, height, deep) / 2;
-  const at = [thing.at[0], thing.at[1] + height / 2, thing.at[2]];
+  const at = [thing.at[0], thing.at[1] + (thing.shard ? 0 : height / 2), thing.at[2]];
   if (thing.shape === 'card') {
     const { picture } = artFor(thing, art);
     return picture && { name: thing.name, id, key: casterKey(thing, id, thing.pose), at, reach, size: thing.size, picture: picture.frame(stage.time, thing) };
@@ -699,18 +714,21 @@ function casterFor(thing, id, art, stage) {
     name: thing.name,
     id,
     key,
+    loose: Boolean(thing.shard),
     at,
     reach: thing.tip || thing.roll || thing.open ? reach * 2 : reach, // it may have swung out
     get corners() {
       const last = worldly.get(thing);
       if (last?.key === key) return last.corners;
       const { places, corners: order } = solid;
-      const points = [];
-      for (let i = 0; i < places.length; i += 3) {
-        points.push(place(thing, [places[i] * width, places[i + 1] * height, places[i + 2] * deep], stage.camera));
-      }
+      // As in model(), four points tell where all the others are.
+      const base = place(thing, [0, 0, 0], stage.camera);
+      const [x, y, z] = [[width, 0, 0], [0, height, 0], [0, 0, deep]].map((side) => place(thing, side, stage.camera).map((value, k) => value - base[k]));
       const corners = new Float64Array(order.length * 3);
-      order.forEach((corner, i) => corners.set(points[corner], i * 3));
+      for (let i = 0; i < order.length; i++) {
+        const from = order[i] * 3;
+        for (let k = 0; k < 3; k++) corners[i * 3 + k] = base[k] + places[from] * x[k] + places[from + 1] * y[k] + places[from + 2] * z[k];
+      }
       worldly.set(thing, { key, corners });
       return corners;
     },
@@ -720,7 +738,15 @@ function casterFor(thing, id, art, stage) {
 const UPRIGHT = 35; // degrees up someone can look before cards lean towards them
 
 /** Turn a point on a thing into a point in the room. */
-function place(thing, [x, y, z], camera) {
+export function place(thing, [x, y, z], camera) {
+  if (thing.shard) {
+    // A piece turns about its own middle, which is where the piece is.
+    const { shard, size } = thing;
+    const whole = { ...thing, shard: null, at: [0, 0, 0] };
+    const middle = place(whole, shard.middle.map((value, i) => value * (size[i] ?? 0)), camera);
+    const point = place(whole, [x, y, z], camera).map((value, i) => value - middle[i]);
+    return turned(point, shard.axis, shard.angle).map((value, i) => value + thing.at[i]);
+  }
   const [width, height] = thing.size;
   if (thing.open) {
     // Swing round the left edge, away from whoever is in front.

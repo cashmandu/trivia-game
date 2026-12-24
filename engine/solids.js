@@ -2,8 +2,9 @@
 // A model file lists simple parts, each one a ball, a loft, a tube or a block.
 // A picture can also be puffed up into a solid, which keeps the art as it is.
 
-import { CLEAR, Surface, color } from './surface.js';
+import { CLEAR, Surface, color, pack } from './surface.js';
 import { toRadians } from './camera.js';
+import { middles } from './shards.js';
 
 const PARTS = {
   ball: { list: false, about: '[width, height, depth]' },
@@ -83,8 +84,7 @@ class Mesh {
   }
 
   /** One flat triangle that shares nothing with the ones beside it. */
-  triangle(points, style) {
-    const normal = unit(squareTo(...points));
+  triangle(points, style, normal = unit(squareTo(...points))) {
     const first = this.places.length / 3;
     for (const point of points) {
       this.places.push(...point);
@@ -265,6 +265,95 @@ function puffUp(picture) {
   return { ...mesh.finished({ fit: false }), picture: bled(picture) };
 }
 
+const broken = new WeakMap(); // pieces of solids, by how many
+const RAW_FACES = 5; // flat faces where a piece came away
+const INSIDE = 0.32; // how far a piece goes in towards the middle of what it came from
+
+/** One piece of a solid that broke into `count`: its bit of the outside, and the raw faces where it came away. */
+export function brokenUp(solid, { index, count }) {
+  if (!broken.has(solid)) broken.set(solid, new Map());
+  const known = broken.get(solid);
+  if (!known.has(count)) known.set(count, breakUp(solid, count));
+  return known.get(count)[index];
+}
+
+function breakUp({ places, normals, corners, paints, shines, mirrors, glows, picture }, count) {
+  const spots = middles(count);
+  const stone = picture ? averageOf(picture) : null;
+  const shares = spots.map(() => []); // which triangles go to each piece: the ones nearest its middle
+  for (let face = 0; face < paints.length; face++) {
+    const [a, b, c] = [corners[face * 3] * 3, corners[face * 3 + 1] * 3, corners[face * 3 + 2] * 3];
+    const [x, y, z] = [(places[a] + places[b] + places[c]) / 3, (places[a + 1] + places[b + 1] + places[c + 1]) / 3, (places[a + 2] + places[b + 2] + places[c + 2]) / 3];
+    let [nearest, least] = [0, Infinity];
+    for (let i = 0; i < count; i++) {
+      const [sx, sy, sz] = spots[i];
+      const far = (sx - x) ** 2 + (sy - y) ** 2 + (sz - z) ** 2;
+      if (far < least) [nearest, least] = [i, far];
+    }
+    shares[nearest].push(face);
+  }
+  // Two triangles beside each other may not share corners, so edges go by where they are.
+  const named = new Map();
+  const names = Array.from({ length: places.length / 3 }, (_, corner) => {
+    const where = [0, 1, 2].map((k) => Math.round(places[corner * 3 + k] * 1e5)).join();
+    if (!named.has(where)) named.set(where, named.size);
+    return named.get(where);
+  });
+  const edge = (a, b) => names[a] * named.size + names[b];
+  return shares.map((faces, which) => {
+    const mesh = new Mesh();
+    const added = new Map(); // from corners of the solid to corners of the piece
+    const add = (corner) => {
+      if (!added.has(corner)) {
+        added.set(corner, mesh.places.length / 3);
+        for (let k = 0; k < 3; k++) {
+          mesh.places.push(places[corner * 3 + k]);
+          mesh.normals.push(normals[corner * 3 + k]);
+        }
+      }
+      return added.get(corner);
+    };
+    const edges = new Map();
+    for (const face of faces) {
+      const three = [0, 1, 2].map((k) => corners[face * 3 + k]);
+      if (new Set(three.map((corner) => names[corner])).size < 3) continue; // flat as a line, as at the ends of a ball
+      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] === 1 });
+      three.forEach((a, k) => {
+        const b = three[(k + 1) % 3];
+        if (!edges.delete(edge(b, a))) edges.set(edge(a, b), [a, b, paints[face]]);
+      });
+    }
+    const point = (corner) => [0, 1, 2].map((k) => places[corner * 3 + k]);
+    const inside = spots[which].map((value, k) => value + ((k === 1 ? 0.5 : 0) - value) * INSIDE);
+    // Something broken has a few flat faces, so triangles on the same side of the piece share one slope.
+    const toward = unit(spots[which].map((value, k) => value - inside[k]));
+    const across = unit(cross(toward, Math.abs(toward[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]));
+    const over = cross(toward, across);
+    const sides = Array.from({ length: RAW_FACES }, () => []);
+    for (const [a, b, paint] of edges.values()) {
+      const out = point(b).map((value, k) => value - inside[k]);
+      const share = (Math.atan2(dot(out, over), dot(out, across)) / Math.PI + 1) / 2;
+      sides[Math.floor(share * RAW_FACES) % RAW_FACES].push({ points: [point(b), point(a), inside], paint: paint === CLEAR ? stone : paint });
+    }
+    for (const side of sides) {
+      const slope = unit(side.reduce((sum, { points }) => squareTo(...points).map((value, k) => sum[k] + value), [0, 0, 0]));
+      for (const { points, paint } of side) mesh.triangle(points, { paint }, slope);
+    }
+    return { ...mesh.finished({ fit: false }), picture };
+  });
+}
+
+/** The colour of a picture as a whole. */
+function averageOf({ pixels }) {
+  const sum = [0, 0, 0, 0];
+  for (const paint of pixels) {
+    if (paint === CLEAR) continue;
+    for (let k = 0; k < 3; k++) sum[k] += (paint >> (k * 8)) & 255;
+    sum[3]++;
+  }
+  return pack(...sum.slice(0, 3).map((value) => value / Math.max(1, sum[3])));
+}
+
 /** The solid pixel closest to a point, if there is one within reach. */
 function nearestSolid(edge, { width, height }, x, y, reach) {
   let [best, found] = [reach, null];
@@ -358,6 +447,7 @@ function placer([east, up, north], turn) {
   };
 }
 
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 /** Square to a triangle, longer for bigger ones. */
 const squareTo = (a, b, c) => cross([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [c[0] - a[0], c[1] - a[1], c[2] - a[2]]);

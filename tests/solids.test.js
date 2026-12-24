@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { modelArt } from '../engine/assets.js';
 import { Renderer } from '../engine/renderer.js';
-import { problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
+import { brokenUp, problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
 import { Stage } from '../engine/stage.js';
 import { CLEAR, Surface } from '../engine/surface.js';
 
@@ -123,4 +123,24 @@ test('polished metal shows bright and dark bands of the room, and dull metal doe
     return Math.max(...down.slice(1).map((value, i) => Math.abs(value - down[i])));
   };
   assert.ok(bands(1) > bands(0) + 20, `${bands(1)} and ${bands(0)}`);
+});
+
+test('a broken solid comes apart into closed pieces that cover all of its outside', () => {
+  const whole = solidFrom({ parts: [parts.ball] });
+  const pieces = Array.from({ length: 12 }, (_, index) => brokenUp(whole, { index, count: 12 }));
+  const spotsOf = ({ corners, places }, i) => [0, 1, 2].map((k) => [0, 1, 2].map((axis) => Math.round(places[corners[i + k] * 3 + axis] * 1e5)).join());
+  const seen = new Set();
+  for (const piece of pieces) {
+    const edges = new Set();
+    for (let i = 0; i < piece.corners.length; i += 3) {
+      const spots = spotsOf(piece, i);
+      spots.forEach((spot, k) => edges.add(`${spot}|${spots[(k + 1) % 3]}`));
+      seen.add([...spots].sort().join(' '));
+    }
+    for (const edge of edges) assert.ok(edges.has(edge.split('|').reverse().join('|')), 'a piece has a gap');
+  }
+  for (let i = 0; i < whole.corners.length; i += 3) {
+    const spots = spotsOf(whole, i);
+    if (new Set(spots).size === 3) assert.ok(seen.has(spots.sort().join(' '))); // some at the ends are flat as a line
+  }
 });
