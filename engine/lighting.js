@@ -10,6 +10,7 @@ const BRIGHTEST = 0.35; // how far past its painted colour the light can push so
 const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
 const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
+const SPOT = new Float64Array(7);
 const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
 /** Every lamp in the room now: fixed lights, lit things and flashes. */
@@ -67,42 +68,73 @@ export const parts = (paint) => [0, 8, 16].map((shift) => ((color(paint) >> shif
  * `self` is the number of the flat thing the point is on, for shadows.
  */
 export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls, round = false, self = 0) {
+  SPOT[0] = x;
+  SPOT[1] = y;
+  SPOT[2] = z;
+  SPOT[3] = nx;
+  SPOT[4] = ny;
+  SPOT[5] = nz;
+  reachingSpot(lamp, SPOT, upright, walls, round, self);
+  return SPOT[6];
+}
+
+/**
+ * The same for a spot, which is [x, y, z, nx, ny, nz, and the answer]. Every
+ * pixel asks this of many lamps. Handing over numbers one by one would leave a
+ * lot to clean up after each picture.
+ */
+export function reachingSpot(lamp, spot, upright, walls, round, self) {
+  spot[6] = 0;
+  const x = spot[0];
+  const y = spot[1];
+  const z = spot[2];
+  const nx = spot[3];
+  const ny = spot[4];
+  const nz = spot[5];
   const dx = lamp.x - x;
   const dy = lamp.y - y;
   const dz = lamp.z - z;
   const squared = dx * dx + dy * dy + dz * dz;
   const { toward } = lamp;
   const far = squared / (lamp.reach * lamp.reach);
-  if (far >= 1) return 0;
+  if (far >= 1) return;
   const distance = Math.sqrt(squared) || 0.001;
   const facing = (dx * nx + dy * ny + dz * nz) / distance;
-  if (facing <= 0 && !upright && !round) return 0; // the lamp is behind this surface
+  if (facing <= 0 && !upright && !round) return; // the lamp is behind this surface
   let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
   if (toward) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
     straight *= smooth((along - lamp.outer) / (lamp.inner - lamp.outer));
   }
-  if (straight > 0 && lamp.view) straight *= lamp.view.shows(x + nx * OFF_A_SOLID, y + ny * OFF_A_SOLID, z + nz * OFF_A_SOLID, self);
-  if (straight === 0 && lamp.bounce === 0) return 0;
+  if (straight > 0 && lamp.view) straight *= lamp.view.shows(spot, OFF_A_SOLID, self);
+  if (straight === 0 && lamp.bounce === 0) return;
   const bounced = lamp.bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing);
   const fromX = x + nx * OFF_THE_WALL;
   const fromZ = z + nz * OFF_THE_WALL;
-  for (let i = 0; i < walls.length; i++) if (blocks(walls[i], lamp, fromX, y, fromZ)) return 0;
-  return (1 - far) * (1 - far) * (straight + bounced);
+  for (let i = 0; i < walls.length; i++) if (blocks(walls[i], lamp, fromX, y, fromZ)) return;
+  spot[6] = (1 - far) * (1 - far) * (straight + bounced);
 }
 
-/** Is a point outside the beam of a spot that has no bounce? Most are, so ask this first: it is quick. */
-export function misses(lamp, x, y, z) {
+/** Is a spot out of a lamp's reach, or outside the beam of one that has no bounce? Most are, so ask this first: it is quick. */
+export function misses(lamp, spot) {
+  const dx = spot[0] - lamp.x;
+  const dy = spot[1] - lamp.y;
+  const dz = spot[2] - lamp.z;
+  const squared = dx * dx + dy * dy + dz * dz;
+  if (squared >= lamp.reach * lamp.reach) return true;
   if (!lamp.toward || lamp.bounce !== 0) return false;
-  const dx = x - lamp.x;
-  const dy = y - lamp.y;
-  const dz = z - lamp.z;
   const along = dx * lamp.towardX + dy * lamp.towardY + dz * lamp.towardZ;
-  return along <= 0 || along * along < lamp.outer * lamp.outer * (dx * dx + dy * dy + dz * dz);
+  return along <= 0 || along * along < lamp.outer * lamp.outer * squared;
 }
 
-/** How much of a lamp glints off a polished surface into the eye, from 0 to 1. */
-export function gleam(lamp, x, y, z, nx, ny, nz, eye) {
+/** How much of a lamp glints off a polished surface into the eye, from 0 to 1. The spot is [x, y, z] and the way it faces. */
+export function gleam(lamp, spot, eye) {
+  const x = spot[0];
+  const y = spot[1];
+  const z = spot[2];
+  const nx = spot[3];
+  const ny = spot[4];
+  const nz = spot[5];
   const lx = lamp.x - x;
   const ly = lamp.y - y;
   const lz = lamp.z - z;
@@ -240,9 +272,12 @@ function blocks(wall, lamp, x, y, z) {
 function shades(wall, lamp, low, high) {
   const ofLamp = sideOf(wall, lamp.x, lamp.z);
   // Most walls have the lamp and the whole box on one side. Rule those out first.
-  const corners = [sideOf(wall, low[0], low[2]), sideOf(wall, low[0], high[2]), sideOf(wall, high[0], low[2]), sideOf(wall, high[0], high[2])];
-  if (ofLamp > 0 ? Math.min(...corners) > -2 * OFF_THE_WALL : Math.max(...corners) < 2 * OFF_THE_WALL) return 'none';
-  const past = [0, 0, 0, 0]; // corners whose light passes left, right, under and over the wall
+  const a = sideOf(wall, low[0], low[2]);
+  const b = sideOf(wall, low[0], high[2]);
+  const c = sideOf(wall, high[0], low[2]);
+  const d = sideOf(wall, high[0], high[2]);
+  if (ofLamp > 0 ? Math.min(a, b, c, d) > -2 * OFF_THE_WALL : Math.max(a, b, c, d) < 2 * OFF_THE_WALL) return 'none';
+  let [left, right, under, over] = [0, 0, 0, 0]; // corners whose light passes the wall on that side
   let [same, through] = [0, 0];
   for (let corner = 0; corner < 8; corner++) {
     const x = corner & 1 ? low[0] : high[0];
@@ -257,10 +292,12 @@ function shades(wall, lamp, low, high) {
     const share = ofPoint / (ofPoint - ofLamp);
     const along = (x + (lamp.x - x) * share - wall.x) * wall.east + (z + (lamp.z - z) * share - wall.z) * wall.north;
     const up = y + (lamp.y - y) * share;
-    const misses = [along < wall.start, along > wall.end, up < wall.bottom, up > wall.top];
-    misses.forEach((miss, i) => (past[i] += miss));
-    if (!misses.includes(true)) through++;
+    if (along < wall.start) left++;
+    if (along > wall.end) right++;
+    if (up < wall.bottom) under++;
+    if (up > wall.top) over++;
+    if (along >= wall.start && along <= wall.end && up >= wall.bottom && up <= wall.top) through++;
   }
   if (through === 8) return 'all';
-  return same === 8 || past.includes(8) ? 'none' : 'some';
+  return same === 8 || left === 8 || right === 8 || under === 8 || over === 8 ? 'none' : 'some';
 }

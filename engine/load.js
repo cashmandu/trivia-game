@@ -2,7 +2,8 @@
 
 import { Game } from './game.js';
 import { Sound } from './sound.js';
-import { loadAssets } from './assets.js';
+import { artFrom, fetchArt, fetchSounds } from './assets.js';
+import { Painters } from './painters.js';
 
 const ROOT = new URL('../', import.meta.url).href;
 
@@ -19,8 +20,10 @@ export async function loadScenario(name) {
     json(`scenarios/${name}/scenario.json`),
     json(`scenarios/${name}/stage.json`),
   ]);
-  const { art, audio } = await loadAssets(name, scenario, stage.rooms, ROOT);
-  return { scenario, rooms: stage.rooms, art, audio };
+  const { rooms } = stage;
+  const [files, audio] = await Promise.all([fetchArt(name, scenario, rooms, ROOT), fetchSounds(name, scenario, ROOT)]);
+  const [art, painters] = await Promise.all([artFrom(files), Painters.hire({ rooms, files })]);
+  return { scenario, rooms, art, audio, painters };
 }
 
 export function createGame(loaded, options = {}) {

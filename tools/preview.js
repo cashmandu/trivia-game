@@ -17,6 +17,7 @@ let scene;
 let paused = false;
 
 async function openScenario(name) {
+  loaded?.painters?.dismiss();
   loaded = await loadScenario(name);
   history.replaceState(null, '', `?scenario=${name}`);
   const paths = routes(loaded.scenario);

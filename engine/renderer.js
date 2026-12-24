@@ -7,17 +7,18 @@ import { lettering } from './lettering.js';
 import { toView, turnedToView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
-import { shrunk } from './shrink.js';
+import { holeless, shrunk } from './shrink.js';
 import { Casting, casterKey } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { turned } from './shards.js';
-import { BOUNCE, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reaching, stillReaching } from './lighting.js';
+import { BOUNCE, eased, gleam, lampsIn, lampsReaching, lightAt, misses, parts, reachingSpot, stillReaching } from './lighting.js';
 import { alive, lifeOf } from './idle.js';
 import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawWater } from './water.js';
 import { drawGlass } from './glass.js';
+import { Hidden } from './hidden.js';
 import { masonry, stoneAt } from './masonry.js';
 import { isShown, ontoCarrier, rollOf } from './mounts.js';
 import { HIGHEST, isOver, rimOf, shadowAt, shadowOf } from './shading.js';
@@ -33,31 +34,45 @@ const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const THREAD = 1.42; // pixels; a square rod thinner than this can slip between two rows of pixels
 const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] }); // the shape of a box
+const LETTERS = '#0b0b12'; // the colour of the letters on a sign
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
 export const facingDegrees = (facing = 'south') => (typeof facing === 'number' ? facing : FACING[facing]);
 
 export class Renderer {
-  constructor(width, height) {
+  /** looks: how many of its pixels go side by side in one of the picture on the feed. */
+  constructor(width, height, { looks = 1 } = {}) {
+    this.looks = looks;
     this.surface = new Surface(width, height);
-    this.depth = new Float32Array(width * height);
-    this.glow = new Uint8Array(width * height);
-    this.ground = new Uint8Array(width * height); // floors and the tops of boxes
-    this.owner = new Uint16Array(width * height); // which thing, counted from 1
-    this.places = new Float64Array(width * height * 3); // where in the room, in metres
-    this.soft = new Float32Array(width * height * 3); // light each pixel gets from lamps with nothing in their way
-    this.sheen = new Float32Array(width * height * 3); // and what of theirs shines off it
-    this.sum = [0, 0, 0]; // the light on the pixel being worked on
-    this.glint = [0, 0, 0]; // and what shines off it
-    this.facing = new Uint16Array(width * height); // which of this.normals
-    this.slopes = new Float32Array(width * height * 3); // which way each pixel of a model faces
-    this.shine = new Float32Array(width * height); // 0 for dull, up to 1 for polished
-    this.mirror = new Float32Array(width * height); // and how much of the room shows in it
+    this.hidden = new Hidden(width, height);
+    const size = width * height;
+    this.depth = new Float32Array(size);
+    this.glow = new Uint8Array(size);
+    this.ground = new Uint8Array(size); // floors and the tops of boxes
+    this.owner = new Uint16Array(size); // which thing, counted from 1
+    this.places = new Float64Array(size * 3); // where in the room, in metres
+    this.soft = new Float32Array(size * 3); // light each pixel gets from lamps with nothing in their way
+    this.sheen = new Float32Array(size * 3); // and what of theirs shines off it
+    this.spot = new Float64Array(7); // where the pixel being worked on is, which way it faces, and what a lamp gives it
+    this.sum = new Float64Array(3); // the light on the pixel being worked on
+    this.glint = new Float64Array(3); // and what shines off it
+    this.facing = new Uint16Array(size); // which of this.normals
+    this.slopes = new Float32Array(size * 3); // which way each pixel of a model faces
+    this.shine = new Float32Array(size); // 0 for dull, up to 1 for polished
+    this.mirror = new Float32Array(size); // and how much of the room shows in it
     this.casting = new Casting();
+    this.store = new Float64Array(1 << 20);
+    this.used = 0; // how many of those are taken
   }
 
   /** standIns: draw name labels on things that have no art yet. */
-  draw(stage, art, { standIns = true } = {}) {
+  draw(stage, art, options) {
+    this.drawRoom(stage, art);
+    return this.drawOver(stage, art, options);
+  }
+
+  /** The room, what is in it, and the light. */
+  drawRoom(stage, art) {
     const { surface } = this;
     const { room } = stage;
     this.view = stage.camera.view(surface.width, surface.height);
@@ -68,7 +83,10 @@ export class Renderer {
     this.owner.fill(0);
     this.shine.fill(0);
     this.mirror.fill(0);
+    this.hidden.clear();
+    this.used = 0;
     this.drawing = 0;
+    this.unpainted = []; // walls and floors, by surface, whose pixels get their paint once it is clear which of them show
     this.panes = []; // glass, for when the rest is done
     this.normals = [null]; // which way each flat shape faces; 0 is for models, whose pixels each face their own way
     const lamps = lampsIn(stage);
@@ -78,11 +96,7 @@ export class Renderer {
     for (const floor of room.floors ?? []) this.flat(floor, floor.height ?? 0, pictureOn(floor), true);
     for (const ceiling of room.ceilings ?? []) this.flat(ceiling, ceiling.height, pictureOn(ceiling));
     for (const wall of room.walls ?? []) this.wall(wall, pictureOn(wall), (at) => lightAt(at, room.ambient, lamps, [0, 1, 0]));
-    const everything = [...stage.things.values()];
-    const ids = new Map(everything.map((thing, i) => [thing, i + 1])); // hiding one thing leaves the others theirs
-    const visible = everything.filter(isShown);
-    const held = visible.filter((thing) => thing.held !== null);
-    const inRoom = visible.filter((thing) => thing.held === null);
+    const { ids, held, inRoom } = sorted(stage);
     const inSight = inRoom.filter((thing) => !this.isOutOfSight(thing));
     for (const thing of held) {
       if (!solidFor(thing, art, stage.time)) continue;
@@ -96,6 +110,7 @@ export class Renderer {
       if (solid) this.model(thing, solid, stage.camera);
       else this.thing(thing, artFor(thing, art, eye, stage.time), stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     });
+    this.paint();
     if (lamps.some((lamp) => lamp.shadows)) {
       this.casters = inRoom.filter((thing) => !thing.swims).map((thing) => casterFor(thing, ids.get(thing), art, stage)).filter(Boolean);
       this.casting.light(lamps, this.casters);
@@ -112,6 +127,18 @@ export class Renderer {
     this.drawing = 0;
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
+  }
+
+  /**
+   * What goes over the room pixel for pixel: small lettering, labels, things
+   * held up and what happens to the lens.
+   */
+  drawOver(stage, art, { standIns = true } = {}) {
+    const { surface } = this;
+    const { room } = stage;
+    const { ids, held, inRoom } = sorted(stage);
+    const lamps = lampsIn(stage);
+    for (const sign of room.signs ?? []) this.lettersOn(sign, room.ambient, lamps);
     if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
     for (const thing of held) if (!solidFor(thing, art, stage.time)) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
     drawLens(
@@ -164,14 +191,14 @@ export class Renderer {
     if (image) {
       // Seen from above with north up, starting in the north-west corner.
       const { focal, eye } = this.view;
-      const paint = covering(image, { covers: [x2 - x1, z2 - z1], repeat, away: Math.abs(eye[1] - height), focal });
-      return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground, false, shine);
+      const paint = covering(image, { covers: [x2 - x1, z2 - z1], repeat, away: Math.abs(eye[1] - height), focal, turned: [this.view.sinYaw, this.view.cosYaw] });
+      return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground, false, shine, holeless(image));
     }
     const { view } = this;
     const paint = stones
       ? paved(masonry(stones), view, Math.abs(view.eye[1] - height))
       : speckle ? scattered(speckled({ colors: speckle, grain }), view.focal) : tiles ? tiled(base, tiles) : solid(base);
-    this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground, false, shine);
+    this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground, false, shine, true);
   }
 
   /** A wall and the inside of its doorways. lightOn(place) tells how lit the floor is there. */
@@ -201,16 +228,17 @@ export class Renderer {
     const near = behind > 0 ? thick : 0; // a thick wall shows its front or its back
     const seen = thick === 0 || behind <= 0 || behind >= thick;
     const paint = paintFrom(behind - near);
+    const full = !image || holeless(image);
     const piece = (start, end, bottom, upTo) => {
       if (!seen || end <= start || upTo <= bottom) return;
-      this.shape([corner(start, bottom, near), corner(end, bottom, near), corner(end, upTo, near), corner(start, upTo, near)], paint, glow);
+      this.shape([corner(start, bottom, near), corner(end, bottom, near), corner(end, upTo, near), corner(start, upTo, near)], paint, glow, false, false, 0, full);
     };
     // The inside of the wall, where it stops: its picture carries on round the corner.
     const end = (along, way, bottom, upTo) => {
       if (thick === 0 || (beside - along) * way <= 0 || upTo <= bottom) return;
       const inside = along - way * thick;
       const corners = [corner(along, bottom, 0), corner(along, bottom, thick, inside), corner(along, upTo, thick, inside), corner(along, upTo, 0)];
-      this.shape(corners, paintFrom(beside - along), glow);
+      this.shape(corners, paintFrom(beside - along), glow, false, false, 0, full);
     };
     const over = (start, stop, y) => {
       if (thick === 0 || eye[1] >= y || y >= top) return;
@@ -279,9 +307,19 @@ export class Renderer {
     face([[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, 0, d, 1, 0], [-w, 0, d, 0, 0]], 'bottom', 0.6);
   }
 
+  /** Room for some numbers, zero at first, that are only needed until the next picture. */
+  numbers(count) {
+    if (this.used + count > this.store.length) {
+      this.store = new Float64Array(Math.max(count, this.store.length * 2)); // what was handed out before stays good
+      this.used = 0;
+    }
+    this.used += count;
+    return this.store.subarray(this.used - count, this.used).fill(0);
+  }
+
   /** A 3D model. Its triangles share corners, so work each corner out once. */
   model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, threads, picture: art }, camera) {
-    const { view, surface, depth, slopes } = this;
+    const { view, surface, depth, slopes, hidden } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
     const base = place(thing, [0, 0, 0], camera);
@@ -294,8 +332,8 @@ export class Renderer {
     if (Math.abs(middle[0]) > (middle[2] + reach) * wide + reach * Math.hypot(1, wide)) return;
 
     const count = places.length / 3;
-    const seen = new Float64Array(count * 3); // across, down, 1 / distance
-    const facing = new Float64Array(count * 3);
+    const seen = this.numbers(count * 3); // across, down, 1 / distance
+    const facing = this.numbers(count * 3);
     const centre = toView(view, base);
     // What one step along each side of the thing adds to right, up and forward.
     const steps = axes.map(([x, y, z], k) => turnedToView(view, x, y, z).map((value) => value * thing.size[k]));
@@ -312,6 +350,9 @@ export class Renderer {
         seen[i + 1] = view.centerY - ((centre[1] + x * xu + y * yu + z * zu) * view.focal) / forward;
         seen[i + 2] = 1 / forward;
       }
+    }
+    const inView = hidden.look(seen, paints.length, depth);
+    for (let i = 0; (inView || hasGlass) && i < count * 3; i += 3) {
       const nx = normals[i];
       const ny = normals[i + 1];
       const nz = normals[i + 2];
@@ -325,7 +366,7 @@ export class Renderer {
     const across = Math.max(middle[2], 0.4) / view.focal; // metres in a pixel
     const grains = speckles?.map((speckle) => (speckle.joint === undefined ? coarseness(speckle, across) : across));
     const small = art && shrunk(art, thing.shard ? 2 ** Math.round(Math.log2(tall)) : tall);
-    for (let face = 0; face < paints.length; face++) {
+    for (let face = 0; (inView || hasGlass) && face < paints.length; face++) {
       const a = corners[face * 3];
       const b = corners[face * 3 + 1];
       const c = corners[face * 3 + 2];
@@ -348,16 +389,23 @@ export class Renderer {
       const cy = seen[c * 3 + 1];
       const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
       if (area < 1e-9) continue; // its back is turned
+      if (hidden.covers(ax, ay, ad, bx, by, bd, cx, cy, cd)) continue;
       const left = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5));
       const right = Math.min(surface.width - 1, Math.floor(Math.max(ax, bx, cx) - 0.5));
       const top = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5));
       const bottom = Math.min(surface.height - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
+      if (left > right) continue;
       for (let y = top; y <= bottom; y++) {
+        let inside = false;
         for (let x = left; x <= right; x++) {
           const wb = ((x + 0.5 - ax) * (cy - ay) - (cx - ax) * (y + 0.5 - ay)) / area;
           const wc = ((bx - ax) * (y + 0.5 - ay) - (x + 0.5 - ax) * (by - ay)) / area;
           const wa = 1 - wb - wc;
-          if (wa < 0 || wb < 0 || wc < 0) continue;
+          if (wa < 0 || wb < 0 || wc < 0) {
+            if (inside) break; // past its right side
+            continue;
+          }
+          inside = true;
           const d = wa * ad + wb * bd + wc * cd;
           const index = y * surface.width + x;
           if (d <= depth[index]) continue;
@@ -377,13 +425,7 @@ export class Renderer {
             const px = (sa * places[a * 3] + sb * places[b * 3] + sc * places[c * 3]) * width;
             const py = (sa * places[a * 3 + 1] + sb * places[b * 3 + 1] + sc * places[c * 3 + 1]) * height;
             const pz = (sa * places[a * 3 + 2] + sb * places[b * 3 + 2] + sc * places[c * 3 + 2]) * deep;
-            if (speckles[which].joint === undefined) paint = speckleAt(speckles[which], px, py, pz, grains[which]);
-            else {
-              // Stones lie in rows on whichever side this is.
-              const [nx, ny, nz] = [Math.abs(normals[a * 3]), Math.abs(normals[a * 3 + 1]), Math.abs(normals[a * 3 + 2])];
-              const flat = ny > nx && ny > nz;
-              paint = stoneAt(speckles[which], nx > nz && !flat ? pz : px, flat ? pz : py, grains[which]);
-            }
+            paint = grainAt(speckles[which], px, py, pz, grains[which], normals, a * 3);
             if (paint === CLEAR) continue;
           }
           depth[index] = d;
@@ -394,7 +436,9 @@ export class Renderer {
           this.shine[index] = shines[face];
           this.mirror[index] = mirrors[face];
           this.facing[index] = 0;
-          for (let k = 0; k < 3; k++) slopes[index * 3 + k] = sa * facing[a * 3 + k] + sb * facing[b * 3 + k] + sc * facing[c * 3 + k];
+          slopes[index * 3] = sa * facing[a * 3] + sb * facing[b * 3] + sc * facing[c * 3];
+          slopes[index * 3 + 1] = sa * facing[a * 3 + 1] + sb * facing[b * 3 + 1] + sc * facing[c * 3 + 1];
+          slopes[index * 3 + 2] = sa * facing[a * 3 + 2] + sb * facing[b * 3 + 2] + sc * facing[c * 3 + 2];
         }
       }
     }
@@ -408,8 +452,14 @@ export class Renderer {
    */
   thread({ from, to, thick, paint, shine, mirror, glow }, seen, places, base, axes, thing) {
     const { view, surface, depth, slopes } = this;
-    const [ax, ay, ad, bx, by, bd] = [from, to].flatMap((i) => [seen[i * 3], seen[i * 3 + 1], seen[i * 3 + 2]]);
+    const ad = seen[from * 3 + 2];
+    const bd = seen[to * 3 + 2];
     if (!ad || !bd || Math.min(ad, bd) * thick * view.focal > THREAD) return;
+    const ax = seen[from * 3];
+    const ay = seen[from * 3 + 1];
+    const bx = seen[to * 3];
+    const by = seen[to * 3 + 1];
+    if (Math.max(ax, bx) < 0 || Math.max(ay, by) < 0 || Math.min(ax, bx) > surface.width || Math.min(ay, by) > surface.height) return;
     const middle = (axis) => axes.reduce((sum, way, k) => sum + (way[axis] * thing.size[k] * (places[from * 3 + k] + places[to * 3 + k])) / 2, base[axis]);
     const toEye = view.eye.map((value, axis) => value - middle(axis));
     const steep = Math.abs(by - ay) > Math.abs(bx - ax);
@@ -450,8 +500,11 @@ export class Renderer {
     );
   }
 
-  /** Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR for a hole. */
-  shape(corners, paint, glow = false, ground = false, upright = false, shine = 0) {
+  /**
+   * Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR
+   * for a hole. Something full has no holes, so it can wait for its paint until everything is drawn.
+   */
+  shape(corners, paint, glow = false, ground = false, upright = false, shine = 0, full = false) {
     const { view, surface, depth } = this;
     const facing = this.normals.push({ normal: normalOf(corners, view.eye), upright }) - 1;
     const points = clipNear(
@@ -464,6 +517,7 @@ export class Renderer {
       u: u / forward,
       v: v / forward,
     }));
+    if (full) this.unpainted[facing] = { paint, points };
     for (let i = 2; i < points.length; i++) {
       const [a, b, c] = [points[0], points[i - 1], points[i]];
       const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
@@ -473,20 +527,27 @@ export class Renderer {
       const top = Math.max(0, Math.floor(Math.min(a.y, b.y, c.y)));
       const bottom = Math.min(surface.height - 1, Math.ceil(Math.max(a.y, b.y, c.y)));
       for (let y = top; y <= bottom; y++) {
+        let inside = false;
         for (let x = left; x <= right; x++) {
           const px = x + 0.5;
           const py = y + 0.5;
           const wb = ((px - a.x) * (c.y - a.y) - (c.x - a.x) * (py - a.y)) / area;
           const wc = ((b.x - a.x) * (py - a.y) - (px - a.x) * (b.y - a.y)) / area;
           const wa = 1 - wb - wc;
-          if (wa < 0 || wb < 0 || wc < 0) continue;
+          if (wa < 0 || wb < 0 || wc < 0) {
+            if (inside) break; // past its right side
+            continue;
+          }
+          inside = true;
           const d = wa * a.d + wb * b.d + wc * c.d;
           const index = y * surface.width + x;
           if (d <= depth[index]) continue;
-          const value = paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d, 1 / d);
-          if (value === CLEAR) continue;
+          if (!full) {
+            const value = paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d, 1 / d);
+            if (value === CLEAR) continue;
+            surface.pixels[index] = value;
+          }
           depth[index] = d;
-          surface.pixels[index] = value;
           this.glow[index] = glow ? 1 : 0;
           this.ground[index] = ground ? 1 : 0;
           this.owner[index] = this.drawing;
@@ -498,13 +559,37 @@ export class Renderer {
     }
   }
 
+  /** Paint the pixels of walls and floors that are still in sight. Much of a room is behind the people and things in it. */
+  paint() {
+    const { surface, facing, unpainted } = this;
+    const { width, pixels } = surface;
+    for (let index = 0; index < pixels.length; index++) {
+      const late = unpainted[facing[index]];
+      if (late === undefined) continue;
+      const px = (index % width) + 0.5;
+      const py = Math.floor(index / width) + 0.5;
+      const { points } = late;
+      const a = points[0];
+      for (let i = points.length - 1; i > 1; i--) {
+        const b = points[i - 1];
+        const c = points[i];
+        const area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+        if (Math.abs(area) < 1e-9) continue;
+        const wb = ((px - a.x) * (c.y - a.y) - (c.x - a.x) * (py - a.y)) / area;
+        const wc = ((b.x - a.x) * (py - a.y) - (px - a.x) * (b.y - a.y)) / area;
+        const wa = 1 - wb - wc;
+        if (wa < 0 || wb < 0 || wc < 0) continue;
+        const d = wa * a.d + wb * b.d + wc * c.d;
+        pixels[index] = late.paint((wa * a.u + wb * b.u + wc * c.u) / d, (wa * a.v + wb * b.v + wc * c.v) / d, 1 / d);
+        break;
+      }
+    }
+  }
+
   /** Turn up, or down, every pixel by the lamps and shadows that reach it. */
   light({ ambient = '#ffffff' }, lamps, shadows, rims) {
-    const { surface, depth, glow, ground, owner, view, facing, normals, shine, mirror, slopes } = this;
+    const { surface, depth, glow, view, places } = this;
     const base = parts(ambient);
-    // Is the next pixel over something further away than this one?
-    const open = (index, next) => owner[next] !== owner[index] && depth[next] < depth[index];
-    const { places, soft, sheen, sum, glint } = this;
     const [eyeX, eyeY, eyeZ] = view.eye;
     // Work in blocks, so that each pixel only asks the lamps near it. Each
     // block picks from the lamps that were found for a bigger one around it.
@@ -515,27 +600,25 @@ export class Renderer {
         const [right, bottom] = [Math.min(left + BLOCK, width), Math.min(top + BLOCK, height)];
         const low = [Infinity, Infinity, Infinity];
         const high = [-Infinity, -Infinity, -Infinity];
-        for (let y = top; y < bottom; y++) {
-          for (let x = left; x < right; x++) {
-            const index = y * width + x;
-            if (depth[index] === 0 || glow[index]) continue;
-            const forward = 1 / depth[index];
-            const aside = ((x + 0.5 - view.centerX) * forward) / view.focal;
-            const above = ((view.centerY - y - 0.5) * forward) / view.focal;
-            const across = aside * view.cosLean + above * view.sinLean;
-            const up = above * view.cosLean - aside * view.sinLean;
-            const ahead = forward * view.cosPitch - up * view.sinPitch;
-            const worldX = (places[index * 3] = eyeX + across * view.cosYaw + ahead * view.sinYaw);
-            const worldY = (places[index * 3 + 1] = eyeY + up * view.cosPitch + forward * view.sinPitch);
-            const worldZ = (places[index * 3 + 2] = eyeZ - across * view.sinYaw + ahead * view.cosYaw);
-            if (worldX < low[0]) low[0] = worldX;
-            if (worldX > high[0]) high[0] = worldX;
-            if (worldY < low[1]) low[1] = worldY;
-            if (worldY > high[1]) high[1] = worldY;
-            if (worldZ < low[2]) low[2] = worldZ;
-            if (worldZ > high[2]) high[2] = worldZ;
-          }
-        }
+        const locate = (index, x, y) => {
+          if (depth[index] === 0 || glow[index]) return;
+          const forward = 1 / depth[index];
+          const aside = ((x + 0.5 - view.centerX) * forward) / view.focal;
+          const above = ((view.centerY - y - 0.5) * forward) / view.focal;
+          const across = aside * view.cosLean + above * view.sinLean;
+          const up = above * view.cosLean - aside * view.sinLean;
+          const ahead = forward * view.cosPitch - up * view.sinPitch;
+          const worldX = (places[index * 3] = eyeX + across * view.cosYaw + ahead * view.sinYaw);
+          const worldY = (places[index * 3 + 1] = eyeY + up * view.cosPitch + forward * view.sinPitch);
+          const worldZ = (places[index * 3 + 2] = eyeZ - across * view.sinYaw + ahead * view.cosYaw);
+          if (worldX < low[0]) low[0] = worldX;
+          if (worldX > high[0]) high[0] = worldX;
+          if (worldY < low[1]) low[1] = worldY;
+          if (worldY > high[1]) high[1] = worldY;
+          if (worldZ < low[2]) low[2] = worldZ;
+          if (worldZ > high[2]) high[2] = worldZ;
+        };
+        for (let y = top; y < bottom; y++) for (let x = left; x < right; x++) locate(y * width + x, x, y);
         if (low[0] <= high[0]) blocks.push({ left, top, right, bottom, low, high });
       }
     }
@@ -554,123 +637,132 @@ export class Renderer {
         const dark = shadows.filter((shadow) => isOver(shadow, low, high));
         for (let y = top; y < bottom; y++) {
           for (let x = left; x < right; x++) {
-            const index = y * surface.width + x;
+            const index = y * width + x;
             if (depth[index] === 0 || glow[index]) continue;
-            const worldX = places[index * 3];
-            const worldY = places[index * 3 + 1];
-            const worldZ = places[index * 3 + 2];
-            const round = facing[index] === 0;
-            let nx = 0;
-            let ny = 0;
-            let nz = 0;
-            let upright = false;
-            if (round) {
-              nx = slopes[index * 3];
-              ny = slopes[index * 3 + 1];
-              nz = slopes[index * 3 + 2];
-              const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-              nx /= length;
-              ny /= length;
-              nz /= length;
-            } else {
-              const flat = normals[facing[index]];
-              const { normal } = flat;
-              nx = normal[0];
-              ny = normal[1];
-              nz = normal[2];
-              upright = flat.upright;
-            }
             // Away from the edges of light it barely changes from one pixel to
             // the next, so ask those lamps once for every two by two.
-            const first = (y & ~1) * surface.width + (x & ~1);
-            const polish = shine[index];
-            const self = upright ? owner[index] : 0;
-            glint[0] = glint[1] = glint[2] = 0;
-            const same =
-              first !== index &&
-              facing[first] === facing[index] &&
-              owner[first] === owner[index] &&
-              !glow[first] &&
-              !polish === !shine[first] &&
-              Math.abs(depth[first] - depth[index]) < depth[index] * 0.01 &&
-              (!round || alike(nx, ny, nz, slopes[first * 3], slopes[first * 3 + 1], slopes[first * 3 + 2]));
-            if (same) {
-              soft[index * 3] = soft[first * 3];
-              soft[index * 3 + 1] = soft[first * 3 + 1];
-              soft[index * 3 + 2] = soft[first * 3 + 2];
-              if (polish) for (let i = 0; i < 3; i++) glint[i] = sheen[first * 3 + i];
-            } else {
-              sum[0] = sum[1] = sum[2] = 0;
-              for (let i = 0; i < even.length; i++) this.reach(even[i], index, nx, ny, nz, upright, round, self, polish);
-              soft[index * 3] = sum[0];
-              soft[index * 3 + 1] = sum[1];
-              soft[index * 3 + 2] = sum[2];
-              if (polish) for (let i = 0; i < 3; i++) sheen[index * 3 + i] = glint[i];
-            }
-            sum[0] = base[0] + soft[index * 3];
-            sum[1] = base[1] + soft[index * 3 + 1];
-            sum[2] = base[2] + soft[index * 3 + 2];
-            for (let i = 0; i < edged.length; i++) {
-              if (!misses(edged[i].lamp, worldX, worldY, worldZ)) this.reach(edged[i], index, nx, ny, nz, upright, round, self, polish);
-            }
-            const ease = eased(sum[0], sum[1], sum[2]);
-            let kept = 1; // what shadows leave of it
-            if (ground[index]) {
-              for (let i = 0; i < dark.length; i++) kept *= 1 - shadowAt(dark[i], worldX, worldY, worldZ);
-            }
-            const rim = rims[owner[index] - 1];
-            let edge = NO_RIM;
-            if (rim) {
-              if (x > 0 && open(index, index - 1)) edge = rim.left;
-              else if (x < surface.width - 1 && open(index, index + 1)) edge = rim.right;
-              else if (y > 0 && open(index, index - surface.width)) edge = rim.top;
-            }
-            const paint = surface.pixels[index];
-            if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * mirrored(nx, ny, nz, worldX - eyeX, worldY - eyeY, worldZ - eyeZ);
-            surface.pixels[index] = solidOf(
-              (paint & 255) * sum[0] * ease * kept + edge[0] + glint[0] * GLINT,
-              ((paint >> 8) & 255) * sum[1] * ease * kept + edge[1] + glint[1] * GLINT,
-              ((paint >> 16) & 255) * sum[2] * ease * kept + edge[2] + glint[2] * GLINT,
-            );
+            const first = (y & ~1) * width + (x & ~1);
+            surface.pixels[index] = this.litAt(index, first, surface.pixels[index], this.rimAt(index, x, y, rims), base, even, edged, dark);
           }
         }
       }
     }
   }
 
-  /** Add what one lamp gives a pixel to this.sum, and its glint if the pixel is polished. */
-  reach({ lamp, walls }, index, nx, ny, nz, upright, round, self, polish) {
-    const { places, sum, glint } = this;
-    const x = places[index * 3];
-    const y = places[index * 3 + 1];
-    const z = places[index * 3 + 2];
-    const amount = reaching(lamp, x, y, z, nx, ny, nz, upright, walls, round, self);
+  /** The light that a pixel at the edge of someone or something gets from behind it. */
+  rimAt(index, x, y, rims) {
+    const { owner, depth, surface } = this;
+    const rim = rims[owner[index] - 1];
+    if (!rim) return NO_RIM;
+    // Is the next pixel over something further away than this one?
+    const open = (next) => owner[next] !== owner[index] && depth[next] < depth[index];
+    if (x > 0 && open(index - 1)) return rim.left;
+    if (x < surface.width - 1 && open(index + 1)) return rim.right;
+    if (y > 0 && open(index - surface.width)) return rim.top;
+    return NO_RIM;
+  }
+
+  /** The colour of one pixel in the light. first: the pixel that has worked out the even light already, or itself. */
+  litAt(index, first, paint, edge, base, even, edged, dark) {
+    const { depth, glow, ground, owner, view, facing, normals, shine, mirror, slopes, places, soft, sheen, sum, glint, spot } = this;
+    const worldX = places[index * 3];
+    const worldY = places[index * 3 + 1];
+    const worldZ = places[index * 3 + 2];
+    const round = facing[index] === 0;
+    let nx = 0;
+    let ny = 0;
+    let nz = 0;
+    let upright = false;
+    if (round) {
+      nx = slopes[index * 3];
+      ny = slopes[index * 3 + 1];
+      nz = slopes[index * 3 + 2];
+      const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+      nx /= length;
+      ny /= length;
+      nz /= length;
+    } else {
+      const flat = normals[facing[index]];
+      const { normal } = flat;
+      nx = normal[0];
+      ny = normal[1];
+      nz = normal[2];
+      upright = flat.upright;
+    }
+    spot[0] = worldX;
+    spot[1] = worldY;
+    spot[2] = worldZ;
+    spot[3] = nx;
+    spot[4] = ny;
+    spot[5] = nz;
+    const polish = shine[index];
+    const self = upright ? owner[index] : 0;
+    glint[0] = glint[1] = glint[2] = 0;
+    const same =
+      first !== index &&
+      facing[first] === facing[index] &&
+      owner[first] === owner[index] &&
+      !glow[first] &&
+      !polish === !shine[first] &&
+      Math.abs(depth[first] - depth[index]) < depth[index] * 0.01 &&
+      (!round || alike(nx, ny, nz, slopes[first * 3], slopes[first * 3 + 1], slopes[first * 3 + 2]));
+    if (same) {
+      soft[index * 3] = soft[first * 3];
+      soft[index * 3 + 1] = soft[first * 3 + 1];
+      soft[index * 3 + 2] = soft[first * 3 + 2];
+      if (polish) for (let i = 0; i < 3; i++) glint[i] = sheen[first * 3 + i];
+    } else {
+      sum[0] = sum[1] = sum[2] = 0;
+      for (let i = 0; i < even.length; i++) {
+        if (!misses(even[i].lamp, spot)) this.reach(even[i], upright, round, self, polish);
+      }
+      soft[index * 3] = sum[0];
+      soft[index * 3 + 1] = sum[1];
+      soft[index * 3 + 2] = sum[2];
+      if (polish) for (let i = 0; i < 3; i++) sheen[index * 3 + i] = glint[i];
+    }
+    sum[0] = base[0] + soft[index * 3];
+    sum[1] = base[1] + soft[index * 3 + 1];
+    sum[2] = base[2] + soft[index * 3 + 2];
+    for (let i = 0; i < edged.length; i++) {
+      if (!misses(edged[i].lamp, spot)) this.reach(edged[i], upright, round, self, polish);
+    }
+    const ease = eased(sum[0], sum[1], sum[2]);
+    let kept = 1; // what shadows leave of it
+    if (ground[index]) {
+      for (let i = 0; i < dark.length; i++) kept *= 1 - shadowAt(dark[i], worldX, worldY, worldZ);
+    }
+    if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * mirrored(nx, ny, nz, worldX - view.eye[0], worldY - view.eye[1], worldZ - view.eye[2]);
+    return solidOf(
+      (paint & 255) * sum[0] * ease * kept + edge[0] + glint[0] * GLINT,
+      ((paint >> 8) & 255) * sum[1] * ease * kept + edge[1] + glint[1] * GLINT,
+      ((paint >> 16) & 255) * sum[2] * ease * kept + edge[2] + glint[2] * GLINT,
+    );
+  }
+
+  /** Add what one lamp gives the pixel at this.spot to this.sum, and its glint if the pixel is polished. */
+  reach(light, upright, round, self, polish) {
+    const { spot, sum, glint } = this;
+    const { lamp } = light;
+    reachingSpot(lamp, spot, upright, light.walls, round, self);
+    const amount = spot[6];
     if (amount === 0) return;
     const { tint } = lamp;
     sum[0] += tint[0] * amount;
     sum[1] += tint[1] * amount;
     sum[2] += tint[2] * amount;
-    if (!polish) return;
-    const share = amount * polish * gleam(lamp, x, y, z, nx, ny, nz, this.view.eye);
+    if (polish === 0) return;
+    const share = amount * polish * gleam(lamp, spot, this.view.eye);
     glint[0] += tint[0] * share;
     glint[1] += tint[1] * share;
     glint[2] += tint[2] * share;
   }
 
-  /**
-   * Plain lettering stays at its real pixel size and appears once it fits its
-   * plate. Ornate lettering is part of the plate and fills it.
-   */
-  sign({ text, font, at, facing, size, color: paint = '#0b0b12', light, shade, plate = '#eae1c6', glow = false }, ambient, lamps) {
-    const yaw = toRadians(facingDegrees(facing));
-    const outward = [-Math.sin(yaw) * 0.04, -Math.cos(yaw) * 0.04];
-    const corner = (x, y) => [
-      at[0] + x * Math.cos(yaw) + outward[0],
-      at[1] + y,
-      at[2] - x * Math.sin(yaw) + outward[1],
-    ];
+  /** The plate of a sign. Ornate lettering is part of the plate and fills it. */
+  sign(sign, ambient, lamps) {
+    const { text, font, size, color: paint = LETTERS, light, shade, plate = '#eae1c6' } = sign;
+    const { yaw, corner, tint } = signIn(sign, ambient, lamps);
     const [w, h] = [size[0] / 2, size[1] / 2];
-    const tint = glow ? [1, 1, 1] : lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]);
     if (plate) {
       this.shape(
         [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => ({ at: corner(x, y), u: 0, v: 0 })),
@@ -678,27 +770,32 @@ export class Renderer {
         true,
       );
     }
-    if (font === 'ornate') {
-      const { width, height, pixels } = lettering(text, { color: paint, light, shade });
-      const dot = Math.min(size[0] / width, size[1] / height); // metres
-      const [across, up] = [(width * dot) / 2, (height * dot) / 2];
-      const proud = [-Math.sin(yaw) * 0.004, 0, -Math.cos(yaw) * 0.004]; // so that it lies on the plate
-      this.shape(
-        [[-across, -up, 0, height], [across, -up, width, height], [across, up, width, 0], [-across, up, 0, 0]].map(([x, y, u, v]) => ({
-          at: corner(x, y).map((value, i) => value + proud[i]),
-          u,
-          v,
-        })),
-        (u, v) => {
-          const dotted = pixels[Math.min(height - 1, Math.max(0, Math.floor(v))) * width + Math.min(width - 1, Math.max(0, Math.floor(u)))];
-          return dotted === CLEAR ? CLEAR : shaded(dotted, tint);
-        },
-        true,
-      );
-      return;
-    }
-    const left = project(this.view, corner(-w, 0));
-    const right = project(this.view, corner(w, 0));
+    if (font !== 'ornate') return;
+    const { width, height, pixels } = lettering(text, { color: paint, light, shade });
+    const dot = Math.min(size[0] / width, size[1] / height); // metres
+    const [across, up] = [(width * dot) / 2, (height * dot) / 2];
+    const proud = [-Math.sin(yaw) * 0.004, 0, -Math.cos(yaw) * 0.004]; // so that it lies on the plate
+    this.shape(
+      [[-across, -up, 0, height], [across, -up, width, height], [across, up, width, 0], [-across, up, 0, 0]].map(([x, y, u, v]) => ({
+        at: corner(x, y).map((value, i) => value + proud[i]),
+        u,
+        v,
+      })),
+      (u, v) => {
+        const dotted = pixels[Math.min(height - 1, Math.max(0, Math.floor(v))) * width + Math.min(width - 1, Math.max(0, Math.floor(u)))];
+        return dotted === CLEAR ? CLEAR : shaded(dotted, tint);
+      },
+      true,
+    );
+  }
+
+  /** Plain lettering stays at its real pixel size and appears once it fits its plate. */
+  lettersOn(sign, ambient, lamps) {
+    const { text, font, size, color: paint = LETTERS } = sign;
+    if (font === 'ornate') return;
+    const { corner, tint } = signIn(sign, ambient, lamps);
+    const left = project(this.view, corner(-size[0] / 2, 0));
+    const right = project(this.view, corner(size[0] / 2, 0));
     const middle = project(this.view, corner(0, 0));
     if (!left || !right || right.x - left.x < textWidth(text) + 2 || size[1] * middle.scale < 9) return;
     this.overlayText(text, middle, shaded(color(paint), tint));
@@ -749,8 +846,8 @@ export class Renderer {
   bit({ at, color: paint, size, piece }, art, lightOn) {
     const spot = project(this.view, at);
     if (!spot) return;
-    if (art && size * spot.scale >= SMALLEST_PIECE) return this.piece(art.piece(piece), size * spot.scale, spot, lightOn(at));
-    const width = Math.max(1, Math.min(24, Math.round(size * spot.scale)));
+    if (art && size * spot.scale >= SMALLEST_PIECE * this.looks) return this.piece(art.piece(piece), size * spot.scale, spot, lightOn(at));
+    const width = Math.max(this.looks, Math.min(24 * this.looks, Math.round(size * spot.scale)));
     const left = Math.round(spot.x - width / 2);
     const top = Math.round(spot.y - width / 2);
     for (let y = top; y < top + width; y++) {
@@ -774,6 +871,26 @@ export class Renderer {
   }
 }
 
+/** Everything to draw, and the number each has in Renderer.owner. */
+function sorted(stage) {
+  const everything = [...stage.things.values()];
+  const ids = new Map(everything.map((thing, i) => [thing, i + 1])); // hiding one thing leaves the others theirs
+  const visible = everything.filter(isShown);
+  return { ids, held: visible.filter((thing) => thing.held !== null), inRoom: visible.filter((thing) => thing.held === null) };
+}
+
+/** Which way a sign faces, where places on it are in the room, and the light on it. */
+function signIn({ at, facing, glow = false }, ambient, lamps) {
+  const yaw = toRadians(facingDegrees(facing));
+  const outward = [-Math.sin(yaw) * 0.04, -Math.cos(yaw) * 0.04];
+  const corner = (x, y) => [
+    at[0] + x * Math.cos(yaw) + outward[0],
+    at[1] + y,
+    at[2] - x * Math.sin(yaw) + outward[1],
+  ];
+  return { yaw, corner, tint: glow ? [1, 1, 1] : lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]) };
+}
+
 /** Which way is into a wall from its front, as [east, north]. */
 function backOf({ from, to, facing }) {
   const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
@@ -794,6 +911,15 @@ function normalOf([a, b, c], eye) {
   const length = Math.hypot(...cross) || 1;
   const toEye = cross.reduce((sum, value, i) => sum + value * (eye[i] - a.at[i]), 0);
   return cross.map((value) => (toEye < 0 ? -value : value) / length);
+}
+
+/** The colour of a speckled or stone part at a place on it, in metres. Its normal is number i of normals. */
+function grainAt(speckle, x, y, z, grain, normals, i) {
+  if (speckle.joint === undefined) return speckleAt(speckle, x, y, z, grain);
+  // Stones lie in rows on whichever side this is.
+  const [nx, ny, nz] = [Math.abs(normals[i]), Math.abs(normals[i + 1]), Math.abs(normals[i + 2])];
+  const flat = ny > nx && ny > nz;
+  return stoneAt(speckle, nx > nz && !flat ? z : x, flat ? z : y, grain);
 }
 
 /** Do two directions agree, near enough? Only the first has to be one long. */
@@ -861,7 +987,7 @@ function plainEgg(paint) {
   return eggs.get(paint);
 }
 
-const worldly = new WeakMap(); // where the triangles of each solid were last, and for which thing
+const worldly = new WeakMap(); // where the triangles of each solid were last, by the name of the thing
 
 /** What a thing blocks light with: its solid shape, or its outline if it is flat. */
 function casterFor(thing, id, art, stage) {
@@ -876,6 +1002,8 @@ function casterFor(thing, id, art, stage) {
   const solid = thing.shape === 'model' ? solidFor(thing, art, stage.time) : CUBE;
   if (!solid) return null;
   const key = casterKey(thing, id);
+  if (!worldly.has(solid)) worldly.set(solid, new Map());
+  const known = worldly.get(solid);
   return {
     name: thing.name,
     id,
@@ -884,8 +1012,8 @@ function casterFor(thing, id, art, stage) {
     at,
     reach: thing.tip || thing.roll || thing.open ? reach * 2 : reach, // it may have swung out
     get corners() {
-      const last = worldly.get(thing);
-      if (last?.key === key) return last.corners;
+      const last = known.get(thing.name);
+      if (last?.key === key && last.size === thing.size.join()) return last.corners;
       const { places, blocking: order } = solid;
       // As in model(), four points tell where all the others are.
       const base = place(thing, [0, 0, 0], stage.camera);
@@ -895,7 +1023,7 @@ function casterFor(thing, id, art, stage) {
         const from = order[i] * 3;
         for (let k = 0; k < 3; k++) corners[i * 3 + k] = base[k] + places[from] * x[k] + places[from + 1] * y[k] + places[from + 2] * z[k];
       }
-      worldly.set(thing, { key, corners });
+      known.set(thing.name, { key, size: thing.size.join(), corners });
       return corners;
     },
   };
@@ -1055,8 +1183,8 @@ const standIn = (thing) => {
   };
 };
 
-const darker = (paint, shade) => (u, v) => {
-  const value = paint(u, v);
+const darker = (paint, shade) => (u, v, forward) => {
+  const value = paint(u, v, forward);
   if (value === CLEAR) return CLEAR;
   const channel = (shift) => Math.min(255, ((value >> shift) & 255) * shade);
   return pack(channel(0), channel(8), channel(16));

@@ -83,3 +83,11 @@ function sharpened(soft) {
   }
   return copy;
 }
+
+const checked = new WeakMap();
+
+/** Is every pixel of a picture painted? */
+export function holeless(picture) {
+  if (!checked.has(picture)) checked.set(picture, !picture.pixels.includes(CLEAR));
+  return checked.get(picture);
+}
