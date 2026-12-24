@@ -73,12 +73,14 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `concierge-list-blink` | 0.94 x 1.80 | standing, eyes shut | `blink` |
 | `concierge-list-palm` | 0.94 x 1.80 | free hand raised: stop | look `palm` |
 | `concierge-list-palm-talk` | 0.94 x 1.80 | the same, talking, a strip of 4 | `talk` of look `palm` |
+| `concierge-list-to-palm` | 0.94 x 1.80 | the hand on its way up, a strip of 2 | `changes` |
 | `concierge-list-reach` | 0.94 x 1.80 | welcoming with his free hand | look `reach` |
-| `concierge-acts` | 1.13 x 1.80 | a strip of 19 for the takes: stands, eyes down, arm lowered, reaches behind his hip, pistol by the hip, raised, aimed, three of the kick, palm, and 8 of a walk with the far arm held out | `strip` |
-| `concierge-grip` | 0.16 x 0.10 | the glove that holds the clipboard, a card of its own in front of it | `art` |
-| `concierge`, `-talk`, `-blink`, `-cross`, `-leave`, `-reach` | 0.94 x 1.80 | the same man without the clipboard | spare; the ones above are made from them |
+| `concierge-list-to-reach` | 0.94 x 1.80 | that arm just leaving his side | `changes` |
+| `concierge-list-read` | 0.94 x 1.80 | head and eyes down on his list | look `grip` |
+| `concierge-acts` | 0.94 x 1.80 | a strip of 9 for the takes: stands, palm, arm lowered, reaches behind his hip, pistol by the hip, on its way up, aimed, and two of the kick. **A strip must have pictures as wide as the ones above**, or he looks wider while he shoots | `strip` |
+| `concierge-grip` | 0.13 x 0.11 | the glove that holds the clipboard, a card of its own in front of it | `art` |
 
-His arms are flat like the rest of him. They come from the pictures of him, the valet, the guard and the dealer, in his crimson and white. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
+He stands beside the door all the time and never walks. Both his arms, his open mouth and his lowered head come from `C19`, Cashus's picture of him at the door. Only the open palm and the arm behind his hip are the valet's, in his crimson and white. His mouth is dark red inside, without teeth: at this size teeth turn it grey, and it looks like a bar across his face. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
 
 ## Dealer
 

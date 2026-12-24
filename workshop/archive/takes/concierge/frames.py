@@ -17,7 +17,7 @@ def shade(piece, on, strength=0.30, drop=(-3, 9), soft=5):
     rgb, solid = on
     return rgb * (1 - strength * s * (1 - piece[1]))[..., None], solid
 
-def pixels(figure, before=HIM, was=base):
+def pixels(figure, before=HIM, was=base, allowed=None):
     """A figure in the game's pixels. was is the picture of before, and only what differs from it is made anew."""
     rgb, solid = figure
     lab = rgb2lab(np.clip(rgb, 0, 1)).astype(np.float32)
@@ -28,7 +28,8 @@ def pixels(figure, before=HIM, was=base):
     beside = ndi.convolve(full.astype(int), [[0, 1, 0], [1, 0, 1], [0, 1, 0]], mode='constant')
     full = np.where(new, np.where(full, beside >= 1, beside >= 4), was[..., 3] > 0)
     # settle the colours with the old pixels round it held as they are
-    chosen = settle(small, full, LAB)
+    some = np.arange(len(LAB)) if allowed is None else np.array(allowed)
+    chosen = some[settle(small, full, LAB[some])]
     out = was.copy()
     out[new] = 0
     put = new & full
