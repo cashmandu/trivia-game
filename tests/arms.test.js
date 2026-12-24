@@ -188,3 +188,18 @@ test('only an arm can reach', () => {
   const { play } = setUp({ handle: { size: [0.1, 0.1], at: [0, 1], color: '#ffff00' } });
   assert.throws(() => play({ move: 'reach', thing: 'handle', away: true }), /cannot reach/);
 });
+
+test('the wrist of a hand on a wheel goes part of the way round with it', () => {
+  const wheel = { shape: 'box', size: [0.4, 0.4, 0.05], at: [0, 1, 0.5], color: '#222222' };
+  const { stage, play } = setUp({ wheel, 'other side': { ...wheel, facing: 'north' } });
+  for (const [on, sign] of [['wheel', -1], ['other side', 1]]) {
+    const hand = stage.thing('right arm');
+    play({ move: 'reach', thing: 'right arm', to: [0.19, 0.2, 0], on, pose: 'steer' });
+    assert.ok(Math.abs(hand.follows) < 1e-9);
+    stage.thing(on).roll = 30; // clockwise as seen from behind the wheel
+    stage.settle();
+    assert.ok(hand.follows * sign > 10 && hand.follows * sign < 25, `it turns ${hand.follows} degrees`);
+    play({ move: 'reach', thing: 'right arm', away: true });
+    assert.ok(Math.abs(hand.follows) < 1e-9);
+  }
+});

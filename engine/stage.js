@@ -323,6 +323,8 @@ function makeThing(name, def) {
     yaw: facingDegrees(def.facing),
     tip: def.tip ?? 0, // degrees leaning toward the viewer
     roll: def.roll ?? 0, // degrees turning like a wheel
+    round: def.round ?? false, // for a mirror, with rounded corners
+    wide: def.wide ?? 1, // and how many times more it shows, because it bulges
     hangs: def.hangs ?? false, // rolls round its top instead of its middle
     spin: def.spin ?? 0, // degrees of roll per second
     open: 0, // 0 shut, 1 open, for doors and lids

@@ -397,7 +397,7 @@ No timer. The room freezes.
 
 **Carter:** Um, I didn’t ask for my car. But, like, thank you?
 
-*She walks back along the hallway, through the museum hall and out to the same south curb and black SUV. A crimson collar shows in the wing mirror.*
+*She walks back along the hallway, through the museum hall and out to the same south curb and black SUV. Somebody in a crimson collar is sitting at the wheel, behind the tinted glass.*
 
 **Carter:** Same car. Different driver. Ooh, cuter.
 

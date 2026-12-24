@@ -4,7 +4,7 @@
 import { Surface, CLEAR, color, pack, mix } from './surface.js';
 import { drawText, textWidth } from './font.js';
 import { lettering } from './lettering.js';
-import { toView, turnedToView, project, toRadians } from './camera.js';
+import { edgesPast, isOutside, toView, turnedToView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
 import { holeless, shrunk } from './shrink.js';
@@ -21,6 +21,7 @@ import { bentBySwimming } from './shoal.js';
 import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawWater } from './water.js';
 import { drawGlass } from './glass.js';
+import { drawMirrors } from './mirrors.js';
 import { Hidden } from './hidden.js';
 import { Rows } from './rows.js';
 import { Still } from './still.js';
@@ -30,6 +31,7 @@ import { HIGHEST, rimOf, shadowOf } from './shading.js';
 
 const SMALLEST_LABELLED = 24; // pixels tall
 const MURKY = 2; // metres; under water, things further off than this are lost
+const SPARE = 0.1; // of its size, for a model that bends
 const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const NARROW = 8; // pixels; in a triangle no wider than this, trying them all is quicker than working out where to begin
 const BIG = 2000; // triangles; for a model with more, a second look at whether it can be seen pays off
@@ -70,8 +72,11 @@ export class Renderer {
     return this.drawOver(stage, art, options);
   }
 
-  /** The room, what is in it, and the light. */
-  drawRoom(stage, art) {
+  /**
+   * The room, what is in it, and the light. For what is seen in a mirror, `shows`
+   * says which things to draw, and `lamps` are the ones already worked out.
+   */
+  drawRoom(stage, art, { shows, lamps = lampsIn(stage) } = {}) {
     const { surface } = this;
     const { room } = stage;
     this.view = stage.camera.view(surface.width, surface.height);
@@ -79,8 +84,7 @@ export class Renderer {
     this.used = 0;
     this.drawing = 0;
     this.unpainted = []; // walls and floors, by surface, whose pixels get their paint once it is clear which of them show
-    const lamps = lampsIn(stage);
-    const { ids, held, inRoom } = sorted(stage);
+    const { ids, held, inRoom } = sorted(stage, shows);
     const { still } = this;
     const layers = [surface.pixels, this.depth, this.glow, this.ground, this.owner, this.facing, this.slopes, this.shine, this.mirror];
     const { eye, ...way } = this.view;
@@ -101,8 +105,8 @@ export class Renderer {
       (room.ceilings ?? []).forEach((ceiling, i) => this.flat(ceiling, ceiling.height, pictures[1][i]));
       (room.walls ?? []).forEach((wall, i) => this.wall(wall, pictures[2][i], lightOn));
     }
-    const shows = new Map(inRoom.map((thing) => [thing, still.inSight(thing) ?? (thing.shape === 'arm' || !this.isOutOfSight(thing))]));
-    const inSight = inRoom.filter((thing) => shows.get(thing));
+    const seen = new Map(inRoom.map((thing) => [thing, still.inSight(thing) ?? (thing.shape !== 'mirror' && (thing.shape === 'arm' || !this.isOutOfSight(thing)))]));
+    const inSight = inRoom.filter((thing) => seen.get(thing));
     const draw = (thing) => {
       this.drawing = ids.get(thing);
       const solid = solidFor(thing, art, stage.time);
@@ -114,7 +118,7 @@ export class Renderer {
       } else this.thing(thing, { ...artFor(thing, art, eye, stage.time), usual: art.get(thing.art) }, stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     };
     // First what stands still, to keep for the next picture. Then what moves.
-    const joining = [...shows].filter(([thing]) => still.joins(thing));
+    const joining = [...seen].filter(([thing]) => still.joins(thing));
     if (joining.some(([, shown]) => shown) || (still.steady && !still.kept)) {
       for (const [thing, shown] of joining) if (shown) draw(thing);
       this.paint();
@@ -129,7 +133,7 @@ export class Renderer {
       draw(near);
     }
     this.paint();
-    if (lamps.some((lamp) => lamp.shadows)) {
+    if (!shows && lamps.some((lamp) => lamp.shadows)) {
       this.casters = inRoom.filter((thing) => !thing.swims).map((thing) => casterFor(thing, ids.get(thing), art, stage)).filter(Boolean);
       this.casting.light(lamps, this.casters);
     }
@@ -140,10 +144,14 @@ export class Renderer {
     const rims = [];
     for (const thing of inSight) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
+    for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
+    if (!shows) {
+      const mirrors = inRoom.filter((thing) => thing.shape === 'mirror').map((thing) => ({ thing, id: ids.get(thing) }));
+      drawMirrors(this, mirrors, { stage, art, lamps, place, another: (width, height) => new Renderer(width, height) });
+    }
     drawWater(this, stage, lamps);
     drawGlass(this, this.panes, stage, lamps);
     this.drawing = 0;
-    for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     for (const bit of stage.bits) this.bit(bit, art.get(bit.art), (at) => lightAt(at, room.ambient, lamps));
   }
 
@@ -157,7 +165,7 @@ export class Renderer {
     const { ids, held, inRoom } = sorted(stage);
     const lamps = lampsIn(stage);
     for (const sign of room.signs ?? []) this.lettersOn(sign, room.ambient, lamps);
-    if (standIns) this.labels(inRoom.filter((thing) => !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
+    if (standIns) this.labels(inRoom.filter((thing) => thing.shape !== 'mirror' && !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
     for (const thing of held) if (!solidFor(thing, art, stage.time)) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
     drawLens(
       surface,
@@ -178,7 +186,7 @@ export class Renderer {
     const swung = thing.tip || thing.roll || thing.open || thing.shape === 'card' ? 2 : 1;
     const reach = Math.hypot(width, height, deep) * 0.75 * swung + 0.5 + Math.min(HIGHEST, Math.max(0, thing.at[1]));
     const [right, up, forward] = toView(view, [thing.at[0], thing.at[1] + height / 2, thing.at[2]]);
-    if (forward < -reach) return true;
+    if (forward < view.near - reach) return true;
     const nearest = forward - reach;
     if (nearest <= view.near) return false; // the eye may be right beside it
     const scale = view.focal / nearest;
@@ -243,6 +251,8 @@ export class Renderer {
       u,
       v,
     });
+    const box = [0, thick].flatMap((deep) => [[0, base], [length, base], [length, top], [0, top]].map(([along, y]) => toView(this.view, corner(along, y, deep).at)));
+    if (isOutside(box, this.view, this.surface)) return;
     const near = behind > 0 ? thick : 0; // a thick wall shows its front or its back
     const seen = thick === 0 || behind <= 0 || behind >= thick;
     const paint = paintFrom(behind - near);
@@ -351,18 +361,19 @@ export class Renderer {
     const axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((axis) => place(thing, axis, camera).map((value, i) => value - base[i]));
     const [width, height, deep] = thing.size;
     const middle = toView(view, base.map((value, i) => value + (axes[1][i] * height) / 2));
-    const reach = Math.hypot(width, height, deep) / 2;
-    if (middle[2] < -reach) return;
-    const aside = surface.width / 2 / view.focal; // skip it when it is out of the picture
-    if (Math.abs(middle[0]) > (middle[2] + reach) * aside + reach * Math.hypot(1, aside)) return;
-
-    const count = places.length / 3;
-    const seen = this.numbers(count * 3); // across, down, 1 / distance
-    const facing = this.numbers(count * 3);
     const centre = toView(view, base);
     // What one step along each side of the thing adds to right, up and forward.
     const steps = axes.map(([x, y, z], k) => turnedToView(view, x, y, z).map((value) => value * thing.size[k]));
     const [[xr, xu, xf], [yr, yu, yf], [zr, zu, zf]] = steps;
+    let past = 31; // the edges of the picture that all its corners are past
+    for (const [x, y, z] of boundsOf(still)) {
+      past &= edgesPast(centre[0] + x * xr + y * yr + z * zr, centre[1] + x * xu + y * yu + z * zu, centre[2] + x * xf + y * yf + z * zf, view, surface);
+    }
+    if (past) return;
+
+    const count = places.length / 3;
+    const seen = this.numbers(count * 3); // across, down, 1 / distance
+    const facing = this.numbers(count * 3);
     // Stretching a solid one way flattens its slopes the other way.
     const [[xe, xh, xn], [ye, yh, yn], [ze, zh, zn]] = axes.map((axis, k) => axis.map((value) => value / thing.size[k]));
     for (let i = 0; i < count * 3; i += 3) {
@@ -735,10 +746,28 @@ export class Renderer {
 }
 
 /** Everything to draw, and the number each has in Renderer.owner. */
-function sorted(stage) {
+const bounds = new WeakMap();
+
+/** The eight corners of the box a model fits in, with a little to spare for one that bends. */
+function boundsOf(places) {
+  if (!bounds.has(places)) {
+    const ends = [0, 1, 2].map((k) => {
+      let [low, high] = [Infinity, -Infinity];
+      for (let i = k; i < places.length; i += 3) {
+        if (places[i] < low) low = places[i];
+        if (places[i] > high) high = places[i];
+      }
+      return [low - SPARE, high + SPARE];
+    });
+    bounds.set(places, [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [ends[0][i & 1], ends[1][(i >> 1) & 1], ends[2][i >> 2]]));
+  }
+  return bounds.get(places);
+}
+
+function sorted(stage, shows = () => true) {
   const everything = [...stage.things.values()];
   const ids = new Map(everything.map((thing, i) => [thing, i + 1])); // hiding one thing leaves the others theirs
-  const visible = everything.filter(isShown);
+  const visible = everything.filter((thing) => isShown(thing) && shows(thing));
   return { ids, held: visible.filter((thing) => thing.held !== null), inRoom: visible.filter((thing) => thing.held === null) };
 }
 
@@ -868,7 +897,7 @@ const worldly = new WeakMap(); // where the triangles of each solid were last, b
 
 /** What a thing blocks light with: its solid shape, or its outline if it is flat. */
 function casterFor(thing, id, art, stage) {
-  if (thing.glow || thing.shape === 'panel' || thing.shape === 'arm') return null; // panels block light as walls do
+  if (thing.glow || thing.shape === 'panel' || thing.shape === 'arm' || thing.shape === 'mirror') return null; // panels block light as walls do
   const [width, height, deep = 0] = thing.size;
   const reach = Math.hypot(width, height, deep) / 2;
   const at = [thing.at[0], thing.at[1] + (thing.shard ? 0 : height / 2), thing.at[2]];

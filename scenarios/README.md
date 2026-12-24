@@ -159,7 +159,8 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 | Key | Meaning |
 | --- | --- |
-| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. A `panel` can have a `model` as well, for a door or curtain that swings and keeps light out. See [3D models](#3d-models) |
+| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. A `panel` can have a `model` as well, for a door or curtain that swings and keeps light out. See [3D models](#3d-models). `mirror` is flat too, and shows what is in front of it. See [Mirrors](#mirrors) |
+| `round`, `wide` | For a `mirror`. See [Mirrors](#mirrors) |
 | `facing` | `north`, `south`, `east` or `west`, for panels, boxes, models and people with `views`. Or degrees: 0 is south, 90 west, 180 north and 270 east |
 | `model` | The file with the shape of a `model` |
 | `art` | See below |
@@ -298,7 +299,7 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 }
 ```
 
-`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the bare arm, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
+`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
 The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors:
 
@@ -310,7 +311,7 @@ The moves `reach` and `unlatch` do the rest. They are timed from films of real p
 ] }
 ```
 
-- `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel.
+- `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel. When that turns, the wrist gives way as a real one does: it goes part of the way round with the wheel, and the arm does the rest.
 - The hand is quickest early on and slows down for the last bit. It opens on the way, comes over the thing, and closes once it is there. `over` changes how far it comes over it, in metres; less than 0 comes from underneath.
 - `unlatch` opens something by the handle that the hand is on. Leave out `handle` if the handle is part of the door. With `degrees` it turns about its middle, like a lever, and without it opens on its own hinge. The hand goes along until the arm is too short or the door is nearly half open, and then lets go and drops out of sight, so no `away` is needed. `lean` is how much the body goes along. Let them walk on, or climb in, while the door is still opening, as people do.
 - `inFront` holds the hand up in front of the eyes instead, as [right, up, ahead] in metres.
@@ -319,6 +320,20 @@ The moves `reach` and `unlatch` do the rest. They are timed from films of real p
 - An arm is as long as a real one, about 0.65 m from the shoulder to the wrist when it is stretched. So stand close enough: a hand that cannot get there stops short.
 - To put something in a hand, set `"on": "right arm"` on it, measured from the spot the hand holds. To pick something up, `carry` it `"by": "right arm"`.
 - Look at what the hand does. Arms come from below, so what you see of them depends on where the person looks.
+
+### Mirrors
+
+A thing with the shape `mirror` shows the room in front of it, the way a real one does: what is in it moves as the person looking into it moves. Behind it goes a frame, or the housing of a car mirror, which is a thing or a part of a model.
+
+```json
+"mirror": { "shape": "mirror", "size": [0.235, 0.07], "round": true, "at": [0, 1.485, -0.442], "facing": -162, "tip": 8, "on": "van" }
+```
+
+- `facing` is the side it shows, as for a `panel`, and `tip` turns it up or down. To show someone what is straight behind them, turn it half way between them and that.
+- `round` rounds its corners.
+- `wide` is for one that bulges, such as the mirror on a car door: 2 shows twice as much, half as large.
+- The person who looks into it never shows in it. Neither do other mirrors.
+- The room is drawn once more for each mirror that shows, so keep them small, as on a car, and use only a few. One that is less than 8 pixels wide, or seen from behind, costs nothing and shows its frame.
 
 ### 3D models
 
@@ -367,7 +382,7 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 ```
 
 - `at` and `facing` of a part are measured from the middle of what it is `on`, as if that faced south. So a car's nose is at smaller norths, and east is the driver's left.
-- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"` or `"steering wheel"`.
+- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"`, `"steering wheel"` or `"needle"`. A needle is that of a dial: it goes up as the car speeds up, and falls back to where its `roll` puts it as the car stops.
 - `covers`, `[width, depth]`, is the ground that the whole keeps in shadow. Any wide model needs it, because without it the shadow is a circle as wide as the model. `false` is for no shadow, such as for the front of a building with a doorway in it.
 - A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
 - A part can `slide` as well. The places are then measured like its `at`, so a hand that slides to a handle `on` a door goes along as the door opens.

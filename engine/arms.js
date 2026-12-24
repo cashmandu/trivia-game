@@ -8,6 +8,7 @@ import { toRadians, toView, turnBetween } from './camera.js';
 import { FEED } from './config.js';
 import { CLEAR, Surface, color, mix } from './surface.js';
 import { lookOf } from './looks.js';
+import { facingOf } from './mounts.js';
 import { shrunk } from './shrink.js';
 
 /** What a hand can be doing. Each is a look of an arm; "open" is its everyday picture. */
@@ -39,6 +40,7 @@ const LIFT = 0.05; // metres a hand rises on its way, for every metre it goes
 const ASIDE = 0.07; // and metres it swings out to its own side
 const FULL_CURVE = 0.4; // metres; on a shorter way than this it comes over things less
 const CLEARS = 0.012; // metres a hand stays in front of what it holds
+const FOLLOWS = 0.6; // how much of the turning of a wheel or a handle the wrist of a hand on it goes along with
 const SWAY = 0.0035; // metres a hand that holds nothing moves about
 const ROUND = 9; // pixels from the edge of a picture before it faces the viewer
 const COARSE = 1.5; // pixels of the feed for each pixel of an arm, about as many as for people close by
@@ -100,7 +102,15 @@ export function moveHands(stage, place) {
     thing.at[1] += far * LIFT * half + over * Math.min(1, far / FULL_CURVE) * landing;
     thing.at = add(thing.at, [Math.cos(body), 0, -Math.sin(body)], far * ASIDE * half * (thing.hand === 'left' ? -1 : 1));
     thing.yaw = stage.camera.yaw;
+    thing.follows = to.on ? turnedSince(to, stage.camera) * FOLLOWS * amount : 0;
   }
+}
+
+/** How many degrees what a hand is on has turned like a wheel since the hand went for it, clockwise as they see it. */
+function turnedSince({ on, rolled }, { eye }) {
+  const yaw = toRadians(facingOf(on));
+  const inFront = (on.at[0] - eye[0]) * Math.sin(yaw) + (on.at[2] - eye[2]) * Math.cos(yaw) > 0;
+  return (on.roll - rolled) * (inFront ? -1 : 1); // a thing rolls the other way for whoever is behind it
 }
 
 /** How far from the wrist a hand holds things now, as metres to the right and up. */
@@ -165,7 +175,7 @@ export function bonesOf(thing, camera, view, holds, ahead = 0) {
     const fore = unit(less(wrist, elbow));
     // Seen from behind, a forearm has hardly any direction. The hand is upright then.
     const [x, y] = [dot(fore, right), dot(fore, upright) + 0.2];
-    const angle = Math.atan2(x, y) + toRadians(thing.turn);
+    const angle = Math.atan2(x, y) + toRadians(thing.turn + thing.follows);
     const flat = add(right.map((value) => value * Math.sin(angle)), upright, Math.cos(angle));
     up = add(flat.map((value) => value * Math.cos(toRadians(ahead))), ray, Math.sin(toRadians(ahead)));
   }
@@ -227,7 +237,7 @@ function plain(paint, wide) {
  */
 function ribbon(renderer, spots, width, outline, onScreen, back) {
   const { view } = renderer;
-  const picture = shrunk(outline, 2 ** (Math.round(Math.log2(onScreen / COARSE) * SIZES) / SIZES));
+  const picture = widened(shrunk(outline, 2 ** (Math.round(Math.log2(onScreen / COARSE) * SIZES) / SIZES)));
   const shape = roundness(picture);
   const edge = spots.map(({ at, way, v }) => {
     const ray = unit(less(at, view.eye));
@@ -288,6 +298,26 @@ function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slop
   }
 }
 
+const wider = new WeakMap(); // for each picture, the same one with a wider edge
+
+/** The colours along the edge of a picture carry on one pixel further, so that its outline never cuts through empty ones. */
+function widened(picture) {
+  if (!wider.has(picture)) {
+    const { width, height, pixels } = picture;
+    const copy = new Surface(width, height);
+    copy.pixels.set(pixels);
+    for (let i = 0; i < pixels.length; i++) {
+      if (pixels[i] !== CLEAR) continue;
+      const x = i % width;
+      const beside = [[-1, x > 0], [1, x < width - 1], [-width, i >= width], [width, i < pixels.length - width]];
+      const [step] = beside.find(([by, inside]) => inside && pixels[i + by] !== CLEAR) ?? [0];
+      copy.pixels[i] = pixels[i + step];
+    }
+    wider.set(picture, copy);
+  }
+  return wider.get(picture);
+}
+
 const shapes = new WeakMap(); // for each picture, which way its pixels face
 
 /** Which way each pixel of a cut-out faces, to the right and up, as if it were round: more and more to the side near its edges. */
@@ -335,4 +365,5 @@ export const newArm = ({ hand = 'right', limb }) => ({
   reach: { from: {}, to: {}, amount: 1, over: 0 }, // the journey its hand is on, and the metres it comes over things
   grasp: { from: 'open', to: 'open', amount: 1 }, // and what its fingers are doing
   turn: 0, // degrees the hand is bent aside at the wrist
+  follows: 0, // and how many more because what it holds turns
 });

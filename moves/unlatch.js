@@ -13,7 +13,6 @@ const LEAVING = 0.75; // seconds the hand takes to come away
 const SPRINGS_BACK = 0.2; // seconds the handle takes to come up again
 const OPENS = 0.45; // part of the time a hand takes to leave in which its fingers let go
 const RELAXED = 0.45; // how far the fingers of a hand that does nothing are bent
-const WRIST = 0.45; // how much of the turning of a handle the wrist follows
 const GIVES = 0.28; // seconds in which the wrist comes back once the handle is let go
 const FURTHEST = 0.3; // metres the body goes along at most
 
@@ -40,11 +39,11 @@ export default {
     const { swings, leaves: latest, seconds } = plan(stage, settings);
     const from = { open: door.open, roll: handle?.roll, handle: handle?.open, turn: arm.turn, at: [...arm.at], eyes: camera.at };
     const pose = arm.grasp.to;
-    const bends = -Math.sign(asideOf(camera, handle ?? door, arm)) * Math.abs(degrees) * WRIST;
     const short = shortOf(arm, camera);
     let { eyes } = from;
     let leaves = latest;
     let last = from.at; // where the hand could still hold on
+    let bent = 0; // degrees at the wrist when it let go
     const goAlong = () => {
       stage.settle();
       const way = [0, 2].map((i) => (arm.at[i] - from.at[i]) * lean);
@@ -63,10 +62,10 @@ export default {
         stage.settle();
         // A door that gets away from someone goes on without them.
         if (shortOf(arm, camera) > short + TOO_SHORT) leaves = now;
-        else last = [...arm.at];
+        else [last, bent] = [[...arm.at], arm.follows];
       }
       const left = part(now, leaves, leaves + LEAVING);
-      arm.turn = from.turn + bends * smooth(part(now, ...PRESSING)) * (1 - smooth(part(now, leaves, leaves + GIVES)));
+      arm.turn = from.turn + (now < leaves ? 0 : bent * (1 - smooth(part(now, leaves, leaves + GIVES))));
       if (now >= leaves) {
         arm.reach = { from: { at: last }, to: {}, amount: smooth(left), over: 0 };
         arm.grasp = { from: pose, to: 'open', amount: (1 - RELAXED) * smooth(Math.min(1, left / OPENS)) };
@@ -84,12 +83,6 @@ function plan(stage, { thing }) {
   while (journey(gone, ...HEAVY) < LETS_GO) gone += 0.01;
   const leaves = COMES_FREE + gone * swings;
   return { swings, leaves, seconds: Math.max(COMES_FREE + swings, leaves + LEAVING) };
-}
-
-/** How far to the right of the middle of something the hand on it is, as they see it. */
-function asideOf(camera, thing, arm) {
-  const yaw = (camera.yaw * Math.PI) / 180;
-  return (arm.at[0] - thing.at[0]) * Math.cos(yaw) - (arm.at[2] - thing.at[2]) * Math.sin(yaw);
 }
 
 /** How far a time is from start to end, 0 to 1. */

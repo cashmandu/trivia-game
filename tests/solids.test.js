@@ -197,12 +197,12 @@ test('a model with a size of its own keeps its parts where they are', () => {
 
 test('tinted glass lets the room behind it through, darker from outside than from inside, but never a lamp less', () => {
   const pane = { skin: [[[-3, 0, 0], [3, 0, 0]], [[-3, 4, 0], [3, 4, 0]]], glass: 0.8, color: '#ffffff' };
-  const seen = (at, yaw, paint) => {
+  const seen = (at, yaw, paint, signs) => {
     const things = {
       pane: { shape: 'model', size: [6, 4, 0.01], at: [0, 0], model: 'pane' },
       wall: { shape: 'box', size: [20, 20, 1], at: [0, -5, yaw ? -6 : 6], color: paint, glow: true },
     };
-    const stage = new Stage({ room: { ambient: '#000000', things } });
+    const stage = new Stage({ room: { ambient: '#000000', things, signs } });
     stage.enter('room');
     Object.assign(stage.camera, { at, yaw });
     const renderer = new Renderer(32, 18);
@@ -213,6 +213,8 @@ test('tinted glass lets the room behind it through, darker from outside than fro
   const inside = seen([0, 0, 3], 180, '#808080');
   assert.ok(outside < inside && inside < 128, `${outside} from outside, ${inside} from inside`);
   assert.equal(seen([0, 0, 3], 180, '#ffffff'), 255);
+  const sign = { text: '', at: [0, 1.6, 4], facing: 'south', size: [6, 3], plate: '#808080', glow: true };
+  assert.equal(seen([0, 0, -3], 0, '#000000', [sign]), outside, 'and a sign behind it as much as the rest');
 });
 
 test('a thin rod stays an unbroken line, one pixel wide, however far away it is', () => {
