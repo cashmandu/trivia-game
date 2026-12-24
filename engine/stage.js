@@ -320,7 +320,8 @@ function makeThing(name, def) {
     framesPerSecond: def.framesPerSecond ?? 6,
     visible: !def.hidden,
     at: [x, y, z], // middle of the base
-    yaw: facingDegrees(def.facing),
+    yaw: def.facing === 'camera' ? 0 : facingDegrees(def.facing),
+    facesCamera: def.facing === 'camera', // turns to whoever watches, except to go somewhere
     tip: def.tip ?? 0, // degrees leaning toward the viewer
     roll: def.roll ?? 0, // degrees turning like a wheel
     round: def.round ?? false, // for a mirror, with rounded corners
@@ -351,6 +352,9 @@ function makeThing(name, def) {
     shown: null, // for people with views, the side of them that shows
     head: null, // the side their head shows, once that turns before the rest
     turning: null, // since when they have been turning
+    settingOff: null, // since when they have shown this side, while they turn to go or stop
+    strides: false, // whether they were already on the move before that
+    usualStride: def.stride ?? null, // "stride" changes when they run
     eyesTo: 0, // which way they look out of the corner of their eyes, -1 left and 1 right
     looking: null, // what they look at, from when, until when, and whether they turn all the way
     noticed: false, // that whoever is on the feed is close by

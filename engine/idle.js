@@ -5,7 +5,7 @@
 import { CLEAR } from './surface.js';
 import { project } from './camera.js';
 import { scatter } from './lens.js';
-import { changeOf, sideShown, viewOf } from './looks.js';
+import { changeOf, headingOf, setOff, sideShown, strideOf, viewOf } from './looks.js';
 import { BREATH_IN, HUSH, flinchOf, isSomeone, lookRound, makeWay, seedOf, turnHead, turnRound } from './body.js';
 
 const BREATH = 0.012; // metres the chest and shoulders rise
@@ -132,11 +132,16 @@ export function liven(stage, seconds) {
     if (thing.talking && thing.saying) thing.clock = Math.max(0, time - thing.saying.since - BREATH_IN);
     else thing.clock = thing.hushing ? 0 : time + scatter(seedOf(thing.name), 16) * 7;
     thing.change = changeOf(thing, time);
+    thing.stride = strideOf(thing);
   }
 }
 
 function showSide(thing, eye, inSight, time) {
-  if (thing.idle !== 'seated') return turnRound(thing, sideShown(thing, eye, inSight), inSight, time);
+  if (thing.idle !== 'seated') {
+    const side = thing.facesCamera ? setOff(thing, eye, inSight, time) : sideShown(thing, eye, inSight);
+    if (side) turnRound(thing, side, inSight, time);
+    return;
+  }
   const side = sideShown({ ...thing, glance: 0 }, eye, inSight);
   turnHead(thing, side, sideShown({ ...thing, shown: side }, eye, inSight), inSight, time);
 }
@@ -146,7 +151,7 @@ function lookAbout(stage, people) {
   let busy = 0;
   const willing = [];
   for (const thing of people) {
-    const looks = lookRound(stage, thing);
+    const looks = lookRound(stage, thing, headingOf(thing, camera.eye));
     if (!thing.idle) continue;
     const ease = isAtEase(thing);
     if (thing.gesture) {

@@ -21,6 +21,8 @@ const RUSH = 3.8; // metres a second; people make way for someone faster than th
 const BRUSH = 2.6; // metres from them at which they do
 const DUCK = 0.05; // metres
 const FLINCH = 0.06; // metres they lean away
+const HORROR = 0.3; // how badly startled someone must be to throw their hands up
+const GASP = 1.3; // seconds they stay up
 
 /** A number of someone's own, from their name, so that a crowd never moves as one. */
 export function seedOf(name) {
@@ -43,6 +45,9 @@ function fright({ scare }, time) {
   if (since < 0) return 0;
   return scare.power * (since < 0.12 ? since / 0.12 : Math.exp(-(since - 0.12) * 2.6));
 }
+
+/** Was someone badly startled, a moment ago? */
+export const isFrightened = ({ scare }, time) => Boolean(scare) && scare.power > HORROR && time >= scare.at && time < scare.at + GASP;
 
 /** How far someone flinches now, in metres: leaning away, and sunk at the knees. */
 export function flinchOf(thing, time) {
@@ -109,14 +114,14 @@ function lookedAt(stage, thing) {
  * Turn someone's eyes to what they look at. Those with views turn that way too:
  * glance is how many degrees. Answers whether they look at anything.
  */
-export function lookRound(stage, thing) {
+export function lookRound(stage, thing, facing = thing.yaw) {
   notice(stage, thing);
   const goal = lookedAt(stage, thing);
   thing.eyesTo = 0;
   if (!goal) return false;
   const [east, north] = [goal[0] - thing.at[0], goal[2] - thing.at[2]];
   if (thing.views) {
-    const off = turnBetween(0, toDegrees(Math.atan2(east, north)) - (thing.yaw + 180), 1); // yaw 0 faces south
+    const off = turnBetween(0, toDegrees(Math.atan2(east, north)) - (facing + 180), 1); // 0 faces south
     thing.glance = Math.abs(off) > 130 ? 0 : clamp(off, FURTHEST_LOOK);
     return true;
   }
