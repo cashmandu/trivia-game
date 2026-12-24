@@ -68,6 +68,20 @@ export function turnedToView({ sinYaw, cosYaw, sinPitch, cosPitch, sinLean, cosL
   return [right * cosLean - up * sinLean, up * cosLean + right * sinLean, ahead * cosPitch + dy * sinPitch];
 }
 
+/** Which edges of the picture a camera position is past, and whether it is behind the eye: one bit for each. */
+export function edgesPast(right, up, forward, { focal, centerX, centerY, near }, { width, height }) {
+  const x = right * focal + forward * centerX; // across the picture, times forward
+  const y = forward * centerY - up * focal; // and down it
+  return (x < 0 ? 1 : 0) | (x > forward * width ? 2 : 0) | (y < 0 ? 4 : 0) | (y > forward * height ? 8 : 0) | (forward < near ? 16 : 0);
+}
+
+/** Is all that lies between these camera positions behind the eye, or past the same edge of the picture? */
+export function isOutside(points, view, surface) {
+  let past = 31;
+  for (const [right, up, forward] of points) past &= edgesPast(right, up, forward, view, surface);
+  return past > 0;
+}
+
 /** Where a world position lands on the feed, or null when it is behind. */
 export function project(view, point) {
   const [right, up, forward] = toView(view, point);

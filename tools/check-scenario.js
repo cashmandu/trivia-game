@@ -108,7 +108,9 @@ function checkBasics(scenario, rooms, errors) {
       const sizes = ['box', 'model'].includes(thing.shape) || thing.model ? 3 : 2;
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
-      if (thing.shape && !['card', 'panel', 'box', 'model', 'arm'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
+      if (thing.shape && !['card', 'panel', 'box', 'model', 'arm', 'mirror'].includes(thing.shape)) errors.push(`${where} has unknown shape "${thing.shape}"`);
+      for (const key of ['round', 'wide']) if (thing[key] !== undefined && thing.shape !== 'mirror') errors.push(`${where} has "${key}", which only a mirror can have`);
+      if (thing.wide !== undefined && !(thing.wide >= 1)) errors.push(`${where} needs "wide" to be 1 or more: how many times more than a flat mirror it shows`);
       checkLooks(thing.looks ?? {}, where, errors, thing.shape === 'arm' ? HANDS : LOOKS);
       if (thing.shape === 'arm') {
         if (!['left', 'right'].includes(thing.hand)) errors.push(`${where} is an arm, so it needs "hand": "left" or "right"`);

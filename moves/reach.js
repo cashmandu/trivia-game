@@ -50,7 +50,7 @@ export default {
       // From where it is now: along with what it held, if it was there.
       const { reach } = arm;
       const from = !arm.visible ? {} : reach.amount >= 1 ? reach.to : { at: arm.at };
-      const end = away || down ? {} : inFront ? { inFront } : { at: on ? to : stage.place(to), on: on && stage.thing(on) };
+      const end = away || down ? {} : inFront ? { inFront } : on ? { at: to, on: stage.thing(on), rolled: stage.thing(on).roll } : { at: stage.place(to) };
       arm.reach = { from, to: end, amount: 0, over: to ? (over ?? OVER[pose] ?? 0) : 0 };
     }
     const fresh = !arm.visible;
@@ -59,7 +59,7 @@ export default {
     const still = !fresh && held === wanted;
     const takes = Boolean(to) && TAKES_HOLD.includes(wanted) && !still;
     arm.grasp = { from: fresh ? wanted : held, to: wanted, amount: still ? 1 : 0 };
-    const bent = fresh ? (turn ?? 0) : arm.turn;
+    const bent = fresh ? (turn ?? 0) : arm.turn + (goes ? arm.follows : 0);
     const trails = !goes ? 0 : arm.hand === 'left' ? -TRAILS : TRAILS;
     arm.visible = true;
     stage.settle();
