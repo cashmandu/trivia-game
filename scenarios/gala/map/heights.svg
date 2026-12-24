@@ -33,13 +33,9 @@
 <text x="720" y="152.4" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">5.6 m</text>
 <text x="720" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Monet</text>
 <rect x="780.38" y="217.6" width="100.77" height="88.4" fill="#e3d3b4"/>
-<rect x="804.77" y="72" width="52" height="146.6" fill="#e3d3b4"/>
-<path d="M830.77 72V79.8" stroke="#4a3428" stroke-width="3"/>
-<rect x="808.02" y="79.8" width="45.5" height="59.8" fill="#e8401f" rx="4"/>
 <rect x="790.38" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
-<text x="830.77" y="64" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">9 m shaft</text>
+<text x="830.77" y="209.6" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">3.4 m</text>
 <text x="830.77" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Salon</text>
-<text x="830.77" y="346" font-size="14" fill="#ff9a80" text-anchor="middle">Copper bell</text>
 <rect x="891.15" y="46" width="100.77" height="260" fill="#e3d3b4"/>
 <path d="M941.54 46V77.2" stroke="#4a3428" stroke-width="3"/>
 <rect x="914.37" y="77.2" width="54.34" height="54.6" fill="#e8401f" rx="4"/>

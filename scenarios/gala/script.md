@@ -202,7 +202,25 @@ No timer. The room freezes.
 
 *Carter walks through the third door into a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
 
-*She goes on into the conservation salon, a wood-panelled room with a fireplace and a painted ceiling. The dealer stands beside a study of the Mona Lisa on a pedestal, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
+*A guard stands in the doorway to the next room. One of his eyebrows is not convinced. He holds up a hand.*
+
+**Gallery guard:** That is close enough, madam.
+
+**Carter:** Hi! I’m the restorer? I, like, restore stuff?
+
+**Gallery guard:** In those heels.
+
+*He steps aside anyway and shows her in with a sweep of his arm.*
+
+**Gallery guard:** In you go. Touch nothing.
+
+*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners and a slim black lamp shines down each painting, and no two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
+
+*Carter looks round. The guard walks in after her and takes up his post beside the entrance, facing the Mona Lisa.*
+
+**Gallery guard:** I shall be right behind you.
+
+*She turns back to the dealer.*
 
 **Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
 
@@ -227,10 +245,10 @@ No timer. The room freezes.
   - The press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
   - Carter: "I just got my nails done!"
 - **D. Copper**. Director: "Copper."
-  - Dealer: "That rings a bell."
-  - The ceiling painting slides aside. Carter, looking up: "Ooh, giant hat."
-  - A copper bell drops over Carter and its clapper swings into the lens.
-  - Carter, in the dark: "Can somebody get that?"
+  - Dealer: "Copper. That nearly put me to sleep. Permit me to return the favour."
+  - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
+  - Her eyes fall shut and she keels over. They open once more. The guard is standing over her: "I did say right behind you."
+  - Carter, in the dark: "Five more minutes."
 
 **Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. Carter’s restoration career lasted eight seconds. Her longest yet.
 
