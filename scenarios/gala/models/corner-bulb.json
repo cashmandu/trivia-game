@@ -1,0 +1,9 @@
+{
+  "about": "A small round light bulb on a short black cord, with a brass cap.",
+  "parts": [
+    {"name": "rose", "loft": [[0.355, 0.07, 0.07], [0.37, 0.085, 0.085], [0.38, 0.085, 0.085]], "round": 14, "steps": 1, "color": "#17161b", "shine": 0.5},
+    {"name": "cord", "tube": [[0, 0.2, 0, 0.012], [0, 0.37, 0, 0.012]], "thin": true, "round": 5, "steps": 1, "color": "#17161b"},
+    {"name": "cap", "loft": [[0.125, 0.045, 0.045], [0.135, 0.052, 0.052], [0.18, 0.05, 0.05], [0.2, 0.02, 0.02]], "round": 12, "steps": 1, "color": "#c9964a", "shine": 0.85, "mirror": 0.28},
+    {"name": "bulb", "loft": [[0, 0.01, 0.01], [0.012, 0.06, 0.06], [0.045, 0.115, 0.115], [0.075, 0.125, 0.125], [0.105, 0.1, 0.1], [0.13, 0.045, 0.045]], "round": 16, "steps": 2, "color": "#ffe2a6", "glow": true}
+  ]
+}
