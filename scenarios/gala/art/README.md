@@ -522,12 +522,13 @@ All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is
 | --- | --- | --- |
 | `gallery-guard` | standing, not convinced | `art` |
 | `gallery-guard-blink` | the same, eyes shut | `blink` |
-| `gallery-guard-talk` | talking, a strip of 2 | look `talk` |
-| `gallery-guard-walk` | toward us, a strip of 2 | look `walk` |
-| `gallery-guard-cross` | to the right, a strip of 4 | look `cross` |
-| `gallery-guard-leave` | from behind, a strip of 4 | look `leave` |
-| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 2 | look `palm` |
-| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 2 | look `reach` |
+| `gallery-guard-talk` | talking, a strip of 24 | look `talk` |
+| `gallery-guard-walk` | toward us, a strip of 16 | look `walk` |
+| `gallery-guard-cross` | to the right, a strip of 16 | look `cross` |
+| `gallery-guard-leave` | from behind, a strip of 16 | look `leave` |
+| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 24 | look `palm` |
+| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 24 | look `reach` |
+| `gallery-guard-to-palm` and `-to-reach` | his arm on its way there, strips of 4 and 2 | `changes` |
 
 ## Rooms for questions 4 and 5
 
