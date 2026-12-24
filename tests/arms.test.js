@@ -168,15 +168,26 @@ test('a hand opens a door by its handle, goes along with it and lets go', () => 
   for (let time = 0; time < seconds + 1 / 12; time += 1 / 12) {
     step(Math.min(1, time / seconds));
     stage.settle();
-    seen.push({ open: door.open, turned: handle.roll, holds: Boolean(arm.reach.to.on), moved: far(stage.camera.at, [0, 0, 0]) });
+    seen.push({ open: door.open, turned: handle.roll, holds: Boolean(arm.reach.to.on), closed: arm.grasp.to === 'open' ? 1 - arm.grasp.amount : 1, moved: far(stage.camera.at, [0, 0, 0]) });
   }
   assert.ok(seen.find(({ open }) => open > 0.02).turned > 30, 'the handle is down before the door opens');
   assert.ok(seen.some(({ open, holds }) => open > 0.05 && holds), 'the hand goes along');
   assert.ok(seen.some(({ open, holds }) => open < 0.9 && !holds), 'and lets go before the door stops');
+  assert.ok(seen.find(({ holds }) => !holds).closed < 0.8, 'its fingers are opening by then');
   assert.ok(seen.at(-1).moved > 0.05, 'the body goes along too');
   assert.equal(door.open, 1);
   assert.ok(Math.abs(handle.roll) < 0.001);
   assert.equal(arm.visible, false);
+});
+
+test('a closed hand hides what goes through it, also where that comes a little nearer', () => {
+  const { stage, renderer, play } = setUp({ bar: { shape: 'box', size: [0.02, 0.3, 0.02], at: [0.1, 1.25, 0.48], color: '#ffff00' } });
+  const shows = (pose) => {
+    play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], pose });
+    renderer.drawRoom(stage, new Map());
+    return renderer.owner.filter((id) => id === 3).length; // the bar comes after the two arms
+  };
+  assert.ok(shows('grip') < 0.7 * shows('spread'));
 });
 
 test('a door needs a hand on it to be opened by hand', () => {

@@ -36,6 +36,7 @@ const BENDS = 0.032; // metres on each side of a joint that bend with it
 const PIECE = 0.02; // metres; an arm is drawn in strips no longer than this
 const NEAR = 0.06; // metres in front of the eye
 const AHEAD = { point: 50, pinch: 20, take: 20 }; // degrees that a hand which touches things with its fingertips points away from the viewer
+const THICK = { grip: 0.025, hold: 0.025 }; // metres that the back of a closed hand is nearer than that of an open one, so that it hides what goes through it
 const LIFT = 0.05; // metres a hand rises on its way, for every metre it goes
 const ASIDE = 0.07; // and metres it swings out to its own side
 const FULL_CURVE = 0.4; // metres; on a shorter way than this it comes over things less
@@ -123,7 +124,10 @@ export function shortOf(thing, camera) {
   return Math.max(0, Math.hypot(...less(add(wrist, up, holds[1]), thing.at)) - Math.hypot(CLEARS, holds[0]));
 }
 
-/** The picture of a hand now, how far from the wrist it holds things, as metres to the right and up, and how many degrees it points ahead. */
+/**
+ * The picture of a hand now, how far from the wrist it holds things, as metres to the right and up, how many
+ * degrees it points ahead, and how many metres its back is nearer than when it is open.
+ */
 function handNow({ grasp: { from, to, amount }, looks, art: everyday }, art) {
   const looksLike = (pose, share) => {
     const look = lookOf(looks[pose]) ?? { art: everyday };
@@ -132,9 +136,10 @@ function handNow({ grasp: { from, to, amount }, looks, art: everyday }, art) {
   };
   const holds = holdsNow({ grasp: { from, to, amount }, looks });
   const ahead = (AHEAD[from] ?? 0) * (1 - amount) + (AHEAD[to] ?? 0) * amount;
-  if (from === to || from === 'open') return { ...looksLike(to, amount), holds, ahead };
-  if (to === 'open') return { ...looksLike(from, 1 - amount), holds, ahead };
-  return { ...(amount < 0.5 ? looksLike(from, 1 - 2 * amount) : looksLike(to, 2 * amount - 1)), holds, ahead };
+  let [pose, share] = [to, amount]; // which of its looks a hand has, and how far it is closed
+  if (from !== to && to === 'open') [pose, share] = [from, 1 - amount];
+  else if (from !== to && from !== 'open') [pose, share] = amount < 0.5 ? [from, 1 - 2 * amount] : [to, 2 * amount - 1];
+  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share };
 }
 
 /**
@@ -200,7 +205,7 @@ function bent(joint, before, after, from, to) {
 /** Draw an arm, from the shoulder to the fingertips. */
 export function drawArm(renderer, thing, art, camera) {
   const { view } = renderer;
-  const { picture, holds, ahead } = handNow(thing, art);
+  const { picture, holds, ahead, thick } = handNow(thing, art);
   const { shoulder, elbow, wrist, up } = bonesOf(thing, camera, view, holds, ahead);
   const [upper, fore] = [unit(less(elbow, shoulder)), unit(less(wrist, elbow))];
   const [width, height] = thing.size;
@@ -212,7 +217,7 @@ export function drawArm(renderer, thing, art, camera) {
   const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
   ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
-  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), height * inAMetre, 0);
+  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), height * inAMetre, -thick);
 }
 
 const plains = new Map();
