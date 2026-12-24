@@ -3,7 +3,7 @@
 Ideas and level planning for the gala scenario. Nothing here is final, and nothing here changes the game.
 
 - **Adding an idea:** put it under your name in [Ideas from each person](#ideas-from-each-person). Leave other people's ideas as they wrote them.
-- **When the team agrees on one:** move it to [Agreed](#agreed), then update the story in [`script.md`](../scenarios/gala/script.md).
+- **When the team agrees on one:** move it to [Agreed](#agreed), then update the story in the `script.md` of the version it is for: [Lot 13](../scenarios/lot-13/script.md), unless you name [the original](../scenarios/gala/script.md).
 - **If this page and the script disagree,** the script wins.
 
 ## The scenario at a glance

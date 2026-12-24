@@ -69,6 +69,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - The concierge asks for her name in a language picked at random.
 - In the small talk, wrong answers have no real consequence. The same goes for the admirer and the banana.
 - The first version stays in its own folder, `scenarios/gala`. New versions never change it.
+- Until the two versions are merged into one, every change names its version, and without a name it goes into Lot 13.
 
 ## The whole game
 

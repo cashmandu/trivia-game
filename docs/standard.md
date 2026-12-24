@@ -7,6 +7,7 @@ One page for all three of us and our Claudes, so that everything anybody adds lo
 - **Everybody's design ideas are welcome.** A new color, room, person, joke or ending from Cashus, Garret or Granite goes in as they meant it. Nobody redesigns it for them.
 - **How it moves and how fast it runs follows this page.** Whoever builds it, builds it this way. If something comes in that doesn't fit yet, it is redone to fit: same design, our movement and speed. Whoever redoes it says so in the pull request.
 - **Leave it as good as you found it.** Before a pull request, look at the open ones and at the newest `main`, and fit in.
+- **Every change names its version:** Lot 13 or the original. If nobody names one, it is Lot 13. What you change in `engine/`, `moves/`, `interface/` or `shared/` reaches both, so check and film both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
 
 ## Don't break these
 
