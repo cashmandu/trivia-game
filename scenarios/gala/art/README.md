@@ -246,6 +246,15 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `bidder-5` | 0.58 x 1.51 | woman with her paddle up | `-a`, `-b` |
 | `bidder-6` | 0.56 x 1.34 | man in plum | `-a`, `-b`, `-c`, `-d` |
 
+The auction does not use these any more. Their chair is part of the picture, so it turned along with the camera. They are spare.
+
+## Seated guests
+
+`seated-man-<number>` and `seated-woman-<number>` are the guests with the same number from the waist up, for someone on a chair, with the same five sides (`-quarter`, `-side`, `-quarter-back`, `-back`). There are 15 men and 15 women. Each picture is as big as the standing one and empty below the waist, so:
+
+- Give it the same `size`, and put it 0.245 times its height under the floor, in the middle of the seat. The head is then where it is on someone sitting.
+- The chair, the lap (`models/lap-trousers.json`, `models/lap-gown-<colour>.json`) and a raised paddle (`models/raised-paddle-<sleeve>.json`) are 3D models at the same place, facing the same way.
+
 ## Delegations
 
 | Picture | Size in metres | Shows | Goes in |

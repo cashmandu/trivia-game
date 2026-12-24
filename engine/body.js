@@ -238,3 +238,18 @@ export function turnRound(thing, wanted, inSight, time) {
   const stays = thing.looking && !thing.looking.whole && thing.glance;
   if (since >= EYES + HEAD - 0.001 && !stays) [thing.shown, thing.turning, thing.head, thing.eyesTo] = [wanted, null, null, 0];
 }
+
+/**
+ * Someone on a chair stays as they sit: which side of them shows depends only on
+ * where they are seen from. If they look round, their head does it alone.
+ */
+export function turnHead(thing, side, wanted, inSight, time) {
+  [thing.shown, thing.head] = [side, null];
+  if (!inSight || side.round === wanted.round) {
+    thing.turning = null;
+    return;
+  }
+  thing.turning ??= time;
+  thing.eyesTo = Math.sign(turnBetween(0, wanted.round - side.round, 1));
+  if (time - thing.turning >= EYES - 0.001) thing.head = wanted;
+}

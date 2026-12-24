@@ -175,3 +175,24 @@ test('a turned head and turned eyes bring no new colours', () => {
   const aside = withEyes(body, [[8, 6, 2]], 1);
   assert.deepEqual([7, 8, 9, 10].map((x) => aside.get(x, 6)), [body.get(7, 6), body.get(7, 6), body.get(8, 6), body.get(9, 6)]);
 });
+
+test('someone on a chair only turns their head to look round, and stays as they sit', () => {
+  const views = { quarter: 'quarter', side: 'side', quarterBack: 'three', back: 'back' };
+  const stage = stageWith({ man: person([0, 5], { views, facing: 'north', idle: 'seated' }) });
+  const man = stage.thing('man');
+  stage.update(1 / 12);
+  assert.equal(man.shown.name, 'back');
+  stage.startle([3, 0, 5], 1); // to one side of him
+  let turned = false;
+  for (let i = 0; i < 36; i++) {
+    stage.update(1 / 12);
+    assert.equal(man.shown.name, 'back');
+    turned ||= Boolean(man.head);
+  }
+  assert.ok(turned, 'he never looked');
+  // Walk round him, and the side that shows follows at once.
+  stage.camera.at = [3, 0, 2];
+  Object.assign(stage.camera, stage.camera.anglesTo([0, 1, 5]));
+  stage.update(1 / 12);
+  assert.notEqual(man.shown.name, 'back');
+});
