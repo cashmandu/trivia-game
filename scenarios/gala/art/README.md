@@ -476,6 +476,18 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `stage-curtain` | 1.80 x 6.80 | the same, as tall as the stage | `art` |
 | `steps` | 1.60 x 0.60 | the front of the stage steps | `sides` of a box |
 
+## The gallery behind the Dalí door
+
+New pictures in the spirit of the exhibition photo Granite sent, not copies of real paintings. Each hangs in a 3D frame from `models/`, which goes 4 mm under its edge.
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `dali-castle-on-stilts` | 0.70 x 0.92 | ink drawing, for `frame-red-wood` | `front` of a box |
+| `dali-golden-procession` | 1.00 x 0.92 | elephants under an arch, for `frame-black-gold` | `front` of a box |
+| `dali-cliff-of-drawers`, `dali-desert-egg` | 1.50 x 1.10 | the two large ones, for `frame-gold` | `front` of a box |
+| `dali-blue-horse` | 1.00 x 0.60 | a white horse in waves, for `frame-dark-wide` | `front` of a box |
+| `dali-watercolour-1` to `9` | 0.36 x 0.50 | nine small sheets, for `frame-oak-small` | `front` of a box |
+
 ## Rooms for questions 4 and 5
 
 | Picture | Size in metres | Shows | Goes in |
