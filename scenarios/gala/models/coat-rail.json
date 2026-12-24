@@ -1,0 +1,22 @@
+{
+  "about": "A brass coat rail hung from the ceiling.",
+  "size": [12.92, 1.81, 0.14],
+  "parts": [
+    {"name": "rail", "tube": [[-6.45, 0.03, 0, 0.04], [6.45, 0.03, 0, 0.04]], "round": 8, "steps": 1, "thin": true, "color": "#c99a52", "shine": 0.5},
+    {"name": "rod", "tube": [[-6.36, 0.03, 0, 0.026], [-6.36, 1.8, 0, 0.026]], "round": 6, "steps": 1, "thin": true, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "ring", "ball": [0.075, 0.075, 0.075], "at": [-6.36, -0.008, 0], "round": 8, "steps": 5, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rose", "loft": [[1.77, 0.07, 0.07], [1.8, 0.13, 0.13]], "at": [-6.36, 0, 0], "round": 8, "steps": 1, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rod", "tube": [[-3.6, 0.03, 0, 0.026], [-3.6, 1.8, 0, 0.026]], "round": 6, "steps": 1, "thin": true, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "ring", "ball": [0.075, 0.075, 0.075], "at": [-3.6, -0.008, 0], "round": 8, "steps": 5, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rose", "loft": [[1.77, 0.07, 0.07], [1.8, 0.13, 0.13]], "at": [-3.6, 0, 0], "round": 8, "steps": 1, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rod", "tube": [[-0.9, 0.03, 0, 0.026], [-0.9, 1.8, 0, 0.026]], "round": 6, "steps": 1, "thin": true, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "ring", "ball": [0.075, 0.075, 0.075], "at": [-0.9, -0.008, 0], "round": 8, "steps": 5, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rose", "loft": [[1.77, 0.07, 0.07], [1.8, 0.13, 0.13]], "at": [-0.9, 0, 0], "round": 8, "steps": 1, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rod", "tube": [[1.8, 0.03, 0, 0.026], [1.8, 1.8, 0, 0.026]], "round": 6, "steps": 1, "thin": true, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "ring", "ball": [0.075, 0.075, 0.075], "at": [1.8, -0.008, 0], "round": 8, "steps": 5, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rose", "loft": [[1.77, 0.07, 0.07], [1.8, 0.13, 0.13]], "at": [1.8, 0, 0], "round": 8, "steps": 1, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rod", "tube": [[3.9, 0.03, 0, 0.026], [3.9, 1.8, 0, 0.026]], "round": 6, "steps": 1, "thin": true, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "ring", "ball": [0.075, 0.075, 0.075], "at": [3.9, -0.008, 0], "round": 8, "steps": 5, "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "rose", "loft": [[1.77, 0.07, 0.07], [1.8, 0.13, 0.13]], "at": [3.9, 0, 0], "round": 8, "steps": 1, "color": "#b98a45", "shine": 0.8, "mirror": 0.3}
+  ]
+}

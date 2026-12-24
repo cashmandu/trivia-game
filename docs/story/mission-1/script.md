@@ -8,7 +8,7 @@ This is the first mission from beginning to end, in reading order, in its newest
 | --- | --- |
 | Briefing to the handbag | Written and built |
 | Lot 13 to the banana, and out of the museum to the end | Being built. The words are final unless Cashus changes something |
-| The coatroom | Built last, with the room Garret is rebuilding. Garret's question and its four outcomes stay |
+| The coatroom | Built last, with the room Garret has rebuilt. It is in the gala now. Garret's question and its four outcomes stay |
 
 **How to read it**
 

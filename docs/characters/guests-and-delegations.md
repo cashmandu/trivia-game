@@ -23,6 +23,8 @@ Each stands for its country and wears a sash in its colours. The captain has to 
 | Finland | white and blue | `#9fc3f5` |
 | Denmark | red and white | `#ff8f8f` |
 
-Solemn, in dark evening clothes, three to a country, everyone a different age and face. When something happens they raise their hands, all at the same moment and no higher than their chest.
+Solemn, in dark evening clothes, three to a country, everyone a different age and face.
 
-**Pictures:** `11`, `E1` to `E3` and `M1`. In [`workshop/pictures`](../../workshop/pictures/README.md). The coatroom is Garret's.
+They are twelve single people, `delegate-swede-1` to `-3` and so on. Each stands, turns and leaves alone, keeps their own hair, clothes and sash from every side, and lets their hands hang. There are pictures only for the sides a scene shows, so look at them if you turn somebody another way.
+
+**Pictures:** `11`, `E1` to `E3` and `M1`. In [`workshop/pictures`](../../workshop/pictures/README.md). The coatroom is Garret's. Nobody's own profile was ever painted: from the side, the single delegates borrow a face from the dealer or a guest, in their own skin and hair colour.
