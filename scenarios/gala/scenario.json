@@ -1256,7 +1256,7 @@
         { "pause": 0.3 },
         { "move": "pose", "thing": "captain", "pose": "stand" },
         { "together": [
-          { "move": "slide", "thing": "denmark", "to": [-38.8, 5.6], "seconds": 1.4 },
+          { "move": "slide", "thing": "denmark", "to": [-38.8, 5.6], "hurry": true, "seconds": 1.4 },
           { "inOrder": [{ "pause": 0.3 }, { "move": "slide", "thing": "captain", "to": [-37.6, 5.3] }] },
           { "move": "look", "at": [-38, 1.2, 3.6], "seconds": 1 },
           { "inOrder": [{ "pause": 0.9 }, { "move": "appear", "thing": "buyer" }, { "move": "slide", "thing": "buyer", "to": [-38.5, 1.2] }] }
@@ -1326,7 +1326,7 @@
         { "move": "appear", "thing": "buyer" },
         { "together": [
           { "move": "look", "at": [-36.8, 1.2, 1.8], "seconds": 0.6 },
-          { "move": "slide", "thing": "norway", "to": [-38.2, 2.9], "seconds": 0.9 }
+          { "move": "slide", "thing": "norway", "to": [-38.2, 2.9], "hurry": true, "seconds": 0.9 }
         ] },
         { "pause": 0.3 },
         { "together": [

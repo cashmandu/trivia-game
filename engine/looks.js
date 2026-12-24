@@ -58,8 +58,16 @@ function gesturing({ gesture, gestures }, view, time) {
   return null;
 }
 
-/** A look is a path, or { art, frames, framesPerSecond } for an animation. */
+/** A look is a path, or { art, frames, framesPerSecond or steps, talk } for an animation. */
 export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look);
+
+/** Every picture of someone besides their everyday one, each as { art, frames, ... }. */
+export function otherPictures({ looks = {}, views = {}, gestures = [], blink }) {
+  const doing = Object.values(looks ?? {}).map(lookOf);
+  const mouths = doing.flatMap((look) => (look?.talk ? [lookOf(look.talk)] : []));
+  const held = gestures.flatMap(({ steps = [] }) => steps.map(([path]) => ({ art: path })));
+  return [...doing, ...mouths, ...Object.values(views ?? {}).map(lookOf), ...held, ...(blink ? [lookOf(blink)] : [])];
+}
 
 /**
  * The loaded art to draw a thing with now, or undefined if it has none.
@@ -82,9 +90,12 @@ export function artFor(thing, art, eye, time) {
   wanted.push(pose);
   if (talking && view.name === 'front') wanted.push('talk'); // nobody sees a mouth from behind
   for (const name of wanted) {
-    const picture = looks[name] && art.get(lookOf(looks[name]).art);
+    const look = looks[name] && lookOf(looks[name]);
+    const speaking = talking && name === pose && look?.talk && art.get(lookOf(look.talk).art);
+    const picture = speaking || (look && art.get(look.art));
     if (picture) return { picture, mirrored: name === 'cross' && walk.across < 0 };
   }
   const usual = view.name === 'front' ? thing.art : views[view.name];
-  return { picture: art.get(gesturing(thing, view.name, time)) ?? art.get(usual), mirrored: view.mirrored };
+  const shut = thing.blinking && view.name === 'front' && art.get(lookOf(thing.blink).art);
+  return { picture: art.get(gesturing(thing, view.name, time)) ?? (shut || art.get(usual)), mirrored: view.mirrored };
 }

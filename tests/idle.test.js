@@ -98,3 +98,20 @@ test('gestures are rare, play from the right side, and then stop', () => {
   assert.equal(shown.get('sip.png'), 0);
   assert.equal(shown.get('wave.png'), 180);
 });
+
+test('people blink in their own time, briefly, and only the side with a face shows it', () => {
+  const art = new Map(['front', 'shut', 'talk', 'back'].map((name) => [name, name]));
+  const stage = stageWith(Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`guest ${i + 1}`, guest(i - 4, { art: 'front', blink: 'shut', looks: { talk: 'talk' } })])));
+  let shut = 0;
+  let together = 0;
+  run(stage, 60, () => {
+    const blinking = [...stage.things.values()].filter((thing) => artFor(thing, art, stage.camera.eye, stage.time).picture === 'shut');
+    shut += blinking.length;
+    if (blinking.length === 8) together++;
+  });
+  assert.ok(shut > 8 * 12 && shut < 8 * 45, `${shut} pictures of shut eyes in a minute`);
+  assert.equal(together, 0);
+  const one = { ...stage.thing('guest 1'), blinking: true };
+  assert.equal(artFor({ ...one, talking: true }, art).picture, 'talk');
+  assert.equal(artFor({ ...one, views: { back: 'back' }, yaw: 180 }, art, stage.camera.eye, 0).picture, 'back');
+});

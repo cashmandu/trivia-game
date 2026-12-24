@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
-import { artPaths } from '../engine/assets.js';
+import { artPaths, imageArt } from '../engine/assets.js';
 import { artFor, sideShown } from '../engine/looks.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
@@ -92,4 +92,40 @@ test('someone in sight never flips from one side to one that is not next to it',
   person.shown = null;
   const seen = [0, 45, 90, 135].map((degrees) => from([-5 * Math.sin((degrees * Math.PI) / 180), 1, -5 * Math.cos((degrees * Math.PI) / 180)], true));
   assert.deepEqual(seen, ['front', 'quarter', 'side', 'quarterBack']);
+});
+
+test('someone who talks in a pose moves their mouth, if there are pictures of it', () => {
+  const inPose = { raise: { art: 'raise.png', talk: { art: 'talk.png', frames: 2 } } };
+  assert.equal(shown({ pose: 'raise' }, inPose), 'raise');
+  assert.equal(shown({ pose: 'raise', talking: true }, inPose), 'talk');
+  assert.equal(shown({ pose: 'raise', talking: true }, { raise: { art: 'raise.png', talk: 'not-loaded.png' } }), 'raise');
+  assert.equal(shown({ ...going(0, -1), talking: true }, { walk: { art: 'walk.png' }, ...inPose }), 'walk');
+});
+
+test('steps keep time with how fast someone walks', () => {
+  const strip = new Surface(8, 1);
+  for (let i = 0; i < 4; i++) strip.rect(i * 2, 0, 2, 1, `#0000${i}0`);
+  const picture = imageArt(strip, { frames: 4, steps: 2 });
+  const showing = (thing) => [0, 1, 2, 3].find((i) => picture.frame(9, thing).get(0, 0) === color(`#0000${i}0`));
+  assert.deepEqual([0, 0.5, 1, 1.5, 2].map((steps) => showing({ steps })), [0, 1, 2, 3, 0]);
+  const taken = (speed) => {
+    const stage = new Stage({ room: { spots: {}, things: { man: { size: [1, 2], at: [0, 0, 4] } } } });
+    stage.enter('room');
+    for (let i = 0; i < 24; i++) {
+      stage.thing('man').at[0] += speed / 12;
+      stage.update(1 / 12);
+    }
+    return stage.thing('man').steps;
+  };
+  assert.equal(taken(0), 0);
+  assert.ok(taken(4.8) > taken(2.4) && taken(4.8) < 2 * taken(2.4), 'faster means longer steps as well as more of them');
+  assert.ok(taken(400) < 9, 'being put somewhere else is not walking');
+});
+
+test('the pictures of mouths and shut eyes are loaded, and the checker looks at them', async () => {
+  const man = { art: 'a.png', blink: 'b.png', looks: { palm: { art: 'c.png', talk: { art: 'd.png', frames: 2 } } } };
+  assert.deepEqual(artPaths({ people: {} }, { room: { things: { man } } }).map(({ path }) => path), ['a.png', 'c.png', 'd.png', 'b.png']);
+  const files = readScenario('_template');
+  files.rooms.gatehouse.things.knight.looks = { walk: { art: 'art/a.png', talk: 'art/b.png' }, cross: { art: 'art/a.png', steps: 2 } };
+  assert.match((await checkScenario('_template', files)).errors.join(), /"talk" in the look "walk".*needs "steps" above 0/s);
 });
