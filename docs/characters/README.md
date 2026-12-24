@@ -11,7 +11,7 @@ One page for each person: how they talk, what they look like, which hand holds w
 | [The baron and the baroness](baron-and-baroness.md) | The rich couple in the four-door room | `#ff9d8c` |
 | [Dividend](dividend.md) | The baroness’s dog |  |
 | [The dealer](dealer.md) | Behind the Dalí door | `#eae1c6` |
-| [The gallery guard](gallery-guard.md) | In front of the dealer’s white room | `#b9bcc6` |
+| [The gallery guard](gallery-guard.md) | In front of the dealer’s white room. He never speaks |  |
 | [The auctioneer](auctioneer.md) | On the stage | `#e84122` |
 | [The buyer](buyer.md) | Wants Lot 13 more than Carter does | `#fff1cc` |
 | [The museum guard](museum-guard.md) | In the back hallway, with the banana | `#9ccf8a` |

@@ -565,18 +565,26 @@ New pictures again, not copies. Their frames are 3D models of the same shape. A 
 
 ### The guard at the entrance
 
-All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is put together from the banana's `guard`, `captain-cross`, `captain-leave` and the arm of `concierge-reach`, in crimson with a black visor, tie and shoes, so nobody takes him for the captain, with dark hair and one raised eyebrow.
+All pictures of him are 94 x 156 pixels, a strip is that many times wider. His face and uniform come from a picture Granite supplied, brought down to the size of everyone else, in crimson with a black peak, tie and shoes, so nobody takes him for the captain. His walk, his sides and the arm he moves come from the pictures of the banana's `guard`, the captain and the concierge. He never speaks, so he has no pictures of talking.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
-| `gallery-guard` | standing, not convinced | `art` |
+| `gallery-guard` | standing | `art` |
 | `gallery-guard-blink` | the same, eyes shut | `blink` |
-| `gallery-guard-talk` | talking, a strip of 3 | look `talk` |
 | `gallery-guard-walk` | toward us, a strip of 8 | look `walk` |
-| `gallery-guard-cross` | to the right, a strip of 8 | look `cross` |
+| `gallery-guard-cross` | to the right, a strip of 6 | look `cross` |
+| `gallery-guard-cross-left` | to the left, where his badge shows, a strip of 6 | `left` of the look `cross` |
 | `gallery-guard-leave` | from behind, a strip of 8 | look `leave` |
-| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 3 | look `palm` |
-| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 3 | look `reach` |
+| `gallery-guard-quarter` | half-turned to us | view `quarter` |
+| `gallery-guard-quarter-left` | the same to the left, with his badge where it was | `left` of the view `quarter` |
+| `gallery-guard-side` | from the side | view `side` |
+| `gallery-guard-quarter-back` | half-turned away | view `quarterBack` |
+| `gallery-guard-palm` | a hand up to stop someone | look `palm` |
+| `gallery-guard-raise` | inquisitive, one eyebrow up | look `raise` |
+| `gallery-guard-soft` | won over, with a small smile | look `surrender` |
+| `gallery-guard-reach` | the same, showing someone in | look `reach` |
+| `gallery-guard-to-raise` | the eyebrow goes up and he looks someone over, down and up again, a strip of 14 | `changes` |
+| `gallery-guard-raise-to-soft` | his face softens, a strip of 4 | `changes` |
 
 ## Rooms for questions 4 and 5
 
