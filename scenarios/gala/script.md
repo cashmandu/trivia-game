@@ -12,7 +12,7 @@ The winning answers are B, D, then C, B, D, B, A, C. The questions at the door, 
 
 ## Outside the museum
 
-*Night. Carter drives up to the south curb and gets out of the black SUV. She looks up at the museum, then walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb. She climbs out, shuts the door and walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
 
 **Concierge:** Qanoq ateqarpit?
 
@@ -105,15 +105,16 @@ No timer. The room freezes.
   - She presses the button and steps back. The head wobbles. Carter: "Aw, he’s falling for me."
   - A spring under the head launches it straight at Carter. It shatters on her and knocks her flat.
 - **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
-  - Carter, to a giant brass sunflower: "Oh my God, you got me flowers?"
-  - It starts to spin. Carter: "Loves me. Loves me not. Loves…"
-  - The sunflower breaks loose, still spinning, and hurtles straight at Carter.
+  - The walls glow with sunflowers. A brass STAND HERE sign points to a circle of light in front of a giant mechanical sunflower, so Carter stands there: "Oh my God, you got me flowers?"
+  - It spins and folds out its petals one by one. Carter: "Loves me. Loves me not. Loves…"
+  - The petals are a saw blade. It drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
 - **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
 - **D. Claude Monet**. Director: "Monet. Last door."
-  - Carter: "Aw, the lilies are real. Unlike my lashes."
-  - The footbridge collapses under her and she sinks.
-  - Carter, under water: "Not my blowout!"
-  - A lily pad drifts down and covers the camera.
+  - Carter walks onto a wooden bridge over a dark pond, under the wisteria. Carter: "Whoaaa, those are real fish!"
+  - She looks closer. Carter: "Are those piranhas?"
+  - The bridge drops a little, holds, then breaks apart under her, and the piranhas swarm.
+  - Carter, coming up for a moment as the water turns red: "Not my blowout!"
+  - They pull her back under.
 
 **Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
 
@@ -305,7 +306,7 @@ No timer. The room freezes.
 Timer: 8 seconds. While waiting: The valet sways, out of breath, and keeps his palm raised. The Spanish warning stays visible in the question.
 
 - **A. Get in the car**. Director: "Get in."
-  - Carter gets in. The Curator appears in the rear-view mirror.
+  - Carter gets in and shuts the door. The Curator appears in the rear-view mirror.
   - Curator: "I thought you’d never ask."
   - Carter: "Buckle up, handsome."
   - A glove covers the camera.
