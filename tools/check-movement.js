@@ -7,7 +7,7 @@ import { FASTEST_TURN, SHARPEST_CHANGE } from '../moves/pace.js';
 
 const KNOCKED = ['tumble', 'keel']; // these may be as sudden as they like
 const TURNS_VIEW = ['walk', 'look', ...KNOCKED];
-const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'launch', 'throw', 'tilt'];
+const TRAVELS = ['slide', 'charge', 'circle', 'fall', 'launch', 'ricochet', 'throw', 'tilt'];
 const LEEWAY = 0.1; // seconds quicker than usual that nobody notices
 
 /** Things only a person or an animal has; crates and curtains may glide at any speed. */
