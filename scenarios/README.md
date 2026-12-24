@@ -216,7 +216,7 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
-For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. A strip may be wider than `art`, to make room for a long step, but must be as tall. A strip can have a `stride` of its own, such as for a run.
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. Any picture of someone may be wider or narrower than `art`, such as for a long step or an arm held out, but must be as tall. Its middle stays where it is. A strip can have a `stride` of its own, such as for a run.
 
 `stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
 

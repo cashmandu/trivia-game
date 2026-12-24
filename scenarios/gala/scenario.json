@@ -298,6 +298,8 @@
         { "move": "pose", "thing": "admirer", "pose": "raise" },
         { "pause": 0.5 },
         { "speaker": "admirer", "line": "Interesting." },
+        { "move": "pose", "thing": "admirer", "pose": "point", "note": "he straightens his cuff" },
+        { "pause": 1 },
         { "move": "pose", "thing": "admirer", "pose": "stand" },
         { "speaker": "admirer", "line": "Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!" },
         { "move": "look", "at": [-0.5, 1.2, 5.5] },
@@ -402,13 +404,17 @@
     },
     "the couple": {
       "beats": [
+        { "move": "pose", "thing": "baroness", "pose": "point", "note": "a hand to her hair" },
         { "speaker": "baron", "line": "Thirty for the Pollock. We’ve hung it all four ways. It’s no help." },
+        { "move": "pose", "thing": "baroness", "pose": "stand" },
         { "pause": 0.3 },
         { "speaker": "baroness", "line": "And half a million for the frames." },
         { "pause": 0.3 },
         { "speaker": "baroness", "line": "You, dear. Add that up." },
         { "move": "look", "at": [-13.1, 1.2, 16.6] },
-        { "speaker": "carter", "line": "(whispers) Director. It’s math." }
+        { "move": "pose", "thing": "baron", "pose": "reach", "note": "he looks at his watch" },
+        { "speaker": "carter", "line": "(whispers) Director. It’s math." },
+        { "move": "pose", "thing": "baron", "pose": "stand" }
       ],
       "question": {
         "prompt": "How much did they spend in total?",
@@ -954,6 +960,7 @@
     },
     "hired": {
       "beats": [
+        { "move": "pose", "thing": "dealer", "pose": "surrender", "note": "he tugs at his glove" },
         { "speaker": "carter", "line": "Poplar, obviously. And yours is, like, way too close to the lamp." },
         { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "together": [

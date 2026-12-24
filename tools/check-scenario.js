@@ -375,16 +375,15 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
       errors.push(`the model file ${path} is not valid JSON: ${error.message}`);
     }
   }
-  // A picture of another size would be squashed to fit the thing. Only a longer
-  // step, or turning round, may need more room at the sides.
+  // A picture of another height would be squashed to fit the thing. Its width may
+  // differ, for a long step or an arm held out: the middle stays where it is.
   for (const thing of Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}))) {
     const usual = imageSize(onDisk, thing);
     for (const look of otherPictures({ ...thing, limb: undefined })) { // a bare arm is longer than the hand on it
       const size = imageSize(onDisk, look);
-      const moving = look.steps || thing.changes?.some(({ art }) => art === look.art);
-      const wider = usual && size && moving && size[1] === usual[1] && size[0] > usual[0];
-      if (usual && size && String(size) !== String(usual) && !wider) {
-        errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; they must match`);
+      const fits = usual && size && (isFlat(thing) ? size[1] === usual[1] : String(size) === String(usual));
+      if (usual && size && !fits) {
+        errors.push(`${look.art} is ${size.join(' x ')} pixels a frame but ${thing.art} is ${usual.join(' x ')}; ${isFlat(thing) ? 'they must be as tall' : 'they must match'}`);
       }
     }
   }
@@ -425,6 +424,9 @@ async function checkFiles(name, scenario, rooms, errors, todo) {
 }
 
 /** Width and height of one frame of a PNG, or null if this is not one. */
+/** People and pictures: they are drawn as wide as their picture asks for. */
+const isFlat = ({ shape = 'card' }) => shape === 'card';
+
 function imageSize(onDisk, { art, frames = 1 }) {
   if (!art?.endsWith('.png') || !existsSync(onDisk(art))) return null;
   const file = readFileSync(onDisk(art));
