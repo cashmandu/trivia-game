@@ -790,6 +790,10 @@
 <text x="1562" y="854.36" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">0</text>
 </g>
 <g>
+<circle cx="426.8" cy="631.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
+<text x="426.8" y="639.4" font-size="22" fill="#fff" text-anchor="middle" font-weight="600">3½</text>
+</g>
+<g>
 <circle cx="814" cy="605" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
 <text x="814" y="613.36" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">4</text>
 </g>
