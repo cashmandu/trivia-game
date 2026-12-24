@@ -185,3 +185,23 @@ test('someone who faces us turns through every side to go, and never shows a pic
   man.pose = 'raise';
   assert.deepEqual(shownWhile(6, 0, 0), ['quarter', 'raise']);
 });
+
+test('someone who faces their own way turns through every side too when they set off and when they arrive', () => {
+  const names = ['front', 'quarter', 'side', 'walk', 'cross', 'leave'];
+  const art = new Map(names.map((name) => [name, { name, piece() {} }]));
+  const man = { size: [0.6, 1.8], at: [0, 5], facing: 'south', art: 'front', looks: { walk: 'walk', cross: 'cross', leave: 'leave' }, views: { quarter: 'quarter', side: 'side' } };
+  const stage = new Stage({ room: { spots: { here: { at: [0, 0], look: [0, 1, 5] } }, things: { man } } });
+  stage.enter('room');
+  stage.standAt('here');
+  const it = stage.thing('man');
+  const shownWhile = (frames, north) =>
+    Array.from({ length: frames }, () => {
+      it.at = [it.at[0], 0, it.at[2] + north];
+      stage.update(1 / 12);
+      return artFor(it, art, stage.camera.eye, stage.time).picture.name;
+    }).filter((one, i, all) => one !== all[i - 1]);
+  assert.deepEqual(shownWhile(3, 0), ['front']);
+  assert.deepEqual(shownWhile(8, 0.1), ['front', 'quarter', 'side', 'leave']);
+  assert.deepEqual(shownWhile(8, 0), ['side', 'quarter', 'front']);
+  assert.equal(it.strides, false);
+});

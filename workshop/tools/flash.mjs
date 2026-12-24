@@ -26,11 +26,11 @@ for (const { things = {} } of Object.values(rooms)) {
     }
     for (const [view, degrees] of Object.entries(looks.VIEWS)) {
       const sides = looks.lookOf(thing.views?.[view] ?? {});
-      for (const look of [sides, ...looks.otherPictures(sides)]) if (look?.art) angles.set(look.art, degrees);
+      for (const look of [sides, ...looks.otherPictures(sides)]) for (const path of [look?.art, look?.left]) if (path) angles.set(path, degrees);
     }
     for (const [look, degrees] of [['cross', 90], ['run', 90], ['leave', 180]]) {
       const own = thing.looks?.[look];
-      if (own) angles.set(looks.lookOf(own).art, degrees);
+      if (own) for (const path of [looks.lookOf(own).art, looks.lookOf(own).left]) if (path) angles.set(path, degrees);
     }
   }
 }

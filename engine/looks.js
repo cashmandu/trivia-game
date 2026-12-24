@@ -81,13 +81,13 @@ export const strideOf = (thing) => lookOf(thing.looks[goingAs(thing)])?.stride ?
 
 const FRONT = { name: 'front', mirrored: false, round: 0 };
 
-/** The side that shows of someone who faces the camera, but turns to where they go. */
+/** The side that shows of someone who turns to where they go, and stands facing the camera or their own way. */
 function wantedSide(thing, eye, time) {
   const going = goingAs(thing);
   if (going === 'leave') return { name: 'back', mirrored: false, round: (thing.shown?.round || thing.walk.across) < 0 ? -180 : 180 };
   if (SIDEWAYS.includes(going)) return { name: 'side', mirrored: thing.walk.across < 0, round: thing.walk.across < 0 ? -90 : 90 };
-  const busy = going || thing.talking || thing.hushing || thing.pose !== 'stand' || isStartled(thing, time);
-  if (busy) return FRONT;
+  const busy = thing.facesCamera && (thing.talking || thing.hushing || thing.pose !== 'stand' || isStartled(thing, time));
+  if (going || busy) return FRONT;
   const view = viewOf(thing, eye);
   return { ...view, round: VIEWS[view.name] ? VIEWS[view.name] * (view.mirrored ? -1 : 1) : 0 };
 }
@@ -102,8 +102,11 @@ function nextSide({ views, shown }, wanted) {
   return onTheWay.sort((a, b) => (a.round - b.round) * way)[0] ?? wanted;
 }
 
+/** Is someone walking, or turning to set off or after they stopped? */
+export const isUnderWay = (thing) => Boolean(goingAs(thing)) || thing.strides || thing.settingOff != null;
+
 /**
- * Someone who faces the camera sets off to one side or away, or stops again.
+ * Someone sets off to one side or away, or stops again.
  * They turn through every side there is a picture of, one each frame. If they
  * only look round where they stand, answers the side, for turnRound to turn to.
  */
@@ -164,10 +167,11 @@ export function otherPictures({ looks = {}, views = {}, gestures = [], blink, li
 /** The side of someone that shows, with what they can do on that side. Without looks of its own, someone turns to the front to do something. */
 const sideOf = ({ art, blink, views }, name) => (name === 'front' ? { art, blink } : (lookOf(views[name]) ?? { art }));
 
-/** Does someone who faces the camera still show another side than the one a look is drawn from? */
-function isTurnedFrom({ facesCamera, shown }, look) {
+/** Does someone who turns to where they go still show another side than the one a look is drawn from? */
+function isTurnedFrom(thing, look) {
+  const { facesCamera, shown } = thing;
   const side = look === 'leave' ? 'back' : SIDEWAYS.includes(look) ? 'side' : 'front';
-  return Boolean(facesCamera && shown) && shown.name !== side;
+  return Boolean((facesCamera || isUnderWay(thing)) && shown) && shown.name !== side;
 }
 
 /** What someone is doing that has a picture of its own: the name of the look and the look itself, or undefined. */
