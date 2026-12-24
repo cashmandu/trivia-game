@@ -499,6 +499,37 @@ New pictures in the spirit of the exhibition photo Granite sent, not copies of r
 | `dali-blue-horse` | 1.00 x 0.60 | a white horse in waves, for `frame-dark-wide` | `front` of a box |
 | `dali-watercolour-1` to `9` | 0.36 x 0.50 | nine small sheets, for `frame-oak-small` | `front` of a box |
 
+## The dealer's white room
+
+New pictures again, not copies. Their frames are 3D models of the same shape. A picture that is not a rectangle is see-through outside its shape and goes on the `front` and `back` of a paper-thin box, so that no plain back shows round it.
+
+| Picture | Size in metres | Shape and frame | Shows | After |
+| --- | --- | --- | --- | --- |
+| `dali-eye-of-spheres` | 1.00 x 1.00 | round, `frame-round` | an eye made of balls over the sea | Galatea of the Spheres |
+| `dali-rising-rose` | 0.62 x 0.84 | oval, `frame-oval` | a rose rising like the sun | Meditative Rose |
+| `dali-sleeping-moon` | 0.92 x 0.80 | six-sided, `frame-hexagon` | the moon asleep on crutches | Sleep |
+| `dali-elephant-lake` | 2.00 x 0.62 | very long, `frame-panorama` | boats that look like elephants in the water | Swans Reflecting Elephants |
+| `dali-lady-of-flowers` | 0.80 x 1.25 | round top, `frame-arch` | a lady with flowers for a head and drawers in her chest | The Burning Giraffe |
+| `dali-butterfly-mill` | 0.90 x 0.90 | on its corner, `frame-diamond` | a windmill with butterflies for sails | Ship with Butterfly Sails |
+| `dali-nothing-touches` | 0.42 x 1.35 | very narrow, `frame-tower` | a swan and stones that all float | Leda Atomica |
+| `dali-ant` | 0.16 x 0.13 | tiny, `frame-far-too-big` | an ant | the ants in many of his paintings |
+
+### The guard at the entrance
+
+All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is put together from the banana's `guard`, `captain-cross`, `captain-leave` and the arm of `concierge-reach`, in charcoal, with dark hair and one raised eyebrow.
+
+| Picture | Shows | Goes in |
+| --- | --- | --- |
+| `gallery-guard` | standing, not convinced | `art` |
+| `gallery-guard-blink` | the same, eyes shut | `blink` |
+| `gallery-guard-talk` | talking, a strip of 24 | look `talk` |
+| `gallery-guard-walk` | toward us, a strip of 16 | look `walk` |
+| `gallery-guard-cross` | to the right, a strip of 16 | look `cross` |
+| `gallery-guard-leave` | from behind, a strip of 16 | look `leave` |
+| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 24 | look `palm` |
+| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 24 | look `reach` |
+| `gallery-guard-to-palm` and `-to-reach` | his arm on its way there, strips of 4 and 2 | `changes` |
+
 ## Rooms for questions 4 and 5
 
 | Picture | Size in metres | Shows | Goes in |

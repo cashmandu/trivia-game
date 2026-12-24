@@ -56,7 +56,7 @@ Curb → museum hall with four doors → conservation salon → auction → cloa
 | Canvas | Two rollers wind Carter up in primed canvas |
 | **Wood** (correct) | The dealer opens the red curtain |
 | Linen paper | A paper press catches Carter's gloves and slams shut |
-| Copper | A copper bell drops over Carter and the clapper swings into the lens |
+| Copper | The guard comes up from behind and puts Carter to sleep with chloroform |
 
 ### 3. The auction
 
