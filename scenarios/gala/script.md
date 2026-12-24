@@ -1,10 +1,10 @@
 # The Last Lot
 
-The gala story in reading order, taken from the handoff and draft scenario. `scenario.json` is the playable version. All of it is built.
+The gala story in reading order, as the game plays it now. `scenario.json` is the playable version. The script as first written is kept unchanged in [`original-script.md`](original-script.md).
 
-Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. Clues are only ever on the Director's desk, never in Carter's hands.
+Agent Carter is in Barcelona. The Director must identify the buyer, stop the shipment and bring Carter home. After a wrong answer that kills her, the Director chooses to restart from the last line before that question or from the beginning.
 
-The winning answers are B, D, then C, B, D, A, C. The first two questions, at the door and in the museum hall, were added later and are numbers 0 and ½, so that the others keep their numbers.
+The winning answers are B, D, then C, B, D, B, A, C. The questions at the door, in the museum hall and in the back hallway were added later and are numbers 0, ½ and 3½, so that the others keep their numbers.
 
 ## Briefing
 
@@ -12,7 +12,7 @@ The winning answers are B, D, then C, B, D, A, C. The first two questions, at th
 
 ## Outside the museum
 
-*Carter pulls up at the south curb and gets out of the black SUV. She walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb. She climbs out, shuts the door and walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
 
 **Concierge:** Qanoq ateqarpit?
 
@@ -51,7 +51,7 @@ After every wrong answer the concierge takes what Carter says for her name, look
 
 ## Question ½: the admirer
 
-*A guest with white hair and a plum dinner jacket walks up to Carter and makes a slight bow.*
+*A guest with white hair and a plum dinner jacket walks up to Carter and bows slightly.*
 
 **Guest:** Madam, you look absolutely ravishing tonight.
 
@@ -87,7 +87,7 @@ After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lo
 
 **Informant:** Director, listen. Four rooms, four painters. Which room is hers? The invitation tells you. I’ve got to go.
 
-*The line goes dead. Carter stops by the bronze loop and looks left toward the four named doors. Enable the sealed invitation on the Director’s desk.*
+*The line goes dead. Carter is standing by the bronze loop, facing the four named doors. A sealed invitation arrives on the Director’s desk. Inside is a picture of a melting clock over a branch, and the words “She waits behind the artist’s door. One of four. Come alone.”*
 
 *Wait: invitation read and closed.*
 
@@ -100,24 +100,27 @@ After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lo
 No timer. The room freezes.
 
 - **A. Pablo Picasso**. Director: "Picasso. First door."
-  - Carter: "Oh my God, both his eyes are on me."
-  - The head wobbles. Carter: "Aw, he’s falling for me."
-  - A marble cubist head topples off its pedestal and crushes Carter.
+  - A marble cubist head stands on a pedestal. Carter: "Oh my God, both his eyes are on me."
+  - She looks round at the painting, the vase and a red button. Carter: "I think it’s interactive."
+  - She presses the button and steps back. The head wobbles. Carter: "Aw, he’s falling for me."
+  - A spring under the head launches it straight at Carter. It shatters on her and knocks her flat.
 - **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
-  - Carter: "Oh my God, you got me flowers?"
-  - It spins faster. Carter: "Loves me. Loves me not. Loves…"
-  - A spinning brass sunflower breaks loose and hurtles straight at Carter.
+  - The walls glow with sunflowers. A brass STAND HERE sign points to a circle of light in front of a giant mechanical sunflower, so Carter stands there: "Oh my God, you got me flowers?"
+  - It spins and folds out its petals one by one. Carter: "Loves me. Loves me not. Loves…"
+  - The petals are a saw blade. It drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
 - **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
 - **D. Claude Monet**. Director: "Monet. Last door."
-  - Carter: "Aw, the lilies are real. Unlike my lashes."
-  - The footbridge collapses and a lily pad covers the submerged camera.
-  - Carter, under water: "Not my blowout!"
+  - Carter walks onto a wooden bridge over a dark pond, under the wisteria. Carter: "Whoaaa, those are real fish!"
+  - She looks closer. Carter: "Are those piranhas?"
+  - The bridge drops a little, holds, then breaks apart under her, and the piranhas swarm.
+  - Carter, coming up for a moment as the water turns red: "Not my blowout!"
+  - They pull her back under.
 
 **Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
 
 ## Question 2: the salon
 
-*Walk to the third door and enter the conservation salon. The dealer stands beside a study of the Mona Lisa. Keep the backing hidden.*
+*Carter walks to the third door and enters the conservation salon, a wood-panelled room with a fireplace and a painted ceiling. The dealer stands beside a study of the Mona Lisa on a pedestal, with a lamp close to it. The back of the painting stays hidden.*
 
 **Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
 
@@ -131,18 +134,19 @@ No timer. The room freezes.
 
 - **A. Canvas**. Director: "Canvas."
   - Dealer: "Allow me to demonstrate."
-  - Two rollers wind a sheet of primed canvas around Carter until the view goes dark.
+  - The wall panels open and two rollers come out. They circle Carter, winding her in primed canvas until the view goes dark.
   - Carter, being wrapped: "Okay, this is, like, super slimming."
   - Carter, hung over the fireplace: "Do I at least look expensive?"
 - **B. Wood** (correct). Director: "Wood. Poplar."
 - **C. Linen paper**. Director: "Linen paper."
   - Dealer: "Mind your sleeves."
+  - The Mona Lisa sinks into its pedestal, which turns into a paper press.
   - Carter, reaching in: "Ooh, what’s this do?"
-  - The paper press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
+  - The press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
   - Carter: "I just got my nails done!"
 - **D. Copper**. Director: "Copper."
   - Dealer: "That rings a bell."
-  - Carter, looking up: "Ooh, giant hat."
+  - The ceiling painting slides aside. Carter, looking up: "Ooh, giant hat."
   - A copper bell drops over Carter and its clapper swings into the lens.
   - Carter, in the dark: "Can somebody get that?"
 
@@ -152,15 +156,17 @@ No timer. The room freezes.
 
 **Carter:** Poplar, obviously. And yours is, like, way too close to the lamp.
 
-*The dealer moves the lamp, lowers the loupe and parts the red curtain.*
+*The dealer lowers the loupe, leaves the lamp where it is and parts the red curtain.*
 
 **Dealer:** You’re hired.
 
 **Carter:** Oh my God, do I get dental?
 
-*Enter the auction. Show the Director a catalogue entry with XLIV circled and the note LET HIM LOSE. In front of Carter, the buyer wears a white jacket and red carnation and holds a brass case.*
+*She goes through the curtain into the auction hall. A chandelier hangs over the aisle and the stage curtain is closed. In front of her, the buyer wears a white jacket and red carnation and holds a brass case.*
 
-**Carter** (to the bidders): Hi. Hi. Loving the tux. Hi.
+**Carter** (to the bidders, on the way to her place): Hi. Hi. Loving the tux. Hi.
+
+*A catalogue arrives on the Director’s desk, with lot XLIV circled in red and the note LET HIM LOSE.*
 
 **Auctioneer:** Write the lot number on your paddle. Bids close at the bell.
 
@@ -168,7 +174,7 @@ No timer. The room freezes.
 
 ### Which lot is XLIV?
 
-Timer: 10 seconds. While waiting: The auctioneer taps the lectern and raises an eyebrow. Keep XLIV visible.
+Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at Carter, again and again. XLIV stays visible.
 
 - **A. Lot 46**. Director: "Forty-six."
   - The stage curtain opens on a grand piano hoisted high above the boards. The auctioneer summons Carter up.
@@ -180,33 +186,71 @@ Timer: 10 seconds. While waiting: The auctioneer taps the lectern and raises an 
   - The hoist snaps and the piano lands on Carter, showering the lens with ivory keys.
 - **B. Lot 54**. Director: "Fifty-four."
   - Auctioneer: "Think quick."
-  - He throws a block of C4 across the hall. Carter catches it, and it is ticking.
+  - He throws a block of C4 across the hall. Carter catches it.
   - Carter: "Quick? I can, like, barely think slow."
   - Carter: "Oh Fuuuuuuu"
-  - It explodes. The chandelier above her swings, but does not fall.
-  - Carter, on her back: "Is my eyeliner okay?"
+  - It explodes and knocks her onto her back. The chandelier above her swings, but does not fall.
+  - Carter, looking up at it: "Is my eyeliner okay?"
 - **C. Lot 64**. Director: "Sixty-four."
   - Auctioneer: "He’s usually asleep."
-  - An auction crate springs open and a crocodile lunges between the seats.
+  - An auction crate rattles and springs open. A crocodile leaps out and charges up the aisle.
   - Carter, as it comes: "Oh my God, cute bag!"
   - Carter, in the dark: "Okay, not a bag."
 - **D. Lot 44** (correct). Director: "Forty-four. Raise it."
 - **Time runs out**
   - Auctioneer: "Going, going… gone."
-  - The Curator’s signet covers the lens as the sale closes, followed by a shot in the dark.
+  - The Curator’s hand, wearing the signet, closes over the lens.
   - Carter, seeing the signet: "Ooh, nice ring. You single?"
+  - The view goes dark, followed by a shot. *(The shot has no sound in the game yet.)*
 
 **Punchline:** XL is 40 and IV is 4. Lot 44 was the one we needed. Carter would have said extra large. What’s your excuse?
 
-## Question 4: the cloakroom
+## After the sale
+
+*Carter raises her paddle.*
 
 **Auctioneer:** Sold to the lady in black.
 
-*The buyer bolts with the case.*
+*The buyer bolts out of the side door with the case.*
 
 **Carter:** Aw, he’s leaving? Was it something I said?
 
-*His dropped ticket leads to the cloakroom. The Director receives the buyer’s redacted file. OSLO is legible.*
+*He has dropped a cloakroom ticket by the side door. Carter picks it up, goes through the side door curtain and follows him down the long back hallway.*
+
+## Question 3½: the banana
+
+*Halfway along, she stops at a banana taped to the wall.*
+
+**Carter:** Ooh, snacks.
+
+*She peels it off the wall and eats it. A guard hurries up, horrified.*
+
+**Guard:** Madam! That is a work of art! Do you have any idea what it’s worth?
+
+**Carter:** *(whispering to the Director)* Director, how much was that banana?
+
+### What did a banana taped to a wall sell for at auction in 2024?
+
+No timer. The room freezes. Nobody dies here: after every answer the story goes on to the cloakroom.
+
+- **A. $620**. Director: "Six hundred and twenty dollars."
+  - Carter: "Six hundred and twenty dollars? I’ve had pricier smoothies."
+- **B. $6.2 million** (correct). Director: "Six point two million dollars."
+  - Carter: "Six point two million dollars. Wait, WHAT?"
+  - Guard: "At last, someone who understands art."
+  - Carter: "It was kinda mushy."
+- **C. $62,000**. Director: "Sixty-two thousand dollars."
+  - Carter: "Sixty-two thousand? So, like, a handbag."
+- **D. $620,000**. Director: "Six hundred and twenty thousand dollars."
+  - Carter: "Six hundred and twenty thousand? Does that include the tape?"
+
+After every wrong answer the guard corrects her. Guard: "Six point two MILLION, you philistine." He tapes a fresh banana from his jacket to the wall. Carter: "Oh my God, there’s more?"
+
+**Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+## Question 4: the cloakroom
+
+*Carter walks on down the hallway to the cloakroom counter, where the captain is watching four delegations. The buyer’s file arrives on the Director’s desk. His name and likes are withheld. His home office, OSLO, is legible.*
 
 **Captain:** Four delegations. Which one do I follow?
 
@@ -218,67 +262,75 @@ No timer. The room freezes.
 
 - **A. Norway** (correct). Director: "Norway. White jacket, red flower."
 - **B. Sweden**. Director: "Sweden."
+  - The captain hurries off after the wrong delegation. The buyer comes up behind Carter.
   - Buyer: "Let me get your luggage."
   - Carter: "Aw, a gentleman."
-  - The captain follows the wrong delegation. The buyer swings his brass case into Carter and knocks her over the counter onto the moving coat rail.
+  - The buyer swings his brass case into Carter and knocks her over the counter onto the moving coat rail.
   - It carries her off among the fur coats with a claim ticket pinned on.
 - **C. Finland**. Director: "Finland."
   - Curator: "Watch your step."
-  - Carter walks into the Curator’s velvet rope. It stretches and stretches, then fires her backward out through the skylight.
+  - Carter walks into the Curator’s velvet rope. It stretches and stretches.
   - Carter, as it stretches: "Not in these heels!"
+  - It fires her backward and out through the skylight. She hangs over Barcelona at night for a moment.
   - Carter: "Ooh, cute view."
-  - She hangs over Barcelona at night for a moment, then drops back toward the skylight.
+  - She drops back toward the skylight.
 - **D. Denmark**. Director: "Denmark."
+  - Carter follows the buyer to the pier and is shoved into a shipping crate.
   - Buyer: "Send this one by sea."
   - Carter: "Ooh, a cruise."
-  - Carter follows the buyer to the pier and is shoved into a shipping crate. It is boarded up plank by plank until it is dark.
+  - The crate is boarded up plank by plank until it is dark.
   - Two yellow eyes open beside her. It is the crocodile from Lot 64.
 
 **Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
 
 ## Question 5: the curb
 
-*The captain shows his badge and secures the buyer’s brass case.*
+*The Norwegian delegation steps aside and the buyer is behind them. He runs. The captain chases him, shows his badge and grabs him.*
 
 **Captain:** I’ve got him. Sending the ship’s name to the port.
 
-*A valet key appears at the counter. The gold crescent on its fob matches the clasp.*
+*A valet key appears on the counter. Carter walks over and picks it up.*
 
 **Carter:** Um, I didn’t ask for my car. But, like, thank you?
 
-*Return to the same south curb and black SUV. A crimson collar catches the light in the mirror.*
+*She walks back along the hallway, through the museum hall and out to the same south curb and black SUV. A crimson collar shows in the wing mirror.*
 
 **Carter:** Same car. Different driver. Ooh, cuter.
+
+*The valet runs up with his palm raised.*
 
 **Valet:** ¡Señora! ¡No subas al coche!
 
 ### What does “¡No subas al coche!” mean?
 
-Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm raised. Keep the Spanish warning visible.
+Timer: 8 seconds. While waiting: The valet sways, out of breath, and keeps his palm raised. The Spanish warning stays visible in the question.
 
 - **A. Get in the car**. Director: "Get in."
+  - Carter gets in and shuts the door. The Curator appears in the rear-view mirror.
   - Curator: "I thought you’d never ask."
-  - The SUV locks and the Curator appears in the mirror before a glove covers the camera.
   - Carter: "Buckle up, handsome."
+  - A glove covers the camera.
 - **B. Drive away now**. Director: "Drive away now."
+  - Carter drives off and the SUV races down the port road toward a shut gate.
   - Carter: "Okay, the brakes are, like, so over it."
-  - The brakes fail and the SUV crashes through the port gate.
+  - The SUV crashes through the gate.
 - **C. Don’t get in** (correct). Director: "Don’t get in. Drop the keys."
 - **D. Start the engine**. Director: "Start the engine."
   - Carter: "It’s already running. So efficient."
-  - Carter turns the key anyway. A harbour crane’s magnet swings over the SUV and lifts it off the curb with her inside.
+  - She turns the key anyway. A harbour crane’s magnet swings over the SUV and lifts it off the curb with her inside.
   - Carter: "Weeeeee! I didn’t know cars could fly."
   - It drops her into the crusher at the scrapyard, which folds the SUV into a neat cube and leaves her facing a stack of others.
 - **Time runs out**
+  - The SUV swings round as headlights sweep across the curb, and the valet runs clear.
   - Valet: "¡Cuidado!"
   - Carter: "Aw, you too!"
-  - The SUV reverses toward Carter as headlights sweep across the curb.
+  - The SUV reverses straight into her.
 
 **Punchline:** The valet said “Don’t get in the car.” That first word was doing a lot of work.
 
 ## Ending: Carter clear
 
-*The keys land in a puddle. The Curator steps out in a crimson collar and crescent signet. The captain moves in.*
+*Carter drops the keys in a puddle. The Curator steps out of the SUV in a crimson collar and signet ring. The captain moves in, shows his badge, and the Curator’s hands go up.*
 
 **Captain:** Buyer and Curator in custody. Port team has the shipment.
 
@@ -286,7 +338,7 @@ Timer: 8 seconds. While waiting: The valet catches his breath and keeps his palm
 
 **Director:** Make it two. One for the man who called.
 
-*Cut to black. The desk phone rings once. Show the report. Buyer detained. Shipment seized. Carter clear.*
+*Cut to black. The desk phone rings once. The report reads: Buyer detained. Shipment seized. Carter clear.*
 
 ## Look of the gala
 
