@@ -1415,7 +1415,7 @@
     "slingshot": {
       "beats": [
         { "move": "pose", "thing": "captain", "pose": "point" },
-        { "move": "slide", "thing": "finnish case", "to": [-31.24, 0.42, 1.95], "seconds": 0.3 },
+        { "move": "slide", "thing": "finnish case", "to": [-31, 0.42, 1.95], "seconds": 0.3 },
         { "move": "carry", "thing": "finnish case", "by": "finn-2" },
         { "pause": 0.3 },
         { "move": "pose", "thing": "captain", "pose": "stand" },
@@ -1480,7 +1480,7 @@
     "by sea": {
       "beats": [
         { "move": "pose", "thing": "captain", "pose": "point" },
-        { "move": "slide", "thing": "danish case", "to": [-35.75, 0.42, 1.95], "seconds": 0.3 },
+        { "move": "slide", "thing": "danish case", "to": [-35.95, 0.42, 1.95], "seconds": 0.3 },
         { "move": "carry", "thing": "danish case", "by": "dane-2" },
         { "pause": 0.3 },
         { "move": "pose", "thing": "captain", "pose": "stand" },
