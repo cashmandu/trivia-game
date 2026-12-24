@@ -1,0 +1,58 @@
+from lib import *
+S=math.sin;C=math.cos
+fur=mat("#6b4a30",.05,speckle=["#6b4a30","#7d5a3c","#5a3d27","#8c6846"],grain=[.018,.05,.018])
+m=Model('fur-coat',"A long fur coat on a hanger.")
+m.add("body",fur,loft=[[0,.62,.26],[.4,.56,.24],[.8,.50,.22],[1.12,.50,.21],[1.24,.40,.18],[1.30,.2,.14]],folds=[6,.10],round=18,steps=2)
+for s in(-1,1): m.add("sleeve",fur,tube=[[s*.20,1.18,0,.17],[s*.29,1.0,-.01,.18],[s*.335,.72,-.02,.16],[s*.34,.48,-.03,.17]],round=8,steps=2);m.add("cuff",mat("#8c6846",speckle=["#8c6846","#9a7650"],grain=.02),tube=[[s*.34,.54,-.03,.19],[s*.34,.47,-.03,.20]],round=8,steps=1)
+m.add("collar",mat("#8c6846",speckle=["#8c6846","#9a7650","#7d5a3c"],grain=.02),tube=[[-.10,.95,-.13,.09],[-.13,1.15,-.11,.12],[-.10,1.29,0,.13],[0,1.31,.07,.13],[.10,1.29,0,.13],[.13,1.15,-.11,.12],[.10,.95,-.13,.09]],round=7,steps=2)
+m.add("opening",mat("#3c2818"),tube=[[0,.02,-.137,.02],[0,1.1,-.112,.02]],round=4,steps=1)
+for y in(.55,.78,1.0): m.add("button",mat("#1d1712",.6),ball=[.035,.035,.02],at=[.03,y,-.13],round=6,steps=4)
+m.add("hook",mat("#9a9aa0",.7),tube=[[0,1.30,0,.014],[0,1.38,0,.014],[.03,1.41,0,.014],[.02,1.45,0,.014],[-.02,1.445,0,.014]],round=4,steps=2);m.save()
+m=Model('skylight-pane',"One half of a skylight: dark glass in an iron frame.")
+fr_=mat("#3a4256",.35);m.box("glass",glow("#16375c"),-.53,.53,.02,.04,-1.13,1.13)
+for x in(-.53,.53): m.box("frame",fr_,x-.03,x+.03,0,.06,-1.15,1.15)
+for z in(-1.13,-.38,.38,1.13): m.box("frame",fr_,-.55,.55,0,.055,z-.025,z+.025)
+m.save()
+m=Model('clipboard',"A guest list on a clipboard.")
+m.box("board",mat("#6b4a30",.3),-.12,.12,0,.32,0,.012);m.box("page",mat("#f3ead2"),-.105,.105,.012,.285,-.004,0)
+ink=mat("#5a5348")
+import random;random.seed(4)
+for k in range(11): m.box("line",ink,-.085,-.085+random.uniform(.09,.15),.255-k*.021,.262-k*.021,-.0055,-.004)
+for k in range(11): m.box("tick",mat("#a03028") if k in(2,5,6) else ink,.075,.085,.254-k*.021,.263-k*.021,-.0055,-.004)
+m.box("clip",brass,-.045,.045,.275,.305,-.016,0);m.add("clip ring",brass,tube=[[-.02,.30,-.006,.008],[-.018,.318,-.006,.008],[.018,.318,-.006,.008],[.02,.30,-.006,.008]],round=4,steps=1);m.save()
+stl=mat("#a4a9b2",.75,.25);drk=mat("#2a2b30",.4)
+m=Model('big-pistol',"A large silver pistol, pointing south.")
+m.add("slide",stl,block=[.034,.052,.27],at=[0,.128,-.02]);m.box("frame",stl,-.014,.014,.102,.13,-.13,.10);m.add("barrel",drk,tube=[[0,.154,-.15,.022],[0,.154,-.157,.022]],round=8,steps=1)
+m.add("grip",drk,block=[.032,.112,.052],at=[0,.0,.085],turn=[-12,0,0]);m.box("butt",stl,-.017,.017,0,.012,.05,.115)
+m.add("trigger guard",stl,tube=[[0,.104,-.035,.009],[0,.07,-.03,.009],[0,.066,.02,.009],[0,.09,.05,.009]],round=4,steps=1);m.add("trigger",drk,tube=[[0,.104,.01,.009],[0,.08,.0,.008]],round=4,steps=1)
+m.box("sight",drk,-.004,.004,.18,.19,-.145,-.13);m.box("back sight",drk,-.012,.012,.18,.19,.09,.10);m.add("hammer",drk,block=[.012,.03,.018],at=[0,.15,.115],turn=[25,0,0])
+for k in range(5): m.box("groove",drk,-.0175,.0175,.135,.172,.05+k*.011,.054+k*.011)
+m.save()
+wd=["#8a6a44","#957450","#7c5e3b","#6e5233"];cd=mat("#6a4e30",.05)
+def half(name,about,back):
+    m=Model(name,about) # 1.28 wide, 2.2 high, 1.28 deep; open to the south, and to the north unless it has a back
+    H,W,D=2.2,.64,.64;side=mat(wd[0],.05,speckle=wd,grain=[.04,.04,.5]);flat=mat(wd[0],.05,speckle=wd,grain=[.5,.04,.04])
+    for k in range(6):
+        y0=k*.367
+        for s in(-1,1): m.box("side plank",side,min(s*(W-.04),s*W),max(s*(W-.04),s*W),y0,y0+.35,-D,D)
+        if back: m.box("back plank",flat,-W,W,y0,y0+.35,D-.04,D)
+    for k in range(4):
+        x0=-W+k*.32
+        m.box("floor plank",side,x0,x0+.31,0,.04,-D,D);m.box("top plank",side,x0,x0+.31,H-.04,H,-D,D)
+    for z in((D-.05,) if back else (-D+.09,)):
+        for s in(-1,1): m.box("batten",cd,min(s*(W-.08),s*(W-.04)),max(s*(W-.08),s*(W-.04)),.04,H-.04,z-.05,z+.05)
+        m.box("top batten",cd,-W+.04,W-.04,H-.09,H-.04,z-.05,z+.05)
+    m.save()
+half('shipping-crate-front',"The front half of a tall shipping crate, open at both ends.",False);half('shipping-crate-back',"The back half of a tall shipping crate, open to the south.",True)
+m=Model('rough-board',"One board, nailed at both ends.")
+b=mat(wd[0],.05,speckle=wd,grain=[.5,.03,.05]);m.box("board",b,-.64,.64,0,.35,-.02,.02)
+for x in(-.59,.59):
+    for y in(.08,.27): m.add("nail",mat("#3b3835",.5),ball=[.028,.028,.014],at=[x,y,-.02],round=6,steps=4)
+m.save()
+m=Model('stretched-rope',"A red velvet rope pulled tight, close up.")
+m.add("rope",mat("#9a1c2a",.25),tube=[[-.8,.02,0,.05],[-.3,.035,0,.045],[0,.045,-.02,.042],[.3,.035,0,.045],[.8,.02,0,.05]],round=10,steps=3)
+m.save()
+m=Model('dock-lamp-post',"A dockside lamp post.")
+ir=mat("#4a5268",.35);m.lathe("post",ir,[(0,.15),(.05,.15),(.09,.10),(.5,.08),(.56,.10),(.6,.06),(4.5,.04)],round=10);m.add("arm",ir,tube=[[0,4.3,0,.07],[0,4.62,-.02,.07],[0,4.78,-.12,.07],[0,4.78,-.22,.06]],round=7,steps=3);m.save()
+m=Model('dock-lamp',"The head of a dockside lamp, lit from below its shade.")
+m.lathe("shade",mat("#4a5268",.35),[(.03,.25),(.05,.245),(.12,.12),(.16,.05)],round=12);m.lathe("bulb",glow("#ffd9a0"),[(0,.16),(.03,.235)],round=12);m.save()

@@ -1,0 +1,49 @@
+# How today's pictures, objects and scenes were made
+
+The scripts that made what is in the game, as they were on the day. They are here so that somebody can look up **how** something was done, and copy the idea.
+
+**Don't expect them to run.** They were written for one job each, on a computer that is gone. Paths that start with `/tmp/`, `WORK/`, `FILES/` or `PICTURES/` have to be changed first (`PICTURES/` is [`workshop/pictures`](../pictures)), and some start from pictures that have been replaced since. For new work take [the tools](../README.md) and [the guides](../../docs/README.md), which hold what was learned here. Where an old README says something else than the guides, the guides are right.
+
+## Objects: `models/`
+
+Each script writes 3D models as JSON. What a model looks like inside is in [`scenarios/README.md`](../../scenarios/README.md#3d-models).
+
+| Look at | To learn how to |
+| --- | --- |
+| `gala/lib.py` | Write boxes, turned shapes and surfaces with a few helpers. Start here |
+| `gala/a.py` | Make doors with panels and levers, ropes and lamps |
+| `gala/b.py`, `gala/c.py`, `gala/d.py`, `gala/q5.py` | Make furniture, a grand piano, a chandelier, a crocodile and other large things |
+| `gala/sunflower.py`, `gala/fish.py` | Make round and pointed shapes |
+| `gala/banana.py`, `gala/signs.py`, `gala/doorsigns.py` | Make small things and lettering |
+| `cars/suv.py`, `cars/street3d.py` | Make a car with real windows, and house fronts |
+| `other/sculptures.py`, `other/mirrors.py`, `other/levers.py` | Make statues, car mirrors and door levers |
+| `lot-13/` | Make the cases, the compact, the wardrobe that builds itself, the sauna, the toy bricks and the courtyard |
+
+## People: `people/`
+
+In the order they were made, so later is better.
+
+| Folder | What it is good for |
+| --- | --- |
+| `batch-1/` | The first 53 pictures. `px.py` is where the way of making pixels comes from, `looks.py` recolours guests, `rooms.py` flattens walls and floors |
+| `batch-2/` | `wardrobe.py`: eight people in many outfits, and who wears what |
+| `batch-3/` | `puppet.py`, `walks.py`: steps built from a standing picture |
+| `batch-4/` | **People looked bad after this one**: arms and heads were cut out and turned, and whole bodies swayed. Only `stride.py`, `front.py` and `away.py` are still of use, for walks |
+| `batch-5/` | The repair. `lock.py` and `calmtalk.py`: only what acts may move. `peoplefix.py`: one person, one set of clothes |
+| `batch-6/`, `batch-7/` | Carter's sleeves, and hands that close |
+| `batch-8/` | `walk6.py`, `runs6.py`: walks and runs from sheets, also when both steps show the same leg. `onearm.py`, `raised_arm.py`: the bidders' arms |
+| `red.py` | Another colour for a uniform, and nothing else |
+
+## Moments where bodies and things touch: `takes/`
+
+A take is worked out beforehand, one picture after the other, and the game only shows it. See ["Takes" in animation.md](../../docs/guides/animation.md#takes-when-bodies-and-things-touch).
+
+| Folder | What happens in it |
+| --- | --- |
+| `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first |
+| `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
+
+## The rest
+
+- `sounds/sounds.py`: sounds made by code, without recordings.
+- `map/`: drawing the floor plan, and moving rooms and doors on it.
