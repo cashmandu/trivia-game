@@ -4,11 +4,11 @@ Pictures that more than one scenario can use. How the arms work is in `scenarios
 
 ## Carter's arms
 
-Cut from Cashus's pictures of her hands, straightened, and bent into the steps in between. 460 pixels are a metre. Each hand is 116 x 144 pixels with the wrist at 58, 94, and a strip has six of them, from open to closed. The bare arm is 64 x 262 pixels. The gold bracelet is on the right wrist.
+Cut from Cashus's pictures of her hands and straightened. `grip` and `hold` close from picture to picture as Cashus drew them (pictures C16 and C18 of the image list); in the others the steps in between were bent from one picture. 460 pixels are a metre. Each hand is 116 x 144 pixels with the wrist at 58, 94, and a strip has six of them, from open to closed. The sleeve is 64 x 262 pixels: black knit, as on Carter's portrait, cut from one of the people in Cashus's picture of the Finnish delegation walking away, until there is a picture of Carter's. The gold bracelet is on the right wrist.
 
 | Picture | Shows | Used for |
 | --- | --- | --- |
-| `carter-arm-left`, `carter-arm-right` | the bare arm from the wrist to the shoulder | `limb` of each arm |
+| `carter-arm-left`, `carter-arm-right` | the arm in its black sleeve, from the wrist to the shoulder | `limb` of each arm |
 | `carter-left-open`, `carter-right-open` | the open hand | `art` of each arm |
 | `…-grip` | closing on something | door handles, a railing |
 | `…-steer` | round the rim | a steering wheel |
@@ -19,7 +19,7 @@ Cut from Cashus's pictures of her hands, straightened, and bent into the steps i
 | `…-point` | pointing | buttons |
 | `…-pinch` | thumb and finger | tickets, keys, anything small |
 | `…-take` | reaching for something | fruit, a box |
-| `…-hold` | a fist with a handle in it, which shows through between the fingers | a paddle, a glass, a lipstick |
+| `…-hold` | a fist round something upright, seen from the side of the palm; what it holds sticks out at the top | a paddle, a banana, a glass |
 | `…-drop` | letting go | |
 
 Copy these into a room and leave out the looks you do not use:
@@ -30,7 +30,7 @@ Copy these into a room and leave out the looks you do not use:
   "art": "shared/art/carter-left-open.png", "limb": "shared/art/carter-arm-left.png",
   "looks": {
     "point": {"art": "shared/art/carter-left-point.png", "frames": 6, "holds": [0.001, 0.177]},
-    "hold": {"art": "shared/art/carter-left-hold.png", "frames": 6, "holds": [0.021, 0.092]},
+    "hold": {"art": "shared/art/carter-left-hold.png", "frames": 6, "holds": [0.004, 0.067]},
     "pinch": {"art": "shared/art/carter-left-pinch.png", "frames": 6, "holds": [0.023, 0.142]},
     "take": {"art": "shared/art/carter-left-take.png", "frames": 6, "holds": [0.023, 0.154]},
     "drop": {"art": "shared/art/carter-left-drop.png", "frames": 6, "holds": [0.042, 0.115]},
@@ -48,7 +48,7 @@ Copy these into a room and leave out the looks you do not use:
   "looks": {
     "grip": {"art": "shared/art/carter-right-grip.png", "frames": 6, "holds": [-0.006, 0.076]},
     "point": {"art": "shared/art/carter-right-point.png", "frames": 6, "holds": [-0.001, 0.177]},
-    "hold": {"art": "shared/art/carter-right-hold.png", "frames": 6, "holds": [-0.021, 0.092]},
+    "hold": {"art": "shared/art/carter-right-hold.png", "frames": 6, "holds": [-0.004, 0.067]},
     "pinch": {"art": "shared/art/carter-right-pinch.png", "frames": 6, "holds": [-0.023, 0.142]},
     "take": {"art": "shared/art/carter-right-take.png", "frames": 6, "holds": [-0.023, 0.154]},
     "press": {"art": "shared/art/carter-right-press.png", "frames": 6, "holds": [-0.008, 0.09]},

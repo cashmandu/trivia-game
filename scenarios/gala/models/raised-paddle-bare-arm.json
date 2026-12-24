@@ -1,0 +1,11 @@
+{
+  "about": "The bare forearm of someone on a chair, holding a bidding paddle up.",
+  "size": [0.7, 1.8, 0.4],
+  "parts": [
+    {"name": "forearm", "tube": [[0.24, 0.86, 0.02, 0.1], [0.25, 1.0, -0.03, 0.095], [0.25, 1.24, -0.06, 0.055]], "round": 6, "steps": 1, "color": "#dba888"},
+    {"name": "hand", "ball": [0.075, 0.1, 0.08], "at": [0.25, 1.29, -0.06], "round": 6, "steps": 4, "color": "#dba888"},
+    {"name": "handle", "tube": [[0.25, 1.28, -0.06, 0.026], [0.25, 1.42, -0.06, 0.026]], "round": 4, "steps": 1, "color": "#e6cfa8"},
+    {"name": "edge", "ball": [0.2, 0.2, 0.02], "at": [0.25, 1.5, -0.06], "round": 8, "steps": 12, "color": "#7a5a3a"},
+    {"name": "board", "ball": [0.182, 0.182, 0.026], "at": [0.25, 1.5, -0.06], "round": 8, "steps": 12, "color": "#fff3dc"}
+  ]
+}

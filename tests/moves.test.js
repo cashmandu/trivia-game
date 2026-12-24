@@ -400,6 +400,18 @@ test('wheels roll as far as the road goes, and the front ones and the steering w
   assert.ok(most[1] > turns[0][1] + 1, 'the front wheels point to the right');
 });
 
+test('a needle goes up with the speed, and falls back to where it was as the van stops', () => {
+  const stage = new Stage({ room: { ...room, things: { ...room.things, needle: { size: [0.1, 0.1], on: 'van', part: 'needle', at: [0.4, 1, -0.7], roll: -28 } } } });
+  stage.enter('room');
+  stage.standAt('here');
+  const needle = stage.thing('needle');
+  const turns = frames(stage, { move: 'drive', thing: 'van', to: [0, 20] }, () => needle.roll);
+  assert.ok(Math.min(...turns) < -65, 'it goes round clockwise');
+  assert.ok(Math.abs(needle.roll + 28) < 3, `it stops at ${needle.roll}`);
+  frames(stage, { move: 'drive', thing: 'van', to: [0, 30] }, () => {});
+  assert.ok(Math.abs(needle.roll + 28) < 3, 'and there again after the next drive');
+});
+
 test('something already driving, or driving on, does not slow down for it', () => {
   const stage = stageWith();
   const north = frames(stage, { move: 'drive', thing: 'van', to: [0, 20], rollingIn: true, rollingOut: true }, () => stage.thing('van').at[2]);

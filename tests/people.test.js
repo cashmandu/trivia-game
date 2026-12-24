@@ -28,6 +28,27 @@ test('the stage knows who is walking, and which way the camera sees them go', ()
   assert.equal(man.walk.speed, 0);
 });
 
+test('someone who goes round a corner changes the side they show once, and whoever is put somewhere does not walk', () => {
+  const stage = stageWithMan();
+  const man = stage.thing('man');
+  const wayTo = (degrees) => {
+    const angle = (degrees * Math.PI) / 180;
+    man.at = [man.at[0] + 0.1 * Math.sin(angle), 0, man.at[2] - 0.1 * Math.cos(angle)];
+    stage.update(0.1);
+    return man.walk.way;
+  };
+  assert.deepEqual([0, 30, 43, 46, 43, 40].map(wayTo), ['toward', 'toward', 'toward', 'across', 'across', 'across']);
+  assert.deepEqual([30, 40, 43].map(wayTo), ['toward', 'toward', 'toward']);
+  man.at = [0, 0, 5];
+  stage.update(0.1);
+  man.at = [6, 0, 5];
+  stage.update(0.1);
+  assert.equal(man.walk.speed, 0);
+  man.mount = { by: man, at: [0, 0, 0], yaw: 0 }; // someone in a car that drives
+  man.at = [6.2, 0, 5];
+  assert.equal(stage.walkOf(man, 0.1).speed, 0);
+});
+
 test('someone counts as talking only while they speak', () => {
   const game = new Game(readScenario('_moves'));
   game.player.goTo('act');

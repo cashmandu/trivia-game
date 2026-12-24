@@ -105,23 +105,19 @@
         { "pause": 0.2 },
         { "together": [
           { "move": "look", "at": [2.95, 0.98, -6.5] },
-          { "inOrder": [{ "pause": 0.35 }, { "move": "reach", "thing": "left arm", "to": [0.02, 0.02, 0.03], "on": "inside handle", "pose": "grip" }] }
+          { "inOrder": [{ "pause": 0.7 }, { "move": "reach", "thing": "left arm", "to": [0.02, 0.02, 0.03], "on": "inside handle", "pose": "grip" }] }
         ] },
-        { "pause": 0.15 },
         { "move": "hide", "thing": "headlight" },
         { "move": "appear", "thing": "ceiling lamp" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "inOrder": [{ "move": "open", "thing": "inside handle", "seconds": 0.25 }, { "move": "open", "thing": "driver door" }] },
-          { "inOrder": [{ "pause": 0.45 }, { "together": [{ "move": "reach", "thing": "left arm", "away": true }, { "move": "shut", "thing": "inside handle" }] }] }
+          { "move": "unlatch", "thing": "driver door", "by": "left arm", "handle": "inside handle", "lean": 0.75 },
+          { "inOrder": [{ "pause": 1.15 }, { "move": "duck", "to": "beside the car" }] }
         ] },
-        { "move": "duck", "to": "beside the car" },
         { "move": "look", "at": [2.95, 0.95, -7.25] },
-        { "move": "reach", "thing": "left arm", "to": [0.5, 1.0, 0.06], "on": "driver door", "pose": "grip" },
         { "together": [
           { "move": "shut", "thing": "driver door" },
-          { "move": "look", "at": [3.1, 1, -6.8] },
-          { "inOrder": [{ "pause": 0.25 }, { "move": "reach", "thing": "left arm", "away": true }] }
+          { "move": "look", "at": [3.1, 1, -6.8] }
         ] },
         { "move": "hide", "thing": "ceiling lamp" },
         { "pause": 0.2 },
@@ -575,11 +571,9 @@
         { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "picasso door handle", "pose": "grip" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "swing", "thing": "picasso door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "open", "thing": "picasso door", "seconds": 1.4 }] },
-          { "inOrder": [{ "pause": 0.75 }, { "move": "reach", "thing": "right arm", "away": true }] }
+          { "move": "unlatch", "thing": "picasso door", "by": "right arm", "handle": "picasso door handle", "degrees": 40, "lean": 0.75 },
+          { "inOrder": [{ "pause": 0.75 }, { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head" }] }] }
         ] },
-        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside picasso", "look": "marble head" }] },
         { "speaker": "carter", "line": "Oh my God, both his eyes are on me." },
         { "move": "look", "at": "large painting" },
         { "pause": 0.3 },
@@ -631,13 +625,8 @@
         { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "van gogh door handle", "pose": "grip" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "swing", "thing": "van gogh door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "open", "thing": "van gogh door", "seconds": 1.4 }] },
-          { "inOrder": [{ "pause": 0.75 }, { "move": "reach", "thing": "right arm", "away": true }] }
-        ] },
-        { "together": [
-          { "sound": "shared/sounds/heels-2-steps.mp3" },
-          { "move": "walk", "to": "inside van gogh", "look": "machine face" }
+          { "move": "unlatch", "thing": "van gogh door", "by": "right arm", "handle": "van gogh door handle", "degrees": 40, "lean": 0.75 },
+          { "inOrder": [{ "pause": 0.75 }, { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside van gogh", "look": "machine face" }] }] }
         ] },
         { "move": "look", "at": [-30.03, 0.67, 15.8] },
         { "pause": 1.1 },
@@ -709,11 +698,9 @@
         { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "monet door handle", "pose": "grip" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "swing", "thing": "monet door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "open", "thing": "monet door", "seconds": 1.4 }] },
-          { "inOrder": [{ "pause": 0.75 }, { "move": "reach", "thing": "right arm", "away": true }] }
+          { "move": "unlatch", "thing": "monet door", "by": "right arm", "handle": "monet door handle", "degrees": 40, "lean": 0.75 },
+          { "inOrder": [{ "pause": 0.75 }, { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside monet", "look": "pale wisteria" }] }] }
         ] },
-        { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "inside monet", "look": "pale wisteria" }] },
         { "pause": 0.4 },
         { "move": "swarm", "shoal": "piranhas", "around": [-34.5, -0.12, 30.7] },
         { "together": [
@@ -808,13 +795,8 @@
         { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "dali door handle", "pose": "grip" },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "swing", "thing": "dali door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "open", "thing": "dali door", "seconds": 1.4 }] },
-          { "inOrder": [{ "pause": 0.75 }, { "move": "reach", "thing": "right arm", "away": true }] }
-        ] },
-        { "together": [
-          { "sound": "shared/sounds/heels-10-steps.mp3" },
-          { "move": "walk", "to": "in front of the guard", "look": [-36.5, 1.55, 23.2] }
+          { "move": "unlatch", "thing": "dali door", "by": "right arm", "handle": "dali door handle", "degrees": 40, "lean": 0.75 },
+          { "inOrder": [{ "pause": 0.75 }, { "together": [{ "sound": "shared/sounds/heels-10-steps.mp3" }, { "move": "walk", "to": "in front of the guard", "look": [-36.5, 1.55, 23.2] }] }] }
         ] },
         { "move": "pose", "thing": "gallery guard", "pose": "palm" },
         { "speaker": "gallery guard", "line": "That is close enough, madam." },
@@ -1587,10 +1569,10 @@
         { "move": "hide", "thing": "velvet rope 3" },
         { "move": "hide", "thing": "guest list" },
         { "move": "slide", "thing": "concierge", "to": [1.7, -0.75], "seconds": 0 },
-        { "move": "appear", "thing": "collar in the mirror" },
+        { "move": "appear", "thing": "curator in the car" },
         { "together": [
           { "inOrder": [{ "sound": "shared/sounds/heels-12-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-2-steps.mp3" }, { "pause": 6.2 }, { "sound": "shared/sounds/heels-10-steps.mp3" }] },
-          { "move": "walk", "via": [[-21, 6.36], [-11, 5.4], "in the hall", "entrance", [0, -5.6], [0.3, -7.9]], "to": "by the driver's door", "look": "collar in the mirror", "lookOver": 1 }
+          { "move": "walk", "via": [[-21, 6.36], [-11, 5.4], "in the hall", "entrance", [0, -5.6], [0.3, -7.9]], "to": "by the driver's door", "look": [3.35, 1.2, -6], "lookOver": 1 }
         ] },
         { "pause": 0.4 },
         { "speaker": "carter", "line": "Same car. Different driver. Ooh, cuter." }
@@ -1633,39 +1615,33 @@
     },
     "back seat": {
       "beats": [
-        { "move": "walk", "to": "at the car door", "look": [3.35, 1.02, -6.63] },
-        { "move": "hide", "thing": "collar in the mirror" },
+        { "together": [
+          { "move": "walk", "to": "at the car door", "look": [3.35, 1.02, -6.63] },
+          { "move": "slide", "thing": "curator in the car", "to": [0.34, -1.1, -0.05], "seconds": 0.5 }
+        ] },
+        { "move": "hide", "thing": "curator in the car" },
         { "move": "appear", "thing": "ceiling lamp" },
         { "move": "reach", "thing": "right arm", "to": [0.365, 0.935, -0.09], "on": "driver door", "pose": "grip" },
-        { "pause": 0.1 },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "open", "thing": "driver door" },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "reach", "thing": "right arm", "away": true }] }
+          { "move": "unlatch", "thing": "driver door", "by": "right arm", "lean": 0.5 },
+          { "inOrder": [{ "pause": 1.25 }, { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] }] }
         ] },
-        { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] },
         { "move": "shut", "thing": "driver door" },
         { "move": "hide", "thing": "ceiling lamp" },
         { "together": [
           { "move": "reach", "thing": "left arm", "to": [-0.174, 0.245, -0.02], "on": "steering wheel", "pose": "steer" },
           { "move": "reach", "thing": "right arm", "to": [0.174, 0.245, -0.02], "on": "steering wheel", "pose": "steer" }
         ] },
-        { "move": "appear", "thing": "back seat in the mirror" },
-        { "move": "look", "at": "back seat in the mirror" },
+        { "move": "look", "at": "rear-view mirror" },
         { "pause": 0.6 },
-        { "move": "appear", "thing": "curator in the mirror" },
-        { "pause": 0.8 },
-        { "together": [
-          { "speaker": "curator", "line": "I thought you’d never ask." },
-          { "inOrder": [
-            { "move": "pose", "thing": "curator in the mirror", "pose": "reach", "seconds": 0.2 },
-            { "move": "pose", "thing": "curator in the mirror", "pose": "stand", "seconds": 0.2 },
-            { "move": "pose", "thing": "curator in the mirror", "pose": "reach", "seconds": 0.3 },
-            { "move": "pose", "thing": "curator in the mirror", "pose": "stand", "seconds": 0.2 },
-            { "move": "pose", "thing": "curator in the mirror", "pose": "reach", "seconds": 0.3 },
-            { "move": "pose", "thing": "curator in the mirror", "pose": "stand", "seconds": 0 }
-          ] }
-        ] },
+        { "move": "slide", "thing": "curator in the car", "to": [0, -0.95, 1.05], "seconds": 0 },
+        { "move": "appear", "thing": "curator in the car" },
+        { "move": "slide", "thing": "curator in the car", "to": [0, -0.235, 0.95], "seconds": 0.7 },
+        { "pause": 0.4 },
+        { "move": "pose", "thing": "curator in the car", "pose": "reach" },
+        { "speaker": "curator", "line": "I thought you’d never ask." },
+        { "move": "pose", "thing": "curator in the car", "pose": "stand" },
         { "speaker": "carter", "line": "Buckle up, handsome." },
         { "move": "hold", "thing": "curator glove", "seconds": 0.35 },
         { "pause": 0.25 },
@@ -1676,17 +1652,18 @@
     },
     "no brakes": {
       "beats": [
-        { "move": "walk", "to": "at the car door", "look": [3.35, 1.02, -6.63] },
-        { "move": "hide", "thing": "collar in the mirror" },
+        { "together": [
+          { "move": "walk", "to": "at the car door", "look": [3.35, 1.02, -6.63] },
+          { "move": "slide", "thing": "curator in the car", "to": [0.34, -1.1, -0.05], "seconds": 0.5 }
+        ] },
+        { "move": "hide", "thing": "curator in the car" },
         { "move": "appear", "thing": "ceiling lamp" },
         { "move": "reach", "thing": "right arm", "to": [0.365, 0.935, -0.09], "on": "driver door", "pose": "grip" },
-        { "pause": 0.1 },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "open", "thing": "driver door" },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "reach", "thing": "right arm", "away": true }] }
+          { "move": "unlatch", "thing": "driver door", "by": "right arm", "lean": 0.5 },
+          { "inOrder": [{ "pause": 1.25 }, { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] }] }
         ] },
-        { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] },
         { "move": "shut", "thing": "driver door" },
         { "move": "hide", "thing": "ceiling lamp" },
         { "together": [
@@ -1730,17 +1707,18 @@
     },
     "crane magnet": {
       "beats": [
-        { "move": "walk", "to": "at the car door", "look": [3.35, 1.02, -6.63] },
-        { "move": "hide", "thing": "collar in the mirror" },
+        { "together": [
+          { "move": "walk", "to": "at the car door", "look": [3.35, 1.02, -6.63] },
+          { "move": "slide", "thing": "curator in the car", "to": [0.34, -1.1, -0.05], "seconds": 0.5 }
+        ] },
+        { "move": "hide", "thing": "curator in the car" },
         { "move": "appear", "thing": "ceiling lamp" },
         { "move": "reach", "thing": "right arm", "to": [0.365, 0.935, -0.09], "on": "driver door", "pose": "grip" },
-        { "pause": 0.1 },
         { "together": [
           { "sound": "shared/sounds/door-open.mp3" },
-          { "move": "open", "thing": "driver door" },
-          { "inOrder": [{ "pause": 0.3 }, { "move": "reach", "thing": "right arm", "away": true }] }
+          { "move": "unlatch", "thing": "driver door", "by": "right arm", "lean": 0.5 },
+          { "inOrder": [{ "pause": 1.25 }, { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] }] }
         ] },
-        { "move": "duck", "to": "in the driver's seat", "look": [-20, -3.6, -6.03] },
         { "move": "shut", "thing": "driver door" },
         { "move": "hide", "thing": "ceiling lamp" },
         { "move": "reach", "thing": "left arm", "to": [-0.174, 0.245, -0.02], "on": "steering wheel", "pose": "steer" },
@@ -1815,7 +1793,6 @@
     },
     "reversing": {
       "beats": [
-        { "move": "hide", "thing": "collar in the mirror" },
         { "together": [
           { "move": "drive", "thing": "suv", "to": [-4.3, -7.7], "facing": 90, "hurry": true },
           { "move": "slide", "thing": "valet", "to": [1.2, -10.4], "hurry": true },
@@ -1855,7 +1832,7 @@
         { "move": "reach", "thing": "right arm", "away": true },
         { "pause": 0.4 },
         { "sound": "shared/sounds/door-open.mp3" },
-        { "move": "hide", "thing": "collar in the mirror" },
+        { "move": "hide", "thing": "curator in the car" },
         { "move": "appear", "thing": "curator" },
         { "move": "appear", "thing": "captain" },
         { "together": [

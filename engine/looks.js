@@ -3,27 +3,45 @@
 // that are missing fall back to the next best, and in the end to "art".
 
 import { POSES } from '../moves/pose.js';
+import { isFrightened } from './body.js';
 import { toDegrees, turnBetween } from './camera.js';
 
 const WALKING = 0.2; // metres per second; slower than this is standing still
 
+const RUNNING = 3.2; // metres per second, well above the usual walk
+
 const ONE_SIDE = 60; // degrees; a bigger step than this skips a side
+const STEP = 1 / 12; // seconds each side shows while someone turns to set off
+const ROUND = 7; // steps from one look over the shoulder to the next
+const [LOOKS_BACK, LOOKS_AHEAD] = [2, 4.5]; // when in those it begins and ends
 
 /** Every name "looks" can use. */
-export const LOOKS = ['walk', 'cross', 'leave', 'talk', ...POSES.filter((pose) => pose !== 'stand')];
+export const LOOKS = ['walk', 'cross', 'run', 'lookBack', 'leave', 'talk', 'startled', ...POSES.filter((pose) => pose !== 'stand')];
 
 /** Every name "views" can use, and how far round from the front it is seen from. */
 export const VIEWS = { quarter: 45, side: 90, quarterBack: 135, back: 180 };
+
+/** How someone walks when they show each of these sides. */
+const STRIDES = { front: 'walk', side: 'cross', back: 'leave' };
+
+/** The looks that show someone from the side. They are drawn heading right, and flipped to go left. */
+export const SIDEWAYS = ['cross', 'run', 'lookBack'];
+
+/** Which way someone faces, in degrees. Whoever faces the camera turns with it. */
+export function headingOf({ facesCamera, yaw, at }, eye) {
+  return facesCamera ? toDegrees(Math.atan2(eye[0] - at[0], eye[2] - at[2])) - 180 : yaw;
+}
 
 /**
  * The side of someone that faces the eye, as the name of a view or "front", and
  * whether to flip it. One that is missing falls back to the nearest there is.
  * Views are drawn heading right.
  */
-export function viewOf({ at, yaw, views, glance = 0 }, eye, has = (name) => views[name]) {
+export function viewOf(thing, eye, has = (name) => thing.views[name]) {
+  const { at, views, glance = 0 } = thing;
   if (!views) return { name: 'front', mirrored: false };
   const bearing = toDegrees(Math.atan2(eye[0] - at[0], eye[2] - at[2]));
-  const round = turnBetween(0, bearing - (yaw + glance + 180), 1); // yaw 0 faces south
+  const round = turnBetween(0, bearing - (headingOf(thing, eye) + glance + 180), 1); // 0 faces south
   let nearest = 'front';
   let least = Math.abs(round); // how badly the front fits
   for (const [name, degrees] of Object.entries(VIEWS)) {
@@ -47,6 +65,76 @@ export function sideShown(thing, eye, inSight) {
   return { ...view, round };
 }
 
+/** The look for the way someone is going now, or null while they stand. The next best are left to doing(). */
+function goingAs({ walk, looks, steps }) {
+  if (walk.speed <= WALKING) return null;
+  if (walk.way === 'away' && looks.leave) return 'leave';
+  if (walk.way !== 'across' || !looks.cross) return 'walk';
+  if (walk.speed < RUNNING) return 'cross';
+  const step = steps % ROUND;
+  if (looks.lookBack && step >= LOOKS_BACK && step < LOOKS_AHEAD) return 'lookBack';
+  return looks.run ? 'run' : 'cross';
+}
+
+/** How much ground a step of theirs covers now, in metres. A run can have longer ones. */
+export const strideOf = (thing) => lookOf(thing.looks[goingAs(thing)])?.stride ?? thing.usualStride;
+
+const FRONT = { name: 'front', mirrored: false, round: 0 };
+
+/** The side that shows of someone who faces the camera, but turns to where they go. */
+function wantedSide(thing, eye, time) {
+  const going = goingAs(thing);
+  if (going === 'leave') return { name: 'back', mirrored: false, round: (thing.shown?.round || thing.walk.across) < 0 ? -180 : 180 };
+  if (SIDEWAYS.includes(going)) return { name: 'side', mirrored: thing.walk.across < 0, round: thing.walk.across < 0 ? -90 : 90 };
+  const busy = going || thing.talking || thing.hushing || thing.pose !== 'stand' || isStartled(thing, time);
+  if (busy) return FRONT;
+  const view = viewOf(thing, eye);
+  return { ...view, round: VIEWS[view.name] ? VIEWS[view.name] * (view.mirrored ? -1 : 1) : 0 };
+}
+
+/** The side next to the one that shows, on the way to another. Sides without a picture are left out. */
+function nextSide({ views, shown }, wanted) {
+  const way = Math.sign(wanted.round - shown.round);
+  const between = Object.keys(VIEWS)
+    .filter((name) => views[name])
+    .flatMap((name) => [1, -1].map((hand) => ({ name, mirrored: hand < 0, round: VIEWS[name] * hand })));
+  const onTheWay = [FRONT, ...between].filter(({ round }) => (round - shown.round) * way > 0 && (wanted.round - round) * way > 0);
+  return onTheWay.sort((a, b) => (a.round - b.round) * way)[0] ?? wanted;
+}
+
+/**
+ * Someone who faces the camera sets off to one side or away, or stops again.
+ * They turn through every side there is a picture of, one each frame. If they
+ * only look round where they stand, answers the side, for turnRound to turn to.
+ */
+export function setOff(thing, eye, inSight, time) {
+  const wanted = wantedSide(thing, eye, time);
+  if (Math.abs(thing.shown?.round) === 180 && thing.shown.round * wanted.round < 0) thing.shown.round *= -1; // the back is the same from either side
+  const { shown } = thing;
+  const looksRound = !goingAs(thing) && wanted.round !== 0 && Math.abs(shown?.round ?? 0) <= VIEWS.quarter;
+  const back = wanted.round === 0 && (thing.head || Math.abs(shown?.round ?? 0) === VIEWS.quarter) && !thing.settingOff && thing.pose === 'stand' && !thing.talking && !thing.hushing && !goingAs(thing);
+  if (looksRound || back) {
+    thing.settingOff = null;
+    return wanted;
+  }
+  const ahead = thing.head; // it had turned already, so the rest follows at once
+  [thing.turning, thing.head] = [null, null];
+  if (!shown || !inSight || shown.round === wanted.round) {
+    [thing.shown, thing.settingOff, thing.strides] = [wanted, null, Boolean(goingAs(thing))];
+    return null;
+  }
+  const unseen = shown.name !== 'front' && !thing.views[shown.name]; // there is no picture of them standing that way, so they can't wait like that
+  if (thing.settingOff === null && !ahead && !unseen) thing.settingOff = time;
+  else if (ahead || unseen || time - thing.settingOff > STEP * 0.9) {
+    thing.shown = nextSide(thing, wanted);
+    thing.settingOff = thing.shown.round === wanted.round ? null : time;
+  }
+  return null;
+}
+
+/** Is someone throwing their hands up? Only whoever has a picture of that does. They let go of whatever pose they were in. */
+const isStartled = (thing, time) => Boolean(thing.looks.startled) && !thing.talking && thing.walk.speed <= WALKING && isFrightened(thing, time);
+
 /** The picture someone's gesture has got to, if it suits the side that shows. */
 function gesturing({ gesture, gestures }, view, time) {
   if (!gesture || gestures[gesture.which].view !== view) return null;
@@ -58,7 +146,7 @@ function gesturing({ gesture, gestures }, view, time) {
   return null;
 }
 
-/** A look is a path, or { art, frames, framesPerSecond or steps, talk } for an animation. */
+/** A look is a path, or { art, frames, framesPerSecond or steps, talk, left } for an animation. */
 export const lookOf = (look) => (typeof look === 'string' ? { art: look } : look);
 
 /** Every picture of someone besides their everyday one, each as { art, frames, ... }. */
@@ -67,29 +155,39 @@ export function otherPictures({ looks = {}, views = {}, gestures = [], blink, li
   const doing = [looks, ...sides.map((side) => side?.looks)].flatMap((some) => Object.values(some ?? {}).map(lookOf));
   const eyes = [blink, ...sides.map((side) => side?.blink)].filter(Boolean).map(lookOf);
   const mouths = doing.flatMap((look) => (look?.talk ? [lookOf(look.talk)] : []));
+  const lefts = [...doing, ...sides].flatMap((look) => (look?.left ? [{ ...look, art: look.left }] : []));
   const held = gestures.flatMap(({ steps = [] }) => steps.map(([path]) => ({ art: path })));
   const bare = limb ? [{ art: limb }] : []; // of an arm
-  return [...doing, ...mouths, ...sides, ...held, ...eyes, ...bare, ...changes.map(({ art, frames = 4 }) => ({ art, frames }))];
+  return [...doing, ...lefts, ...mouths, ...sides, ...held, ...eyes, ...bare, ...changes.map(({ art, frames = 4 }) => ({ art, frames }))];
 }
 
 /** The side of someone that shows, with what they can do on that side. Without looks of its own, someone turns to the front to do something. */
-const sideOf = ({ art, blink, views }, name) => (name === 'front' ? { art, blink } : lookOf(views[name]));
+const sideOf = ({ art, blink, views }, name) => (name === 'front' ? { art, blink } : (lookOf(views[name]) ?? { art }));
+
+/** Does someone who faces the camera still show another side than the one a look is drawn from? */
+function isTurnedFrom({ facesCamera, shown }, look) {
+  const side = look === 'leave' ? 'back' : SIDEWAYS.includes(look) ? 'side' : 'front';
+  return Boolean(facesCamera && shown) && shown.name !== side;
+}
 
 /** What someone is doing that has a picture of its own: the name of the look and the look itself, or undefined. */
-function doing({ walk, pose, talking, looks }, side, view, has) {
+function doing(thing, side, view, has, time) {
+  const { pose, talking, hushing, looks } = thing;
+  const turning = thing.settingOff != null;
+  let going = goingAs(thing);
+  if (turning && !(going && thing.strides)) return undefined; // first they turn
+  if (turning) going = STRIDES[view]; // on the move they stride on for as long as that side shows
   const wanted = [];
-  if (walk.speed > WALKING) {
-    if (walk.away > 0.6) wanted.push('leave');
-    else if (Math.abs(walk.across) > 0.6) wanted.push('cross');
-    wanted.push('walk');
-  }
+  if (going) wanted.push(going, ...(SIDEWAYS.includes(going) ? ['cross'] : []), 'walk');
+  if (isStartled(thing, time)) wanted.push('startled');
   wanted.push(pose);
-  if (talking && (view === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
+  if ((talking || hushing) && (view === 'front' || side.looks?.talk)) wanted.push('talk'); // nobody sees a mouth from behind
   for (const name of wanted) {
     const own = side.looks?.[name];
     const look = lookOf(own ?? looks[name]);
     const mouth = talking && name === pose && look?.talk && has(lookOf(look.talk).art) ? lookOf(look.talk) : null;
-    if (mouth || (look && has(look.art))) return { name, own: Boolean(own), art: look.art, shows: (mouth ?? look).art };
+    if (!own && isTurnedFrom(thing, name)) return undefined; // the same, one picture before they start to
+    if (mouth || (look && has(look.art))) return { name, own: Boolean(own), art: look.art, shows: (mouth ?? look).art, left: look.left };
   }
 }
 
@@ -97,7 +195,7 @@ function doing({ walk, pose, talking, looks }, side, view, has) {
 function poseOf(thing, time) {
   const view = thing.shown?.name ?? 'front';
   const side = sideOf(thing, view);
-  return doing(thing, side, view, () => true)?.art ?? gesturing(thing, view, time) ?? side.art;
+  return doing(thing, side, view, () => true, time)?.art ?? gesturing(thing, view, time) ?? side.art;
 }
 
 const USUAL = 1 / 3; // seconds to change from one pose to another
@@ -132,7 +230,8 @@ function between({ change }, art) {
 
 /**
  * The loaded art to draw a thing with now, or undefined if it has none.
- * mirrored: "cross" is drawn heading right and flipped to go left.
+ * mirrored: sides, "cross" and "run" are drawn heading right and flipped to go
+ * left, unless they have a picture for the "left".
  * head: the side their head shows, if that has turned before the rest.
  * eyes: which way they look, -1 left and 1 right, if they only do that.
  * eye and time: where it is seen from and when, for people with "views" and
@@ -144,15 +243,18 @@ export function artFor(thing, art, eye, time) {
   const kept = shown && (shown.name === 'front' || has(shown.name)) ? shown : null;
   const view = eye ? (kept ?? viewOf(thing, eye, has)) : { name: 'front', mirrored: false };
   const side = sideOf(thing, view.name);
-  const now = doing(thing, side, view.name, (path) => art.get(path));
-  const mirrored = now && !now.own ? now.name === 'cross' && thing.walk.across < 0 : view.mirrored;
+  const now = doing(thing, side, view.name, (path) => art.get(path), time);
+  const mirrored = now && !now.own ? SIDEWAYS.includes(now.name) && thing.walk.across < 0 : view.mirrored;
   const changing = eye && between(thing, art);
   if (changing) return { picture: changing, mirrored };
+  const left = now && mirrored && !now.own && art.get(now.left);
+  if (left) return { picture: left, mirrored: false };
   if (now) return { picture: art.get(now.shows), mirrored };
   const gesture = art.get(gesturing(thing, view.name, time));
   if (gesture) return { picture: gesture, mirrored };
   const shut = thing.blinking && side.blink && art.get(lookOf(side.blink).art);
-  const seen = { picture: shut || art.get(side.art), mirrored };
+  const turnedLeft = mirrored && art.get(side.left);
+  const seen = turnedLeft ? { picture: turnedLeft, mirrored: false } : { picture: shut || art.get(side.art), mirrored };
   if (!eye || !seen.picture) return seen;
   const { head } = thing;
   const turned = head && art.get(sideOf(thing, head.name)?.art);

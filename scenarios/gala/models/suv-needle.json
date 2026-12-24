@@ -1,0 +1,8 @@
+{
+  "about": "The needle of a dial in the SUV. It points down to the left at zero.",
+  "size": [0.11, 0.11, 0.012],
+  "parts": [
+    {"name": "pointer", "tube": [[0.006, 0.06, 0, 0.006], [-0.04, 0.024, 0, 0.005]], "round": 4, "steps": 1, "color": "#ff5a3a", "glow": true},
+    {"name": "hub", "ball": [0.016, 0.016, 0.008], "at": [0, 0.055, 0], "round": 8, "steps": 3, "color": "#1a1b1e"}
+  ]
+}

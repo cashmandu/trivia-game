@@ -3,18 +3,21 @@ import { facingOf } from '../engine/mounts.js';
 import { between, journey, smooth } from './ease.js';
 import { bendThrough } from './bend.js';
 
-export const VEHICLE_PARTS = ['wheel', 'front wheel', 'steering wheel'];
+export const VEHICLE_PARTS = ['wheel', 'front wheel', 'steering wheel', 'needle'];
 
 const SPEED = 7; // metres a second in town
 const BRAKING = 2; // metres a second lost each second, and gained when pulling away
 const LONGEST_RAMP = 0.8; // most of a drive that goes on braking
 const STEERING = 6; // degrees the steering wheel turns for each degree of the front wheels; less than in a real car, so nobody has to let go of it
 const TAKING_HOLD = 0.6; // seconds until the wheel has caught up with the first bend
+const NEEDLE = 7; // degrees the needle of a dial turns for each metre a second
+const FULL = 200; // and the furthest it goes
+const INSTANT = 0.01; // part of a drive over which its speed is measured
 const WHEELBASE = 0.6; // the front wheels to the back ones, for a vehicle without wheels of its own, out of its length
 
 export default {
   name: 'drive',
-  about: 'A vehicle drives to a place in smooth bends, its nose along the road. Its parts that are a "wheel" or "front wheel" roll and steer with it, and a "steering wheel" turns to match.',
+  about: 'A vehicle drives to a place in smooth bends, its nose along the road. Its parts that are a "wheel" or "front wheel" roll and steer with it, a "steering wheel" turns to match, and a "needle" shows the speed.',
   settings: {
     thing: { type: 'thing', required: true },
     via: { type: 'places', default: [], about: 'places to pass through on the way' },
@@ -42,9 +45,13 @@ export default {
     const base = wheelbase(vehicle, parts);
     const from = parts.map(({ mount, roll }) => ({ roll, yaw: mount.yaw }));
     const straight = parts.map(({ mount }, i) => (mount.straight ??= from[i].yaw));
+    parts.forEach((part) => (part.rests ??= part.roll));
+    const metres = (t) => journey(t, settings.rollingIn ? 0 : ramp, settings.rollingOut ? 0 : ramp) * bend.length;
     let { yaw } = vehicle;
     return (t) => {
-      const along = journey(t, settings.rollingIn ? 0 : ramp, settings.rollingOut ? 0 : ramp) * bend.length;
+      const along = metres(t);
+      const [before, after] = [Math.max(0, t - INSTANT), Math.min(1, t + INSTANT)];
+      const speed = (metres(after) - metres(before)) / Math.max((after - before) * seconds, 0.001);
       vehicle.at = bend.at(along);
       yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
       vehicle.yaw = yaw;
@@ -53,6 +60,10 @@ export default {
       parts.forEach((part, i) => {
         if (part.part === 'steering wheel') {
           part.roll = between(from[i].roll, -steer * STEERING, held);
+          return;
+        }
+        if (part.part === 'needle') {
+          part.roll = part.rests - Math.min(FULL, speed * NEEDLE);
           return;
         }
         // A wheel on the left turns the other way round, as seen from its own side.

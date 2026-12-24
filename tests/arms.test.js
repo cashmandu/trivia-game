@@ -121,7 +121,96 @@ test('everything about an arm survives the trip to a worker', () => {
   assert.doesNotThrow(() => structuredClone(stage.thing('left arm')));
 });
 
+test('an arm is made of whole pixels of the feed, also when that is drawn at twice the size', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], turn: 25 });
+  const fine = new Renderer(FEED.width * 2, FEED.height * 2, { looks: 2 });
+  fine.drawRoom(stage, new Map());
+  let painted = 0;
+  for (let y = 0; y < FEED.height * 2; y += 2) {
+    for (let x = 0; x < FEED.width * 2; x += 2) {
+      const four = [0, 1, FEED.width * 2, FEED.width * 2 + 1].map((off) => fine.owner[y * FEED.width * 2 + x + off]);
+      assert.equal(new Set(four).size, 1, `the pixel at ${x / 2}, ${y / 2}`);
+      painted += Number(four[0] > 0);
+    }
+  }
+  assert.ok(painted > 300, `${painted} pixels`);
+});
+
+test('a hand comes over a handle, opens on the way and closes on it, and is quickest early on', () => {
+  const { stage } = setUp();
+  const step = moves.reach.start(stage, withDefaults(moves.reach, { thing: 'right arm', to: [0.1, 1.2, 0.5], pose: 'grip' }));
+  const at = (t) => {
+    step(t);
+    stage.settle();
+    const { at: hand, grasp } = stage.thing('right arm');
+    return { up: hand[1], left: far(hand, [0.1, 1.2, 0.5]), closed: grasp.amount };
+  };
+  const way = [0, 0.35, 0.66, 1].map(at);
+  assert.ok(way[2].up > 1.21, 'it comes from above');
+  assert.ok(way[2].left < 0.1 * way[0].left, 'most of the way is done early');
+  assert.ok(way[2].closed < way[0].closed && way[2].closed < 0.1, 'the hand opens on its way');
+  assert.equal(way[3].closed, 1);
+  assert.ok(way[3].left < 1e-6);
+});
+
+test('a hand opens a door by its handle, goes along with it and lets go', () => {
+  const { stage, play } = setUp({
+    door: { shape: 'panel', size: [1, 2, 0.05], at: [-0.1, 0.5], swing: 88, color: '#808080' },
+    handle: { shape: 'model', size: [0.2, 0.2, 0.2], on: 'door', at: [0.4, 1, 0], facing: 'south', color: '#ffff00' },
+  });
+  play({ move: 'reach', thing: 'right arm', to: [-0.08, 0.1, -0.1], on: 'handle', pose: 'grip' });
+  const [arm, door, handle] = ['right arm', 'door', 'handle'].map((name) => stage.thing(name));
+  const settings = withDefaults(moves.unlatch, { thing: 'door', by: 'right arm', handle: 'handle', degrees: 40, lean: 0.5 });
+  const seconds = moves.unlatch.pace(stage, settings);
+  const step = moves.unlatch.start(stage, settings);
+  const seen = [];
+  for (let time = 0; time < seconds + 1 / 12; time += 1 / 12) {
+    step(Math.min(1, time / seconds));
+    stage.settle();
+    seen.push({ open: door.open, turned: handle.roll, holds: Boolean(arm.reach.to.on), closed: arm.grasp.to === 'open' ? 1 - arm.grasp.amount : 1, moved: far(stage.camera.at, [0, 0, 0]) });
+  }
+  assert.ok(seen.find(({ open }) => open > 0.02).turned > 30, 'the handle is down before the door opens');
+  assert.ok(seen.some(({ open, holds }) => open > 0.05 && holds), 'the hand goes along');
+  assert.ok(seen.some(({ open, holds }) => open < 0.9 && !holds), 'and lets go before the door stops');
+  assert.ok(seen.find(({ holds }) => !holds).closed < 0.8, 'its fingers are opening by then');
+  assert.ok(seen.at(-1).moved > 0.05, 'the body goes along too');
+  assert.equal(door.open, 1);
+  assert.ok(Math.abs(handle.roll) < 0.001);
+  assert.equal(arm.visible, false);
+});
+
+test('a closed hand hides what goes through it, also where that comes a little nearer', () => {
+  const { stage, renderer, play } = setUp({ bar: { shape: 'box', size: [0.02, 0.3, 0.02], at: [0.1, 1.25, 0.48], color: '#ffff00' } });
+  const shows = (pose) => {
+    play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], pose });
+    renderer.drawRoom(stage, new Map());
+    return renderer.owner.filter((id) => id === 3).length; // the bar comes after the two arms
+  };
+  assert.ok(shows('grip') < 0.7 * shows('spread'));
+});
+
+test('a door needs a hand on it to be opened by hand', () => {
+  const { play } = setUp({ door: { shape: 'panel', size: [1, 2, 0.05], at: [0, 0.6], color: '#808080' } });
+  assert.throws(() => play({ move: 'unlatch', thing: 'door', by: 'right arm' }), /let it "reach"/);
+});
+
 test('only an arm can reach', () => {
   const { play } = setUp({ handle: { size: [0.1, 0.1], at: [0, 1], color: '#ffff00' } });
   assert.throws(() => play({ move: 'reach', thing: 'handle', away: true }), /cannot reach/);
+});
+
+test('the wrist of a hand on a wheel goes part of the way round with it', () => {
+  const wheel = { shape: 'box', size: [0.4, 0.4, 0.05], at: [0, 1, 0.5], color: '#222222' };
+  const { stage, play } = setUp({ wheel, 'other side': { ...wheel, facing: 'north' } });
+  for (const [on, sign] of [['wheel', -1], ['other side', 1]]) {
+    const hand = stage.thing('right arm');
+    play({ move: 'reach', thing: 'right arm', to: [0.19, 0.2, 0], on, pose: 'steer' });
+    assert.ok(Math.abs(hand.follows) < 1e-9);
+    stage.thing(on).roll = 30; // clockwise as seen from behind the wheel
+    stage.settle();
+    assert.ok(hand.follows * sign > 10 && hand.follows * sign < 25, `it turns ${hand.follows} degrees`);
+    play({ move: 'reach', thing: 'right arm', away: true });
+    assert.ok(Math.abs(hand.follows) < 1e-9);
+  }
 });

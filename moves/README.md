@@ -14,7 +14,10 @@ The rules for all movement, in every scenario. The moves in this folder follow t
 8. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
 9. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `throw`, `launch`, `ricochet`, `charge`, `topple`, `shut`, `tumble` and `keel` for these, never a quick `slide` or `look`.
 10. **A walk has a slight bob, and that is all.** The view goes 2.5 centimetres up and down, lowest as every other footstep lands, once a second, in time with the heels recordings. `walk` does this by itself. There is no other bob, and no shake or zoom.
-11. **People carry their weight.** The game leans, nods, turns and settles them by itself, from how they move and what they say, so no scene spells it out. A move that ends in a bang calls `stage.startle(at, power)`, and people near it flinch. The numbers are at the top of `engine/body.js`.
+11. **People are calm, and their body language is natural.** Somebody who stands about keeps still: slow breathing, a blink, once in a while a glance or one gesture. They don't sway, lean, nod or fidget. Only make them do more when the story says so. The game does all of this by itself, so no scene spells it out. A move that ends in a bang calls `stage.startle(at, power)`, and people near it flinch.
+12. **Only the part that acts changes.** From one picture to the next, every pixel that has no reason to move stays exactly the same. A pose keeps the legs, feet and clothes of the standing picture, and only the arm and the head differ. A breath lifts the chest and shoulders by one pixel, holds, and lets go. This doesn't go for walking, running and falling, where all of someone moves.
+13. **Nobody changes shape while they talk.** Their outline and size stay exactly the same: only the mouth moves, and now and then they blink. One clear pose, held still, is enough for a line.
+14. **Gestures and talking run at 6 pictures a second, walking and fast moments at 12.** The screen shows 12, so each picture of a gesture stays for two. A gesture is a few clear poses, not many in-betweens: go there quickly, hold the pose for a second or more, and come back. Never piece a pose together from arms and heads that were cut out and turned.
 
 ## The numbers
 
@@ -24,6 +27,8 @@ They are in `pace.js`, and for cars in `drive.js` and `duck.js`, so changing one
 | --- | --- | --- |
 | Walking | 2.4 metres a second, plus 0.6 seconds to get going and stop | Twice as fast |
 | Turning | 0.35 seconds, plus 1 second for every 100 degrees | Twice as fast |
+| A hand reaching for something | 0.3 seconds, plus 1 second for every 1.5 metres; quickest after a third of the time | Twice as fast |
+| A hand opening a door | The handle is down after 0.4 seconds and the door gives just before; then 0.35 seconds, plus 1 second for every 75 degrees | Twice as fast |
 | Fastest turn at any moment | 160 degrees a second | 320 |
 | Driving | 7 metres a second, 3.5 seconds to get going or stop | Twice as fast |
 | Climbing out of a car | 1.7 seconds, after turning to the door | Twice as fast |

@@ -94,7 +94,7 @@ test('the shortcuts for speed give the same light as asking them all', () => {
       // The top of a doorway is lit beforehand, by the floor under it.
       if (!renderer.depth[index] || renderer.owner[index] || renderer.glow[index]) continue;
       const { normal } = renderer.normals[renderer.facing[index]];
-      const light = lightAt([...renderer.places.slice(index * 3, index * 3 + 3)], museum.ambient, lamps, normal);
+      const light = lightAt([...renderer.lighting.places.slice(index * 3, index * 3 + 3)], museum.ambient, lamps, normal);
       light.forEach((value, i) => {
         off.push(Math.abs(((pixels[index] >> (i * 8)) & 255) - 128 * value));
       });

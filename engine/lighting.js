@@ -10,7 +10,7 @@ const BRIGHTEST = 0.35; // how far past its painted colour the light can push so
 const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
 const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
-const SPOT = new Float64Array(7);
+const SPOT = new Float64Array(8);
 const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
 /** Every lamp in the room now: fixed lights, lit things and flashes. */
@@ -53,7 +53,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     view: null, // what it sees, once its shadows are worked out
     inner: Math.cos(half * 0.35), // full strength inside this
     outer: Math.cos(half), // nothing outside this
-    walls: blocking.filter((wall) => isNear(wall, x, z, reach)),
+    walls: blocking.filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
   };
 }
 
@@ -74,16 +74,18 @@ export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls,
   SPOT[3] = nx;
   SPOT[4] = ny;
   SPOT[5] = nz;
-  reachingSpot(lamp, SPOT, upright, walls, round, self);
+  reachingSpot(lamp, SPOT, upright, walls, lamp.view, round, self);
   return SPOT[6];
 }
 
 /**
- * The same for a spot, which is [x, y, z, nx, ny, nz, and the answer]. Every
+ * The same for a spot, which is [x, y, z, nx, ny, nz, the answer, and what of
+ * the lamp shows]. That last one is left as it is where nothing is in the way.
+ * It becomes 0 in a shadow, NaN at the edge of one and -1 behind a wall. Every
  * pixel asks this of many lamps. Handing over numbers one by one would leave a
  * lot to clean up after each picture.
  */
-export function reachingSpot(lamp, spot, upright, walls, round, self) {
+export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
   spot[6] = 0;
   const x = spot[0];
   const y = spot[1];
@@ -106,12 +108,21 @@ export function reachingSpot(lamp, spot, upright, walls, round, self) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
     straight *= smooth((along - lamp.outer) / (lamp.inner - lamp.outer));
   }
-  if (straight > 0 && lamp.view) straight *= lamp.view.shows(spot, OFF_A_SOLID, self);
+  if (straight > 0 && view) {
+    const share = view.shows(spot, OFF_A_SOLID, self);
+    straight *= share;
+    spot[7] = share > 0 && share < 1 ? NaN : share;
+  }
   if (straight === 0 && lamp.bounce === 0) return;
   const bounced = lamp.bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing);
   const fromX = x + nx * OFF_THE_WALL;
   const fromZ = z + nz * OFF_THE_WALL;
-  for (let i = 0; i < walls.length; i++) if (blocks(walls[i], lamp, fromX, y, fromZ)) return;
+  for (let i = 0; i < walls.length; i++) {
+    if (blocks(walls[i], fromX, y, fromZ)) {
+      spot[7] = -1;
+      return;
+    }
+  }
   spot[6] = (1 - far) * (1 - far) * (straight + bounced);
 }
 
@@ -173,7 +184,7 @@ export function stillReaching(candidates, low, high) {
     const walls = [];
     let reaches = true;
     for (const wall of before) {
-      const shade = shades(wall, lamp, low, high);
+      const shade = shades(wall, low, high);
       if (shade === 'all') reaches = false;
       if (shade === 'some') walls.push(wall);
       if (!reaches) break;
@@ -253,30 +264,52 @@ function isNear({ x, z, east, north, start, end }, lampX, lampZ, reach) {
   return Math.hypot(x + east * along - lampX, z + north * along - lampZ) < reach;
 }
 
-/** Metres to one side of the wall, or the other side when negative. */
-const sideOf = (wall, x, z) => wall.east * (z - wall.z) - wall.north * (x - wall.x);
+/**
+ * A part of a wall as one lamp has it: how to tell how far to the lamp's side of
+ * it a point is, and how far that is for the lamp. Working that out beforehand
+ * matters, because every pixel asks it of many walls.
+ */
+function seenBy({ x, z, east, north, start, end, bottom, top }, lampX, lampY, lampZ) {
+  const side = east * (lampZ - z) - north * (lampX - x);
+  const way = side > 0 ? 1 : -1;
+  return {
+    toX: -north * way,
+    toZ: east * way,
+    off: (north * x - east * z) * way,
+    lamp: side * way,
+    on: way > 0 ? Number.MIN_VALUE : 0, // a point this far to the lamp's side, or further, has nothing in its way
+    east,
+    north,
+    along: x * east + z * north, // where along its line the wall is measured from
+    ofLamp: lampX * east + lampZ * north, // and where along it the lamp is
+    lampY,
+    start,
+    end,
+    bottom,
+    top,
+  };
+}
 
-/** Is it in the way between the lamp and a point? */
-function blocks(wall, lamp, x, y, z) {
-  const ofLamp = sideOf(wall, lamp.x, lamp.z);
-  const ofPoint = sideOf(wall, x, z);
-  if (ofLamp > 0 === ofPoint > 0) return false;
-  const share = ofPoint / (ofPoint - ofLamp); // of the way from the point to the lamp
-  const along = (x + (lamp.x - x) * share - wall.x) * wall.east + (z + (lamp.z - z) * share - wall.z) * wall.north;
+/** Metres to the lamp's side of a wall, or to the far side when negative. */
+const sideOf = (wall, x, z) => wall.toX * x + wall.toZ * z + wall.off;
+
+/** Is a wall in the way between the lamp and a point? */
+function blocks(wall, x, y, z) {
+  const ofPoint = wall.toX * x + wall.toZ * z + wall.off;
+  if (ofPoint >= wall.on) return false;
+  const share = ofPoint / (ofPoint - wall.lamp); // of the way from the point to the lamp
+  const ownAlong = x * wall.east + z * wall.north;
+  const along = ownAlong + (wall.ofLamp - ownAlong) * share - wall.along;
   if (along < wall.start || along > wall.end) return false;
-  const up = y + (lamp.y - y) * share;
+  const up = y + (wall.lampY - y) * share;
   return up >= wall.bottom && up <= wall.top;
 }
 
 /** Does a wall keep a lamp's light from "all", "some" or "none" of a box? */
-function shades(wall, lamp, low, high) {
-  const ofLamp = sideOf(wall, lamp.x, lamp.z);
+function shades(wall, low, high) {
+  const { toX, toZ, off, east, north, lampY, start, end, bottom, top } = wall;
   // Most walls have the lamp and the whole box on one side. Rule those out first.
-  const a = sideOf(wall, low[0], low[2]);
-  const b = sideOf(wall, low[0], high[2]);
-  const c = sideOf(wall, high[0], low[2]);
-  const d = sideOf(wall, high[0], high[2]);
-  if (ofLamp > 0 ? Math.min(a, b, c, d) > -2 * OFF_THE_WALL : Math.max(a, b, c, d) < 2 * OFF_THE_WALL) return 'none';
+  if ((toX > 0 ? low[0] : high[0]) * toX + (toZ > 0 ? low[2] : high[2]) * toZ + off > -2 * OFF_THE_WALL) return 'none';
   let [left, right, under, over] = [0, 0, 0, 0]; // corners whose light passes the wall on that side
   let [same, through] = [0, 0];
   for (let corner = 0; corner < 8; corner++) {
@@ -285,18 +318,19 @@ function shades(wall, lamp, low, high) {
     const z = corner & 4 ? low[2] : high[2];
     const ofPoint = sideOf(wall, x, z);
     // On the wall itself is no obstacle: a surface facing away gets no light anyway.
-    if (ofLamp > 0 === ofPoint > 0 || Math.abs(ofPoint) < 2 * OFF_THE_WALL) {
+    if (ofPoint > -2 * OFF_THE_WALL) {
       same++;
       continue;
     }
-    const share = ofPoint / (ofPoint - ofLamp);
-    const along = (x + (lamp.x - x) * share - wall.x) * wall.east + (z + (lamp.z - z) * share - wall.z) * wall.north;
-    const up = y + (lamp.y - y) * share;
-    if (along < wall.start) left++;
-    if (along > wall.end) right++;
-    if (up < wall.bottom) under++;
-    if (up > wall.top) over++;
-    if (along >= wall.start && along <= wall.end && up >= wall.bottom && up <= wall.top) through++;
+    const share = ofPoint / (ofPoint - wall.lamp);
+    const ownAlong = x * east + z * north;
+    const along = ownAlong + (wall.ofLamp - ownAlong) * share - wall.along;
+    const up = y + (lampY - y) * share;
+    if (along < start) left++;
+    if (along > end) right++;
+    if (up < bottom) under++;
+    if (up > top) over++;
+    if (along >= start && along <= end && up >= bottom && up <= top) through++;
   }
   if (through === 8) return 'all';
   return same === 8 || left === 8 || right === 8 || under === 8 || over === 8 ? 'none' : 'some';

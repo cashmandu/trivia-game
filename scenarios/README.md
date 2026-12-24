@@ -118,6 +118,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
+| `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
 | `hold` | A thing comes up in front of the lens and stays there, such as somebody else's hand or a map. For the hands of the person on the feed, use `reach`. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs |
@@ -158,19 +159,20 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 | Key | Meaning |
 | --- | --- |
-| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. A `panel` can have a `model` as well, for a door or curtain that swings and keeps light out. See [3D models](#3d-models) |
+| `shape` | `card` always faces the viewer (the default), and leans over when they look steeply up at it. `panel` is flat and fixed, like a door. `box` is solid and needs a third size, its depth. `model` is a 3D shape and needs a depth too. A `panel` can have a `model` as well, for a door or curtain that swings and keeps light out. See [3D models](#3d-models). `mirror` is flat too, and shows what is in front of it. See [Mirrors](#mirrors) |
+| `round`, `wide` | For a `mirror`. See [Mirrors](#mirrors) |
 | `facing` | `north`, `south`, `east` or `west`, for panels, boxes, models and people with `views`. Or degrees: 0 is south, 90 west, 180 north and 270 east |
 | `model` | The file with the shape of a `model` |
 | `art` | See below |
 | `sides` | Pictures for the sides of a `box`: `front`, `back`, `left`, `right`, `top` and `bottom`, left and right as you face its front. Any left out show `art`, or the plain colour |
 | `looks` | Other pictures, for when it is doing something. See below |
-| `views` | Pictures of someone from other sides. See below |
+| `views` | Pictures of someone from other sides. With them, `"facing"` can also be `"camera"`. See below |
 | `blink` | The front of someone again, with their eyes shut. See below |
-| `idle` | `true` for someone who breathes and shifts their weight while they stand still, or `"seated"` on a chair. See below |
+| `idle` | `true` for someone who breathes, blinks and looks aside now and then while they stand still, or `"seated"` on a chair. See below |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `stride` | Metres that one step covers in the pictures of them walking. See below |
-| `changes` | Pictures in between two others, so that arms move instead of jumping. See below |
-| `eyes`, `loose` | Where their eyes are on `art`, and whether they wear long clothes. See below |
+| `changes` | Pictures in between two others, such as someone turning round. See below |
+| `eyes` | Where their eyes are on `art`. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
@@ -186,7 +188,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 
 Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
-- **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`.
+- **An image**, such as `art/bust.png`. For animation, put equal frames side by side and set `frames` and `framesPerSecond`. With `order`, such as `[0, 1, 2, 1]`, they show in that order and can come back.
 - **Code**, such as `art/clock.js`. It exports a `size` in pixels and a `draw(surface, { time, thing })`.
 
 **People and hands** can have a picture for each thing they do, in `looks`:
@@ -206,23 +208,26 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | Look | Shown while they are |
 | --- | --- |
 | `walk` | Walking, mostly toward the viewer |
-| `cross` | Walking sideways. Draw them heading right; it is flipped for left |
+| `cross` | Walking sideways. Draw them heading right; it is flipped for left. Someone with a flower or a badge on one side needs a second strip, heading left, with it where it belongs, in `left`, such as `"left": "art/buyer-cross-left.png"` |
 | `leave` | Walking away, seen from behind |
+| `run` | Running sideways, drawn heading right, above 3.2 metres a second. Without it, `cross` shows |
+| `lookBack` | The same as `cross` or `run`, with their head turned to look behind them. Shows for two steps and a half out of seven |
+| `startled` | Hands up in fright. Shows for a moment when something heavy lands or breaks close by |
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
-For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Sixteen look smooth. A strip may be wider than `art`, to make room for a long step, but must be as tall.
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. A strip may be wider than `art`, to make room for a long step, but must be as tall. A strip can have a `stride` of its own, such as for a run.
 
 `stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
 
-The screen shows 12 pictures a second, so give `talk` 24 frames at 12 `framesPerSecond`, which is two seconds of talking. The first frame has the mouth shut: everyone starts there, a breath before their first word.
+Give `talk` 6 `framesPerSecond`. Store each different mouth once, three to six of them, and say in `order` which one shows when, counting from 0, for two seconds or more. **Only the mouth and the eyes may differ from frame to frame**, so nobody changes shape while they talk. The first frame has the mouth shut: everyone starts there, and goes back to it for a moment after their last word.
 
 A pose can have a strip of its own with the mouth moving, in `talk`. It shows when they speak in that pose:
 
 ```json
 "looks": {
   "cross": { "art": "art/dealer-cross.png", "frames": 4, "steps": 2 },
-  "point": { "art": "art/dealer-explain.png", "talk": { "art": "art/dealer-explain-talk.png", "frames": 2, "framesPerSecond": 5 } }
+  "point": { "art": "art/dealer-explain.png", "talk": { "art": "art/dealer-explain-talk.png", "frames": 3, "order": [0, 1, 2, 1, 0, 2, 2, 1, 2, 0, 1, 0], "framesPerSecond": 6 } }
 }
 ```
 
@@ -230,16 +235,15 @@ A pose can have a strip of its own with the mouth moving, in `talk`. It shows wh
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
-**Pictures in between** make someone's arms travel from one pose to another. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
+**Pictures in between** take someone from one picture to another in steps, such as half-turned on the way round. Use whole pictures of them, not ones pieced together from cut-out arms, and leave them out if you have none. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
 
 ```json
 "changes": [
-  { "from": "art/dealer.png", "to": "art/dealer-explain.png", "art": "art/dealer-to-explain.png" },
-  { "from": "art/dealer-explain.png", "to": "art/dealer-loupe.png", "art": "art/dealer-explain-to-loupe.png" }
+  { "from": "art/dealer.png", "to": "art/dealer-back.png", "art": "art/dealer-turning.png", "frames": 3 }
 ]
 ```
 
-One strip does for both ways: it plays backward to go back. It takes as long as the `pose` move does. It works for `art`, `looks`, `views` and the pictures in `gestures`, and any two that no strip joins change at once, as before.
+One strip does for both ways: it plays backward to go back. It takes as long as the `pose` move does. It works for `art`, `looks`, `views` and the pictures in `gestures`, and any two that no strip joins change at once.
 
 **People who face one way** can have a picture for each side they are seen from, in `views`. The game shows the one that fits where the person on the feed is standing, so guests in a group keep facing each other as someone walks past:
 
@@ -252,6 +256,8 @@ One strip does for both ways: it plays backward to go back. It takes as long as 
 
 `art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. While someone is in sight they never skip a side, so with only some of the pictures they keep the one they show until they are out of the picture. Someone who walks, poses, or talks towards us shows their `looks` instead.
 
+**People who face us** and then go somewhere turn round on the way with `"facing": "camera"`. Give them `views` too. They face whoever is on the feed, and when they set off to a side or away, or stop, they turn through the pictures of the sides in between, one each frame, instead of flipping. A view can have a picture for `left` too, for a flower or a badge that must not change sides: `"quarter": { "art": "art/buyer-quarter.png", "left": "art/buyer-quarter-left.png" }`.
+
 Someone who faces a friend can also talk and pose without turning to us. Give that view its own `looks`, and `blink` if you have it, made from that side and flipped along with it:
 
 ```json
@@ -259,13 +265,13 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
   "quarter": {
     "art": "art/baron-quarter.png",
     "blink": "art/baron-quarter-blink.png",
-    "looks": { "talk": { "art": "art/baron-quarter-speaking.png", "frames": 2, "framesPerSecond": 5 }, "raise": "art/baron-quarter-sip.png" }
+    "looks": { "talk": { "art": "art/baron-quarter-speaking.png", "frames": 3, "order": [0, 1, 2, 1, 2, 0], "framesPerSecond": 6 }, "raise": "art/baron-quarter-sip.png" }
   },
   "back": "art/baron-back.png"
 }
 ```
 
-**People who wait about** come alive with `"idle": true`. They breathe, shift their weight with their feet planted, and, if they have `views`, glance aside, each in their own time. They calm down while they walk, talk or pose. With `"idle": "seated"` they are much calmer and only the top 30% of the picture moves, so draw the back of their chair lower than that. For the odd bigger gesture, add pictures and how many seconds each is held:
+**People who wait about** come alive with `"idle": true`. They breathe slowly and, if they have `views`, glance aside once in a while, each in their own time. While they walk, talk or pose they don't even do that. With `"idle": "seated"` they are calmer still and only the top 30% of the picture moves, so draw the back of their chair lower than that. Give them `views` as well if the camera moves past them: they then stay as they sit, and only their head turns to look round. For the odd bigger gesture, add pictures and how many seconds each is held:
 
 ```json
 "gestures": [
@@ -274,22 +280,21 @@ Someone who faces a friend can also talk and pose without turning to us. Give th
 ]
 ```
 
-A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 6 to 14 seconds, by someone in the picture and close enough to notice, and never more than two at once. Give one where they laugh `"laugh": true`: their shoulders shake, and a friend beside them who has one too joins in a moment later. A look can have it as well.
+A gesture only plays while its `view` is the side that shows, so make its pictures from that side and the same size. The game keeps them rare: one every 10 to 24 seconds, by someone in the picture and close enough to notice, and one person at a time. Give one where they laugh `"laugh": true`, and a friend beside them who has one too joins in a moment later.
 
 **What everyone does by themselves.** You never write these in a scenario:
 
-- They lean into a walk, settle after it, and give a little at the knees when their arms come to rest.
-- They breathe in before a line and nod on its long words, its LOUD words and the last word of a sentence. So write the line the way it should sound.
-- Whoever stands within 3.5 metres looks at the one who speaks, and nods now and then if they have a part to play.
+- They keep still. While they talk or hold a pose, their outline doesn't change at all.
+- After a line they hold their pose for a moment, in case they go on.
+- Whoever has a part in the conversation and stands within 3.5 metres looks at the one who speaks.
 - Eyes go first, then the head, then the shoulders. For someone without `views` only the eyes can, so say where they are in `eyes`: for each, the pixel where its dark row starts and how many pixels it is long, such as `[[35, 10, 3], [40, 10, 4]]`.
-- Some of them look up when the person on the feed comes close.
+- A few of them look up when the person on the feed comes close.
 - They flinch and look round when something heavy lands, falls over, breaks, slams, flashes, bursts or charges, and recoil when someone rushes past them.
-- With `"loose": true`, for gowns and long coats, the clothes swing a little after the person does.
 - Nobody does any of it at the same moment as anybody else.
 
 ### Hands and arms
 
-The person on the feed has arms, so a hand never floats about on its own. An arm hangs from the shoulder and bends at the elbow and the wrist. It is flat pictures on real bones, drawn in the room at its true size, so the lamps light it and things can be in front of it. Give each room where you see them a `left arm` and a `right arm`:
+The person on the feed has arms, so a hand never floats about on its own. An arm hangs from the shoulder and bends at the elbow and the wrist. It is flat pictures on real bones, drawn in the room at its true size, so the lamps light it and things can be in front of it. Its pixels are as large as those of the scene, however fine its pictures are. Give each room where you see them a `left arm` and a `right arm`:
 
 ```json
 "right arm": {
@@ -299,23 +304,41 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 }
 ```
 
-`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the bare arm, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
+`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop` and `tug`. An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
-The move `reach` does the rest:
+The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors:
 
 ```json
 { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip" },
-{ "together": [{ "move": "swing", "thing": "door handle", "degrees": 55, "times": 0.5, "seconds": 0.9 }, { "move": "open", "thing": "door" }] },
-{ "move": "reach", "thing": "right arm", "away": true }
+{ "together": [
+  { "move": "unlatch", "thing": "door", "by": "right arm", "handle": "door handle", "degrees": 40, "lean": 0.75 },
+  { "inOrder": [{ "pause": 0.75 }, { "move": "walk", "to": "inside" }] }
+] }
 ```
 
-- `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel.
+- `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel. When that turns, the wrist gives way as a real one does: it goes part of the way round with the wheel, and the arm does the rest.
+- The hand is quickest early on and slows down for the last bit. It opens on the way, comes over the thing, and closes once it is there. `over` changes how far it comes over it, in metres; less than 0 comes from underneath.
+- `unlatch` opens something by the handle that the hand is on. Leave out `handle` if the handle is part of the door. With `degrees` it turns about its middle, like a lever, and without it opens on its own hinge. The hand goes along until the arm is too short or the door is nearly half open, and then lets go and drops out of sight, so no `away` is needed. `lean` is how much the body goes along. Let them walk on, or climb in, while the door is still opening, as people do.
 - `inFront` holds the hand up in front of the eyes instead, as [right, up, ahead] in metres.
 - `away` lets go and brings the hand down, out of sight. `down` lets the arm hang with whatever is in the hand, such as a case. It swings while they walk, and shows when they look down. `turn` bends the wrist.
 - Leave out `seconds` and the hand takes its usual time. `hurry` is twice as fast, for a fright.
 - An arm is as long as a real one, about 0.65 m from the shoulder to the wrist when it is stretched. So stand close enough: a hand that cannot get there stops short.
 - To put something in a hand, set `"on": "right arm"` on it, measured from the spot the hand holds. To pick something up, `carry` it `"by": "right arm"`.
 - Look at what the hand does. Arms come from below, so what you see of them depends on where the person looks.
+
+### Mirrors
+
+A thing with the shape `mirror` shows the room in front of it, the way a real one does: what is in it moves as the person looking into it moves. Behind it goes a frame, or the housing of a car mirror, which is a thing or a part of a model.
+
+```json
+"mirror": { "shape": "mirror", "size": [0.235, 0.07], "round": true, "at": [0, 1.485, -0.442], "facing": -162, "tip": 8, "on": "van" }
+```
+
+- `facing` is the side it shows, as for a `panel`, and `tip` turns it up or down. To show someone what is straight behind them, turn it half way between them and that.
+- `round` rounds its corners.
+- `wide` is for one that bulges, such as the mirror on a car door: 2 shows twice as much, half as large.
+- The person who looks into it never shows in it. Neither do other mirrors.
+- The room is drawn once more for each mirror that shows, so keep them small, as on a car, and use only a few. One that is less than 8 pixels wide, or seen from behind, costs nothing and shows its frame.
 
 ### 3D models
 
@@ -364,7 +387,7 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 ```
 
 - `at` and `facing` of a part are measured from the middle of what it is `on`, as if that faced south. So a car's nose is at smaller norths, and east is the driver's left.
-- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"` or `"steering wheel"`.
+- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"`, `"steering wheel"` or `"needle"`. A needle is that of a dial: it goes up as the car speeds up, and falls back to where its `roll` puts it as the car stops.
 - `covers`, `[width, depth]`, is the ground that the whole keeps in shadow. Any wide model needs it, because without it the shadow is a circle as wide as the model. `false` is for no shadow, such as for the front of a building with a doorway in it.
 - A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
 - A part can `slide` as well. The places are then measured like its `at`, so a hand that slides to a handle `on` a door goes along as the door opens.

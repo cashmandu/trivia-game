@@ -5,6 +5,7 @@
 // one solid colour.
 
 import { color, pack } from './surface.js';
+import { isOutside, toView } from './camera.js';
 import { lightAt } from './lighting.js';
 import { scatter } from './lens.js';
 
@@ -22,7 +23,13 @@ const FROTH = [225, 240, 238];
 
 /** Turn everything seen through water, and the surface itself, into its colours. lamps are the ones in the room. */
 export function drawWater(renderer, stage, lamps) {
-  for (const water of stage.room.water ?? []) new Pool(renderer, stage, lamps, water).draw();
+  for (const water of stage.room.water ?? []) if (isInSight(water, renderer)) new Pool(renderer, stage, lamps, water).draw();
+}
+
+/** Could any of a pool be in the picture? From under the water it always is. */
+function isInSight({ area: [x1, z1, x2, z2], height = 0 }, { view, surface }) {
+  if (view.eye[1] < height) return true;
+  return !isOutside([[x1, z1], [x2, z1], [x2, z2], [x1, z2]].map(([x, z]) => toView(view, [x, height, z])), view, surface);
 }
 
 /** Is a point under water? Gives the height of the surface over it, or null. */

@@ -3,13 +3,13 @@
 // Each pixel is worked out once, so it still ends up one solid colour.
 
 import { pack } from './surface.js';
-import { toView } from './camera.js';
+import { isOutside, toView } from './camera.js';
 import { gleam, lampsReaching, lightAt, parts } from './lighting.js';
 
-const FROM_INSIDE = 0.45; // how much of the tint someone behind the glass notices, whose eyes are used to it
+const FROM_INSIDE = 0.62; // how much of the tint someone behind the glass notices, whose eyes are used to it
 const STRAIGHT_ON = 0.08; // how much shows in glass seen from straight ahead
-const ASIDE = 0.45; // and how much more at a slant
-const GLINT = 190; // how bright a lamp glints in it, out of 255
+const ASIDE = 0.22; // and how much more at a slant
+const GLINT = 70; // how bright a lamp glints in it, out of 255
 const DAZZLING = 205; // a lamp this bright, out of 255, shines through any tint
 const SPOT = new Float64Array(6); // a place on the glass, and which way it faces there
 const STREET = [150, 132, 108]; // what is around it, in full light
@@ -25,6 +25,7 @@ export function drawGlass(renderer, panes, { room }, lamps) {
   const sky = parts(room.sky ?? '#000000').map((value) => value * 255);
   const drawn = panes
     .map((pane) => ({ ...pane, seen: pane.points.map((point, i) => [...toView(view, point), ...pane.normals[i]]) }))
+    .filter(({ seen }) => !isOutside(seen, view, surface))
     .sort((a, b) => far(b) - far(a));
   for (const { points, seen, normals, tint, paint } of drawn) {
     const normal = [0, 1, 2].map((k) => (normals[0][k] + normals[1][k] + normals[2][k]) / 3);
@@ -32,8 +33,8 @@ export function drawGlass(renderer, panes, { room }, lamps) {
     const keep = 1 - tint * (outside ? 1 : FROM_INSIDE);
     const through = parts(paint).map((value) => keep * (0.6 + 0.4 * value));
     const middle = [0, 1, 2].map((k) => (points[0][k] + points[1][k] + points[2][k]) / 3);
-    const light = outside ? lightAt(middle, room.ambient, lamps, normal) : null;
-    const near = outside ? lampsReaching(lamps, middle, middle).map(({ lamp }) => lamp) : [];
+    let light; // on a pane seen from outside, and the lamps near it, once some of it turns out to show
+    let near;
     fill(seen, view, surface, (index, right, up, forward, nx, ny, nz) => {
       if (1 / forward <= depth[index]) return;
       const under = surface.pixels[index];
@@ -43,6 +44,8 @@ export function drawGlass(renderer, panes, { room }, lamps) {
       green *= through[1] + (1 - through[1]) * dazzles;
       blue *= through[2] + (1 - through[2]) * dazzles;
       if (outside) {
+        light ??= lightAt(middle, room.ambient, lamps, normal);
+        near ??= lampsReaching(lamps, middle, middle).map(({ lamp }) => lamp);
         const across = right * view.cosLean + up * view.sinLean;
         const over = up * view.cosLean - right * view.sinLean;
         const ahead = forward * view.cosPitch - over * view.sinPitch;

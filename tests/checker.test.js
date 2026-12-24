@@ -37,6 +37,10 @@ const mistakes = {
   'a misspelled setting': [({ scenes }) => (scenes.shield.beats[1].turnz = 2), /has no setting "turnz"/],
   'a move on a missing thing': [({ scenes }) => (scenes.shield.beats[1].thing = 'spoon'), /no thing "spoon"/],
   'a speaker nobody introduced': [({ scenes }) => (scenes.shield.beats[0].speaker = 'bob'), /"bob" speaks/],
+  'a crate with the corners of a mirror': [
+    (_, rooms) => (Object.values(rooms)[0].things.crate = { size: [1, 1], at: [0, 0], round: true }),
+    /thing "crate" .* has "round", which only a mirror can have/,
+  ],
   'a wheel on a car that is not there': [
     (_, rooms) => (Object.values(rooms)[0].things.wheel = { size: [1, 1], at: [0, 0], on: 'cart' }),
     /"wheel" in room "\w+" is on "cart", which is not in the room/,
@@ -97,6 +101,7 @@ const mistakes = {
     (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { shape: 'model', size: [1, 1, 1], model: 'models/x.json' }),
     /models\/x.json does not exist/,
   ],
+  'someone turning with the camera without pictures for it': [(_, rooms) => (rooms.gatehouse.things.knight.facing = 'camera'), /needs "views" to turn with/],
   'a view with no way to face': [(_, rooms) => (rooms.gatehouse.things.knight.views = { side: 'art/x.png' }), /needs a "facing"/],
   'a gesture for a side that is not there': [
     (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { idle: true, gestures: [{ view: 'side', steps: [['art/x.png', 1]] }] }),

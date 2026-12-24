@@ -24,7 +24,7 @@ Ask for all of a character's pictures at once, on one sheet, before any of them 
 | Ask for | Claude makes from it |
 | --- | --- |
 | Standing: front, half-turned to us, side, half-turned away, back | the same facing left, blinks, breathing, other clothes and hair |
-| If they gesture, half-turned to us: glass raised, sipping, laughing, talking | the way into the gesture and back |
+| If they gesture, half-turned to us: glass raised, sipping, laughing, talking | standing again |
 
 ### Character who speaks
 
@@ -60,19 +60,19 @@ Say what each leg and arm does in every picture, or the generator repeats the sa
 
 Strips of someone walking, and the pictures with moving mouths and shut eyes, are built this way from the pictures below.
 
-- **In between:** `<one>-to-<other>` is a strip of 4 pictures on the way from one pose to another, such as `dealer-to-explain`. All of them are listed in `changes` in `stage.json`, not here.
-- **Walking:** strips of 16, two steps long. Those seen from the side can be wider than the size given here, to make room for the step.
-- **Talking:** strips of 24, two seconds long. The first has the mouth shut.
+- **Walking:** strips of 8, two steps long: foot lands, weight down, legs pass, up, and the same with the other leg. Those seen from the side can be wider than the size given here, to make room for the step.
+- **Talking:** a strip with each different mouth once, and in some a blink. `order` in `stage.json` says which shows when, 6 a second. The rest is one of the pictures below, the same in every frame. The first has the mouth shut.
+- **Poses** are whole pictures, and nothing is pieced together between them. Where a pose has the same legs, feet and clothes as the standing picture, those are the very same pixels, so only the part that acts changes. Ask for new poses that way: the same person in the same stance, with only the arm and head different.
 
 ## Concierge
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `concierge` | 0.94 x 1.80 | standing | `art` |
-| `concierge-talk` | 0.94 x 1.80 | talking, a strip of 24 | look `talk` |
+| `concierge-talk` | 0.94 x 1.80 | talking, a strip of 4 | look `talk` |
 | `concierge-blink` | 0.94 x 1.80 | standing, eyes shut | `blink` |
-| `concierge-cross` | 0.94 x 1.80 | walking sideways, a strip of 16 | look `cross` |
-| `concierge-leave` | 0.94 x 1.80 | walking away, a strip of 16 | look `leave` |
+| `concierge-cross` | 0.94 x 1.80 | walking sideways, a strip of 8 | look `cross` |
+| `concierge-leave` | 0.94 x 1.80 | walking away, a strip of 8 | look `leave` |
 | `concierge-reach` | 0.94 x 1.80 | welcoming | look `reach` |
 
 ## Dealer
@@ -80,33 +80,37 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `dealer` | 0.84 x 1.82 | standing | `art` |
-| `dealer-talk` | 0.84 x 1.82 | talking, a strip of 24 | look `talk` |
+| `dealer-talk` | 0.84 x 1.82 | talking, a strip of 3 | look `talk` |
 | `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
-| `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 16 | look `cross` |
-| `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 16 | look `leave` |
+| `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 8 | look `cross` |
+| `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 8 | look `leave` |
+| `dealer-quarter` | 0.84 x 1.82 | half-turned to us | view `quarter` |
+| `dealer-side` | 0.84 x 1.82 | from the side | view `side` |
+| `dealer-quarter-back` | 0.84 x 1.82 | half-turned away | view `quarterBack` |
+| `dealer-startled` | 0.84 x 1.82 | hands up in fright | look `startled` |
 | `dealer-raise` | 0.84 x 1.82 | with his loupe | look `raise` |
 | `dealer-reach` | 0.84 x 1.82 | parting the curtain | look `reach` |
 | `dealer-loupe` | 0.84 x 1.82 | lowering his loupe | look `grip` |
 | `dealer-explain` | 0.84 x 1.82 | explaining, a finger up | look `point` |
-| `dealer-explain-talk` | 0.84 x 1.82 | the same, talking, a strip of 24 | `talk` of the look `point` |
+| `dealer-explain-talk` | 0.84 x 1.82 | the same, talking, a strip of 3 | `talk` of the look `point` |
 | `dealer-bow` | 0.84 x 1.82 | a small bow | look `palm` |
-| `dealer-bow-talk` | 0.84 x 1.82 | the same, talking, a strip of 24 | `talk` of the look `palm` |
+| `dealer-bow-talk` | 0.84 x 1.82 | the same, talking, a strip of 3 | `talk` of the look `palm` |
 
 ## Auctioneer
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `auctioneer` | 1.01 x 1.88 | standing | `art` |
-| `auctioneer-talk` | 1.01 x 1.88 | talking, a strip of 24 | look `talk` |
+| `auctioneer-talk` | 1.01 x 1.88 | talking, a strip of 3 | look `talk` |
 | `auctioneer-cross` | 1.01 x 1.88 | walking sideways | look `cross` |
-| `auctioneer-leave` | 1.01 x 1.88 | walking away, a strip of 16 | look `leave` |
+| `auctioneer-leave` | 1.01 x 1.88 | walking away, a strip of 8 | look `leave` |
 | `auctioneer-raise` | 1.01 x 1.88 | gavel up | look `raise` |
-| `auctioneer-raise-talk` | 1.01 x 1.88 | the same, talking, a strip of 24 | `talk` of the look `raise` |
+| `auctioneer-raise-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `raise` |
 | `auctioneer-reach` | 1.01 x 1.88 | tapping the lectern | look `reach` |
-| `auctioneer-reach-talk` | 1.01 x 1.88 | the same, talking, a strip of 24 | `talk` of the look `reach` |
+| `auctioneer-reach-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `reach` |
 | `auctioneer-swing` | 1.01 x 1.88 | the gavel on its way down | look `grip` |
 | `auctioneer-throw` | 1.01 x 1.88 | an underarm throw | look `point` |
-| `auctioneer-throw-talk` | 1.01 x 1.88 | the same, talking, a strip of 24 | `talk` of the look `point` |
+| `auctioneer-throw-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `point` |
 | `auctioneer-sweep` | 1.01 x 1.88 | an arm swept over the room | look `palm` |
 | `auctioneer-laugh` | 1.01 x 1.88 | laughing | look `surrender` |
 
@@ -115,18 +119,27 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `buyer` | 1.25 x 1.87 | standing | `art` |
-| `buyer-talk` | 1.25 x 1.87 | talking, a strip of 24 | look `talk` |
+| `buyer-talk` | 1.25 x 1.87 | talking, a strip of 2 | look `talk` |
 | `buyer-blink` | 1.25 x 1.87 | holding the case, eyes shut | `blink` |
-| `buyer-cross` | 1.25 x 1.87 | running with the case, a strip of 16 | look `cross` |
-| `buyer-leave` | 1.25 x 1.87 | walking away, a strip of 16 | look `leave` |
+| `buyer-cross` | 1.25 x 1.87 | running with the case, a strip of 8 | look `cross` |
+| `buyer-cross-left` | 1.25 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 8 | `left` of the look `cross` |
+| `buyer-leave` | 1.25 x 1.87 | walking away, a strip of 8 | look `leave` |
+| `buyer-quarter` | 1.25 x 1.87 | half-turned to us | view `quarter` |
+| `buyer-quarter-left` | 1.25 x 1.87 | the same to the left, with the flower and the case where they were | `left` of the view `quarter` |
+| `buyer-side` | 1.25 x 1.87 | from the side | view `side` |
+| `buyer-quarter-back` | 1.25 x 1.87 | half-turned away | view `quarterBack` |
+| `buyer-cross-back` | 1.25 x 1.87 | running with the case, looking behind him, a strip of 8 | look `lookBack` |
+| `buyer-cross-back-left` | 1.25 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 8 | `left` of the look `lookBack` |
+| `buyer-leave-case` | 1.25 x 1.87 | walking away with the case, a strip of 8 | look `leave` in the cloakroom |
 | `buyer-grip` | 1.25 x 1.87 | holding the case | look `grip` |
+| `buyer-grip-talk` | 1.25 x 1.87 | the same, talking, a strip of 2 | look `talk` while he has the case |
 | `buyer-raise` | 1.25 x 1.87 | swinging the case | look `raise` |
 | `buyer-bolt` | 1.25 x 1.87 | the same, heading left | look `bolt` |
 | `buyer-stroll` | 1.25 x 1.87 | walking sideways without the case | spare, for look `cross` |
 | `buyer-surrender` | 1.25 x 1.87 | giving up, hands raised | look `surrender` |
 | `buyer-smug` | 1.25 x 1.87 | a smug smile | a gesture, view `front` |
 | `buyer-tie` | 1.25 x 1.87 | straightening his tie | a gesture, view `front` |
-| `buyer-away` | 1.25 x 1.87 | running away with the case, a strip of 16 | look `leave` |
+| `buyer-away` | 1.25 x 1.87 | running away with the case, a strip of 8 | look `leave` |
 | `buyer-swung` | 1.25 x 1.87 | the case swung through | look `reach` |
 
 ## Captain
@@ -134,18 +147,25 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `captain` | 0.82 x 1.86 | standing | `art` |
-| `captain-talk` | 0.82 x 1.86 | talking, a strip of 24 | look `talk` |
-| `captain-walk` | 0.82 x 1.86 | walking toward us, a strip of 16 | look `walk` |
+| `captain-talk` | 0.82 x 1.86 | talking, a strip of 3 | look `talk` |
+| `captain-walk` | 0.82 x 1.86 | walking toward us, a strip of 8 | look `walk` |
 | `captain-blink` | 0.82 x 1.86 | standing, eyes shut | `blink` |
-| `captain-cross` | 0.82 x 1.86 | walking sideways, a strip of 16 | look `cross` |
-| `captain-leave` | 0.82 x 1.86 | walking away, a strip of 16 | look `leave` |
+| `captain-cross` | 0.82 x 1.86 | walking sideways, a strip of 8 | look `cross` |
+| `captain-leave` | 0.82 x 1.86 | walking away, a strip of 8 | look `leave` |
+| `captain-quarter` | 0.82 x 1.86 | half-turned to us | view `quarter` |
+| `captain-quarter-left` | 0.82 x 1.86 | the same to the left, with the badge where it was | `left` of the view `quarter` |
+| `captain-side` | 0.82 x 1.86 | from the side | view `side` |
+| `captain-quarter-back` | 0.82 x 1.86 | half-turned away | view `quarterBack` |
+| `captain-run` | 0.82 x 1.86 | running, a strip of 8 | look `run` |
+| `captain-run-left` | 0.82 x 1.86 | the same heading left, with the badge on his left, a strip of 8 | `left` of the look `run` |
 | `captain-raise` | 0.82 x 1.86 | showing his badge | look `raise` |
-| `captain-raise-talk` | 0.82 x 1.86 | the same, talking, a strip of 24 | `talk` of the look `raise` |
+| `captain-raise-talk` | 0.82 x 1.86 | the same, talking, a strip of 4 | `talk` of the look `raise` |
 | `captain-point` | 0.82 x 1.86 | pointing | look `point` |
-| `captain-grip` | 0.82 x 1.86 | holding the case | look `grip` |
-| `captain-badge` | 0.82 x 1.86 | taking his badge out | look `reach` |
-| `captain-radio` | 0.82 x 1.86 | speaking into his radio | look `palm` |
-| `captain-radio-talk` | 0.82 x 1.86 | the same, talking, a strip of 24 | `talk` of the look `palm` |
+| `captain-raise-case` | 0.82 x 1.86 | the same, with the case in his other hand | look `raise` in the cloakroom |
+| `captain-grip` | 0.82 x 1.86 | holding the case in his left hand, so his right one stays free | look `grip` |
+| `captain-badge` | 0.82 x 1.86 | taking his badge out, the case in his other hand | look `reach` |
+| `captain-radio` | 0.82 x 1.86 | speaking into his radio, the case in his other hand | look `palm` |
+| `captain-radio-talk` | 0.82 x 1.86 | the same, talking, a strip of 3 | `talk` of the look `palm` |
 | `captain-sigh` | 0.82 x 1.86 | pushing his cap up | a gesture, view `front` |
 
 ## Valet
@@ -153,13 +173,17 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `valet` | 0.91 x 1.81 | standing | `art` |
-| `valet-talk` | 0.91 x 1.81 | shouting, palm up, a strip of 24 | look `talk` |
+| `valet-talk` | 0.91 x 1.81 | shouting, palm up, a strip of 4 | look `talk` |
 | `valet-blink` | 0.91 x 1.81 | standing, eyes shut | `blink` |
-| `valet-cross` | 0.91 x 1.81 | walking sideways, a strip of 16 | look `cross` |
-| `valet-leave` | 0.91 x 1.81 | walking away, a strip of 16 | look `leave` |
+| `valet-cross` | 0.91 x 1.81 | walking sideways, a strip of 8 | look `cross` |
+| `valet-leave` | 0.91 x 1.81 | walking away, a strip of 8 | look `leave` |
+| `valet-quarter` | 0.91 x 1.81 | half-turned to us | view `quarter` |
+| `valet-side` | 0.91 x 1.81 | from the side | view `side` |
+| `valet-quarter-back` | 0.91 x 1.81 | half-turned away | view `quarterBack` |
+| `valet-startled` | 0.91 x 1.81 | hands up in fright | look `startled` |
 | `valet-palm` | 0.91 x 1.81 | out of breath, palm up | look `palm` |
 | `valet-calm` | 0.91 x 1.81 | talking calmly | spare, for look `talk` |
-| `valet-run` | 0.91 x 1.81 | running toward us, a strip of 16 | look `walk` |
+| `valet-run` | 0.91 x 1.81 | running toward us, a strip of 8 | look `walk` |
 | `valet-knees` | 0.91 x 1.81 | out of breath, hands on his knees | look `grip` |
 | `valet-look-back` | 0.91 x 1.81 | looking back over his shoulder | look `reach` |
 
@@ -168,12 +192,12 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `curator` | 0.82 x 1.81 | standing | `art` |
-| `curator-talk` | 0.82 x 1.81 | talking, a strip of 24 | look `talk` |
+| `curator-talk` | 0.82 x 1.81 | talking, a strip of 3 | look `talk` |
 | `curator-cross` | 0.82 x 1.81 | walking sideways | look `cross` |
 | `curator-leave` | 0.82 x 1.81 | seen from behind | look `leave` |
-| `curator-walk` | 0.82 x 1.81 | walking toward us, a strip of 16 | look `walk` |
+| `curator-walk` | 0.82 x 1.81 | walking toward us, a strip of 8 | look `walk` |
 | `curator-grip` | 0.82 x 1.81 | pulling the rope | look `grip` |
-| `curator-grip-talk` | 0.82 x 1.81 | the same, talking, a strip of 24 | `talk` of the look `grip` |
+| `curator-grip-talk` | 0.82 x 1.81 | the same, talking, a strip of 3 | `talk` of the look `grip` |
 | `curator-surrender` | 0.82 x 1.81 | hands up | look `surrender` |
 | `curator-ring` | 0.82 x 1.81 | turning her signet ring | look `palm` |
 | `curator-smile` | 0.82 x 1.81 | a thin smile | look `reach` |
@@ -187,7 +211,7 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `guest-man-<number>`, `guest-woman-<number>` | facing us | `art` |
 | the same with `-quarter`, `-side`, `-quarter-back` or `-back` | seen from there, heading right | the view of that name |
 | the same with `-quarter-lift`, `-quarter-sip`, `-quarter-laugh` or `-quarter-talk` | raising a glass, sipping, laughing, talking | a gesture, view `quarter` |
-| `guest-man-42-quarter-speaking`, `guest-woman-23-quarter-speaking` | talking, a strip of 2, for the baron and baroness | `talk` in the `looks` of the view `quarter` |
+| `guest-man-42-quarter-speaking`, `guest-woman-23-quarter-speaking` | talking, a strip of 3, for the baron and baroness | `talk` in the `looks` of the view `quarter` |
 | the same two with `-quarter-blink` | eyes shut | `blink` of the view `quarter` |
 
 Only the guests recoloured from two of the eight, a clean-shaven man with short hair and a woman in a sleeveless gown, have the gestures.
@@ -203,17 +227,17 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | Picture | Shows | Goes in |
 | --- | --- | --- |
 | `admirer` | standing | `art` |
-| `admirer-talk` | talking, a strip of 24 | look `talk` |
+| `admirer-talk` | talking, a strip of 4 | look `talk` |
 | `admirer-blink` | standing, eyes shut | `blink` |
-| `admirer-walk` | walking toward us, a strip of 16 | look `walk` |
-| `admirer-cross` | walking sideways, a strip of 16 | look `cross` |
+| `admirer-walk` | walking toward us, a strip of 8 | look `walk` |
+| `admirer-cross` | walking sideways, a strip of 8 | look `cross` |
 | `admirer-leave` | seen from behind | look `leave` |
 | `admirer-bow-half` | half way into his bow | look `grip` |
 | `admirer-bow` | bowing | look `reach` |
 | `admirer-curious` | an inquisitive face | look `raise` |
-| `admirer-curious-talk` | the same, talking, a strip of 24 | `talk` of the look `raise` |
+| `admirer-curious-talk` | the same, talking, a strip of 3 | `talk` of the look `raise` |
 | `admirer-scoff` | scoffing | look `palm` |
-| `admirer-scoff-talk` | the same, talking, a strip of 24 | `talk` of the look `palm` |
+| `admirer-scoff-talk` | the same, talking, a strip of 3 | `talk` of the look `palm` |
 
 ### The banana and its guard
 
@@ -222,11 +246,11 @@ All pictures of the guard are 78 x 154 pixels, a strip of two is twice as wide. 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
 | `guard` | standing | `art` |
-| `guard-walk` | hurrying toward us, a strip of 16 | look `walk` |
-| `guard-talk` | talking, a strip of 24 | look `talk` |
+| `guard-walk` | hurrying toward us, a strip of 8 | look `walk` |
+| `guard-talk` | talking, a strip of 4 | look `talk` |
 | `guard-blink` | standing, eyes shut | `blink` |
 | `guard-palm` | horrified, one hand up | look `palm` |
-| `guard-palm-talk` | the same, talking, a strip of 24 | `talk` of the look `palm` |
+| `guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `guard-reach` | taping a banana to the wall on his right, seen from the side | look `reach` |
 
 ### Carter's legs
@@ -246,19 +270,30 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | `bidder-5` | 0.58 x 1.51 | woman with her paddle up | `-a`, `-b` |
 | `bidder-6` | 0.56 x 1.34 | man in plum | `-a`, `-b`, `-c`, `-d` |
 
+The auction does not use these any more. Their chair is part of the picture, so it turned along with the camera. They are spare.
+
+## Seated guests
+
+`seated-man-<number>` and `seated-woman-<number>` are the guests with the same number from the waist up, for someone on a chair, with the same five sides (`-quarter`, `-side`, `-quarter-back`, `-back`). There are 15 men and 15 women. Each picture is as big as the standing one and empty below the waist, so:
+
+- Give it the same `size`, and put it 0.245 times its height under the floor, in the middle of the seat. The head is then where it is on someone sitting.
+- The chair, the lap (`models/lap-trousers.json`, `models/lap-gown-<colour>.json`) and a raised paddle (`models/raised-paddle-<sleeve>.json`) are 3D models at the same place, facing the same way.
+
 ## Delegations
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `delegation-sweden` | 1.50 x 1.87 | blue and yellow sashes | `art` |
-| `delegation-sweden-walk` | 1.50 x 1.87 | the same group walking, cases in hand, a strip of 16 | look `walk` |
+| `delegation-sweden-walk` | 1.50 x 1.87 | the same group walking, cases in hand, a strip of 8 | look `walk` |
 | `delegation-finland` | 1.46 x 1.86 | blue and white sashes | `art` |
-| `delegation-finland-walk` | 1.46 x 1.86 | the same group walking, cases in hand, a strip of 16 | look `walk` |
+| `delegation-finland-walk` | 1.46 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
+| `delegation-finland-leaving` | 1.46 x 1.86 | the group walking away, a strip of 8 | look `leave` |
+| `delegation-finland-turning` | 1.46 x 1.86 | the group turning round one after the other, a strip of 3 | `changes` |
 | `delegation-denmark` | 1.39 x 1.86 | red and white sashes | `art` |
-| `delegation-denmark-walk` | 1.39 x 1.86 | the same group walking, cases in hand, a strip of 16 | look `walk` |
+| `delegation-denmark-walk` | 1.39 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
 | `delegation-norway` | 1.93 x 1.86 | red, white and blue sashes | `art` |
-| `delegation-norway-walk` | 1.93 x 1.86 | the same group walking, cases in hand, a strip of 16 | look `walk` |
-| `delegation-sweden-leaving` | 2.17 x 1.87 | the Swedish group walking away, a strip of 4 | `art`, on a thing that appears in place of the first |
+| `delegation-norway-walk` | 1.93 x 1.86 | the same group walking, cases in hand, a strip of 8 | look `walk` |
+| `delegation-sweden-leaving` | 2.17 x 1.87 | the Swedish group walking away, a strip of 8 | `art`, on a thing that appears in place of the first |
 
 ## Hands
 
@@ -413,11 +448,11 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `keys` | 0.17 x 0.12 | car keys | `art` |
 | `keys-puddle` | 0.60 x 0.40 | keys in the puddle | `art`, on a thing that appears in place of the first |
 | `signet-ring` | 0.04 x 0.03 | signet ring | `art`, on a thing that appears in place of the first |
-| `mirror-collar` | 24 x 14 pixels | a crimson collar in the wing mirror, cut from `curator` | `art` |
+| `mirror-collar` | 24 x 14 pixels | a crimson collar in the wing mirror, cut from `curator` | not used any more: the Curator sits in the car, and its mirrors are real |
 | `mirror-back-seat` | 320 x 180 pixels | the empty back seat, fits the mirror in `car-inside` | a thing that is brought up with `hold`, listed before the one with `car-inside` |
 | `mirror-curator` | 320 x 180 pixels | the Curator in that mirror, cut from `curator` | the same |
 | `mirror-curator-talk` | 320 x 180 pixels | talking, cut from `curator-talk` | look `reach` |
-| `rear-mirror-back-seat`, `rear-mirror-curator`, `rear-mirror-curator-talk` | 0.22 x 0.07 | only the glass, cut from the three above | a card `on` a car, just in front of its mirror |
+| `rear-mirror-back-seat`, `rear-mirror-curator`, `rear-mirror-curator-talk` | 0.22 x 0.07 | only the glass, cut from the three above | not used any more, for the same reason |
 | `blast-1` | 320 x 180 pixels | explosion through the windshield, fills the feed | a thing that is brought up with `hold` |
 | `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
 | `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |
@@ -514,19 +549,18 @@ New pictures again, not copies. Their frames are 3D models of the same shape. A 
 
 ### The guard at the entrance
 
-All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is put together from the banana's `guard`, `captain-cross`, `captain-leave` and the arm of `concierge-reach`, in charcoal, with dark hair and one raised eyebrow.
+All pictures of him are 94 x 156 pixels, a strip is that many times wider. He is put together from the banana's `guard`, `captain-cross`, `captain-leave` and the arm of `concierge-reach`, in crimson with a black visor, tie and shoes, so nobody takes him for the captain, with dark hair and one raised eyebrow.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
 | `gallery-guard` | standing, not convinced | `art` |
 | `gallery-guard-blink` | the same, eyes shut | `blink` |
-| `gallery-guard-talk` | talking, a strip of 24 | look `talk` |
-| `gallery-guard-walk` | toward us, a strip of 16 | look `walk` |
-| `gallery-guard-cross` | to the right, a strip of 16 | look `cross` |
-| `gallery-guard-leave` | from behind, a strip of 16 | look `leave` |
-| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 24 | look `palm` |
-| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 24 | look `reach` |
-| `gallery-guard-to-palm` and `-to-reach` | his arm on its way there, strips of 4 and 2 | `changes` |
+| `gallery-guard-talk` | talking, a strip of 3 | look `talk` |
+| `gallery-guard-walk` | toward us, a strip of 8 | look `walk` |
+| `gallery-guard-cross` | to the right, a strip of 8 | look `cross` |
+| `gallery-guard-leave` | from behind, a strip of 8 | look `leave` |
+| `gallery-guard-palm` and `-palm-talk` | a hand up to stop someone, and talking, a strip of 3 | look `palm` |
+| `gallery-guard-reach` and `-reach-talk` | showing someone in, and talking, a strip of 3 | look `reach` |
 
 ## Rooms for questions 4 and 5
 

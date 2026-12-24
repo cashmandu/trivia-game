@@ -1,10 +1,15 @@
 import { HANDS } from '../engine/arms.js';
-import { between, smooth } from './ease.js';
+import { between, reaching, smooth } from './ease.js';
 
 const SETTING_OFF = 0.3; // seconds that getting going and stopping add
 const SPEED = 1.5; // metres a second
 const AN_ARM = 0.8; // metres a hand usually goes to something it takes along
-const CLOSING = 0.35; // how much of the way a hand has gone when its fingers start to close
+const CLOSING = 0.35; // when the fingers start to change, as part of the time
+const TAKES_HOLD = ['grip', 'pinch', 'take', 'steer', 'cup']; // for these the hand opens on its way and closes on the thing
+const WIDEST = 0.66; // part of the time after which the hand is widest open
+const RELAXED = 0.45; // how far the fingers of a hand that does nothing are bent
+const OVER = { grip: 0.05, take: 0.03 }; // metres a hand comes over what it takes hold of
+const TRAILS = 14; // degrees the hand hangs back at the wrist while the arm is quickest
 const FINGERS = 0.42; // seconds they take when the hand stays where it is
 
 export default {
@@ -18,6 +23,7 @@ export default {
     away: { type: 'flag', about: 'true to let go and bring the hand back down, out of sight' },
     down: { type: 'flag', about: 'true to let the arm hang down, with whatever is in the hand; it swings while they walk, and shows when they look down' },
     pose: { type: 'choice', choices: HANDS, about: 'what the fingers do on the way there' },
+    over: { type: 'number', about: 'metres the hand comes over the thing before it lands on it; less than 0 comes from underneath' },
     turn: { type: 'number', about: 'degrees the hand is bent at the wrist, clockwise' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace' },
@@ -36,7 +42,7 @@ export default {
     const usual = to || inFront || away || down ? SETTING_OFF + metres() / SPEED : FINGERS;
     return usual / (hurry ? 2 : 1);
   },
-  start(stage, { thing: name, to, on, inFront, away, down, pose, turn }) {
+  start(stage, { thing: name, to, on, inFront, away, down, pose, over, turn }) {
     const arm = stage.thing(name);
     if (arm.shape !== 'arm') throw new Error(`"${name}" cannot reach for anything; only a thing with "shape": "arm" can`);
     const goes = Boolean(to || inFront || away || down);
@@ -44,20 +50,29 @@ export default {
       // From where it is now: along with what it held, if it was there.
       const { reach } = arm;
       const from = !arm.visible ? {} : reach.amount >= 1 ? reach.to : { at: arm.at };
-      arm.reach = { from, to: away || down ? {} : inFront ? { inFront } : { at: on ? to : stage.place(to), on: on && stage.thing(on) }, amount: 0 };
+      const end = away || down ? {} : inFront ? { inFront } : on ? { at: to, on: stage.thing(on), rolled: stage.thing(on).roll } : { at: stage.place(to) };
+      arm.reach = { from, to: end, amount: 0, over: to ? (over ?? OVER[pose] ?? 0) : 0 };
     }
     const fresh = !arm.visible;
-    const wanted = pose ?? (away ? 'open' : arm.grasp.to);
-    const still = !fresh && arm.grasp.to === wanted;
-    arm.grasp = { from: fresh ? wanted : arm.grasp.to, to: wanted, amount: still ? 1 : 0 };
-    const bent = fresh ? (turn ?? 0) : arm.turn;
+    const held = arm.grasp.to;
+    const wanted = pose ?? (away ? 'open' : held);
+    const still = !fresh && held === wanted;
+    const takes = Boolean(to) && TAKES_HOLD.includes(wanted) && !still;
+    arm.grasp = { from: fresh ? wanted : held, to: wanted, amount: still ? 1 : 0 };
+    const bent = fresh ? (turn ?? 0) : arm.turn + (goes ? arm.follows : 0);
+    const trails = !goes ? 0 : arm.hand === 'left' ? -TRAILS : TRAILS;
     arm.visible = true;
     stage.settle();
+    const fingers = (t) => {
+      if (takes) return t < WIDEST ? between(fresh ? RELAXED : 0, fresh ? 0 : 0.5, smooth(t / WIDEST)) : between(fresh ? 0 : 0.5, 1, smooth((t - WIDEST) / (1 - WIDEST)));
+      if (away) return (1 - RELAXED) * smooth(Math.min(1, t / 0.5));
+      return smooth(goes ? Math.max(0, (t - CLOSING) / (1 - CLOSING)) : t);
+    };
     return (t) => {
-      if (goes) arm.reach.amount = smooth(t);
-      const fingers = !goes ? t : away ? t / 0.5 : (t - CLOSING) / (1 - CLOSING);
-      if (!still) arm.grasp.amount = smooth(Math.min(1, Math.max(0, fingers)));
-      arm.turn = between(bent, turn ?? (away ? 0 : bent), smooth(t));
+      // Letting go is reaching the other way round: the hand is slow to leave.
+      if (goes) arm.reach.amount = away ? 1 - reaching(1 - t) : reaching(t);
+      if (!still) arm.grasp.amount = fingers(t);
+      arm.turn = between(bent, turn ?? (away ? 0 : bent), smooth(t)) + trails * Math.sin(Math.PI * smooth(t));
       if (t >= 1 && away) arm.visible = false;
     };
   },
