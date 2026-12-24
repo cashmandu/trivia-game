@@ -2,6 +2,7 @@
 // answer and handles endings. It knows nothing about any particular story.
 
 import { hasLine, sequence, startBeat } from './beats.js';
+import { Pools } from './pools.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
 const SECONDS_OF_BLACK = 1.2;
@@ -9,15 +10,17 @@ const SECONDS_OF_BLACK = 1.2;
 export class Player {
   /**
    * Optional, for tools that want to listen: onAnswer(question, answer), and
-   * onMove({ beat, seconds, usual }) as each move starts.
+   * onMove({ beat, seconds, usual }) as each move starts. pick(name, entries)
+   * chooses from a pool instead of chance, by returning an index.
    */
-  constructor({ scenario, stage, desk, sound, onAnswer = () => {}, onMove = () => {} }) {
+  constructor({ scenario, stage, desk, sound, onAnswer = () => {}, onMove = () => {}, pick }) {
     this.scenario = scenario;
     this.stage = stage;
     this.desk = desk;
     this.sound = sound;
     this.onAnswer = onAnswer;
     this.onMove = onMove;
+    this.pools = new Pools(scenario.pools, pick);
     this.start();
   }
 
@@ -25,6 +28,7 @@ export class Player {
   start() {
     this.stage.reset();
     this.desk.reset();
+    this.pools.reset();
     this.clear();
     this.checkpoint = null;
     this.goTo(this.scenario.start);
@@ -32,10 +36,11 @@ export class Player {
 
   /** Go back to the last words before the latest question. */
   startFromCheckpoint() {
-    const { sceneId, beat, stage, desk } = this.checkpoint;
+    const { sceneId, beat, stage, desk, picked } = this.checkpoint;
     this.clear();
     this.stage.restore(stage);
     this.desk.restore(desk);
+    this.pools.restore(picked);
     this.playBeats(sceneId, beat);
   }
 
@@ -50,11 +55,12 @@ export class Player {
 
   /** Everything needed to carry on from a beat of the current scene. */
   snapshot(beat) {
-    return { sceneId: this.sceneId, beat, stage: this.stage.snapshot(), desk: this.desk.snapshot() };
+    return { sceneId: this.sceneId, beat, stage: this.stage.snapshot(), desk: this.desk.snapshot(), picked: this.pools.snapshot() };
   }
 
   get world() {
-    return { stage: this.stage, desk: this.desk, sound: this.sound, show: this.show, onMove: this.onMove, people: this.scenario.people };
+    const { stage, desk, sound, show, onMove, pools } = this;
+    return { stage, desk, sound, show, onMove, people: this.scenario.people, fill: (words) => pools.fill(words) };
   }
 
   goTo(sceneId) {
@@ -103,7 +109,7 @@ export class Player {
     this.checkpoint = this.lastWords ?? this.snapshot(this.scene.beats?.length ?? 0);
     this.lastWords = null;
     this.phase = 'question';
-    this.question = question;
+    this.question = this.pools.fill(question);
     this.timeLeft = question.timer ? question.timer.seconds : null;
     this.waiting = null;
   }
@@ -138,15 +144,16 @@ export class Player {
   }
 
   end(result) {
-    const asked = this.scenario.scenes[this.scene.explainFrom];
+    const { question, explanation } = this.scenario.scenes[this.scene.explainFrom] ?? {};
+    const asked = this.pools.fill(question);
     this.ending = {
       result,
       canRetry: result === 'failure' && this.checkpoint !== null,
-      lines: this.scene.report ?? [],
+      lines: this.pools.fill(this.scene.report ?? []),
       ...(asked && {
-        prompt: asked.question.prompt,
-        correct: questionTypes[typeOf(asked.question)].correctAnswer(asked.question),
-        explanation: asked.explanation,
+        prompt: asked.prompt,
+        correct: questionTypes[typeOf(asked)].correctAnswer(asked),
+        explanation: this.pools.fill(explanation),
       }),
     };
     this.show.subtitle = null;

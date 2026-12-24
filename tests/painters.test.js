@@ -6,7 +6,7 @@ import { Painters } from '../engine/painters.js';
 import { Renderer } from '../engine/renderer.js';
 import { SmoothRenderer } from '../engine/smooth.js';
 import { Stage } from '../engine/stage.js';
-import { autoplay, routes } from '../engine/autoplay.js';
+import { autoplay, opening, routes } from '../engine/autoplay.js';
 import { readScenario } from '../tools/scenario-files.js';
 
 /** A painter that finishes a picture when told to. */
@@ -93,6 +93,58 @@ test('a painter draws the same picture from a copy of the stage as the game itse
     assert.deepEqual(there.draw(copy, game.art).pixels, here.draw(game.stage, game.art).pixels);
   });
   assert.ok(frame > 20);
+});
+
+test('practising on the opening of the story changes nothing in its pictures', () => {
+  const files = readScenario('_template');
+  const pictures = opening(new Game(files), 3);
+  assert.equal(pictures.length, 3);
+  const [fresh, practised] = [new SmoothRenderer(80, 45), new SmoothRenderer(80, 45)];
+  const stage = new Stage(files.rooms);
+  const draw = (renderer, picture) => {
+    stage.receive(structuredClone(picture));
+    return renderer.draw(stage, new Map()).pixels.slice();
+  };
+  for (const picture of pictures) draw(practised, picture);
+  stage.reset();
+  assert.deepEqual(draw(practised, pictures[0]), draw(fresh, pictures[0]));
+});
+
+test('a painter drops its practice as soon as a real picture is asked for', async () => {
+  const files = readScenario('_template');
+  const [picture] = opening(new Game(files), 1);
+  const sent = [];
+  let drawn = 0;
+  let listen;
+  const { draw } = SmoothRenderer.prototype;
+  SmoothRenderer.prototype.draw = function (...all) {
+    drawn++;
+    return draw.apply(this, all);
+  };
+  globalThis.self = { addEventListener: (type, each) => (listen = each), postMessage: (message) => sent.push(message) };
+  try {
+    await import('../engine/painter.js');
+    const practice = listen({ data: { hire: { rooms: files.rooms, files: [], opening: [picture, picture] } } });
+    while (!drawn) await new Promise((resolve) => setTimeout(resolve));
+    await listen({ data: { turn: 1, ...structuredClone(picture) } });
+    const before = drawn;
+    assert.ok(before <= 4, `${before} pictures`);
+    await practice;
+    assert.equal(drawn, before);
+  } finally {
+    SmoothRenderer.prototype.draw = draw;
+    delete globalThis.self;
+  }
+  assert.deepEqual(sent.map(({ ready, turn, failed }) => ready ?? turn ?? failed), [true, 1]);
+  const stage = new Stage(files.rooms);
+  stage.receive(picture);
+  assert.deepEqual(sent[1].pixels, new SmoothRenderer(FEED.width, FEED.height).draw(stage, new Map()).pixels);
+});
+
+test('a story that asks something before it shows a room has no opening to practise on', () => {
+  const question = { prompt: 'Ready?', correct: 'A', options: [{ id: 'A', label: 'Yes', next: 'end' }, { id: 'B', label: 'No', next: 'end' }] };
+  const scenario = { title: 'Quiz', start: 'first', scenes: { first: { beats: [], question }, end: { beats: [] } } };
+  assert.deepEqual(opening(new Game({ scenario, rooms: {} })), []);
 });
 
 test('each pixel of the feed is the average of four looks', () => {

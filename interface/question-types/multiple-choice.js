@@ -1,4 +1,4 @@
-// Two to four options in a grid.
+// Two to four options in a grid, or one below the other if any is long.
 
 import { textWidth, wrapText, LINE_HEIGHT } from '../../engine/font.js';
 
@@ -6,21 +6,28 @@ const WIDTH = 276; // as much as fits between a phone and a letter
 const ROW = 15;
 const PADDING = 6;
 const BOTTOM_GAP = 4;
+const GAP = 4; // between two columns
+const LETTER = 14; // where a label starts, after the letter of its option
+const FULL = WIDTH - PADDING * 2; // how wide an option can be
+const HALF = (FULL - GAP) / 2;
+
+const fits = ({ label }, width) => textWidth(label ?? '') <= width - LETTER - 4;
 
 /** room is where the box can go; see roomFor() in ../draw.js. */
 function layout(question, room) {
   const prompt = wrapText(question.prompt, WIDTH - PADDING * 2 - (question.timer ? 24 : 0));
   const timerHeight = question.timer ? 5 : 0;
   const top = PADDING + prompt.length * LINE_HEIGHT + 2 + timerHeight;
-  const rows = Math.ceil(question.options.length / 2);
+  const columns = question.options.every((option) => fits(option, HALF)) ? 2 : 1;
+  const cell = columns === 2 ? HALF : FULL;
+  const rows = Math.ceil(question.options.length / columns);
   const height = top + rows * ROW + PADDING - 2;
   const x = leftOf(WIDTH, room);
   const y = room.height - height - BOTTOM_GAP;
-  const cell = (WIDTH - PADDING * 2 - 4) / 2;
   const options = question.options.map((option, i) => ({
     option,
-    x: x + PADDING + (i % 2) * (cell + 4),
-    y: y + top + Math.floor(i / 2) * ROW,
+    x: x + PADDING + (i % columns) * (cell + GAP),
+    y: y + top + Math.floor(i / columns) * ROW,
     width: cell,
     height: ROW - 2,
   }));
@@ -50,12 +57,11 @@ export default {
     const ids = options.map((option) => option.id);
     if (new Set(ids).size !== ids.length) found.push('has two options with the same id');
     if (!ids.includes(correct)) found.push(`"correct" is "${correct}", which is not one of its options`);
-    const room = (WIDTH - PADDING * 2 - 4) / 2 - 18;
     for (const option of options) {
       for (const key of ['id', 'label', 'reply', 'next']) {
         if (!option[key]) found.push(`option ${option.id ?? '?'} has no "${key}"`);
       }
-      if (option.label && textWidth(option.label) > room) found.push(`option ${option.id} is too long for its button`);
+      if (!fits(option, FULL)) found.push(`option ${option.id} is too long for its button: "${option.label}"`);
     }
     const destinations = options.map((option) => option.next);
     if (new Set(destinations).size !== destinations.length) found.push('sends two options to the same scene');
@@ -73,7 +79,7 @@ export default {
       const hot = inside(pointer, { x, y, width, height });
       surface.rect(x, y, width, height, hot ? colors.accent : colors.panelLight);
       surface.text(option.id, x + 4, y + 3, hot ? colors.ink : colors.accent);
-      surface.text(option.label, x + 14, y + 3, hot ? colors.ink : colors.paper);
+      surface.text(option.label, x + LETTER, y + 3, hot ? colors.ink : colors.paper);
     }
   },
 

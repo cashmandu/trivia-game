@@ -13,8 +13,8 @@ const PATIENCE = 3; // late pictures before it goes over to that
 
 export class Painters {
   /**
-   * Browser only. The job is the rooms of a scenario and what fetchArt() found
-   * for them. Null if painters cannot work here; the game then draws the feed
+   * Browser only. The job is the rooms of a scenario, what fetchArt() found
+   * for them and the opening() to practise on. Null if painters cannot work here; the game then draws the feed
    * itself, without the smoothing.
    */
   static async hire(job, { crew: size = CREW, behind } = {}) {

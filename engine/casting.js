@@ -12,12 +12,21 @@ const TILES = SIZE / TILE;
 const MARGIN = 0.04; // metres; how far in front of a surface its light is judged
 const NEAREST = 0.35; // metres; the lamp itself is closer than this
 const SLACK = 0.05; // metres; how much further off counts as behind something
+const PIECE = 64; // triangles of a thing that are looked at together, to see if they are in the light at all
+const TOUCH = 1e-6; // metres; what is only just out of the light still counts as in it
+const SURELY = 0.999; // a quick guess at how near something is has to be this much off to count
+const NARROW = 4; // pixels; in anything less wide it is quicker to try them all
 const STEP = 0.05; // metres; someone swaying less than this keeps the same shadow
+const CUT_OUT = [0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0]; // where in their picture the corners of someone flat are
+
+let spots = new Float64Array(0); // where the corners of the thing being added fall
 
 /**
  * What one lamp sees: how far the nearest thing is in each direction, and which
- * thing that is. `casters` are { name, id, key, at, reach, corners } or, for a flat
- * cut-out, { name, id, key, at, reach, picture, size }. `loose` ones are known to be on the move.
+ * thing that is. `casters` are { name, id, key, at, reach, order, placed } or, for a
+ * flat cut-out, { name, id, key, at, reach, picture, size }. The order has the three
+ * points of each triangle, and `placed` has the points, as numbers in threes, and
+ * the pieces from piecesOf(). `loose` ones are known to be on the move.
  */
 class LampView {
   constructor({ x, y, z, reach, toward, half }) {
@@ -35,6 +44,10 @@ class LampView {
     this.scale = SIZE / 2 / Math.tan(half + 0.02);
     this.wide = 1 / Math.cos(half + 0.02);
     this.slope = Math.tan(half + 0.02);
+    // Its five edges: the way into the light from each, and how far that way something has to be to matter.
+    const wide = (SIZE / 2) / this.scale;
+    const inward = [side, side.map((value) => -value), this.over, this.over.map((value) => -value)];
+    this.edges = [...toward, NEAREST - TOUCH, ...inward.flatMap((way) => [...way.map((value, k) => value + toward[k] * wide), -TOUCH])];
     this.near = new Float32Array(SIZE * SIZE); // 1 / distance, 0 for nothing
     this.who = new Uint16Array(SIZE * SIZE);
     this.tiles = new Float32Array(TILES * TILES); // the largest of near in each part
@@ -76,9 +89,12 @@ class LampView {
     }
     this.add(moving);
     this.tiles.fill(0);
-    for (let i = 0; i < this.near.length; i++) {
-      const tile = Math.floor(i / SIZE / TILE) * TILES + Math.floor((i % SIZE) / TILE);
-      if (this.near[i] > this.tiles[tile]) this.tiles[tile] = this.near[i];
+    for (let y = 0, i = 0; y < SIZE; y++) {
+      const row = Math.floor(y / TILE) * TILES;
+      for (let x = 0; x < SIZE; x++, i++) {
+        const tile = row + Math.floor(x / TILE);
+        if (this.near[i] > this.tiles[tile]) this.tiles[tile] = this.near[i];
+      }
     }
   }
 
@@ -119,15 +135,33 @@ class LampView {
     return true;
   }
 
+  /** This goes over a million triangles when a room comes into view, so it makes nothing anew for each. */
   add(casters) {
     for (const caster of casters) {
-      if (caster.corners) {
-        const { corners, id } = caster;
-        for (let i = 0; i < corners.length; i += 9) {
-          this.triangle(this.seen(corners, i), this.seen(corners, i + 3), this.seen(corners, i + 6), id);
-        }
-      } else this.cutOut(caster);
+      if (caster.picture) {
+        this.cutOut(caster);
+        continue;
+      }
+      const { order, id } = caster;
+      const { points, pieces } = caster.placed;
+      if (spots.length < points.length) spots = new Float64Array(points.length * 2);
+      for (const piece of pieces) {
+        if (this.misses(piece)) continue;
+        this.locate(points, spots, piece.first, piece.last);
+        for (let i = piece.start; i < piece.end; i += 3) this.triangle(spots, order[i] * 3, order[i + 1] * 3, order[i + 2] * 3, id);
+      }
     }
+  }
+
+  /** Is all of a piece of something behind the lamp or beside its picture? */
+  misses({ middle, half }) {
+    const { from, edges } = this;
+    for (let i = 0; i < edges.length; i += 4) {
+      const [x, y, z] = [edges[i], edges[i + 1], edges[i + 2]];
+      const inside = (middle[0] - from[0]) * x + (middle[1] - from[1]) * y + (middle[2] - from[2]) * z;
+      if (inside + half[0] * Math.abs(x) + half[1] * Math.abs(y) + half[2] * Math.abs(z) < edges[i + 3]) return true;
+    }
+    return false;
   }
 
   /** Someone drawn flat is as good as round, so their picture turns to face the lamp. */
@@ -136,51 +170,99 @@ class LampView {
     const far = Math.hypot(dx, dz) || 1;
     const [east, north] = [((-dz / far) * width) / 2, ((dx / far) * width) / 2];
     const [low, high] = [middle - height / 2, middle + height / 2];
-    const [a, b, c, d] = [[x - east, low, z - north, 0, 1], [x + east, low, z + north, 1, 1], [x + east, high, z + north, 1, 0], [x - east, high, z - north, 0, 0]]
-      .map((corner) => [...this.seen(corner, 0), corner[3], corner[4]]);
-    this.triangle(a, b, c, id, picture);
-    this.triangle(a, c, d, id, picture);
+    const points = [x - east, low, z - north, x + east, low, z + north, x + east, high, z + north, x - east, high, z - north];
+    const corners = this.locate(points, new Float64Array(12));
+    this.triangle(corners, 0, 3, 6, id, picture, CUT_OUT);
+    this.triangle(corners, 0, 6, 9, id, picture, CUT_OUT);
   }
 
-  /** Where a point falls in the picture: across, down and 1 / distance. */
-  seen(points, i) {
-    const [x, y, z] = [points[i] - this.from[0], points[i + 1] - this.from[1], points[i + 2] - this.from[2]];
-    const ahead = x * this.toward[0] + y * this.toward[1] + z * this.toward[2];
-    if (ahead < NEAREST) return [0, 0, 0];
-    const share = this.scale / ahead;
-    return [
-      SIZE / 2 + (x * this.side[0] + y * this.side[1] + z * this.side[2]) * share,
-      SIZE / 2 + (x * this.over[0] + y * this.over[1] + z * this.over[2]) * share,
-      1 / ahead,
-    ];
+  /** Where points fall in the picture: across, down and 1 / distance for each, or 0 if it is behind the lamp or too near. */
+  locate(points, found, first = 0, last = points.length / 3 - 1) {
+    const [fromX, fromY, fromZ] = this.from;
+    const [towardX, towardY, towardZ] = this.toward;
+    const [sideX, sideY, sideZ] = this.side;
+    const [overX, overY, overZ] = this.over;
+    const { scale } = this;
+    for (let i = first * 3; i <= last * 3; i += 3) {
+      const x = points[i] - fromX;
+      const y = points[i + 1] - fromY;
+      const z = points[i + 2] - fromZ;
+      const ahead = x * towardX + y * towardY + z * towardZ;
+      if (ahead < NEAREST) {
+        found[i + 2] = 0;
+        continue;
+      }
+      const share = scale / ahead;
+      found[i] = SIZE / 2 + (x * sideX + y * sideY + z * sideZ) * share;
+      found[i + 1] = SIZE / 2 + (x * overX + y * overY + z * overZ) * share;
+      found[i + 2] = 1 / ahead;
+    }
+    return found;
   }
 
-  triangle(a, b, c, id, picture) {
-    if (!a[2] || !b[2] || !c[2]) return;
-    const area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+  /** Three corners by where their numbers start in what locate() found. `uv` has the same for where they are in a picture. */
+  triangle(at, a, b, c, id, picture, uv) {
+    const an = at[a + 2];
+    const bn = at[b + 2];
+    const cn = at[c + 2];
+    if (!an || !bn || !cn) return;
+    const ax = at[a];
+    const bx = at[b];
+    const cx = at[c];
+    const left = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5));
+    const right = Math.min(SIZE - 1, Math.floor(Math.max(ax, bx, cx) - 0.5));
+    if (left > right) return; // most are too small to matter
+    const ay = at[a + 1];
+    const by = at[b + 1];
+    const cy = at[c + 1];
+    const top = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5));
+    const bottom = Math.min(SIZE - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
+    if (top > bottom) return;
+    const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
     if (Math.abs(area) < 1e-9) return;
-    const left = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]) - 0.5));
-    const right = Math.min(SIZE - 1, Math.floor(Math.max(a[0], b[0], c[0]) - 0.5));
-    const top = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]) - 0.5));
-    const bottom = Math.min(SIZE - 1, Math.floor(Math.max(a[1], b[1], c[1]) - 0.5));
+    const { near, who } = this;
+    // How the shares of b, c and a in a pixel change from one to the next in a row.
+    const bStep = (cy - ay) / area;
+    const cStep = (ay - by) / area;
+    const aStep = -bStep - cStep;
+    const step = bStep * (bn - an) + cStep * (cn - an);
     for (let y = top; y <= bottom; y++) {
-      for (let x = left; x <= right; x++) {
-        const wb = ((x + 0.5 - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y + 0.5 - a[1])) / area;
-        const wc = ((b[0] - a[0]) * (y + 0.5 - a[1]) - (x + 0.5 - a[0]) * (b[1] - a[1])) / area;
+      const down = y + 0.5 - ay;
+      const bDown = (cx - ax) * down;
+      const cDown = (bx - ax) * down;
+      let from = left;
+      let to = right;
+      if (right - left > NARROW) {
+        // Only the pixels in the row that can be in it, and one more at each end to be sure.
+        const [bEdge, cEdge] = [bDown / (cy - ay) + ax - 0.5, cDown / (by - ay) + ax - 0.5];
+        const aEdge = (bDown / area - cDown / area + 1) / -aStep + ax - 0.5;
+        if (bStep > 0) from = Math.max(from, Math.floor(bEdge));
+        else if (bStep < 0) to = Math.min(to, Math.ceil(bEdge));
+        if (cStep > 0) from = Math.max(from, Math.floor(cEdge));
+        else if (cStep < 0) to = Math.min(to, Math.ceil(cEdge));
+        if (aStep > 0) from = Math.max(from, Math.floor(aEdge));
+        else if (aStep < 0) to = Math.min(to, Math.ceil(aEdge));
+      }
+      const row = y * SIZE;
+      let guess = an + (bDown / -area) * (bn - an) + (cDown / area) * (cn - an) + (from + 0.5 - ax) * step;
+      for (let x = from; x <= to; x++, guess += step) {
+        if (guess < near[row + x] * SURELY) continue; // something nearer is there already
+        const wb = ((x + 0.5 - ax) * (cy - ay) - bDown) / area;
+        const wc = (cDown - (x + 0.5 - ax) * (by - ay)) / area;
         const wa = 1 - wb - wc;
         if (wa < 0 || wb < 0 || wc < 0) continue;
-        const near = wa * a[2] + wb * b[2] + wc * c[2];
-        const index = y * SIZE + x;
-        if (near <= this.near[index]) continue;
+        const close = wa * an + wb * bn + wc * cn;
+        const index = row + x;
+        if (close <= near[index]) continue;
         if (picture) {
-          const u = (wa * a[2] * a[3] + wb * b[2] * b[3] + wc * c[2] * c[3]) / near;
-          const v = (wa * a[2] * a[4] + wb * b[2] * b[4] + wc * c[2] * c[4]) / near;
+          const u = (wa * an * uv[a] + wb * bn * uv[b] + wc * cn * uv[c]) / close;
+          const v = (wa * an * uv[a + 1] + wb * bn * uv[b + 1] + wc * cn * uv[c + 1]) / close;
           const px = Math.min(picture.width - 1, Math.floor(u * picture.width));
           const py = Math.min(picture.height - 1, Math.floor(v * picture.height));
           if (picture.pixels[py * picture.width + px] === CLEAR) continue;
         }
-        this.near[index] = near;
-        this.who[index] = id;
+        near[index] = close;
+        who[index] = id;
       }
     }
   }
@@ -217,6 +299,33 @@ class LampView {
     const v = down - top;
     return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + d * u) * v;
   }
+}
+
+/**
+ * Cuts something up into pieces of a few triangles that are next to each other,
+ * so that a lamp can pass over whatever part of it is out of its light: which
+ * numbers in the order, which points, and the box around them.
+ */
+export function piecesOf(points, order) {
+  const pieces = [];
+  for (let start = 0; start < order.length; start += PIECE * 3) {
+    const end = Math.min(order.length, start + PIECE * 3);
+    let [first, last] = [Infinity, 0];
+    const low = [Infinity, Infinity, Infinity];
+    const high = [-Infinity, -Infinity, -Infinity];
+    for (let i = start; i < end; i++) {
+      const point = order[i];
+      if (point < first) first = point;
+      if (point > last) last = point;
+      for (let k = 0; k < 3; k++) {
+        const value = points[point * 3 + k];
+        if (value < low[k]) low[k] = value;
+        if (value > high[k]) high[k] = value;
+      }
+    }
+    pieces.push({ start, end, first, last, middle: low.map((value, k) => (value + high[k]) / 2), half: low.map((value, k) => (high[k] - value) / 2) });
+  }
+  return pieces;
 }
 
 /** Keeps each lamp's picture until something in its light changes. */

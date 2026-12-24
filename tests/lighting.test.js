@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { project } from '../engine/camera.js';
 import { FEED } from '../engine/config.js';
+import { modelArt } from '../engine/assets.js';
 import { eased, lampsIn, lightAt } from '../engine/lighting.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
+import { Surface } from '../engine/surface.js';
 import { readScenario } from '../tools/scenario-files.js';
 
 const stageWith = (room) => {
@@ -141,4 +144,19 @@ test('a polished floor glints under a lamp and a dull one does not', () => {
     return Math.max(...Array.from({ length: 160 * 40 }, (_, i) => surface.pixels[160 * 50 + i] & 255));
   };
   assert.ok(brightest(1) > brightest(0) + 30, `${brightest(1)} and ${brightest(0)}`);
+});
+
+test('a soft model has the tone of a picture of someone beside it', () => {
+  const picture = new Surface(20, 40);
+  picture.rect(0, 0, 20, 40, '#808080');
+  const art = new Map([['sleeve', { frame: () => picture }], ['arm.json', modelArt({ parts: [{ block: [0.5, 1, 0.5], color: '#808080' }] })]]);
+  const arm = { shape: 'model', size: [0.5, 1, 0.5], model: 'arm.json' };
+  const things = { sleeve: { size: [0.5, 1], at: [-1, 1.1, 4], art: 'sleeve' }, soft: { ...arm, at: [0, 1.1, 4.25], soft: true }, hard: { ...arm, at: [1, 1.1, 4.25] } };
+  const stage = stageWith({ lights: [{ at: [0, 4, 4], color: '#ffffff', reach: 9 }], things, spots: { here: { at: [0, 0], look: [0, 1.6, 4] } } });
+  stage.standAt('here');
+  const surface = new Renderer(FEED.width, FEED.height).draw(stage, art, { standIns: false });
+  const view = stage.camera.view(FEED.width, FEED.height);
+  const [sleeve, soft, hard] = [-1, 0, 1].map((x) => project(view, [x, 1.6, 4])).map(({ x, y }) => surface.get(Math.round(x), Math.round(y)) & 255);
+  assert.ok(Math.abs(soft - sleeve) < 12, `${soft} beside ${sleeve}`);
+  assert.ok(hard < sleeve - 25, `${hard} beside ${sleeve}`);
 });

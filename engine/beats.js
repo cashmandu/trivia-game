@@ -10,8 +10,8 @@ const BEHIND_VOLUME = 0.35; // from 0 to 1, for people chatting in the backgroun
 
 export const beatTypes = {
   // { "speaker": "carter", "line": "Which room do I take?", "voice": "audio/x.mp3" }
-  line(beat, { stage, sound, show, behind, people }) {
-    const { speaker, line, voice } = beat;
+  line(beat, { stage, sound, show, behind, people, fill }) {
+    const { speaker, line, voice } = fill(beat);
     const spoken = voice && sound.lengthOf(voice);
     const length = spoken || Math.max(1.1, line.split(/\s+/).length / WORDS_PER_SECOND);
     if (voice) sound.play(voice, behind ? BEHIND_VOLUME : 1);
@@ -77,8 +77,8 @@ export const beatTypes = {
   },
 
   // { "text": ["Barcelona, 23:47."] } fades lines in, one by one, on black.
-  text(beat, { show }) {
-    const lines = beat.text;
+  text(beat, { show, fill }) {
+    const lines = fill(beat.text);
     const perLine = beat.secondsPerLine ?? 2.2;
     show.card = { lines, elapsed: 0, perLine };
     const step = countdown(lines.length * perLine + 1.2, () => (show.card = null));

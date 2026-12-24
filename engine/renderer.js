@@ -8,7 +8,7 @@ import { edgesPast, isOutside, toView, turnedToView, project, toRadians } from '
 import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
 import { holeless, shrunk } from './shrink.js';
-import { Casting, casterKey } from './casting.js';
+import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { turned } from './shards.js';
@@ -137,12 +137,16 @@ export class Renderer {
       this.casters = inRoom.filter((thing) => !thing.swims).map((thing) => casterFor(thing, ids.get(thing), art, stage)).filter(Boolean);
       this.casting.light(lamps, this.casters);
     }
-    const shadows = inSight
+    // Something behind what was drawn after it needs no shadow or rim, and then no lamp has to look at it either.
+    const showing = inSight.filter((thing) => thing.held !== null || !this.isOutOfSight(thing));
+    const shadows = showing
       .filter((thing) => !thing.shard && !thing.swims && thing.shape !== 'arm' && thing.held === null)
       .map((thing) => shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot))
       .filter(Boolean);
     const rims = [];
-    for (const thing of inSight) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
+    this.soft = new Uint8Array(ids.size + 1); // by number, the solid things that are lit as people are
+    for (const thing of showing) if (thing.soft) this.soft[ids.get(thing)] = 1;
+    for (const thing of showing) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
     for (const sign of room.signs ?? []) this.sign(sign, room.ambient, lamps);
     if (!shows) {
@@ -864,11 +868,36 @@ const isDeep = ({ shape }) => shape === 'box' || shape === 'model';
 function solidFor(thing, art, time = 0) {
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
+  if (thing.line) return ropeThrough(thing);
   const made = art.get(thing.model)?.solid;
+  if (made && thing.shaped) return reshaped(thing, made, art);
   if (made || thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);
   return picture ? puffedUp(picture) : null;
 }
+
+const latest = new Map(); // the last solid made for each thing that changes shape, by its name
+
+/** A solid that only stays the same for as long as key does. */
+function lasting({ name }, key, make) {
+  if (latest.get(name)?.key !== key) latest.set(name, { key, solid: make() });
+  return latest.get(name).solid;
+}
+
+/** A rope or leash, through the points it runs through now. */
+const ropeThrough = (thing) =>
+  lasting(thing, thing.line.join(), () => solidFrom({
+    size: thing.size,
+    parts: [{ tube: thing.line.map((point) => [...point, thing.rope]), round: 6, steps: 2, color: thing.color, thin: true }],
+  }));
+
+/** Something soft, part of the way to its other shapes. They have the same corners, so each corner moves on its own. */
+const reshaped = (thing, usual, art) =>
+  lasting(thing, thing.shaped.join(), () => {
+    const others = thing.shapes.map((path) => art.get(path)?.solid);
+    const mixed = (list) => usual[list].map((value, i) => others.reduce((sum, other, k) => sum + (other ? (other[list][i] - value) * thing.shaped[k] : 0), value));
+    return { ...usual, places: mixed('places'), normals: mixed('normals') };
+  });
 
 const ARM = 0.6; // metres in front of the lens that a solid thing is held
 
@@ -917,20 +946,22 @@ function casterFor(thing, id, art, stage) {
     loose: Boolean(thing.shard),
     at,
     reach: thing.tip || thing.roll || thing.open ? reach * 2 : reach, // it may have swung out
-    get corners() {
+    order: solid.blocking,
+    /** Its points where they are now, and the pieces they make. */
+    get placed() {
       const last = known.get(thing.name);
-      if (last?.key === key && last.size === thing.size.join()) return last.corners;
-      const { places, blocking: order } = solid;
+      if (last?.key === key && last.size === thing.size.join()) return last;
+      const { places } = solid;
       // As in model(), four points tell where all the others are.
       const base = place(thing, [0, 0, 0], stage.camera);
       const [x, y, z] = [[width, 0, 0], [0, height, 0], [0, 0, deep]].map((side) => place(thing, side, stage.camera).map((value, k) => value - base[k]));
-      const corners = new Float64Array(order.length * 3);
-      for (let i = 0; i < order.length; i++) {
-        const from = order[i] * 3;
-        for (let k = 0; k < 3; k++) corners[i * 3 + k] = base[k] + places[from] * x[k] + places[from + 1] * y[k] + places[from + 2] * z[k];
+      const points = new Float64Array(places.length);
+      for (let i = 0; i < places.length; i += 3) {
+        for (let k = 0; k < 3; k++) points[i + k] = base[k] + places[i] * x[k] + places[i + 1] * y[k] + places[i + 2] * z[k];
       }
-      known.set(thing.name, { key, size: thing.size.join(), corners });
-      return corners;
+      const placed = { key, size: thing.size.join(), points, pieces: piecesOf(points, solid.blocking) };
+      known.set(thing.name, placed);
+      return placed;
     },
   };
 }
@@ -968,7 +999,7 @@ export function place(thing, [x, y, z], camera) {
     const dy = y - middle;
     [y, z] = [middle + dy * Math.cos(lean), z - dy * Math.sin(lean)];
   }
-  const yaw = toRadians(card ? camera.yaw : thing.yaw);
+  const yaw = toRadians(card && !thing.flat ? camera.yaw : thing.yaw);
   return [
     thing.at[0] + x * Math.cos(yaw) + z * Math.sin(yaw),
     thing.at[1] + y,
@@ -979,6 +1010,10 @@ export function place(thing, [x, y, z], camera) {
 /** Where opening, rolling and tipping take a point on a thing, before the thing itself is put in its place. */
 function turnedInPlace(thing, [x, y, z]) {
   const [width, height] = thing.size;
+  if (thing.twist) {
+    const angle = toRadians(thing.twist);
+    [x, z] = [x * Math.cos(angle) + z * Math.sin(angle), z * Math.cos(angle) - x * Math.sin(angle)];
+  }
   if (thing.open) {
     // Swing round the left edge, away from whoever is in front.
     const angle = toRadians(thing.open * thing.swing);

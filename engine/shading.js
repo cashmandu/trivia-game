@@ -95,7 +95,7 @@ export function isOver({ x, z, half, radius }, low, high) {
  * to add on the left, the right and the top. Only lamps that reach them count.
  */
 export function rimOf(thing, camera, focal, lamps) {
-  if (thing.shape !== 'card' || thing.glow) return null;
+  if ((thing.shape !== 'card' && !thing.rim) || thing.glow) return null;
   const yaw = toRadians(camera.yaw);
   const [ex, , ez] = camera.eye;
   const ahead = (thing.at[0] - ex) * Math.sin(yaw) + (thing.at[2] - ez) * Math.cos(yaw);

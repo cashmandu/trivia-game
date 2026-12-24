@@ -136,3 +136,22 @@ test('the checker catches a desk picture of the wrong size', async () => {
     rmSync(file);
   }
 });
+
+test('the checker catches a pose of another height, but lets it be wider', async () => {
+  const files = [[100, 50], [140, 50], [100, 60]].map(([width, height], i) => {
+    const header = Buffer.alloc(24);
+    header.writeUInt32BE(width, 16);
+    header.writeUInt32BE(height, 20);
+    const name = `pose-${i}.png`;
+    writeFileSync(fileURLToPath(new URL(`../scenarios/_template/${name}`, import.meta.url)), header);
+    return name;
+  });
+  const [usual, wide, tall] = files;
+  const posing = (art) => (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { art: usual, looks: { raise: art } });
+  try {
+    assert.match(await errorsAfter(posing(tall)), /pose-2.png is 100 x 60 pixels a frame but pose-0.png is 100 x 50; they must be as tall/);
+    assert.doesNotMatch(await errorsAfter(posing(wide)), /pose-1/);
+  } finally {
+    for (const name of files) rmSync(fileURLToPath(new URL(`../scenarios/_template/${name}`, import.meta.url)));
+  }
+});

@@ -56,3 +56,17 @@ export function autoplay(game, answers, until, eachFrame = () => {}) {
   }
   throw new Error(`got stuck in "${game.player.sceneId}"; is it waiting for something that never happens?`);
 }
+
+/** How the stage stands in the first few pictures of a new game, every so many, for painters to practise on. */
+export function opening(game, count = 6, apart = 3) {
+  const pictures = [];
+  let shown = 0;
+  try {
+    autoplay(game, [], () => pictures.length === count, ({ stage }) => {
+      if (stage.roomName && shown++ % apart === 0) pictures.push(structuredClone({ state: stage.state, roomName: stage.roomName }));
+    });
+  } catch {
+    // It asks or stops before that. Then these are all there are.
+  }
+  return pictures;
+}

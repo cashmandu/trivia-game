@@ -22,6 +22,7 @@ Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gal
 | `desk.art` | A picture of the whole desk. See [Pictures on the desk](#pictures-on-the-desk) |
 | `desk.monitors` | `left` and `right`, each with a `title`, and `lines`, `art` or both |
 | `desk.items` | Things on the desk, each on one `side`. The kinds are `phone` and `letter`. Letters can share a side: each one delivered takes the place of the last |
+| `pools` | Phrases picked at random, optional. See [Phrases picked at random](#phrases-picked-at-random) |
 | `start` | The first scene |
 | `scenes` | Every scene, by name |
 
@@ -96,6 +97,37 @@ After a `failure` the player chooses to restart from the checkpoint or from the 
 
 Use two to four options, each with its own `next`. An option can have a `voice` for its reply. Leave out `timer` and the room freezes until the player answers. The `waiting` beats repeat while the timer runs.
 
+Short labels stand two by two. If one is longer than about 20 letters, all of them stand below each other over the full width, with room for about 45.
+
+### Phrases picked at random
+
+For something that is different each time, such as a greeting in a random language, list the choices in a pool:
+
+```json
+"pools": {
+  "greeting": [
+    { "language": "Welsh", "text": "Noswaith dda, madam. Beth yw eich enw chi?", "voice": "audio/greeting-welsh.mp3" },
+    { "language": "Basque", "text": "Gabon, andrea. Nola duzu izena?" }
+  ]
+}
+```
+
+Then name the pool and a key in braces wherever a scene has words:
+
+```json
+{ "speaker": "concierge", "line": "{greeting.text}", "voice": "{greeting.voice}" }
+"prompt": "What does “{greeting.text}” mean?"
+"explanation": "He was speaking {greeting.language}."
+```
+
+- It works in the `line` and `voice` of a beat, `text` beats, the `prompt` of a question, the `label`, `reply` and `voice` of an option, and the `explanation` and `report` of a scene. The keys are up to you.
+- One entry is picked when the game first needs the pool. The rest of the run uses the same one, so everything agrees.
+- Each new start picks again, and never the same entry twice in a row. After a restart from the checkpoint, anything picked before it stays. A greeting in the last spoken line before the question comes after it, so that is a new one.
+- An entry without a `voice` plays without a recording, and the checker lists it as still to do.
+- The checker tries the words and labels with every entry, and plays each entry once.
+
+Tools and tests choose for themselves with `new Game({ …, pick: (name, entries) => 0 })`, which returns the number of the entry to use, counted from 0.
+
 ## Moves
 
 | Move | Use it for |
@@ -129,6 +161,7 @@ Use two to four options, each with its own `next`. An option can have a `voice` 
 | `flash` | A gunshot, lightning or explosion lights the room, or headlights sweep across it |
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
 | `appear`, `hide` | A thing is suddenly there, or gone |
+| `act` | Several things play a rehearsed scene together, frame by frame, such as a struggle over a bag. `part` plays one stretch of it. See [Takes](#takes) |
 
 A `walk` is silent on its own. For heels, play `shared/sounds/heels-<n>-steps.mp3` `together` with it. There are cuts of 2, 5, 6, 7, 10, 12 and 16 steps, at about two steps a second, so pick one that ends as the walk does, and pick again if you change the walk. For a longer walk, play one cut after another with a `pause` between.
 
@@ -153,6 +186,7 @@ Each room can have:
 - **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. The letters stand 4 cm in front of `at`.
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`spots`**: named places to stand. `look` sets which way to face.
+- **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
 - **`things`**: everything else, props and people alike.
 
 A thing has a `size` of `[width, height]`, a place `at` the middle of its base, and a `color` for its stand-in box. It can also have:
@@ -181,6 +215,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
 | `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
+| `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `glow` | Ignores the room's light. For lamps, screens and windows |
 | `light` | Makes it a lamp. See [Light and shadow](#light-and-shadow) |
 
@@ -216,7 +251,7 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
 
-For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. A strip may be wider than `art`, to make room for a long step, but must be as tall. A strip can have a `stride` of its own, such as for a run.
+For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. Any picture of someone may be wider or narrower than `art`, such as for a long step or an arm held out, but must be as tall. Its middle stays where it is. A strip can have a `stride` of its own, such as for a run.
 
 `stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
 
@@ -395,6 +430,31 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 - To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
 
 The gala's black SUV has all of these.
+
+### Takes
+
+Use a take when people, animals and props touch each other the whole time, as in a tug of war. Moves on their own drift apart there. A take fixes, for each of the 12 pictures a second, where everything is and what it looks like. Work it out with a script, name the file in the room, and play it with `act`:
+
+```json
+"takes": { "tug of war": "takes/tug-of-war.json" }
+```
+
+```json
+{ "move": "act", "take": "tug of war", "part": "pull" }
+```
+
+The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first and last picture of each part, counted from 0) and `things`. Each thing has lists with one entry a picture. `from` is the picture that the lists start at, and the last entry holds.
+
+| List | What it sets |
+| --- | --- |
+| `at` | Its place, `[east, up, north]` |
+| `picture` | Which picture of its `strip` shows. The strip is `{ "art", "frames", "rows", "size" }`: one image with all pictures side by side, in as many `rows` as you like, each `size` metres |
+| `yaw`, `roll`, `tip`, `twist` | How it is turned. A picture with a `yaw` stays in one plane, so hands and props that touch stay together. `twist` turns a model round its own upright middle first |
+| `shape` | How much of each of its `shapes` there is, 0 to 1. These are models with exactly the same parts as its `model`, such as the bag stretched, and the game blends them |
+| `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
+| `shown` | 1 if it is there, 0 if not |
+
+`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
 
 ### Walls and streets of stone
 
