@@ -4,7 +4,12 @@
   "onFeed": "carter",
   "people": {
     "director": { "name": "Director", "color": "#ffc532" },
-    "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png" },
+    "carter": { "name": "Agent Carter", "color": "#48f9dc", "portrait": "art/carter-portrait.png", "faces": {
+      "blink": "art/carter-blink.png",
+      "talk": { "art": "art/carter-speaking.png", "frames": 4, "framesPerSecond": 8 },
+      "worried": "art/carter-worried.png",
+      "shocked": "art/carter-shocked.png"
+    } },
     "concierge": { "name": "Concierge", "color": "#ff9c8a" },
     "admirer": { "name": "Guest", "color": "#d3a6f2" },
     "informant": { "name": "Informant", "color": "#bb7b44" },
@@ -130,6 +135,7 @@
           { "inOrder": [
             { "speaker": "concierge", "line": "Qanoq ateqarpit?" },
             { "pause": 0.5 },
+            { "move": "face", "face": "worried" },
             { "speaker": "carter", "line": "Uhhh…" },
             { "speaker": "carter", "line": "Uhhhhhhhhh…" },
             { "speaker": "carter", "line": "Uhhhhhhhhhhhhhhhhhh…" },
@@ -212,6 +218,7 @@
       "beats": [
         { "pause": 0.3 },
         { "move": "appear", "thing": "pistol" },
+        { "move": "face", "face": "shocked" },
         { "move": "slide", "thing": "pistol", "to": [0.2, 1.1, -2.05], "seconds": 0.6 },
         { "pause": 1 },
         { "move": "hold", "thing": "carter hands", "pose": "surrender", "seconds": 0.3 },
@@ -235,6 +242,7 @@
     },
     "on the list": {
       "beats": [
+        { "move": "face", "face": "calm" },
         { "speaker": "carter", "line": "Agent C-... I mean, I’m Cornucopia Vanderschnoot." },
         { "together": [
           { "move": "slide", "thing": "guest list", "to": [0.12, 1.14, -1.18], "seconds": 0.5 },
@@ -349,6 +357,7 @@
       "beats": [
         { "speaker": "admirer", "line": "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?" },
         { "pause": 0.4 },
+        { "move": "face", "face": "worried" },
         { "speaker": "carter", "line": "Ew, what the fuck?" },
         {
           "together": [
@@ -375,6 +384,7 @@
     },
     "the informant calls": {
       "beats": [
+        { "move": "face", "face": "calm" },
         { "waitFor": "phone.answered" },
         {
           "speaker": "informant",
@@ -544,6 +554,7 @@
         ] },
         { "speaker": "carter", "line": "Whoaaa, those are real fish!" },
         { "move": "look", "at": [-34.4, -0.12, 31] },
+        { "move": "face", "face": "worried" },
         { "speaker": "carter", "line": "Are those piranhas?" },
         { "pause": 0.5 },
         { "together": [
@@ -591,6 +602,7 @@
           { "move": "shatter", "thing": "rail 2", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
           { "move": "shatter", "thing": "rail 3", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
           { "move": "shatter", "thing": "rail 4", "from": [-34.2, 0.9, 32.2], "count": 1, "speed": 1.6 },
+          { "move": "face", "face": "shocked" },
           { "move": "sink", "metres": 2.9, "seconds": 0.76 },
           { "inOrder": [
             { "pause": 0.55 },
@@ -637,6 +649,10 @@
         ] },
         { "speaker": "carter", "line": "He’s checking the door for, like, fingerprints. His own, I think. Cute, though." },
         { "move": "pose", "thing": "dealer", "pose": "raise" },
+        { "pause": 0.35 },
+        { "move": "pose", "thing": "dealer", "pose": "grip" },
+        { "pause": 0.35 },
+        { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "speaker": "dealer", "line": "A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on?" }
       ],
       "question": {
@@ -653,7 +669,9 @@
     },
     "canvas": {
       "beats": [
+        { "move": "pose", "thing": "dealer", "pose": "palm" },
         { "speaker": "dealer", "line": "Allow me to demonstrate." },
+        { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "move": "look", "at": [-44, 1.6, 23.2], "seconds": 0.4 },
         { "move": "appear", "thing": "left roller" },
         { "move": "appear", "thing": "right roller" },
@@ -729,7 +747,9 @@
     "copper bell": {
       "beats": [
         { "together": [{ "sound": "shared/sounds/heels-2-steps.mp3" }, { "move": "walk", "to": "under the bell", "look": "dealer" }] },
+        { "move": "pose", "thing": "dealer", "pose": "point" },
         { "speaker": "dealer", "line": "That rings a bell." },
+        { "move": "pose", "thing": "dealer", "pose": "stand" },
         { "move": "appear", "thing": "copper bell" },
         { "move": "appear", "thing": "north shaft light" },
         { "move": "appear", "thing": "south shaft light" },
@@ -796,8 +816,11 @@
           "waiting": [
             { "move": "pose", "thing": "auctioneer", "pose": "raise" },
             { "pause": 0.6 },
-            { "move": "pose", "thing": "auctioneer", "pose": "point" },
+            { "move": "pose", "thing": "auctioneer", "pose": "grip", "seconds": 0.12 },
+            { "move": "pose", "thing": "auctioneer", "pose": "reach" },
             { "pause": 1.5 },
+            { "move": "pose", "thing": "auctioneer", "pose": "palm" },
+            { "pause": 1.2 },
             { "move": "pose", "thing": "auctioneer", "pose": "stand" },
             { "pause": 0.4 }
           ],
@@ -832,6 +855,8 @@
         ] },
         { "move": "pose", "thing": "auctioneer", "pose": "stand" },
         { "speaker": "auctioneer", "line": "Delivery included." },
+        { "move": "pose", "thing": "auctioneer", "pose": "surrender" },
+        { "pause": 0.8 },
         { "move": "hide", "thing": "piano" },
         { "move": "appear", "thing": "piano from below" },
         { "move": "look", "at": "piano from below" },
@@ -841,6 +866,7 @@
         ] },
         { "move": "hide", "thing": "hoist rope" },
         { "together": [
+          { "move": "face", "face": "shocked" },
           { "move": "fall", "thing": "piano from below", "onto": "camera", "seconds": 1 },
           { "inOrder": [{ "pause": 0.35 }, { "move": "hold", "thing": "shielding hands", "seconds": 0.3 }] }
         ] },
@@ -882,7 +908,9 @@
           { "inOrder": [{ "pause": 1.1 }, { "move": "hold", "thing": "catching hands", "amount": 0.38, "seconds": 0.4 }] }
         ] },
         { "speaker": "carter", "line": "Quick? I can, like, barely think slow." },
+        { "move": "face", "face": "worried" },
         { "speaker": "carter", "line": "Oh Fuuuuuuu" },
+        { "move": "face", "face": "shocked" },
         { "move": "hide", "thing": "c4" },
         { "move": "hide", "thing": "catching hands" },
         { "together": [
@@ -916,7 +944,9 @@
       "beats": [
         { "move": "hold", "thing": "paddle", "seconds": 0.35 },
         { "pause": 0.4 },
+        { "move": "pose", "thing": "auctioneer", "pose": "stand" },
         { "speaker": "auctioneer", "line": "He’s usually asleep." },
+        { "move": "pose", "thing": "auctioneer", "pose": "surrender" },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
         { "move": "look", "at": "crate lid", "seconds": 0.5 },
         { "move": "swing", "thing": "crate lid", "degrees": 4, "times": 2, "seconds": 0.6 },
@@ -931,6 +961,7 @@
           { "move": "slide", "thing": "crocodile", "to": [-52, 16.25], "hurry": true },
           { "speaker": "carter", "line": "Oh my God, cute bag!" }
         ] },
+        { "move": "face", "face": "shocked" },
         { "move": "throw", "thing": "crocodile", "arc": 0.3, "turns": 0, "seconds": 0.4 },
         { "together": [
           { "move": "cover", "with": "blood", "art": "art/lens-blood.png", "seconds": 0.15 },
@@ -945,6 +976,7 @@
       "beats": [
         { "move": "pose", "thing": "auctioneer", "pose": "raise" },
         { "speaker": "auctioneer", "line": "Going, going… gone." },
+        { "move": "pose", "thing": "auctioneer", "pose": "grip", "seconds": 0.12 },
         { "move": "pose", "thing": "auctioneer", "pose": "reach" },
         { "pause": 0.5 },
         { "move": "hold", "thing": "curator hand", "pose": "grip", "seconds": 0.4 },
@@ -961,6 +993,7 @@
         { "pause": 0.4 },
         { "move": "pose", "thing": "auctioneer", "pose": "raise" },
         { "pause": 0.5 },
+        { "move": "pose", "thing": "auctioneer", "pose": "grip", "seconds": 0.12 },
         { "move": "pose", "thing": "auctioneer", "pose": "reach" },
         { "speaker": "auctioneer", "line": "Sold to the lady in black." },
         { "move": "hold", "thing": "paddle", "amount": 0, "seconds": 0.3 },
@@ -1007,6 +1040,7 @@
         { "move": "hold", "thing": "banana in hand", "amount": 1.6, "seconds": 0.5 },
         { "pause": 0.3 },
         { "move": "hold", "thing": "banana in hand", "amount": 0, "seconds": 0.4 },
+        { "move": "face", "face": "worried" },
         { "together": [
           { "move": "slide", "thing": "guard", "to": [-50.2, 5.95], "hurry": true },
           { "inOrder": [{ "pause": 0.5 }, { "move": "look", "at": [-50.2, 1.5, 5.95] }] }
@@ -1039,7 +1073,8 @@
     "six million": {
       "beats": [
         { "move": "look", "at": [-50.2, 1.5, 5.95] },
-        { "speaker": "carter", "line": "Six point two million dollars. Wait, WHAT?" }
+        { "speaker": "carter", "line": "Six point two million dollars. Wait, WHAT?" },
+        { "move": "face", "face": "shocked" }
       ],
       "next": "a woman of taste"
     },
@@ -1060,6 +1095,7 @@
     "a woman of taste": {
       "beats": [
         { "speaker": "guard", "line": "At last, someone who understands art." },
+        { "move": "face", "face": "calm" },
         { "speaker": "carter", "line": "It was kinda mushy." },
         { "move": "slide", "thing": "guard", "to": [-50.4, 6.2] }
       ],
@@ -1077,6 +1113,7 @@
         { "move": "appear", "thing": "banana tape" },
         { "pause": 0.4 },
         { "move": "pose", "thing": "guard", "pose": "stand" },
+        { "move": "face", "face": "calm" },
         { "speaker": "carter", "line": "Oh my God, there’s more?" }
       ],
       "next": "cloakroom"
@@ -1124,6 +1161,8 @@
         { "move": "slide", "thing": "hook", "to": [-32.4, 4.1], "seconds": 0 },
         { "move": "carry", "by": "hook" },
         { "move": "charge", "thing": "buyer", "seconds": 0.25 },
+        { "move": "pose", "thing": "buyer", "pose": "reach" },
+        { "move": "face", "face": "shocked" },
         { "together": [
           { "move": "flash", "at": "camera", "color": "#ffffff", "reach": 5, "seconds": 0.1 },
           { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "amount": 0.5, "seconds": 0.1 },
@@ -1156,10 +1195,14 @@
         { "pause": 0.3 },
         { "move": "pose", "thing": "captain", "pose": "stand" },
         { "move": "appear", "thing": "curator" },
+        { "move": "pose", "thing": "curator", "pose": "palm" },
         { "together": [
           { "move": "slide", "thing": "finland", "via": [[-29.4, 4.5]], "to": [-24.4, 4.6] },
           { "inOrder": [{ "pause": 0.5 }, { "together": [{ "inOrder": [{ "pause": 0.3 }, { "sound": "shared/sounds/heels-5-steps.mp3" }] }, { "move": "walk", "to": "at the doorway", "look": "curator" }] }] }
         ] },
+        { "move": "pose", "thing": "curator", "pose": "reach" },
+        { "pause": 0.5 },
+        { "move": "pose", "thing": "curator", "pose": "stand" },
         { "together": [{ "speaker": "curator", "line": "Watch your step." }, { "inOrder": [{ "pause": 0.7 }, { "move": "pose", "thing": "curator", "pose": "grip" }] }] },
         { "together": [
           { "move": "walk", "to": [-28.8, 4.5], "look": [-24.4, 1.3, 4.6] },
@@ -1174,6 +1217,7 @@
           { "move": "hold", "thing": "stretched rope", "amount": 2.2, "seconds": 1.1 },
           { "speaker": "carter", "line": "Not in these heels!" }
         ] },
+        { "move": "face", "face": "shocked" },
         { "move": "slide", "thing": "hook", "to": [-27.6, 4.5], "seconds": 0 },
         { "move": "carry", "by": "hook" },
         { "move": "hide", "thing": "stretched rope" },
@@ -1197,6 +1241,7 @@
         { "speaker": "carter", "line": "Ooh, cute view." },
         { "pause": 0.4 },
         { "together": [
+          { "move": "face", "face": "shocked" },
           { "move": "look", "at": [-34.5, 0, 4], "seconds": 1.2 },
           { "move": "fall", "thing": "hook", "onto": [-34.5, 0, 4.5], "seconds": 1.3 },
           { "inOrder": [{ "pause": 1.05 }, { "move": "cover", "with": "dark", "seconds": 0.15 }] }
@@ -1254,6 +1299,7 @@
         { "move": "appear", "thing": "plank 6" },
         { "move": "hide", "thing": "pier lamp" },
         { "pause": 0.9 },
+        { "move": "face", "face": "worried" },
         { "move": "appear", "thing": "left eye barely open" },
         { "move": "appear", "thing": "right eye barely open" },
         { "pause": 0.5 },
@@ -1290,11 +1336,14 @@
         ] },
         { "move": "hide", "thing": "buyer" },
         { "move": "appear", "thing": "buyer caught" },
+        { "move": "pose", "thing": "captain", "pose": "reach" },
         { "move": "pose", "thing": "captain", "pose": "raise" },
         { "pause": 0.5 },
         { "move": "pose", "thing": "captain", "pose": "grip" },
         { "pause": 0.2 },
-        { "speaker": "captain", "line": "I’ve got him. Sending the ship’s name to the port." }
+        { "move": "pose", "thing": "captain", "pose": "palm" },
+        { "speaker": "captain", "line": "I’ve got him. Sending the ship’s name to the port." },
+        { "move": "pose", "thing": "captain", "pose": "grip" }
       ],
       "next": "the valet key"
     },
@@ -1348,7 +1397,14 @@
         "correct": "C",
         "timer": {
           "seconds": 8,
-          "waiting": [{ "move": "swing", "thing": "valet", "degrees": 2, "times": 1, "seconds": 1.2 }],
+          "waiting": [
+            { "pause": 1.2 },
+            { "move": "pose", "thing": "valet", "pose": "grip" },
+            { "pause": 1.5 },
+            { "move": "pose", "thing": "valet", "pose": "reach" },
+            { "pause": 1 },
+            { "move": "pose", "thing": "valet", "pose": "palm" }
+          ],
           "next": "reversing"
         },
         "options": [
@@ -1540,6 +1596,7 @@
           { "move": "flash", "at": [1, 0.8, -5.6], "to": [-8, 0.8, -8], "reach": 12, "seconds": 2 }
         ] },
         { "pause": 0.4 },
+        { "move": "pose", "thing": "valet", "pose": "stand" },
         { "speaker": "valet", "line": "¡Cuidado!" },
         { "together": [
           { "speaker": "carter", "line": "Aw, you too!" },
@@ -1547,6 +1604,7 @@
         ] },
         { "together": [
           { "move": "cover", "with": "cracks", "art": "art/lens-cracks.png", "seconds": 0.1 },
+          { "move": "face", "face": "shocked" },
           { "move": "tumble", "to": [6.5, -8.2], "turns": -1, "facing": 50, "seconds": 0.8 }
         ] },
         { "pause": 0.4 },

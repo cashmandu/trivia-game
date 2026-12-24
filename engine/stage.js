@@ -35,13 +35,14 @@ export class Stage {
     this.roomName = null;
     this.nextGesture = 0; // when a guest may next make a gesture
     this.gestureCount = 0;
+    this.face = 'calm'; // the look on the face of the person on the feed
   }
 
   /** A copy of how everything stands now, to go back to with restore(). */
   snapshot() {
-    const { time, camera, lens, bits, flashes, swarms, spills, things, room, roomName, nextGesture, gestureCount } = this;
+    const { time, camera, lens, bits, flashes, swarms, spills, things, room, roomName, nextGesture, gestureCount, face } = this;
     // Copied in one go, so things being carried stay with their carrier.
-    return { ...structuredClone({ time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount }), room, roomName };
+    return { ...structuredClone({ time, camera, lens, bits, flashes, swarms, spills, things, nextGesture, gestureCount }), room, roomName, face };
   }
 
   restore(snapshot) {
@@ -62,6 +63,7 @@ export class Stage {
     this.camera.carried = null;
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
+    this.face = 'calm';
     this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, def)]));
     mount(this.things, room.things ?? {});
     this.settle();

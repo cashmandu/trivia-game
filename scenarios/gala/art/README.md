@@ -23,22 +23,29 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `dealer` | 0.84 x 1.82 | standing | `art` |
-| `dealer-talk` | 0.84 x 1.82 | talking | look `talk` |
+| `dealer-talk` | 0.84 x 1.82 | talking, a strip of 2 | look `talk` |
 | `dealer-cross` | 0.84 x 1.82 | walking sideways | look `cross` |
 | `dealer-leave` | 0.84 x 1.82 | seen from behind | look `leave` |
 | `dealer-raise` | 0.84 x 1.82 | with his loupe | look `raise` |
 | `dealer-reach` | 0.84 x 1.82 | parting the curtain | look `reach` |
+| `dealer-loupe` | 0.84 x 1.82 | lowering his loupe | look `grip` |
+| `dealer-explain` | 0.84 x 1.82 | explaining, a finger up | look `point` |
+| `dealer-bow` | 0.84 x 1.82 | a small bow | look `palm` |
 
 ## Auctioneer
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `auctioneer` | 0.84 x 1.87 | standing | `art` |
-| `auctioneer-talk` | 0.84 x 1.87 | talking | look `talk` |
-| `auctioneer-cross` | 0.84 x 1.87 | walking sideways | look `cross` |
-| `auctioneer-leave` | 0.84 x 1.87 | seen from behind | look `leave` |
-| `auctioneer-raise` | 0.84 x 1.87 | gavel up | look `raise` |
-| `auctioneer-reach` | 0.84 x 1.87 | tapping the lectern | look `reach` |
+| `auctioneer` | 1.01 x 1.88 | standing | `art` |
+| `auctioneer-talk` | 1.01 x 1.88 | talking, a strip of 2 | look `talk` |
+| `auctioneer-cross` | 1.01 x 1.88 | walking sideways | look `cross` |
+| `auctioneer-leave` | 1.01 x 1.88 | seen from behind | look `leave` |
+| `auctioneer-raise` | 1.01 x 1.88 | gavel up | look `raise` |
+| `auctioneer-reach` | 1.01 x 1.88 | tapping the lectern | look `reach` |
+| `auctioneer-swing` | 1.01 x 1.88 | the gavel on its way down | look `grip` |
+| `auctioneer-throw` | 1.01 x 1.88 | an underarm throw | look `point` |
+| `auctioneer-sweep` | 1.01 x 1.88 | an arm swept over the room | look `palm` |
+| `auctioneer-laugh` | 1.01 x 1.88 | laughing | look `surrender` |
 
 ## Buyer
 
@@ -53,51 +60,65 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 | `buyer-bolt` | 1.25 x 1.87 | the same, heading left | look `bolt` |
 | `buyer-stroll` | 1.25 x 1.87 | walking sideways without the case | spare, for look `cross` |
 | `buyer-surrender` | 1.25 x 1.87 | giving up, hands raised | look `surrender` |
+| `buyer-smug` | 1.25 x 1.87 | a smug smile | a gesture, view `front` |
+| `buyer-tie` | 1.25 x 1.87 | straightening his tie | a gesture, view `front` |
+| `buyer-away` | 1.25 x 1.87 | running away with the case | look `leave` |
+| `buyer-swung` | 1.25 x 1.87 | the case swung through | look `reach` |
 
 ## Captain
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `captain` | 0.79 x 1.86 | standing | `art` |
-| `captain-talk` | 0.79 x 1.86 | talking | look `talk` |
-| `captain-cross` | 0.79 x 1.86 | walking sideways | look `cross` |
-| `captain-leave` | 0.79 x 1.86 | seen from behind | look `leave` |
-| `captain-raise` | 0.79 x 1.86 | showing his badge | look `raise` |
-| `captain-point` | 0.79 x 1.86 | pointing | look `point` |
-| `captain-grip` | 0.79 x 1.86 | holding the case | look `grip` |
+| `captain` | 0.82 x 1.86 | standing | `art` |
+| `captain-talk` | 0.82 x 1.86 | talking, a strip of 2 | look `talk` |
+| `captain-cross` | 0.82 x 1.86 | walking sideways | look `cross` |
+| `captain-leave` | 0.82 x 1.86 | seen from behind | look `leave` |
+| `captain-raise` | 0.82 x 1.86 | showing his badge | look `raise` |
+| `captain-point` | 0.82 x 1.86 | pointing | look `point` |
+| `captain-grip` | 0.82 x 1.86 | holding the case | look `grip` |
+| `captain-badge` | 0.82 x 1.86 | taking his badge out | look `reach` |
+| `captain-radio` | 0.82 x 1.86 | speaking into his radio | look `palm` |
+| `captain-sigh` | 0.82 x 1.86 | pushing his cap up | a gesture, view `front` |
 
 ## Valet
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `valet` | 0.91 x 1.81 | standing | `art` |
-| `valet-talk` | 0.91 x 1.81 | shouting, palm up | look `talk` |
+| `valet-talk` | 0.91 x 1.81 | shouting, palm up, a strip of 2 | look `talk` |
 | `valet-cross` | 0.91 x 1.81 | walking sideways | look `cross` |
 | `valet-leave` | 0.91 x 1.81 | seen from behind | look `leave` |
 | `valet-palm` | 0.91 x 1.81 | out of breath, palm up | look `palm` |
 | `valet-calm` | 0.91 x 1.81 | talking calmly | spare, for look `talk` |
+| `valet-run` | 0.91 x 1.81 | running toward us, a strip of 2 | look `walk` |
+| `valet-knees` | 0.91 x 1.81 | out of breath, hands on his knees | look `grip` |
+| `valet-look-back` | 0.91 x 1.81 | looking back over his shoulder | look `reach` |
 
 ## Curator
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `curator` | 0.82 x 1.81 | standing | `art` |
-| `curator-talk` | 0.82 x 1.81 | talking | look `talk` |
+| `curator-talk` | 0.82 x 1.81 | talking, a strip of 2 | look `talk` |
 | `curator-cross` | 0.82 x 1.81 | walking sideways | look `cross` |
 | `curator-leave` | 0.82 x 1.81 | seen from behind | look `leave` |
-| `curator-walk` | 0.82 x 1.81 | walking toward us | look `walk` |
+| `curator-walk` | 0.82 x 1.81 | walking toward us, a strip of 2 | look `walk` |
 | `curator-grip` | 0.82 x 1.81 | pulling the rope | look `grip` |
 | `curator-surrender` | 0.82 x 1.81 | hands up | look `surrender` |
+| `curator-ring` | 0.82 x 1.81 | turning her signet ring | look `palm` |
+| `curator-smile` | 0.82 x 1.81 | a thin smile | look `reach` |
 
 ## Guests
 
-45 men and 45 women, 0.63 x 1.84 m, all recoloured from one man and one woman, so people who stand near each other look different.
+45 men and 45 women, recoloured from eight people, so that those who stand near each other look different. Each of the eight has a size of their own, 0.53 to 0.76 m wide and 1.59 to 1.89 m tall, and all the pictures of one guest share it.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
 | `guest-man-<number>`, `guest-woman-<number>` | facing us | `art` |
-| `guest-man-<number>-quarter` | half turned, with a drink | view `quarter` |
-| `guest-woman-<number>-quarter-back` | half turned away, with a drink | view `quarterBack` |
+| the same with `-quarter`, `-side`, `-quarter-back` or `-back` | seen from there, heading right | the view of that name |
+| the same with `-quarter-lift`, `-quarter-sip`, `-quarter-laugh` or `-quarter-talk` | raising a glass, sipping, laughing, talking | a gesture, view `quarter` |
+
+Only the guests recoloured from two of the eight, a clean-shaven man with short hair and a woman in a sleeveless gown, have the gestures.
 
 ### The names on the four doors
 
@@ -105,7 +126,7 @@ Made from the numbered reference images. Each one is ready to use: name it in `s
 
 ### The admirer
 
-The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels, a strip of two is twice as wide. `guest-man-20`, the guest he was made from, is free for someone else.
+The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels, a strip of two is twice as wide. No other guest looks like him.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
@@ -137,7 +158,7 @@ All pictures of the guard are 78 x 154 pixels, a strip of two is twice as wide. 
 
 ## Bidders
 
-A letter at the end is the same person with other clothes, hair and skin. They go in `art`.
+A letter at the end is the same person with other clothes, hair and skin. They go in `art`. Each has a second picture ending in `-turn`, with their head turned, or for the two with a paddle, with the paddle down. Those are for a gesture, view `front`.
 
 | Picture | Size in metres | Shows | Also as |
 | --- | --- | --- | --- |
@@ -342,6 +363,8 @@ A letter at the end is the same person with other clothes, hair and skin. They g
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `carter-portrait` | 26 x 26 pixels | Carter’s portrait | `portrait` in `people` |
+| `carter-blink`, `carter-worried`, `carter-shocked` | 26 x 26 pixels | the same portrait with another face | `faces` of `carter` in `people` |
+| `carter-speaking` | 26 x 26 pixels | the same portrait talking, a strip of 4 | `faces`, `talk` |
 | `invitation-picture` | 148 x 110 pixels | the picture on the invitation | `art` of the invitation in `desk` |
 
 ## Walls, floors and ceilings
