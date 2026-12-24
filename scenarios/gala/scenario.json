@@ -1567,7 +1567,7 @@
         { "pause": 0.3 },
         { "together": [
           { "move": "slide", "thing": "buyer", "via": [[-36.9, 3.4], [-34.8, 5]], "to": [-30.4, 4.4], "hurry": true },
-          { "inOrder": [{ "pause": 0.2 }, { "move": "look", "at": "buyer", "seconds": 1.4 }] },
+          { "inOrder": [{ "pause": 0.2 }, { "move": "look", "at": [-30.9, 1.2, 4.3], "seconds": 1.4 }] },
           { "inOrder": [{ "pause": 0.5 }, { "move": "slide", "thing": "captain", "to": [-31.9, 3.7], "hurry": true }] }
         ] },
         { "move": "hide", "thing": "buyer" },
