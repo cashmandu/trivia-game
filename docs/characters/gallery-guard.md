@@ -9,7 +9,7 @@ Stops Carter at the door, looks her over, softens and lets her in. Then he stand
 
 ## How they talk
 
-Not at all. He has no lines, and everything he means is in his face and one hand: a palm that says stop, an inquisitive eyebrow, a small smile, and a sweep of the arm to let her in.
+Not at all. He has no lines, and everything he means is in his face and one hand: a palm that says stop, a skeptical look through narrowed eyes, a small smile, and a sweep of the arm to let her in.
 
 ## What they look like
 
@@ -26,6 +26,6 @@ Granite’s. They are in `scenarios/gala/art`, named `gallery-guard…`.
 ## Watch out for
 
 - He isn’t [the museum guard](museum-guard.md) in green.
-- From every side he is as slim as from the front, and it is the same face. From the front, his face is Granite’s picture itself, made small with `pixels.py`. His eyebrow, eyelids and smile were bent in the large picture first. From the side and half-turned, his head is the museum guard’s, from `C14`, with black hair and in his cap, and his body is the captain’s, made narrower. When the captain gets a new walk, he should too.
+- From every side he is as slim as from the front, and it is the same face. From the front, his face is Granite’s picture itself, made small with `pixels.py`. His eyebrows, eyelids and mouth were bent in the large picture first. From the side and half-turned, his head is the museum guard’s, from `C14`, with black hair and in his cap, and his body is the captain’s, made narrower. When the captain gets a new walk, he should too.
 - For a new expression, bend the large picture the same way, and let only the face change. Don’t draw it in small pixels.
 - He has no pictures with a moving mouth. Give him a line only if Granite wants him to speak.

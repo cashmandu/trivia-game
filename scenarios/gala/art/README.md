@@ -580,10 +580,10 @@ All pictures of him are 94 x 156 pixels, a strip is that many times wider. His f
 | `gallery-guard-side` | from the side | view `side` |
 | `gallery-guard-quarter-back` | half-turned away | view `quarterBack` |
 | `gallery-guard-palm` | a hand up to stop someone | look `palm` |
-| `gallery-guard-raise` | inquisitive, one eyebrow up | look `raise` |
+| `gallery-guard-raise` | skeptical, with narrowed eyes and his mouth pulled to one side | look `raise` |
 | `gallery-guard-soft` | won over, with a small smile | look `surrender` |
 | `gallery-guard-reach` | the same, showing someone in | look `reach` |
-| `gallery-guard-to-raise` | the eyebrow goes up and he looks someone over, down and up again, a strip of 14 | `changes` |
+| `gallery-guard-to-raise` | his eyes narrow and he looks someone over, down and up again, a strip of 14 | `changes` |
 | `gallery-guard-raise-to-soft` | his face softens, a strip of 4 | `changes` |
 
 ## Rooms for questions 4 and 5

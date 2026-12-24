@@ -218,7 +218,7 @@ No timer. The room freezes.
 
 **Carter:** Hi! I’m the restorer? I, like, restore stuff?
 
-*He raises an eyebrow and looks her over, down to her heels and up again. Then his face softens. He steps aside and shows her in with a sweep of his arm.*
+*He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced. Then his face softens. He steps aside and shows her in with a sweep of his arm.*
 
 *She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners and a slim black lamp shines down each painting, and no two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
 
@@ -253,7 +253,7 @@ No timer. The room freezes.
 - **D. Copper**. Director: "Copper."
   - Dealer: "Copper. That nearly put me to sleep. Permit me to return the favour."
   - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
-  - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, one eyebrow raised.
+  - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
   - Carter, in the dark: "Five more minutes."
 
 **Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. Carter’s restoration career lasted eight seconds. Her longest yet.
