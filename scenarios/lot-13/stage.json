@@ -6507,7 +6507,7 @@
           "facing": "south",
           "size": [1.0032,0.36960000000000004],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         },
         {
@@ -6517,7 +6517,7 @@
           "facing": "south",
           "size": [1.0639999999999998,0.392],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         },
         {
@@ -6527,7 +6527,7 @@
           "facing": "south",
           "size": [0.8739999999999999,0.322],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         },
         {
@@ -6537,7 +6537,7 @@
           "facing": "south",
           "size": [0.9728,0.35840000000000005],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         }
       ],
