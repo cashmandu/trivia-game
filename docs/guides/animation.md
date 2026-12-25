@@ -43,6 +43,7 @@ People are flat painted figures that always face the camera, in a room that is 3
 - **One picture of the body, 3 to 6 pictures of the mouth.** The outline doesn't change by a single pixel.
 - Three mouths are enough: shut, half open, open. Store each once, and list the order they show in with `order`. The order in use is shut, half, open, half, open, shut, half, open, open, half, open, shut.
 - The mouth is shut at the start, in pauses and at the end.
+- **An open mouth is small and soft.** The upper lip stays where it is and the lower lip goes down. Only about three pixels are dark, in a brown red and not black, with shades of the face round them. A wide dark bar right under the nose looks like a moustache. [`mouth.py`](../../workshop/archive/takes/concierge/lot-13/mouth.py) sets the concierge's pixel by pixel.
 - **No head bob while talking.**
 - One pose per line. It stays up for 0.8 seconds after the line, in case the person goes on.
 
