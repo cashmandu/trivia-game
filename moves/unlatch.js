@@ -15,6 +15,7 @@ const OPENS = 0.2; // seconds in which the fingers let go: half of them before t
 const RELAXED = 0.45; // how far the fingers of a hand that does nothing are bent
 const GIVES = 0.28; // seconds in which the wrist comes back once the handle is let go
 const FURTHEST = 0.3; // metres the body goes along at most
+const BRISK = 1.3; // times the usual pace for someone who is walking and goes straight on
 
 export default {
   name: 'unlatch',
@@ -25,10 +26,11 @@ export default {
     handle: { type: 'thing', about: 'the handle, if it is a thing of its own that turns' },
     degrees: { type: 'number', about: 'how far the handle turns about its middle; leave out for one that opens on a hinge, by its "swing"' },
     lean: { type: 'number', default: 0, about: 'how much of the way of the hand the body goes along, 0 to 1; leave out if they walk through while the door opens' },
+    onward: { type: 'flag', about: 'true when they come walking and go straight on through the door: a little brisker, so that it is out of their way' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace' },
   },
-  pace: (stage, settings) => plan(stage, settings).seconds / (settings.hurry ? 2 : 1),
+  pace: (stage, settings) => plan(stage, settings).seconds / (settings.hurry ? 2 : settings.onward ? BRISK : 1),
   start(stage, settings) {
     const { by, handle: name, degrees = 0, lean } = settings;
     const { camera } = stage;

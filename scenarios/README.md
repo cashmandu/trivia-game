@@ -331,7 +331,7 @@ One strip does for both ways: it plays backward to go back. It takes as long as 
 
 `art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. While someone is in sight they never skip a side, so with only some of the pictures they keep the one they show until they are out of the picture. Someone who walks, poses, or talks towards us shows their `looks` instead.
 
-**People who face us** and then go somewhere turn round on the way with `"facing": "camera"`. Give them `views` too. They face whoever is on the feed, and when they set off to a side or away, or stop, they turn through the pictures of the sides in between, one each frame, instead of flipping. A view can have a picture for `left` too, for a flower or a badge that must not change sides: `"quarter": { "art": "art/buyer-quarter.png", "left": "art/buyer-quarter-left.png" }`. People who face their own way, with `facing` in degrees or a direction, turn through their sides in the same way.
+**People who face us** and then go somewhere turn round on the way with `"facing": "camera"`. Give them `views` too. They face whoever is on the feed, and when they set off to a side or away, or stop, they turn through the pictures of the sides in between, one each frame, instead of flipping. With a `slide` they turn during the first step, before they have really moved. A view can have a picture for `left` too, for a flower or a badge that must not change sides: `"quarter": { "art": "art/buyer-quarter.png", "left": "art/buyer-quarter-left.png" }`. People who face their own way, with `facing` in degrees or a direction, turn through their sides in the same way.
 
 Someone who faces a friend can also talk and pose without turning to us. Give that view its own `looks`, and `blink` if you have it, made from that side and flipped along with it:
 
@@ -390,6 +390,28 @@ The moves `reach` and `unlatch` do the rest. They are timed from films of real p
   { "inOrder": [{ "pause": 0.75 }, { "move": "walk", "to": "inside" }] }
 ] }
 ```
+
+That is somebody who already stands at the door. Somebody who comes walking doesn't stop first, so all of it goes beside the walk that leads there, with `onward`:
+
+```json
+{ "together": [
+  { "move": "walk", "to": "outside", "look": [-27, 1.22, 10.8] },
+  { "inOrder": [
+    { "pause": 6.9 },
+    { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip", "onward": true },
+    { "together": [
+      { "move": "unlatch", "thing": "door", "by": "right arm", "handle": "door handle", "degrees": 40, "onward": true },
+      { "inOrder": [{ "pause": 0.4 }, { "move": "walk", "to": "inside" }] }
+    ] }
+  ] }
+] }
+```
+
+- The first `pause` is as long as the walk minus 1 second. `npm run check` says so if the second walk begins before the first is over, and `node workshop/tools/timeline.mjs <name> <scene>` shows how long each move takes.
+- The spot "outside" is 0.42 m from the middle of the closed door, and 0.33 m from its centre line towards the handle, so that the door swings past them. They look at a point just above the handle.
+- `onward` makes the hand quicker, because the walk brings it nearer. It stays open until it is almost there. The door opens a little faster too, so that it is out of the way.
+
+What the settings do:
 
 - `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel. When that turns, the wrist gives way as a real one does: it goes part of the way round with the wheel, and the arm does the rest.
 - The hand is quickest early on and slows down for the last bit. It opens on the way, comes over the thing, and closes once it is there. `over` changes how far it comes over it, in metres; less than 0 comes from underneath.
