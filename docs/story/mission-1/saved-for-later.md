@@ -1,10 +1,10 @@
 # Saved questions and dropped scenes
 
-Everything that was written or built for the first mission and is not in its [newest script](script.md). Nothing here is lost, and nothing here should go back in unless Cashus asks for it.
+Everything that was written or built for the first mission and is not in its [newest script](script.md). The largest piece has its own page: [After the chase](after-the-chase.md), all that came after the buyer runs out of view, cut on 25 December 2026. Nothing here is lost, and nothing here should go back in unless Cashus asks for it.
 
 ## Questions to write in later
 
-Cashus wants to keep every question of the first version. All but one are still in Lot 13. This is the one that isn't.
+Cashus wants to keep every question of the first version. All but three are still in Lot 13. Two went out with [the end of the story](after-the-chase.md) and are there with every line and disaster: **"Which country is Oslo in?"** and **"What does “¡No subas al coche!” mean?"** Both are still played in the original. This is the third.
 
 ### The concierge, first version
 
@@ -68,7 +68,7 @@ Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup 
 
 **Punchline:** Oslo is in Norway, and Norway's flag is red with a blue cross. It was also on the sash of everyone standing behind it.
 
-*It went out because the first version's question, "Which country is Oslo in?", is back. The self-building wardrobe, the travel sauna and the toy bricks were all built, but they are not in this repository. Ask Cashus for them if another mission needs them.*
+*It went out because the first version's question, "Which country is Oslo in?", came back. The self-building wardrobe, the travel sauna and the toy bricks were all built, but they are not in this repository. Ask Cashus for them if another mission needs them.*
 
 ### The alley
 

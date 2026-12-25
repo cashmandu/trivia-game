@@ -14,10 +14,7 @@
     "dealer": {"name":"Dealer","color":"#eae1c6"},
     "auctioneer": {"name":"Auctioneer","color":"#e84122"},
     "guard": {"name":"Guard","color":"#9ccf8a"},
-    "captain": {"name":"Captain","color":"#8fb4e8"},
-    "buyer": {"name":"Buyer","color":"#fff1cc"},
-    "curator": {"name":"The Curator","color":"#ff5353"},
-    "valet": {"name":"Valet","color":"#ff9a4a"}
+    "buyer": {"name":"Buyer","color":"#fff1cc"}
   },
   "pools": {
     "greeting": [
@@ -60,13 +57,6 @@
         "art": "art/catalogue-picture.png",
         "looks": {"sealed":"art/catalogue.png","open":"art/catalogue-page.png"},
         "text": "13 is bad luck here.\nIt’s listed as this."
-      },
-      "file": {
-        "kind": "letter",
-        "side": "right",
-        "pictureOf": "The buyer’s file, mostly blacked out",
-        "art": "art/buyer-file-picture.png",
-        "text": "Name: withheld\nLikes: withheld\nHome office: OSLO"
       }
     }
   },
@@ -433,20 +423,117 @@
         {"speaker":"carter","line":"Ew, what the fuck?"},
         {
           "together": [
-            {"inOrder":[{"pause":0.8},{"sound":"shared/sounds/heels-12-steps.mp3"},{"pause":6.2},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
-            {"move":"walk","via":["hallway","at the arch"],"to":"in the four-door room","look":[-20,2,20]},
-            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"}]}
+            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
+            {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
+            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"},{"speaker":"director","line":"That was weird."}]}
           ]
         }
       ],
-      "next": "blend in"
+      "next": "some art"
     },
     "on to the doors": {
       "beats": [
         {
           "together": [
-            {"inOrder":[{"pause":0.8},{"sound":"shared/sounds/heels-12-steps.mp3"},{"pause":6.2},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
-            {"move":"walk","via":["hallway","at the arch"],"to":"in the four-door room","look":[-20,2,20]}
+            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
+            {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
+            {"inOrder":[{"pause":1.2},{"speaker":"director","line":"That was weird."}]}
+          ]
+        }
+      ],
+      "next": "some art"
+    },
+    "some art": {
+      "beats": [
+        {"move":"face","face":"calm"},
+        {"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."},
+        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"by the first picture","look":"art 1"}]},
+        {"pause":0.3},
+        {"speaker":"carter","line":"Mm. Very… framed."},
+        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"by the second picture","look":"art 2"}]},
+        {"pause":0.3},
+        {"speaker":"carter","line":"Ooh. This one’s bigger."},
+        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"seeing the banana","look":"banana"}]},
+        {"pause":0.5},
+        {"speaker":"carter","line":"Ooh, snacks."}
+      ],
+      "next": "the banana"
+    },
+    "the banana": {
+      "beats": [
+        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"at the banana","look":[-17.375,1.43,3.2]}]},
+        {
+          "together": [
+            {"move":"reach","thing":"left arm","to":[-17.3106,1.5838,3.302],"pose":"take","turn":16},
+            {"inOrder":[{"pause":0.25},{"move":"reach","thing":"right arm","to":[-17.4173,1.6006,3.2655],"pose":"pinch","turn":-8}]}
+          ]
+        },
+        {"move":"act","take":"eating the art"},
+        {"pause":0.4},
+        {"move":"face","face":"worried"},
+        {
+          "together": [
+            {"move":"reach","thing":"hand with the banana","away":true},
+            {"move":"slide","thing":"guard","to":[-18.925,4.35],"hurry":true},
+            {"inOrder":[{"pause":0.4},{"move":"walk","to":"back from the banana","look":[-18.925,1.5,4.35]}]}
+          ]
+        },
+        {"move":"pose","thing":"guard","pose":"palm"},
+        {"speaker":"guard","line":"Madam! That is a work of art! Do you have any idea what it’s worth?"},
+        {"move":"pose","thing":"guard","pose":"stand"},
+        {"move":"look","at":"banana tape"},
+        {"speaker":"carter","line":"(whispers) Director, how much was that banana?"}
+      ],
+      "question": {
+        "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
+        "correct": "B",
+        "options": [
+          {"id":"A","label":"$620","reply":"Six hundred and twenty dollars.","next":"a smoothie"},
+          {"id":"B","label":"$6.2 million","reply":"Six point two million dollars.","next":"six million"},
+          {"id":"C","label":"$62,000","reply":"Sixty-two thousand dollars.","next":"a handbag"},
+          {"id":"D","label":"$620,000","reply":"Six hundred and twenty thousand dollars.","next":"tape included"}
+        ]
+      },
+      "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
+    },
+    "a smoothie": {
+      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Six hundred and twenty dollars? I’ve had pricier smoothies."}],
+      "next": "philistine"
+    },
+    "six million": {
+      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Six point two million dollars. Wait, WHAT?"},{"move":"face","face":"shocked"}],
+      "next": "a woman of taste"
+    },
+    "a handbag": {"beats":[{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Sixty-two thousand? So, like, a handbag."}],"next":"philistine"},
+    "tape included": {
+      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Six hundred and twenty thousand? Does that include the tape?"}],
+      "next": "philistine"
+    },
+    "a woman of taste": {
+      "beats": [{"speaker":"guard","line":"At last, someone who understands art."},{"move":"face","face":"calm"},{"speaker":"carter","line":"It was kinda mushy."}],
+      "next": "through the arch"
+    },
+    "philistine": {
+      "beats": [
+        {"speaker":"guard","line":"Six point two MILLION, you philistine."},
+        {"pause":0.4},
+        {
+          "together": [{"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},{"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"}]}]
+        },
+        {"move":"act","take":"taping up another"},
+        {"pause":0.3},
+        {"move":"face","face":"calm"},
+        {"speaker":"carter","line":"Oh my God, there’s more?"}
+      ],
+      "next": "through the arch"
+    },
+    "through the arch": {
+      "beats": [
+        {"move":"face","face":"calm"},
+        {
+          "together": [
+            {"inOrder":[{"pause":0.3},{"sound":"shared/sounds/heels-7-steps.mp3"},{"pause":3.4},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
+            {"move":"walk","via":["at the arch"],"to":"in the four-door room","look":[-20,2,20]}
           ]
         }
       ],
@@ -463,9 +550,9 @@
         {"pause":0.3},
         {
           "together": [
-            {"sound":"shared/sounds/heels-6-steps.mp3"},
-            {"move":"walk","to":"by the couple","look":[-14,1.5,17]},
-            {"inOrder":[{"pause":1.6},{"speaker":"baroness","line":"Forty million for the Rothko. It’s two rectangles, so that’s twenty each."}]}
+            {"sound":"shared/sounds/heels-12-steps.mp3"},
+            {"move":"walk","via":[[-16,9.4],[-13.5,10.6]],"to":"by the couple","look":[-14,1.5,17]},
+            {"inOrder":[{"pause":4},{"speaker":"baroness","line":"Forty million for the Rothko. It’s two rectangles, so that’s twenty each."}]}
           ]
         }
       ],
@@ -1509,993 +1596,6 @@
       ],
       "next": "the chase"
     },
-    "the banana": {
-      "room": "cloakroom",
-      "spot": "behind the side curtain",
-      "beats": [
-        {"move":"open","thing":"side door curtain","seconds":0},
-        {
-          "together": [
-            {"inOrder":[{"sound":"audio/heels-running-12-steps.mp3"},{"pause":0.4},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
-            {
-              "inOrder": [
-                {"move":"walk","via":[[-62,5.8]],"to":"by the banana","look":[-44,1.4,5.8],"hurry":true},
-                {"pause":0.3},
-                {"move":"look","at":"banana"},
-                {"pause":0.7},
-                {"speaker":"carter","line":"Ooh, snacks."}
-              ]
-            },
-            {
-              "inOrder": [
-                {
-                  "move": "push",
-                  "thing": "tanning bed",
-                  "by": "buyer",
-                  "via": [[-50,5.5],[-41,5.62],[-38.6,5.6]],
-                  "to": [-36.4,3.6],
-                  "hurry": true,
-                  "rollingIn": true,
-                  "rollingOut": true
-                },
-                {"move":"hide","thing":"tanning bed"},
-                {"move":"hide","thing":"buyer"},
-                {"move":"slide","thing":"buyer","to":[-39.45,-0.86,1.6],"seconds":0},
-                {"move":"appear","thing":"buyer"},
-                {"move":"appear","thing":"bed in the coatroom"},
-                {"move":"appear","thing":"coats on the bed"}
-              ]
-            },
-            {"sound":"audio/bed-in-the-hallway.mp3"},
-            {"inOrder":[{"pause":1},{"move":"slide","thing":"guard","to":[-43.2,6.2],"hurry":true}]},
-            {"inOrder":[{"pause":1.3},{"speaker":"guard","line":"No running in the museum!"}]}
-          ]
-        },
-        {"pause":0.3},
-        {"speaker":"director","line":"Carter. The bed."},
-        {"move":"reach","thing":"right arm","to":"banana","pose":"take"},
-        {"pause":0.2},
-        {"move":"hide","thing":"banana tape"},
-        {"move":"appear","thing":"loose tape"},
-        {"move":"carry","thing":"banana","by":"right arm"},
-        {"move":"reach","thing":"right arm","away":true},
-        {"move":"hide","thing":"banana"},
-        {"move":"carry","thing":"banana"},
-        {"move":"slide","thing":"banana","to":[-51,1.486,6.572],"seconds":0},
-        {"move":"appear","thing":"banana in hand"},
-        {"move":"reach","thing":"right arm","inFront":[0.13,-0.13,0.46],"pose":"hold"},
-        {"pause":0.5},
-        {"move":"reach","thing":"right arm","inFront":[0.02,-0.17,0.2],"seconds":0.55},
-        {"pause":0.25},
-        {"move":"hide","thing":"banana in hand"},
-        {"move":"appear","thing":"bitten banana in hand"},
-        {"pause":0.15},
-        {"move":"reach","thing":"right arm","inFront":[0.13,-0.14,0.46],"pose":"hold"},
-        {"pause":0.5},
-        {"move":"reach","thing":"right arm","away":true},
-        {"move":"hide","thing":"bitten banana in hand"},
-        {"move":"face","face":"worried"},
-        {"together":[{"move":"slide","thing":"guard","to":[-49.8,6.2],"hurry":true},{"inOrder":[{"pause":0.5},{"move":"look","at":[-49.8,1.5,6.2]}]}]},
-        {"move":"pose","thing":"guard","pose":"palm"},
-        {"speaker":"guard","line":"Madam! That is a work of art! Do you have any idea what it’s worth?"},
-        {"move":"pose","thing":"guard","pose":"stand"},
-        {"move":"look","at":[-51,1.36,6.57]},
-        {"speaker":"carter","line":"(whispers) Director, how much was that banana?"}
-      ],
-      "question": {
-        "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
-        "correct": "B",
-        "options": [
-          {"id":"A","label":"$620","reply":"Six hundred and twenty dollars.","next":"a smoothie"},
-          {"id":"B","label":"$6.2 million","reply":"Six point two million dollars.","next":"six million"},
-          {"id":"C","label":"$62,000","reply":"Sixty-two thousand dollars.","next":"a handbag"},
-          {"id":"D","label":"$620,000","reply":"Six hundred and twenty thousand dollars.","next":"tape included"}
-        ]
-      },
-      "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
-    },
-    "a smoothie": {
-      "beats": [{"move":"look","at":[-49.8,1.5,6.2]},{"speaker":"carter","line":"Six hundred and twenty dollars? I’ve had pricier smoothies."}],
-      "next": "philistine"
-    },
-    "six million": {
-      "beats": [{"move":"look","at":[-49.8,1.5,6.2]},{"speaker":"carter","line":"Six point two million dollars. Wait, WHAT?"},{"move":"face","face":"shocked"}],
-      "next": "a woman of taste"
-    },
-    "a handbag": {"beats":[{"move":"look","at":[-49.8,1.5,6.2]},{"speaker":"carter","line":"Sixty-two thousand? So, like, a handbag."}],"next":"philistine"},
-    "tape included": {
-      "beats": [{"move":"look","at":[-49.8,1.5,6.2]},{"speaker":"carter","line":"Six hundred and twenty thousand? Does that include the tape?"}],
-      "next": "philistine"
-    },
-    "a woman of taste": {
-      "beats": [{"speaker":"guard","line":"At last, someone who understands art."},{"move":"face","face":"calm"},{"speaker":"carter","line":"It was kinda mushy."}],
-      "next": "cloakroom"
-    },
-    "philistine": {
-      "beats": [
-        {"speaker":"guard","line":"Six point two MILLION, you philistine."},
-        {"pause":0.5},
-        {
-          "together": [{"move":"slide","thing":"guard","to":[-50.66,6.35]},{"inOrder":[{"pause":0.3},{"move":"walk","to":[-51.5,5.35],"look":[-50.9,1.5,6.57]}]}]
-        },
-        {"pause":0.2},
-        {"move":"pose","thing":"guard","pose":"reach"},
-        {"move":"hide","thing":"loose tape"},
-        {"move":"appear","thing":"banana"},
-        {"move":"appear","thing":"banana tape"},
-        {"pause":1.1},
-        {"move":"pose","thing":"guard","pose":"stand"},
-        {"pause":0.3},
-        {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Oh my God, there’s more?"}
-      ],
-      "next": "cloakroom"
-    },
-    "cloakroom": {
-      "beats": [
-        {
-          "together": [
-            {"speaker":"carter","line":"Right. The bed."},
-            {"inOrder":[{"pause":0.3},{"sound":"audio/heels-running-12-steps.mp3"},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
-            {"move":"walk","via":[[-50.4,5.4],[-48,5.8],[-41.5,5.8]],"to":"facing the counter","look":[-34.5,1.25,2.1],"lookOver":1,"hurry":true}
-          ]
-        },
-        {"pause":0.3},
-        {"speaker":"carter","line":"Okay. How do you, like, lose a bed?"},
-        {"speaker":"director","line":"You’d be the first."},
-        {"desk":"deliver","item":"file"},
-        {"waitFor":"file.closed"},
-        {"speaker":"captain","line":"Four delegations. Which one do I follow?"},
-        {"speaker":"carter","line":"Director, be a doll and give him the country."}
-      ],
-      "question": {
-        "prompt": "Which country is Oslo in?",
-        "correct": "A",
-        "options": [
-          {"id":"A","label":"Norway","reply":"Norway. White jacket, red flower.","next":"norway"},
-          {"id":"B","label":"Sweden","reply":"Sweden.","next":"claim ticket"},
-          {"id":"C","label":"Finland","reply":"Finland.","next":"slingshot"},
-          {"id":"D","label":"Denmark","reply":"Denmark.","next":"by sea"}
-        ]
-      },
-      "explanation": "Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia."
-    },
-    "claim ticket": {
-      "beats": [
-        {"move":"pose","thing":"captain","pose":"point"},
-        {"move":"slide","thing":"swedish case","to":[-32.75,0.42,1.95],"seconds":0.3},
-        {"move":"carry","thing":"swedish case","by":"swede-2"},
-        {"pause":0.3},
-        {"move":"pose","thing":"captain","pose":"stand"},
-        {
-          "together": [
-            {"move":"slide","thing":"swede-1","via":[[-31.2,4.6],[-28,4.9]],"to":[-20.6,5.2],"hurry":true},
-            {"inOrder":[{"pause":0.35},{"move":"slide","thing":"swede-2","via":[[-31.6,4.5],[-28,4.7]],"to":[-21.4,4.5],"hurry":true}]},
-            {"inOrder":[{"pause":0.7},{"move":"slide","thing":"swede-3","via":[[-32,4.5],[-28,5]],"to":[-22.2,5.2],"hurry":true}]},
-            {"inOrder":[{"pause":0.9},{"move":"slide","thing":"captain","via":[[-30.4,4.6],[-28,4.8]],"to":[-23.6,4.8],"hurry":true}]},
-            {
-              "inOrder": [
-                {"pause":0.3},
-                {
-                  "together": [
-                    {"inOrder":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"pause":1},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
-                    {"move":"walk","to":[-32.4,4.1],"look":[-26,1.3,4.7]}
-                  ]
-                }
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":2},
-                {"move":"hide","thing":"bed in the coatroom"},
-                {"move":"slide","thing":"coats on the bed","to":[-38.7,-0.8,1.4],"seconds":0},
-                {"move":"slide","thing":"tanning bed","to":[-36.7,5],"seconds":0},
-                {"move":"appear","thing":"tanning bed"},
-                {"move":"slide","thing":"buyer","to":[-38.27,5],"seconds":0}
-              ]
-            }
-          ]
-        },
-        {"together":[{"speaker":"buyer","line":"Let me get your luggage."},{"inOrder":[{"pause":0.5},{"move":"look","at":[-36.6,1.15,5],"hurry":true}]}]},
-        {"speaker":"carter","line":"Aw, a gentleman."},
-        {"pause":0.2},
-        {
-          "together": [{"move":"push","thing":"tanning bed","by":"buyer","to":[-32.95,4.25],"hurry":true,"rollingOut":true},{"sound":"audio/bed-runs-her-over.mp3"}]
-        },
-        {"move":"hide","thing":"coats on the counter 1"},
-        {"move":"hide","thing":"coats on the counter 2"},
-        {"move":"slide","thing":"hook","to":[-32.4,4.1],"seconds":0},
-        {"move":"carry","by":"hook"},
-        {"move":"face","face":"shocked"},
-        {
-          "together": [
-            {"move":"flash","at":"camera","color":"#ffffff","reach":5,"seconds":0.1},
-            {"move":"cover","with":"cracks","art":"art/lens-cracks.png","amount":0.5,"seconds":0.1},
-            {"move":"throw","thing":"hook","at":[-33.5,0.35,0.45],"arc":1.1,"turns":0,"seconds":0.8},
-            {"move":"burst","at":"camera","color":"#bb7b44","art":"art/debris-brass.png","frames":2,"count":14,"size":0.2}
-          ]
-        },
-        {"together":[{"move":"look","at":[-29.5,1.6,2.7]},{"move":"cover","with":"cracks","amount":0,"seconds":0.3}]},
-        {"move":"appear","thing":"claim ticket"},
-        {"move":"reach","thing":"right arm","inFront":[0.07,-0.09,0.42],"pose":"pinch"},
-        {"pause":0.8},
-        {"move":"reach","thing":"right arm","inFront":[0.12,-0.22,0.42]},
-        {"move":"carry","thing":"fur coat 1","by":"hook"},
-        {"move":"carry","thing":"fur coat 2","by":"hook"},
-        {"move":"carry","thing":"fur coat 3","by":"hook"},
-        {"move":"carry","thing":"fur coat 4","by":"hook"},
-        {"move":"carry","thing":"coats 1","by":"hook"},
-        {"move":"carry","thing":"coats 2","by":"hook"},
-        {"move":"carry","thing":"coats 3","by":"hook"},
-        {"move":"carry","thing":"coats 4","by":"hook"},
-        {"move":"carry","thing":"coats 5","by":"hook"},
-        {"move":"carry","thing":"empty hangers","by":"hook"},
-        {
-          "together": [
-            {"move":"slide","thing":"hook","to":[-27.5,0.35,0.45],"seconds":3},
-            {
-              "together": [
-                {
-                  "move": "push",
-                  "thing": "tanning bed",
-                  "by": "buyer",
-                  "via": [[-30.5,4.75],[-28,4.92]],
-                  "to": [-25.4,5],
-                  "hurry": true,
-                  "rollingIn": true,
-                  "rollingOut": true
-                },
-                {"sound":"audio/bed-rolls-off.mp3"}
-              ]
-            },
-            {"inOrder":[{"pause":2.3},{"move":"cover","with":"dark","seconds":0.4}]}
-          ]
-        }
-      ],
-      "result": "failure",
-      "explainFrom": "cloakroom"
-    },
-    "slingshot": {
-      "beats": [
-        {"move":"pose","thing":"captain","pose":"point"},
-        {"move":"slide","thing":"finnish case","to":[-31,0.42,1.95],"seconds":0.3},
-        {"move":"carry","thing":"finnish case","by":"finn-2"},
-        {"pause":0.3},
-        {"move":"pose","thing":"captain","pose":"stand"},
-        {"move":"appear","thing":"curator"},
-        {"move":"pose","thing":"curator","pose":"palm"},
-        {
-          "together": [
-            {"move":"slide","thing":"finn-1","via":[[-29.6,4.7],[-28,5]],"to":[-24,5.3]},
-            {"inOrder":[{"pause":0.35},{"move":"slide","thing":"finn-2","via":[[-30.2,4.4],[-28,4.8]],"to":[-24.6,4.7]}]},
-            {"inOrder":[{"pause":0.75},{"move":"slide","thing":"finn-3","via":[[-30.6,4.6],[-28,5]],"to":[-25.2,5.35]}]},
-            {
-              "inOrder": [
-                {"pause":0.5},
-                {"together":[{"inOrder":[{"pause":0.3},{"sound":"shared/sounds/heels-5-steps.mp3"}]},{"move":"walk","to":"at the doorway","look":"curator"}]}
-              ]
-            }
-          ]
-        },
-        {"move":"pose","thing":"curator","pose":"reach"},
-        {"pause":0.5},
-        {"move":"pose","thing":"curator","pose":"stand"},
-        {"together":[{"speaker":"curator","line":"Watch your step."},{"inOrder":[{"pause":0.7},{"move":"pose","thing":"curator","pose":"grip"}]}]},
-        {
-          "together": [
-            {"move":"walk","to":[-28.8,4.5],"look":[-24.4,1.3,4.6]},
-            {"inOrder":[{"pause":0.4},{"move":"hide","thing":"rope"},{"move":"hold","thing":"stretched rope","amount":0.6,"seconds":0.4}]}
-          ]
-        },
-        {"together":[{"move":"walk","to":[-28,4.5],"look":[-24.4,1.3,4.6],"seconds":0.9},{"move":"hold","thing":"stretched rope","amount":1.4,"seconds":0.9}]},
-        {
-          "together": [
-            {"move":"walk","to":[-27.6,4.5],"look":[-24.4,1.3,4.6],"seconds":1.1},
-            {"move":"hold","thing":"stretched rope","amount":2.2,"seconds":1.1},
-            {"speaker":"carter","line":"Not in these heels!"}
-          ]
-        },
-        {"move":"face","face":"shocked"},
-        {"move":"slide","thing":"hook","to":[-27.6,4.5],"seconds":0},
-        {"move":"carry","by":"hook"},
-        {"move":"hide","thing":"stretched rope"},
-        {"move":"throw","thing":"hook","at":[-34.5,1.2,4.5],"arc":0.2,"turns":0,"seconds":0.5},
-        {"move":"hide","thing":"west skylight pane"},
-        {"move":"hide","thing":"east skylight pane"},
-        {"move":"throw","thing":"hook","at":[-34.5,3,4.5],"arc":0,"turns":0,"seconds":0.17}
-      ],
-      "next": "over Barcelona"
-    },
-    "over Barcelona": {
-      "room": "rooftops",
-      "spot": "out of the skylight",
-      "beats": [
-        {"move":"carry","by":"hook"},
-        {
-          "together": [
-            {"move":"burst","at":[-34.5,4.4,4.5],"color":"#8fb4e8","art":"art/debris-crystals.png","frames":6,"count":60,"speed":6,"size":0.25},
-            {"move":"throw","thing":"hook","at":[-34.5,17,7.5],"arc":4,"turns":0,"seconds":2.2},
-            {"inOrder":[{"move":"look","at":[-34.5,4,3],"hurry":true},{"pause":0.5},{"move":"look","at":[-34.5,14,-40],"seconds":1.1}]}
-          ]
-        },
-        {"speaker":"carter","line":"Ooh, cute view."},
-        {"pause":0.4},
-        {
-          "together": [
-            {"move":"face","face":"shocked"},
-            {"move":"look","at":[-34.5,0,4],"seconds":1.2},
-            {"move":"fall","thing":"hook","onto":[-34.5,0,4.5],"seconds":1.3},
-            {"inOrder":[{"pause":1.05},{"move":"cover","with":"dark","seconds":0.15}]}
-          ]
-        }
-      ],
-      "result": "failure",
-      "explainFrom": "cloakroom"
-    },
-    "by sea": {
-      "beats": [
-        {"move":"pose","thing":"captain","pose":"point"},
-        {"move":"slide","thing":"danish case","to":[-35.95,0.42,1.95],"seconds":0.3},
-        {"move":"carry","thing":"danish case","by":"dane-2"},
-        {"pause":0.3},
-        {"move":"pose","thing":"captain","pose":"stand"},
-        {
-          "together": [
-            {"move":"slide","thing":"dane-1","via":[[-36.6,4.6],[-40,5.8]],"to":[-44.6,5.6],"hurry":true},
-            {"inOrder":[{"pause":0.25},{"move":"slide","thing":"dane-3","via":[[-37,4.4],[-40,5.8]],"to":[-43.6,6],"hurry":true}]},
-            {"inOrder":[{"pause":0.65},{"move":"slide","thing":"dane-2","via":[[-36.8,4.4],[-40,5.8]],"to":[-42.6,5.6],"hurry":true}]},
-            {"inOrder":[{"pause":0.9},{"move":"slide","thing":"captain","to":[-38.4,5.7]}]},
-            {"move":"look","at":[-38,1.2,3.6],"seconds":1},
-            {"inOrder":[{"pause":1.15},{"move":"slide","thing":"norwegian-3","to":[-36.55,2.45]}]},
-            {"inOrder":[{"pause":1},{"move":"slide","thing":"norwegian-2","to":[-36.1,2.95]}]},
-            {"inOrder":[{"pause":0.9},{"move":"slide","thing":"norwegian-1","to":[-35.6,2.3]}]},
-            {
-              "inOrder": [
-                {"pause":1.2},
-                {"move":"slide","thing":"buyer","to":[-39.45,0,1.6],"hurry":true},
-                {"pause":0.2},
-                {"move":"slide","thing":"buyer","via":[[-39.4,2.8],[-39,3.2]],"to":[-38.6,3.1]}
-              ]
-            }
-          ]
-        },
-        {"move":"carry","thing":"coats on the bed","by":"bed in the coatroom"},
-        {
-          "together": [
-            {"sound":"shared/sounds/heels-7-steps.mp3"},
-            {"move":"push","thing":"bed in the coatroom","by":"buyer","to":[-38.6,-9],"rollingOut":true},
-            {"sound":"audio/bed-out-to-the-street.mp3"},
-            {"inOrder":[{"pause":0.7},{"move":"walk","via":[[-37.4,3.4]],"to":[-38.6,0.4],"look":[-38.6,1.4,-4.5]}]},
-            {"inOrder":[{"pause":4},{"move":"cover","with":"dark","seconds":0.5}]}
-          ]
-        }
-      ],
-      "next": "the pier"
-    },
-    "the pier": {
-      "room": "pier",
-      "spot": "on the pier",
-      "beats": [
-        {"move":"cover","with":"dark","seconds":0},
-        {"move":"cover","with":"dark","amount":0,"seconds":0.3},
-        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"by the crate","look":[2,1.2,0]}]},
-        {"pause":0.4},
-        {"move":"carry","by":"push"},
-        {"move":"throw","thing":"push","at":[2.3,0,0],"arc":0.1,"turns":0,"seconds":0.4},
-        {"move":"carry"},
-        {"move":"slide","thing":"buyer","to":[-1.4,0],"seconds":0},
-        {"move":"appear","thing":"buyer"},
-        {"move":"look","at":[-1.4,1.4,0],"hurry":true},
-        {"speaker":"buyer","line":"Send this one by sea."},
-        {"speaker":"carter","line":"Ooh, a cruise."},
-        {"move":"appear","thing":"plank 1"},
-        {"pause":0.25},
-        {"move":"appear","thing":"plank 2"},
-        {"pause":0.25},
-        {"move":"appear","thing":"plank 3"},
-        {"pause":0.25},
-        {"move":"appear","thing":"plank 4"},
-        {"pause":0.25},
-        {"move":"appear","thing":"plank 5"},
-        {"pause":0.4},
-        {"move":"appear","thing":"plank 6"},
-        {"move":"hide","thing":"pier lamp"},
-        {"pause":0.9},
-        {"move":"face","face":"worried"},
-        {"move":"appear","thing":"left eye barely open"},
-        {"move":"appear","thing":"right eye barely open"},
-        {"pause":0.5},
-        {"move":"appear","thing":"left eye open"},
-        {"move":"appear","thing":"right eye open"},
-        {"move":"look","at":[0.62,0.85,-0.25],"seconds":0.6},
-        {"pause":0.4},
-        {"move":"hide","thing":"left eye open"},
-        {"move":"hide","thing":"right eye open"},
-        {"pause":0.2},
-        {"move":"appear","thing":"left eye open"},
-        {"move":"appear","thing":"right eye open"},
-        {"pause":0.9},
-        {"move":"cover","with":"dark","seconds":0.1}
-      ],
-      "result": "failure",
-      "explainFrom": "cloakroom"
-    },
-    "norway": {
-      "beats": [
-        {"move":"pose","thing":"captain","pose":"point"},
-        {"pause":0.3},
-        {"move":"pose","thing":"captain","pose":"stand"},
-        {"move":"slide","thing":"norwegian case","to":[-36.8,0.42,2.13],"seconds":0.3},
-        {"move":"carry","thing":"norwegian case","by":"norwegian-1"},
-        {
-          "together": [
-            {"move":"look","at":[-37.6,1.15,1.8],"seconds":0.8},
-            {"inOrder":[{"move":"slide","thing":"norwegian-3","to":[-39.4,3.95],"hurry":true}]},
-            {"inOrder":[{"pause":0.25},{"move":"slide","thing":"norwegian-2","to":[-39.45,4.65],"hurry":true}]},
-            {"inOrder":[{"pause":0.45},{"move":"slide","thing":"norwegian-1","via":[[-38,3.7]],"to":[-39.15,5.3],"hurry":true}]}
-          ]
-        },
-        {"pause":0.35},
-        {"move":"slide","thing":"buyer","to":[-39.45,0,1.6],"hurry":true},
-        {"pause":0.6},
-        {
-          "together": [
-            {"move":"slide","thing":"buyer","via":[[-39.3,3],[-37.8,3.5],[-34.9,4.9]],"to":[-31.1,3.75],"hurry":true},
-            {"inOrder":[{"pause":0.45},{"move":"look","at":[-31.4,1.2,3.7],"seconds":1.5}]},
-            {"inOrder":[{"pause":0.7},{"move":"slide","thing":"captain","to":[-32.55,3.45],"hurry":true}]}
-          ]
-        },
-        {"move":"hide","thing":"buyer"},
-        {"move":"appear","thing":"buyer caught"},
-        {"move":"pose","thing":"captain","pose":"reach"},
-        {"move":"pose","thing":"captain","pose":"raise"},
-        {"pause":0.5},
-        {"move":"pose","thing":"captain","pose":"stand"},
-        {"pause":0.2},
-        {"move":"pose","thing":"captain","pose":"palm"},
-        {"speaker":"captain","line":"I’ve got him. Sending the ship’s name to the port."},
-        {"move":"pose","thing":"captain","pose":"stand"},
-        {"pause":0.3},
-        {"move":"look","at":[-38.6,0.75,1.6]},
-        {"pause":0.25},
-        {"move":"throw","thing":"coats on the bed","at":[-39.62,-0.78,1.5],"arc":0.08,"turns":0,"seconds":0.5},
-        {"sound":"audio/coats-fall.mp3"},
-        {"pause":0.6},
-        {"speaker":"carter","line":"Found it."}
-      ],
-      "next": "the valet key"
-    },
-    "the valet key": {
-      "beats": [
-        {"move":"appear","thing":"valet key"},
-        {"move":"look","at":"valet key"},
-        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","via":[[-36.4,4]],"to":[-36.72,1.97],"look":"valet key"}]},
-        {"move":"reach","thing":"right arm","to":[-36.62,0.985,1.27],"pose":"pinch"},
-        {"move":"hide","thing":"valet key"},
-        {"move":"appear","thing":"key in hand"},
-        {"move":"reach","thing":"right arm","inFront":[0.1,-0.06,0.44]},
-        {"speaker":"carter","line":"Um, I didn’t ask for my car. But, like, thank you?"},
-        {
-          "together": [
-            {"sound":"shared/sounds/heels-5-steps.mp3"},
-            {"move":"walk","via":[[-37.5,1.7],[-37.62,0.25]],"to":[-38.6,-0.2],"look":[-38.6,0.55,3.2],"lookOver":1},
-            {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"key in hand"}]}
-          ]
-        },
-        {
-          "together": [
-            {"move":"reach","thing":"left arm","to":[-1.008,0.9,-0.13],"on":"bed in the coatroom","pose":"grip"},
-            {"move":"reach","thing":"right arm","to":[-1.008,0.9,0.13],"on":"bed in the coatroom","pose":"grip"}
-          ]
-        },
-        {"pause":0.2},
-        {
-          "together": [
-            {
-              "move": "push",
-              "thing": "bed in the coatroom",
-              "via": [[-38.45,3.5],[-37.3,4.75],[-34.5,5.1],[-28.5,4.93],[-25.5,5.05]],
-              "to": [-22.49,5.72],
-              "rollingOut": true
-            },
-            {"sound":"audio/bed-out-of-the-coatroom.mp3"},
-            {"inOrder":[{"pause":0.8},{"sound":"shared/sounds/heels-16-steps.mp3"}]}
-          ]
-        }
-      ],
-      "next": "the way out"
-    },
-    "the way out": {
-      "room": "museum",
-      "spot": "behind the bed",
-      "beats": [
-        {"move":"hide","thing":"velvet rope 2"},
-        {"move":"hide","thing":"velvet rope 3"},
-        {"move":"slide","thing":"rope post 3","to":[-21,4.96],"seconds":0},
-        {"move":"hide","thing":"east rope 1"},
-        {"move":"slide","thing":"concierge","to":[1.95,-0.75],"seconds":0},
-        {"move":"appear","thing":"curator at the wheel"},
-        {"move":"slide","thing":"her bed","to":[-23.5,5.55],"seconds":0},
-        {"move":"reach","thing":"left arm","to":[1.008,0.9,0.13],"on":"her bed","pose":"grip","seconds":0},
-        {"move":"reach","thing":"right arm","to":[1.008,0.9,-0.13],"on":"her bed","pose":"grip","seconds":0},
-        {
-          "together": [
-            {
-              "move": "push",
-              "thing": "her bed",
-              "via": [[-20.9,6],[-16.5,5.7],[-11,5.2],[-3.4,4.7],[-0.35,2.2],[-0.45,-1.6],[-0.2,-3.2],[1.5,-3.9],[5.6,-3.75],[7.3,-3.8],[8.2,-5.1]],
-              "to": [9.7,-6.6],
-              "rollingIn": true
-            },
-            {"sound":"audio/bed-pushed.mp3"},
-            {
-              "inOrder": [
-                {"sound":"shared/sounds/heels-16-steps.mp3"},
-                {"pause":8},
-                {"sound":"shared/sounds/heels-16-steps.mp3"},
-                {"pause":8},
-                {"sound":"shared/sounds/heels-10-steps.mp3"}
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":5.2},
-                {"speaker":"carter","line":"Excuse me. Sorry. Wide load."},
-                {"pause":1.6},
-                {"speaker":"director","line":"Straight to the curb, Carter."},
-                {"pause":0.5},
-                {"speaker":"carter","line":"It, like, has a mind of its own."},
-                {"pause":0.3},
-                {"speaker":"director","line":"It has wheels."}
-              ]
-            }
-          ]
-        },
-        {"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]},
-        {"move":"appear","thing":"east rope 1"},
-        {
-          "together": [
-            {"sound":"shared/sounds/heels-10-steps.mp3"},
-            {"move":"walk","via":[[6.5,-5.9],[5.9,-7.5]],"to":"by the driver's door","look":[3.35,1.2,-6],"lookOver":1}
-          ]
-        },
-        {"pause":0.4},
-        {"speaker":"carter","line":"Same car. Different driver. Ooh, cuter."}
-      ],
-      "next": "the warning"
-    },
-    "the warning": {
-      "beats": [
-        {"move":"appear","thing":"valet"},
-        {
-          "together": [
-            {"speaker":"valet","line":"¡Señora! ¡No subas al coche!"},
-            {"move":"slide","thing":"valet","to":[0.1,-6.9],"hurry":true},
-            {"move":"look","at":[0.1,1.4,-6.9],"hurry":true}
-          ]
-        },
-        {"move":"pose","thing":"valet","pose":"palm"}
-      ],
-      "question": {
-        "prompt": "What does “¡No subas al coche!” mean?",
-        "correct": "C",
-        "timer": {"seconds":8,"next":"reversing"},
-        "options": [
-          {"id":"A","label":"Get in the car","reply":"Get in.","next":"back seat"},
-          {"id":"B","label":"Drive away now","reply":"Drive away now.","next":"no brakes"},
-          {"id":"C","label":"Don’t get in","reply":"Don’t get in. Drop the keys.","next":"keys dropped"},
-          {"id":"D","label":"Start the engine","reply":"Start the engine.","next":"crane magnet"}
-        ]
-      },
-      "explanation": "The valet said “Don’t get in the car.” That first word was doing a lot of work."
-    },
-    "back seat": {
-      "beats": [
-        {
-          "together": [
-            {"move":"walk","to":"at the car door","look":[3.35,1.02,-6.63]},
-            {"move":"slide","thing":"curator at the wheel","to":[0.38,-1.1,-0.08],"seconds":0.5}
-          ]
-        },
-        {"move":"hide","thing":"curator at the wheel"},
-        {"move":"reach","thing":"right arm","to":[0.365,0.935,-0.09],"on":"driver door","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"driver door","by":"right arm","lean":0.5},
-            {"inOrder":[{"pause":1.25},{"move":"duck","to":"in the driver's seat","look":[-20,-3.6,-6.03]}]}
-          ]
-        },
-        {"move":"shut","thing":"driver door"},
-        {
-          "together": [
-            {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"},
-            {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
-          ]
-        },
-        {"move":"look","at":"rear-view mirror"},
-        {"pause":0.6},
-        {"move":"slide","thing":"curator in the car","to":[0,-0.95,1.05],"seconds":0},
-        {"move":"appear","thing":"curator in the car"},
-        {"move":"slide","thing":"curator in the car","to":[0,-0.235,0.95],"seconds":0.7},
-        {"pause":0.4},
-        {"move":"pose","thing":"curator in the car","pose":"reach"},
-        {"speaker":"curator","line":"I thought you’d never ask."},
-        {"move":"pose","thing":"curator in the car","pose":"stand"},
-        {"speaker":"carter","line":"Buckle up, handsome."},
-        {"move":"hold","thing":"curator glove","seconds":0.35},
-        {"pause":0.25},
-        {"move":"cover","with":"dark","seconds":0.3}
-      ],
-      "result": "failure",
-      "explainFrom": "the warning"
-    },
-    "no brakes": {
-      "beats": [
-        {
-          "together": [
-            {"move":"walk","to":"at the car door","look":[3.35,1.02,-6.63]},
-            {"move":"slide","thing":"curator at the wheel","to":[0.38,-1.1,-0.08],"seconds":0.5}
-          ]
-        },
-        {"move":"hide","thing":"curator at the wheel"},
-        {"move":"reach","thing":"right arm","to":[0.365,0.935,-0.09],"on":"driver door","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"driver door","by":"right arm","lean":0.5},
-            {"inOrder":[{"pause":1.25},{"move":"duck","to":"in the driver's seat","look":[-20,-3.6,-6.03]}]}
-          ]
-        },
-        {"move":"shut","thing":"driver door"},
-        {
-          "together": [
-            {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"},
-            {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
-          ]
-        },
-        {"move":"hide","thing":"valet"},
-        {"pause":0.3},
-        {"move":"carry","by":"suv"},
-        {
-          "together": [
-            {
-              "move": "drive",
-              "thing": "suv",
-              "via": [[-0.9,-5.84],[-5.2,-6.68],[-9.4,-7.87],[-13.7,-8.71],[-18,-8.9]],
-              "to": [-26,-8.9],
-              "rollingOut": true,
-              "hurry": true
-            },
-            {"inOrder":[{"pause":2.7},{"move":"cover","with":"dark","seconds":0.3}]}
-          ]
-        }
-      ],
-      "next": "the port gate"
-    },
-    "the port gate": {
-      "room": "port gate",
-      "spot": "on the port road",
-      "beats": [
-        {"move":"appear","thing":"headlight"},
-        {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
-        {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
-        {"move":"carry","by":"suv"},
-        {
-          "together": [
-            {"sound":"audio/no-brakes.mp3"},
-            {"inOrder":[{"pause":0.15},{"speaker":"carter","line":"Okay, the brakes are, like, so over it."}]},
-            {
-              "inOrder": [
-                {"move":"drive","thing":"suv","to":[0,0,39.75],"facing":180,"rollingIn":true,"hurry":true,"rollingOut":true,"seconds":3.45},
-                {
-                  "together": [
-                    {"sound":"audio/port-crash.mp3"},
-                    {"move":"face","face":"shocked"},
-                    {"move":"hide","thing":"shut gate"},
-                    {"move":"appear","thing":"broken gate"},
-                    {"move":"burst","at":[0,1.5,42.3],"color":"#c39a4c","count":12,"speed":6,"size":0.022,"streaks":0.05,"bounces":0.4,"seconds":0.5},
-                    {"move":"burst","at":[0,1.4,42.4],"color":"#8f96a3","count":26,"speed":7,"size":0.026,"streaks":0.05,"bounces":0.4,"seconds":0.6},
-                    {"move":"burst","at":[-0.6,0.98,41.8],"color":"#c23a34","count":9,"speed":5,"size":0.045,"bounces":0.35,"seconds":0.6},
-                    {"move":"burst","at":[0.6,0.98,41.8],"color":"#e8e6e0","count":9,"speed":5,"size":0.045,"bounces":0.35,"seconds":0.6},
-                    {
-                      "inOrder": [
-                        {"move":"drive","thing":"suv","to":[0,0,44.42],"facing":180,"rollingIn":true,"hurry":true,"crashes":true,"seconds":0.46},
-                        {
-                          "together": [
-                            {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0.05},
-                            {"move":"flash","at":[0,0.9,46.6],"color":"#ffd9a0","reach":8,"seconds":0.3},
-                            {
-                              "move": "burst",
-                              "at": [0,0.9,46.9],
-                              "color": "#ffd98a",
-                              "count": 40,
-                              "speed": 5,
-                              "size": 0.014,
-                              "lasts": 0.5,
-                              "bounces": 0.45,
-                              "streaks": 0.06,
-                              "seconds": 0.5
-                            },
-                            {"move":"burst","at":[0,1.3,46.8],"color":"#8e3b2c","count":20,"speed":3,"size":0.05,"bounces":0.3,"seconds":0.6},
-                            {
-                              "inOrder": [
-                                {"pause":0.12},
-                                {
-                                  "move": "steam",
-                                  "from": [0,1.02,46.35],
-                                  "toward": [0,1,-0.25],
-                                  "speed": 2.4,
-                                  "count": 34,
-                                  "size": 0.1,
-                                  "wide": 0.45,
-                                  "spread": 0.35,
-                                  "rise": 0.5,
-                                  "lasts": 1.8,
-                                  "thick": 0.62,
-                                  "color": "#dcdcd8",
-                                  "seconds": 2.6
-                                }
-                              ]
-                            },
-                            {
-                              "inOrder": [
-                                {"pause":0.3},
-                                {"move":"hide","thing":"headlight"},
-                                {"pause":0.1},
-                                {"move":"appear","thing":"headlight"},
-                                {"pause":0.25},
-                                {"move":"hide","thing":"headlight"},
-                                {"pause":0.08},
-                                {"move":"appear","thing":"headlight"}
-                              ]
-                            },
-                            {
-                              "inOrder": [
-                                {"pause":1.15},
-                                {"move":"appear","thing":"airbag"},
-                                {
-                                  "together": [
-                                    {"sound":"audio/airbag.mp3"},
-                                    {"move":"swell","thing":"airbag","from":0.3,"times":1,"seconds":0.12},
-                                    {"move":"reach","thing":"left arm","inFront":[-0.5,-0.2,0.34],"pose":"spread","hurry":true,"seconds":0.25},
-                                    {"move":"reach","thing":"right arm","inFront":[0.5,-0.2,0.34],"pose":"spread","hurry":true,"seconds":0.25},
-                                    {
-                                      "move": "steam",
-                                      "from": "airbag",
-                                      "toward": [0,1,0],
-                                      "speed": 0.9,
-                                      "count": 14,
-                                      "size": 0.05,
-                                      "wide": 0.2,
-                                      "spread": 0.8,
-                                      "rise": 0.1,
-                                      "lasts": 1.1,
-                                      "thick": 0.3,
-                                      "color": "#f0eee8",
-                                      "seconds": 0.2
-                                    }
-                                  ]
-                                },
-                                {"move":"swell","thing":"airbag","times":0.93,"seconds":0.9}
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"move":"cover","with":"dark","seconds":0.3}
-      ],
-      "result": "failure",
-      "explainFrom": "the warning"
-    },
-    "crane magnet": {
-      "beats": [
-        {
-          "together": [
-            {"move":"walk","to":"at the car door","look":[3.35,1.02,-6.63]},
-            {"move":"slide","thing":"curator at the wheel","to":[0.38,-1.1,-0.08],"seconds":0.5}
-          ]
-        },
-        {"move":"hide","thing":"curator at the wheel"},
-        {"move":"reach","thing":"right arm","to":[0.365,0.935,-0.09],"on":"driver door","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"driver door","by":"right arm","lean":0.5},
-            {"inOrder":[{"pause":1.25},{"move":"duck","to":"in the driver's seat","look":[-20,-3.6,-6.03]}]}
-          ]
-        },
-        {"move":"shut","thing":"driver door"},
-        {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"},
-        {
-          "together": [
-            {"speaker":"carter","line":"It’s already running. So efficient."},
-            {
-              "inOrder": [
-                {"pause":0.4},
-                {"together":[{"move":"look","at":[2.6,1,-5.85]},{"move":"reach","thing":"right arm","to":[0.13,0.86,-0.6],"on":"suv","pose":"pinch"}]}
-              ]
-            }
-          ]
-        },
-        {"move":"appear","thing":"magnet"},
-        {"move":"appear","thing":"magnet chain"},
-        {"move":"carry","thing":"magnet chain","by":"magnet"},
-        {"together":[{"move":"slide","thing":"magnet","to":[-3.6,2.5,-4.5],"seconds":1.7},{"move":"look","at":[-20,2.2,-5.6]}]},
-        {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"},
-        {"pause":0.3},
-        {"together":[{"move":"slide","thing":"magnet","to":[3.4,1.72,-5.65],"seconds":0.9},{"inOrder":[{"pause":0.78},{"sound":"audio/magnet-clank.mp3"}]}]},
-        {"move":"carry","by":"suv"},
-        {"move":"carry","thing":"magnet","by":"suv"},
-        {"move":"throw","thing":"suv","at":[3.4,0,-5.65],"arc":0.05,"turns":0,"seconds":0.17},
-        {"pause":0.55},
-        {"move":"hang","thing":"suv","chain":3},
-        {
-          "together": [
-            {"sound":"audio/crane-lift.mp3"},
-            {"move":"slide","thing":"suv","to":[-14,9.5,-9],"via":[[2.2,3.4,-5.9]],"seconds":4.4},
-            {"inOrder":[{"pause":0.5},{"speaker":"carter","line":"Weeeeee! I didn’t know cars could fly."}]},
-            {"inOrder":[{"pause":0.5},{"move":"look","at":[-36,5,-11.5],"seconds":3.6}]},
-            {"inOrder":[{"pause":4},{"move":"cover","with":"dark","seconds":0.4}]}
-          ]
-        }
-      ],
-      "next": "the crusher"
-    },
-    "the crusher": {
-      "room": "scrapyard",
-      "spot": "over the scrapyard",
-      "beats": [
-        {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
-        {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
-        {"move":"carry","by":"suv"},
-        {"move":"hang","thing":"suv","chain":3},
-        {"move":"slide","thing":"suv","to":[0,4.6,0],"seconds":2},
-        {"move":"look","at":[0,6.2,30]},
-        {"pause":0.4},
-        {"move":"hang","thing":"suv","chain":0},
-        {"together":[{"sound":"audio/crane-drop.mp3"},{"move":"fall","thing":"suv","onto":[0,0,0],"seconds":0.8}]},
-        {"move":"throw","thing":"suv","at":[0,0,0],"arc":0.15,"turns":0,"seconds":0.25},
-        {"pause":0.7},
-        {
-          "together": [
-            {"sound":"audio/crusher.mp3"},
-            {
-              "together": [
-                {"move":"slide","thing":"crusher front","to":[0,1.75],"seconds":1.8},
-                {"move":"slide","thing":"crusher west side","to":[-0.95,0],"seconds":1.8},
-                {"move":"slide","thing":"crusher east side","to":[0.95,0],"seconds":1.8},
-                {
-                  "inOrder": [
-                    {"pause":1},
-                    {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0.1},
-                    {
-                      "move": "burst",
-                      "at": [0,1.4,1.4],
-                      "color": "#8fb4e8",
-                      "art": "art/debris-crystals.png",
-                      "frames": 6,
-                      "count": 40,
-                      "speed": 2,
-                      "size": 0.12,
-                      "seconds": 0.4
-                    },
-                    {"move":"cover","with":"dark","seconds":0.3}
-                  ]
-                }
-              ]
-            },
-            {"inOrder":[{"pause":0.62},{"move":"throw","thing":"suv","at":[0,0,0],"arc":0.03,"turns":0,"seconds":0.13}]},
-            {"inOrder":[{"pause":0.88},{"move":"throw","thing":"suv","at":[0,0,0],"arc":0.05,"turns":0,"seconds":0.13}]}
-          ]
-        },
-        {"pause":1}
-      ],
-      "next": "neat cube"
-    },
-    "neat cube": {
-      "spot": "in the row of cubes",
-      "beats": [
-        {"move":"carry"},
-        {"move":"hide","thing":"suv"},
-        {"together":[{"sound":"audio/cube-down.mp3"},{"move":"cover","with":"dark","amount":0,"seconds":0.4}]},
-        {"pause":1.6},
-        {"move":"cover","with":"dark","seconds":0.4}
-      ],
-      "result": "failure",
-      "explainFrom": "the warning"
-    },
-    "reversing": {
-      "beats": [
-        {"move":"hide","thing":"curator at the wheel"},
-        {
-          "together": [
-            {"move":"drive","thing":"suv","to":[-4.3,-7.7],"facing":90,"hurry":true},
-            {"move":"slide","thing":"valet","to":[1.2,-10.4],"hurry":true},
-            {"move":"look","at":[-4.3,0.85,-7.7],"seconds":2},
-            {"move":"flash","at":[1,0.8,-5.6],"to":[-8,0.8,-8],"reach":12,"seconds":2}
-          ]
-        },
-        {"pause":0.4},
-        {"move":"pose","thing":"valet","pose":"stand"},
-        {"together":[{"sound":"audio/latch.mp3"},{"move":"appear","thing":"reversing lights"}]},
-        {"speaker":"valet","line":"¡Cuidado!"},
-        {
-          "together": [
-            {"speaker":"carter","line":"Aw, you too!"},
-            {"inOrder":[{"pause":0.35},{"together":[{"sound":"audio/reversing.mp3"},{"move":"charge","thing":"suv","seconds":0.9}]}]}
-          ]
-        },
-        {
-          "together": [
-            {"sound":"audio/run-over.mp3"},
-            {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0.1},
-            {"move":"face","face":"shocked"},
-            {"move":"tumble","to":[6.5,-8.2],"turns":-1,"facing":50,"seconds":0.8}
-          ]
-        },
-        {"pause":0.9},
-        {"move":"cover","with":"dark","seconds":0.5}
-      ],
-      "result": "failure",
-      "explainFrom": "the warning"
-    },
-    "keys dropped": {
-      "beats": [
-        {"move":"look","at":"puddle with keys"},
-        {"move":"appear","thing":"keys in hand"},
-        {"move":"reach","thing":"right arm","to":[2.2,1,-7.42],"pose":"pinch"},
-        {"pause":0.25},
-        {"move":"hide","thing":"keys in hand"},
-        {"move":"appear","thing":"falling keys"},
-        {
-          "together": [
-            {"move":"reach","thing":"right arm","pose":"drop"},
-            {"move":"fall","thing":"falling keys","onto":[1.9,0.01,-7.15],"turns":1,"lean":150,"seconds":0.44}
-          ]
-        },
-        {"move":"hide","thing":"falling keys"},
-        {"move":"appear","thing":"puddle with keys"},
-        {
-          "together": [
-            {"sound":"audio/splash.mp3"},
-            {"move":"burst","color":"#cfe0f7","count":30,"speed":2.5,"size":0.018,"at":[1.9,0.02,-7.15],"wet":true,"streaks":0.05,"seconds":0.5},
-            {"move":"burst","color":"#7f9cc4","count":16,"speed":1.5,"size":0.03,"at":[1.9,0.02,-7.15],"wet":true,"streaks":0.05,"seconds":0.5}
-          ]
-        },
-        {"move":"reach","thing":"right arm","away":true},
-        {"move":"look","at":[3.6,1.3,-6.7]},
-        {"move":"hide","thing":"curator at the wheel"},
-        {"together":[{"sound":"shared/sounds/door-open.mp3"},{"move":"open","thing":"driver door","seconds":1}]},
-        {"move":"appear","thing":"curator"},
-        {"move":"appear","thing":"captain"},
-        {
-          "together": [{"move":"look","at":[4.9,1.35,-7.9]},{"move":"slide","thing":"curator","to":[4.75,-7.95]},{"move":"slide","thing":"captain","to":[5.75,-8.45]}]
-        },
-        {"move":"pose","thing":"captain","pose":"raise"},
-        {"move":"pose","thing":"curator","pose":"surrender"},
-        {"move":"appear","thing":"signet ring"},
-        {
-          "together": [
-            {"speaker":"captain","line":"Buyer and Curator in custody. That thing is all yours."},
-            {"inOrder":[{"pause":2},{"move":"look","at":[7.6,1.05,-6.4]}]}
-          ]
-        },
-        {"move":"pose","thing":"valet","pose":"stand"},
-        {"speaker":"carter","line":"Director? I, like, totally owe you a drink."},
-        {"together":[{"speaker":"director","line":"Make it two. One for the man who called."},{"inOrder":[{"pause":0.8},{"move":"look","at":[0.1,1.4,-6.9]}]}]},
-        {"pause":0.5},
-        {"move":"cover","with":"dark","seconds":0.6}
-      ],
-      "next": "five minutes"
-    },
     "the sale room": {
       "room": "auction",
       "spot": "behind the curtain",
@@ -2560,13 +1660,7 @@
           "together": [
             {"move":"act","take":"dog steals the handbag","part":"chase"},
             {"inOrder":[{"speaker":"baroness","line":"Dividend!"}]},
-            {
-              "inOrder": [
-                {"move":"pose","thing":"auctioneer","pose":"raise"},
-                {"pause":0.35},
-                {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12}
-              ]
-            },
+            {"inOrder":[{"move":"pose","thing":"auctioneer","pose":"raise"},{"pause":0.35},{"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12}]},
             {
               "inOrder": [
                 {"pause":1.6},
@@ -2599,309 +1693,42 @@
           ]
         }
       ],
-      "next": "the banana"
+      "next": "gone with the bed"
     },
-    "five minutes": {
-      "room": "museum",
-      "spot": "beside the bed",
+    "gone with the bed": {
+      "room": "cloakroom",
+      "spot": "behind the side curtain",
       "beats": [
-        {"move":"hide","thing":"curator"},
-        {"move":"hide","thing":"captain"},
-        {"move":"hide","thing":"signet ring"},
-        {"move":"hide","thing":"valet"},
-        {"move":"hide","thing":"concierge"},
-        {"move":"hide","thing":"suv"},
-        {"move":"hide","thing":"puddle with keys"},
-        {"move":"hide","thing":"arriving guest 1"},
-        {"move":"hide","thing":"arriving guest 2"},
-        {"move":"hide","thing":"arriving guest 3"},
-        {"move":"hide","thing":"arriving guest 4"},
-        {"move":"hide","thing":"arriving guest 5"},
-        {"move":"hide","thing":"arriving guest 6"},
-        {"move":"hide","thing":"her bed"},
-        {"move":"appear","thing":"bed base"},
-        {"move":"appear","thing":"stars"},
-        {"move":"face","face":"calm"},
-        {"pause":0.5},
-        {"move":"cover","with":"dark","amount":0,"seconds":0.8},
-        {"pause":0.9},
-        {"together":[{"move":"look","at":[8.8,0.75,-5.9]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"My feet are, like, done."}]}]},
-        {"speaker":"director","line":"Van’s on its way. Stay with it."},
-        {"pause":0.6},
-        {"speaker":"carter","line":"I’m just gonna lie down for, like, five minutes."},
-        {"speaker":"director","line":"Carter."},
-        {"move":"look","at":[7.9,0.66,-6.02]},
-        {"move":"reach","thing":"left arm","to":[7.855,0.66,-6.09],"pose":"pinch"},
-        {"move":"hide","thing":"bed plug"},
-        {"move":"appear","thing":"plug in hand"},
-        {"together":[{"move":"reach","thing":"left arm","inFront":[-0.05,-0.06,0.42],"pose":"pinch"},{"move":"look","at":[9.3,1.1,-5.7]}]},
-        {"speaker":"carter","line":"It’s not even plugged in."},
+        {"move":"open","thing":"side door curtain","seconds":0},
         {
           "together": [
-            {"move":"reach","thing":"left arm","away":true},
-            {"inOrder":[{"pause":0.35},{"move":"hide","thing":"plug in hand"},{"move":"appear","thing":"bed plug"}]}
-          ]
-        },
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"in front of the bed","look":[8.85,0.62,-6.2],"lookOver":0.8}]},
-        {
-          "together": [
-            {"move":"reach","thing":"left arm","to":[-0.09,0.012,-0.43],"on":"bed lid","pose":"take"},
-            {"move":"reach","thing":"right arm","to":[0.09,0.012,-0.43],"on":"bed lid","pose":"take"}
-          ]
-        },
-        {
-          "together": [
-            {"sound":"audio/lid-up.mp3"},
-            {"move":"open","thing":"bed lid","seconds":1.7},
-            {"move":"look","at":[8.9,0.95,-5.7],"seconds":1.5},
-            {"inOrder":[{"pause":1.15},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}]}
-          ]
-        },
-        {"pause":0.5},
-        {"together":[{"move":"duck","to":"sitting on the bed","look":[5.9,0.9,-5.9]}]},
-        {"pause":0.2},
-        {"move":"recline","to":"lying in the bed","look":[8.15,2.3,-5.9],"seconds":1.8},
-        {"speaker":"carter","line":"Ooh. Stars."},
-        {"pause":0.9},
-        {"together":[{"sound":"audio/lid-down.mp3"},{"move":"shut","thing":"bed lid","seconds":2.4}]}
-      ],
-      "next": "warming up"
-    },
-    "warming up": {
-      "beats": [
-        {"pause":0.7},
-        {"speaker":"carter","line":"Hey. It, like, closed."},
-        {"pause":0.4},
-        {
-          "inOrder": [
-            {"together":[{"sound":"audio/tube-1.mp3"},{"move":"appear","thing":"lit tube 7"}]},
-            {"pause":0.08},
-            {"move":"hide","thing":"lit tube 7"},
-            {"pause":0.17},
-            {"move":"appear","thing":"lit tube 7"}
-          ]
-        },
-        {"move":"appear","thing":"bed light"},
-        {"move":"appear","thing":"count 1"},
-        {"move":"look","at":[8.45,1.06,-5.9],"seconds":0.9},
-        {"speaker":"carter","line":"Ooh. It’s, like, warming up."},
-        {
-          "together": [
-            {"sound":"audio/tubes-hum.mp3"},
-            {"move":"swell","thing":"bed light","from":0.35,"times":1.5,"evenly":true,"seconds":4.4},
-            {
-              "inOrder": [
-                {"pause":0.25},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-1.mp3"},{"move":"appear","thing":"lit tube 2"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 2"},
-                    {"pause":0.17},
-                    {"move":"appear","thing":"lit tube 2"}
-                  ]
-                }
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":0.61},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-2.mp3"},{"move":"appear","thing":"lit tube 11"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 11"},
-                    {"pause":0.09},
-                    {"move":"appear","thing":"lit tube 11"}
-                  ]
-                }
-              ]
-            },
-            {"inOrder":[{"pause":0.97},{"together":[{"sound":"audio/tube-3.mp3"},{"move":"appear","thing":"lit tube 5"}]}]},
-            {
-              "inOrder": [
-                {"pause":1.33},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-1.mp3"},{"move":"appear","thing":"lit tube 9"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 9"},
-                    {"pause":0.09},
-                    {"move":"appear","thing":"lit tube 9"}
-                  ]
-                }
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":1.69},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-2.mp3"},{"move":"appear","thing":"lit tube 1"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 1"},
-                    {"pause":0.17},
-                    {"move":"appear","thing":"lit tube 1"}
-                  ]
-                }
-              ]
-            },
-            {"inOrder":[{"pause":2.05},{"together":[{"sound":"audio/tube-3.mp3"},{"move":"appear","thing":"lit tube 12"}]}]},
-            {
-              "inOrder": [
-                {"pause":2.41},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-1.mp3"},{"move":"appear","thing":"lit tube 4"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 4"},
-                    {"pause":0.17},
-                    {"move":"appear","thing":"lit tube 4"}
-                  ]
-                }
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":2.77},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-2.mp3"},{"move":"appear","thing":"lit tube 8"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 8"},
-                    {"pause":0.09},
-                    {"move":"appear","thing":"lit tube 8"}
-                  ]
-                }
-              ]
-            },
-            {"inOrder":[{"pause":3.13},{"together":[{"sound":"audio/tube-3.mp3"},{"move":"appear","thing":"lit tube 3"}]}]},
-            {
-              "inOrder": [
-                {"pause":3.4899999999999998},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-1.mp3"},{"move":"appear","thing":"lit tube 10"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 10"},
-                    {"pause":0.09},
-                    {"move":"appear","thing":"lit tube 10"}
-                  ]
-                }
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":3.8499999999999996},
-                {
-                  "inOrder": [
-                    {"together":[{"sound":"audio/tube-2.mp3"},{"move":"appear","thing":"lit tube 6"}]},
-                    {"pause":0.08},
-                    {"move":"hide","thing":"lit tube 6"},
-                    {"pause":0.17},
-                    {"move":"appear","thing":"lit tube 6"}
-                  ]
-                }
-              ]
-            },
-            {"inOrder":[{"pause":2.3},{"move":"appear","thing":"lit bench"}]},
-            {"inOrder":[{"pause":0.5},{"speaker":"director","line":"Carter, get off the merchandise."}]},
-            {
-              "inOrder": [
-                {"pause":1.2},
-                {"move":"spin","thing":"bed needle","speed":52,"seconds":0.4},
-                {"pause":0.9},
-                {"move":"spin","thing":"bed needle","speed":0,"seconds":0.4}
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":1.2},
-                {"move":"hide","thing":"count 1"},
-                {"move":"appear","thing":"count 2"},
-                {"pause":0.55},
-                {"move":"hide","thing":"count 2"},
-                {"move":"appear","thing":"count 3"},
-                {"pause":0.55},
-                {"move":"hide","thing":"count 3"},
-                {"move":"appear","thing":"count 4"},
-                {"pause":0.55}
-              ]
-            }
-          ]
-        },
-        {"speaker":"carter","line":"The dial says, like, minus something. Is that hot?"},
-        {
-          "together": [
-            {
-              "inOrder": [
-                {"pause":0.2},
-                {"together":[{"sound":"audio/time-warp.mp3"},{"move":"warp","at":[8.45,1.06,-5.9],"through":"time warp","near":0.6,"seconds":3.4}]}
-              ]
-            },
-            {"move":"face","face":"worried"},
-            {"move":"swell","thing":"bed light","times":1.8,"seconds":2.5},
-            {"inOrder":[{"pause":1},{"speaker":"carter","line":"Is it supposed to—"}]}
-          ]
-        }
-      ],
-      "next": "the time warp"
-    },
-    "the time warp": {
-      "room": "time warp",
-      "spot": "flying",
-      "beats": [
-        {"move":"face","face":"shocked"},
-        {
-          "together": [
-            {"move":"tilt","thing":"drifting plug","to":[0.62,2.02,-0.5],"degrees":300,"evenly":true,"seconds":5},
-            {"move":"tilt","thing":"drifting flip-flop","to":[-0.95,2.1,-1],"degrees":330,"evenly":true,"seconds":7},
-            {"move":"tilt","thing":"drifting coat","to":[1.75,2.75,-1.5],"degrees":42,"evenly":true,"seconds":9.3},
-            {"move":"tilt","thing":"drifting goggles","to":[-0.5,1.85,-1],"degrees":200,"evenly":true,"seconds":9},
+            {"inOrder":[{"sound":"audio/heels-running-12-steps.mp3"},{"pause":0.4}]},
+            {"move":"walk","via":[[-62,5.8]],"to":[-52.5,5.6],"look":[-40,1.4,5.8],"hurry":true},
             {
               "inOrder": [
                 {
-                  "inOrder": [
-                    {"move":"reach","thing":"left arm","inFront":[-0.24,-0.12,0.42],"pose":"spread","turn":0,"seconds":0.8},
-                    {"move":"reach","thing":"left arm","inFront":[-0.28,-0.07,0.4],"pose":"spread","turn":-8,"seconds":1.5},
-                    {"move":"reach","thing":"left arm","inFront":[-0.25,-0.13,0.41],"pose":"spread","turn":3,"seconds":1.6}
-                  ]
+                  "move": "push",
+                  "thing": "tanning bed",
+                  "by": "buyer",
+                  "via": [[-50,5.5],[-41,5.62],[-38.6,5.6]],
+                  "to": [-36.4,3.6],
+                  "hurry": true,
+                  "rollingIn": true,
+                  "rollingOut": true
                 },
-                {"pause":3.8},
-                {"move":"reach","thing":"left arm","away":true}
+                {"move":"hide","thing":"tanning bed"},
+                {"move":"hide","thing":"buyer"}
               ]
             },
-            {
-              "inOrder": [
-                {
-                  "inOrder": [
-                    {"move":"reach","thing":"right arm","inFront":[0.25,-0.14,0.42],"pose":"spread","turn":0,"seconds":0.8},
-                    {"move":"reach","thing":"right arm","inFront":[0.23,-0.15,0.43],"pose":"spread","turn":6,"seconds":1.1},
-                    {"move":"reach","thing":"right arm","inFront":[0.28,-0.08,0.4],"pose":"spread","turn":-6,"seconds":1.9}
-                  ]
-                },
-                {"pause":3.9},
-                {"move":"reach","thing":"right arm","away":true}
-              ]
-            },
-            {
-              "inOrder": [{"pause":0.6},{"speaker":"director","line":"Carter? Car—"},{"pause":0.2},{"speaker":"carter","line":"Director? You’re, like, breaking up."}]
-            },
-            {"inOrder":[{"pause":6.4},{"move":"face","face":"worried"}]},
-            {"inOrder":[{"pause":7.9},{"speaker":"carter","line":"Ooh, pretty."}]},
-            {"inOrder":[{"move":"fly","speed":40,"twist":2.4,"seconds":2.5},{"pause":3.9},{"move":"fly","speed":20,"twist":0.8,"end":1,"seconds":3.6}]}
+            {"sound":"audio/bed-in-the-hallway.mp3"},
+            {"inOrder":[{"pause":1},{"move":"slide","thing":"guard","to":[-43.2,6.2],"hurry":true}]},
+            {"inOrder":[{"pause":1.3},{"speaker":"guard","line":"No running in the museum!"}]}
           ]
         },
-        {"move":"hide","thing":"drifting plug"},
-        {"move":"hide","thing":"drifting flip-flop"},
-        {"move":"hide","thing":"drifting coat"},
-        {"move":"hide","thing":"drifting goggles"},
         {"pause":0.8},
-        {"move":"cover","with":"dark","seconds":0.12},
-        {"pause":1.2}
+        {"move":"cover","with":"dark","seconds":1.2}
       ],
-      "result": "success",
-      "report": ["Lot 13: recovered.","Agent Carter: out of range."]
+      "result": "unfinished"
     }
   }
 }

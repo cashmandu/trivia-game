@@ -56,6 +56,7 @@ export default {
       const end = away || down ? {} : inFront ? { inFront } : on ? { at: to, on: stage.thing(on), rolled: stage.thing(on).roll } : { at: stage.place(to) };
       arm.reach = { from, to: end, amount: 0, over: to ? (over ?? OVER[pose] ?? 0) : 0 };
     }
+    if (pose) arm.piece = null; // no longer a picture from a take
     const fresh = !arm.visible;
     const held = arm.grasp.to;
     const wanted = pose ?? (away ? 'open' : held);

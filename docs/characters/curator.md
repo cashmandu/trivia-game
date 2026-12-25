@@ -2,6 +2,8 @@
 
 Everybody talks about her and nobody has a picture of her. She is a woman, and the only one in the first mission who is always a step ahead of Carter.
 
+**In Lot 13, only her hand is seen for now,** when time runs out at the auction. Her other scenes there are [cut and kept](../story/mission-1/after-the-chase.md).
+
 | | |
 | --- | --- |
 | **Caption colour** | `#ff5353` |
