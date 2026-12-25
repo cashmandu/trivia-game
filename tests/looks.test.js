@@ -29,6 +29,36 @@ test('each thing someone does has its own picture', () => {
   assert.equal(shown(going(-1, 0)), 'cross mirrored');
 });
 
+test('someone who walks slantwise shows the side in between, if there is a picture of it', () => {
+  const slant = (way, across, more) => shown({ walk: { speed: 1, across, away: 0, way } }, { ...looks, ...more });
+  const pictures = { approach: 'talk.png', depart: { art: 'raise.png', left: 'usual.png' } };
+  assert.equal(slant('approach', 1, pictures), 'talk');
+  assert.equal(slant('approach', -1, pictures), 'talk mirrored');
+  assert.equal(slant('depart', 1, pictures), 'raise');
+  assert.equal(slant('depart', -1, pictures), 'usual');
+});
+
+test('someone who turns a corner goes from side to side without a jump, striding on', () => {
+  const pictures = ['walk', 'approach', 'cross', 'depart', 'leave', 'front', 'quarter', 'side', 'quarterBack', 'back'];
+  const art = new Map(pictures.map((name) => [name, name]));
+  const stage = new Stage({ room: { spots: {}, things: { man: {
+    size: [0.6, 1.8], at: [-4, 0, 9], art: 'front', facing: 'camera',
+    looks: { walk: 'walk', approach: 'approach', cross: 'cross', depart: 'depart', leave: 'leave' },
+    views: { quarter: 'quarter', side: 'side', quarterBack: 'quarterBack', back: 'back' },
+  } } } });
+  stage.enter('room');
+  const man = stage.thing('man');
+  const seen = [];
+  for (let i = 0; i < 60; i++) {
+    const angle = ((i / 59) * 170 + 20) * (Math.PI / 180); // round a bend: towards the eye, across, and away again
+    man.at = [man.at[0] + 0.2 * Math.sin(angle), 0, man.at[2] - 0.2 * Math.cos(angle)];
+    stage.update(1 / 12);
+    const { picture } = artFor(man, art, stage.camera.eye, stage.time);
+    if (picture !== seen.at(-1)) seen.push(picture);
+  }
+  assert.deepEqual(seen, ['walk', 'approach', 'cross', 'depart', 'leave']);
+});
+
 test('someone with a flower on one side has pictures of their own for going left', () => {
   const flower = { cross: { art: 'cross.png', left: 'walk.png', frames: 8, steps: 2 } };
   assert.equal(shown(going(1, 0), flower), 'cross');

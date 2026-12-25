@@ -14,7 +14,7 @@ import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { lettersMissing } from '../engine/lettering.js';
 import { HANDS } from '../engine/arms.js';
-import { LOOKS, SIDEWAYS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
+import { FLIPPED, LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
 import { problemsWith } from '../engine/solids.js';
@@ -248,8 +248,8 @@ function checkLooks(looks, where, errors, known = LOOKS) {
   for (const [look, value] of Object.entries(looks)) {
     if (!known.includes(look)) errors.push(`${where} has unknown look "${look}"; use ${known.join(', ')}`);
     if (typeof lookOf(value)?.art !== 'string') errors.push(`${where}: the look "${look}" needs an art file`);
-    if (value?.talk && (['walk', 'cross', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
-    if (value?.left !== undefined && (!SIDEWAYS.includes(look) || typeof value.left !== 'string')) errors.push(`${where}: the "left" in the look "${look}" needs an art file, and only ${SIDEWAYS.join(', ')} can have one`);
+    if (value?.talk && (['walk', 'approach', 'cross', 'depart', 'leave', 'talk'].includes(look) || typeof lookOf(value.talk).art !== 'string')) errors.push(`${where}: the "talk" in the look "${look}" needs an art file, and only a pose can have one`);
+    if (value?.left !== undefined && (!FLIPPED.includes(look) || typeof value.left !== 'string')) errors.push(`${where}: the "left" in the look "${look}" needs an art file, and only ${FLIPPED.join(', ')} can have one`);
     if (value?.steps !== undefined && !(value.steps > 0 && value.frames > 1)) errors.push(`${where}: the look "${look}" needs "steps" above 0, and more than one of "frames"`);
     for (const { frames = 1, order } of [value, value?.talk].filter((one) => one?.order !== undefined)) {
       const right = Array.isArray(order) && order.length && order.every((n) => Number.isInteger(n) && n >= 0 && n < frames);
