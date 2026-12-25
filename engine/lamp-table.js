@@ -3,10 +3,10 @@
 // way is laid out beforehand as numbers side by side, which are the quickest to
 // read. It gives exactly what reachingSpot() in lighting.js does.
 
-import { FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, smooth } from './lighting.js';
+import { FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, past, smooth } from './lighting.js';
 
 const LAMP = 20; // numbers for each lamp
-const WALL = 14; // and for each wall that one lamp has in its way
+const WALL = 18; // and for each wall that one lamp has in its way
 export const MOST_EDGED = 48; // lamps with something in their way that are kept apart
 
 export class LampTable {
@@ -74,6 +74,10 @@ export class LampTable {
         wallNumbers[at + 11] = wall.bottom;
         wallNumbers[at + 12] = wall.top;
         wallNumbers[at + 13] = wall.lampY;
+        wallNumbers[at + 14] = wall.softStart;
+        wallNumbers[at + 15] = wall.softEnd;
+        wallNumbers[at + 16] = wall.softBottom;
+        wallNumbers[at + 17] = wall.softTop;
         at += WALL;
       }
     }
@@ -153,7 +157,7 @@ export class LampTable {
       let along = 0;
       if (aimed) {
         along = -(dx * lamp[row + 9] + dy * lamp[row + 10] + dz * lamp[row + 11]);
-        if (bounce === 0 && (along <= 0 || along * along < lamp[row + 12] * lamp[row + 12] * squared)) continue; // outside its beam
+        if (bounce === 0 && lamp[row + 12] >= 0 && (along <= 0 || along * along < lamp[row + 12] * lamp[row + 12] * squared)) continue; // outside its beam
       }
       const distance = Math.sqrt(squared) || 0.001;
       const facing = before / distance; // 1 if the surface faces the lamp
@@ -168,6 +172,7 @@ export class LampTable {
       }
       if (straight === 0 && bounce === 0) continue;
       const start = first[k];
+      let hidden = 0; // how much of a broad lamp is
       for (let i = start; i < first[k + 1]; i++) {
         // As in blocks().
         const at = walls[i];
@@ -176,9 +181,23 @@ export class LampTable {
         const share = ofPoint / (ofPoint - wall[at + 4]);
         const own = fromX * wall[at + 5] + fromZ * wall[at + 6];
         const where = own + (wall[at + 7] - own) * share - wall[at + 8];
-        if (where < wall[at + 9] || where > wall[at + 10]) continue;
         const up = y + (wall[at + 13] - y) * share;
-        if (up < wall[at + 11] || up > wall[at + 12]) continue;
+        if (soft) {
+          // As in hides().
+          const left = where - wall[at + 9];
+          const right = where - wall[at + 10];
+          const under = up - wall[at + 11];
+          const over = up - wall[at + 12];
+          const softStart = wall[at + 14] * share;
+          const softEnd = wall[at + 15] * share;
+          const softBottom = wall[at + 16] * share;
+          const softTop = wall[at + 17] * share;
+          if (left <= -softStart || right >= softEnd || under <= -softBottom || over >= softTop) continue;
+          if (left < softStart || right > -softEnd || under < softBottom || over > -softTop) {
+            hidden += Math.max(0, past(left, softStart) - past(right, softEnd)) * Math.max(0, past(under, softBottom) - past(over, softTop));
+            if (hidden < 1) continue;
+          }
+        } else if (where < wall[at + 9] || where > wall[at + 10] || up < wall[at + 11] || up > wall[at + 12]) continue;
         walls[i] = walls[start]; // ask this one first for the next spot: it is most likely behind the same wall
         walls[start] = at;
         if (mark >= 0) marks[mark] = -1;
@@ -187,6 +206,7 @@ export class LampTable {
       const far = squared / most;
       let amount = (1 - far) * (1 - far) * (straight + bounce * wide);
       if (real && lamp[row + 14] !== 0) amount *= lamp[row + 14] / (squared + lamp[row + 15]);
+      if (hidden > 0) amount *= 1 - smooth(hidden);
       red += lamp[row + 4] * amount;
       green += lamp[row + 5] * amount;
       blue += lamp[row + 6] * amount;

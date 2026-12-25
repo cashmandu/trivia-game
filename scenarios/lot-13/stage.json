@@ -1075,7 +1075,7 @@
           "at": [-25.875,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway window 1": {
           "label": "Window",
@@ -1094,7 +1094,7 @@
           "at": [-21.625,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 3": {
           "label": "Lantern",
@@ -1103,7 +1103,7 @@
           "at": [-17.375,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 4": {
           "label": "Lantern",
@@ -1112,7 +1112,7 @@
           "at": [-13.125,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway spot 1": {
           "label": "Spotlight",
@@ -1123,7 +1123,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 2": {
           "label": "Spotlight",
@@ -1134,7 +1134,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 3": {
           "label": "Spotlight",
@@ -1145,7 +1145,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway rug": {"label":"Rug","shape":"box","size":[9,0.02,3],"at":[-17.375,5.2],"color":"#7c3f4a","sides":{"top":"art/hallway-rug.png"}},
         "art 1 frame": {"label":"Frame","shape":"model","size":[1.76,1.36,0.1],"at":[-13.125,0.94,7.135],"facing":"south","color":"#5e2f1f","model":"models/frame-gold.json"},
@@ -1158,7 +1158,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-13.125,1.56,7.19],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-13.125,1.56,7.19],"spread":112,"reach":2.8,"strength":2.6,"up":0.045,"bounce":0,"color":"#fff3de"}
         },
         "art 2 frame": {
           "label": "Frame",
@@ -1178,7 +1178,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-13.125,1.95,3.2],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-13.125,1.95,3.2],"spread":112,"reach":2.8,"strength":2.6,"up":0.045,"bounce":0,"color":"#fff3de"}
         },
         "art 3 frame": {
           "label": "Frame",
@@ -1208,7 +1208,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-17.55,1.6,7.19],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-17.55,1.6,7.19],"spread":112,"reach":2.8,"strength":2.6,"up":0.045,"bounce":0,"color":"#fff3de"}
         },
         "art 5 frame": {"label":"Frame","shape":"model","size":[0.52,1.45,0.05],"at":[-18.6,0.895,7.16],"facing":"south","color":"#5e2f1f","model":"models/frame-tower.json"},
         "art 5": {"label":"ART 5","shape":"box","size":[0.42,1.35,0.02],"at":[-18.6,0.945,7.164],"facing":"south","color":"#a39a80"},
@@ -1230,7 +1230,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-21.625,1.3,3.2],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-21.625,1.3,3.2],"spread":112,"reach":2.8,"strength":2.6,"up":0.045,"bounce":0,"color":"#fff3de"}
         },
         "white canvas": {
           "label": "White canvas",
@@ -2162,7 +2162,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,26.4],"spread":120,"reach":10,"strength":0.62,"bounce":0.55,"color":"#fff4e2"}
+          "light": {"aim":[-30.200000000000003,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
         },
         "exhibit spot 2": {
           "label": "Spotlight",
@@ -2173,7 +2173,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,20],"spread":120,"reach":10,"strength":0.62,"bounce":0.55,"color":"#fff4e2"}
+          "light": {"aim":[-30.200000000000003,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
         },
         "exhibit spot 3": {
           "label": "Spotlight",
@@ -2184,7 +2184,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-35,1.8,26.4],"spread":120,"reach":10,"strength":0.62,"bounce":0.55,"color":"#fff4e2"}
+          "light": {"aim":[-35,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
         },
         "exhibit spot 4": {
           "label": "Spotlight",
@@ -2195,7 +2195,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-35,1.8,20],"spread":120,"reach":10,"strength":0.62,"bounce":0.55,"color":"#fff4e2"}
+          "light": {"aim":[-35,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
         },
         "exhibit spot 5": {
           "label": "Spotlight",
@@ -8834,7 +8834,7 @@
           "at": [-59,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"aim":"down","spread":190},
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190},
           "hidden": true
         }
       },
@@ -9103,7 +9103,7 @@
           "at": [-59,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"aim":"down","spread":190}
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
         },
         "corridor light 2": {
           "label": "Ceiling light",
@@ -9112,7 +9112,7 @@
           "at": [-51,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"aim":"down","spread":190}
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
         },
         "corridor light 3": {
           "label": "Ceiling light",
@@ -9121,7 +9121,7 @@
           "at": [-43.6,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"aim":"down","spread":190}
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
         },
         "hallway vaults": {"label":"Vaulted ceiling","shape":"model","size":[17,3.019,4.533],"at":[-19.5,2.311,5.195],"color":"#c4bfb4","model":"models/hallway-vaults.json"},
         "hallway lantern 1": {
@@ -9131,7 +9131,7 @@
           "at": [-25.875,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway window 1": {
           "label": "Window",
@@ -9150,7 +9150,7 @@
           "at": [-21.625,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 3": {
           "label": "Lantern",
@@ -9159,7 +9159,7 @@
           "at": [-17.375,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 4": {
           "label": "Lantern",
@@ -9168,7 +9168,7 @@
           "at": [-13.125,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway spot 1": {
           "label": "Spotlight",
@@ -9179,7 +9179,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 2": {
           "label": "Spotlight",
@@ -9190,7 +9190,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 3": {
           "label": "Spotlight",
@@ -9201,7 +9201,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway rug": {"label":"Rug","shape":"box","size":[9,0.02,3],"at":[-17.375,5.2],"color":"#7c3f4a","sides":{"top":"art/hallway-rug.png"}},
         "buyer": {
@@ -10683,7 +10683,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 2": {
           "label": "Ceiling light",
@@ -10694,7 +10694,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 3": {
           "label": "Ceiling light",
@@ -10705,7 +10705,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 4": {
           "label": "Ceiling light",
@@ -10716,7 +10716,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby niche light 1": {
           "label": "Light",
