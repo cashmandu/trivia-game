@@ -488,7 +488,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
 
-`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. It is right for a thin `box` of paper as well, which light shines through.
+`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
 
 ### Weight
 
@@ -511,6 +511,8 @@ A length of cloth that comes off a roller is a thing without a model or a pictur
 ```
 
 `{ "move": "bundle", "thing": "roller", "cloth": "canvas" }` winds the person on the feed up in it. Start the roller just out of view, about 1.5 metres away, so that nobody sees where the cloth begins. With two rollers, one on each side, it closes in from both; give both moves `"shows": 0.6` then, so that the layers nobody sees from inside aren't drawn.
+
+`"soft": true` is right for a thin `box` of paper or cloth as well, which light shines through.
 
 ### Walls and streets of stone
 
