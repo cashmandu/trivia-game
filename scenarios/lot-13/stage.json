@@ -2162,7 +2162,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
+          "light": {"aim":[-30.200000000000003,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 2": {
           "label": "Spotlight",
@@ -2173,7 +2173,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
+          "light": {"aim":[-30.200000000000003,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 3": {
           "label": "Spotlight",
@@ -2184,7 +2184,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-35,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
+          "light": {"aim":[-35,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 4": {
           "label": "Spotlight",
@@ -2195,7 +2195,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-35,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.7,"color":"#fff4e2"}
+          "light": {"aim":[-35,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 5": {
           "label": "Spotlight",
@@ -6308,7 +6308,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-58.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-58.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north picture spot 2": {
           "label": "Spot",
@@ -6319,7 +6319,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-55.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-55.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north picture spot 3": {
           "label": "Spot",
@@ -6330,7 +6330,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-51.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-51.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north picture spot 4": {
           "label": "Spot",
@@ -6341,7 +6341,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-48.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-48.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north wall light 1": {
           "label": "Wall light",
@@ -6397,7 +6397,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-58.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-58.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south picture spot 2": {
           "label": "Spot",
@@ -6408,7 +6408,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-55.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-55.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south picture spot 3": {
           "label": "Spot",
@@ -6419,7 +6419,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-51.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-51.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south picture spot 4": {
           "label": "Spot",
@@ -6430,7 +6430,7 @@
           "tip": 163,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-48.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0"}
+          "light": {"aim":[-48.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south wall light 1": {
           "label": "Wall light",
@@ -10683,7 +10683,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 2": {
           "label": "Ceiling light",
@@ -10694,7 +10694,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 3": {
           "label": "Ceiling light",
@@ -10705,7 +10705,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 4": {
           "label": "Ceiling light",
@@ -10716,7 +10716,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.42,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby niche light 1": {
           "label": "Light",

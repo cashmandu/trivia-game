@@ -151,31 +151,80 @@ function glowingPart(solid, whole) {
 export const [START, END, BOTTOM, TOP] = [1, 2, 4, 8];
 const LOW = 2.6; // metres; a wall that stops below this stops short of the ceiling
 const TOUCHING = 0.45; // metres; walls nearer than this meet
+const SEAM = 0.02; // metres; parts of one wall this near each other have no gap between them
+const SLIGHT = 0.25; // metres; a beam or a shelf smaller than this blocks no light
 
-/** The solid parts of all walls of a room, each with its open edges: not those that run on into a floor, a ceiling or another wall. */
+/**
+ * What the walls of a room keep light from, in as few parts as it takes: walls
+ * in one line, such as a skirting with a wall on it, count as one. Each part
+ * has its open edges: not those that run on into a floor, a ceiling or another
+ * wall. Two parts that meet beside a doorway are both open there, and the one
+ * gets softer just as the other gets harder.
+ */
 const taken = new WeakMap();
 export function wallsOf(room, solidParts) {
   if (taken.has(room)) return taken.get(room);
+  const parts = inLines((room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall, 0)));
   const floors = [0, ...(room.floors ?? []).map(({ height = 0 }) => height)];
-  const pieces = (room.walls ?? []).flatMap((wall) => {
-    const own = solidParts(wall);
-    // Beside a doorway and over it, the wall of the one ends at the other.
-    const atDoor = (along) => (wall.doorways ?? []).some((door) => Math.abs(Math.abs(along - door.along) - door.width / 2) < 0.01);
-    return own.map((part) => ({ ...part, paint: wall.color, glow: wall.glow, open: (atDoor(part.start) ? START : 0) | (atDoor(part.end) ? END : 0) }));
-  });
   const closes = (part, along) => {
     const [x, z] = [part.x + part.east * along, part.z + part.north * along];
-    return pieces.some((other) => fromTo(other, x, z) < TOUCHING && [other.start, other.end].some((end) => fromTo(part, other.x + other.east * end, other.z + other.north * end) > TOUCHING));
+    return parts.some((other) => !alongside(part, other) && fromTo(other, x, z) < TOUCHING && [other.start, other.end].some((end) => fromTo(part, other.x + other.east * end, other.z + other.north * end) > TOUCHING));
   };
-  for (const part of pieces) {
+  // A curtain on a wall ends where the wall behind it goes on.
+  const goesOnAbove = (part) => {
+    const middle = (part.start + part.end) / 2;
+    return parts.some((other) => alongside(part, other) && other.top > part.top + 0.1 && fromTo(other, part.x + part.east * middle, part.z + part.north * middle) < TOUCHING);
+  };
+  for (const part of parts) {
+    const overDoor = part.open === (START | END) && part.bottom > 1;
     if (!closes(part, part.start)) part.open |= START;
     if (!closes(part, part.end)) part.open |= END;
-    if (part.top < LOW) part.open |= TOP;
-    const overDoor = part.open & START && part.open & END && part.bottom > 1;
+    if (part.top < LOW || goesOnAbove(part)) part.open |= TOP;
     if (overDoor || (part.bottom < LOW && !floors.some((height) => Math.abs(height - part.bottom) < 0.05))) part.open |= BOTTOM;
   }
-  taken.set(room, pieces);
-  return pieces;
+  taken.set(room, parts);
+  return parts;
+}
+
+/** Do two walls run the same way? */
+const alongside = (one, other) => Math.abs(one.east * other.north - one.north * other.east) < 0.1;
+
+/** The same parts of walls with those in one line put together: side by side, without gaps or overlaps. */
+function inLines(parts) {
+  const lines = new Map();
+  for (const { x, z, east, north, start, end, bottom, top } of parts) {
+    const way = east > 0.001 || (east > -0.001 && north > 0) ? 1 : -1;
+    const [e, n] = [east * way, north * way];
+    const aside = x * n - z * e;
+    const key = [e, n, aside].map((value) => Math.round(value * 100)).join();
+    if (!lines.has(key)) lines.set(key, { x: aside * n, z: -aside * e, east: e, north: n, own: [] });
+    const along = [start, end].map((value) => (x * e + z * n + value * way)).sort((a, b) => a - b);
+    lines.get(key).own.push({ start: along[0], end: along[1], bottom, top });
+  }
+  return [...lines.values()].flatMap(({ own, ...line }) => columns(own).map((part) => ({ ...line, ...part })));
+}
+
+/** Rectangles on one line, cut into columns that each run on as far as they stay the same. */
+function columns(own) {
+  const edges = [...own.flatMap(({ start, end }) => [start, end])].sort((a, b) => a - b).filter((edge, i, all) => i === 0 || edge - all[i - 1] > SEAM);
+  const found = [];
+  for (let i = 0; i + 1 < edges.length; i++) {
+    const [start, end] = [edges[i], edges[i + 1]];
+    const spans = [];
+    for (const { bottom, top } of own.filter((part) => part.start < start + SEAM && part.end > end - SEAM).sort((a, b) => a.bottom - b.bottom)) {
+      const last = spans.at(-1);
+      if (last && bottom <= last.top + SEAM) last.top = Math.max(last.top, top);
+      else spans.push({ bottom, top });
+    }
+    const before = found.at(-1);
+    const same = before?.spans.length === spans.length && spans.every(({ bottom, top }, k) => Math.abs(bottom - before.spans[k].bottom) < SEAM && Math.abs(top - before.spans[k].top) < SEAM);
+    if (same) before.end = end;
+    else found.push({ start, end, spans });
+  }
+  return found.flatMap(({ start, end, spans }, i) => {
+    const open = (found[i - 1]?.spans.length ? START : 0) | (found[i + 1]?.spans.length ? END : 0);
+    return spans.filter(({ bottom, top }) => end - start > SLIGHT && top - bottom > SLIGHT).map((span) => ({ start, end, ...span, open }));
+  });
 }
 
 /** How far a point is from a part of a wall, seen from above. */
@@ -191,7 +240,7 @@ function surfacesOf(room, solidParts) {
     const level = ({ area, height = 0, color: paint }) => ({ area, height, paint });
     laidOut.set(room, {
       levels: [...(room.floors ?? []), ...(room.ceilings ?? [])].map(level),
-      walls: wallsOf(room, solidParts),
+      walls: (room.walls ?? []).flatMap((wall) => solidParts(wall).map((part) => ({ ...part, paint: wall.color }))),
     });
   }
   return laidOut.get(room);
