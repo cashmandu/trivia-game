@@ -56,4 +56,4 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
 - **People** turn through their side views, run, and look back over a shoulder.
 - **Seated guests** in real chairs, seen from any side.
-- **Phrases picked at random**, as at the museum door.
+- **Phrases picked at random**, as at the museum door, and questions whose city and answers change with them.
