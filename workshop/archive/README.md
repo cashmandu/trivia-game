@@ -32,6 +32,7 @@ In the order they were made, so later is better.
 | `batch-5/` | The repair. `lock.py` and `calmtalk.py`: only what acts may move. `peoplefix.py`: one person, one set of clothes |
 | `batch-6/`, `batch-7/` | Carter's sleeves, and hands that close |
 | `batch-8/` | `walk6.py`, `runs6.py`: walks and runs from sheets, also when both steps show the same leg. `onearm.py`, `raised_arm.py`: the bidders' arms |
+| `pushing.py` | The buyer pushing the bed: a body from one sheet, and legs that bend at hip, knee and ankle so that no foot slides. It runs as it is: cut out and split sheets 05, C22 and C23 first |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { artFor } from '../engine/looks.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
 
@@ -78,4 +79,24 @@ test('the person on the feed gets behind it and goes along', () => {
   const { at, yaw } = run.at(-1).view;
   near([at[0], at[2], yaw], [9 - 2 - 0.72, 0, 90], 0.05);
   for (let i = 1; i < run.length; i++) assert.ok(Math.abs(run[i].view.yaw - run[i - 1].view.yaw) * 60 < 330);
+});
+
+test('whoever has pictures of it is seen pushing, sideways and from behind, and never in between', () => {
+  const looks = { cross: 'art/cross.png', leave: 'art/leave.png', push: { art: 'art/push.png', left: 'art/push-left.png' }, pushAway: 'art/push-away.png' };
+  const seen = (way) => {
+    const stage = new Stage({ room: { spots: {}, things: { bed: { ...BED, at: [0, 0, 8] }, man: { size: [0.6, 1.8], at: [-1.55 * way, 0, 8], art: 'art/man.png', stride: 0.9, looks } } } });
+    stage.enter('room');
+    const art = new Map(['art/man.png', 'art/cross.png', 'art/leave.png', 'art/push.png', 'art/push-left.png', 'art/push-away.png'].map((path) => [path, path]));
+    const settings = withDefaults(moves.push, { move: 'push', thing: 'bed', by: 'man', via: [[4 * way, 0, 8]], to: [4 * way, 0, 16], rollingOut: true });
+    const seconds = moves.push.pace(stage, settings);
+    const step = moves.push.start(stage, { ...settings, seconds });
+    const pictures = Array.from({ length: Math.floor(seconds * 12) }, (_, i) => {
+      step((i + 1) / (seconds * 12));
+      stage.update(1 / 12);
+      return artFor(stage.thing('man'), art, stage.camera.eye, stage.time).picture;
+    });
+    return pictures.slice(3).filter((picture, i, all) => picture !== all[i - 1]);
+  };
+  assert.deepEqual(seen(1), ['art/push.png', 'art/push-away.png']);
+  assert.deepEqual(seen(-1), ['art/push-left.png', 'art/push-away.png']);
 });

@@ -1104,7 +1104,7 @@
         {"speaker":"carter","line":"Poplar, obviously. And yours is, like, way too close to the lamp."},
         {"move":"pose","thing":"dealer","pose":"stand"},
         {
-          "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43.4,20.8]},{"inOrder":[{"pause":1},{"move":"look","at":"red curtain","seconds":1.5}]}]
+          "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43,20.35]},{"inOrder":[{"pause":1},{"move":"look","at":"red curtain","seconds":1.5}]}]
         },
         {"move":"open","thing":"red curtain"},
         {"speaker":"dealer","line":"You’re hired."},
