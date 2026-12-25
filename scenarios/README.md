@@ -235,7 +235,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `part`, `upright`, `covers` | For things with parts. See the same place |
 | `hinge` | What it turns round on `open`: its `left` edge, like a door, or its `back` edge, like a lid, where `swing` 100 is a little past upright |
 | `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
-| `gathers` | `left` or `right`, for a `panel` with the `model` of a curtain. `open` then draws it to that side, seen from its front, into deeper folds, and its hem swings after it. `shut` draws it back |
+| `gathers` | `left` or `right`, for a `panel` with the `model` of a curtain. `open` then draws it to that side, seen from its front, where its folds go into a few wide pleats, and its hem swings after it. `shut` draws it back |
 | `glow` | Ignores the room's light. For lamps, screens and windows |
 | `light` | Makes it a lamp. See [Light and shadow](#light-and-shadow) |
 

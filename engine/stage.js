@@ -28,6 +28,7 @@ const SPLASHES = 14; // how strong a ring a drop of a metre would send out over 
 const GRIP = 0.7; // how much of its speed along the ground it keeps when it bounces
 const HEAD = 0.4; // metres; no loose piece gets closer to the lens than this
 const KEPT = 0.12; // how much of its speed something keeps when it hits and breaks
+const SINCE = 0.06; // seconds since something burst, in the first picture that shows it
 
 export class Stage {
   /** rooms: the "rooms" part of a scenario's stage.json. */
@@ -143,9 +144,10 @@ export class Stage {
       const seed = this.bits.length + i * 7;
       const angle = scatter(seed, 1) * Math.PI * 2;
       const push = speed * (0.3 + scatter(seed, 2) * 0.7);
+      const velocity = [Math.cos(angle) * push, push * scatter(seed, 3) * 1.4, Math.sin(angle) * push];
       this.bits.push({
-        at: [...at],
-        velocity: [Math.cos(angle) * push, push * scatter(seed, 3) * 1.4, Math.sin(angle) * push],
+        at: at.map((value, k) => value + velocity[k] * SINCE), // or the first picture would show them as one lump
+        velocity,
         color,
         art,
         piece: Math.floor(scatter(seed, 8) * frames),
