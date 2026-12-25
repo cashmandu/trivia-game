@@ -1,0 +1,6 @@
+{
+  "about": "The dark glass of the timer on the explosive. The digits are a sign on it.",
+  "parts": [
+    {"name": "glass", "block": [0.084, 0.0344, 0.002], "at": [0, 0, 0], "color": "#2b0706", "shine": 0.4}
+  ]
+}

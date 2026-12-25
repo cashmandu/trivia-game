@@ -1420,9 +1420,35 @@
             }
           ]
         },
-        {"speaker":"carter","line":"Quick? I can, like, barely think slow."},
-        {"move":"face","face":"worried"},
-        {"speaker":"carter","line":"Oh Fuuuuuuu"},
+        {
+          "together": [
+            {
+              "inOrder": [
+                {"speaker":"carter","line":"Quick? I can, like, barely think slow."},
+                {"move":"face","face":"worried"},
+                {"speaker":"carter","line":"Oh Fuuuuuuu"}
+              ]
+            },
+            {
+              "inOrder": [
+                {"pause":1},
+                {"move":"hide","thing":"timer 4"},
+                {"move":"appear","thing":"timer 3"},
+                {"pause":1},
+                {"move":"hide","thing":"timer 3"},
+                {"move":"appear","thing":"timer 2"},
+                {"pause":1},
+                {"move":"hide","thing":"timer 2"},
+                {"move":"appear","thing":"timer 1"},
+                {"pause":1},
+                {"move":"hide","thing":"timer 1"},
+                {"move":"appear","thing":"timer 0"},
+                {"pause":0.2}
+              ]
+            }
+          ]
+        },
+        {"move":"hide","thing":"timer 0"},
         {"move":"face","face":"shocked"},
         {"move":"hide","thing":"left arm"},
         {"move":"hide","thing":"right arm"},
