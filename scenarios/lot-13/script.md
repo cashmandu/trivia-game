@@ -14,7 +14,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 ## Outside the museum
 
-*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the black SUV at the south curb.*
+*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the long black and tan sedan at the south curb.*
 
 **Carter:** So what am I picking up?
 

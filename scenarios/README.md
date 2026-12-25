@@ -168,7 +168,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
-| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way |
+| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
 | `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
 | `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |
@@ -500,7 +500,7 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 - A lamp can be a part too. Headlights are a lamp `on` the car, with an `aim` at a hidden thing `on` the car in front of it.
 - To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
 
-The gala's black SUV has all of these.
+The gala's black SUV and Lot 13's sedan have all of these.
 
 ### Things that come and go together
 

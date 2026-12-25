@@ -247,10 +247,10 @@ export class Stage {
     if (this.rings.length > MOST_RINGS) this.rings.splice(this.rings.indexOf(this.rings.reduce((a, b) => (b.power < a.power ? b : a))), 1);
   }
 
-  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1. */
-  startle(at, power) {
+  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1, and rocks how much of it a car feels. */
+  startle(at, power, rocks = 1) {
     startle(this, at, power);
-    shake(this, at, power);
+    shake(this, at, power * rocks);
   }
 
   /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */

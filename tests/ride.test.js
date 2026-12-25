@@ -64,6 +64,22 @@ test('a car that something bangs against rocks, and one without springs does not
   assert.equal(stage.thing('old').ride, null);
 });
 
+test('a slammed door rocks its car, and one that is let shut softly barely does', () => {
+  const door = { shape: 'box', size: [1.2, 1.4, 0.05], on: 'car', at: [0.8, 0.3, 0], facing: 90, color: '#808080' };
+  const leans = (beat) => {
+    const stage = stageWith({ car: { ...CAR, springs: true }, door });
+    stage.thing('door').open = 1;
+    let most = 0;
+    play(stage, { move: 'shut', thing: 'door', ...beat }, 24, () => (most = Math.max(most, Math.abs(stage.thing('car').ride.roll))));
+    assert.equal(stage.thing('door').open, 0);
+    return most;
+  };
+  const slammed = leans({});
+  assert.ok(slammed > 0.5, `${slammed} degrees`);
+  assert.ok(leans({ rocks: 0.1 }) < slammed / 5);
+  assert.equal(leans({ rocks: 0 }), 0);
+});
+
 test('what dangles lags behind its hook, swings past and hangs still again', () => {
   const stage = stageWith({ lamp: { shape: 'model', model: 'lamp', size: [0.3, 0.6, 0.3], at: [0, 2, 0], dangles: true } });
   const { ride } = stage.thing('lamp');

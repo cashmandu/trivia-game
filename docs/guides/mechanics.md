@@ -235,7 +235,7 @@ export default {
 - The types a setting can have are in `checkMove` in `tools/check-scenario.js`: `thing`, `number`, `seconds`, `place` and so on.
 - `t` is always shaped by something from `ease.js`. Plain `t` starts and stops with a jerk.
 - A move that people make has a `pace()` instead of default `seconds`, so that everyone moves at one speed.
-- A move that ends in a bang calls `stage.startle(at, power)`, and people near it flinch.
+- A move that ends in a bang calls `stage.startle(at, power)`, and people near it flinch. A car that it hits rocks on its springs. A third number says how much of the bang the car feels, for one that should stay still.
 
 ## Adding something to the engine
 
