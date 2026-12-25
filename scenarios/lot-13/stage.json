@@ -14,7 +14,7 @@
         {"area":[-1.15,-4.4,1.15,0],"height":0.02,"color":"#8a081c"},
         {"area":[-11,0,11,24],"color":"#d0aa7f","art":"art/parquet-pale.png","repeat":[1.92,1.368],"shine":0.5},
         {"area":[-28,3.2,-11,7.2],"color":"#cdcfd2","shine":0.6},
-        {"area":[-27,7.2,-11,32.8],"color":"#7e6d5a","shine":0.25,"art":"art/stone-floor.png","repeat":[4,4],"reflects":0.5},
+        {"area":[-27,7.2,-11,32.8],"color":"#a69077","shine":0.25,"art":"art/stone-floor.png","repeat":[4,4],"reflects":0.5},
         {"area":[-37,7.2,-27,13.6],"color":"#2f2b31"},
         {"area":[-37,13.6,-27,20],"color":"#815f46","art":"art/parquet.png","repeat":[1.92,1.368]},
         {
@@ -43,8 +43,7 @@
         {"area":[-37,20,-27,26.4],"height":6,"color":"#121116"},
         {"area":[-41,26.82,-27.42,36.4],"height":5.6,"color":"#121019"},
         {"area":[-45,19.55,-37,26.7],"height":3.4,"color":"#cbc7bd"},
-        {"area":[-45,18.5,-41,19.55],"height":3.4,"color":"#aa9885","art":"art/plaster.png","repeat":[8,2.8]},
-        {"area":[-27,7.6,-11.4,32.8],"height":5.6,"color":"#5e5347"}
+        {"area":[-45,18.5,-41,19.55],"height":3.4,"color":"#aa9885","art":"art/plaster.png","repeat":[8,2.8]}
       ],
       "walls": [
         {
@@ -235,44 +234,58 @@
           "thick": 0.21,
           "facing": "south"
         },
-        {"from":[-27,7.63],"to":[-11,7.63],"height":0.06,"color":"#4b3f32","doorways":[{"along":5.375,"width":2.8,"height":0.06}]},
+        {"from":[-27,7.6],"to":[-11,7.6],"height":0.3,"color":"#8f7d62","doorways":[{"along":5.375,"width":2.8,"height":0.3}],"thick":0.2,"facing":"north"},
         {
           "from": [-27,7.6],
           "to": [-11,7.6],
-          "height": 5.62,
+          "height": 7.2,
+          "base": 0.3,
           "color": "#cebb9c",
-          "doorways": [{"along":5.375,"width":2.8,"height":3.4}],
+          "doorways": [{"along":5.375,"width":2.8,"height":3.1}],
           "thick": 0.2,
           "facing": "north",
           "art": "art/stone-wall.png",
           "repeat": [4.8,2.4]
         },
-        {"from":[-11.43,7.21],"to":[-11.43,32.8],"height":0.06,"color":"#4b3f32"},
-        {"from":[-11.4,7.21],"to":[-11.4,32.8],"height":5.62,"color":"#cebb9c","thick":0.2,"facing":"west","art":"art/stone-wall.png","repeat":[4.8,2.4]},
-        {"from":[-27,32.77],"to":[-11,32.77],"height":0.06,"color":"#4b3f32"},
-        {"from":[-27,32.8],"to":[-11,32.8],"height":5.62,"color":"#cebb9c","art":"art/stone-wall.png","repeat":[4.8,2.4]},
+        {"from":[-11.4,7.21],"to":[-11.4,32.8],"height":0.3,"color":"#8f7d62","thick":0.2,"facing":"west"},
         {
-          "from": [-26.97,7.2],
-          "to": [-26.97,32.8],
-          "height": 0.06,
-          "color": "#4b3f32",
+          "from": [-11.4,7.21],
+          "to": [-11.4,32.8],
+          "height": 7.2,
+          "base": 0.3,
+          "color": "#cebb9c",
+          "thick": 0.2,
+          "facing": "west",
+          "art": "art/stone-wall.png",
+          "repeat": [4.8,2.4]
+        },
+        {"from":[-27,32.8],"to":[-11,32.8],"height":0.3,"color":"#8f7d62"},
+        {"from":[-27,32.8],"to":[-11,32.8],"height":7.2,"base":0.3,"color":"#cebb9c","art":"art/stone-wall.png","repeat":[4.8,2.4]},
+        {
+          "from": [-27,7.2],
+          "to": [-27,32.8],
+          "height": 0.3,
+          "color": "#8f7d62",
           "doorways": [
-            {"along":3.2,"width":1.34,"height":0.06},
-            {"along":9.6,"width":1.34,"height":0.06},
-            {"along":16,"width":1.34,"height":0.06},
-            {"along":22.4,"width":1.34,"height":0.06}
-          ]
+            {"along":3.2,"width":1.34,"height":0.3},
+            {"along":9.6,"width":1.34,"height":0.3},
+            {"along":16,"width":1.34,"height":0.3},
+            {"along":22.4,"width":1.34,"height":0.3}
+          ],
+          "thick": 0.4,
+          "facing": "east"
         },
         {
           "from": [-27,7.2],
           "to": [-27,32.8],
-          "height": 5.62,
+          "height": 7.2,
+          "base": 0.3,
           "color": "#cebb9c",
           "doorways": [
-            {"along":3.2,"width":1.34,"height":3.2},
-            {"along":9.6,"width":1.34,"height":3.2},
-            {"along":16,"width":1.34,"height":3.2},
-            {"along":22.4,"width":1.34,"height":3.2}
+            {"along":3.2,"width":1.34,"height":2.9},
+            {"along":9.6,"width":1.34,"height":2.9},
+            {"along":16,"width":1.34,"height":2.9},
+            {"along":22.4,"width":1.34,"height":2.9}
           ],
           "thick": 0.4,
           "facing": "east",
@@ -1334,326 +1347,326 @@
           "limb": "shared/art/carter-arm-right.png",
           "strip": {"art":"art/carter-right-banana.png","frames":14,"size":[0.252,0.365],"holds":[-0.013,0.079]}
         },
-        "ceiling tracks": {
-          "label": "Tracks",
-          "shape": "model",
-          "size": [15.6,0.07,25],
-          "at": [-19.2,5.529999999999999,20.2],
-          "color": "#1b1a1b",
-          "model": "models/spot-tracks.json",
-          "covers": false
-        },
+        "gallery vaults": {"label":"Vaulted ceiling","shape":"model","size":[16.4,7.48,26],"at":[-19.2,0,20.2],"color":"#c4bfb4","model":"models/gallery-vaults.json"},
+        "spot tracks": {"label":"Tracks","shape":"model","size":[10.27,0.93,25.1],"at":[-19.2,5.5,20.2],"color":"#1b1a1b","model":"models/spot-tracks.json","covers":false},
         "van gogh spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,16.2],
-          "facing": 106,
-          "tip": 146,
+          "at": [-24.3,5.4,16.2],
+          "facing": 105,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,16.9],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,16.9],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "van gogh spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,16.8],
+          "at": [-24.3,5.4,16.8],
           "facing": 90,
-          "tip": 128,
+          "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.5,16.8],"up":-0.32,"bounce":0,"strength":1.25,"spread":105,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,16.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":101,"shadows":true}
         },
         "van gogh spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,17.4],
-          "facing": 74,
-          "tip": 146,
+          "at": [-24.3,5.4,17.4],
+          "facing": 75,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,16.7],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,16.7],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "dali spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,22.6],
-          "facing": 106,
-          "tip": 146,
+          "at": [-24.3,5.4,22.6],
+          "facing": 105,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,23.3],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,23.3],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "dali spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,23.2],
+          "at": [-24.3,5.4,23.2],
           "facing": 90,
-          "tip": 128,
+          "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.5,23.2],"up":-0.32,"bounce":0,"strength":1.25,"spread":89,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,23.2],"up":-0.32,"bounce":0,"strength":1.1,"spread":85,"shadows":true}
         },
         "dali spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,23.8],
-          "facing": 74,
-          "tip": 146,
+          "at": [-24.3,5.4,23.8],
+          "facing": 75,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,23.1],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,23.1],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "monet spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,29],
-          "facing": 106,
-          "tip": 146,
+          "at": [-24.3,5.4,29],
+          "facing": 105,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,29.7],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,29.7],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "monet spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,29.6],
+          "at": [-24.3,5.4,29.6],
           "facing": 90,
-          "tip": 128,
+          "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.5,29.6],"up":-0.32,"bounce":0,"strength":1.25,"spread":96,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,29.6],"up":-0.32,"bounce":0,"strength":1.1,"spread":92,"shadows":true}
         },
         "monet spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,30.2],
-          "facing": 74,
-          "tip": 146,
+          "at": [-24.3,5.4,30.2],
+          "facing": 75,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,29.5],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,29.5],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "room spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,10.6],
-          "facing": -180,
-          "tip": 180,
+          "at": [-24.3,5.4,13],
+          "facing": -90,
+          "tip": 137,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,10.6],"up":-0.32,"bounce":0.9,"strength":0.58,"spread":104}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,13],"up":-0.32,"bounce":0.9,"strength":0.46,"spread":104}
         },
         "room spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,15.2],
-          "facing": -180,
-          "tip": 180,
+          "at": [-14.1,5.4,11.4],
+          "facing": 90,
+          "tip": 137,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,15.2],"up":-0.32,"bounce":0.9,"strength":0.58,"spread":104}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,11.4],"up":-0.32,"bounce":0.9,"strength":0.46,"spread":104}
         },
         "room spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,19.8],
-          "facing": -180,
-          "tip": 180,
+          "at": [-24.3,5.4,19.4],
+          "facing": -90,
+          "tip": 137,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,19.8],"up":-0.32,"bounce":0.9,"strength":0.58,"spread":104}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,19.4],"up":-0.32,"bounce":0.9,"strength":0.46,"spread":104}
         },
         "room spot 4": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,24.4],
-          "facing": -180,
-          "tip": 180,
+          "at": [-14.1,5.4,18.4],
+          "facing": 90,
+          "tip": 137,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,24.4],"up":-0.32,"bounce":0.9,"strength":0.58,"spread":104}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,18.4],"up":-0.32,"bounce":0.9,"strength":0.46,"spread":104}
         },
         "room spot 5": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,29],
-          "facing": -180,
-          "tip": 180,
+          "at": [-24.3,5.4,25.8],
+          "facing": -90,
+          "tip": 137,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,29],"up":-0.32,"bounce":0.9,"strength":0.58,"spread":104}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,25.8],"up":-0.32,"bounce":0.9,"strength":0.46,"spread":104}
+        },
+        "room spot 6": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.17,0.384,0.17],
+          "at": [-14.1,5.4,24.4],
+          "facing": 90,
+          "tip": 137,
+          "color": "#1b1a1b",
+          "model": "models/black-track-spot.json",
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-19.2,0,24.4],"up":-0.32,"bounce":0.9,"strength":0.46,"spread":104}
         },
         "sculpture spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,14.4],
-          "facing": 124,
-          "tip": 144,
+          "at": [-14.1,5.4,14.6],
+          "facing": 101,
+          "tip": 117,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-21.6,1.5,16],"up":-0.32,"bounce":0,"strength":0.9,"spread":40,"shadows":true}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-21.6,1.5,16],"up":-0.32,"bounce":0,"strength":0.85,"spread":28,"shadows":true}
         },
         "sculpture spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,25.6],
-          "facing": 56,
-          "tip": 144,
+          "at": [-14.1,5.4,25.4],
+          "facing": 79,
+          "tip": 117,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-21.6,1.5,24],"up":-0.32,"bounce":0,"strength":0.9,"spread":40,"shadows":true}
+          "light": {"reach":13,"color":"#ffd7a0","aim":[-21.6,1.5,24],"up":-0.32,"bounce":0,"strength":0.85,"spread":28,"shadows":true}
         },
         "sculpture spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-13.9,5.43,10.4],
-          "facing": -54,
-          "tip": 146,
+          "at": [-14.1,5.4,10.6],
+          "facing": -53,
+          "tip": 143,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-12,1.9,9],"up":-0.32,"bounce":0,"strength":0.9,"spread":54,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-12,1.9,9],"up":-0.32,"bounce":0,"strength":0.85,"spread":54,"shadows":true}
         },
         "sculpture spot 4": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-13.9,5.43,21.6],
-          "facing": -137,
-          "tip": 145,
+          "at": [-14.1,5.4,21.6],
+          "facing": -133,
+          "tip": 143,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-12.2,1.9,23.4],"up":-0.32,"bounce":0,"strength":0.9,"spread":56,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-12.2,1.9,23.4],"up":-0.32,"bounce":0,"strength":0.85,"spread":56,"shadows":true}
         },
         "sculpture spot 5": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-17.4,5.43,26.4],
-          "facing": -141,
-          "tip": 146,
+          "at": [-14.1,5.4,27],
+          "facing": 137,
+          "tip": 152,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-15.6,1.2,28.6],"up":-0.32,"bounce":0,"strength":0.9,"spread":56,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-15.6,1.2,28.6],"up":-0.32,"bounce":0,"strength":0.85,"spread":56,"shadows":true}
         },
         "sculpture spot 6": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-17.4,5.43,20],
-          "facing": 90,
-          "tip": 146,
+          "at": [-14.1,5.4,20.4],
+          "facing": 86,
+          "tip": 123,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-20,1.6,20],"up":-0.32,"bounce":0,"strength":0.9,"spread":40,"shadows":true}
+          "light": {"reach":11,"color":"#ffd7a0","aim":[-20,1.6,20],"up":-0.32,"bounce":0,"strength":0.85,"spread":34,"shadows":true}
         },
         "east wall spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-13.9,5.43,13.4],
+          "at": [-14.1,5.4,16.8],
           "facing": -90,
-          "tip": 137,
+          "tip": 134,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-11.5,2.9,13.4],"up":-0.32,"bounce":0,"strength":1,"spread":84}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-11.5,2.9,16.8],"up":-0.32,"bounce":0,"strength":0.8,"spread":84}
         },
         "east wall spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-13.9,5.43,19.8],
+          "at": [-14.1,5.4,23.2],
           "facing": -90,
-          "tip": 137,
+          "tip": 134,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-11.5,2.9,19.8],"up":-0.32,"bounce":0,"strength":1,"spread":84}
-        },
-        "east wall spot 3": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-13.9,5.43,27.4],
-          "facing": -90,
-          "tip": 137,
-          "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-11.5,2.9,27.4],"up":-0.32,"bounce":0,"strength":1,"spread":84}
-        },
-        "north wall spot 1": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-24.2,5.43,30.2],
-          "facing": -180,
-          "tip": 136,
-          "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-24.2,2.7,32.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":86}
-        },
-        "north wall spot 2": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-19.2,5.43,30.2],
-          "facing": -180,
-          "tip": 136,
-          "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-19.2,2.7,32.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":86}
-        },
-        "north wall spot 3": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-14.2,5.43,30.2],
-          "facing": -180,
-          "tip": 136,
-          "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-14.2,2.7,32.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":86}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-11.5,2.9,23.2],"up":-0.32,"bounce":0,"strength":0.8,"spread":84}
         },
         "talk spot": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-17,5.43,13.6],
-          "facing": -137,
-          "tip": 130,
+          "at": [-14.1,5.4,12.6],
+          "facing": -179,
+          "tip": 132,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":11,"color":"#ffd7a0","aim":[-13.8,1.5,17],"up":-0.32,"bounce":0,"strength":0.6,"spread":34}
+          "light": {"reach":11,"color":"#ffd7a0","aim":[-14,1.5,17],"up":-0.32,"bounce":0,"strength":0.8,"spread":34}
         },
-        "bench 1": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.45,13.6],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "bench 2": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.45,20],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "bench 3": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.45,26.4],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "bench 1": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,13.6],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "bench 2": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,20],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "bench 3": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,26.4],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
         "glass case": {"label":"Glass case","shape":"model","size":[2.2,1.08,0.8],"at":[-24.3,25.8],"facing":"east","color":"#b5a383","model":"models/long-glass-case.json"},
         "case spot": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,26.4],
-          "facing": -16,
-          "tip": 171,
+          "at": [-24.3,5.4,26.8],
+          "facing": 0,
+          "tip": 167,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-24.3,0.8,25.7],"up":-0.32,"bounce":0,"strength":0.81,"spread":44,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-24.3,0.8,25.7],"up":-0.32,"bounce":0,"strength":0.765,"spread":44,"shadows":true}
+        },
+        "north window 1": {
+          "label": "Window",
+          "shape": "model",
+          "size": [3.4,4.79,0.4],
+          "at": [-24,0.13,32.739999999999995],
+          "facing": "south",
+          "color": "#263564",
+          "model": "models/arched-window.json",
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-23,0,26.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+        },
+        "north window 2": {
+          "label": "Window",
+          "shape": "model",
+          "size": [4.4,5.79,0.4],
+          "at": [-19.2,0.13,32.739999999999995],
+          "facing": "south",
+          "color": "#263564",
+          "model": "models/great-window.json",
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-19.2,0,25.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+        },
+        "north window 3": {
+          "label": "Window",
+          "shape": "model",
+          "size": [3.4,4.79,0.4],
+          "at": [-14.4,0.13,32.739999999999995],
+          "facing": "south",
+          "color": "#263564",
+          "model": "models/arched-window.json",
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-14.8,0,26.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+        },
+        "east window": {
+          "label": "Window",
+          "shape": "model",
+          "size": [3.4,4.79,0.4],
+          "at": [-11.46,0.13,29.6],
+          "facing": "west",
+          "color": "#263564",
+          "model": "models/arched-window.json",
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-17.5,0,29.2],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
         },
         "west entrance lamp": {
           "label": "Entrance lamp",
@@ -1793,34 +1806,34 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,9.8],
-          "facing": 106,
-          "tip": 146,
+          "at": [-24.3,5.4,9.8],
+          "facing": 105,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.5],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.5],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "picasso spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,10.4],
+          "at": [-24.3,5.4,10.4],
           "facing": 90,
-          "tip": 128,
+          "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.5,10.4],"up":-0.32,"bounce":0,"strength":1.25,"spread":99,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,10.4],"up":-0.32,"bounce":0,"strength":1.1,"spread":95,"shadows":true}
         },
         "picasso spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.5,5.43,11],
-          "facing": 74,
-          "tip": 146,
+          "at": [-24.3,5.4,11],
+          "facing": 75,
+          "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.3],"up":-0.32,"bounce":0,"strength":0.5,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.3],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
         "picasso spot 4": {
           "label": "Spotlight",
