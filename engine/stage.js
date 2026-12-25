@@ -18,6 +18,7 @@ import { surfaceOver } from './water.js';
 import { isOver, newRing, puddleAt } from './puddles.js';
 import { dragged, newRide, rideOn, shake } from './ride.js';
 import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
+import { flutter } from './paper.js';
 
 const GRAVITY = 9.8;
 const FASTEST = 5; // metres a second anyone runs; more than this is being put somewhere
@@ -139,7 +140,7 @@ export class Stage {
   }
 
   /** Throw loose pieces out from a point: rubble, splinters, gore. */
-  burst({ at, count, color, speed, size, art, frames = 1, lasts, wet, bounces, streaks, form }) {
+  burst({ at, count, color, speed, size, art, frames = 1, lasts, wet, bounces, streaks, form, flutters }) {
     for (let i = 0; i < count; i++) {
       const seed = this.bits.length + i * 7;
       const angle = scatter(seed, 1) * Math.PI * 2;
@@ -156,7 +157,7 @@ export class Stage {
         ...(wet && { wet }),
         ...(bounces && { bounces }),
         ...(streaks && { streaks }),
-        ...(form && form !== 'chip' && { form, seed }),
+        ...light(seed, form, flutters),
       });
     }
   }
@@ -178,7 +179,7 @@ export class Stage {
   }
 
   /** Rain pieces down at a steady pace from around a point. */
-  shower({ at: [x, y, z], radius, count, color, speed, size, art, frames = 1 }) {
+  shower({ at: [x, y, z], radius, count, color, speed, size, art, frames = 1, form, flutters }) {
     for (let i = 0; i < count; i++) {
       const seed = this.bits.length;
       const angle = scatter(seed, 1) * Math.PI * 2;
@@ -191,6 +192,7 @@ export class Stage {
         art,
         piece: Math.floor(scatter(seed, 8) * frames),
         size: size * (0.5 + scatter(seed, 7)),
+        ...light(seed, form, flutters),
       });
     }
   }
@@ -300,6 +302,15 @@ export class Stage {
     return highest ?? 0;
   }
 
+  /** How high the ground is that a loose bit comes down on, which has just been `from` so high: the floor, or the top of what catches them. */
+  landingUnder([x, y, z], from, tops) {
+    let highest = this.groundUnder([x, y, z]);
+    for (const { low, high } of tops) {
+      if (high[1] > highest && high[1] <= from && x > low[0] && x < high[0] && z > low[2] && z < high[2]) highest = high[1];
+    }
+    return highest;
+  }
+
   /** How high the ceiling is over a point, or null under the open sky. */
   roofOver([x, y, z]) {
     const over = (this.room.ceilings ?? []).filter(({ area: [x1, z1, x2, z2], height }) => x >= x1 && x <= x2 && z >= z1 && z <= z2 && height > y - 0.05);
@@ -334,12 +345,15 @@ export class Stage {
     swimOn(this, seconds);
     liven(this, seconds);
     this.puffs = driftOn(this.puffs, seconds, { ground: (at) => this.groundUnder(at), roof: (at) => this.roofOver(at) });
+    const tops = this.bits.some(({ landed }) => !landed) ? [...this.things.values()].filter(({ catches, visible }) => catches && visible).map(catching) : [];
     for (const bit of this.bits) {
       if (this.pull) dragged(bit, this.pull, seconds);
       if (bit.landed) continue;
-      if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
+      if (bit.flutters && !bit.steady) flutter(bit, seconds);
+      else if (!bit.steady) bit.velocity[1] -= GRAVITY * seconds;
+      const from = bit.at[1];
       bit.at = bit.at.map((value, i) => value + bit.velocity[i] * seconds);
-      const lowest = this.groundUnder(bit.at) + 0.02;
+      const lowest = this.landingUnder(bit.at, from, tops) + 0.02;
       if (bit.at[1] > lowest || bit.velocity[1] > 0) continue;
       bit.at[1] = lowest;
       if (bit.bounces && bit.velocity[1] < -BOUNCES) bit.velocity = [bit.velocity[0] * GRIP, -bit.velocity[1] * bit.bounces, bit.velocity[2] * GRIP];
@@ -351,6 +365,15 @@ export class Stage {
     if (this.room.water) this.bits = this.bits.filter(({ at, velocity }) => velocity[1] > 0 || !(at[1] < (surfaceOver(this.room, at[0], at[2]) ?? -Infinity)));
   }
 }
+
+/** The space under the top of something that catches loose bits. */
+const catching = (thing) => spaceOf(thing.catches === true ? thing : { ...thing, size: [thing.size[0], thing.catches, thing.size[2]] });
+
+/** What a loose bit needs that has a form of its own, or is light enough to sink instead of fall. */
+const light = (seed, form, flutters) => ({
+  ...(flutters && { flutters: flutters * (0.8 + scatter(seed, 10) * 0.4) }),
+  ...((flutters || (form && form !== 'chip')) && { form, seed }),
+});
 
 /** What hangs on a wire is never quite still: it turns a little this way and that, and never the same twice. */
 function drift(thing, time) {
@@ -425,6 +448,7 @@ function makeThing(name, def) {
     carried: null, // what it goes along with
     velocity: null, // metres a second, once it has been launched
     shard: null, // which piece of something broken it is, and how that flies
+    catches: def.catches ?? false, // whether loose bits stay on top of it, or how high up they do, in metres
     floats: def.floats ?? false, // for pieces of it that end up in water
     swims: def.swims ? { ...def.swims } : null, // for a fish, what it is up to
     held: null, // 0 to 1 once held up to the lens, how far up it is
@@ -449,6 +473,8 @@ function makeThing(name, def) {
     shapes: def.shapes ?? null, // other forms of its model, with the same parts
     shaped: null, // how much of each there is in it, 0 to 1
     line: null, // for a rope, the points it runs through, from its "at"
+    cloth: def.cloth ?? null, // for cloth that hangs along its line, how deep its folds are, and its speckle and grain
+    drawn: null, // for such cloth, how many points of its line are drawn, from the loose end; null for all
     rope: def.rope ?? null, // for a rope, how thick it is, in metres
     rim: def.rim ?? false, // for a solid thing that catches light on its edges, as people do
     shown: null, // for people with views, the side of them that shows

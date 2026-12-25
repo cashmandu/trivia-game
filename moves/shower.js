@@ -11,6 +11,8 @@ export default {
     height: { type: 'number', default: 1.5, about: 'metres above the place that pieces start' },
     speed: { type: 'number', default: 1.5, about: 'metres per second: 1 flutters like paper, 6 drops like keys' },
     size: { type: 'number', default: 0.06, about: 'size of a typical piece, in metres' },
+    form: { type: 'choice', choices: ['chip', 'leaf', 'ball', 'strip'], about: 'what each piece looks like without art, as for burst' },
+    flutters: { type: 'number', about: 'for paper, leaves and feathers: how fast they sink, in metres a second, such as 1, swinging from side to side. Leave out for what comes straight down at its speed' },
     seconds: { type: 'seconds', default: 2, about: 'how long pieces keep coming' },
   },
   start(stage, { over, count, radius, height, ...piece }) {
