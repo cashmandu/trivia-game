@@ -86,6 +86,9 @@ test('spots that land beside each other share the light that comes back', () => 
   assert.deepEqual([one.length, both.length], [1, 1]);
   assert.ok(Math.abs(both[0].x) < 0.01 && Math.abs(both[0].tint[0] - one[0].tint[0] * 2) < 0.01);
   assert.equal(soft({ a: spot(-4, -4), b: spot(4, 4) }).length, 2);
+  // Not that of a lamp on something that moves: the light would jump on the way past.
+  const cart = { shape: 'box', size: [1, 0.5, 1], at: [0.5, 3, 0], color: '#808080' };
+  assert.equal(soft({ cart, a: spot(-0.5, 0), b: { ...spot(0, 0), at: [0, 0.6, 0], on: 'cart' } }).length, 2);
 });
 
 test('the numbers laid out for speed give the same light', () => {

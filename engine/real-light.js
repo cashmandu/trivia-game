@@ -31,7 +31,7 @@ export function realLamps(lamps, stage, art, solidParts) {
     const { at, strip, wide } = bulbOf(lamp, art, stage.camera);
     const { toward, far } = towardOf(lamp.aim, at, lamp.on, stage);
     const landed = landing(at, toward, lamp.reach, far, surfaces);
-    if (lamp.bounce !== 0) back.push(comingBack(lamp, landed));
+    if (lamp.bounce !== 0) back.push({ ...comingBack(lamp, landed), rides: Boolean(lamp.on?.mount) });
     const evenly = far === null ? EVENLY.atRoom : EVENLY.atThing;
     return { ...lamp, at, strip, wide, evenly, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
   });
@@ -51,13 +51,17 @@ function comingBack({ reach, color: paint, strength = 1, spread = 60, bounce = B
   };
 }
 
-/** Beams that land beside each other light one patch. That is half as many lamps to ask, and looks the same. */
+/**
+ * Beams that land beside each other light one patch. That is half as many lamps
+ * to ask, and looks the same. Those of lamps that ride on something stay apart,
+ * or the light would jump when they pass another.
+ */
 function together(patches) {
   const found = [];
   for (const patch of patches) {
     const weight = Math.max(...patch.tint);
     if (weight < TOO_WEAK) continue;
-    const near = found.find((other) => isBeside(other, patch));
+    const near = patch.rides ? null : found.find((other) => !other.rides && isBeside(other, patch));
     if (!near) {
       found.push({ ...patch, weight, apart: 0 });
       continue;
