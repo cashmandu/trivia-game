@@ -1,16 +1,16 @@
-// What the three versions of the street across from the elevator share: a whole house from a short description, shops, washing lines.
-import { Front, GLASS, IRON, Model, PALE, SHADE, WOOD, dim, mix } from './kit.mjs';
+// What the street across from the elevator is made of: a whole house from a short description, shops, doors, washing lines, lamps.
+import { Front, IRON, Model, PALE, SHADE, WOOD, dim, mix } from './kit.mjs';
 export const plaster = (color, spots = 0.05) => ({ color, speckle: [color, mix(color, '#ffffff', spots), dim(color, 1 - spots), color], grain: [0.5, 0.35, 0.5] });
-export function makers({ STREET, F, y, r, lamp, front, lantern, tiles, chimney, furnished, WARM, night }) {
+export function makers({ STREET, F, r, lamp, front, tiles, furnished, WARM, night }) {
   const warm = () => WARM[Math.floor(r() * WARM.length)];
   /** A shop: a wide window full of light under a sign and an awning. */
-  function shop(f, s, w, { color = '#2f4a3f', awning = null, wares = ['#c8553d', '#e0b050', '#4f7f7a', '#efe0bb', '#8a4a2c'], high = 3.1, door = 1 } = {}) {
+  function shop(f, s, w, { color = '#2f4a3f', awning = null, wares = ['#c8553d', '#e0b050', '#4f7f7a', '#efe0bb', '#8a4a2c'], high = 3.1 } = {}) {
     const paint = { color, shine: 0.2 }; const hole = { s, w, y: 0.45, h: high - 0.45 }; f.cut(hole, 0.3, paint); f.box(s - w / 2 - 0.14, s + w / 2 + 0.14, 0, 0.45, 0, 0.08, paint); f.box(s - w / 2 - 0.2, s + w / 2 + 0.2, high, high + 0.55, 0, 0.16, paint, { under: SHADE });
     f.plate(s - w * 0.3, s + w * 0.3, high + 0.17, high + 0.39, 0.17, { color: '#e8c070', speckle: ['#e8c070', color, '#e8c070'], grain: [0.12, 0.3, 1], glow: true });
     f.room(hole, 0.3, '#ffc063', { depth: 2.4, wide: 0.05, floor: 0.4, tall: high, dark: 0.8, lamp: [0, 0.85], back: ({ a, b, floor, far, near }) => { const g = (c) => ({ color: c, glow: true }); for (let k = 0; k < 4; k++) { f.plate(a + 0.1, b - 0.1, floor + 0.3 + k * 0.6, floor + 0.7 + k * 0.6, far + 0.05, { ...g(wares[0]), speckle: wares, grain: [0.16, 0.42, 1] }); f.plate(a + 0.1, b - 0.1, floor + 0.24 + k * 0.6, floor + 0.3 + k * 0.6, far + 0.06, g('#6b4326')); } f.box(a + 0.15, b - 0.15, floor, floor + 0.55, near - 0.7, near - 0.15, g('#8a5a34'), { top: { ...g(wares[1]), speckle: wares, grain: 0.14 }, under: null }); } });
     for (let k = 0; k <= Math.round(w / 1.1); k++) { const q = s - w / 2 + (w * k) / Math.round(w / 1.1); f.box(q - 0.045, q + 0.045, 0.45, high, -0.2, -0.1, paint, { top: null, under: null }); } f.box(s - w / 2, s + w / 2, high - 0.65, high - 0.57, -0.2, -0.1, paint);
     if (awning) { const n = Math.round(w / 0.34); for (let i = 0; i < n; i++) { const [a, b] = [s - w / 2 - 0.1 + ((w + 0.2) * i) / n, s - w / 2 - 0.1 + ((w + 0.2) * (i + 1)) / n]; const c = { color: i % 2 ? '#efe2c4' : awning }; f.m.quad(f.p(a, high - 0.25, 1.25), f.p(b, high - 0.25, 1.25), f.p(b, high + 0.5, 0.17), f.p(a, high + 0.5, 0.17), c); f.m.quad(f.p(a, high - 0.5, 1.25), f.p(b, high - 0.5, 1.25), f.p(b, high - 0.25, 1.25), f.p(a, high - 0.25, 1.25), c); f.m.quad(f.p(a, high + 0.5, 0.17), f.p(b, high + 0.5, 0.17), f.p(b, high - 0.25, 1.25), f.p(a, high - 0.25, 1.25), { color: dim(c.color, 0.7) }); } }
-    lamp(f.p(s, high - 0.75, 0.55), { reach: 7, strength: 0.75, bounce: 0.35 }, [0.2, 0.24, 0.2]); void door;
+    lamp(f.p(s, high - 0.75, 0.55), { reach: 7, strength: 0.75, bounce: 0.35 }, [0.2, 0.24, 0.2]);
   }
   /** A street door under an arch, with a light over it. */
   function door(f, s, { w = 1.7, h = 3.4, arch = 'round', color = '#5b3a22', trim = PALE } = {}) { const hole = { s, w, y: 0, h, arch }; const line = f.cut(hole, 0.4); f.surround(hole, 0.28, 0.14, trim, { sill: false }); f.m.skin([line.map(([q]) => f.p(q, 0, -0.38)), line.map(([q, up]) => f.p(q, Math.min(up, h - w * 0.42), -0.38))], { color, stones: { size: [0.42, 0.8], joint: 0.05, rough: 0.1, uneven: 0, even: true, colors: [color, dim(color, 0.88)], gap: dim(color, 0.5) } }); f.m.skin([line.map(([q, up]) => f.p(q, Math.min(up, h - w * 0.42), -0.38)), line.map(([q, up]) => f.p(q, up, -0.38))], { color: '#ffc566', glow: true }); }
@@ -19,7 +19,7 @@ export function makers({ STREET, F, y, r, lamp, front, lantern, tiles, chimney, 
    * { w, h, arch, bars, balcony, shutters, plants, lit, sill }. eave and ridge: metres above the street.
    */
   function house(name, { x: [x0, x1], wall, trim = PALE, bays, floors, eave, ridge = eave + 1.5, ground, band = trim, frame = WOOD, roof, side = null, wave = null, cornice = 'brackets', quoins = null, depth = 8, bloom = ['#c8443a', '#e07a9a', '#e8b04a'] }) {
-    const low = new Model(`across-${name}-low`), high = new Model(`across-${name}-high`); const fl = front(low, { wave }), fh = front(high, { wave }); ground?.(fl, low);
+    const low = new Model(`elevator-street-${name}-low`), high = new Model(`elevator-street-${name}-high`); const fl = front(low, { wave }), fh = front(high, { wave }); ground?.(fl, low);
     floors.forEach((spec, i) => {
       const f = i < 2 ? fl : fh; const base = F[i + 1];
       for (const [k, s] of (spec.bays ?? bays).entries()) {
@@ -43,5 +43,5 @@ export function makers({ STREET, F, y, r, lamp, front, lantern, tiles, chimney, 
   const bulbs = (m, f, a, b, sag = 0.5, n = 9) => { const pts = Array.from({ length: n }, (_, i) => { const t = i / (n - 1); const at = a.map((v, k) => v + (b[k] - v) * t); at[1] -= sag * 4 * t * (1 - t); return f.p(...at); }); m.rod(pts, 0.02, { color: '#2a2622' }); for (const p of pts.slice(1, -1)) m.ball([p[0], p[1] - 0.07, p[2]], [0.15, 0.18, 0.15], { color: '#ffe2a0', glow: true, round: 6, steps: 3 }); };
   /** A small lamp on the wall beside a window. */
   const sconce = (f, s, up, light = {}) => { f.m.rod([f.p(s, up + 0.1, 0), f.p(s, up + 0.1, 0.28)], 0.04, IRON); lamp(f.p(s, up, 0.32), { reach: 6.6, strength: 1.05, ...light }, [0.24, 0.32, 0.24]); };
-  return { shop, door, house, washing, bulbs, sconce, lantern, chimney, GLASS };
+  return { shop, door, house, washing, bulbs, sconce };
 }

@@ -566,7 +566,7 @@
                 {"pause":1},
                 {
                   "together": [
-                    {"move":"slide","thing":"city","to":[0,-12.25,321],"seconds":44.2},
+                    {"move":"slide","thing":"city","to":[0,-26.25,321],"seconds":44.2},
                     {
                       "inOrder": [
                         {"pause":4.7},

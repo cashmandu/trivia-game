@@ -1,8 +1,8 @@
-// Version A of the street across: the old town. Four different houses of stone and coloured plaster, shops, balconies, washing.
-import { Front, Model, PALE, SHADE, masonry } from './kit.mjs';
-import { makers, plaster } from './across-parts.mjs';
+// The houses of the old town across from the elevator, from left to right as Carter sees them: stone and coloured plaster, shops, balconies, washing.
+import { Front, Model, PALE, masonry } from './kit.mjs';
+import { plaster } from './parts.mjs';
 export default function (kit) {
-  const { add, F, STREET, y } = kit; const { shop, door, house, washing, bulbs, sconce, lantern, chimney } = makers(kit);
+  const { add, F, STREET, shop, door, house, washing, bulbs, sconce, lantern, chimney } = kit;
   const GOLD = masonry(['#bd9d68', '#ab8d5a', '#cdb07a', '#b69662'], '#5c4a2e', [0.72, 0.36], { rough: 0.3, uneven: 0.4 }); const CREAM = { color: '#d9c49a' };
   // Far west: ochre plaster, green shutters, iron balconies.
   const w1 = house('west-far', { x: [-15, -6.4], wall: plaster('#c58a4c'), trim: CREAM, quoins: CREAM, bays: [-13.2, -10.7, -8.2], eave: 21.6, floors: [{ h: 2.7, balcony: 0.75, wide: 0.45, shutters: '#3d5c49', plants: 0.7 }, { h: 2.6, balcony: 0.6, wide: 0.45, shutters: '#3d5c49', plants: 0.6 }, { h: 2.2, shutters: '#3d5c49', plants: 0.8 }, { h: 1.6, w: 1, bars: [2, 2], shutters: '#3d5c49', plants: 0.6 }],
@@ -19,8 +19,9 @@ export default function (kit) {
   // Far east: pale stone with a glazed bay.
   const e2 = house('east-far', { x: [10.4, 18], wall: masonry(['#cbb78e', '#bfa97f', '#d6c49d'], '#75643f', [0.9, 0.45]), bays: [11.8, 14.2, 16.6], eave: 23.4, cornice: 'stone', floors: [{ h: 2.75, w: 1.3, arch: 'flat', lit: 0.8 }, { h: 2.6, balcony: 0.6 }, { h: 2.5, balcony: 0.6, plants: 0.5 }, { h: 2.4 }, { h: 1.9, arch: 'round', lit: 0.8 }], ground: (f) => { shop(f, 12.6, 3.2, { color: '#3a3f5c', awning: '#3f4f8a' }); door(f, 15.6); } }); lantern(e2.low, e2.fl, 14.6, 3.7, 1);
   // The lane: lamps on strings, washing high up, a lantern further in.
-  const lane = new Model('across-lane'); const f = new Front(lane, { origin: [0, STREET, 9] }); bulbs(lane, f, [1.2, 5.2, -0.6], [4, 5.4, -0.6], 0.35, 6); bulbs(lane, f, [1.2, 6.1, -3], [4, 5.8, -3], 0.35, 6); washing(lane, f, [1.2, 13.4, -1.6], [4, 13.6, -1.6], ['#efe6d0', '#c8553d', '#7fa3b0']); washing(lane, f, [1.2, 17, -2.6], [4, 16.8, -2.6], ['#e8c070', '#efe6d0', '#6f8f6a']);
-  const west = new Front(lane, { origin: [1.2, STREET, 9], along: [0, 1] }); west.wall(0, 8, 0, 23.3, GOLD); lantern(lane, new Front(lane, { origin: [1.2, STREET, 9], along: [0, 1] }), 5, 4, 0.9, { reach: 9 }); const rose = e1.side; for (const up of [9.6, 15.8, 21]) sconce(rose, 3.7, up, { reach: 6.5 }); void SHADE; void y;
+  const lane = new Model('elevator-street-lane'); const f = new Front(lane, { origin: [0, STREET, 9] }); bulbs(lane, f, [1.2, 5.2, -0.6], [4, 5.4, -0.6], 0.35, 6); bulbs(lane, f, [1.2, 6.1, -3], [4, 5.8, -3], 0.35, 6); washing(lane, f, [1.2, 13.4, -1.6], [4, 13.6, -1.6], ['#efe6d0', '#c8553d', '#7fa3b0']); washing(lane, f, [1.2, 17, -2.6], [4, 16.8, -2.6], ['#e8c070', '#efe6d0', '#6f8f6a']);
+  const west = new Front(lane, { origin: [1.2, STREET, 9], along: [0, 1] }); west.wall(0, 8, 0, 23.3, GOLD); lantern(lane, west, 5, 4, 0.9, { reach: 9 }); west.wall(8, 17, 0, 9, GOLD); lantern(lane, west, 14, 4, 0.9, { reach: 11, strength: 0.8 }); for (const up of [9.6, 15.8, 21]) sconce(e1.side, 3.7, up, { reach: 6.5 });
   sconce(w2.fl, -3.7, 10.7); sconce(w2.fl, -1.5, 10.7); sconce(w2.fh, -3.7, 14.6); sconce(w2.fh, -1.5, 18.2); sconce(w2.fh, -5.9, 18.2); sconce(w1.fl, -9.45, 7.2); sconce(w1.fh, -11.95, 14.2); sconce(w1.fh, -9.45, 17.6); sconce(e1.fl, 6.28, 10.8); sconce(e1.fl, 8.12, 7.4); sconce(e1.fh, 6.28, 14.6); sconce(e1.fh, 8.12, 18.3); sconce(e2.fl, 13, 10.8); sconce(e2.fh, 13, 17.5); sconce(w2.fh, -2.1, 22.2, { reach: 4.5 }); sconce(e1.fh, 9.9, 21.4, { reach: 5 }); sconce(w1.fh, -7.1, 20.6, { reach: 5 });
-  for (const h of [w1, w2, e1, e2]) { add(h.low); add(h.high); } add(lane);
+  for (const [h, what] of [[w1, 'a house of ochre plaster with green shutters'], [w2, 'a Gothic palace of golden stone'], [e1, 'a house of rose plaster with a café'], [e2, 'a house of pale stone']]) { add(h.low, `Outside the elevator: ${what}, up to the second floor.`); add(h.high, `Outside the elevator: ${what}, from the third floor to the roof.`); }
+  add(lane, 'Outside the elevator: the lane between the houses, with lamps and washing on lines.');
 }
