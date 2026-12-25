@@ -1,0 +1,23 @@
+{
+  "about": "A long glass case on a stone base, with a bowl and open books in it.",
+  "parts": [
+    {"name": "base", "block": [2.2, 0.74, 0.8], "color": "#b5a383", "speckle": ["#b5a383", "#baa888", "#af9d7d", "#b7a585"], "grain": 0.03, "shine": 0.1},
+    {"name": "cloth", "block": [2.14, 0.015, 0.74], "at": [0, 0.74, 0], "color": "#efe3cb"},
+    {"name": "bowl", "loft": [[0, 0.1, 0.1], [0.05, 0.22, 0.22], [0.12, 0.3, 0.3], [0.125, 0.26, 0.26], [0.06, 0.18, 0.18]], "at": [-0.72, 0.755, 0.05], "round": 12, "steps": 1, "color": "#a8977c"},
+    {"name": "book", "block": [0.36, 0.025, 0.46], "at": [-0.15, 0.755, -0.02], "turn": [8, 0, 0], "color": "#26221e"},
+    {"name": "page", "block": [0.31, 0.012, 0.4], "at": [-0.15, 0.78, -0.02], "turn": [8, 0, 0], "color": "#4a4438"},
+    {"name": "book", "block": [0.36, 0.025, 0.46], "at": [0.32, 0.755, 0], "turn": [-6, 0, 0], "color": "#26221e"},
+    {"name": "page", "block": [0.31, 0.012, 0.4], "at": [0.32, 0.78, 0], "turn": [-6, 0, 0], "color": "#d8c8a6"},
+    {"name": "book", "block": [0.36, 0.025, 0.46], "at": [0.76, 0.755, 0.02], "turn": [4, 0, 0], "color": "#26221e"},
+    {"name": "page", "block": [0.31, 0.012, 0.4], "at": [0.76, 0.78, 0.02], "turn": [4, 0, 0], "color": "#3c4634"},
+    {"name": "edge", "tube": [[-1.1, 0.74, -0.4, 0.02], [-1.1, 1.08, -0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "edge", "tube": [[1.1, 0.74, -0.4, 0.02], [1.1, 1.08, -0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "edge", "tube": [[1.1, 0.74, 0.4, 0.02], [1.1, 1.08, 0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "edge", "tube": [[-1.1, 0.74, 0.4, 0.02], [-1.1, 1.08, 0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "rim", "tube": [[-1.1, 1.08, -0.4, 0.02], [1.1, 1.08, -0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "rim", "tube": [[1.1, 1.08, -0.4, 0.02], [1.1, 1.08, 0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "rim", "tube": [[1.1, 1.08, 0.4, 0.02], [-1.1, 1.08, 0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "rim", "tube": [[-1.1, 1.08, 0.4, 0.02], [-1.1, 1.08, -0.4, 0.02]], "round": 4, "steps": 1, "thin": true, "color": "#2f6a58"},
+    {"name": "pane", "block": [2.1900000000000004, 0.33, 0.79], "at": [0, 0.745, 0], "color": "#cfe0d4", "glass": 0.08, "shine": 0.6}
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "about": "A black cylinder spotlight for a track. It points up; \"tip\" and \"facing\" turn it.",
+  "parts": [
+    {"name": "body", "loft": [[0, 0.15, 0.15], [0.02, 0.17, 0.17], [0.36, 0.17, 0.17], [0.38, 0.165, 0.165]], "round": 10, "steps": 1, "color": "#1b1a1b", "shine": 0.25},
+    {"name": "lens", "loft": [[0.372, 0.13, 0.13], [0.384, 0.13, 0.13]], "round": 10, "steps": 1, "color": "#fff4dc", "glow": true}
+  ]
+}

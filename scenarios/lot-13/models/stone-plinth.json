@@ -1,0 +1,7 @@
+{
+  "about": "A plinth of pale stone.",
+  "parts": [
+    {"name": "foot", "block": [0.96, 0.04, 0.96], "color": "#c3b08f", "speckle": ["#c3b08f", "#c8b595", "#bdaa89", "#c5b292"], "grain": 0.03},
+    {"name": "body", "block": [1, 0.96, 1], "at": [0, 0.04, 0], "color": "#c3b08f", "shine": 0.15, "speckle": ["#c3b08f", "#c8b595", "#bdaa89", "#c5b292"], "grain": 0.03}
+  ]
+}

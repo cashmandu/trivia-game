@@ -25,6 +25,7 @@ import { coarseness, speckleAt, speckled } from './speckle.js';
 import { drawTunnel, lightOfTunnel, tunnelOf } from './tunnel.js';
 import { drawWarp } from './warp.js';
 import { drawPuddles } from './puddles.js';
+import { drawReflections } from './reflections.js';
 import { drawWater } from './water.js';
 import { drawStain } from './stains.js';
 import { drawStrip } from './paper.js';
@@ -181,6 +182,7 @@ export class Renderer {
       drawMirrors(this, mirrors, { stage, art, lamps, place, another: (width, height) => new Renderer(width, height) });
     }
     if (room.tunnel) drawTunnel(this, room, stage.flight, { toward: wayThrough(room, stage), art });
+    if (!shows) drawReflections(this, room);
     drawWater(this, stage, lamps);
     if (!shows) drawPuddles(this, stage, art, lamps);
     drawGlass(this, this.panes, stage, lamps);
@@ -251,19 +253,19 @@ export class Renderer {
     surface.copy(picture, Math.round((surface.width - picture.width) / 2), top);
   }
 
-  flat({ area: [x1, z1, x2, z2], color: base, tiles, speckle, grain, stones, repeat, glow, shine }, height, image, ground = false) {
+  flat({ area: [x1, z1, x2, z2], color: base, tiles, speckle, grain, stones, repeat, glow, shine, reflects }, height, image, ground = false) {
     const corners = [[x1, z1], [x2, z1], [x2, z2], [x1, z2]];
     if (image) {
       // Seen from above with north up, starting in the north-west corner.
       const { focal, eye } = this.view;
       const paint = covering(image, { covers: [x2 - x1, z2 - z1], repeat, away: Math.abs(eye[1] - height), focal, turned: [this.view.sinYaw, this.view.cosYaw] });
-      return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground, false, shine, holeless(image));
+      return this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x - x1, v: z2 - z })), paint, glow, ground, false, shine, holeless(image), reflects);
     }
     const { view } = this;
     const paint = stones
       ? paved(masonry(stones), view, Math.abs(view.eye[1] - height))
       : speckle ? scattered(speckled({ colors: speckle, grain }), view.focal) : tiles ? tiled(base, tiles) : solid(base);
-    this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground, false, shine, true);
+    this.shape(corners.map(([x, z]) => ({ at: [x, height, z], u: x, v: z })), paint, glow, ground, false, shine, true, reflects);
   }
 
   /** A wall and the inside of its doorways. lightOn(place) tells how lit the floor is there. */
@@ -603,9 +605,9 @@ export class Renderer {
    * Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR
    * for a hole. Something full has no holes, so it can wait for its paint until everything is drawn.
    */
-  shape(corners, paint, glow = false, ground = false, upright = false, shine = 0, full = false) {
+  shape(corners, paint, glow = false, ground = false, upright = false, shine = 0, full = false, reflects = 0) {
     const { view, surface, depth, rows } = this;
-    const facing = this.normals.push({ normal: normalOf(corners, view.eye), upright }) - 1;
+    const facing = this.normals.push({ normal: normalOf(corners, view.eye), upright, reflects }) - 1;
     const points = this.onScreen(corners);
     if (full) this.unpainted[facing] = { paint, points };
     for (let i = 2; i < points.length; i++) {
