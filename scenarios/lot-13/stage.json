@@ -1560,7 +1560,7 @@
           "color": "#201e1d",
           "model": "models/crossed-bars-chandelier.json",
           "covers": false,
-          "light": {"color":"#ffdfb4","up":0.32,"reach":26,"strength":1.15,"bounce":0.5,"aim":[-19.2,0,20.2],"spread":172,"within":[-27.42,7.2,-11,33.2]}
+          "light": {"color":"#ffdfb4","up":0.32,"reach":26,"strength":1.15,"bounce":0.5,"aim":[-19.2,0,20.2],"spread":172,"within":[-60,7.2,0,40]}
         },
         "picasso door spot 1": {
           "label": "Spotlight",
