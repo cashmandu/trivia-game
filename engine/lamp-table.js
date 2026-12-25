@@ -1,0 +1,188 @@
+// The light of many lamps on one spot. Every picture asks this a hundred
+// thousand times, so what is known about the lamps and about the walls in their
+// way is laid out beforehand as numbers side by side, which are the quickest to
+// read. It gives exactly what reachingSpot() in lighting.js does.
+
+import { FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, smooth } from './lighting.js';
+
+const LAMP = 16; // numbers for each lamp
+const WALL = 14; // and for each wall that one lamp has in its way
+export const MOST_EDGED = 48; // lamps with something in their way that are kept apart
+
+export class LampTable {
+  constructor() {
+    this.lampNumbers = new Float64Array(LAMP * 64);
+    this.wallNumbers = new Float64Array(WALL * 1024);
+    this.lamps = []; // the ones chosen for the part of the picture being worked on: first those whose light falls evenly on it,
+    this.even = 0; // which are this many, and then those with something in the way for some of it
+    this.edged = 0; // which are this many
+    this.views = []; // what each of them sees, if something throws a shadow there
+    this.rows = new Int32Array(1024); // where the numbers of each begin
+    this.first = new Int32Array(1025); // and its walls, in the next list
+    this.walls = new Int32Array(4096); // where the numbers of each wall begin
+    this.spot = new Float64Array(7); // what to light: where it is, which way it faces, and how polished it is
+    this.sum = new Float64Array(6); // the light on it, and what shines off it
+  }
+
+  /** Once for each picture: note everything about its lamps. */
+  lay(lamps) {
+    let count = 0;
+    for (const lamp of lamps) count += lamp.walls.length;
+    if (this.lampNumbers.length < lamps.length * LAMP) this.lampNumbers = new Float64Array(lamps.length * LAMP * 2);
+    if (this.wallNumbers.length < count * WALL) this.wallNumbers = new Float64Array(count * WALL * 2);
+    if (this.rows.length < lamps.length) [this.rows, this.first] = [new Int32Array(lamps.length * 2), new Int32Array(lamps.length * 2 + 1)];
+    if (this.walls.length < count) this.walls = new Int32Array(count * 2);
+    const { lampNumbers, wallNumbers } = this;
+    let row = 0;
+    let at = 0;
+    for (const lamp of lamps) {
+      lamp.row = row;
+      lampNumbers[row] = lamp.x;
+      lampNumbers[row + 1] = lamp.y;
+      lampNumbers[row + 2] = lamp.z;
+      lampNumbers[row + 3] = lamp.reach * lamp.reach;
+      lampNumbers[row + 4] = lamp.tint[0];
+      lampNumbers[row + 5] = lamp.tint[1];
+      lampNumbers[row + 6] = lamp.tint[2];
+      lampNumbers[row + 7] = lamp.bounce;
+      lampNumbers[row + 8] = lamp.toward ? 1 : 0;
+      lampNumbers[row + 9] = lamp.towardX;
+      lampNumbers[row + 10] = lamp.towardY;
+      lampNumbers[row + 11] = lamp.towardZ;
+      lampNumbers[row + 12] = lamp.outer;
+      lampNumbers[row + 13] = lamp.inner - lamp.outer;
+      row += LAMP;
+      for (const wall of lamp.walls) {
+        wall.row = at;
+        wallNumbers[at] = wall.toX;
+        wallNumbers[at + 1] = wall.toZ;
+        wallNumbers[at + 2] = wall.off;
+        wallNumbers[at + 3] = wall.on;
+        wallNumbers[at + 4] = wall.lamp;
+        wallNumbers[at + 5] = wall.east;
+        wallNumbers[at + 6] = wall.north;
+        wallNumbers[at + 7] = wall.ofLamp;
+        wallNumbers[at + 8] = wall.along;
+        wallNumbers[at + 9] = wall.start;
+        wallNumbers[at + 10] = wall.end;
+        wallNumbers[at + 11] = wall.bottom;
+        wallNumbers[at + 12] = wall.top;
+        wallNumbers[at + 13] = wall.lampY;
+        at += WALL;
+      }
+    }
+  }
+
+  /** Choose the lamps for a part of the room, from corner low to corner high. near has { lamp, walls } for those that can reach it. */
+  choose(near, low, high) {
+    const { lamps, views, rows, first, walls } = this;
+    const open = []; // whether each has nothing in its way
+    let edged = 0;
+    for (const { lamp, walls: inTheWay } of near) {
+      const view = lamp.view && !lamp.view.isClear(low, high) ? lamp.view : null;
+      const apart = (inTheWay.length > 0 || view !== null) && edged < MOST_EDGED;
+      if (apart) edged++;
+      open.push({ lamp, inTheWay, view, apart });
+    }
+    let count = 0;
+    let at = 0;
+    for (const apart of [false, true]) {
+      for (const one of open) {
+        if (one.apart !== apart) continue;
+        lamps[count] = one.lamp;
+        views[count] = one.view;
+        rows[count] = one.lamp.row;
+        first[count++] = at;
+        for (const wall of one.inTheWay) walls[at++] = wall.row;
+      }
+    }
+    first[count] = at;
+    this.edged = edged;
+    this.even = count - edged;
+  }
+
+  /**
+   * The light that the chosen lamps give this.spot, in this.sum. `upright`,
+   * `round` and `self` are as in reaching(). In marks, from place `from` on, it
+   * notes for each edged lamp what shows of it there: 1 for all, 0 in a shadow,
+   * NaN at the edge of one and -1 behind a wall.
+   */
+  light(upright, round, self, eye, marks, from) {
+    const { spot, sum, lampNumbers: lamp, wallNumbers: wall, lamps, views, rows, first, walls, even } = this;
+    const x = spot[0];
+    const y = spot[1];
+    const z = spot[2];
+    const nx = spot[3];
+    const ny = spot[4];
+    const nz = spot[5];
+    const polish = spot[6];
+    const fromX = x + nx * OFF_THE_WALL;
+    const fromZ = z + nz * OFF_THE_WALL;
+    const count = even + this.edged;
+    let red = 0;
+    let green = 0;
+    let blue = 0;
+    sum[3] = sum[4] = sum[5] = 0;
+    each: for (let k = 0; k < count; k++) {
+      const mark = k < even ? -1 : from + k - even;
+      if (mark >= 0) marks[mark] = 1;
+      const row = rows[k];
+      const dx = lamp[row] - x;
+      const dy = lamp[row + 1] - y;
+      const dz = lamp[row + 2] - z;
+      const squared = dx * dx + dy * dy + dz * dz;
+      const most = lamp[row + 3];
+      if (squared >= most) continue; // out of its reach, as most are
+      const before = dx * nx + dy * ny + dz * nz;
+      if (before <= 0 && !upright && !round) continue; // the lamp is behind this surface
+      const bounce = lamp[row + 7];
+      const aimed = lamp[row + 8] === 1;
+      let along = 0;
+      if (aimed) {
+        along = -(dx * lamp[row + 9] + dy * lamp[row + 10] + dz * lamp[row + 11]);
+        if (bounce === 0 && (along <= 0 || along * along < lamp[row + 12] * lamp[row + 12] * squared)) continue; // outside its beam
+      }
+      const distance = Math.sqrt(squared) || 0.001;
+      const facing = before / distance; // 1 if the surface faces the lamp
+      let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
+      if (aimed) straight *= smooth((along / distance - lamp[row + 12]) / lamp[row + 13]);
+      const view = views[k];
+      if (view !== null && straight > 0) {
+        const share = view.shows(spot, OFF_A_SOLID, self);
+        straight *= share;
+        if (mark >= 0) marks[mark] = share > 0 && share < 1 ? NaN : share;
+      }
+      if (straight === 0 && bounce === 0) continue;
+      const start = first[k];
+      for (let i = start; i < first[k + 1]; i++) {
+        // As in blocks().
+        const at = walls[i];
+        const ofPoint = wall[at] * fromX + wall[at + 1] * fromZ + wall[at + 2];
+        if (ofPoint >= wall[at + 3]) continue;
+        const share = ofPoint / (ofPoint - wall[at + 4]);
+        const own = fromX * wall[at + 5] + fromZ * wall[at + 6];
+        const where = own + (wall[at + 7] - own) * share - wall[at + 8];
+        if (where < wall[at + 9] || where > wall[at + 10]) continue;
+        const up = y + (wall[at + 13] - y) * share;
+        if (up < wall[at + 11] || up > wall[at + 12]) continue;
+        walls[i] = walls[start]; // ask this one first for the next spot: it is most likely behind the same wall
+        walls[start] = at;
+        if (mark >= 0) marks[mark] = -1;
+        continue each;
+      }
+      const far = squared / most;
+      const amount = (1 - far) * (1 - far) * (straight + bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing));
+      red += lamp[row + 4] * amount;
+      green += lamp[row + 5] * amount;
+      blue += lamp[row + 6] * amount;
+      if (polish === 0) continue;
+      const glint = amount * polish * gleam(lamps[k], spot, eye);
+      sum[3] += lamp[row + 4] * glint;
+      sum[4] += lamp[row + 5] * glint;
+      sum[5] += lamp[row + 6] * glint;
+    }
+    sum[0] = red;
+    sum[1] = green;
+    sum[2] = blue;
+  }
+}

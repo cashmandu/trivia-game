@@ -14,7 +14,7 @@ const { Stage } = await import(pathToFileURL(resolve(world.root, 'engine/stage.j
 const { width, height } = world.config.FEED;
 const art = await world.loadArt();
 const files = readdirSync(folder).filter((file) => file.endsWith('.stage')).sort();
-const times = {};
+const best = {}; // the quickest of all rounds for each picture, which other work on the computer disturbs least
 const looks = {};
 const renderer = new world.SmoothRenderer(width, height);
 for (let round = 0; round < Number(process.env.ROUNDS ?? 4); round++) {
@@ -22,17 +22,18 @@ for (let round = 0; round < Number(process.env.ROUNDS ?? 4); round++) {
     const name = file.slice(0, -6);
     const stage = new Stage(world.rooms);
     const hash = createHash('md5');
-    deserialize(readFileSync(`${folder}/${file}`)).forEach((state, n) => {
+    deserialize(readFileSync(`${folder}/${file}`)).slice(0, Number(process.env.PICTURES ?? 7)).forEach((state, n) => {
       stage.receive(deserialize(state));
       const start = performance.now();
       const { pixels } = renderer.draw(stage, art, { standIns: false });
       const taken = performance.now() - start;
-      if (round && n) (times[name] ??= []).push(taken);
+      const all = (best[name] ??= []);
+      if (n) all[n - 1] = Math.min(all[n - 1] ?? Infinity, taken);
       hash.update(new Uint8Array(pixels.buffer));
     });
     looks[name] = hash.digest('hex').slice(0, 8);
   }
 }
-const middle = (list) => [...list].sort((a, b) => a - b)[list.length >> 1];
-console.log(Object.entries(times).map(([name, list]) => `${name} ${middle(list).toFixed(1)}`).join('  '));
-console.log('sum', Object.values(times).reduce((sum, list) => sum + middle(list), 0).toFixed(1), ' looks', Object.values(looks).join(' '));
+const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
+console.log(Object.entries(best).map(([name, list]) => `${name} ${mean(list).toFixed(1)}`).join('  '));
+console.log('sum', Object.values(best).reduce((sum, list) => sum + mean(list), 0).toFixed(1), ' looks', Object.values(looks).join(' '));

@@ -11,9 +11,9 @@ const BRIGHTEST = 0.35; // how far past its painted colour the light can push so
 export const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
 const HIGH = 100; // metres; past the top and bottom of any room
-const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
+export const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
 const SPOT = new Float64Array(8);
-const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
+export const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
 /** Every lamp in the room now: fixed lights, lit things and flashes. */
 export function lampsIn(stage) {
@@ -57,6 +57,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     on, // the thing it hangs on, if there is one
     inner: Math.cos(half * 0.35), // full strength inside this
     outer: Math.cos(half), // nothing outside this
+    row: 0, // where its numbers are in a LampTable
     walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
   };
 }
@@ -129,18 +130,6 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
     }
   }
   spot[6] = (1 - far) * (1 - far) * (straight + bounced);
-}
-
-/** Is a spot out of a lamp's reach, or outside the beam of one that has no bounce? Most are, so ask this first: it is quick. */
-export function misses(lamp, spot) {
-  const dx = spot[0] - lamp.x;
-  const dy = spot[1] - lamp.y;
-  const dz = spot[2] - lamp.z;
-  const squared = dx * dx + dy * dy + dz * dz;
-  if (squared >= lamp.reach * lamp.reach) return true;
-  if (!lamp.toward || lamp.bounce !== 0) return false;
-  const along = dx * lamp.towardX + dy * lamp.towardY + dz * lamp.towardZ;
-  return along <= 0 || along * along < lamp.outer * lamp.outer * squared;
 }
 
 /** How much of a lamp glints off a polished surface into the eye, from 0 to 1. The spot is [x, y, z] and the way it faces. */
@@ -300,13 +289,14 @@ function seenBy({ x, z, east, north, start, end, bottom, top }, lampX, lampY, la
     end,
     bottom,
     top,
+    row: 0, // where its numbers are in a LampTable
   };
 }
 
 /** Metres to the lamp's side of a wall, or to the far side when negative. */
 const sideOf = (wall, x, z) => wall.toX * x + wall.toZ * z + wall.off;
 
-/** Is a wall in the way between the lamp and a point? */
+/** Is a wall in the way between the lamp and a point, which is OFF_THE_WALL in front of a surface? */
 function blocks(wall, x, y, z) {
   const ofPoint = wall.toX * x + wall.toZ * z + wall.off;
   if (ofPoint >= wall.on) return false;
