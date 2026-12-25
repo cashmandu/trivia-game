@@ -45,6 +45,7 @@ In the order they were made, so later is better.
 | `steady_clothes.py` | Gives Lot 13's guests, the Baron and the admirer the clothes and skin of their standing picture in every pose, where a shadow had come out black or a stripe pale, or the jacket's colour had got into a bow tie or a hand. It runs as it is |
 | `seated.py` | Seated pictures of guests who had only standing ones, cut at the hips like the bidders. It runs as it is |
 | `hand_with_card.py` | A small object put between Carter's finger and thumb, measured and not painted. It runs as it is |
+| `valet_keys.py` | New poses out of pictures that are there already: an arm from one picture on the body of another, and a calm mouth, all in the game's own pixels. It runs as it is |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 
