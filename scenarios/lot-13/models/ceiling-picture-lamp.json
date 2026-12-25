@@ -1,0 +1,11 @@
+{
+  "about": "A slim black lamp that hangs under a ceiling, beside a painting on it, and shines in across it. Its front is the side the light goes to.",
+  "parts": [
+    {"name": "ceiling plate", "block": [0.06, 0.012, 0.05], "at": [-0.3, 0.158, 0.06], "color": "#17161b", "shine": 0.5},
+    {"name": "arm", "tube": [[-0.3, 0.16, 0.06, 0.014], [-0.3, 0.1, 0.055, 0.012], [-0.3, 0.05, 0.02, 0.012], [-0.3, 0.03, -0.05, 0.012]], "round": 6, "steps": 3, "color": "#17161b", "shine": 0.6},
+    {"name": "ceiling plate", "block": [0.06, 0.012, 0.05], "at": [0.3, 0.158, 0.06], "color": "#17161b", "shine": 0.5},
+    {"name": "arm", "tube": [[0.3, 0.16, 0.06, 0.014], [0.3, 0.1, 0.055, 0.012], [0.3, 0.05, 0.02, 0.012], [0.3, 0.03, -0.05, 0.012]], "round": 6, "steps": 3, "color": "#17161b", "shine": 0.6},
+    {"name": "shade", "tube": [[-0.45, 0.022, -0.06, 0.04], [0.45, 0.022, -0.06, 0.04]], "round": 10, "steps": 1, "color": "#17161b", "shine": 0.65, "mirror": 0.1},
+    {"name": "glow", "block": [0.86, 0.02, 0.012], "at": [0, 0.026, -0.079], "color": "#fff0cc", "glow": true}
+  ]
+}

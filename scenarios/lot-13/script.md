@@ -63,7 +63,7 @@ The clue is the list in his hand, although it only shows its back.
   - *She steps very carefully over nothing, right past him and into the hall.*
   - Carter: "Okay… thank you."
 
-*After every wrong answer the concierge raises his free hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip, pulls out a Desert Eagle, and shoots her with the hand that does not hold the clipboard. A bright muzzle flash, a heavy kick, an empty case in the air, and she goes down backwards. He puts it away.* Concierge: "Next, please."
+*After every wrong answer the concierge raises his free hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip and pulls out a Desert Eagle with the hand that does not hold the clipboard. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the sky, or at the ceiling if she got inside.* Concierge: "Next, please."
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, he was only holding a list of them.
 
@@ -247,7 +247,7 @@ No timer. The room freezes.
 
 *He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced. Then his face softens. He steps aside and shows her in with a sweep of his arm.*
 
-*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners and a slim black lamp shines down each painting, and no two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
+*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
 
 *Carter looks round the room. The first thing she sees is a green torso with drawers in it.*
 
