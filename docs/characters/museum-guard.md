@@ -29,7 +29,7 @@ A fresh banana in the inside pocket of his jacket, and tape. He takes the banana
 
 `C14` and `C28`. In [`workshop/pictures`](../../workshop/pictures/README.md).
 
-Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 41 pictures of taping up a banana, `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. They play in the take `taping up another`. [How they were made](../../workshop/archive/takes/banana).
+Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 41 pictures of taping up a banana, `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. They play in the take `taping up another`. 18 more in the same strip show him half-turned to us, walking over to the canvas, for the take `over to the canvas`. [How they were made](../../workshop/archive/takes/banana).
 
 ## Watch out for
 

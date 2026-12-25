@@ -18,7 +18,7 @@ def nofloor(im,a):
     v=np.asarray(im).astype(int);pale=(v[...,:3].min(-1)>135)&(v[...,:3].max(-1)-v[...,:3].min(-1)<16);pale=ndi.binary_dilation(ndi.binary_opening(pale,iterations=5),iterations=3)
     a=a.copy();a[pale]=0;return a
 # ---- the half-turned guard, from the third figure of the sheet, turned the other way
-def quarter():
+def quarter(legs=True):
     box=(430,60,655,722);c=SHEET.crop(box).resize((225*K,662*K),Image.BICUBIC).convert('RGBA');a=np.asarray(background(SHEET).crop(box).resize(c.size,Image.BILINEAR)).copy()
     yy,xx=np.mgrid[:662*K,:225*K];x=xx/K+box[0];y=yy/K+box[1]
     a[(y>436)|((y>424)&(x>470)&(x<590)&(y>424+(np.abs(x-527)<14)*0+12))]=0
@@ -30,6 +30,7 @@ def quarter():
     arr[r0:r1,x0:x1,:3]=(arr[r0:r1,x0:x1]*(1-w)+(mean(r0)*(1-t)+mean(r1)*t)*w)[...,:3];c=Image.fromarray(arr.clip(0,255).astype(np.uint8))
     m=Image.new('L',pocket.size,0);ImageDraw.Draw(m).rectangle((3,3,pocket.width-4,pocket.height-4),fill=255);pocket.putalpha(m.filter(ImageFilter.GaussianBlur(2)))
     c.alpha_composite(pocket,((497-o[0])*K,(262-o[1])*K)) # ... to the side that is his left once he is turned round
+    if not legs: return c,o
     legs=(45,400,205,722);l=SHEET.crop(legs).resize((160*K,322*K),Image.BICUBIC).convert('RGBA');la=np.asarray(background(SHEET).crop(legs).resize(l.size,Image.BILINEAR)).copy()
     yy,xx=np.mgrid[:322*K,:160*K];lx=xx/K+legs[0];ly=yy/K+legs[1];la[(ly<424)|((ly<640)&((lx<72)|(lx>182)))]=0;la=nofloor(l,la);lv=np.asarray(l).astype(int)[...,:3];la[ndi.binary_dilation((lv.min(-1)>85)&(lx>108)&(lx<144)&(ly<664),iterations=2)&(lx>108)&(lx<144)&(ly<664)]=0;l.putalpha(Image.fromarray(la))
     out=Image.new('RGBA',(W*K,H*K),(0,0,0,0));tmp=Image.new('RGBA',(300*K,H*K),(0,0,0,0))

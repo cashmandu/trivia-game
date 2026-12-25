@@ -491,6 +491,7 @@
         "the shot": "takes/the-shot.json",
         "the shot inside": "takes/the-shot-inside.json",
         "eating the art": "takes/eating-the-art.json",
+        "over to the canvas": "takes/over-to-the-canvas.json",
         "taping up another": "takes/taping-up-another.json"
       },
       "spots": {
@@ -1316,7 +1317,7 @@
           "idle": true,
           "stride": 0.66,
           "eyes": [[35,13,3],[40,13,4]],
-          "strip": {"art":"art/museum-guard-taping.png","frames":41,"size":[0.94,1.85]}
+          "strip": {"art":"art/museum-guard-taping.png","frames":59,"size":[0.94,1.85]}
         },
         "hand with the banana": {
           "label": "Carter's right arm",

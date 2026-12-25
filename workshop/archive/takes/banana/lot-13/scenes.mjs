@@ -71,7 +71,7 @@ export function scenes(scenario, stage, L) {
       { pause: 0.4 },
       { together: [
         { move: 'walk', to: 'beside the banana', look: [+(X - 0.3).toFixed(3), 1.38, 3.55] },
-        { inOrder: [{ pause: 0.3 }, { move: 'slide', thing: 'guard', to: [-17.552, 3.652] }] },
+        { inOrder: [{ pause: 0.3 }, { move: 'act', take: 'over to the canvas' }] },
       ] },
       ...(acts ? [{ move: 'act', take: 'taping up another' }] : [{ move: 'pose', thing: 'guard', pose: 'reach' }, { move: 'appear', thing: 'banana' }, { pause: 1.1 }, { move: 'pose', thing: 'guard', pose: 'stand' }]),
       { pause: 0.3 },

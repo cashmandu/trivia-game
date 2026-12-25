@@ -518,10 +518,7 @@
         {"speaker":"guard","line":"Six point two MILLION, you philistine."},
         {"pause":0.4},
         {
-          "together": [
-            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},
-            {"inOrder":[{"pause":0.3},{"move":"slide","thing":"guard","to":[-17.552,3.652]}]}
-          ]
+          "together": [{"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},{"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"}]}]
         },
         {"move":"act","take":"taping up another"},
         {"pause":0.3},

@@ -59,6 +59,7 @@ export function hallway(stage, L) {
   delete cloakroom.things.guard.looks.reach;
   add.guard = { ...structuredClone(cloakroom.things.guard), at: [-23.1, 4.1] };
   if (fs.existsSync('/tmp/work/guard/strip.json')) add.guard.strip = JSON.parse(fs.readFileSync('/tmp/work/guard/strip.json')).strip;
+  if (add.guard.strip) add.guard.strip.frames = 59; // walk.py adds 18 to the 41 in which he tapes
   // Her hands.
   for (const arm of ['left arm', 'right arm']) Object.assign(T[arm].looks, structuredClone(cloakroom.things[arm].looks));
   const { looks, ...right } = structuredClone(T['right arm']);
@@ -68,7 +69,7 @@ export function hallway(stage, L) {
   const list = Object.entries(T);
   museum.things = Object.fromEntries([...list.slice(0, at), ...Object.entries(add), ...list.slice(at)]);
   Object.assign(museum.takes, { 'eating the art': 'takes/eating-the-art.json' });
-  if (fs.existsSync(`${L}takes/taping-up-another.json`)) museum.takes['taping up another'] = 'takes/taping-up-another.json';
+  if (fs.existsSync(`${L}takes/taping-up-another.json`)) Object.assign(museum.takes, { 'over to the canvas': 'takes/over-to-the-canvas.json', 'taping up another': 'takes/taping-up-another.json' });
   const spots = {
     'at the art hallway': { at: [-10.1, 5.2] },
     'by the first picture': { at: [-12.75, 5.1] },
