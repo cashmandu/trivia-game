@@ -158,7 +158,8 @@
             {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
           ]
         },
-        {"pause":0.2},
+        {"move":"look","at":[-0.6,13.2,0]},
+        {"pause":0.7},
         {
           "together": [
             {"inOrder":[{"pause":0.3},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
@@ -566,7 +567,7 @@
                 {"pause":1},
                 {
                   "together": [
-                    {"move":"slide","thing":"city","to":[0,-12.25,321],"seconds":44.2},
+                    {"move":"slide","thing":"city","to":[0,-26.25,321],"seconds":44.2},
                     {
                       "inOrder": [
                         {"pause":4.7},
