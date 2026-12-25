@@ -17,7 +17,7 @@ const { rooms, scenario, looks, project, routes, autoplay, newGame, config: { FE
 const { strideOf, lookOf } = looks;
 const WALK = 2.5; // steps a second, the most that still looks like walking
 const RUN = 3.5; // and like running
-const RUNNING = 1.9; // metres a second; faster than this somebody runs, or nearly
+const RUNNING = 1.6; // metres a second; faster than this somebody runs, or nearly
 const SLIDES = 0.15; // of the ground, the most that feet may slide
 const SLOWEST = 0.3; // metres a second; slower than that somebody is setting off or stopping
 const FURTHEST = 1; // metres between two pictures; more is being put somewhere
