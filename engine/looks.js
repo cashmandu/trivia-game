@@ -98,10 +98,14 @@ export function sideShown(thing, eye, inSight) {
 }
 
 /** The look for the way someone is going now, or null while they stand. The next best are left to doing(). */
-function goingAs(thing, way = thing.walk.way) {
+const goingAs = (thing, way) => (thing.walk.speed > WALKING || thing.pushing ? lookFor(thing, way) : null);
+
+/** The same, and also for someone who is only just setting off. */
+const headedAs = (thing) => goingAs(thing) ?? (thing.headed ? lookFor(thing) : null);
+
+function lookFor(thing, way = thing.walk.way) {
   const { walk, looks, steps, leaping, pushing } = thing;
-  if (walk.speed <= WALKING && !pushing) return null;
-  if (SLANTWISE.includes(way)) return looks[way] ? way : goingAs(thing);
+  if (SLANTWISE.includes(way)) return looks[way] ? way : lookFor(thing);
   if (way === 'away' && looks.leap && leaping) return 'leap';
   if (way === 'away' && looks.pushAway && pushing) return 'pushAway';
   if (way === 'away' && looks.leave) return 'leave';
@@ -120,7 +124,7 @@ const FRONT = { name: 'front', mirrored: false, round: 0 };
 
 /** The side that shows of someone who turns to where they go, and stands facing the camera or their own way. */
 function wantedSide(thing, eye, time) {
-  const going = goingAs(thing);
+  const going = headedAs(thing);
   const side = SIDES[going];
   if (side === 'back') return { name: 'back', mirrored: false, round: (thing.shown?.round || thing.walk.across) < 0 ? -180 : 180 };
   if (side) return { name: side, mirrored: thing.walk.across < 0, round: VIEWS[side] * (thing.walk.across < 0 ? -1 : 1) };
@@ -141,7 +145,7 @@ function nextSide({ views, shown }, wanted) {
 }
 
 /** Is someone walking, or turning to set off or after they stopped? */
-export const isUnderWay = (thing) => Boolean(goingAs(thing)) || thing.strides || thing.settingOff != null;
+export const isUnderWay = (thing) => Boolean(headedAs(thing)) || thing.strides || thing.settingOff != null;
 
 /**
  * Someone sets off to one side or away, or stops again.
@@ -152,8 +156,9 @@ export function setOff(thing, eye, inSight, time) {
   const wanted = wantedSide(thing, eye, time);
   if (Math.abs(thing.shown?.round) === 180 && thing.shown.round * wanted.round < 0) thing.shown.round *= -1; // the back is the same from either side
   const { shown } = thing;
-  const looksRound = !goingAs(thing) && wanted.round !== 0 && Math.abs(shown?.round ?? 0) <= VIEWS.quarter;
-  const back = wanted.round === 0 && (thing.head || Math.abs(shown?.round ?? 0) === VIEWS.quarter) && !thing.settingOff && thing.pose === 'stand' && !thing.talking && !thing.hushing && !goingAs(thing);
+  const going = headedAs(thing);
+  const looksRound = !going && wanted.round !== 0 && Math.abs(shown?.round ?? 0) <= VIEWS.quarter;
+  const back = wanted.round === 0 && (thing.head || Math.abs(shown?.round ?? 0) === VIEWS.quarter) && !thing.settingOff && thing.pose === 'stand' && !thing.talking && !thing.hushing && !going;
   if (looksRound || back) {
     thing.settingOff = null;
     return wanted;
@@ -167,7 +172,9 @@ export function setOff(thing, eye, inSight, time) {
   const unseen = shown.name !== 'front' && !thing.views[shown.name]; // there is no picture of them standing that way, so they can't wait like that
   if (thing.settingOff === null && !ahead && !unseen) thing.settingOff = time;
   else if (ahead || unseen || time - thing.settingOff > STEP * 0.9) {
-    thing.shown = nextSide(thing, wanted);
+    const next = nextSide(thing, wanted);
+    if (going && !goingAs(thing) && next.name !== 'front' && !thing.views[next.name]) return null; // nobody can see them stand like that, so they wait for the first step
+    thing.shown = next;
     thing.settingOff = thing.shown.round === wanted.round ? null : time;
   }
   return null;
