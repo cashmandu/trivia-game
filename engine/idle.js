@@ -201,6 +201,13 @@ function lookAbout(stage, people) {
   start(thing, which[Math.floor(chance(3) * which.length)], time);
 }
 
+/** Someone makes one of their gestures now, whatever else goes on, if its pictures suit the side that shows. */
+export function startGesture(stage, thing, which) {
+  const gesture = thing.gestures[which];
+  if (!gesture) throw new Error(`"${thing.name}" has no gesture ${which + 1}`);
+  if (gesture.view === (thing.shown ?? viewOf(thing, stage.camera.eye)).name) start(thing, which, stage.time);
+}
+
 function start(thing, which, time) {
   thing.gesture = { which, since: time };
   thing.restUntil = time + REST;
