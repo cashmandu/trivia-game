@@ -4,6 +4,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [],
       "floors": [
         {"area":[-11,0,11,24],"color":"#d0aa7f","art":"art/parquet-pale.png","repeat":[1.92,1.368],"shine":0.5},
@@ -5719,6 +5720,7 @@
       "sky": "#0b0b12",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [
         {"label":"What the floor light behind the stage gives back off the wall","at":[-67.8,5,16.25],"aim":[-67.8,9,16.25],"spread":2,"color":"#ffecd0","reach":15,"strength":2}
       ],
@@ -8778,6 +8780,7 @@
       "sky": "#0b1830",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "floors": [
         {"area":[-40,0,-28,7.2],"color":"#eae1c6","art":"art/marble-floor.png","repeat":[1.44,1.44]},
         {"area":[-63.2,5,-40,6.6],"color":"#6d4a34","art":"art/parquet.png","repeat":[1.92,1.368]},
@@ -9172,6 +9175,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [],
       "floors": [
         {
@@ -11585,6 +11589,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [],
       "floors": [],
       "ceilings": [],

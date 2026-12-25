@@ -106,6 +106,9 @@ function checkBasics(scenario, rooms, errors) {
       problemsWithStones(stones).forEach((text) => errors.push(`a floor or wall in room "${roomName}" ${text}`));
       if (art) errors.push(`a floor or wall in room "${roomName}" has both "stones" and "art"; use one of them`);
     }
+    if (![undefined, true, false].includes(room.cinematic)) errors.push(`"cinematic" in room "${roomName}" needs to be true or false`);
+    const other = Object.keys(rooms).find((name) => rooms[name].cinematic === true);
+    if (room.cinematic === undefined && other) errors.push(`room "${roomName}" has no "cinematic", but room "${other}" does, so the light would change from one to the next; give it true, or false if that is meant to be`);
     for (const { text, font, on } of room.signs ?? []) {
       if (on && !room.things?.[on]) errors.push(`the sign "${text}" in room "${roomName}" is on "${on}", which is not in the room`);
       const missing = (font === undefined ? missingLetters : lettersMissing)(text ?? '');

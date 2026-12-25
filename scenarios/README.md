@@ -210,6 +210,7 @@ Each room can have:
 - **`litter`**: small loose things that lie about, such as leaves, paper or shavings: `[{ "area": [0, 0, 4, 3], "count": 40, "colors": ["#8a7a30"], "size": 0.05 }]`. They cost next to nothing until a `pull` or a bang moves them.
 - **`tunnel`**: in place of a sky, a tunnel to fly through. See [Tunnels and warps](#tunnels-and-warps).
 - **`soles`**: `true` puts a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. The gala does without.
+- **`cinematic`**: `true` lays the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. It all follows from the lamps and things that are there, so there is nothing else to set. Give it to every room of a scenario, or the light changes from one to the next; `false` leaves out a room on purpose. Lot 13 has it, and the gala does without.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
 - **`things`**: everything else, props and people alike.

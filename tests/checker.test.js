@@ -53,6 +53,10 @@ const mistakes = {
       }),
     /"hen" in room "\w+" is on something that is on it/,
   ],
+  'the light of a film in only one room': [
+    (_, rooms) => ((rooms.gatehouse.cinematic = true), (rooms.cellar = structuredClone(rooms.gatehouse)), delete rooms.cellar.cinematic),
+    /room "cellar" has no "cinematic", but room "gatehouse" does/,
+  ],
   'a wall of stones without a size': [(_, rooms) => (rooms.gatehouse.walls[0].stones = { colors: ['#808080'] }), /"stones" that need a "size"/],
   'a thick wall with no front': [(_, rooms) => delete rooms.gatehouse.walls[0].facing, /needs "facing"/],
   'an action written as prose': [({ scenes }) => scenes.shield.beats.push({ action: 'A piano drops.' }), /does not understand/],
