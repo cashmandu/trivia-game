@@ -54,7 +54,7 @@ test('someone who goes round a corner changes the side they show once, and whoev
   assert.deepEqual([0, 30, 48, 50, 48, 42].map(wayTo), ['toward', 'toward', 'toward', 'across', 'across', 'across']);
   assert.deepEqual([40, 48].map(wayTo), ['toward', 'toward']);
   assert.deepEqual([130, 138, 140, 132, 130].map(wayTo), ['across', 'across', 'away', 'away', 'across']);
-  man.looks = { approach: 'art/approach.png', depart: 'art/depart.png' }; // with pictures of the sides in between
+  man.looks = { walk: 'art/walk.png', approach: 'art/approach.png', depart: 'art/depart.png', leave: 'art/leave.png' }; // with pictures of the sides in between
   assert.deepEqual([0, 25, 30, 65, 75, 110, 120, 150, 170].map(wayTo), ['toward', 'toward', 'approach', 'approach', 'across', 'across', 'depart', 'depart', 'away']);
   man.at = [0, 0, 5];
   stage.update(0.1);
