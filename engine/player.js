@@ -9,17 +9,19 @@ const SECONDS_OF_BLACK = 1.2;
 
 export class Player {
   /**
-   * Optional, for tools that want to listen: onAnswer(question, answer), and
-   * onMove({ beat, seconds, usual }) as each move starts. pick(name, entries)
-   * chooses from a pool instead of chance, by returning an index.
+   * Optional, for tools that want to listen: onAnswer(question, answer),
+   * onMove({ beat, seconds, usual }) as each move starts, and onScene(player)
+   * when a scene is set up and nothing has happened in it yet. pick(name,
+   * entries) chooses from a pool instead of chance, by returning an index.
    */
-  constructor({ scenario, stage, desk, sound, onAnswer = () => {}, onMove = () => {}, pick }) {
+  constructor({ scenario, stage, desk, sound, onAnswer = () => {}, onMove = () => {}, onScene = () => {}, pick }) {
     this.scenario = scenario;
     this.stage = stage;
     this.desk = desk;
     this.sound = sound;
     this.onAnswer = onAnswer;
     this.onMove = onMove;
+    this.onScene = onScene;
     this.pools = new Pools(scenario.pools, pick);
     this.start();
   }
@@ -34,14 +36,18 @@ export class Player {
     this.goTo(this.scenario.start);
   }
 
-  /** Go back to the last words before the latest question. */
-  startFromCheckpoint() {
-    const { sceneId, beat, stage, desk, picked } = this.checkpoint;
+  /** Go back to the last words before the latest question, or to any other snapshot() of this scenario. */
+  startFromCheckpoint(checkpoint = this.checkpoint) {
+    const { sceneId, beat, stage, desk, picked } = checkpoint;
+    this.checkpoint = checkpoint;
     this.clear();
     this.stage.restore(stage);
     this.desk.restore(desk);
     this.pools.restore(picked);
     this.playBeats(sceneId, beat);
+    // As it goes on by itself, so that nobody can tell:
+    this.step(0);
+    this.stage.settle();
   }
 
   clear() {
@@ -69,6 +75,7 @@ export class Player {
     if (scene.room) this.stage.enter(scene.room);
     if (scene.spot) this.stage.standAt(scene.spot);
     this.playBeats(sceneId);
+    this.onScene(this);
   }
 
   playBeats(sceneId, from = 0) {
