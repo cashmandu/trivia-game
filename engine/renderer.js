@@ -108,6 +108,8 @@ export class Renderer {
     this.drawing = 0;
     this.unpainted = []; // walls and floors, by surface, whose pixels get their paint once it is clear which of them show
     const { ids, held, inRoom } = sorted(stage, shows);
+    this.ids = ids; // the number of each thing, as in this.owner
+    this.lamps = lamps;
     const { still } = this;
     const layers = [surface.pixels, this.depth, this.glow, this.ground, this.owner, this.facing, this.slopes, this.shine, this.mirror];
     const { eye, ...way } = this.view;

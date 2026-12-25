@@ -19,7 +19,7 @@ const BRIGHTEST_RIM = 90;
 const SMALLEST_RIM = 30; // pixels tall; on anyone smaller a rim would be all you see
 
 /** How strongly each lamp lights the middle of a thing, and from where. */
-function lampsOn(thing, lamps) {
+export function lampsOn(thing, lamps) {
   const [x, y, z] = [thing.at[0], thing.at[1] + thing.size[1] / 2, thing.at[2]];
   const found = [];
   for (const lamp of lamps) {

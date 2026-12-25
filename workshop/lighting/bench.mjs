@@ -9,6 +9,7 @@ import { open } from '../tools/game.mjs';
 
 const [folder, game] = process.argv.slice(2);
 const world = await open(process.env.MISSION ?? 'lot-13', game);
+if (process.env.CINEMATIC) for (const room of Object.values(world.rooms)) room.cinematic = process.env.CINEMATIC === 'yes';
 const { Stage } = await import(pathToFileURL(resolve(world.root, 'engine/stage.js')));
 const { width, height } = world.config.FEED;
 const art = await world.loadArt();

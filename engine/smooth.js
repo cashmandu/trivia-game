@@ -1,8 +1,10 @@
 // The picture on the feed. It is drawn at twice the size, so four looks fall in
 // each pixel, and each pixel gets the average of its four. That keeps thin
-// lines steady and edges soft as the camera moves. Lettering, labels, things
-// held up and what is on the lens go on top, pixel for pixel, and stay sharp.
+// lines steady and edges soft as the camera moves. The light of a film goes over
+// that, in rooms that have it. Lettering, labels, things held up and what is on
+// the lens go on top, pixel for pixel, and stay sharp.
 
+import { Cinematic } from './cinematic.js';
 import { Renderer } from './renderer.js';
 
 const LOOKS = 2; // side by side in a pixel, and as many one above the other
@@ -11,6 +13,7 @@ export class SmoothRenderer {
   constructor(width, height) {
     this.fine = new Renderer(width * LOOKS, height * LOOKS, { looks: LOOKS });
     this.over = new Renderer(width, height);
+    this.cinematic = null; // made when a room first asks for it
   }
 
   draw(stage, art, options) {
@@ -18,6 +21,10 @@ export class SmoothRenderer {
     fine.drawRoom(stage, art);
     over.view = stage.camera.view(over.surface.width, over.surface.height);
     averaged(fine, over);
+    if (stage.room.cinematic) {
+      this.cinematic ??= new Cinematic(over.surface.width, over.surface.height);
+      this.cinematic.draw(fine, over, stage);
+    }
     return over.drawOver(stage, art, options);
   }
 }

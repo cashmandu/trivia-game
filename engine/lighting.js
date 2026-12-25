@@ -24,13 +24,14 @@ export function lampsIn(stage) {
       color: thing.color,
       ...thing.light,
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
+      on: thing,
     }));
   const blocking = (room.walls ?? []).filter((wall) => !wall.glow).flatMap(solidParts);
   for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
   return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking));
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within }, stage, blocking) {
+function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null }, stage, blocking) {
   const [x, y, z] = at;
   let toward = null;
   if (aim) {
@@ -53,6 +54,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     bounce,
     shadows,
     view: null, // what it sees, once its shadows are worked out
+    on, // the thing it hangs on, if there is one
     inner: Math.cos(half * 0.35), // full strength inside this
     outer: Math.cos(half), // nothing outside this
     walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
