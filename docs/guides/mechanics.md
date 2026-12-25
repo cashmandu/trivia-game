@@ -107,6 +107,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | --- | --- | --- |
 | Someone goes somewhere, looks at something | `walk`, `look` | Leave out `seconds`. One `walk` with `via` for corners |
 | Hands that do something | `reach` with the two arms | The hand comes with its whole arm, 0.65 m long. Stand close enough |
+| Something heavy lands in their hands | `give` for each hand and for the thing | They go down 6 cm at once and come back up slower. Start it in the very picture after the landing: a stop in between looks like a hitch |
 | A door opens by hand | `unlatch` | Hand, handle and door in one move |
 | A doorway with a round top | `"round": true` on the doorway | The four painters' doors of Lot 13. The door is a model with the same curve |
 | Somebody else walks, runs, charges | `slide`, `charge` | Their pictures pick themselves from how they move |
@@ -167,7 +168,7 @@ Lot 13 has the same disasters, some of them built anew, and these scenes of its 
 | `piano` | A piano drops on her | Its number, straps and cable are `on` the piano, so one `slide`, `swing` and `fall` moves everything. Behind the `dark` it `shatter`s from a point under it, and she lies among the pieces |
 | `sold`, `piano`, `think quick`, `crocodile` | She bids on the lot the player named | The number is a model of pen strokes, `on` the paddle and as big as it. Each scene lets its own number `appear`, and it goes when the paddle is hidden |
 | `auction` | A crate opens | Its lid `slide`s aside in front of it. The crocodile stands far enough inside for the walls to hide its tail, and `appear`s while the lid is still shut |
-| `think quick` | A clock with explosives | The auctioneer `slide`s over to its stand, walking, and `reach`es out beside him, where the clock then `slide`s up into his open hand. So stand someone where the picture's hand meets the thing. Its flight is a take, so it turns over in the air and lands in both hands (`reach` with the pose `cup`), and from there it is `carry`ed by the camera. `flash`, `shatter` and `burst`s with `streaks` from where the clock is, on her back under a swinging chandelier |
+| `think quick` | A clock with explosives | The auctioneer `slide`s over to its stand, walking, and `reach`es out beside him, where the clock then `slide`s up into his open hand. So stand someone where the picture's hand meets the thing. Its flight is a take, so it turns over in the air and lands in both hands (`reach` with the pose `cup`), which `give` way under it, and from there it is `carry`ed by the camera. `flash`, `shatter` and `burst`s with `streaks` from where the clock is, on her back under a swinging chandelier |
 
 The next ones are out of Lot 13 since 25 December 2026. They are in the version from before: `git worktree add ../lot-13-before 604f7d1`.
 
