@@ -9038,6 +9038,7 @@
             "cross": "art/buyer-stroll.png",
             "leave": {"art":"art/buyer-run-away.png","frames":4,"steps":2,"stride":1.3},
             "approach": {"art":"art/buyer-run-up.png","frames":8,"steps":2,"stride":1.3},
+            "depart": {"art":"art/buyer-run-off.png","frames":8,"steps":2,"stride":1.3},
             "talk": {"art":"art/buyer-talk.png","frames":2,"framesPerSecond":6,"order":[0,1,1,1,1,0,1,1,1,1,1,0]},
             "surrender": "art/buyer-surrender.png",
             "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1,"stride":1.3},

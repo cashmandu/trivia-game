@@ -33,6 +33,8 @@ In the order they were made, so later is better.
 | `batch-6/`, `batch-7/` | Carter's sleeves, and hands that close |
 | `batch-8/` | `walk6.py`, `runs6.py`: walks and runs from sheets, also when both steps show the same leg. `onearm.py`, `raised_arm.py`: the bidders' arms |
 | `pushing.py` | The buyer pushing the bed: a body from one sheet, and legs that bend at hip, knee and ankle so that no foot slides. It runs as it is: cut out and split sheets 05, C22 and C23 first |
+| `slantwise.py` | **Somebody who walks or runs half-turned**, from their half-turned standing picture: the body stays, the legs bend at hip, knee and ankle and are seen at 45 degrees. For a new person, mark the hem, the hands and the joints of both legs. It runs as it is, once the sheets are cut out and split. It also makes the admirer's walk away from us |
+| `admirer_sides.py`, `badge_left.py` | The side view of the admirer from one step of his walk, and what belongs on somebody's left put back there after flipping |
 | `auctioneer.py` | One body for every pose, with the arm of each picture on it, so that his jacket stays open. All in the game's own pixels, nothing turned or scaled. It runs as it is, once sheet M6 is cut out and converted |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |

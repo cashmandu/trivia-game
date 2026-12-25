@@ -75,11 +75,11 @@ The clue is the list in his hand, although it only shows its back.
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
 
-*She walks into the museum hall, stops and admires it: the ceiling, the sculptures, the guests.*
+*She walks into the museum hall, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time.*
 
 ## Question ½: the admirer
 
-*A guest with white hair and a plum dinner jacket walks up to Carter and bows slightly.*
+*The guest walks straight up to Carter and bows slightly.*
 
 **Guest:** Madam, you look absolutely ravishing tonight.
 
@@ -114,7 +114,7 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I LOVE *(that co
   - Carter: "Ew."
   - Guest, as Carter turns and walks away: "Wait, wait! I have a third one!"
 
-After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
+After every wrong answer the guest scoffs and walks back to his group. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 

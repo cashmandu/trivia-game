@@ -271,8 +271,10 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 
 | Look | Shown while they are |
 | --- | --- |
-| `walk` | Walking, mostly toward the viewer |
+| `walk` | Walking toward the viewer |
+| `approach` | Walking slantwise toward the viewer, half-turned. Drawn heading right, and can have a `left`. Optional: without it, `walk` or `cross` shows, whichever is nearer |
 | `cross` | Walking sideways. Draw them heading right; it is flipped for left. Someone with a flower or a badge on one side needs a second strip, heading left, with it where it belongs, in `left`, such as `"left": "art/buyer-cross-left.png"` |
+| `depart` | Walking slantwise away, half-turned. Drawn heading right, and can have a `left`. Optional: without it, `cross` or `leave` shows |
 | `leave` | Walking away, seen from behind |
 | `leap` | In the air, seen from behind, for a `slide` away from us with a `leap`. Without it they keep the stride they left the ground with |
 | `run` | Running sideways, drawn heading right, above 3.2 metres a second. Without it, `cross` shows |
@@ -281,6 +283,8 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `startled` | Hands up in fright. Shows for a moment when something heavy lands or breaks close by |
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
+
+**Which one shows depends on the angle between their path and the line from them to the viewer**, wherever the viewer looks: `walk` at 0 degrees, `approach` at 45, `cross` at 90, `depart` at 135, `leave` at 180, each up to half way to the next one the person has. Round a corner they go from one to the next, a picture each. Someone who only has `approach` or `depart` uses it for straight up and straight away too, such as a runner who never does that. `node workshop/tools/angles.mjs <scenario>` lists every walk whose picture doesn't fit.
 
 For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. Any picture of someone may be wider or narrower than `art`, such as for a long step or an arm held out, but must be as tall. Its middle stays where it is. A strip can have a `stride` of its own, such as for a run.
 

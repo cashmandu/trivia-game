@@ -262,10 +262,40 @@ def px_curve(at, values, u):
     from scipy.interpolate import PchipInterpolator
     return float(PchipInterpolator(at, values)(u))
 
+def runner(name, man, hips, middle, cloth, shoe, down, bare, face, higher, bob=(1, 2, 0, -1)):
+    """Someone who runs, from a picture of their body with nothing but the body in it, `hips` in it, the further one first, and one
+    leg for both sides. `bare`: where in the picture trousers may show above the hem. `face`: what has to come out clearest."""
+    palette = palette_of('buyer', 'buyer-run', 'buyer-stroll', 'buyer-leave'); cell, half, h = 4.11, 62, 156; metre = 342
+    room = 200; big = (900, 700); shift = np.array([room, room]); hip, knee, ankle = cloth.joints; tall_hip = (cloth.floor - hip[1]) / metre - .03
+    floor = hips[0][1] + tall_hip * metre; out = []
+    y, x = np.indices(big); free = bare(x - room, y - room)
+    pad = lambda a: np.pad(a, ((room, big[0] - room - a.shape[0]), (room, big[1] - room - a.shape[1])) + ((0, 0),) * (a.ndim - 2), mode='edge' if a.ndim > 2 else 'constant')
+    box = lambda dx=0, dy=0: (middle + room - (half - dx) * cell, floor + room - (h - higher - dy) * cell, middle + room + (half + dx) * cell, floor + room + (higher + dy) * cell)
+    rgb, alpha = pad(man[..., :3]), pad(man[..., 3]); lab = rgb2lab(rgb).astype(np.float32); solid = (alpha > px.SOLID).astype(np.float32)
+    clear = np.zeros(big, bool); clear[room + face[1]:room + face[3], room + face[0]:room + face[2]] = True; clear &= solid > 0
+    rows, columns = np.nonzero(clear); real = ndi.gaussian_filter(lab[..., 0], cell / 3)[clear]; best = None
+    for dy in np.arange(-.5, .5, .25):
+        for dx in np.arange(-.5, .5, .25):
+            b = box(dx, dy); small, _ = px.shrink_crisply(lab, solid, b, (2 * half, h), cell)
+            q = np.corrcoef(small[np.clip(((rows + .5 - b[1]) / cell).astype(int), 0, h - 1), np.clip(((columns + .5 - b[0]) / cell).astype(int), 0, 2 * half - 1), 0], real)[0, 1]
+            if best is None or q > best[0]: best = q, b
+    b = best[1]; print(f'{name}: face {best[0]:.2f}')
+    top = pixels_of(np.dstack([rgb, alpha]), np.ones(big, np.float32), b, (2 * half, h), cell, palette)
+    for k in range(FRAMES):
+        low = bob[k % 4]; picture = np.zeros(big + (3,), np.float32), np.zeros(big, np.float32)
+        for at, phase, dark in ((hips[0], .5, .8), (hips[1], 0, 1)):
+            ahead, up, pitch = running((k / FRAMES + phase) % 1, 1.3, .3, .33)
+            h3, a3 = np.array([0, tall_hip - low * cell / metre]), np.array([ahead, up])
+            k3 = knee_between(h3, a3, (knee[1] - hip[1]) / metre, (ankle[1] - knee[1]) / metre)
+            now = [np.array(at) + shift + np.array([a[0] * SEEN, (tall_hip - a[1]) + a[0] * down]) * metre for a in (h3, k3, a3)]
+            piece = over(shoe.pitched(pitch, now[2], big), cloth.bent(now, big)); picture = over(picture, (piece[0] * dark, piece[1]))
+        below = pixels_of(np.dstack(picture), free.astype(np.float32), b, (2 * half, h), cell, palette)
+        now = px.shifted(top, 0, low); out.append(np.where(now[..., 3:] > 0, now, below).astype(np.uint8))
+    return out
+
 def buyer_runs_up():
     """His upper body as he runs slantwise toward us on the sheet, without the case. Legs from where he stands half-turned."""
     man, stands = figure('M3-Buyer-turning-4'), figure('M3-Buyer-turning-1')
-    palette = palette_of('buyer', 'buyer-run', 'buyer-stroll', 'buyer-leave'); cell, half, h = 4.11, 62, 156; metre = 342
     # The case goes. Its handle ran through his fist, and one of its corners hid a little of his jacket.
     fist = [(47, 236), (76, 236), (83, 258), (85, 270), (80, 277), (74, 280), (66, 279), (50, 270), (46, 258)]
     upper = [(-5, -5), (300, -5), (300, 250), (222, 250), (216, 300), (210, 322), (200, 329), (194, 329), (184, 296), (182, 262), (168, 290), (150, 312), (138, 319), (128, 319), (114, 315), (100, 304), (90, 291), (88, 280), (92, 262), (98, 240), (84, 236), (40, 236), (-5, 236)]
@@ -273,43 +303,32 @@ def buyer_runs_up():
     corner = within(shape, [(84, 274), (92, 284), (118, 296), (118, 322), (84, 322)]) > .3; brass = (man[..., 0] - man[..., 2] > .22) & (Y > 262)
     handle = brass & (within(shape, fist) > .2) & (X > 70) & (man[..., 0] < .8)
     gone = (corner & (X < 116) & (brass | (man[..., 3] < .9) | (man[..., :3].max(-1) < .45))) | ndi.binary_dilation(handle, iterations=1)
-    whole = np.where(corner, 1, man[..., 3]); whole = np.where(handle, 1, whole)
+    whole = np.where(corner | handle, 1, man[..., 3])
     man = np.dstack([carried_on(man[..., :3], (man[..., 3] > .95) & ~gone & ~(brass & corner)), whole * body])
-    hips = [np.array([170., 296]), np.array([138., 296])]; middle = 156     # the further one first
     cloth = leg(stands, [(128, 330), (190, 330), (189, 360), (186, 400), (182, 460), (180, 520), (183, 560), (184, 578), (162, 585), (140, 580), (141, 540), (138, 480), (136, 420), (131, 390), (130, 360)], [(160, 330), (160, 455), (161, 580)], 350, 612)
     shoe = Shoe(stands, [(138, 576), (184, 572), (224, 600), (226, 620), (138, 620)], (161, 580), SINKS)
-    room = 200; big = (900, 700); shift = np.array([room, room]); hip, knee, ankle = cloth.joints; tall_hip = (cloth.floor - hip[1]) / metre - .03
-    floor = hips[0][1] + tall_hip * metre; higher = 5; out = []
-    y, x = np.indices(big); bare = (y - room > 318) | ((x - room > 112) & (x - room < 205))       # not between his arm and his jacket
-    pad = lambda a: np.pad(a, ((room, big[0] - room - a.shape[0]), (room, big[1] - room - a.shape[1])) + ((0, 0),) * (a.ndim - 2), mode='edge' if a.ndim > 2 else 'constant')
-    box = lambda dx=0, dy=0: (middle + room - (half - dx) * cell, floor + room - (h - higher - dy) * cell, middle + room + (half + dx) * cell, floor + room + (higher + dy) * cell)
-    rgb, alpha = pad(man[..., :3]), pad(man[..., 3]); lab = rgb2lab(rgb).astype(np.float32); solid = (alpha > px.SOLID).astype(np.float32)
-    face = np.zeros(big, bool); face[room + 25:room + 85, room + 200:room + 275] = True; face &= solid > 0; rows, columns = np.nonzero(face); real = ndi.gaussian_filter(lab[..., 0], cell / 3)[face]; best = None
-    for dy in np.arange(-.5, .5, .25):
-        for dx in np.arange(-.5, .5, .25):
-            b = box(dx, dy); small, _ = px.shrink_crisply(lab, solid, b, (2 * half, h), cell)
-            q = np.corrcoef(small[np.clip(((rows + .5 - b[1]) / cell).astype(int), 0, h - 1), np.clip(((columns + .5 - b[0]) / cell).astype(int), 0, 2 * half - 1), 0], real)[0, 1]
-            if best is None or q > best[0]: best = q, b
-    b = best[1]; print(f'buyer-approach-run: face {best[0]:.2f}')
-    top = pixels_of(np.dstack([rgb, alpha]), np.ones(big, np.float32), b, (2 * half, h), cell, palette)
-    for k in range(FRAMES):
-        low = (1, 2, 0, -1)[k % 4]; picture = np.zeros(big + (3,), np.float32), np.zeros(big, np.float32)
-        for at, phase, dark in ((hips[0], .5, .8), (hips[1], 0, 1)):
-            ahead, up, pitch = running((k / FRAMES + phase) % 1, 1.3, .3, .33)
-            h3, a3 = np.array([0, tall_hip - low * cell / metre]), np.array([ahead, up])
-            k3 = knee_between(h3, a3, (knee[1] - hip[1]) / metre, (ankle[1] - knee[1]) / metre)
-            now = [at + shift + np.array([a[0] * SEEN, (tall_hip - a[1]) + a[0] * SINKS]) * metre for a in (h3, k3, a3)]
-            piece = over(shoe.pitched(pitch, now[2], big), cloth.bent(now, big)); picture = over(picture, (piece[0] * dark, piece[1]))
-        below = pixels_of(np.dstack(picture), bare.astype(np.float32), b, (2 * half, h), cell, palette)
-        now = px.shifted(top, 0, low); out.append(np.where(now[..., 3:] > 0, now, below).astype(np.uint8))
-    return out
+    between = lambda x, y: (y > 318) | ((x > 112) & (x < 205))          # not between his arm and his jacket
+    return runner('buyer-run-up', man, [(170, 296), (138, 296)], 156, cloth, shoe, SINKS, between, (200, 25, 275, 85), 5)
+
+def buyer_runs_off():
+    """The same away from us: his body as he stands half-turned away, leaning forward a little, without the case."""
+    man = figure('M3-Buyer-turning-3'); shape = man.shape[:2]
+    fist = [(168, 322), (194, 322), (197, 345), (193, 352), (190, 356), (183, 360), (178, 361), (173, 357), (175, 350), (173, 346), (168, 348), (166, 345), (169, 338)]
+    hand = [(18, 320), (30, 320), (30, 342), (36, 344), (36, 360), (18, 350)]
+    upper = [(-5, -5), (235, -5), (235, 330), (166, 330), (162, 343), (131, 346), (90, 346), (27, 341), (24, 330), (-5, 330)]
+    cloth = leg(man, [(34, 330), (97, 330), (95, 390), (88, 420), (80, 470), (74, 510), (70, 540), (71, 580), (64, 590), (35, 592), (31, 560), (28, 520), (30, 480), (35, 420), (35, 370)], [(65, 330), (54, 462), (50, 588)], 350, 618)
+    shoe = Shoe(man, [(30, 586), (66, 578), (84, 580), (84, 622), (30, 622)], (50, 588), -SINKS)
+    body = np.maximum.reduce([within(shape, p) for p in (upper, fist, hand)]); piece = np.dstack([man[..., :3], man[..., 3] * body])
+    lean = np.tan(np.radians(7)); Y, X = np.indices((shape[0], shape[1] + 60), dtype=np.float32); x = X - (340 - Y) * lean
+    leans = np.dstack([ndi.map_coordinates(piece[..., i], [Y, x], order=1, mode='nearest' if i < 3 else 'constant') for i in range(4)])
+    return runner('buyer-run-off', leans, [(66, 330), (118, 330)], 96, cloth, shoe, -SINKS, lambda x, y: (y > 362) | ((y > 338) & (x > 34)), (95, 5, 170, 80), 3)
 
 PEOPLE = {
     'admirer-depart': (admirer_away, 'admirer-quarter-back', ('admirer', 'admirer-leave', 'admirer-cross', 'admirer-walk'), dict(step=.6, higher=2, lift=26)),
     'dealer-depart': (dealer_away, 'dealer-quarter-back', ('dealer', 'dealer-leave', 'dealer-cross', 'dealer-quarter-back'), dict(step=.55, higher=2, lift=26)),
 }
 
-OTHERS = {'admirer-leave': admirer_leaves, 'buyer-run-up': buyer_runs_up}
+OTHERS = {'admirer-leave': admirer_leaves, 'buyer-run-up': buyer_runs_up, 'buyer-run-off': buyer_runs_off}
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
