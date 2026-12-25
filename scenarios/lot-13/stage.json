@@ -1578,11 +1578,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [-18.4,6.86,26.52],
-          "facing": 143,
-          "tip": 139,
+          "facing": 299,
+          "tip": 129,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":12,"strength":0.9,"color":"#fff6e6","aim":[-21.2,1.6,30.2],"spread":34,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":12,"strength":0.9,"color":"#fff6e6","aim":[-12.7,1.6,23.4],"spread":34,"up":-0.1,"bounce":0,"shadows":true}
         },
         "gallery spot 17": {
           "label": "Spotlight",
@@ -2781,7 +2781,6 @@
             "grip": {"art":"shared/art/carter-left-grip.png","frames":6,"holds":[0.002,0.068]},
             "press": {"art":"shared/art/carter-left-press.png","frames":6,"holds":[0.011,0.083]},
             "steer": {"art":"shared/art/carter-left-steer.png","frames":6,"holds":[0.016,0.104]},
-            "tug": {"art":"shared/art/carter-left-tug.png","frames":6,"holds":[0.022,-0.029]},
             "spread": {"art":"shared/art/carter-left-spread.png","frames":6,"holds":[0.008,0.076]},
             "point": {"art":"shared/art/carter-left-point.png","frames":6,"holds":[0.001,0.177]},
             "hold": {"art":"shared/art/carter-left-hold.png","frames":6,"holds":[0.004,0.067]},
@@ -2808,7 +2807,6 @@
             "press": {"art":"shared/art/carter-right-press.png","frames":6,"holds":[-0.008,0.09]},
             "steer": {"art":"shared/art/carter-right-steer.png","frames":6,"holds":[-0.009,0.101]},
             "drop": {"art":"shared/art/carter-right-drop.png","frames":6,"holds":[-0.042,0.115]},
-            "tug": {"art":"shared/art/carter-right-tug.png","frames":6,"holds":[-0.038,0.125]},
             "spread": {"art":"shared/art/carter-right-spread.png","frames":6,"holds":[-0.004,0.083]},
             "hold": {"art":"shared/art/carter-right-hold.png","frames":6,"holds":[-0.004,0.067]},
             "take": {"art":"shared/art/carter-right-take.png","frames":6,"holds":[-0.023,0.154]},
@@ -3448,12 +3446,12 @@
         "second sculpture": {"label":"Golden rings","shape":"model","size":[1.54,1.672,1.085],"at":[-21.6,0.9,24],"facing":60,"color":"#c9973a","model":"models/golden-rings.json"},
         "third plinth": {"label":"Plinth","shape":"model","size":[1.125,0.9,1.125],"at":[-12.3,9],"color":"#dcd8ce","model":"models/white-plinth.json"},
         "third sculpture": {"label":"Blue column","shape":"model","size":[0.354,1.8,0.354],"at":[-12.3,0.9,9],"facing":"east","color":"#2f4f9e","model":"models/blue-column.json"},
-        "fourth plinth": {"label":"Plinth","shape":"model","size":[1.125,0.9,1.125],"at":[-21.2,30.2],"color":"#dcd8ce","model":"models/white-plinth.json"},
+        "fourth plinth": {"label":"Plinth","shape":"model","size":[1.125,0.9,1.125],"at":[-12.7,23.4],"color":"#dcd8ce","model":"models/white-plinth.json"},
         "fourth sculpture": {
           "label": "Balanced pebbles",
           "shape": "model",
           "size": [0.989,1.781,0.747],
-          "at": [-21.2,0.9,30.2],
+          "at": [-12.7,0.9,23.4],
           "facing": -60,
           "color": "#a5643f",
           "model": "models/balanced-pebbles.json"
@@ -4784,7 +4782,7 @@
         "four-door guest 7": {
           "label": "Guest",
           "size": [0.59,1.62],
-          "at": [-12.28,23.22],
+          "at": [-21.3,29.6],
           "color": "#ad4432",
           "art": "art/guest-woman-30.png",
           "facing": 194,
@@ -4800,7 +4798,7 @@
         "four-door guest 8": {
           "label": "Guest",
           "size": [0.63,1.71],
-          "at": [-12.08,24.51],
+          "at": [-21.1,30.89],
           "color": "#663c2f",
           "art": "art/guest-man-32.png",
           "facing": 12,

@@ -249,11 +249,11 @@ After every wrong answer:
 
 **Baron** *(as she leaves)*: Charming girl. Obviously a spy.
 
-*Carter crosses to the bronze loop, stops, and gazes at a guest’s red dress.*
+*Carter crosses the room, stops, and gazes at a sculpture of balanced pebbles.*
 
 **Director:** No, the doors.
 
-*Carter keeps looking at the dress.*
+*Carter keeps looking at the pebbles.*
 
 **Director:** Carter. Doors.
 
