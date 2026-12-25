@@ -9382,7 +9382,7 @@
         {
           "from": [-11.05,0],
           "to": [11.05,0],
-          "height": 8.4,
+          "height": 6.8,
           "color": "#cdb181",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0},
           "doorways": [{"along":11.05,"width":3,"height":3.4}]
@@ -9390,14 +9390,14 @@
         {
           "from": [-14,0],
           "to": [-11.05,0],
-          "height": 4,
+          "height": 6.8,
           "color": "#cdb181",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0}
         },
         {
           "from": [11.05,0],
           "to": [14,0],
-          "height": 4,
+          "height": 6.8,
           "color": "#cdb181",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0}
         },
@@ -12032,6 +12032,141 @@
           "glow": true,
           "light": {"reach":5,"strength":1.05,"up":0.2},
           "with": "city"
+        },
+        "museum floors low": {"label":"Museum","shape":"model","size":[28,11.83,4.38],"at":[0,4.12,1],"color":"#c2a472","model":"models/museum-floors-low.json","covers":false},
+        "museum floors high": {"label":"Museum","shape":"model","size":[28.7,32.15,17.5],"at":[0,9,7.5],"color":"#c2a472","model":"models/museum-floors-high.json","covers":false},
+        "museum banners": {"label":"Museum","shape":"model","size":[15.06,8.88,1],"at":[0,14.2,-0.5],"color":"#c2a472","model":"models/museum-banners.json","covers":false},
+        "museum floodlight 1": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [-9,12.2,-19.2],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[-3,21,0],"spread":74,"reach":46,"strength":0.75,"bounce":0}
+        },
+        "museum floodlight 2": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [9,9.8,-19.2],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[3,21,0],"spread":74,"reach":46,"strength":0.75,"bounce":0}
+        },
+        "museum front light 1": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [-4.2,11.42,-0.95],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[-4.2,19,-0.1],"spread":95,"reach":18,"strength":2.2,"bounce":0}
+        },
+        "museum front light 2": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [0,11.42,-0.95],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[0,19,-0.1],"spread":95,"reach":18,"strength":2.2,"bounce":0}
+        },
+        "museum front light 3": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [4.2,11.42,-0.95],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[4.2,19,-0.1],"spread":95,"reach":18,"strength":2.2,"bounce":0}
+        },
+        "museum wing light 1": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [-10.1,11.42,-0.75],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[-10.1,18,0],"spread":120,"reach":17,"strength":2,"bounce":0}
+        },
+        "museum wing light 2": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [10.1,11.42,-0.75],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[10.1,18,0],"spread":120,"reach":17,"strength":2,"bounce":0}
+        },
+        "museum side light 1": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [-19,12.4,4],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[-14,20,6],"spread":130,"reach":24,"strength":1.5,"bounce":0}
+        },
+        "museum side light 2": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [19,12.4,4],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[14,20,6],"spread":130,"reach":24,"strength":1.5,"bounce":0}
+        },
+        "museum top light 1": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [-9.4,24.95,-1],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[-9.4,30,-0.1],"spread":130,"reach":12,"strength":2.4,"bounce":0}
+        },
+        "museum top light 2": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [0,24.95,-1],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[0,30,-0.1],"spread":130,"reach":12,"strength":2.4,"bounce":0}
+        },
+        "museum top light 3": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.4,0.2,0.24],
+          "at": [9.4,24.95,-1],
+          "color": "#ffd9a0",
+          "model": "models/museum-front-lamp.json",
+          "covers": false,
+          "glow": true,
+          "light": {"up":0.17,"aim":[9.4,30,-0.1],"spread":130,"reach":12,"strength":2.4,"bounce":0}
         }
       }
     },
