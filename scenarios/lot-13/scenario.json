@@ -1002,16 +1002,12 @@
         {"move":"appear","thing":"right roller"},
         {"together":[{"move":"open","thing":"left wall panel"},{"move":"open","thing":"right wall panel"}]},
         {
-          "together": [{"move":"slide","thing":"left roller","to":[-39.2,21.7],"seconds":1.4},{"move":"slide","thing":"right roller","to":[-39.2,24.7],"seconds":1.4}]
+          "together": [{"move":"slide","thing":"left roller","to":[-39.03,21.95],"seconds":1.4},{"move":"slide","thing":"right roller","via":[[-40.2,25.5]],"to":[-39.03,24.45],"seconds":1.4}]
         },
-        {"move":"appear","thing":"canvas"},
-        {"move":"appear","thing":"more canvas"},
         {
           "together": [
-            {"move":"circle","thing":"left roller","turns":2,"closeTo":0.7,"seconds":3},
-            {"move":"circle","thing":"right roller","turns":2,"closeTo":0.7,"seconds":3},
-            {"move":"circle","thing":"canvas","turns":2,"closeTo":0.4,"seconds":3},
-            {"move":"circle","thing":"more canvas","turns":2,"closeTo":0.4,"seconds":3},
+            {"move":"bundle","thing":"left roller","cloth":"canvas","shows":0.6,"seconds":3},
+            {"move":"bundle","thing":"right roller","cloth":"more canvas","shows":0.6,"seconds":3},
             {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"Okay, this is, like, super slimming."}]},
             {"inOrder":[{"pause":2.2},{"move":"cover","with":"dark","seconds":0.8}]}
           ]
@@ -1071,14 +1067,19 @@
           "together": [
             {"move":"reach","thing":"left arm","away":true,"hurry":true},
             {"move":"reach","thing":"right arm","away":true,"hurry":true},
-            {"move":"burst","at":[-40,1.2,23.2],"color":"#fff1cc","art":"art/debris-paper.png","frames":4,"size":0.12,"count":120,"speed":3},
-            {"move":"shower","color":"#fff1cc","art":"art/debris-paper.png","frames":4,"size":0.12,"count":500,"radius":0.8,"seconds":2},
+            {"move":"burst","at":[-40.02,1.1,23.2],"color":"#fff6e4","form":"strip","flutters":1.1,"size":0.15,"count":270,"speed":10},
+            {"move":"shower","color":"#fff6e4","form":"strip","flutters":1.1,"size":0.15,"count":270,"radius":0.9,"seconds":1.6},
             {"speaker":"carter","line":"I just got my nails done!"}
           ]
         },
         {"move":"appear","thing":"last sheet"},
-        {"move":"slide","thing":"last sheet","to":[-40.2,1.2,23.2],"seconds":1.6},
-        {"pause":1.2},
+        {
+          "together": [
+            {"move":"flutter","thing":"last sheet","to":[-40.4,1.21,23.24],"swing":-0.22,"lean":10},
+            {"inOrder":[{"pause":1.3},{"move":"walk","to":[-39.7,23.2],"look":[-40.4,1.2,23.24]}]}
+          ]
+        },
+        {"pause":1.4},
         {"move":"cover","with":"dark","seconds":0.5}
       ],
       "result": "failure",
