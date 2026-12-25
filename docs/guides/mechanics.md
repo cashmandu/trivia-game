@@ -145,10 +145,16 @@ Lot 13 has the same disasters, some of them built anew, and these scenes of its 
 | Scene | What happens | Recipe |
 | --- | --- | --- |
 | `the handbag` | A dog and a lady fight over a bag | One take in four parts, played with `act`. [How takes are made](animation.md#takes-when-bodies-and-things-touch) |
-| `sold`, `the banana` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |
+| `the banana`, `philistine` | A banana is peeled off a wall and eaten, and a fresh one is taped up | Two takes. In the first, both of Carter's arms play, with a `pose` for each picture, and an arm with a `strip` of its own holds the banana while it is peeled and bitten. The tape is a model with `shapes` from flat to peeled off. In the second, the guard's `strip` plays in the plane of the wall, and the banana and the tape are models that go from his hand to the canvas |
+| `sold`, `gone with the bed` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |
 | `piano` | A piano drops on her | Its number, straps and cable are `on` the piano, so one `slide`, `swing` and `fall` moves everything. Behind the `dark` it `shatter`s from a point under it, and she lies among the pieces |
 | `auction` | A crate opens | Its lid `slide`s aside in front of it. The crocodile stands far enough inside for the walls to hide its tail, and `appear`s while the lid is still shut |
 | `think quick` | A clock with explosives | The auctioneer `slide`s over to its stand, walking, and `reach`es out beside him, where the clock then `slide`s up into his open hand. So stand someone where the picture's hand meets the thing. Its flight is a take, so it turns over in the air and lands in both hands (`reach` with the pose `cup`), and from there it is `carry`ed by the camera. `flash`, `shatter` and `burst`s with `streaks` from where the clock is, on her back under a swinging chandelier |
+
+The next ones are out of Lot 13 since 25 December 2026. They are in the version from before: `git worktree add ../lot-13-before 604f7d1`.
+
+| Scene | What happens | Recipe |
+| --- | --- | --- |
 | `claim ticket` | Rammed with the bed | `push` straight at her with `hurry` and `rollingOut`. As it arrives, the camera is `carry`ed by an invisible hook, which is `throw`n over the counter and then `slide`s along the rail |
 | `norway` | The bed is found | It stands there all along under a heap of coats. The heap is one thing, and a short `throw` lets it slide to the floor |
 | `the way out` | Carter pushes the bed herself | Both arms `reach` for the rail `on` the bed with the pose `grip`, then one `push` without `by`, 22 seconds long, with the whole route in `via` |

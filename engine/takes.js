@@ -30,9 +30,9 @@ export function showTake(stage, { things }, picture) {
     const arm = thing.shape === 'arm';
     if (tracks.at) thing.at = [...at(tracks.at)];
     if (tracks.at && arm) holdAt(thing, thing.at);
+    if (tracks.pose) grasps(thing, ...at(tracks.pose));
     if (tracks.picture) thing.piece = at(tracks.picture);
     if (tracks.picture && !arm) thing.size = thing.strip.size;
-    if (tracks.pose) grasps(thing, ...at(tracks.pose));
     if (tracks.roll && arm) thing.turn = at(tracks.roll);
     if (tracks.shape) thing.shaped = at(tracks.shape);
     if (tracks.line) thing.line = at(tracks.line);
@@ -51,10 +51,12 @@ export function problemsWithTake(take, things) {
     ...Object.entries(acting).flatMap(([name, tracks]) => {
       if (!things[name]) return [`moves "${name}", which is not in the room`];
       const unknown = Object.keys(tracks).filter((key) => key !== 'from' && !SETTINGS.includes(key));
-      const { strip, shapes = [] } = things[name];
+      const { strip, shapes = [], shape, looks = {} } = things[name];
       return [
         ...unknown.map((key) => `gives "${name}" an unknown "${key}"; use ${SETTINGS.join(', ')}`),
         ...(tracks.picture?.some((n) => n !== null && !(n >= 0 && n < (strip?.frames ?? 0))) ? [`shows a picture of "${name}" that its "strip" does not have`] : []),
+        ...(tracks.pose && shape !== 'arm' ? [`gives "${name}" a "pose", which only arms have`] : []),
+        ...(shape === 'arm' && tracks.pose?.some(([pose, closed]) => (pose !== 'open' && !looks[pose]) || !(closed >= 0 && closed <= 1)) ? [`gives "${name}" a "pose" that is not one of its "looks" with a number from 0 to 1`] : []),
         ...(tracks.shape?.some((shares) => shares.length !== shapes.length) ? [`needs one number in "shape" for each of the "shapes" of "${name}"`] : []),
       ];
     }),

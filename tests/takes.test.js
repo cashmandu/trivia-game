@@ -70,6 +70,45 @@ test('mistakes in a take are found', () => {
   assert.match(problemsWithTake({ ...take, things: { dog: { mood: [1] } } }, things)[0], /"mood"/);
 });
 
+const arm = {
+  shape: 'arm', hand: 'right', size: [0.2, 0.3], at: [0, 0], hidden: true, art: 'open.png', limb: 'arm.png',
+  looks: { pinch: { art: 'pinch.png', frames: 6, holds: [0, 0.1] } }, strip: { art: 'peeling.png', frames: 2, size: [0.2, 0.4], holds: [0.05, 0.1] },
+};
+const peeling = {
+  framesPerSecond: 12,
+  count: 4,
+  things: { hand: { at: [[0, 1.4, 3], [0.1, 1.4, 3], [0.2, 1.4, 3], [0.3, 1.4, 3]], pose: [['open', 0], ['pinch', 0.5]], picture: [null, null, 0, 1], roll: [0, 10], shown: [1] } },
+};
+
+test('the hands of the person on the feed can play in a take', () => {
+  const stage = new Stage({ hall: { ...rooms.hall, takes: { peeling }, things: { hand: arm } } });
+  stage.enter('hall');
+  const step = moves.act.start(stage, { take: 'peeling' });
+  const hand = stage.thing('hand');
+  step(1 / 4);
+  assert.deepEqual([hand.reach.to.at, hand.grasp, hand.turn, hand.visible], [[0.1, 1.4, 3], { from: 'pinch', to: 'pinch', amount: 0.5 }, 10, true]);
+  assert.equal(hand.piece, null);
+  step(1);
+  assert.equal(hand.piece, 1); // a picture of its own, with something long in the hand
+  assert.deepEqual([hand.size, hand.reach.to.at], [arm.size, [0.3, 1.4, 3]]);
+  const drawn = (art) => new Renderer(160, 90).draw(stage, new Map(art)).pixels.filter((pixel) => pixel === 0xff00ff00).length;
+  const green = new Surface(8, 16);
+  green.pixels.fill(0xff00ff00);
+  assert.equal(drawn([]), 0);
+  assert.ok(drawn([['peeling.png', imageArt(green, { frames: 1 })]]) > 0);
+  // The next reach takes its hand back to the usual pictures.
+  moves.reach.start(stage, { thing: 'hand', to: [0, 1.3, 3], pose: 'pinch' })(1);
+  assert.equal(hand.piece, null);
+});
+
+test('mistakes in the poses of hands are found', () => {
+  const wrong = (tracks, thing = arm) => problemsWithTake({ ...peeling, things: { hand: tracks } }, { hand: thing });
+  assert.deepEqual(problemsWithTake(peeling, { hand: arm }), []);
+  assert.match(wrong({ pose: [['wave', 1]] })[0], /"looks"/);
+  assert.match(wrong({ pose: [['pinch', 2]] })[0], /"looks"/);
+  assert.match(wrong({ pose: [['pinch', 1]] }, things.dog)[0], /only arms/);
+});
+
 test('the pictures of a strip can be in rows', () => {
   const whole = new Surface(4, 4);
   whole.pixels.forEach((_, i) => (whole.pixels[i] = 1 + (i % 4 >> 1) + 2 * (i >> 3)));

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1328 360" font-family='Jost, Futura, "Century Gothic", sans-serif'>
-<title>The Last Lot, ceiling heights</title>
-<rect width="1328" height="360" fill="#0b1d38"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1107 360" font-family='Jost, Futura, "Century Gothic", sans-serif'>
+<title>Lot 13, ceiling heights</title>
+<rect width="1107" height="360" fill="#0b1d38"/>
 <rect x="5" y="98" width="100.77" height="208" fill="#e3d3b4"/>
 <rect x="15" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
 <text x="55.38" y="90" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">8 m</text>
@@ -8,7 +8,7 @@
 <rect x="115.77" y="170.8" width="100.77" height="135.2" fill="#e3d3b4"/>
 <rect x="125.77" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
 <text x="166.15" y="162.8" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">5.2 m</text>
-<text x="166.15" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Hallway</text>
+<text x="166.15" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Art hallway</text>
 <rect x="226.54" y="116.2" width="100.77" height="189.8" fill="#e3d3b4"/>
 <rect x="236.54" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
 <text x="276.92" y="108.2" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">7.3 m</text>
@@ -47,13 +47,5 @@
 <rect x="1011.92" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
 <text x="1052.31" y="220" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">3 m</text>
 <text x="1052.31" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Back corridor</text>
-<rect x="1112.69" y="202" width="100.77" height="104" fill="#e3d3b4"/>
-<rect x="1122.69" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
-<text x="1163.08" y="194" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">4 m</text>
-<text x="1163.08" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Cloakroom</text>
-<rect x="1223.46" y="46" width="100.77" height="260" fill="#e3d3b4"/>
-<rect x="1233.46" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
-<text x="1273.85" y="38" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">Open air</text>
-<text x="1273.85" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Cargo pier</text>
-<path d="M0 306H1328" stroke="#f6efdc" stroke-width="2"/>
+<path d="M0 306H1107" stroke="#f6efdc" stroke-width="2"/>
 </svg>

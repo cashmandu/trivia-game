@@ -45,6 +45,7 @@ A take is worked out beforehand, one picture after the other, and the game only 
 | --- | --- |
 | `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first. `lot-13/` holds what is in Lot 13 now, where he stands beside the door: `c19.py` makes his pictures, `takes13.py` the shot |
 | `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
+| `banana/` | Carter peels a banana off a wall and eats it, and a guard tapes up another. A thing between palm and fingers, tape that bends, a guard whose arms reach real things on the wall |
 
 ## The rest
 

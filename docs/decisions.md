@@ -64,7 +64,10 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - The dog runs off with the handbag, Carter doesn't run after it, and nobody mentions the bag again for now.
 - The auction question has four things on stage with four different Roman numerals. One is the bed.
 - The buyer pushes the bed down the hallway on its wheels.
-- **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word.
+- **Lot 13 stops once he is out of view** (25 December). Everything after that is cut and [kept](story/mission-1/after-the-chase.md): the coatroom, the curb and the fall through time.
+- **The banana is in the opening of Lot 13,** in a hallway with art between the first room and the four-door room, taped to the middle of a white canvas. Its guard has the same face as before and wears red. In the original it stays in the back hallway.
+- When Carter picks up the banana, it is a flat picture like her hand, because the hand has to close around it. Everywhere else it is a model.
+- **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word. Three are waiting there now.
 - The house never says "thirteen", so Lot 13 is printed as XLIV. (Claude's idea, not turned down.)
 - The concierge asks for her name in a language picked at random.
 - In the small talk, wrong answers have no real consequence. The same goes for the admirer and the banana.

@@ -1,6 +1,6 @@
 # The museum guard
 
-Guards a banana that is taped to a wall, and carries spare ones.
+Guards a banana that is taped to a wall, and carries spare ones. In Lot 13 he stands in the hallway with the art, beside the rope, and later in the back hallway. In the original he is only in the back hallway.
 
 | | |
 | --- | --- |
@@ -19,16 +19,19 @@ Outraged on behalf of art.
 
 ## What they look like
 
-About 60, grey moustache, thin face. **Dark green uniform**, green cap with a gold badge, black tie.
+About 60, grey moustache, thin face. **In Lot 13 a crimson uniform**, crimson cap with a gold badge, black tie, black shoes. In the original the same uniform is dark green.
 
 ## Hands and what they carry
 
-A fresh banana in the inside pocket of his jacket, and tape.
+A fresh banana in the inside pocket of his jacket, and tape. He takes the banana out with his left hand and tapes with his right.
 
 ## Pictures
 
 `C14` and `C28`. In [`workshop/pictures`](../../workshop/pictures/README.md).
 
+Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 41 pictures of taping up a banana, `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. They play in the take `taping up another`. [How they were made](../../workshop/archive/takes/banana).
+
 ## Watch out for
 
-- He isn’t [the gallery guard](gallery-guard.md) in crimson.
+- He isn’t [the gallery guard](gallery-guard.md), who has a full dark moustache and gold braid. In Lot 13 both wear crimson, but nobody sees them together.
+- His limp in the older walk is gone in Lot 13: the fourth picture of `museum-guard-walk.png` showed the same leg in front as the second.
