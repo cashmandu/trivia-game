@@ -10,7 +10,7 @@ What the game is made with. **Nothing here is part of the game**: it never loads
 
 ## The tools
 
-Run them from the game's folder. The first eight need only Node, version 20 or later, like the game.
+Run them from the game's folder. All but the last two need only Node, version 20 or later, like the game.
 
 | Command | Does | Takes about |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ Run them from the game's folder. The first eight need only Node, version 20 or l
 | `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 30 seconds |
 | `node workshop/tools/angles.mjs gala` | Finds people whose picture doesn't fit the way they walk. `--scenes "arrival,salon"` for only some, `--all` for every walk | 1 minute |
 | `node workshop/tools/steps.mjs gala` | Finds people whose legs go too fast for a real person, or whose feet slide. `--all` for every walk | 1 minute |
+| `node workshop/tools/clashes.mjs gala` | Finds things that go into each other, Carter's eyes or body going through something, people walking through walls, things that sink into the floor or jump, and falls at the wrong speed. `--scenes "arrival,salon"` for only some | 1 to 2 minutes, 10 seconds for one scene |
 | `node workshop/tools/speed.mjs gala` | How long pictures take to draw, and how much is loaded | 1 to 3 minutes |
 | `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster. Several names, or none for all scenarios | 1 minute a mission |
 | `node workshop/tools/cut.mjs cut sheet.png` | Takes the background away from a picture | 10 seconds a picture |
@@ -32,7 +33,7 @@ How long things take was measured on a cloud computer with four processors. Ever
 
 ### Setting up the two for pictures
 
-The game needs no packages, and neither do the first eight tools. Only these two do, and **they are installed outside the game's folder**, so that nothing gets into the game:
+The game needs no packages, and neither do most tools. Only the last two do, and **they are installed outside the game's folder**, so that nothing gets into the game:
 
 ```
 pip install numpy scipy scikit-image scikit-learn pillow
