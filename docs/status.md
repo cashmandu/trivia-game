@@ -50,11 +50,11 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 
 - **Takes:** moments worked out picture by picture, for bodies and things that touch. Carter's own hands can play in them too, as when she eats the banana.
 - **A tunnel through time**, with a picture at its end, and the way in and out of it (`tunnel`, `warp`, `swallow`).
-- **Real mirrors** on cars, **puddles** that reflect, **steam**, **stains** and things that fall and stay lying.
+- **Real mirrors** on cars, **puddles** that reflect, **steam**, **stains**, things that fall and stay lying, and **paper** that sinks, turns over and lies on tables as well as on the floor.
 - **Pushing things on wheels**, round corners and down ramps, by somebody else or by Carter with both hands (`push`), and **lying back** (`recline`).
 - **Numbers and names on things** that move with them (`signs` with `on`), and lettering that is ornate up close and clear from afar.
 - **Dark patches under people's feet** (`soles`), so they stand on the floor and not over it.
-- **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip.
+- **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
 - **People** turn through their side views, run, and look back over a shoulder.
 - **Seated guests** in real chairs, seen from any side.

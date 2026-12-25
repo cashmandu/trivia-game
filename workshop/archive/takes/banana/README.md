@@ -5,7 +5,7 @@ How Lot 13's opening got its hallway, how Carter eats the banana, and how the gu
 ## Carter eats it: `eating/`
 
 - `layers.py` takes her right glove from picture 13, where it holds a paddle, straightens it and splits it into what is behind the thing in her hand and what is in front of it. That is why the banana sits **between** palm and fingers and doesn't lie on top of a fist.
-- `paint.py` puts the banana between the two layers, in 14 pictures: whole, three strips of peel coming down, bare, bitten. `write.py` saves them as one strip.
+- `paint.py` puts the banana between the two layers, in 14 pictures: whole, three strips of peel coming down, bare, bitten. `write.py` saves them as one strip. After that, `../../people/cuffs.py scenarios/lot-13/art` makes the cuff end level, like those of her other gloves.
 - `tape.mjs` bends the tape: flat on the wall, over the banana, and peeling off from the top. It writes models with exactly the same parts, which the game blends (`shapes`).
 - `art.mjs` is the take. The left hand holds the banana before the right one touches the tape, and each hand's `at` is worked out from the banana's or the tape's, never the other way round, so nothing drifts apart.
 
