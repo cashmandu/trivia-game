@@ -240,6 +240,25 @@ test('a tumble ends lying on the ground of the place, looking up', () => {
   assert.equal(stage.camera.pitch, 30);
 });
 
+test('a blow throws the head back at once, and then the body goes over stiffly onto its back', () => {
+  const stage = stageWith();
+  const { camera } = stage;
+  const [x, high, z] = camera.eye;
+  const step = start(stage, { move: 'tumble', to: [x, z - 1.5], turns: 0, headBack: 40, facing: 88 });
+  step(0.15);
+  assert.ok(camera.pitch > 38 && camera.pitch < 50, `the head is back already: ${camera.pitch}`);
+  assert.ok(high - camera.eye[1] < 0.05, 'the body is still up');
+  let before = { pitch: camera.pitch, eye: camera.eye };
+  for (let t = 0.2; t <= 1.001; t += 0.05) {
+    step(Math.min(1, t));
+    assert.ok(camera.pitch >= before.pitch && camera.eye[1] <= before.eye[1] && camera.eye[2] <= before.eye[2], 'it only ever goes back and down');
+    before = { pitch: camera.pitch, eye: camera.eye };
+  }
+  step(1);
+  near(camera.eye, [x, 0.3, z - 1.5]);
+  assert.equal(camera.pitch, 88);
+});
+
 test('someone who keels over slides aside first, then lies on their side looking where they are told', () => {
   const stage = stageWith();
   const { camera } = stage;

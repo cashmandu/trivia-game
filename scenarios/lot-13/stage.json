@@ -4,7 +4,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
-      "lights": [{"at":[-43.6,2,21.5],"color":"#8fa6c4","reach":4,"strength":0.4},{"at":[-43.6,2,24.9],"color":"#8fa6c4","reach":4,"strength":0.4}],
+      "lights": [],
       "floors": [
         {
           "area": [-46,-19.5,46,0],
@@ -2891,17 +2891,6 @@
           "light": {"reach":16,"strength":4,"aim":"headlight beam","spread":50}
         },
         "headlight beam": {"label":"Beam","size":[0.1,0.1],"on":"suv","at":[0,0,-10],"hidden":true},
-        "ceiling lamp": {
-          "label": "Ceiling lamp",
-          "shape": "box",
-          "size": [0.16,0.02,0.1],
-          "on": "suv",
-          "at": [0,1.585,-0.22],
-          "color": "#fff0cf",
-          "glow": true,
-          "hidden": true,
-          "light": {"reach":2.6,"strength":0.9}
-        },
         "small car": {
           "label": "Small car",
           "shape": "model",
@@ -5668,7 +5657,7 @@
           "at": [-43.62,3.02,20.08],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":5.6,"strength":0.4,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":6.6,"strength":0.38,"up":0.07,"color":"#ffe9cb"}
         },
         "north-west bulb": {
           "label": "Light bulb",
@@ -5677,7 +5666,7 @@
           "at": [-43.62,3.02,26.32],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":5.6,"strength":0.4,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":6.6,"strength":0.38,"up":0.07,"color":"#ffe9cb"}
         },
         "south-east bulb": {
           "label": "Light bulb",
@@ -5686,7 +5675,7 @@
           "at": [-37.68,3.02,20.08],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":5.6,"strength":0.4,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":5.6,"strength":0.38,"up":0.07,"color":"#ffe9cb"}
         },
         "north-east bulb": {
           "label": "Light bulb",
@@ -5695,52 +5684,58 @@
           "at": [-37.68,3.02,26.32],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":5.6,"strength":0.4,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":5.6,"strength":0.65,"up":0.07,"color":"#ffe9cb"}
         },
-        "painting spot": {
-          "label": "Spot",
-          "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-38.6,2.918,23.2],
-          "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-40.5,1.5,23.2],"spread":52,"reach":6,"strength":1.2,"up":-0.03,"color":"#ffecd0","bounce":0}
+        "ceiling lamp": {
+          "label": "Ceiling lamp",
+          "shape": "box",
+          "size": [0.16,0.02,0.1],
+          "on": "suv",
+          "at": [0,1.585,-0.22],
+          "color": "#fff0cf",
+          "glow": true,
+          "hidden": true,
+          "light": {"reach":2.6,"strength":0.9}
         },
-        "guard spot": {
-          "label": "Spot",
+        "north ceiling lamp": {
+          "label": "Picture lamp",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-39.3,2.918,24.3],
+          "size": [0.9,0.168,0.17],
+          "at": [-40.5,3.232,25.17],
+          "facing": "south",
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-37.65,1.2,25.1],"spread":54,"reach":6,"strength":0.7,"up":-0.03,"color":"#ffecd0","bounce":0}
+          "model": "models/ceiling-picture-lamp.json",
+          "light": {"aim":[-40.5,3.34,24.15],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
         },
-        "curtain spot": {
-          "label": "Spot",
+        "east ceiling lamp": {
+          "label": "Picture lamp",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-42.4,2.918,21.6],
+          "size": [0.9,0.168,0.17],
+          "at": [-38.53,3.232,23.2],
+          "facing": "west",
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-42.4,1.4,19.7],"spread":50,"reach":5,"strength":0.6,"up":-0.03,"color":"#ffecd0","bounce":0}
+          "model": "models/ceiling-picture-lamp.json",
+          "light": {"aim":[-39.55,3.34,23.2],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
         },
-        "back spot": {
-          "label": "Spot",
+        "south ceiling lamp": {
+          "label": "Picture lamp",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-42.7,2.918,23.2],
+          "size": [0.9,0.168,0.17],
+          "at": [-40.5,3.232,21.23],
+          "facing": "north",
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-40.5,1.45,23.2],"spread":34,"reach":5,"strength":0.8,"up":-0.03,"color":"#ffecd0","bounce":0}
+          "model": "models/ceiling-picture-lamp.json",
+          "light": {"aim":[-40.5,3.34,22.25],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
         },
-        "north wall spot": {
-          "label": "Spot",
+        "west ceiling lamp": {
+          "label": "Picture lamp",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-40.4,2.918,24.9],
+          "size": [0.9,0.168,0.17],
+          "at": [-42.47,3.232,23.2],
+          "facing": "east",
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-39.6,1.75,26.7],"spread":120,"reach":5.8,"strength":0.6,"up":-0.03,"color":"#ffeed6","bounce":0}
+          "model": "models/ceiling-picture-lamp.json",
+          "light": {"aim":[-41.45,3.34,23.2],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
         },
         "curtain passage light": {
           "label": "Wall light",
@@ -5837,7 +5832,7 @@
           "gestures": [{"view":"front","steps":[["art/dealer-raise.png",1.4],["art/dealer-loupe.png",0.6]]},{"view":"front","steps":[["art/dealer-glove.png",2]]}]
         },
         "study pedestal": {"label":"Pedestal","shape":"model","size":[0.9,1,0.9],"at":[-40.5,23.2],"facing":"east","color":"#dcd8ce","model":"models/white-plinth.json"},
-        "mona lisa": {"label":"Mona Lisa","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#6b5a2e","sides":{"front":"art/mona-lisa.png"}},
+        "mona lisa": {"label":"Mona Lisa","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","sides":{"front":"art/mona-lisa.png"}},
         "wooden back": {
           "label": "Poplar back",
           "shape": "panel",
@@ -5852,11 +5847,11 @@
           "label": "Lamp",
           "shape": "model",
           "size": [0.782,1.947,0.26],
-          "at": [-40.4,22.4],
+          "at": [-40.12,22.5],
           "facing": "east",
           "color": "#ffd58a",
           "model": "models/lamp-moon.json",
-          "light": {"up":1.6,"reach":6,"strength":1.15,"color":"#ffe6c2"}
+          "light": {"up":1.6,"reach":4.1,"strength":2.6,"color":"#ffdfae"}
         },
         "ceiling painting": {
           "label": "Ceiling painting",
@@ -5893,7 +5888,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "rising rose frame": {
           "label": "Frame",
@@ -5921,7 +5916,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.79,21.32],"spread":112,"reach":2.7,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-44,1.79,21.32],"spread":112,"reach":2.7,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "sleeping moon frame": {
           "label": "Frame",
@@ -5949,7 +5944,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.59,25.12],"spread":112,"reach":2.7,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-44,1.59,25.12],"spread":112,"reach":2.7,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "elephant lake frame": {
           "label": "Frame",
@@ -5977,7 +5972,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-41.6,1.53,26.7],"spread":150,"reach":2.7,"strength":2.3,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-41.6,1.53,26.7],"spread":150,"reach":2.7,"strength":2.88,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "lady of flowers frame": {
           "label": "Frame",
@@ -6005,7 +6000,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-39.25,1.52,26.7],"spread":112,"reach":3.1,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-39.25,1.52,26.7],"spread":112,"reach":3.1,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "butterfly mill frame": {
           "label": "Frame",
@@ -6033,7 +6028,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-40.55,1.66,19.7],"spread":112,"reach":2.7,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-40.55,1.66,19.7],"spread":112,"reach":2.7,"strength":1.8,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "nothing touches frame": {
           "label": "Frame",
@@ -6061,7 +6056,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-38.65,1.52,19.7],"spread":112,"reach":3.1,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-38.65,1.52,19.7],"spread":112,"reach":3.1,"strength":1.8,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "ant frame": {
           "label": "Frame",
@@ -6089,7 +6084,7 @@
           "facing": "west",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-37.3,1.32,21.1],"spread":112,"reach":2.7,"strength":2,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-37.3,1.32,21.1],"spread":112,"reach":2.7,"strength":1.8,"up":0.045,"bounce":0.12,"color":"#fff3de"}
         },
         "burning giraffe pedestal": {
           "label": "Pedestal",
