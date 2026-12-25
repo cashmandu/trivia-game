@@ -88,7 +88,7 @@ A strip of 5 to 8 pictures at 12 a second. The last one stays. Move the thing wi
 
 The player sees through Carter's eyes. When she does something with her hands in view, show it.
 
-- Hands are flat pictures, in life size, on arms with real bones: shoulder, elbow, wrist. The game bends them so that the hand is where it has to be (`engine/arms.js`). Use `reach`, never `hold`, for her hands.
+- Hands are flat pictures, in life size, on arms with real bones: shoulder, elbow, wrist. The game bends them so that the hand is where it has to be, and evens out their outline, so that it doesn't fray when the hand is held at an angle (`engine/arms.js`). Use `reach`, never `hold`, for her hands.
 - Her sleeves are long, matte and black, tucked into the cuffs of shiny black gloves. A gold bracelet sits on the right wrist, in every shot.
 - An arm reaches 0.65 m from the shoulder. Stand about 0.6 m from a door, and look at the hand while it works.
 - The hand moves first and fastest in the first third of the way, then slows down as it gets there. It takes 0.3 seconds, plus 1 second for every 1.5 metres.

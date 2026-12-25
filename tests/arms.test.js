@@ -4,6 +4,7 @@ import { HANDS, bonesOf } from '../engine/arms.js';
 import { FEED } from '../engine/config.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
+import { Surface } from '../engine/surface.js';
 import { moves, withDefaults } from '../moves/index.js';
 
 const arm = (hand) => ({ shape: 'arm', hand, size: [0.25, 0.31], at: [0, 0], color: '#c08040', hidden: true });
@@ -135,6 +136,21 @@ test('an arm is made of whole pixels of the feed, also when that is drawn at twi
     }
   }
   assert.ok(painted > 300, `${painted} pixels`);
+});
+
+test('loose pixels beside a hand in its picture do not show', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', to: [0.1, 1.4, 0.5], turn: 25 });
+  stage.thing('right arm').art = 'hand.png';
+  const outlined = (stray) => {
+    const picture = new Surface(116, 144);
+    picture.rect(30, 0, 56, 144, '#101010');
+    for (let y = 1; stray && y < 144; y += 6) picture.rect(26, y, 1, 1, '#f0f0f0');
+    const renderer = new Renderer(FEED.width, FEED.height);
+    renderer.drawRoom(stage, new Map([['hand.png', { piece: () => picture }]]));
+    return renderer.owner.join();
+  };
+  assert.equal(outlined(true), outlined(false));
 });
 
 test('a hand comes over a handle, opens on the way and closes on it, and is quickest early on', () => {
