@@ -490,16 +490,6 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. It is right for a thin `box` of paper as well, which light shines through.
 
-### Cloth
-
-A length of cloth that comes off a roller is a thing without a model or a picture. It needs `cloth`: how deep its `folds` are, in metres, and the `speckle` and `grain` of what it is woven from, as in a model file. Its `size` is the box it moves in, and as high as the cloth.
-
-```json
-"canvas": { "shape": "model", "size": [3.6, 1.9, 3.6], "at": [-38.2, 0.15, 23.2], "color": "#d8ccb0", "cloth": { "folds": 0.05, "speckle": ["#d8ccb0", "#cec1a4"], "grain": 0.012 }, "covers": false, "hidden": true }
-```
-
-`{ "move": "bundle", "thing": "roller", "cloth": "canvas" }` winds the person on the feed up in it. Start the roller just out of view, about 1.5 metres away, so that nobody sees where the cloth begins. With two rollers, one on each side, it closes in from both; give both moves `"shows": 0.6` then, so that the layers nobody sees from inside aren't drawn.
-
 ### Weight
 
 Three keys give a thing some weight. Nothing else has to be said: how it leans, swings or slides follows from how it, or what it is `on`, sets off, stops and turns. They cost nothing while everything stands still.
@@ -511,6 +501,16 @@ Three keys give a thing some weight. Nothing else has to be said: how it leans, 
 | `"slips": [0.1, 0.2]` | It lies loose on what it is `on`, and slides up to so many metres to the sides and to the front and back when that brakes or turns hard |
 
 A `drive` with `crashes`, an `open` with `hits` and anything that lands with a bang shake what `springs` or `dangles` close by. To let go of something that dangles, `drop` it. When a crane picks up a car with springs, `hang` it: then it swings from `chain` metres of chain until `hang` with a `chain` of 0 lets it go.
+
+### Cloth
+
+A length of cloth that comes off a roller is a thing without a model or a picture. It needs `cloth`: how deep its `folds` are, in metres, and the `speckle` and `grain` of what it is woven from, as in a model file. Its `size` is the box it moves in, and as high as the cloth.
+
+```json
+"canvas": { "shape": "model", "size": [3.6, 1.9, 3.6], "at": [-38.2, 0.15, 23.2], "color": "#d8ccb0", "cloth": { "folds": 0.05, "speckle": ["#d8ccb0", "#cec1a4"], "grain": 0.012 }, "covers": false, "hidden": true }
+```
+
+`{ "move": "bundle", "thing": "roller", "cloth": "canvas" }` winds the person on the feed up in it. Start the roller just out of view, about 1.5 metres away, so that nobody sees where the cloth begins. With two rollers, one on each side, it closes in from both; give both moves `"shows": 0.6` then, so that the layers nobody sees from inside aren't drawn.
 
 ### Walls and streets of stone
 
