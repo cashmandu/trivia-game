@@ -44,6 +44,7 @@ Make a table of rooms, how they connect, and where each question and disaster ta
 Write `stage.json`: floors, walls, lamps, spots and things. Leave out `art` and `model`. Everything without a picture is a box with its name on it.
 
 - Give people the same name as in `people`. Then the box shows who is talking.
+- Give whoever talks to the person on the feed `"crisp": true`, in every room they are in. It keeps their face clear.
 - Name spots after what happens there: `"at the button"`.
 - **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how `lot-13` uses the gala's people and rooms.
 - Every room needs a lamp, or it is black.

@@ -1300,6 +1300,7 @@
         },
         "guard": {
           "label": "Guard",
+          "crisp": true,
           "size": [0.94,1.85],
           "at": [-23.1,4.1],
           "color": "#7b0f24",
@@ -3401,6 +3402,7 @@
         "empty case": {"label":"Empty case","shape":"model","size":[0.04,0.022,0.022],"at":[-0.2,1.4,-1.2],"color":"#d9a63c","model":"models/empty-case.json","hidden":true},
         "concierge": {
           "label": "Concierge",
+          "crisp": true,
           "size": [0.94,1.8],
           "at": [1.35,-0.8],
           "color": "#8a081c",
@@ -3481,6 +3483,7 @@
         "bronze loop": {"label":"Bronze loop","shape":"model","size":[1.33,3,0.7],"at":[-20,20],"facing":"east","color":"#bb7b44","art":"art/bronze-loop.png"},
         "admirer": {
           "label": "Guest",
+          "crisp": true,
           "size": [0.91,1.85],
           "at": [1.95,8.32],
           "color": "#3f293e",
@@ -4814,6 +4817,7 @@
         },
         "baroness": {
           "label": "Baroness",
+          "crisp": true,
           "size": [0.744,1.8],
           "at": [-14.53,16.72],
           "color": "#e27b6c",
@@ -4859,6 +4863,7 @@
         },
         "baron": {
           "label": "Baron",
+          "crisp": true,
           "size": [0.75,1.85],
           "at": [-13.47,17.28],
           "color": "#286264",
@@ -5809,6 +5814,7 @@
         },
         "dealer": {
           "label": "Dealer",
+          "crisp": true,
           "size": [0.84,1.82],
           "at": [-40.5,24.5],
           "color": "#0b0b12",
@@ -8648,6 +8654,7 @@
         },
         "auctioneer": {
           "label": "Auctioneer",
+          "crisp": true,
           "size": [1.01,1.88],
           "at": [-64.3,1,17.9],
           "facing": "camera",
@@ -9065,6 +9072,7 @@
         },
         "baroness": {
           "label": "Baroness",
+          "crisp": true,
           "shape": "card",
           "at": [-62.2,-0.012,21.183],
           "size": [1.248,1.716],
@@ -9333,6 +9341,7 @@
         },
         "guard": {
           "label": "Guard",
+          "crisp": true,
           "size": [0.94,1.85],
           "at": [-42.4,5.95],
           "color": "#7b0f24",

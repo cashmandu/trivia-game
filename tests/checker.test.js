@@ -102,6 +102,7 @@ const mistakes = {
     /models\/x.json does not exist/,
   ],
   'someone turning with the camera without pictures for it': [(_, rooms) => (rooms.gatehouse.things.knight.facing = 'camera'), /needs "views" to turn with/],
+  'a crisp thing that is no picture of someone': [(_, rooms) => Object.assign(rooms.gatehouse.things.knight, { shape: 'box', size: [1, 1, 1], crisp: true }), /only a card can be/],
   'a view with no way to face': [(_, rooms) => (rooms.gatehouse.things.knight.views = { side: 'art/x.png' }), /needs a "facing"/],
   'a gesture for a side that is not there': [
     (_, rooms) => Object.assign(rooms.gatehouse.things.knight, { idle: true, gestures: [{ view: 'side', steps: [['art/x.png', 1]] }] }),

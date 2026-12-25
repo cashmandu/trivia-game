@@ -13,6 +13,7 @@ Realistic painted people and places, turned into crisp pixels, in a warm and gla
 | Whole screen | 480 x 270, made larger by whole numbers | `engine/config.js` |
 | The live feed | 320 x 180, in the middle of it | `engine/config.js` |
 | Smoothing | Only the feed: drawn at 640 x 360, each pixel is the average of four. It stops thin lines from flickering | `engine/smooth.js` |
+| Smoothed less | Whoever talks to Carter in Lot 13 (`"crisp": true`). A little over half of each pixel comes from a copy of the picture that fits the pixels of the feed. Same picture, colours and outline | `engine/crisp.js`, `shrink.js` |
 | Never smoothed | The desk, small lettering, things held up to the lens, damage on the lens | |
 | Someone who is 1.8 m tall | 150 pixels, so 83 pixels to a metre | [pictures.md](pictures.md) |
 | Colours for one person | 28, plus up to 6 for small bright details | |
@@ -92,6 +93,7 @@ Style lives in the pictures, the models' colours, the light and a few numbers. S
 | Bigger or smaller pixels | `SCREEN` and `FEED` in `engine/config.js`, then the places of everything in `interface/draw.js`. The pictures have to be made again at the new size |
 | No pixels at all, smooth pictures | Same, with a large `FEED`. The game draws in plain JavaScript, so four times as many pixels take about four times as long. Measure first |
 | Hard edges on the feed | Use `Renderer` instead of `SmoothRenderer` in `engine/painter.js`. Thin lines will flicker |
+| Speakers clearer or softer | `SHARE` in `engine/crisp.js`: 0 is as soft as the rest, 256 has no softness left |
 | Flat light, as in a cartoon | `BOUNCE` up, `RIM` and `DARKEST` down, or a room with `ambient` and no lamps |
 | Desk colours | `desk.colors` in `scenario.json` |
 | Pictures a second | `FRAMES_PER_SECOND`. The timing of all movement is in seconds, so it stays right. Strips have their own `framesPerSecond` |

@@ -510,6 +510,7 @@ function makeThing(name, def) {
     rope: def.rope ?? null, // for a rope, how thick it is, in metres
     rim: def.rim ?? false, // for a solid thing that catches light on its edges, as people do
     soft: def.soft ?? false, // for a solid thing that is part of a person, lit from every side as their pictures are
+    crisp: def.crisp ?? false, // whether the smoothing of the feed leaves the pixels of its picture clearer than the rest
     poseAmount: 1, // 0 to 1, how far it has got from one pose to the next
     ...(def.shape === 'arm' && newArm(def)),
   };
