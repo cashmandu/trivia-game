@@ -15,7 +15,9 @@ Polished compliments, holiday stories, and then either an indecent proposal or c
 >
 > “A shame, the lower classes truly must educate themselves. I despise peasants.”
 >
-> “Wait, wait! I can pay!”
+> “Come back to my yacht. My wife is on the other one.” (Lot 13)
+>
+> “Wait, wait! I can pay!” (The original, where he asks for something else)
 
 ## What they look like
 

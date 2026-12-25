@@ -31,7 +31,7 @@ A wrong answer kills Carter, except at the three questions marked "nobody dies",
 | # | Where | Question | Right answer | Timer | When it goes wrong |
 | --- | --- | --- | --- | --- | --- |
 | 0 | Museum door | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening madam, what is your name? | None | She walks past him and he shoots her |
-| ½ | Museum hall | Where is Ljubljana? | D. Slovenia | None | Nobody dies. The admirer despises her |
+| ½ | Museum hall | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | Nobody dies. The admirer despises her |
 | ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | Nobody dies. The couple take her for rich, or thick |
 | 1 | Four-door room | Who painted the melting clocks? | C. Salvador Dalí | None | A marble head, a sunflower saw blade, or piranhas |
 | 2 | Conservation salon | What is the original Mona Lisa painted on? | B. Wood | None | Rolled in canvas, shredded in a paper press, or put to sleep |
