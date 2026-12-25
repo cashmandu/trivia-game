@@ -61,14 +61,15 @@ People are flat painted figures that always face the camera, in a room that is 3
 ### Walking and running
 
 - 8 pictures for a walk in this style, 4 to 8 for a run, at 12 a second.
-- **Tie the steps to the ground covered, not to the clock.** `stride` is how many metres one round of the strip covers. Feet then never slide, however fast the person goes.
+- **Tie the steps to the ground covered, not to the clock.** `stride` is how many metres one step in the pictures covers, and a round of the strip has two. Measure it in the side view: how far the foot on the floor moves back from the picture where it lands to the one where it lifts. Feet then never slide, however fast the person goes.
+- **Then choose how fast they go, so that the legs look real.** A real person takes 1.9 steps of 70 cm a second. In our pictures a step is 55 to 65 cm, so give people a `pace` of 1.1 to 1.3 metres a second: 2 steps a second. That also shows the pictures in an even rhythm. When they run, 3 steps a second: a `stride` of 1.3 goes with 3.4 to 3.9 metres a second. At the 2.4 metres a second of the camera their legs would whirl twice as fast as real ones.
 - The body is lowest as a foot lands and highest as the legs pass each other.
 - Arms swing opposite to the legs, elbows loose. The head and the body keep their shape.
 - **The picture fits the angle.** What counts is the path and the line from that person to Carter, not where she looks. Straight at her is the front, 45 degrees off is half-turned, 90 is the side. The game picks the picture by itself (`walk`, `approach`, `cross`, `depart`, `leave`). Your part is a route they have pictures for. The simplest one: somebody who comes up to Carter walks straight along her line of sight.
 - **A route past Carter shows many sides in a second.** Let it happen while she looks elsewhere, or keep it far from her.
 - A half-turned walk can be made from a half-turned standing picture: the body stays, only the legs move ([slantwise.py](../../workshop/archive/people/slantwise.py)).
 - In a side view, one leg is in front for half the round, then the other. If both halves show the same leg in front, it looks like limping. It is the most common mistake in generated pictures.
-- Usual speed 2.4 m a second, hurry twice as fast. Everyone, always.
+- Without a `pace`, somebody goes 2.4 m a second like Carter, and twice as fast in a hurry. Whatever is timed to a walk, such as a look that follows or a sound, has to be timed again when the pace changes.
 
 ### A fright
 
@@ -195,6 +196,7 @@ Look at it, picture by picture. The tools are in [`workshop/tools`](../../worksh
 
 - [ ] `film.mjs` the scene. Does it read without sound?
 - [ ] `angles.mjs`: nobody walks one way and shows another
+- [ ] `steps.mjs`: nobody's legs go too fast, and nobody's feet slide
 - [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back. People who start or stop walking are on its list too, and those are meant
 - [ ] `pixels.py measure <strip> <how many pictures>`: outside the acting part, 0 pixels change. While talking, 7 to 14 do. Two different steps of a walk change more than 100%, and that is fine
 - [ ] Clothes, colours, face and shoes match in all of a person's pictures

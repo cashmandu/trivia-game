@@ -5,7 +5,7 @@ The rules for all movement, in every scenario. The moves in this folder follow t
 ## The rules
 
 1. **Everything gets going gently and stops gently.** Nobody is at full speed in one frame and still in the next.
-2. **People have two speeds: usual and hurry.** Everyone walks 2.4 metres a second, Carter included. `"hurry": true` is twice as fast, for running or whipping round.
+2. **People have two speeds: usual and hurry.** Carter walks 2.4 metres a second, and `"hurry": true` is twice as fast, for running or whipping round. Whoever we see walking has a `pace` of their own in `stage.json`, so that their legs go at a natural rate: about 2 steps a second, and 3 when they run.
 3. **Leave out `seconds` for `walk`, `look` and `slide`.** The game works out the time from the distance or the angle. Give `seconds` only to go slower, or to move a prop.
 4. **A head turns as one movement.** A small turn takes half a second, a quarter turn 1.3 and a half turn 2.2. It never goes faster than 160 degrees a second.
 5. **People look where they walk.** They never look more than 45 degrees to the side while walking. The rest of a big turn happens standing still, before setting off or after stopping.

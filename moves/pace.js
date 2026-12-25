@@ -16,8 +16,15 @@ export const FASTEST_TURN = 160;
 /** The most a turn may speed up or slow down from one frame to the next, in degrees a second. */
 export const SHARPEST_CHANGE = 60;
 
+/** Metres a second somebody walks or hurries: their own pace, if they have one that suits their steps, or else everybody's. */
+export function speedOf(thing, hurry) {
+  if (!thing?.pace) return WALKING * (hurry ? 2 : 1);
+  const [walking, hurrying = walking * 1.5] = thing.pace;
+  return hurry ? hurrying : walking;
+}
+
 /** Seconds it takes to walk some metres, from standing still to standing still. */
-export const walkTime = (metres, hurry) => (metres > 0.01 ? SETTING_OFF + metres / WALKING : 0) / (hurry ? 2 : 1);
+export const walkTime = (metres, hurry, speed = speedOf(null, hurry)) => (metres > 0.01 ? SETTING_OFF / (hurry ? 2 : 1) + metres / speed : 0);
 
 /** Seconds it takes to turn some degrees. */
 export const turnTime = (degrees, hurry) => (degrees > 0.5 ? STARTING_TO_TURN + degrees / TURNING : 0) / (hurry ? 2 : 1);

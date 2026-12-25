@@ -6,7 +6,7 @@ import { withEyes, withHead } from '../engine/heads.js';
 import { artFor } from '../engine/looks.js';
 import { Stage } from '../engine/stage.js';
 import { CLEAR, Surface } from '../engine/surface.js';
-import { moves } from '../moves/index.js';
+import { moves, withDefaults } from '../moves/index.js';
 
 const FRAME = 1 / 12;
 const person = (at, more) => ({ size: [0.6, 1.8], at, idle: true, art: 'still', looks: { talk: 'talk' }, ...more });
@@ -140,6 +140,25 @@ test('with a stride, steps cover the ground they show', () => {
   const man = stage.thing('man');
   run(stage, 1, () => (man.at = [man.at[0] + 1.2 * FRAME, ...man.at.slice(1)]));
   assert.ok(Math.abs(man.steps * 0.6 - 1.2) < 0.01, `${man.steps} steps`);
+});
+
+test('someone with a pace of their own walks and hurries at it, and everybody else goes as fast as ever', () => {
+  const stage = stageWith({ man: person([0, 5], { pace: [1.2, 3.4] }), calm: person([0, 6], { pace: 1.2 }), other: person([0, 7]) });
+  const top = (name, more) => {
+    const settings = withDefaults(moves.slide, { move: 'slide', thing: name, to: [12, 5], ...more });
+    const seconds = moves.slide.pace(stage, settings);
+    const step = moves.slide.start(stage, { ...settings, seconds });
+    const thing = stage.thing(name);
+    step(0.5);
+    const before = [...thing.at];
+    step(0.5 + 0.1 / seconds);
+    const speed = Math.hypot(thing.at[0] - before[0], thing.at[2] - before[2]) / 0.1;
+    step(0);
+    return Math.round(speed * 10) / 10;
+  };
+  assert.deepEqual([top('man'), top('man', { hurry: true })], [1.2, 3.4]);
+  assert.deepEqual([top('calm'), top('calm', { hurry: true })], [1.2, 1.8]);
+  assert.deepEqual([top('other'), top('other', { hurry: true })], [2.4, 4.8]);
 });
 
 test('the eyes turn before the head, and the head before the rest', () => {

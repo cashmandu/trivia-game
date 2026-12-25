@@ -1222,7 +1222,7 @@
         {"speaker":"carter","line":"Poplar, obviously. And yours is, like, way too close to the lamp."},
         {"move":"pose","thing":"dealer","pose":"stand"},
         {
-          "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43,20.35]},{"inOrder":[{"pause":1},{"move":"look","at":"red curtain","seconds":1.5}]}]
+          "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43,20.35]},{"inOrder":[{"pause":1.7},{"move":"look","at":"red curtain","seconds":2.2}]}]
         },
         {"move":"open","thing":"red curtain"},
         {"speaker":"dealer","line":"You’re hired."},
@@ -1583,22 +1583,22 @@
                       "move": "push",
                       "thing": "tanning bed",
                       "by": "buyer",
-                      "via": [[-64.6,1,14.85],[-63.3,1,15.05],[-62.32,1,14.4],[-62.32,1,12.5],[-62.44,0,8.9],[-62,0,7.6]],
-                      "to": [-62,0,5.4],
+                      "via": [[-64.6,1,14.85],[-63.3,1,15.05],[-62.32,1,14.4],[-62.32,1,12.5],[-62.44,0,8.9],[-62.05,0,7.6],[-61.7,0,6.2]],
+                      "to": [-58.2,0,5.75],
                       "hurry": true,
                       "rollingOut": true
                     },
                     {"sound":"audio/bed-rolls-away.mp3"},
                     {
                       "inOrder": [
-                        {"pause":3.3},
+                        {"pause":4.05},
                         {"move":"appear","thing":"corridor light 1"},
                         {"move":"appear","thing":"side passage light 2"},
                         {"pause":0.05},
                         {"move":"open","thing":"side door curtain","seconds":0.4}
                       ]
                     },
-                    {"inOrder":[{"pause":1.1},{"move":"look","at":[-62.6,1.1,11.4],"seconds":1.5},{"move":"look","at":[-62,1.2,8],"seconds":0.8}]}
+                    {"inOrder":[{"pause":1.6},{"move":"look","at":[-62.6,1.1,11.4],"seconds":1.8},{"move":"look","at":[-62,1.2,8],"seconds":0.9}]}
                   ]
                 }
               ]

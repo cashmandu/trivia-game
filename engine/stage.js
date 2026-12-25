@@ -461,6 +461,7 @@ function makeThing(name, def) {
     pose: 'stand',
     idle: def.idle ?? false, // breathes and shifts about while standing still
     stride: def.stride ?? null, // metres of ground a step covers in the pictures of them walking
+    pace: def.pace && [def.pace].flat(), // metres a second they walk and hurry, so that their legs go at a natural rate
     eyes: def.eyes ?? null, // where the eyes are on "art"
     glance: 0, // degrees turned aside, to look at someone
     gathers: def.gathers ?? null, // "left" or "right", for a curtain: the side it is drawn to as it opens, seen from its front

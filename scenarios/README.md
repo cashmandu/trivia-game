@@ -225,6 +225,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `idle` | `true` for someone who breathes, blinks and looks aside now and then while they stand still, or `"seated"` on a chair. See below |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `stride` | Metres that one step covers in the pictures of them walking. See below |
+| `pace` | How many metres a second they walk, or walk and hurry: `1.2` or `[1.2, 3.4]`. See below |
 | `changes` | Pictures in between two others, such as someone turning round. See below |
 | `eyes` | Where their eyes are on `art`. See below |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
@@ -294,6 +295,8 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 For a strip of someone walking, give `steps`, how many steps it shows, in place of `framesPerSecond`. It then goes on as they walk, so their feet keep time however fast they go. Four frames are the least: a step, the legs passing, the other step, the legs passing. Eight look smooth: at the usual pace the screen shows six or seven pictures in the time two steps take, so more only cost memory. Any picture of someone may be wider or narrower than `art`, such as for a long step or an arm held out, but must be as tall. Its middle stays where it is. A strip can have a `stride` of its own, such as for a run.
 
 `stride` on the thing itself is how many metres one of those steps covers in the pictures. With it, a foot on the floor stays where it was put. It also sets how someone walks: a small one for quick little steps, a long one for a march.
+
+`pace` is how fast they go when a `slide` or a `push` leaves out `seconds`. Real people take about 2 steps a second, and 3 when they run, so make it twice the `stride`: `"stride": 0.6, "pace": 1.2`. The second number is for `"hurry": true`, three times the `stride` of their run. Without it they hurry at one and a half times their pace, and without a `pace` they go as fast as Carter, 2.4 metres a second, which is too fast for the legs in most pictures. `node workshop/tools/steps.mjs <scenario>` lists everyone whose legs don't fit.
 
 Give `talk` 6 `framesPerSecond`. Store each different mouth once, three to six of them, and say in `order` which one shows when, counting from 0, for two seconds or more. **Only the mouth and the eyes may differ from frame to frame**, so nobody changes shape while they talk. The first frame has the mouth shut: everyone starts there, and goes back to it for a moment after their last word.
 
