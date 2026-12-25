@@ -31,7 +31,7 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 | --- | --- | --- |
 | Voices for everybody | Not decided who | Subtitles, with mouths that move for as long as the line takes |
 | A sound for gunshots, and for a few other things. `npm run check` lists them as "to do" | Shared sounds: Granite | Silence |
-| The auctioneer with an open jacket in every pose, and the buyer running left. [The exact words for them](../workshop/pictures/still-wanted.md) | Cashus makes the pictures | His jacket changes, the case changes hands |
+| The buyer running left. [The exact words for it](../workshop/pictures/still-wanted.md) | Cashus makes the picture | In the original the case changes hands |
 | Questions that a version leaves out | Cashus says when | [Saved with all their lines](story/mission-1/saved-for-later.md) |
 
 ## Not built at all

@@ -1152,7 +1152,7 @@
         {
           "together": [
             {"move":"look","at":[-63.6,1.65,12.7]},
-            {"inOrder":[{"pause":0.5},{"move":"appear","thing":"crocodile"},{"move":"open","thing":"crate lid","seconds":0.9}]},
+            {"inOrder":[{"pause":0.4},{"move":"appear","thing":"crocodile"},{"move":"slide","thing":"crate lid","to":[-63.36,1,10.65],"seconds":1.1}]},
             {"inOrder":[{"pause":1.1},{"speaker":"auctioneer","line":"A crocodile, stuffed."}]}
           ]
         },
@@ -1208,13 +1208,7 @@
             {
               "inOrder": [
                 {"pause":1.2},
-                {
-                  "together": [
-                    {"move":"slide","thing":"piano","to":[-66.6,6.853,16.25],"seconds":5},
-                    {"move":"slide","thing":"hoist rope","to":[-66.6,7.75,16.25],"seconds":5},
-                    {"move":"slide","thing":"hoist cable","to":[-66.6,9.95,16.25],"seconds":5}
-                  ]
-                }
+                {"move":"slide","thing":"piano","to":[-66.6,6.853,16.25],"seconds":5}
               ]
             }
           ]
@@ -1223,15 +1217,12 @@
         {"speaker":"auctioneer","line":"Delivery included."},
         {"move":"pose","thing":"auctioneer","pose":"surrender"},
         {"pause":0.8},
-        {"move":"hide","thing":"piano"},
-        {"move":"appear","thing":"piano from below"},
-        {"move":"look","at":"piano from below"},
-        {"together":[{"move":"swing","thing":"piano from below","degrees":6,"times":2,"seconds":1.2},{"speaker":"carter","line":"Aw, I don’t even play."}]},
-        {"move":"hide","thing":"hoist rope"},
+        {"move":"look","at":"piano"},
+        {"together":[{"move":"swing","thing":"piano","degrees":10,"times":1,"seconds":2},{"speaker":"carter","line":"Aw, I don’t even play."}]},
         {
           "together": [
             {"move":"face","face":"shocked"},
-            {"move":"fall","thing":"piano from below","onto":"camera","seconds":1},
+            {"move":"fall","thing":"piano","onto":"camera","seconds":0.93},
             {
               "inOrder": [
                 {"pause":0.35},
@@ -1246,7 +1237,7 @@
           ]
         },
         {"move":"cover","with":"dark","seconds":0.1},
-        {"move":"hide","thing":"piano from below"},
+        {"move":"shatter","thing":"piano","from":[-65.25,2,16.25],"count":40,"speed":5,"seconds":0},
         {"move":"hide","thing":"left arm"},
         {"move":"hide","thing":"right arm"},
         {"move":"tumble","turns":0,"facing":35,"seconds":0.2},
@@ -1270,8 +1261,8 @@
         },
         {"pause":1},
         {"move":"appear","thing":"last key"},
-        {"move":"fall","thing":"last key","onto":[-66.7,1,16.35],"turns":1.5,"seconds":1.1},
-        {"move":"cover","with":"dark","seconds":0.4}
+        {"move":"fall","thing":"last key","onto":"camera","turns":1.5,"seconds":0.9},
+        {"move":"cover","with":"dark","seconds":0.1}
       ],
       "result": "failure",
       "explainFrom": "auction"
@@ -1283,11 +1274,18 @@
         {"pause":0.6},
         {"move":"reach","thing":"right arm","away":true},
         {"move":"hide","thing":"paddle"},
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"by the stage","look":"auctioneer"}]},
-        {"move":"pose","thing":"auctioneer","pose":"reach"},
-        {"pause":0.35},
-        {"together":[{"move":"pose","thing":"auctioneer","pose":"raise"},{"move":"hide","thing":"clock"},{"move":"appear","thing":"clock in the air"}]},
-        {"pause":0.4},
+        {
+          "together": [
+            {"sound":"shared/sounds/heels-2-steps.mp3"},
+            {"move":"walk","to":"by the stage","look":[-65.85,2.05,17.75]},
+            {"inOrder":[{"move":"slide","thing":"auctioneer","to":[-65.9,1,18.02]},{"move":"pose","thing":"auctioneer","pose":"reach"}]}
+          ]
+        },
+        {"pause":0.15},
+        {"move":"hide","thing":"clock"},
+        {"move":"appear","thing":"clock in the air"},
+        {"move":"slide","thing":"clock in the air","to":[-65.88,2.185,17.62],"seconds":0.4},
+        {"pause":0.2},
         {
           "together": [
             {"speaker":"auctioneer","line":"Think quick."},
@@ -1317,7 +1315,6 @@
         {"move":"face","face":"worried"},
         {"speaker":"carter","line":"Oh Fuuuuuuu"},
         {"move":"face","face":"shocked"},
-        {"move":"hide","thing":"clock in the air"},
         {"move":"hide","thing":"left arm"},
         {"move":"hide","thing":"right arm"},
         {
@@ -1326,7 +1323,7 @@
             {"move":"cover","with":"fire","seconds":0.15},
             {
               "move": "burst",
-              "at": [-61.4,1.4,16.25],
+              "at": "clock in the air",
               "color": "#ffc532",
               "count": 120,
               "speed": 7,
@@ -1338,7 +1335,7 @@
             },
             {
               "move": "burst",
-              "at": [-61.4,1.4,16.25],
+              "at": "clock in the air",
               "color": "#e84122",
               "count": 100,
               "speed": 6,
@@ -1348,7 +1345,7 @@
               "bounces": 0.4,
               "streaks": 0.035
             },
-            {"move":"burst","at":[-61.4,1.4,16.25],"color":"#815f46","count":80,"speed":5,"seconds":0.8,"bounces":0.3}
+            {"move":"shatter","thing":"clock in the air","count":12,"speed":6,"seconds":0.8}
           ]
         },
         {"move":"cover","with":"dark","seconds":0.3},
@@ -1363,7 +1360,7 @@
             {"move":"cover","with":"dark","amount":0.2,"seconds":0.6}
           ]
         },
-        {"together":[{"move":"swing","thing":"chandelier from below","degrees":14,"times":2,"seconds":2},{"speaker":"carter","line":"Is my eyeliner okay?"}]},
+        {"together":[{"move":"swing","thing":"chandelier from below","degrees":14,"times":1,"seconds":2.2},{"speaker":"carter","line":"Is my eyeliner okay?"}]},
         {"pause":0.5},
         {"move":"cover","with":"dark","seconds":0.5}
       ],
@@ -1389,7 +1386,7 @@
             {
               "inOrder": [
                 {"move":"pose","thing":"crocodile","pose":"reach","seconds":0.1},
-                {"move":"throw","thing":"crocodile","at":[-62.35,1,13.45],"arc":0.35,"turns":0,"seconds":0.45},
+                {"move":"slide","thing":"crocodile","via":[[-62.65,1,12.6]],"to":[-62.35,1,13.45],"seconds":0.6},
                 {"move":"pose","thing":"crocodile","pose":"stand","seconds":0.1}
               ]
             },
@@ -1419,8 +1416,7 @@
         {"move":"pose","thing":"auctioneer","pose":"raise"},
         {"speaker":"auctioneer","line":"Going, going… gone."},
         {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12},
-        {"move":"pose","thing":"auctioneer","pose":"reach"},
-        {"pause":0.5},
+        {"pause":0.8},
         {"move":"hold","thing":"curator hand","pose":"grip","seconds":0.4},
         {"speaker":"carter","line":"Ooh, nice ring. You single?"},
         {"move":"cover","with":"dark","seconds":0.4},
@@ -2557,8 +2553,7 @@
               "inOrder": [
                 {"move":"pose","thing":"auctioneer","pose":"raise"},
                 {"pause":0.35},
-                {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12},
-                {"move":"pose","thing":"auctioneer","pose":"reach"}
+                {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12}
               ]
             },
             {

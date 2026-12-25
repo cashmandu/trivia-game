@@ -114,14 +114,19 @@ He stands beside the door all the time and never walks. Both his arms, his open 
 | `auctioneer-leave` | 1.01 x 1.88 | walking away, a strip of 8 | look `leave` |
 | `auctioneer-raise` | 1.01 x 1.88 | gavel up | look `raise` |
 | `auctioneer-raise-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `raise` |
-| `auctioneer-reach` | 1.01 x 1.88 | tapping the lectern | look `reach` |
+| `auctioneer-reach` | 1.01 x 1.88 | right hand held out to the side, open, the gavel in his left | look `reach` |
 | `auctioneer-reach-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `reach` |
-| `auctioneer-swing` | 1.01 x 1.88 | the gavel on its way down | look `grip` |
-| `auctioneer-throw` | 1.01 x 1.88 | an underarm throw | look `point` |
+| `auctioneer-tap` | 1.01 x 1.88 | the gavel on the desk | look `grip` |
+| `auctioneer-tap-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `grip` |
+| `auctioneer-swing` | 1.01 x 1.88 | the gavel on its way down | in `changes`, from `auctioneer-raise` to `auctioneer-tap` |
+| `auctioneer-throw` | 1.01 x 1.88 | an underarm throw with his right, the gavel in his left | look `point` |
 | `auctioneer-throw-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `point` |
 | `auctioneer-sweep` | 1.01 x 1.88 | an arm swept over the room | look `palm` |
 | `auctioneer-sweep-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `palm` |
 | `auctioneer-laugh` | 1.01 x 1.88 | laughing | look `surrender` |
+| `auctioneer-quarter` | 1.01 x 1.88 | half-turned to us | view `quarter` |
+| `auctioneer-quarter-left` | 1.01 x 1.88 | the same to the left, with the gavel and the pocket square where they were | `left` of the view `quarter` |
+| `auctioneer-quarter-back` | 1.01 x 1.88 | half-turned away | view `quarterBack` |
 
 ## Buyer
 

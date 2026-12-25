@@ -1,0 +1,6 @@
+{
+  "about": "A strap that a sign hangs from. Its upper end is at the ceiling.",
+  "parts": [
+    {"name": "strap", "block": [0.1, 4.2, 0.04], "color": "#4a2f20", "thin": true}
+  ]
+}
