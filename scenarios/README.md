@@ -655,7 +655,7 @@ A room with a `tunnel` shows it wherever nothing stands. They fly along it by th
 Without `thick`, a wall is as thin as paper, which shows wherever someone looks through a doorway or past its end. `thick` is in metres, and `facing` is the way its front looks. The front stays on the line from `from` to `to`, and the rest of the wall is behind it.
 
 - 0.2 to 0.3 suits a wall inside a house, 0.4 a museum, and 0.6 or more an outside wall.
-- The inside of a doorway carries on the wall's picture.
+- The inside of a doorway carries on the wall's picture. So let the wall run on past the doorway by at least its own thickness. Where it ends sooner, the picture runs out and the inside is one flat colour. It may overlap the next wall, if both have the same picture and it lines up.
 - `"round": true` on a doorway makes its top a half circle, as wide as the doorway. Its `height` is to the highest point. A thin wall can have one too. Give a wall that shares it from behind the same.
 - For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
 - Doors, signs and lamps go on the front of the wall, not on the middle of it.

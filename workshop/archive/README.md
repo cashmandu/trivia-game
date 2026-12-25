@@ -28,7 +28,7 @@ In the order they were made, so later is better.
 
 | Folder | What it is good for |
 | --- | --- |
-| `batch-1/` | The first 53 pictures. `px.py` is where the way of making pixels comes from, `looks.py` recolours guests, `rooms.py` flattens walls and floors |
+| `batch-1/` | The first 53 pictures. `px.py` is where the way of making pixels comes from, `looks.py` recolours guests, `rooms.py` flattens walls and floors, `cream_joint.py` makes two wall pictures meet without a seam |
 | `batch-2/` | `wardrobe.py`: eight people in many outfits, and who wears what |
 | `batch-3/` | `puppet.py`, `walks.py`: steps built from a standing picture |
 | `batch-4/` | **People looked bad after this one**: arms and heads were cut out and turned, and whole bodies swayed. Only `stride.py`, `front.py` and `away.py` are still of use, for walks |
