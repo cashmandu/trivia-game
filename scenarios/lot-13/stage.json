@@ -1349,7 +1349,40 @@
         },
         "gallery vaults": {"label":"Vaulted ceiling","shape":"model","size":[16.4,7.48,26],"at":[-19.2,0,20.2],"color":"#c4bfb4","model":"models/gallery-vaults.json"},
         "spot tracks": {"label":"Tracks","shape":"model","size":[10.27,0.93,25.1],"at":[-19.2,5.5,20.2],"color":"#1b1a1b","model":"models/spot-tracks.json","covers":false},
-        "van gogh spot 1": {
+        "picasso door spot 1": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.17,0.384,0.17],
+          "at": [-24.3,5.4,9.8],
+          "facing": 105,
+          "tip": 144,
+          "color": "#1b1a1b",
+          "model": "models/black-track-spot.json",
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.5],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+        },
+        "picasso door spot 2": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.17,0.384,0.17],
+          "at": [-24.3,5.4,10.4],
+          "facing": 90,
+          "tip": 124,
+          "color": "#1b1a1b",
+          "model": "models/black-track-spot.json",
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,10.4],"up":-0.32,"bounce":0,"strength":1.1,"spread":95,"shadows":true}
+        },
+        "picasso door spot 3": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.17,0.384,0.17],
+          "at": [-24.3,5.4,11],
+          "facing": 75,
+          "tip": 144,
+          "color": "#1b1a1b",
+          "model": "models/black-track-spot.json",
+          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.3],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+        },
+        "van gogh door spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1360,7 +1393,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,16.9],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "van gogh spot 2": {
+        "van gogh door spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1371,7 +1404,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,16.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":101,"shadows":true}
         },
-        "van gogh spot 3": {
+        "van gogh door spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1382,7 +1415,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,16.7],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "dali spot 1": {
+        "dali door spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1393,7 +1426,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,23.3],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "dali spot 2": {
+        "dali door spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1404,7 +1437,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,23.2],"up":-0.32,"bounce":0,"strength":1.1,"spread":85,"shadows":true}
         },
-        "dali spot 3": {
+        "dali door spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1415,7 +1448,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,23.1],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "monet spot 1": {
+        "monet door spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1426,7 +1459,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,29.7],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "monet spot 2": {
+        "monet door spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1437,7 +1470,7 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,29.6],"up":-0.32,"bounce":0,"strength":1.1,"spread":92,"shadows":true}
         },
-        "monet spot 3": {
+        "monet door spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
@@ -1613,10 +1646,10 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":11,"color":"#ffd7a0","aim":[-14,1.5,17],"up":-0.32,"bounce":0,"strength":0.8,"spread":34}
         },
-        "bench 1": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,13.6],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "bench 2": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,20],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "bench 3": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,26.4],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "glass case": {"label":"Glass case","shape":"model","size":[2.2,1.08,0.8],"at":[-24.3,25.8],"facing":"east","color":"#b5a383","model":"models/long-glass-case.json"},
+        "gallery bench 1": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,13.6],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "gallery bench 2": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,20],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "gallery bench 3": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,26.4],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "long glass case": {"label":"Glass case","shape":"model","size":[2.2,1.08,0.8],"at":[-24.3,25.8],"facing":"east","color":"#b5a383","model":"models/long-glass-case.json"},
         "case spot": {
           "label": "Spotlight",
           "shape": "model",
@@ -1805,35 +1838,35 @@
         "picasso spot 1": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,9.8],
-          "facing": 105,
-          "tip": 144,
+          "size": [0.15,0.285,0.15],
+          "at": [-29.6,6.54,7.94],
+          "facing": 123,
           "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.5],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "model": "models/spotlight.json",
+          "tip": 134,
+          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-33.35,2.2,10.4],"spread":44,"up":-0.1,"bounce":0,"shadows":true}
         },
         "picasso spot 2": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,10.4],
-          "facing": 90,
-          "tip": 124,
+          "size": [0.15,0.285,0.15],
+          "at": [-29.6,6.54,12.86],
+          "facing": 57,
           "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,3.6,10.4],"up":-0.32,"bounce":0,"strength":1.1,"spread":95,"shadows":true}
+          "model": "models/spotlight.json",
+          "tip": 135,
+          "light": {"reach":12,"strength":0.8,"color":"#fff1da","aim":[-33.35,2,10.4],"spread":44,"up":-0.1,"bounce":0,"shadows":true}
         },
         "picasso spot 3": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,11],
-          "facing": 75,
-          "tip": 144,
+          "size": [0.15,0.285,0.15],
+          "at": [-31.9,6.54,12.86],
+          "facing": 0,
           "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#ffd7a0","aim":[-27,1.6,10.3],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "model": "models/spotlight.json",
+          "tip": 129,
+          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-31.9,1.9,7.2],"spread":36,"up":-0.1,"bounce":0}
         },
         "picasso spot 4": {
           "label": "Spotlight",
