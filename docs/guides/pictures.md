@@ -69,7 +69,7 @@ What happens on the way, and why it looks right:
 2. **Same scale for the whole sheet.** The first figure becomes 150 pixels tall for 1.8 m, and the others keep their size next to it. In a long step people are a little shorter, so a sheet of steps gets `--tall 148`. `--like` puts the feet on the same line as in the standing picture.
 3. **Shrink crisply.** Plain averages look soft. This keeps the contrast between neighbours that the large picture has there.
 4. **Move the grid until the face is clearest.** Where the pixels fall decides whether eyes and mouth can be recognised, so it tries 16 places.
-5. **Few colours, shared.** 28 for all of a person's pictures, 40% of them for the head, and a few extra for a brass button or a red flower. **For pictures that come later, use the colours the person already has.** Then lay each pose beside the standing picture: a shadow in the jacket must not turn black, nor a hand pale. [`steady_clothes.py`](../../workshop/archive/people/steady_clothes.py) repairs that for the guests.
+5. **Few colours, shared.** 28 for all of a person's pictures, 40% of them for the head, and a few extra for a brass button or a red flower. **For pictures that come later, use the colours the person already has.** Then lay each pose beside the standing picture: a shadow in the jacket must not turn black, nor a hand pale, and nothing of the jacket may show in the bow tie. [`steady_clothes.py`](../../workshop/archive/people/steady_clothes.py) repairs that for the guests.
 6. **Calm patches.** A pixel takes a slightly less fitting colour if its neighbours have it. That makes clean areas instead of noise.
 7. **Tidy the outline.** No loose pixels, no notches, no half-clear edges.
 

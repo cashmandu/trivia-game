@@ -252,3 +252,28 @@ test('the wrist of a hand on a wheel goes part of the way round with it', () => 
     assert.ok(Math.abs(hand.follows) < 1e-9);
   }
 });
+
+test('hands and what lands in them give way together, and come back up', () => {
+  const { stage, play } = setUp({ clock: { shape: 'box', size: [0.3, 0.4, 0.2], at: [0, 1.2, 0.5] } });
+  stage.camera.pitch = -35;
+  play({ move: 'reach', thing: 'right arm', inFront: [0.18, -0.1, 0.5], pose: 'cup' });
+  play({ move: 'carry', thing: 'clock', by: 'camera' });
+  const both = ['right arm', 'clock'].map((name) => ({ thing: stage.thing(name), before: [...stage.thing(name).at], step: moves.give.start(stage, withDefaults(moves.give, { thing: name })) }));
+  const at = (t) => {
+    both.forEach(({ step }) => step(t));
+    stage.settle();
+    return both.map(({ thing, before }) => thing.at.map((value, i) => value - before[i]));
+  };
+  for (const [across, down, ahead] of at(0.15)) {
+    assert.ok(Math.abs(down + 0.06) < 0.001, `it went ${down} metres`);
+    assert.ok(Math.hypot(across, ahead) < 1e-9, 'straight down, although they look down at it');
+  }
+  const [hand, clock] = at(0.5);
+  assert.ok(hand[1] > -0.03 && Math.abs(hand[1] - clock[1]) < 1e-9, 'on the way back up together');
+  for (const way of at(1)) assert.ok(Math.hypot(...way) < 1e-9, 'back where they were');
+});
+
+test('only a hand that is held up can give way', () => {
+  const { play } = setUp();
+  assert.throws(() => play({ move: 'give', thing: 'right arm' }), /not held up/);
+});
