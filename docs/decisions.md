@@ -24,6 +24,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | Whoever talks to Carter is a little less smoothed than the rest, so that their face can be read. In Lot 13 for now, and the whole person, with the same pictures | No smoothing on them at all, only the face, or finer pixels |
 | **People are flat pictures** made from painted sheets | 3D people were studied for a day: blocks, faceted shapes, pixel skin on a skeleton. All turned down |
 | **Everything else is a 3D model** | Flat cut-outs of furniture and statues, which seemed to turn on the spot |
+| Lot 13's four-door room has seven sculptures of its own: clay mended in gold, one ring caught at thirteen moments, a column that comes apart, an impossible balance, discs with holes, a loop with a drop, and a mobile of stained glass. The original keeps the first ones | Two more versions of each, and the plain ones |
 | Light comes only from lamps one can see, falls off softly, and the picture is bright | Dithered light (dot patterns), and gloom |
 | Steady camera, 84 degrees wide, eyes at 1.6 m | 76 degrees felt narrow. No shake, no zoom |
 | A slight bob of 2.5 cm while walking (Granite) | At first there was none. Cashus chose to keep Granite's |
