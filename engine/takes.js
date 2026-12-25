@@ -2,7 +2,9 @@
 // and which picture or shape each one shows, so that people, animals and props
 // that touch each other fit together exactly. The "act" move plays one.
 
-const SETTINGS = ['at', 'picture', 'yaw', 'roll', 'tip', 'twist', 'shape', 'line', 'shown'];
+import { grasps, holdAt } from './arms.js';
+
+const SETTINGS = ['at', 'picture', 'pose', 'yaw', 'roll', 'tip', 'twist', 'shape', 'line', 'shown'];
 
 /** The files with the takes of some rooms. */
 export const takePaths = (rooms) => [...new Set(Object.values(rooms).flatMap(({ takes = {} }) => Object.values(takes)))];
@@ -25,8 +27,13 @@ export function showTake(stage, { things }, picture) {
     const thing = stage.thing(name);
     const { from = 0 } = tracks;
     const at = (track) => track[Math.min(track.length - 1, Math.max(0, picture - from))];
+    const arm = thing.shape === 'arm';
     if (tracks.at) thing.at = [...at(tracks.at)];
-    if (tracks.picture) [thing.piece, thing.size] = [at(tracks.picture), thing.strip.size];
+    if (tracks.at && arm) holdAt(thing, thing.at);
+    if (tracks.picture) thing.piece = at(tracks.picture);
+    if (tracks.picture && !arm) thing.size = thing.strip.size;
+    if (tracks.pose) grasps(thing, ...at(tracks.pose));
+    if (tracks.roll && arm) thing.turn = at(tracks.roll);
     if (tracks.shape) thing.shaped = at(tracks.shape);
     if (tracks.line) thing.line = at(tracks.line);
     if (tracks.shown) thing.visible = at(tracks.shown) === 1;
