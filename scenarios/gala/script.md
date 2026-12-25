@@ -171,11 +171,11 @@ After every wrong answer:
 
 **Baron** *(as she leaves)*: Charming girl. Obviously a spy.
 
-*Carter crosses to the bronze loop, stops, and gazes at a guest’s red dress.*
+*Carter crosses the room, stops, and gazes at a sculpture of balanced pebbles.*
 
 **Director:** No, the doors.
 
-*Carter keeps looking at the dress.*
+*Carter keeps looking at the pebbles.*
 
 **Director:** Carter. Doors.
 
@@ -220,7 +220,7 @@ No timer. The room freezes.
 
 *He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced. Then his face softens. He steps aside and shows her in with a sweep of his arm.*
 
-*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners and a slim black lamp shines down each painting, and no two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
+*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
 
 *Carter looks round the room. The first thing she sees is a green torso with drawers in it.*
 
