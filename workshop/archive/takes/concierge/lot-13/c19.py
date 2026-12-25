@@ -3,6 +3,7 @@ python3 c19.py <out>. Needs ART=<the original's art folder> for concierge.png, h
 import sys, os
 os.environ.setdefault('ART', '/home/user/trivia-game/scenarios/gala/art')
 from frames import *
+from mouth import talk
 
 FOUR, FIVE, SIX = (626, -4), (817, -4), (1041, 2)   # how far those figures of C19 stand from the first one
 
@@ -55,16 +56,6 @@ def arms13():
     out['palm'] = over(taken(sleeve, FIVE), warp(hand, move(-620, 12, sx=0.86, about=(704, 237))))
     return out
 
-# ---- his mouth, open, from the second figure of C19: a patch of the same face round it
-MOUTH = [(137,129),(162,129),(163,136),(159,143.5),(150,146),(140,143.5),(136,136)]
-def talking(open_=1.0):
-    """open_: how far, 1 as in the picture. The teeth go as dark as the rest of the mouth: at this size they only make it grey."""
-    c = P['c19'].copy(); lab = rgb2lab(c); inside = (poly([(348,128),(371,128),(372,133),(366,141),(353,141),(347,133)]) > 0.5) & ((lab[..., 0] < 38) | ((lab[..., 1] < 9) & (lab[..., 0] < 88)))
-    inside = ndi.gaussian_filter(ndi.binary_closing(inside, iterations=3).astype(float), 0.7) > 0.5; c[inside] = (0.27, 0.10, 0.09)
-    piece = warp((c, np.ones(SHAPE, np.float32)), move(-210, -1 + LOWER, sy=open_, sx=1, about=(360, 133)))
-    return lay((piece[0], STANDING[1]), feather(MOUTH, 1.0), STANDING)
-LOWER = 3
-
 def down():
     """His eyes and head lowered, as he reads."""
     head = feather([(108,50),(192,50),(192,150),(182,158),(150,172),(118,158),(108,150)], 1.0)
@@ -91,21 +82,18 @@ if __name__ == '__main__':
         return drawn(b, A[arm])
     names = 'reach lower behind hip rise aim up kick palm'.split()
     made = dict(stand=stand, down=pixels(down(), STANDING, stand), **{n: him(n, n in ('reach', 'lower', 'behind')) for n in names})
-    made['half'], made['open'] = (pixels(talking(k), STANDING, stand) for k in (0.65, 1.6))
     for n, a in made.items(): save(n, a)
     # ---- what the game loads
     blink = np.asarray(Image.open(f'{ART}/concierge-blink.png').convert('RGBA'))
     eyes = (blink != base).any(2); eyes[:, :] &= np.arange(SIZE[1])[:, None] < 20
     def shut(one): two = one.copy(); two[eyes] = blink[eyes]; return two
-    def mouth(k, one): two = one.copy(); d = (made[k] != stand).any(2); two[d] = made[k][d]; return two
-    talk = lambda one: strip([one, mouth('half', one), mouth('open', one), shut(one)])
     game = f'{out}/game'; os.makedirs(game, exist_ok=True); keep = lambda n, im: (im if isinstance(im, Image.Image) else Image.fromarray(im)).save(f'{game}/concierge-{n}.png')
-    keep('list', stand); keep('list-blink', shut(stand)); keep('list-talk', talk(stand))
-    keep('list-palm', made['palm']); keep('list-palm-talk', talk(made['palm'])); keep('list-to-palm', strip([made['hip'], made['rise']]))
+    keep('list', stand); keep('list-blink', shut(stand)); keep('list-talk', talk(stand, shut(stand)))
+    keep('list-palm', made['palm']); keep('list-palm-talk', talk(made['palm'], shut(made['palm']))); keep('list-to-palm', strip([made['hip'], made['rise']]))
     keep('list-reach', made['reach']); keep('list-to-reach', made['lower']); keep('list-read', made['down'])
     keep('acts', strip([made[n] for n in ACTS]))
     glove = stand.copy(); light = (stand[..., 3] > 0) & (stand[..., :3].max(2).astype(int) - stand[..., :3].min(2) < 24) & (stand[..., 0] > 60)
     box = np.zeros(light.shape, bool); box[54:68, 36:53] = True; glove[~(light & box)] = 0
     ys, xs = np.nonzero(glove[..., 3]); b = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1); keep('grip', Image.fromarray(glove).crop(b))
     print('grip', b, 'size', [round((b[2] - b[0]) / 83.333, 3), round((b[3] - b[1]) / 83.333, 3)], 'at', [round(((b[0] + b[2]) / 2 - 39) / 83.333, 3), round((150 - b[3]) / 83.333, 3)])
-    for n in ('half', 'open', 'palm', 'aim', 'kick', 'behind', 'down'): print(n, 'changes', int((made[n] != stand).any(2).sum()), 'of', int((stand[..., 3] > 0).sum()), 'below the coat', int((made[n] != stand)[100:].any(2).sum()))
+    for n in ('palm', 'aim', 'kick', 'behind', 'down'): print(n, 'changes', int((made[n] != stand).any(2).sum()), 'of', int((stand[..., 3] > 0).sum()), 'below the coat', int((made[n] != stand)[100:].any(2).sum()))
