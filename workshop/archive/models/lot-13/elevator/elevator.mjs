@@ -92,7 +92,7 @@ save('elevator-lamp', 'The ceiling lamp of the elevator: milk glass between thin
   [-0.7, -0.34, 0.34, 0.7].map((z) => block(DEEP_BRASS, [1.46, 0.02, 0.018], [0, 0, z], { thin: true })),
 ]);
 
-save('elevator-doorway-lamp', 'A strip of milk glass over the elevator doors, outside.', [0.7, 0.02, 0.06], [block({ color: '#ffefd2', glow: true }, [0.68, 0.012, 0.04], [0, 0, 0]), block(DEEP_BRASS, [0.7, 0.012, 0.06], [0, 0.008, 0])]);
+save('elevator-doorway-lamp', 'A strip of milk glass over the elevator doors, outside, as wide as the doorway.', [1.06, 0.02, 0.1], [block({ color: '#ffefd2', glow: true }, [1.06, 0.018, 0.1], [0, 0, 0], { thin: true })]);
 
 // The buttons, on a plate of brass. The front of the plate faces into the cab.
 const BUTTONS = [0, 1, 2, 3, 4, 5].map((n) => 0.09 + n * 0.066);

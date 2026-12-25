@@ -28,7 +28,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*She takes the key out of the ignition, climbs out and shuts the door. A valet in an orange jacket waits at the end of the red carpet. She walks up to him.*
+*As she parks, a valet in an orange jacket comes out of the museum and waits at the end of the red carpet. She takes the key out of the ignition, climbs out, shuts the door and walks up to him.*
 
 **Carter:** Hi! Good evening.
 
@@ -48,7 +48,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 ## The lobby
 
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter stops and looks around.*
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, looking up at the globes, then right and left at the lounges, all the way to the counter.*
 
 **Carter:** Oh my God. It smells like money in here.
 
@@ -115,7 +115,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** Ooh, it matches my gloves! Thanks. Love the jacket.
 
-*She walks around the counter to the elevator beside it and holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around, and the doors close.*
+*She walks around the counter to the elevator beside it and holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around. Far off, through the front door, the valet walks to her car. The doors close.*
 
 ## Going up
 

@@ -9,6 +9,7 @@ const FEW_STEPS = 2; // metres; on a walk this short nobody looks at the way the
 const BOB = 0.025; // metres the eyes go up and down from their usual height
 const RUNNING_BOB = 0.035; // the same when they run
 const SLOWEST_TURN = 2; // times the usual time for a turn, if there is a long way to do it in
+const TURNING_TO_SIGHT = 0.6; // most of the time for a sight that goes on slowly turning to it
 
 export default {
   name: 'walk',
@@ -18,13 +19,14 @@ export default {
     via: { type: 'places', default: [], about: 'places to pass through on the way; corners are rounded off' },
     look: { type: 'place', about: 'what to be facing on arrival, where it is as the walk begins' },
     lookOver: { type: 'number', default: LOOK_OVER, about: 'how much of the last stretch is spent turning to "look": 1 is all of it' },
+    sights: { type: 'places', default: [], about: 'things to look at on the way there, one after the other, all for equally long; never further aside than 45 degrees' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace' },
   },
   pace: (stage, settings) => plan(stage, settings).seconds,
   start(stage, settings) {
     const { camera } = stage;
-    const { path, seconds, off, arrive, away, aside, from, target } = plan(stage, settings);
+    const { path, seconds, off, arrive, away, aside, glances, from, target } = plan(stage, settings);
     // Taking longer than usual slows all of it down alike, except the footsteps.
     const slower = (settings.seconds ?? seconds) / seconds;
     return (t) => {
@@ -35,8 +37,13 @@ export default {
       camera.bob = path.length ? bobAt(now * slower, off * slower, arrive * slower, settings.hurry) : 0;
       const heading = path.heading ? path.heading(along) : from.yaw;
       const [left, turned] = [1 - smooth(part(now, 0, away.seconds)), smooth(part(now, aside.start, aside.start + aside.seconds))];
-      camera.yaw = heading + away.yaw * left + aside.yaw * turned;
-      camera.pitch = from.pitch * left + target.pitch * turned;
+      let glance = { yaw: 0, pitch: 0 };
+      for (const { sight, start, seconds: turning } of glances) {
+        if (now <= start) break;
+        glance = betweenAngles(glance, glanceAt(camera, camera.at, heading, stage.place(sight)), smooth(part(now, start, start + turning)));
+      }
+      camera.yaw = heading + away.yaw * left + between(glance.yaw, aside.yaw, turned);
+      camera.pitch = from.pitch * left + between(glance.pitch, target.pitch, turned);
       if (!path.heading) camera.pitch = between(from.pitch, target.pitch, turned);
     };
   },
@@ -46,9 +53,9 @@ export default {
  * What happens when, in seconds at the usual pace. A turn at the start (away)
  * goes from the way they were looking to the way they walk, and one at the end
  * (aside) goes from there to "look". Each is one movement, part of it standing
- * still if it is a big one.
+ * still if it is a big one. The sights share the time until then.
  */
-function plan(stage, { to, via, look, lookOver, hurry }) {
+function plan(stage, { to, via, look, lookOver, sights = [], hurry, seconds: given }) {
   const { camera } = stage;
   let height = camera.at[1];
   const stops = [[...camera.at], ...[...via, to].map((target) => {
@@ -74,6 +81,7 @@ function plan(stage, { to, via, look, lookOver, hurry }) {
       off: 0, arrive: walking, from, target,
       away: { yaw: 0, seconds: 0 },
       aside: { yaw, start: 0, seconds: Math.max(turning, walking) },
+      glances: [],
     };
   }
 
@@ -84,19 +92,38 @@ function plan(stage, { to, via, look, lookOver, hurry }) {
 
   const target = seen ?? { yaw: route.heading(route.length), pitch: 0 };
   const aside = turnBetween(0, target.yaw - route.heading(route.length), 1);
-  const usual = turnTime(Math.hypot(aside, target.pitch), hurry);
+  const seeing = (i, along) => (i < 0 ? { yaw: 0, pitch: 0 } : glanceAt(camera, route.at(along), route.heading(along), stage.place(sights[i])));
+  const last = seeing(sights.length - 1, route.length); // the way they look before they turn to "look"
+  const usual = turnTime(Math.hypot(aside - last.yaw, target.pitch - last.pitch), hurry);
   const settling = ((lookOver * route.last) / route.length) * (arrive - off);
   const turning = Math.min(SLOWEST_TURN * usual, Math.max(usual, settling));
-  const before = Math.abs(aside) > SIDEWAYS ? whenSmooth(SIDEWAYS / Math.abs(aside)) : 1; // part of the turn done while walking
+  const before = Math.abs(aside) > SIDEWAYS ? whenSmooth((Math.sign(aside) * SIDEWAYS - last.yaw) / (aside - last.yaw)) : 1; // part of the turn done while walking
   const start = Math.max(off, arrive - before * turning);
+  const seconds = Math.max(arrive, leaving, start + turning);
+
+  const slower = (given ?? seconds) / seconds;
+  const share = start / sights.length;
+  const glances = sights.map((sight, i) => {
+    const along = steady(part(i * share, off, arrive), rampOf(route.length, arrive - off, hurry)) * route.length;
+    const [now, next] = [seeing(i - 1, along), seeing(i, along)];
+    const needed = turnTime(Math.hypot(next.yaw - now.yaw, next.pitch - now.pitch), hurry) / slower;
+    return { sight, start: i * share, seconds: Math.min(share, Math.max(needed, Math.min(SLOWEST_TURN * needed, TURNING_TO_SIGHT * share))) };
+  });
   return {
     path: route,
-    seconds: Math.max(arrive, leaving, start + turning),
-    off, arrive, from, target,
+    seconds, off, arrive, from, target, glances,
     away: { yaw: away, seconds: leaving },
     aside: { yaw: aside, start, seconds: turning },
   };
 }
+
+/** How far aside and up they look to see a point on their way, in degrees from the way they walk. */
+function glanceAt(camera, at, heading, point) {
+  const { yaw, pitch } = anglesFrom(camera, at, point);
+  return { yaw: Math.max(-SIDEWAYS, Math.min(SIDEWAYS, turnBetween(0, yaw - heading, 1))), pitch };
+}
+
+const betweenAngles = (from, to, amount) => ({ yaw: between(from.yaw, to.yaw, amount), pitch: between(from.pitch, to.pitch, amount) });
 
 /**
  * How far the eyes are above their usual height, in metres, some seconds into a

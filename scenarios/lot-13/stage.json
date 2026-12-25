@@ -5684,7 +5684,7 @@
         "elevator doorway lamp": {
           "label": "Lamp",
           "shape": "model",
-          "size": [0.7,0.02,0.06],
+          "size": [1.06,0.02,0.1],
           "at": [0,2.165,-1.16],
           "color": "#ffefd2",
           "model": "models/elevator-doorway-lamp.json",
@@ -9653,7 +9653,6 @@
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.2,"look":[31.1,-0.73,-8.78]},
         "beside the car": {"at":[3.6,-7.6]},
         "by the valet": {"at":[-0.02,-5.32]},
-        "in the lobby": {"at":[0,2.4]},
         "at reception": {"at":[1.75,10.05],"look":[1.95,1.5,11.6]},
         "at the elevator": {"at":[-3.4,12.75]},
         "in the elevator": {"at":[-3.4,15.1],"look":[-3.4,1.55,12]},
@@ -10434,11 +10433,11 @@
               "art": "art/concierge-list-palm.png",
               "talk": {"art":"art/concierge-list-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
-            "grip": "art/concierge-list-read.png",
+            "grip": {"art":"art/concierge-list-types.png","frames":3,"order":[0,1,0,2,0,0,1,2,0,1,0,2,1,0,0,2,0,1],"framesPerSecond":6},
             "reach": "art/concierge-list-reach.png"
           },
           "changes": [
-            {"from":"art/concierge-list.png","to":"art/concierge-list-read.png","art":"art/concierge-list-blink.png","frames":1},
+            {"from":"art/concierge-list.png","to":"art/concierge-list-types.png","art":"art/concierge-list-blink.png","frames":1},
             {"from":"art/concierge-list.png","to":"art/concierge-list-reach.png","art":"art/concierge-list-to-reach.png","frames":1},
             {"from":"art/concierge-list.png","to":"art/concierge-list-palm.png","art":"art/concierge-list-to-palm.png","frames":2}
           ],
@@ -10477,8 +10476,12 @@
             "grip": {
               "art": "art/valet-keys.png",
               "talk": {"art":"art/valet-keys-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
-            }
+            },
+            "cross": {"art":"art/valet-cross.png","frames":6,"steps":2},
+            "leave": {"art":"art/valet-leave.png","frames":8,"steps":2}
           },
+          "stride": 0.62,
+          "pace": 1.24,
           "idle": true,
           "eyes": [[34,13,3],[39,13,3]]
         },
@@ -10793,7 +10796,7 @@
           "label": "Light",
           "shape": "box",
           "size": [0.3,0.02,0.04],
-          "at": [-4.8,3.32,13.4],
+          "at": [-4.8,3.29,13.4],
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
@@ -10803,7 +10806,7 @@
           "label": "Light",
           "shape": "box",
           "size": [0.3,0.02,0.04],
-          "at": [2,4.42,13.4],
+          "at": [2,4.39,13.4],
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
@@ -10867,8 +10870,8 @@
         "reception computer": {
           "label": "Computer",
           "shape": "model",
-          "size": [0.58,0.48,0.2],
-          "at": [2.13,1.05,10.93],
+          "size": [0.58,0.39,0.2],
+          "at": [2.12,1.05,10.93],
           "color": "#9b9ea3",
           "model": "models/lobby-computer.json",
           "facing": 170,
@@ -11073,7 +11076,7 @@
         "elevator doorway lamp": {
           "label": "Lamp",
           "shape": "model",
-          "size": [0.7,0.02,0.06],
+          "size": [1.06,0.02,0.1],
           "at": [0,2.165,-1.16],
           "color": "#ffefd2",
           "model": "models/elevator-doorway-lamp.json",
