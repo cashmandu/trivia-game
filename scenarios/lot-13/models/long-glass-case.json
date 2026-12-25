@@ -1,7 +1,7 @@
 {
-  "about": "A long glass case on a stone base, with a bowl and open books in it.",
+  "about": "A long glass case on a white base, with a bowl and open books in it.",
   "parts": [
-    {"name": "base", "block": [2.2, 0.74, 0.8], "color": "#b5a383", "speckle": ["#b5a383", "#baa888", "#af9d7d", "#b7a585"], "grain": 0.03, "shine": 0.1},
+    {"name": "base", "block": [2.2, 0.74, 0.8], "color": "#dcd8ce", "shine": 0.1},
     {"name": "cloth", "block": [2.14, 0.015, 0.74], "at": [0, 0.74, 0], "color": "#efe3cb"},
     {"name": "bowl", "loft": [[0, 0.1, 0.1], [0.05, 0.22, 0.22], [0.12, 0.3, 0.3], [0.125, 0.26, 0.26], [0.06, 0.18, 0.18]], "at": [-0.72, 0.755, 0.05], "round": 12, "steps": 1, "color": "#a8977c"},
     {"name": "book", "block": [0.36, 0.025, 0.46], "at": [-0.15, 0.755, -0.02], "turn": [8, 0, 0], "color": "#26221e"},

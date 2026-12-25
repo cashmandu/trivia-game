@@ -18,6 +18,7 @@ Each script writes 3D models as JSON. What a model looks like inside is in [`sce
 | `cars/suv.py`, `cars/street3d.py` | Make a car with real windows, and house fronts |
 | `other/sculptures.py`, `other/mirrors.py`, `other/levers.py` | Make statues, car mirrors and door levers |
 | `lot-13/` | Make the cases, the compact, the wardrobe that builds itself, the sauna, the toy bricks and the courtyard |
+| `lot-13/chandelier.mjs` | Make a lamp of crossed bars with strips of light that stay whole lines from far away. In JavaScript, and it runs as it is |
 | `lot-13/sculptures/` | Make art: the seven sculptures of the four-door room. Seams along a twisted surface, discs with round holes, ridges along a loop, stained glass. In JavaScript, and it runs as it is |
 
 ## People: `people/`

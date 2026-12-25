@@ -1,0 +1,31 @@
+{
+  "about": "One big chandelier: ten crossed black bars, eight with a strip of light, on thin cords from a round plate.",
+  "size": [8.4, 3.06, 7.4],
+  "parts": [
+    {"name": "bar", "tube": [[-3.971, 0.443, -1, 0.212, 45], [3.171, 2.197, 1.6, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "bar", "tube": [[-4.122, 0.336, -2.513, 0.212, 45], [0.722, 1.344, 0.513, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[-4.071, 0.284, -2.482, 0.148, 45], [0.689, 1.273, 0.493, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[-2.528, 1.768, 0.592, 0.212, 45], [3.728, 0.312, -2.192, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[-2.495, 1.696, 0.578, 0.148, 45], [3.671, 0.262, -2.167, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[-1.756, 2.498, 3.091, 0.212, 45], [3.556, 0.582, -1.691, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[-1.678, 2.485, 3.106, 0.148, 45], [3.562, 0.595, -1.613, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[0.603, 0.121, -2.42, 0.212, 45], [3.597, 1.759, 2.02, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[0.64, 0.076, -2.365, 0.148, 45], [3.581, 1.684, 1.995, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[-1.101, 0.406, -1.942, 0.212, 45], [-3.099, 2.034, 2.342, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[-1.178, 0.422, -1.926, 0.148, 45], [-3.136, 2.018, 2.273, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[2.053, 1.913, -1.299, 0.212, 45], [2.347, 0.627, 2.899, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[2.055, 1.839, -1.269, 0.148, 45], [2.342, 0.582, 2.833, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[-2.959, 1.016, 1.121, 0.212, 45], [2.359, 0.264, 1.679, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[-2.903, 1.009, 1.064, 0.148, 45], [2.316, 0.271, 1.612, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[-1.01, 0.802, -2.775, 0.212, 45], [0.41, 0.078, 2.175, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "strip", "tube": [[-0.998, 0.733, -2.736, 0.148, 45], [0.394, 0.023, 2.119, 0.148, 45]], "round": 4, "steps": 1, "facets": true, "thin": true, "color": "#ffdc9f", "glow": true},
+    {"name": "bar", "tube": [[0.769, 1.368, -3.626, 0.212, 45], [-0.369, 2.172, 2.826, 0.212, 45]], "round": 4, "steps": 1, "facets": true, "color": "#201e1d", "shine": 0.25},
+    {"name": "cord", "tube": [[-2.597, 0.78, -0.5, 0.02], [-0.5, 2.9, 0.1, 0.02]], "round": 3, "steps": 1, "thin": true, "color": "#5b564e"},
+    {"name": "cord", "tube": [[1.614, 1.815, 1.033, 0.02], [0.35, 2.9, 0.35, 0.02]], "round": 3, "steps": 1, "thin": true, "color": "#5b564e"},
+    {"name": "cord", "tube": [[-0.751, 2.135, 2.187, 0.02], [-0.2, 2.9, 0.45, 0.02]], "round": 3, "steps": 1, "thin": true, "color": "#5b564e"},
+    {"name": "cord", "tube": [[2.407, 0.996, -0.657, 0.02], [0.5, 2.9, -0.2, 0.02]], "round": 3, "steps": 1, "thin": true, "color": "#5b564e"},
+    {"name": "cord", "tube": [[0.579, 1.502, -2.55, 0.02], [0.05, 2.9, -0.55, 0.02]], "round": 3, "steps": 1, "thin": true, "color": "#5b564e"},
+    {"name": "cord", "tube": [[-0.145, 2.014, 1.555, 0.02], [0, 2.9, 0.55, 0.02]], "round": 3, "steps": 1, "thin": true, "color": "#5b564e"},
+    {"name": "plate", "loft": [[0, 1.5, 1.5], [0.04, 1.6, 1.6], [0.2, 1.6, 1.6]], "at": [0, 2.86, 0], "round": 20, "steps": 1, "color": "#201e1d", "shine": 0.25}
+  ]
+}
