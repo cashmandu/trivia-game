@@ -725,15 +725,20 @@
         {
           "together": [
             {"inOrder":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"pause":5},{"sound":"shared/sounds/heels-5-steps.mp3"}]},
-            {"move":"walk","to":"outside picasso","look":[-27,1.25,10.8]}
-          ]
-        },
-        {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"picasso door handle","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"picasso door","by":"right arm","handle":"picasso door handle","degrees":40,"lean":0.75},
-            {"inOrder":[{"pause":0.75},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside picasso","look":"marble head"}]}]}
+            {"move":"walk","to":"outside picasso","look":[-27,1.22,10.8]},
+            {
+              "inOrder": [
+                {"pause":6.9},
+                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"picasso door handle","pose":"grip","onward":true},
+                {
+                  "together": [
+                    {"sound":"shared/sounds/door-open.mp3"},
+                    {"move":"unlatch","thing":"picasso door","by":"right arm","handle":"picasso door handle","degrees":40,"onward":true},
+                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside picasso","look":"marble head"}]}]}
+                  ]
+                }
+              ]
+            }
           ]
         },
         {"speaker":"carter","line":"Oh my God, both his eyes are on me."},
@@ -783,16 +788,19 @@
         {
           "together": [
             {"inOrder":[{"sound":"shared/sounds/heels-7-steps.mp3"},{"pause":3.5},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
-            {"move":"walk","to":"outside van gogh","look":[-27,1.25,17.2]}
-          ]
-        },
-        {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"van gogh door handle","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"van gogh door","by":"right arm","handle":"van gogh door handle","degrees":40,"lean":0.75},
+            {"move":"walk","to":"outside van gogh","look":[-27,1.22,17.2]},
             {
-              "inOrder": [{"pause":0.75},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside van gogh","look":"machine face"}]}]
+              "inOrder": [
+                {"pause":5.9},
+                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"van gogh door handle","pose":"grip","onward":true},
+                {
+                  "together": [
+                    {"sound":"shared/sounds/door-open.mp3"},
+                    {"move":"unlatch","thing":"van gogh door","by":"right arm","handle":"van gogh door handle","degrees":40,"onward":true},
+                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside van gogh","look":"machine face"}]}]}
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -897,15 +905,20 @@
         {
           "together": [
             {"inOrder":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"pause":5},{"sound":"shared/sounds/heels-5-steps.mp3"}]},
-            {"move":"walk","to":"outside monet","look":[-27,1.25,30]}
-          ]
-        },
-        {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"monet door handle","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"monet door","by":"right arm","handle":"monet door handle","degrees":40,"lean":0.75},
-            {"inOrder":[{"pause":0.75},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside monet","look":"pale wisteria"}]}]}
+            {"move":"walk","to":"outside monet","look":[-27,1.22,30]},
+            {
+              "inOrder": [
+                {"pause":7.05},
+                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"monet door handle","pose":"grip","onward":true},
+                {
+                  "together": [
+                    {"sound":"shared/sounds/door-open.mp3"},
+                    {"move":"unlatch","thing":"monet door","by":"right arm","handle":"monet door handle","degrees":40,"onward":true},
+                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside monet","look":"pale wisteria"}]}]}
+                  ]
+                }
+              ]
+            }
           ]
         },
         {"pause":0.4},
@@ -1022,18 +1035,18 @@
         {
           "together": [
             {"inOrder":[{"sound":"shared/sounds/heels-7-steps.mp3"},{"pause":3.5},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
-            {"move":"walk","to":"outside dali","look":[-27,1.25,23.6]}
-          ]
-        },
-        {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"dali door handle","pose":"grip"},
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"dali door","by":"right arm","handle":"dali door handle","degrees":40,"lean":0.75},
+            {"move":"walk","to":"outside dali","look":[-27,1.22,23.6]},
             {
               "inOrder": [
-                {"pause":0.75},
-                {"together":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"move":"walk","to":"in front of the guard","look":[-36.5,1.55,23.2]}]}
+                {"pause":5.95},
+                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"dali door handle","pose":"grip","onward":true},
+                {
+                  "together": [
+                    {"sound":"shared/sounds/door-open.mp3"},
+                    {"move":"unlatch","thing":"dali door","by":"right arm","handle":"dali door handle","degrees":40,"onward":true},
+                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"move":"walk","to":"in front of the guard","look":[-36.5,1.55,23.2]}]}]}
+                  ]
+                }
               ]
             }
           ]
