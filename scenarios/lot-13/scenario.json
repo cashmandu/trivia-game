@@ -1218,7 +1218,7 @@
         {
           "together": [
             {"sound":"shared/sounds/heels-6-steps.mp3"},
-            {"move":"walk","via":["at the curtain"],"to":"behind the curtain","look":[-42.4,1.6,18.5]},
+            {"move":"walk","via":[[-39.85,21.5],"at the curtain"],"to":"behind the curtain","look":[-42.4,1.6,18.5]},
             {"speaker":"carter","line":"Oh my God, do I get dental?"}
           ]
         }
@@ -1299,8 +1299,9 @@
     "piano": {
       "beats": [
         {"move":"appear","thing":"paddle"},
+        {"move":"appear","thing":"paddle 46"},
         {"move":"reach","thing":"right arm","inFront":[0.15,-0.13,0.5],"pose":"hold"},
-        {"pause":0.6},
+        {"pause":1},
         {"move":"reach","thing":"right arm","away":true},
         {"move":"hide","thing":"paddle"},
         {"move":"look","at":[-66,2.6,16.25]},
@@ -1377,8 +1378,9 @@
     "think quick": {
       "beats": [
         {"move":"appear","thing":"paddle"},
+        {"move":"appear","thing":"paddle 54"},
         {"move":"reach","thing":"right arm","inFront":[0.15,-0.13,0.5],"pose":"hold"},
-        {"pause":0.6},
+        {"pause":1},
         {"move":"reach","thing":"right arm","away":true},
         {"move":"hide","thing":"paddle"},
         {
@@ -1477,6 +1479,7 @@
     "crocodile": {
       "beats": [
         {"move":"appear","thing":"paddle"},
+        {"move":"appear","thing":"paddle 64"},
         {"move":"reach","thing":"right arm","inFront":[0.15,-0.13,0.5],"pose":"hold"},
         {"pause":0.4},
         {"move":"pose","thing":"auctioneer","pose":"stand"},
@@ -1535,6 +1538,7 @@
     "sold": {
       "beats": [
         {"move":"appear","thing":"paddle"},
+        {"move":"appear","thing":"paddle 44"},
         {"move":"reach","thing":"right arm","inFront":[0.17,-0.12,0.5],"pose":"hold"},
         {"pause":0.4},
         {"move":"pose","thing":"auctioneer","pose":"raise"},
