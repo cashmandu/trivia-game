@@ -293,7 +293,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `hallway-rug` | 9.00 x 3.00 | the rug in the hallway | `top` of a box |
 | `cubist-portrait` | 1.50 x 1.90 | the large painting in the Picasso room | `front` of a box |
 | `cubist-still-life` | 1.40 x 1.00 | the small painting in the Picasso room | `front` of a box |
-| `bronze-loop` | 0.89 x 2.00 | bronze loop | `art` |
 | `marble-head` | 0.89 x 1.40 | marble head | `art` |
 | `marble-head-tilt` | 1.35 x 1.40 | tipping off its block | `art`, on a thing that appears in place of the first |
 | `marble-head-side` | 0.88 x 1.40 | from the side | `art`, on a thing that appears in place of the first |
