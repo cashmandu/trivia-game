@@ -499,13 +499,17 @@ export class Renderer {
       if (hidden.covers(ax, ay, ad, bx, by, bd, cx, cy, cd)) continue;
       const wide = right - left > NARROW;
       if (wide) rows.with(ax, ay, bx, by, cx, cy, area, left, right);
+      const [a3, b3, c3] = [a * 3, b * 3, c * 3];
+      const [bAcross, bDown, cAcross, cDown] = [bx - ax, by - ay, cx - ax, cy - ay];
       for (let y = top; y <= bottom; y++) {
         if (wide) rows.on(y);
         const last = wide ? rows.last : right;
+        const down = y + 0.5 - ay;
+        const [ofB, ofC] = [cAcross * down, bAcross * down];
         let inside = false;
         for (let x = wide ? rows.first : left; x <= last; x++) {
-          const wb = ((x + 0.5 - ax) * (cy - ay) - (cx - ax) * (y + 0.5 - ay)) / area;
-          const wc = ((bx - ax) * (y + 0.5 - ay) - (x + 0.5 - ax) * (by - ay)) / area;
+          const wb = ((x + 0.5 - ax) * cDown - ofB) / area;
+          const wc = (ofC - (x + 0.5 - ax) * bDown) / area;
           const wa = 1 - wb - wc;
           if (wa < 0 || wb < 0 || wc < 0) {
             if (inside) break; // past its right side
@@ -520,18 +524,18 @@ export class Renderer {
           const sc = (wc * cd) / d;
           let paint = paints[face];
           if (small && paint === CLEAR) {
-            const u = sa * places[a * 3] + sb * places[b * 3] + sc * places[c * 3] + 0.5;
-            const v = 1 - (sa * places[a * 3 + 1] + sb * places[b * 3 + 1] + sc * places[c * 3 + 1]);
+            const u = sa * places[a3] + sb * places[b3] + sc * places[c3] + 0.5;
+            const v = 1 - (sa * places[a3 + 1] + sb * places[b3 + 1] + sc * places[c3 + 1]);
             const px = Math.min(small.width - 1, Math.max(0, Math.floor(u * small.width)));
             const py = Math.min(small.height - 1, Math.max(0, Math.floor(v * small.height)));
             paint = small.pixels[py * small.width + px];
             if (paint === CLEAR) continue;
           } else if (speckles && specks[face]) {
             const which = specks[face] - 1;
-            const px = (sa * grained[a * 3] + sb * grained[b * 3] + sc * grained[c * 3]) * width;
-            const py = (sa * grained[a * 3 + 1] + sb * grained[b * 3 + 1] + sc * grained[c * 3 + 1]) * height;
-            const pz = (sa * grained[a * 3 + 2] + sb * grained[b * 3 + 2] + sc * grained[c * 3 + 2]) * deep;
-            paint = grainAt(speckles[which], px, py, pz, grains[which], normals, a * 3);
+            const px = (sa * grained[a3] + sb * grained[b3] + sc * grained[c3]) * width;
+            const py = (sa * grained[a3 + 1] + sb * grained[b3 + 1] + sc * grained[c3 + 1]) * height;
+            const pz = (sa * grained[a3 + 2] + sb * grained[b3 + 2] + sc * grained[c3 + 2]) * deep;
+            paint = grainAt(speckles[which], px, py, pz, grains[which], normals, a3);
             if (paint === CLEAR) continue;
           }
           depth[index] = d;
@@ -542,9 +546,10 @@ export class Renderer {
           this.shine[index] = shines[face];
           this.mirror[index] = mirrors[face];
           this.facing[index] = 0;
-          slopes[index * 3] = sa * facing[a * 3] + sb * facing[b * 3] + sc * facing[c * 3];
-          slopes[index * 3 + 1] = sa * facing[a * 3 + 1] + sb * facing[b * 3 + 1] + sc * facing[c * 3 + 1];
-          slopes[index * 3 + 2] = sa * facing[a * 3 + 2] + sb * facing[b * 3 + 2] + sc * facing[c * 3 + 2];
+          const i = index * 3;
+          slopes[i] = sa * facing[a3] + sb * facing[b3] + sc * facing[c3];
+          slopes[i + 1] = sa * facing[a3 + 1] + sb * facing[b3 + 1] + sc * facing[c3 + 1];
+          slopes[i + 2] = sa * facing[a3 + 2] + sb * facing[b3 + 2] + sc * facing[c3 + 2];
         }
       }
     }
