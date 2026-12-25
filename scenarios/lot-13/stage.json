@@ -10459,11 +10459,11 @@
               "art": "art/concierge-list-palm.png",
               "talk": {"art":"art/concierge-list-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
-            "grip": "art/concierge-list-read.png",
+            "grip": {"art":"art/concierge-list-types.png","frames":3,"order":[0,1,0,2,0,0,1,2,0,1,0,2,1,0,0,2,0,1],"framesPerSecond":6},
             "reach": "art/concierge-list-reach.png"
           },
           "changes": [
-            {"from":"art/concierge-list.png","to":"art/concierge-list-read.png","art":"art/concierge-list-blink.png","frames":1},
+            {"from":"art/concierge-list.png","to":"art/concierge-list-types.png","art":"art/concierge-list-blink.png","frames":1},
             {"from":"art/concierge-list.png","to":"art/concierge-list-reach.png","art":"art/concierge-list-to-reach.png","frames":1},
             {"from":"art/concierge-list.png","to":"art/concierge-list-palm.png","art":"art/concierge-list-to-palm.png","frames":2}
           ],
@@ -10502,8 +10502,12 @@
             "grip": {
               "art": "art/valet-keys.png",
               "talk": {"art":"art/valet-keys-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
-            }
+            },
+            "cross": {"art":"art/valet-cross.png","frames":6,"steps":2},
+            "leave": {"art":"art/valet-leave.png","frames":8,"steps":2}
           },
+          "stride": 0.62,
+          "pace": 1.24,
           "idle": true,
           "eyes": [[34,13,3],[39,13,3]]
         },

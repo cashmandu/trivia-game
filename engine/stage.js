@@ -496,6 +496,7 @@ function makeThing(name, def) {
     eyesTo: 0, // which way they look out of the corner of their eyes, -1 left and 1 right
     looking: null, // what they look at, from when, until when, and whether they turn all the way
     noticed: false, // that whoever is on the feed is close by
+    nod: 0, // metres their head is down now
     ease: 1, // how much their breathing shows, 0 to 1
     saying: null, // since when, once they have said something
     hushing: null, // since when they have been silent, right after a line

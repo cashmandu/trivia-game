@@ -160,6 +160,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `hang` | A car with `springs` is picked up, and swings from a chain as it is moved. See [Weight](#weight) |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box. The names are only slots: put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt` |
+| `nod` | Someone nods, once: only their head goes down a little and comes back up. For a greeting, thanks or a yes, before or after their line and never during it. They need `eyes` |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
 | `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
