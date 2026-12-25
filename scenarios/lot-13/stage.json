@@ -1138,6 +1138,11 @@
           "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway rug": {"label":"Rug","shape":"box","size":[9,0.02,3],"at":[-17.375,5.2],"color":"#7c3f4a","sides":{"top":"art/hallway-rug.png"}},
+        "hallway spot 1 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-23.75,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
+        "hallway spot 2 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-19.5,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
+        "hallway spot 3 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-15.25,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
+        "banana spot rod": {"label":"Lamp rod","shape":"model","size":[0.024,1.13,0.024],"at":[-17.375,3.95,5.6],"color":"#7d5c30","model":"models/spot-rod.json","covers":false},
+        "rope barrier spot rod": {"label":"Lamp rod","shape":"model","size":[0.024,0.24,0.024],"at":[-18.2,4.84,5.2],"color":"#7d5c30","model":"models/spot-rod.json","covers":false},
         "art 1 frame": {"label":"Frame","shape":"model","size":[1.76,1.36,0.1],"at":[-13.125,0.94,7.135],"facing":"south","color":"#5e2f1f","model":"models/frame-gold.json"},
         "art 1": {"label":"ART 1","shape":"box","size":[1.5,1.1,0.02],"at":[-13.125,1.07,7.164],"facing":"south","color":"#8d9aa0"},
         "picture lamp 1": {
@@ -9120,6 +9125,9 @@
           "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway rug": {"label":"Rug","shape":"box","size":[9,0.02,3],"at":[-17.375,5.2],"color":"#7c3f4a","sides":{"top":"art/hallway-rug.png"}},
+        "hallway spot 1 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-23.75,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
+        "hallway spot 2 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-19.5,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
+        "hallway spot 3 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-15.25,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
         "buyer": {
           "label": "Buyer",
           "size": [1.25,1.87],
