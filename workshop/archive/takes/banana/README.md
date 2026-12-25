@@ -15,7 +15,7 @@ How Lot 13's opening got its hallway, how Carter eats the banana, and how the gu
 - `geom.mjs` says where on his picture a place on the wall is, seen from where Carter stands. So the hands can be aimed at the real tape and the real banana.
 - `frames.py` draws the 41 pictures, `take.mjs` moves the models of the banana and the tape along with his hands. The banana comes out of the jacket behind his hand and stays 3 mm in front of the canvas. His left hand holds it until his right has pressed both ends of the tape down.
 - `walk.py` draws his way over to the canvas, 18 pictures half-turned to us, because he goes slantwise across the picture there. It takes head and body from the third figure of C14, who walks just like that, bends the legs with `legs.py`, puts the pictures behind the 41 in the same strip and writes the take "over to the canvas". The foot that is on the floor stays where it is while he moves on.
-- `red2.py` makes the crimson uniform out of the green one: cloth only, so face, cap badge, buttons and skin stay the very same pixels.
+- `red2.py` makes the crimson uniform out of the green one: cloth only, so face, cap badge, buttons and skin stay the very same pixels. Two things were mended in its pictures afterwards, so don't run it over them again: his collar was see-through in the walk, as it was in the original's green `guard-walk.png`, and the jacket he stands and blinks in is now the very one he talks in.
 
 ## The rooms and scenes: `lot-13/`
 
