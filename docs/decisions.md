@@ -29,6 +29,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | A slight bob of 2.5 cm while walking (Granite) | At first there was none. Cashus chose to keep Granite's |
 | Rooms follow photos of real places that Cashus chose | Invented rooms |
 | Lot 13's four-door room keeps its arches, but is dim and warm: pale stone, a polished floor, and black spots on two tracks, three for every door. The original keeps the bright one | White arches with gold lanterns. A flat dark ceiling without the arches and windows |
+| Lot 13's four-door room has seven sculptures of its own: clay mended in gold, one ring caught at thirteen moments, a column that comes apart, an impossible balance, discs with holes, a loop with a drop, and a mobile of stained glass. The original keeps the first ones | Two more versions of each, and the plain ones |
 | Rooms where something falls on Carter have high ceilings, so the fall is seen from the start | |
 | Claude draws no people, places or paintings. It converts pictures that Cashus sends, and builds objects as models | |
 | Carter is blonde and wears a black turtleneck (Granite) | Dark hair and an evening gown, in the first pictures |
