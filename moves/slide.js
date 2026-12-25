@@ -1,5 +1,5 @@
 import { steady } from './ease.js';
-import { rampOf, walkTime } from './pace.js';
+import { rampOf, speedOf, walkTime } from './pace.js';
 import { pathThrough } from './path.js';
 
 const GRAVITY = 9.8; // metres a second, gained each second
@@ -16,11 +16,11 @@ export default {
     leap: { type: 'places', default: [], about: 'two places on the way, such as the edge of a stage and the floor before it, in metres with their heights: they jump from one to the other without stopping' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace of someone walking' },
   },
-  pace: (stage, settings) => walkTime(route(stage, settings).length, settings.hurry),
+  pace: (stage, settings) => usual(stage, settings, route(stage, settings)),
   start(stage, settings) {
     const moving = placed(stage, settings.thing);
     const path = route(stage, settings);
-    const seconds = settings.seconds ?? walkTime(path.length, settings.hurry);
+    const seconds = settings.seconds ?? usual(stage, settings, path);
     const ramp = rampOf(path.length, seconds, settings.hurry);
     if (path.length < 0.001) return () => {};
     const along = (t) => steady(t, ramp) * path.length;
@@ -63,6 +63,9 @@ function leaping(path, along, seconds, [from, to]) {
   };
   return { isUp, height };
 }
+
+/** How long it takes at their own pace. */
+const usual = (stage, { thing, hurry }, { length }) => walkTime(length, hurry, speedOf(stage.thing(thing), hurry));
 
 /** What holds a thing's place: a part's is where it is on what it belongs to. */
 const placed = (stage, name) => stage.thing(name).mount ?? stage.thing(name);

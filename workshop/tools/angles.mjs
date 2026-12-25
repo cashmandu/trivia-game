@@ -41,18 +41,21 @@ function drawnFrom({ looks: own = {}, views }, path) {
 
 const seen = new Set();
 const walks = new Map();
-for (const [id, answers] of routes(scenario)) {
-  if (wanted ? !wanted.includes(id) : !scenario.scenes[id].result) continue; // the ways to the endings go through everything
+const played = new Set();
+const isEnding = ([id]) => Boolean(scenario.scenes[id].result);
+for (const [id, answers] of [...routes(scenario)].sort((a, b) => isEnding(b) - isEnding(a))) {
+  if (wanted ? !wanted.includes(id) : played.has(id)) continue; // the ways to the endings go through almost everything
   const game = newGame({ art });
   const now = new Set();
   const before = new Map();
   let [reached, last, seconds] = [false, null, 0];
-  const done = ({ player }) => player.phase === 'ending' || Boolean(wanted && reached && (player.sceneId !== id || player.question));
+  const done = ({ player }) => player.phase === 'ending' || Boolean(reached && (wanted ? player.sceneId !== id || player.question : !isEnding([id]) && player.sceneId !== id));
   autoplay(game, answers, done, () => {
     const { stage, player: { sceneId: scene } } = game;
     if (scene !== last) [last, seconds] = [scene, 0];
     seconds += 1 / FRAMES_PER_SECOND;
     reached ||= scene === id;
+    played.add(scene);
     const { eye } = stage.camera;
     for (const thing of stage.things.values()) {
       const was = before.get(thing);
@@ -89,4 +92,4 @@ for (const [who, parts] of walks) {
     console.log(`   ${from.toFixed(1)} to ${to.toFixed(1)} s  ${path.padEnd(36)} walks at ${low.toFixed(0)} to ${high.toFixed(0)} degrees${many > 1 ? `, up to ${off.toFixed(0)} off` : ''}`);
   }
 }
-console.log(`\n${walks.size} walks in ${seen.size} scenes, ${wrong} pictures that don't fit the way someone walks`);
+console.log(`\n${walks.size} walks in ${played.size} scenes, ${wrong} pictures that don't fit the way someone walks`);

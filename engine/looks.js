@@ -2,13 +2,14 @@
 // "art", and can have others in "looks" for when it is doing something. Any
 // that are missing fall back to the next best, and in the end to "art".
 
+import { speedOf } from '../moves/pace.js';
 import { POSES } from '../moves/pose.js';
 import { isFrightened } from './body.js';
 import { toDegrees, turnBetween } from './camera.js';
 
 const WALKING = 0.2; // metres per second; slower than this is standing still
 
-const RUNNING = 3.2; // metres per second, well above the usual walk
+const RUNNING = 2 / 3; // of how fast they hurry, well above a walk
 
 const ONE_SIDE = 60; // degrees; a bigger step than this skips a side
 const STEP = 1 / 12; // seconds each side shows while someone turns to set off
@@ -111,7 +112,7 @@ function lookFor(thing, way = thing.walk.way) {
   if (way === 'away' && looks.leave) return 'leave';
   if (way === 'across' && looks.push && pushing) return 'push';
   if (way !== 'across' || !looks.cross) return 'walk';
-  if (walk.speed < RUNNING) return 'cross';
+  if (walk.speed < RUNNING * speedOf(thing, true)) return 'cross';
   const step = steps % ROUND;
   if (looks.lookBack && step >= LOOKS_BACK && step < LOOKS_AHEAD) return 'lookBack';
   return looks.run ? 'run' : 'cross';

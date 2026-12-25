@@ -1,6 +1,6 @@
 import { toDegrees, toRadians, turnBetween } from '../engine/camera.js';
 import { between, betweenPoints, smooth } from './ease.js';
-import { WALKING } from './pace.js';
+import { speedOf } from './pace.js';
 import { pathThrough } from './path.js';
 import { bobAt } from './walk.js';
 
@@ -29,12 +29,12 @@ export default {
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace, which is slower than walking with empty hands' },
   },
-  pace: (stage, settings) => timed(route(stage, settings), settings).seconds,
+  pace: (stage, settings) => timed(route(stage, settings), settings, pusherOf(stage, settings)).seconds,
   start(stage, settings) {
     const { seconds } = settings;
     const { thing, holder, lead, long, path, rears, behind, heightAt } = route(stage, settings);
-    const times = timed({ path, heightAt }, settings);
-    const pusher = settings.by && stage.thing(settings.by);
+    const pusher = pusherOf(stage, settings);
+    const times = timed({ path, heightAt }, settings, pusher);
     const { camera } = stage;
     const from = { at: [...camera.at], yaw: camera.yaw, pitch: camera.pitch, high: camera.at[1] - heightAt(-1) };
     return (t) => {
@@ -75,6 +75,9 @@ export default {
     };
   },
 };
+
+/** Who pushes, or nothing for the person on the feed. */
+const pusherOf = (stage, { by }) => by && stage.thing(by);
 
 /** Where its front end goes, where the rest is meanwhile, and how high the ground is along the way. */
 function route(stage, { thing: name, via, to }) {
@@ -121,8 +124,8 @@ function route(stage, { thing: name, via, to }) {
 }
 
 /** How long it all takes, and how far they have come at any time: slowly off the mark, faster down a slope, and gently to a stop. */
-function timed({ path, heightAt }, { hurry, rollingIn, rollingOut }) {
-  const usual = WALKING * HEAVY * (hurry ? 2 : 1);
+function timed({ path, heightAt }, { hurry, rollingIn, rollingOut }, pusher) {
+  const usual = speedOf(pusher, hurry) * HEAVY;
   const count = Math.max(1, Math.ceil(path.length / STEP));
   const step = path.length / count;
   const speeds = [rollingIn ? usual : 0];
