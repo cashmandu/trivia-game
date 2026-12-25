@@ -33,6 +33,7 @@ In the order they were made, so later is better.
 | `batch-6/`, `batch-7/` | Carter's sleeves, and hands that close |
 | `batch-8/` | `walk6.py`, `runs6.py`: walks and runs from sheets, also when both steps show the same leg. `onearm.py`, `raised_arm.py`: the bidders' arms |
 | `pushing.py` | The buyer pushing the bed: a body from one sheet, and legs that bend at hip, knee and ankle so that no foot slides. It runs as it is: cut out and split sheets 05, C22 and C23 first |
+| `auctioneer.py` | One body for every pose, with the arm of each picture on it, so that his jacket stays open. All in the game's own pixels, nothing turned or scaled. It runs as it is, once sheet M6 is cut out and converted |
 | `red.py` | Another colour for a uniform, and nothing else |
 
 ## Moments where bodies and things touch: `takes/`

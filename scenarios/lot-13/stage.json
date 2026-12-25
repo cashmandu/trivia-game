@@ -8910,6 +8910,7 @@
           "label": "Auctioneer",
           "size": [1.01,1.88],
           "at": [-64.3,1,17.9],
+          "facing": "camera",
           "color": "#0b0b12",
           "art": "art/auctioneer.png",
           "looks": {
@@ -8918,11 +8919,13 @@
             "leave": {"art":"art/auctioneer-leave.png","frames":8,"steps":2},
             "raise": {"art":"art/auctioneer-raise.png","talk":{"art":"art/auctioneer-raise-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "reach": {"art":"art/auctioneer-reach.png","talk":{"art":"art/auctioneer-reach-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
-            "grip": "art/auctioneer-swing.png",
+            "grip": {"art":"art/auctioneer-tap.png","talk":{"art":"art/auctioneer-tap-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "point": {"art":"art/auctioneer-throw.png","talk":{"art":"art/auctioneer-throw-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "palm": {"art":"art/auctioneer-sweep.png","talk":{"art":"art/auctioneer-sweep-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "surrender": {"art":"art/auctioneer-laugh.png","laugh":true}
           },
+          "changes": [{"from":"art/auctioneer-raise.png","to":"art/auctioneer-tap.png","art":"art/auctioneer-swing.png","frames":1}],
+          "views": {"quarter":{"art":"art/auctioneer-quarter.png","left":"art/auctioneer-quarter-left.png"},"quarterBack":"art/auctioneer-quarter-back.png"},
           "idle": true,
           "eyes": [[39,20,2],[45,20,2]]
         },
