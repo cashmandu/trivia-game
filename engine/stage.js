@@ -198,11 +198,11 @@ export class Stage {
   }
 
   /** How someone is moving as seen from the camera, for art that walks. Whoever rides on something, or is put somewhere, doesn't walk. */
-  walkOf({ at, before, walk, mount, pushing, looks }, seconds) {
+  walkOf({ at, before, walk, mount, pushing, headed, looks }, seconds) {
     const [east, north] = [(at[0] - before[0]) / seconds, (at[2] - before[2]) / seconds];
     const speed = Math.hypot(east, north);
-    if (mount || !(speed > 0.01 || pushing) || speed > FASTEST * 2) return { speed: 0, across: 0, away: 0 };
-    const [right, ahead] = pushing ?? [east / speed, north / speed];
+    if (mount || !(speed > 0.01 || pushing || headed) || speed > FASTEST * 2) return { speed: 0, across: 0, away: 0 };
+    const [right, ahead] = pushing ?? headed ?? [east / speed, north / speed];
     // What counts is the line from the eye to them, not the middle of the view: near its edge that is 40 degrees off.
     const { eye } = this.camera;
     const sight = Math.atan2(at[0] - eye[0], at[2] - eye[2]);
@@ -454,6 +454,7 @@ function makeThing(name, def) {
     walk: { speed: 0, across: 0, away: 0 },
     steps: 0, // how many it has taken, for pictures of someone walking
     leaping: false, // is it in the air, in the middle of a run?
+    headed: null, // for whoever is about to set off, which way: [east, north]
     pushing: null, // the way [east, north] to what they push, while they do
     before: [x, y, z], // where it was a frame ago
     talking: false,

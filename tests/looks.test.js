@@ -6,6 +6,7 @@ import { artFor, otherPictures, sideShown, wayOf } from '../engine/looks.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { Surface, color } from '../engine/surface.js';
+import { moves, withDefaults } from '../moves/index.js';
 import { checkScenario } from '../tools/check-scenario.js';
 import { readScenario } from '../tools/scenario-files.js';
 
@@ -243,4 +244,31 @@ test('someone who faces their own way turns through every side too when they set
   assert.deepEqual(shownWhile(8, 0.1), ['front', 'quarter', 'side', 'leave']);
   assert.deepEqual(shownWhile(8, 0), ['side', 'quarter', 'front']);
   assert.equal(it.strides, false);
+});
+
+test('someone who walks off turns with the first step, instead of moving along while still facing us', () => {
+  const gone = (...views) => {
+    const pictures = ['front', 'quarter', 'side', 'quarterBack', 'back', 'leave'];
+    const art = new Map(pictures.map((name) => [name, { name, piece() {} }]));
+    const man = { size: [0.6, 1.8], at: [0, 5], facing: 'camera', art: 'front', looks: { leave: 'leave' }, views: Object.fromEntries(views.map((name) => [name, name])) };
+    const stage = new Stage({ room: { spots: { here: { at: [0, 0], look: [0, 1, 5] } }, things: { man } } });
+    stage.enter('room');
+    stage.standAt('here');
+    const it = stage.thing('man');
+    const settings = withDefaults(moves.slide, { thing: 'man', to: [0, 9] });
+    const seconds = moves.slide.pace(stage, settings);
+    const step = moves.slide.start(stage, { ...settings, seconds });
+    const seen = {}; // how far he had gone when each picture was first shown
+    for (let i = -3; i <= Math.ceil(seconds * 12); i++) {
+      if (i >= 0) step(Math.min(1, i / (seconds * 12)));
+      stage.update(1 / 12);
+      seen[artFor(it, art, stage.camera.eye, stage.time).picture.name] ??= it.at[2] - 5;
+    }
+    assert.equal(it.headed, null);
+    return seen;
+  };
+  const seen = gone('quarter', 'side', 'quarterBack', 'back');
+  assert.deepEqual(Object.keys(seen).slice(0, 5), ['front', 'quarter', 'side', 'quarterBack', 'leave']);
+  assert.ok(seen.leave < 0.2, `he had already gone ${seen.leave.toFixed(2)} m`);
+  assert.ok(gone('quarter').leave > 0, 'without a picture of his back standing still, he waits until he really goes');
 });

@@ -3,6 +3,7 @@ import { rampOf, walkTime } from './pace.js';
 import { pathThrough } from './path.js';
 
 const GRAVITY = 9.8; // metres a second, gained each second
+const FIRST_STEP = 0.25; // metres that are still setting off
 
 export default {
   name: 'slide',
@@ -23,15 +24,24 @@ export default {
     const ramp = rampOf(path.length, seconds, settings.hurry);
     if (path.length < 0.001) return () => {};
     const along = (t) => steady(t, ramp) * path.length;
+    const first = path.length > 2 * FIRST_STEP && seconds > 0 && direction(path.at(0), path.at(FIRST_STEP));
     const leap = settings.leap.length === 2 && leaping(path, along, seconds, settings.leap.map((place) => stage.place(place)));
     return (t) => {
       moving.at = path.at(along(t));
+      moving.headed = first && along(t) < FIRST_STEP ? first : null; // they turn that way with the first step, not after it
       if (!leap) return;
       moving.at[1] = leap.height(t);
       moving.leaping = leap.isUp(t); // their legs keep the stride they left the ground with
     };
   },
 };
+
+/** Which way it is from one place to another, as [east, north]. */
+function direction(from, to) {
+  const [east, north] = [to[0] - from[0], to[2] - from[2]];
+  const far = Math.hypot(east, north) || 1;
+  return [east / far, north / far];
+}
 
 /** A jump on the way, from one place to another, each [x, y, z]: when it is, and how high they are at any time. */
 function leaping(path, along, seconds, [from, to]) {
