@@ -27,6 +27,11 @@ EVERYBODYS = {  # skin that was left in one shade on every guest, and which shad
     (253, 217, 194): 0, (253, 216, 192): 0, (245, 207, 179): 0, (242, 191, 162): 0, (241, 191, 162): 0, (237, 187, 163): 0,
     (233, 186, 156): 0, (225, 170, 139): 1, (217, 162, 129): 1, (214, 158, 133): 1, (208, 145, 116): 2,
 }
+TIES = {  # how far the bow tie is from where it is when he stands, across and down, and the rows it is in, each from where to where
+    'lift': (1, 0, {26: (28, 31), 27: (28, 37), 28: (28, 36), 29: (28, 36)}),
+    'sip': (-1, -1, {25: (27, 35), 26: (26, 36), 27: (26, 36), 28: (26, 36), 29: (27, 35)}),
+    'watch': (7, 0, {26: (33, 44), 27: (33, 44), 28: (34, 43), 29: (35, 43), 30: (35, 43)}),
+}
 CREASE = 0.8  # how much darker than the darkest shade of the jacket the crease of a bent arm is
 
 
@@ -119,17 +124,49 @@ def crease(pose, standing):
                 pose[y, x, :3] = fold
 
 
+def tie(pose, standing, look):
+    """The bow tie and the collar beside it, whole: the jacket's colour had got into them."""
+    across, down, rows = TIES[look]
+    for y, (first, last) in rows.items():
+        pose[y, first:last + 1] = standing[y - down, first - across:last + 1 - across]
+
+
+def knuckles(pose, standing):
+    """A few pixels of a pale jacket in the middle of a darker hand become skin like what is round them."""
+    pale = solid(pose) & (bright(pose) > sum(skin_of(standing)[0]) + 60)
+    seen = set()
+    for spot in zip(*np.nonzero(pale[24:60, 1:-1])):
+        patch, edge = [(spot[0] + 24, spot[1] + 1)], []
+        if patch[0] in seen:
+            continue
+        for y, x in patch:
+            for beside in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if not pale[beside]:
+                    edge.append(tuple(pose[beside]))
+                elif beside not in patch:
+                    patch.append(beside)
+        seen.update(patch)
+        edge = np.array(edge)
+        if len(patch) <= 6 and (fleshy(edge) & (edge[:, 1] < 0.87 * edge[:, 0])).all():  # not champagne, which is yellower
+            for beside in patch:
+                pose[beside][:3] = Counter(map(tuple, edge)).most_common(1)[0][0][:3]
+
+
 def guests():
     for path in sorted(folder.glob('guest-*-quarter-lift.png')):
         who = path.name.removesuffix('-lift.png')
         kind = re.match(r'guest-(\w+)-', who)[1]
         standing = read(who)
         wide = standing.shape[1]
-        for look in ('laugh', 'talk', 'speaking', 'blink', 'lift', 'sip'):
+        for look in ('laugh', 'talk', 'speaking', 'blink', 'lift', 'sip', 'watch'):
             name = f'{who}-{look}'
             if not (folder / f'{name}.png').exists():
                 continue
             strip = read(name)
+            if look == 'watch':
+                tie(strip, standing, look)
+                save(name, strip)
+                continue
             for left in range(0, strip.shape[1], wide):
                 pose = strip[:, left:left + wide]
                 tuft(pose)
@@ -141,6 +178,8 @@ def guests():
                 else:
                     if kind == 'man':
                         crease(pose, standing)
+                        tie(pose, standing, look)
+                        knuckles(pose, standing)
                     at_rest(pose, standing, kind)
             save(name, strip)
 

@@ -1400,9 +1400,9 @@
             {"speaker":"auctioneer","line":"Think quick."},
             {
               "inOrder": [
-                {"pause":0.5},
+                {"pause":0.58},
                 {"move":"pose","thing":"auctioneer","pose":"point","seconds":0},
-                {"move":"act","take":"the clock flies","part":"flight"},
+                {"move":"act","take":"the clock flies","part":"flight","seconds":0.833},
                 {"move":"carry","thing":"clock in the air","by":"camera"}
               ]
             },
@@ -1422,6 +1422,9 @@
         },
         {
           "together": [
+            {"move":"give","thing":"left arm"},
+            {"move":"give","thing":"right arm"},
+            {"move":"give","thing":"clock in the air"},
             {
               "inOrder": [
                 {"speaker":"carter","line":"Quick? I can, like, barely think slow."},
