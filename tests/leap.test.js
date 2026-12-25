@@ -72,3 +72,21 @@ test('whoever has a picture of it shows it in the air, and only there', () => {
   assert.ok(seen.some(([up]) => up));
   for (const [up, path] of seen.slice(3, -2)) assert.equal(path, up ? 'art/leap.png' : 'art/leave.png');
 });
+
+test('someone who turns away in the middle of a run keeps running', () => {
+  const looks = { cross: 'art/cross.png', run: 'art/run.png', leave: 'art/leave.png' };
+  const stage = new Stage({ room: { spots: {}, things: { runner: { size: [0.6, 1.8], at: [-4, 0, 6], art: 'art/man.png', stride: 0.9, looks, views: { side: 'art/side.png' } } } } });
+  stage.enter('room');
+  const beat = withDefaults(moves.slide, { move: 'slide', thing: 'runner', via: [[0, 0, 6]], to: [0, 0, 14], hurry: true });
+  const seconds = moves.slide.pace(stage, beat);
+  const step = moves.slide.start(stage, { ...beat, seconds });
+  const art = new Map(['art/man.png', 'art/side.png', ...Object.values(looks)].map((path) => [path, path]));
+  const seen = Array.from({ length: Math.ceil(seconds * 12) }, (_, i) => {
+    step(Math.min(1, (i + 1) / (seconds * 12)));
+    stage.update(1 / 12);
+    return artFor(stage.thing('runner'), art, stage.camera.eye, stage.time).picture;
+  });
+  const [first, last] = [seen.indexOf('art/run.png'), seen.indexOf('art/leave.png')];
+  assert.ok(first >= 0 && last > first);
+  assert.ok(seen.slice(first, last).every((picture) => picture === 'art/run.png'), seen.join(' '));
+});

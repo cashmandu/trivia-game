@@ -104,7 +104,7 @@ The player sees through Carter's eyes. When she does something with her hands in
 | Break | Swap it for its broken state in the same frame as the `shatter` and the `burst`, and make the sound there too |
 | Swing | `swing` with `settle`: big at first, then less and less |
 | Roll | It turns exactly as far as it has travelled |
-| Be pushed on wheels | `push`, never a `slide`. The front end leads and the rest trails after it. Whoever pushes stays behind it, hands on the rail, and it comes to rest as gently as it set off |
+| Be pushed on wheels | `push`, never a `slide`. The front end leads and the rest trails after it. Whoever pushes stays behind it, hands on the rail in the looks `push` and `pushAway`, and it comes to rest as gently as it set off |
 | Hang or lie in something that moves | `dangles`, `springs`, `slips`. They follow by themselves |
 | Close, slam | Speeds up, stops dead, sound in the same frame |
 | Flow, wave, burn | A strip that loops, 6 pictures a second |

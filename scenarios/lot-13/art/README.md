@@ -100,7 +100,7 @@ His arms are flat like the rest of him. They come from the pictures of him, the 
 | `dealer-explain` | 0.84 x 1.82 | explaining, a finger up | look `point` |
 | `dealer-explain-talk` | 0.84 x 1.82 | the same, talking, a strip of 3 | `talk` of the look `point` |
 | `dealer-bow` | 0.84 x 1.82 | a small bow | look `palm` |
-| `dealer-bow-talk` | 0.84 x 1.82 | the same, talking, a strip of 3 | `talk` of the look `palm` |
+| `dealer-bow-talk` | 0.84 x 1.82 | the same, talking, a strip of 4, the last one a blink | `talk` of the look `palm` |
 
 ## Auctioneer
 
@@ -118,6 +118,7 @@ His arms are flat like the rest of him. They come from the pictures of him, the 
 | `auctioneer-throw` | 1.01 x 1.88 | an underarm throw | look `point` |
 | `auctioneer-throw-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `point` |
 | `auctioneer-sweep` | 1.01 x 1.88 | an arm swept over the room | look `palm` |
+| `auctioneer-sweep-talk` | 1.01 x 1.88 | the same, talking, a strip of 3 | `talk` of the look `palm` |
 | `auctioneer-laugh` | 1.01 x 1.88 | laughing | look `surrender` |
 
 ## Buyer
@@ -141,6 +142,10 @@ His arms are flat like the rest of him. They come from the pictures of him, the 
 | `buyer-grip-talk` | 1.25 x 1.87 | the same, talking, a strip of 2 | look `talk` while he has the case |
 | `buyer-raise` | 1.25 x 1.87 | swinging the case | look `raise` |
 | `buyer-bolt` | 1.25 x 1.87 | the same, heading left | look `bolt` |
+| `buyer-push` | 1.54 x 1.87 | pushing the bed, both hands on its rail, a strip of 8 | look `push` |
+| `buyer-push-left` | 1.54 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 8 | `left` of the look `push` |
+| `buyer-push-away` | 1.39 x 1.87 | pushing it away from us, hands in front of him, a strip of 4 | look `pushAway` |
+| `buyer-run-away` | 1.39 x 1.87 | running away with empty hands, a strip of 4 | look `leave` in the auction |
 | `buyer-stroll` | 1.25 x 1.87 | walking sideways without the case | spare, for look `cross` |
 | `buyer-surrender` | 1.25 x 1.87 | giving up, hands raised | look `surrender` |
 | `buyer-smug` | 1.25 x 1.87 | a smug smile | a gesture, view `front` |
