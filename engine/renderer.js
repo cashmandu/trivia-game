@@ -7,7 +7,8 @@ import { lettering } from './lettering.js';
 import { edgesPast, isOutside, toView, turnedToView, project, toRadians } from './camera.js';
 import { drawLens } from './lens.js';
 import { artFor, lookOf } from './looks.js';
-import { holeless, shrunk } from './shrink.js';
+import { crisped, holeless, shrunk } from './shrink.js';
+import { sharpen } from './crisp.js';
 import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
@@ -367,11 +368,15 @@ export class Renderer {
     const w = width / 2;
     const d = deep / 2;
     const front = [[-w, 0, -d, 0, 1], [w, 0, -d, 1, 1], [w, height, -d, 1, 0], [-w, height, -d, 0, 0]];
-    if (living) {
-      const { beside } = living;
-      return face(front.map(([x, y, z, u, v]) => [x * (1 + 2 * beside), y, z, u + (u * 2 - 1) * beside, v]));
+    if (living || !isDeep(thing)) {
+      const { beside } = living || { beside: 0 };
+      const flat = front.map(([x, y, z, u, v]) => [x * (1 + 2 * beside), y, z, u + (u * 2 - 1) * beside, v]);
+      face(flat);
+      if (!thing.crisp || !whole || this.looks === 1) return;
+      const copy = crisped(whole, (height * perMetre) / this.looks);
+      const points = this.onScreen(flat.map(([x, y, z, u, v]) => ({ at: place(thing, [x, y, z], stage.camera), u, v })));
+      return sharpen(this, points, (living && alive(copy, mirrored, life, height)?.paint) || picture(copy, mirrored));
     }
-    if (!isDeep(thing)) return face(front);
     face(front, 'front');
     face([[w, 0, d, 0, 1], [-w, 0, d, 1, 1], [-w, height, d, 1, 0], [w, height, d, 0, 0]], 'back');
     face([[w, 0, -d, 0, 1], [w, 0, d, 1, 1], [w, height, d, 1, 0], [w, height, -d, 0, 0]], 'right', 0.8);
@@ -579,14 +584,10 @@ export class Renderer {
     );
   }
 
-  /**
-   * Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR
-   * for a hole. Something full has no holes, so it can wait for its paint until everything is drawn.
-   */
-  shape(corners, paint, glow = false, ground = false, upright = false, shine = 0, full = false) {
-    const { view, surface, depth, rows } = this;
-    const facing = this.normals.push({ normal: normalOf(corners, view.eye), upright }) - 1;
-    const points = clipNear(
+  /** Where the corners of a flat shape are on screen. What is behind the viewer is cut off. */
+  onScreen(corners) {
+    const { view } = this;
+    return clipNear(
       corners.map(({ at, u, v }) => [...toView(view, at), u, v]),
       view.near,
     ).map(([right, up, forward, u, v]) => ({
@@ -596,6 +597,16 @@ export class Renderer {
       u: u / forward,
       v: v / forward,
     }));
+  }
+
+  /**
+   * Fill a flat shape. paint(u, v, distance ahead) returns a colour, or CLEAR
+   * for a hole. Something full has no holes, so it can wait for its paint until everything is drawn.
+   */
+  shape(corners, paint, glow = false, ground = false, upright = false, shine = 0, full = false) {
+    const { view, surface, depth, rows } = this;
+    const facing = this.normals.push({ normal: normalOf(corners, view.eye), upright }) - 1;
+    const points = this.onScreen(corners);
     if (full) this.unpainted[facing] = { paint, points };
     for (let i = 2; i < points.length; i++) {
       const [a, b, c] = [points[0], points[i - 1], points[i]];

@@ -32,7 +32,7 @@ The player sits at a desk and never leaves it. On the big screen is a live view 
 | 2 | A `Game` holds four parts: the `Player` (story), the `Stage` (room), the `Desk` and the drawing | `engine/game.js` |
 | 3 | 12 times a second the game moves on by 1/12 second. The player runs the current beat, and moves change the stage | `engine/player.js`, `beats.js`, `moves/` |
 | 4 | The stage moves everything that goes on by itself: carried things, loose bits, fish, breathing, blinking | `engine/stage.js`, `idle.js`, `body.js` |
-| 5 | The feed is drawn from the stage at 640 x 360 and averaged down to 320 x 180 | `engine/renderer.js`, `smooth.js` |
+| 5 | The feed is drawn from the stage at 640 x 360 and averaged down to 320 x 180. Whoever is `crisp` stays clearer | `engine/renderer.js`, `smooth.js`, `crisp.js` |
 | 6 | Desk, monitors, feed, question and subtitles go together on one 480 x 270 screen, which is scaled by whole numbers | `interface/draw.js`, `engine/screen.js` |
 
 Drawing a picture takes longer than 1/12 second, so three painters draw at the same time, each in a web worker of its own. Every picture is shown two pictures after its moment, or three on a slow computer. That keeps movement even (`engine/painters.js`). If workers can't start, the game draws the feed itself, unsmoothed.

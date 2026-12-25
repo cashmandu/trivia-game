@@ -197,6 +197,8 @@ function checkBasics(scenario, rooms, errors) {
         const known = [thing, ...otherPictures({ ...thing, changes: [] })].map((look) => look?.art);
         for (const path of [from, to]) if (!known.includes(path)) errors.push(`${where} has one of "changes" with ${path}, which it never shows`);
       }
+      if (thing.crisp !== undefined && typeof thing.crisp !== 'boolean') errors.push(`${where} needs "crisp" to be true or false`);
+      if (thing.crisp && (thing.shape ?? 'card') !== 'card') errors.push(`${where} is "crisp", which only a card can be`);
       if (thing.stride !== undefined && !(thing.stride > 0)) errors.push(`${where} needs "stride" in metres`);
       if (thing.pace !== undefined && !([thing.pace].flat().length <= 2 && [thing.pace].flat().every((speed) => speed > 0))) errors.push(`${where} needs "pace" in metres a second, for walking, or for walking and hurrying: [1.2, 3.4]`);
       if (thing.eyes && !thing.eyes.every((eye) => eye?.length === 3)) errors.push(`${where} needs "eyes" to be a list of [x, y, how many pixels]`);

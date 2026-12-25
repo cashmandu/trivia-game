@@ -21,6 +21,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | --- | --- |
 | Cinematic pixel art with one crisp grid, 12 pictures a second | Video, or a smooth modern 3D look |
 | **The current look stays.** Only the feed is smoothed a little, so thin lines don't flicker | A version without any smoothing was built too, and not chosen |
+| Whoever talks to Carter is a little less smoothed than the rest, so that their face can be read. In Lot 13 for now, and the whole person, with the same pictures | No smoothing on them at all, only the face, or finer pixels |
 | **People are flat pictures** made from painted sheets | 3D people were studied for a day: blocks, faceted shapes, pixel skin on a skeleton. All turned down |
 | **Everything else is a 3D model** | Flat cut-outs of furniture and statues, which seemed to turn on the spot |
 | Light comes only from lamps one can see, falls off softly, and the picture is bright | Dithered light (dot patterns), and gloom |

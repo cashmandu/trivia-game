@@ -228,6 +228,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `pace` | How many metres a second they walk, or walk and hurry: `1.2` or `[1.2, 3.4]`. See below |
 | `changes` | Pictures in between two others, such as someone turning round. See below |
 | `eyes` | Where their eyes are on `art`. See below |
+| `crisp` | `true` for whoever talks to the person on the feed: the smoothing leaves their pixels clearer, so that their face can be read. Give it to them in every room they are in, so that they look the same everywhere. Everybody else stays soft, and so stays in the background |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
