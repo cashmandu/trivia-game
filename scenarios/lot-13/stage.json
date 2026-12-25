@@ -1636,7 +1636,7 @@
           "facing": "south",
           "color": "#263564",
           "model": "models/arched-window.json",
-          "light": {"color":"#8fa9e0","up":3.2,"aim":[-23,0,26.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-23,0,26.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35}
         },
         "north window 2": {
           "label": "Window",
@@ -1646,7 +1646,7 @@
           "facing": "south",
           "color": "#263564",
           "model": "models/great-window.json",
-          "light": {"color":"#8fa9e0","up":3.2,"aim":[-19.2,0,25.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-19.2,0,25.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35}
         },
         "north window 3": {
           "label": "Window",
@@ -1656,7 +1656,7 @@
           "facing": "south",
           "color": "#263564",
           "model": "models/arched-window.json",
-          "light": {"color":"#8fa9e0","up":3.2,"aim":[-14.8,0,26.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-14.8,0,26.5],"reach":15,"strength":0.1,"spread":96,"bounce":0.35}
         },
         "east window": {
           "label": "Window",
@@ -1666,7 +1666,7 @@
           "facing": "west",
           "color": "#263564",
           "model": "models/arched-window.json",
-          "light": {"color":"#8fa9e0","up":3.2,"aim":[-17.5,0,29.2],"reach":15,"strength":0.1,"spread":96,"bounce":0.35,"shadows":true}
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-17.5,0,29.2],"reach":15,"strength":0.1,"spread":96,"bounce":0.35}
         },
         "west entrance lamp": {
           "label": "Entrance lamp",
