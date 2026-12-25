@@ -1,0 +1,7 @@
+{
+  "about": "A lantern's glass, or a small lamp on a wall, in the street outside the elevator.",
+  "size": [0.36,0.44,0.36],
+  "parts": [
+    {"loft":[[0,0.16,0.16],[0.08,0.26,0.26],[0.4,0.34,0.34],[0.44,0.1,0.1]],"color":"#ffe6b4","glow":true,"round":6,"steps":1}
+  ]
+}

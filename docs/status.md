@@ -19,6 +19,8 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **Carter's car in Lot 13** is a long sedan, black above and tan below, with quilted tan seats, modelled after two photos from Cashus. Its lamps, dials and screens are things of their own, so it goes dark when she takes the key out. The original keeps its black SUV. [How it was made](../workshop/archive/README.md#objects-models).
 
+**The museum is six floors high** since 25 December 2026: a golden palace, which Carter looks up at when she gets out of the car. The elevator climbs 25 m past an old town, and one night sky with a moon, thin clouds and Barcelona's stars is over the street, behind the elevator's glass and in the windows upstairs. [How they were made](../workshop/archive/models/lot-13/street/README.md).
+
 **The sounds of that beginning** were made by code: the typing, the key card machine, the card reader, and the elevator with its bell, doors, hum and music. Nobody has listened to them yet. The music lasts exactly as long as the scene `going up`, and the hum as long as the elevator moves in it, so whoever changes the words there or records voices for them makes both again. [How](../workshop/archive/README.md#the-rest).
 
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).

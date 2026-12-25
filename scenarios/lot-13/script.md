@@ -28,7 +28,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*As she parks, a valet in an orange jacket comes out of the museum and waits at the end of the red carpet. She takes the key out of the ignition, climbs out, shuts the door and walks up to him.*
+*As she parks, a valet in an orange jacket comes out of the museum and waits at the end of the red carpet. She takes the key out of the ignition, climbs out, shuts the door and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. Then she walks up to him.*
 
 **Carter:** Hi! Good evening.
 
