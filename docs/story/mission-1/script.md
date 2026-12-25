@@ -56,7 +56,9 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 **Concierge** (in a language picked at random each time): Good evening madam, what is your name?
 
-**Carter:** Uhhh… *(for a very long time, looking at him, his computer, the counter and the wall behind him)*
+**Carter:** Um... *(looking at his computer)*
+
+**Carter:** *(whispering to the Director, looking down and away)* What did he say? Was that Spanish? (G)
 
 ## Question 0: the guest list
 
@@ -77,7 +79,7 @@ No timer. The room freezes. The phrase is what he just said, in the language tha
 
 The clue is his computer, which has the guest list on it, although she only sees its back.
 
-- **A. Welcome in, madam.** Director: "He said welcome in."
+- **A. Welcome in, madam.** Director: "No. He said welcome in."
   - *She sets off for the elevator.*
 - **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
 - **C. How are you tonight, madam?** Director: "He asked how you are tonight."
@@ -107,7 +109,11 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** Ooh, it matches my gloves! Thanks. Love the jacket.
 
-*She walks around the counter to the elevator beside it and holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around, and the doors close.*
+*She walks around the counter to the elevator beside it.*
+
+**Carter:** *(whispering to the Director, looking down and away)* Okay, we’re in. (G)
+
+*She holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around, and the doors close.*
 
 ## Going up
 
@@ -165,11 +171,11 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Guest:** Madam, you look absolutely ravishing tonight.
 
-**Carter:** Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup.
+**Carter:** Me? Wow! And I’m not even wearing that much makeup.
 
-**Guest:** *(with an inquisitive face)* Interesting. Anyways, I’ve recently returned from holiday in *(a capital city, picked at random)*. It was absolutely wonderful!
+**Guest:** *(with an inquisitive face)* Interesting... Anyways, I’ve recently returned from holiday in *(a capital city, picked at random)*. Charming little place to own a villa.
 
-**Carter:** *(whispering to the Director through her microphone)* Where is that?
+**Carter:** *(whispering to the Director through her microphone, looking down and away)* I have no idea where that is.
 
 ### Where is *(that city)*?
 
@@ -188,23 +194,22 @@ No timer. The room freezes. Nobody dies here: after every answer the story goes 
 | Antananarivo | Mozambique | Mauritius | Tanzania | Madagascar |
 | Vientiane | Cambodia | Vietnam | Thailand | Laos |
 
-Whatever the Director says, Carter tells the guest: "Oh my God, I LOVE *(that country)*! That’s like my favorite country!"
+Whatever the Director says, Carter tells the guest: "Oh my god I love that city! In *(that country)*, right?"
 
-- **A, B, C.** Director: "*(That country.)*"
-- **D** (correct). Director: "*(That country.)*"
-  - Guest: "Wow, educated and dashing. Come back to my yacht. My wife is on the other one."
+- **A, B, C.** Director: "It’s in *(that country)*."
+- **D** (correct). Director: "It’s in *(that country)*."
+  - Guest: "Educated and dashing! Allow me to show you my yacht. My wife prefers the other one."
   - Carter: "Ew."
-  - Guest, as Carter turns and walks away: "Wait, wait! I have a third one!"
+  - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
+  - Director (scoffing): "Men."
 
-After every wrong answer the guest scoffs and walks back to his group. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
+After every wrong answer the guest scoffs and walks back to his group. Guest: "I mistook you for a woman who could read a map." Director: "Weird. Anyways..."
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
 ## A little art
 
 *Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there.*
-
-**Director:** That was weird.
 
 **Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
 
@@ -218,7 +223,7 @@ After every wrong answer the guest scoffs and walks back to his group. Guest: "A
 
 *She turns back to the hallway. In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
 
-**Carter:** Ooh, snacks. (G)
+**Carter:** *(laughing)* Who left a snack here? (G)
 
 *The paintings are stand-ins with a number on them until there are pictures. The banana is not.*
 
@@ -226,26 +231,27 @@ After every wrong answer the guest scoffs and walks back to his group. Guest: "A
 
 *She walks up to it. One hand takes hold of the banana, the other peels the tape down, and it comes off the canvas. She peels it, and takes one large bite. The guard hurries over, horrified, with his palm up.*
 
-**Guard:** Madam! That is a work of art! Do you have any idea what it’s worth? (G)
+**Guard:** Madam! That is a work of art! Do you have ANY idea what it’s worth? (G)
 
-**Carter:** *(whispering to the Director)* Director, how much was that banana? (G)
+**Carter:** *(whispering to the Director, looking down and away)* Oops, how much was that banana? (G)
 
 ### What did a banana taped to a wall sell for at auction in 2024?
 
 No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four-door room.
 
-- **A. $620**. Director: "Six hundred and twenty dollars."
-  - Carter: "Six hundred and twenty dollars? I’ve had pricier smoothies."
+- **A. $1**. Director: "Less than a dollar."
+  - Carter: "Less than a dollar? It’s just a banana."
 - **B. $6.2 million** (correct). Director: "Six point two million dollars."
-  - Carter: "Six point two million dollars. Wait, WHAT?"
-  - Guard: "At last, someone who understands art."
-  - Carter: "It was kinda mushy."
-- **C. $62,000**. Director: "Sixty-two thousand dollars."
-  - Carter: "Sixty-two thousand? So, like, a handbag."
-- **D. $620,000**. Director: "Six hundred and twenty thousand dollars."
-  - Carter: "Six hundred and twenty thousand? Does that include the tape?"
+  - Carter (whispering to the Director): "I know you just made that up." (out loud) "Six point two million dollars?"
+  - Guard: "At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"
+  - Carter: "Mushy. Five out of eight. Here."
+  - *She takes a banana out of her purse and gives it to the guard, who tapes it to the canvas.*
+- **C. $120,000**. Director: "A hundred and twenty thousand dollars."
+  - Carter (whispering to the Director): "Haha no way." (out loud) "A hundred and twenty thousand?"
+- **D. $5.2 million**. Director: "Five point two million dollars."
+  - Carter (whispering to the Director): "What the fuck." (out loud) "Five point two million?"
 
-After every wrong answer the guard corrects her. Guard: "Six point two MILLION, you philistine." He takes a fresh banana out of his jacket, holds it to the canvas, pulls the tape across it and presses it down until it holds. Carter: "Oh my God, there’s more?"
+After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my god." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family." Carter: "The old one was mushy anyways."
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
@@ -255,7 +261,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION, 
 
 *Behind the door is the four-door room. She stops just inside.*
 
-**Director:** Stop there. My informant hasn’t called. Blend in until he does.
+**Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
 
 **Carter:** On it.
 
@@ -494,7 +500,7 @@ No timer. The room freezes.
 
 **Buyer:** Thirty million.
 
-**Carter:** *(whispering to the Director)* So which one is ours?
+**Carter:** *(whispering to the Director, looking down and away)* So which one is ours?
 
 **Director:** Pay grade, Carter.
 
