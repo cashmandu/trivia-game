@@ -13,6 +13,8 @@ Run `npm start`, open http://localhost:8080 and choose one. The addresses in the
 
 The game opens on a start screen with a button for each folder in `scenarios/`. Reload the page to come back to it.
 
+**To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. For a disaster, start at its question and answer wrong. [How it works](guides/mechanics.md#checkpoints).
+
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
 
 **So where do changes go? Into Lot 13, unless someone names the original.** Every change says which version it is for, until the two are merged into one. Each has its own copies of the rooms, pictures and questions, so a change to one doesn't reach the other, and nothing is copied over unless someone asks. Changes to `engine/`, `moves/`, `interface/` and `shared/` reach both, so check both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
@@ -56,6 +58,6 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **Dark patches under people's feet** (`soles`), so they stand on the floor and not over it.
 - **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
-- **People** turn through their side views, run, and look back over a shoulder.
+- **People** turn through their side views, run, and look back over a shoulder. The picture of a walk follows the real angle to Carter, half-turned ones included (`approach`, `depart`).
 - **Seated guests** in real chairs, seen from any side.
-- **Phrases picked at random**, as at the museum door.
+- **Phrases picked at random**, as at the museum door, and questions whose city and answers change with them.

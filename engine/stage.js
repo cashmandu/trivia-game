@@ -1,7 +1,7 @@
 // The room Carter (or whoever) is standing in: its things, camera, loose bits
 // and lens. Moves change the stage; the renderer draws it.
 
-import { Camera, toRadians } from './camera.js';
+import { Camera, toDegrees, toRadians } from './camera.js';
 import { sway } from './curtains.js';
 import { carryLevel, followHead, moveHands, newArm, usesHands } from './arms.js';
 import { facingDegrees, place } from './renderer.js';
@@ -9,7 +9,7 @@ import { clearLens, scatter } from './lens.js';
 import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
 import { isSomeone, speak, startle } from './body.js';
-import { changeOf } from './looks.js';
+import { changeOf, wayOf } from './looks.js';
 import { facingOf, mount } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { enterTunnel, flyThrough, tunnelOf } from './tunnel.js';
@@ -198,19 +198,17 @@ export class Stage {
   }
 
   /** How someone is moving as seen from the camera, for art that walks. Whoever rides on something, or is put somewhere, doesn't walk. */
-  walkOf({ at, before, walk, mount, pushing }, seconds) {
+  walkOf({ at, before, walk, mount, pushing, looks }, seconds) {
     const [east, north] = [(at[0] - before[0]) / seconds, (at[2] - before[2]) / seconds];
     const speed = Math.hypot(east, north);
     if (mount || !(speed > 0.01 || pushing) || speed > FASTEST * 2) return { speed: 0, across: 0, away: 0 };
     const [right, ahead] = pushing ?? [east / speed, north / speed];
-    const yaw = toRadians(this.camera.yaw);
-    const across = right * Math.cos(yaw) - ahead * Math.sin(yaw); // -1 left, 1 right
-    const away = right * Math.sin(yaw) + ahead * Math.cos(yaw); // -1 toward, 1 away
-    // Going slantwise they keep to the side they showed, or they would flip to and fro round a corner.
-    const fits = (part, way, least) => part > (walk?.way === way ? least - 0.1 : least);
-    // Whoever pushes shows their side for longer: from behind nobody sees that they hold on.
-    const [behind, beside] = pushing ? [0.87, 0.5] : [0.7, 0.7];
-    const way = fits(away, 'away', behind) ? 'away' : fits(Math.abs(across), 'across', beside) ? 'across' : 'toward';
+    // What counts is the line from the eye to them, not the middle of the view: near its edge that is 40 degrees off.
+    const { eye } = this.camera;
+    const sight = Math.atan2(at[0] - eye[0], at[2] - eye[2]);
+    const across = right * Math.cos(sight) - ahead * Math.sin(sight); // -1 left, 1 right
+    const away = right * Math.sin(sight) + ahead * Math.cos(sight); // -1 toward, 1 away
+    const way = wayOf({ looks, pushing }, toDegrees(Math.atan2(Math.abs(across), -away)), walk?.way);
     return { speed, across, away, way }; // the speed is in metres per second
   }
 

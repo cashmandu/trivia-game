@@ -27,6 +27,9 @@ export function blanksIn(words) {
   return [...found.values()];
 }
 
+/** These words before anything is picked, with dots in the gaps. */
+export const leaveBlank = (words) => fillIn(words, () => '…');
+
 /** These words with every entry of the pools they mention, one version for each. */
 export function everyFilling(words, pools = {}) {
   const names = new Set(blanksIn(words).map(({ pool }) => pool).filter((name) => Array.isArray(pools[name])));

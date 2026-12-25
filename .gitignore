@@ -1,5 +1,6 @@
 node_modules/
 .DS_Store
+__pycache__/
 # Films and sheets that the workshop's tools leave here
 /*.png
 /*.mp4

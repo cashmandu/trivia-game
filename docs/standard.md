@@ -29,10 +29,11 @@ The whole guide is [animation.md](guides/animation.md), and the numbers are in [
 4. Gestures and talking use 6 pictures a second. Walking, running and falling use 12.
 5. **Nobody flips from front to back.** They turn through their side views.
 6. **A walk is 8 pictures, a run 4 to 8**, with two different steps, tied to the ground with `stride`, so that feet don't slide.
-7. Everything starts and stops gently, except impacts. On an impact, sound, flash, pieces and shake of whatever was hit come in the same picture.
-8. One move at a time turns the view. Leave out `seconds` for `walk`, `look` and `slide`.
-9. Things that are not alive are 3D models in real sizes. People are flat pictures, 150 pixels for 1.8 m.
-10. Hands really touch what they hold. Look at the picture in which they do.
+7. **The picture of a walk fits the angle they walk at, as Carter sees it.** Someone who comes straight at her shows the front. `angles.mjs` finds every walk that doesn't fit. If there is no picture for an angle, let them walk another way, or have one made.
+8. Everything starts and stops gently, except impacts. On an impact, sound, flash, pieces and shake of whatever was hit come in the same picture.
+9. One move at a time turns the view. Leave out `seconds` for `walk`, `look` and `slide`.
+10. Things that are not alive are 3D models in real sizes. People are flat pictures, 150 pixels for 1.8 m.
+11. Hands really touch what they hold. Look at the picture in which they do.
 
 ## Speed
 
@@ -68,6 +69,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | Bring in the newest `main` | `git fetch origin`, `git merge origin/main` |
 | All routes of all missions play | `node workshop/tools/quick-check.mjs` |
 | All other tests pass | `node --test --test-skip-pattern="has no errors" tests/*.test.js` |
+| Everybody walks the way their picture shows | `node workshop/tools/angles.mjs <mission>` |
 | Nobody twitches or flips | `node workshop/tools/flash.mjs <mission>`. Compare the list with the one from `main` |
 | It isn't slower | `node workshop/tools/speed.mjs <mission>` |
 | **It looks right** | `node workshop/tools/film.mjs <mission> "<scene>" sheet.png --every 3`, and then really look at the sheet |

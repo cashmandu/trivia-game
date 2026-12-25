@@ -15,13 +15,13 @@ import { inside } from '../interface/question-types/multiple-choice.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
 export class Game {
-  constructor({ scenario, rooms, art = new Map(), sound = silence, painters = null, onAnswer, onMove, pick }) {
+  constructor({ scenario, rooms, art = new Map(), sound = silence, painters = null, onAnswer, onMove, onScene, pick }) {
     this.scenario = scenario;
     this.art = art;
     this.colors = themeFor(scenario);
     this.desk = new Desk(scenario.desk, sound);
     this.stage = new Stage(rooms);
-    this.player = new Player({ scenario, stage: this.stage, desk: this.desk, sound, onAnswer, onMove, pick });
+    this.player = new Player({ scenario, stage: this.stage, desk: this.desk, sound, onAnswer, onMove, onScene, pick });
     this.painters = painters; // they draw the feed, and smoothly, where there are any
     this.renderer = new Renderer(FEED.width, FEED.height);
     this.surface = new Surface(SCREEN.width, SCREEN.height);
@@ -70,6 +70,12 @@ export class Game {
     const { player } = this;
     if (!player.ending.canRetry || choice === 'beginning') player.start();
     else if (choice === 'checkpoint') player.startFromCheckpoint();
+  }
+
+  /** Go to a checkpoint that another game of this scenario has been to. See checkpoints.js. */
+  startFrom(checkpoint) {
+    this.painters?.clear();
+    this.player.startFromCheckpoint(checkpoint);
   }
 
   click(point) {

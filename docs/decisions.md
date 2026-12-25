@@ -70,6 +70,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word. Three are waiting there now.
 - The house never says "thirteen", so Lot 13 is printed as XLIV. (Claude's idea, not turned down.)
 - The concierge asks for her name in a language picked at random.
+- In Lot 13, the admirer's holiday was in a capital city picked at random, and after the right answer he invites Carter to his yacht. The original keeps Ljubljana and the feet.
 - In the small talk, wrong answers have no real consequence. The same goes for the admirer and the banana.
 - The first version stays in its own folder, `scenarios/gala`. New versions never change it.
 - Until the two versions are merged into one, every change names its version, and without a name it goes into Lot 13.

@@ -127,6 +127,7 @@ Work through all of it. Fix, and test again from the top of the part you changed
 - [ ] After each disaster, both ways back work: from the last words, and from the beginning
 - [ ] Letters opened and closed during a question. The phone picked up late
 - [ ] Escape pauses and goes on, also in the middle of a line and during a timer
+- [ ] The menu that Escape opens lists every scene of the right way through, and none of their names gives an answer away
 
 ### Look
 

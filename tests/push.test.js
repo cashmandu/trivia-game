@@ -65,6 +65,7 @@ test('whoever pushes faces it from the first moment, and is free again at the en
   const step = moves.push.start(stage, { thing: 'bed', by: 'man', via: [], to: [9, 0, 0], seconds: 5 });
   step(0);
   near(stage.thing('man').pushing, [1, 0]);
+  stage.camera.at = [stage.thing('man').at[0], 0, -5];
   const { away, across, way } = stage.walkOf(stage.thing('man'), 1 / 12); // they stand still, seen from the south
   near([away, across], [0, 1]);
   assert.equal(way, 'across');

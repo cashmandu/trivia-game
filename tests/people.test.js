@@ -17,15 +17,28 @@ const stageWithMan = () => {
 test('the stage knows who is walking, and which way the camera sees them go', () => {
   const stage = stageWithMan();
   const man = stage.thing('man');
-  man.at = [0.1, 0, 5];
+  man.before = [-0.1, 0, 5];
   stage.update(0.1);
   assert.ok(Math.abs(man.walk.speed - 1) < 1e-6 && Math.abs(man.walk.across - 1) < 1e-6);
-  stage.camera.yaw = 90;
-  man.at = [0.2, 0, 5];
+  man.at = [0, 0, 5.1];
   stage.update(0.1);
   assert.ok(Math.abs(man.walk.away - 1) < 1e-6);
   stage.update(0.1);
   assert.equal(man.walk.speed, 0);
+});
+
+test('someone who walks up from the side shows their front, wherever the camera looks', () => {
+  const stage = stageWithMan();
+  const man = stage.thing('man');
+  for (const yaw of [0, 40, 80]) {
+    stage.camera.yaw = yaw;
+    for (const [step, way] of [[-0.1, 'toward'], [0.1, 'away']]) {
+      man.before = [4, 0, 3]; // straight at the eye, or straight away from it
+      man.at = [4 + step * 0.8, 0, 3 + step * 0.6];
+      stage.update(0.1);
+      assert.equal(man.walk.way, way);
+    }
+  }
 });
 
 test('someone who goes round a corner changes the side they show once, and whoever is put somewhere does not walk', () => {
@@ -33,12 +46,16 @@ test('someone who goes round a corner changes the side they show once, and whoev
   const man = stage.thing('man');
   const wayTo = (degrees) => {
     const angle = (degrees * Math.PI) / 180;
-    man.at = [man.at[0] + 0.1 * Math.sin(angle), 0, man.at[2] - 0.1 * Math.cos(angle)];
+    man.at = [0, 0, 5];
+    man.before = [-0.1 * Math.sin(angle), 0, 5 + 0.1 * Math.cos(angle)];
     stage.update(0.1);
     return man.walk.way;
   };
-  assert.deepEqual([0, 30, 43, 46, 43, 40].map(wayTo), ['toward', 'toward', 'toward', 'across', 'across', 'across']);
-  assert.deepEqual([30, 40, 43].map(wayTo), ['toward', 'toward', 'toward']);
+  assert.deepEqual([0, 30, 48, 50, 48, 42].map(wayTo), ['toward', 'toward', 'toward', 'across', 'across', 'across']);
+  assert.deepEqual([40, 48].map(wayTo), ['toward', 'toward']);
+  assert.deepEqual([130, 138, 140, 132, 130].map(wayTo), ['across', 'across', 'away', 'away', 'across']);
+  man.looks = { walk: 'art/walk.png', approach: 'art/approach.png', depart: 'art/depart.png', leave: 'art/leave.png' }; // with pictures of the sides in between
+  assert.deepEqual([0, 25, 30, 65, 75, 110, 120, 150, 170].map(wayTo), ['toward', 'toward', 'approach', 'approach', 'across', 'across', 'depart', 'depart', 'away']);
   man.at = [0, 0, 5];
   stage.update(0.1);
   man.at = [6, 0, 5];
