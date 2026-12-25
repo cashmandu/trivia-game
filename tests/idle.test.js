@@ -4,6 +4,7 @@ import { alive, lifeOf } from '../engine/idle.js';
 import { artFor } from '../engine/looks.js';
 import { Stage } from '../engine/stage.js';
 import { CLEAR, Surface } from '../engine/surface.js';
+import { moves, withDefaults } from '../moves/index.js';
 
 const guest = (east, more) => ({ size: [0.6, 1.8], at: [east, 5], idle: true, ...more });
 const stageWith = (things) => {
@@ -157,4 +158,37 @@ test('people blink in their own time, briefly, and only the side with a face sho
   const one = { ...stage.thing('guest 1'), blinking: true };
   assert.equal(artFor({ ...one, talking: true }, art).picture, 'talk');
   assert.equal(artFor({ ...one, views: { back: 'back' }, yaw: 180 }, art, stage.camera.eye, 0).picture, 'back');
+});
+
+/** A move that starts now, as the player starts it. Answers what to call with 0 to 1. */
+const begin = (stage, beat) => moves[beat.move].start(stage, withDefaults(moves[beat.move], beat));
+
+test('a nod moves the head down in front of the collar and back up, and nothing else', () => {
+  const picture = new Surface(20, 100); // a head as wide as 10 pixels and 20 high, on shoulders of 20
+  picture.pixels.forEach((_, i) => (picture.pixels[i] = i >= 400 || (i % 20 > 4 && i % 20 < 15) ? 0xff000000 + i : CLEAR));
+  const stage = stageWith({ valet: guest(0, { idle: false, looks: { talk: 'talk.png' }, eyes: [[6, 10, 2], [12, 10, 2]], blink: 'shut.png' }) });
+  const valet = stage.thing('valet');
+  const shown = () => {
+    const paint = alive(picture, false, lifeOf(valet, stage.time, 100), 1.8)?.paint;
+    return (x, y) => (paint ? paint((x + 0.5) / 20, (y + 0.5) / 100) : picture.get(x, y));
+  };
+  const step = begin(stage, { move: 'nod', thing: 'valet', metres: 0.036 });
+  const downs = Array.from({ length: 10 }, (_, i) => (step(i / 9), valet.nod));
+  assert.equal(downs[0], 0);
+  assert.equal(downs[9], 0);
+  assert.ok(Math.max(...downs) > 0.034 && downs.indexOf(Math.max(...downs)) < 5, 'it goes down faster than up');
+
+  step(0.4);
+  stage.update(0);
+  assert.ok(valet.blinking);
+  const nodding = shown();
+  assert.equal(nodding(10, 1), CLEAR); // the head has left the top
+  assert.equal(nodding(10, 2), picture.get(10, 0)); // two pixels down
+  assert.equal(nodding(10, 21), picture.get(10, 19)); // with its chin in front of the collar
+  for (let y = 20; y < 100; y++) for (const x of [0, 19]) assert.equal(nodding(x, y), picture.get(x, y)); // the shoulders beside it stay whole
+  for (let y = 22; y < 100; y++) assert.equal(nodding(10, y), picture.get(10, y));
+  step(1);
+  assert.equal(shown()(10, 0), picture.get(10, 0));
+  delete valet.eyes;
+  assert.throws(() => begin(stage, { move: 'nod', thing: 'valet' }), /eyes/);
 });

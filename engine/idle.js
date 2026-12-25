@@ -23,6 +23,7 @@ export const FIRST = 3; // seconds in a room before the first gesture
 const REST = 40; // seconds before the same person makes another
 const SETTLED = 2; // seconds someone stands before they feel like one, after they walked, spoke or posed
 const BLINK = 0.17; // seconds, two pictures
+const LOWERED = 0.02; // metres their head is down in a nod when their eyes shut
 const OPEN = 4; // seconds from one blink to the next, more or less
 const CLOSE = 2.2; // metres between people in one group
 const NEAREST = 1.5; // metres; closer than this a gesture would be in the way
@@ -46,9 +47,11 @@ const isAtEase = (thing) => thing.idle && thing.visible && thing.held === null &
  * How someone's body moves now, in metres: chest and shoulders raised by a
  * breath, and what body.js adds when they get a fright. A breath is held at the
  * top, at the bottom and half way, so nothing moves in most pictures. still is how much of them, from
- * the ground up, stays put. Null for things that aren't alive.
+ * the ground up, stays put. A nod is how far the head is down, and where it
+ * ends: the eyes are half way down it. tall is the height of the picture their
+ * "eyes" are counted in, in pixels. Null for things that aren't alive.
  */
-export function lifeOf(thing, time) {
+export function lifeOf(thing, time, tall) {
   if (!isSomeone(thing) || thing.held !== null) return null;
   const seed = seedOf(thing.name);
   const seated = thing.idle === 'seated';
@@ -56,7 +59,8 @@ export function lifeOf(thing, time) {
   const shows = thing.idle && (!seated || scatter(seed + Math.floor(breaths) * 17, 9) < DEEP);
   const full = shows ? Math.max(0, Math.sin(breaths * Math.PI * 2)) * thing.ease : 0;
   const rise = full > 0.6 ? BREATH : full > 0.1 ? BREATH / 2 : 0;
-  return { still: seated ? SEAT : FEET, chest: seated ? SEAT : CHEST, rise, ...flinchOf(thing, time) };
+  const nod = thing.nod ? { metres: thing.nod, chin: 1 - (2 * thing.eyes[0][1]) / tall } : null;
+  return { still: seated ? SEAT : FEET, chest: seated ? SEAT : CHEST, rise, nod, ...flinchOf(thing, time) };
 }
 
 const within = (value) => Math.min(1, Math.max(0, value));
@@ -67,10 +71,10 @@ const FINE = 2; // rows worked out for each row of pixels, so that people close 
  * colour stays as it was. small is the picture at its size on screen, and tall
  * is how many metres that is.
  */
-export function alive(small, mirrored, { rise = 0, lean = 0, dip = 0, still, chest }, tall) {
+export function alive(small, mirrored, { rise = 0, lean = 0, dip = 0, nod = null, still, chest }, tall) {
   const { width, height, pixels } = small;
   const pixel = tall / height; // metres
-  if (Math.max(...[rise, lean, dip].map(Math.abs)) < pixel * 0.3) return null; // too far away to show
+  if (Math.max(...[rise, lean, dip, nod?.metres ?? 0].map(Math.abs)) < pixel * 0.3) return null; // too far away to show
   const count = height * FINE;
   const rows = new Float32Array(count).fill(-1); // which row of the picture each shows
   const over = new Float32Array(count); // how many pixels that has moved to the right
@@ -95,7 +99,12 @@ export function alive(small, mirrored, { rise = 0, lean = 0, dip = 0, still, che
     if (rows[i] < 0) return CLEAR;
     const x = Math.floor(u * width - over[i] + 0.001);
     if (x < 0 || x >= width) return CLEAR;
-    return pixels[Math.floor(rows[i]) * width + (mirrored ? width - 1 - x : x)];
+    const at = (row) => pixels[row * width + (mirrored ? width - 1 - x : x)];
+    const row = Math.floor(rows[i]);
+    if (!nod) return at(row);
+    const head = Math.floor(rows[i] - nod.metres / pixel); // it comes down in front of the collar
+    const face = head >= 0 && 1 - head / height > nod.chin ? at(head) : CLEAR;
+    return face !== CLEAR || 1 - row / height > nod.chin ? face : at(row);
   };
   return { paint, beside: side / width }; // how much wider it gets
 }
@@ -123,7 +132,7 @@ export function liven(stage, seconds) {
   lookAbout(stage, people);
   const view = stage.camera.view(320, 180);
   for (const thing of people) {
-    if (thing.blink || thing.views) thing.blinking = blinksAt(thing.name, time);
+    if (thing.blink || thing.views) thing.blinking = blinksAt(thing.name, time) || thing.nod > LOWERED;
     if (thing.views) showSide(thing, stage.camera.eye, isInSight(thing, view), time);
     if (thing.hushing && time - thing.hushing.since >= HUSH - 0.001) thing.hushing = null;
     const step = seconds / CALM;

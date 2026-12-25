@@ -114,6 +114,8 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | A place that has to go while another is seen | `with` on its things, walls and floors, then `hide` and `appear` one thing | In Lot 13's "to the elevator" the street and the city behind the elevator's glass come when the card reader turns green, while the doors are still shut |
 | Somebody else walks, runs, charges | `slide`, `charge` | Their pictures pick themselves from how they move |
 | Somebody takes up a pose | `pose` | Hold one pose for a whole line |
+| Somebody says hello, thanks or yes without a word | `nod` | Only the head moves, down in front of the collar, and the eyes shut for a moment. Before or after a line, never during it |
+| Somebody waits for her | Let them arrive: `slide` them there while she does something else | The valet of Lot 13 starts inside the museum and walks out as the car pulls up, so that he stands there when she gets out |
 | A car drives | `drive` with `via` | Wheels and steering wheel turn by themselves. `carry` puts the camera in the driver's seat |
 | Something on wheels is pushed, such as a bed or a trolley | `push` with `via` | By somebody, or by the person on the feed if you leave out `by`. The front end leads, the rest trails round the corners, and on a ramp it tips and speeds up |
 | Getting in or out of a car, sitting down, lying back | `duck`, `recline` | `duck` to sit down first, then `recline` |

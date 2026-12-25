@@ -24,6 +24,7 @@ import hold from './hold.js';
 import keel from './keel.js';
 import launch from './launch.js';
 import look from './look.js';
+import nod from './nod.js';
 import open from './open.js';
 import pose from './pose.js';
 import pull from './pull.js';
@@ -54,7 +55,7 @@ import recline from './recline.js';
 
 const all = [
   act, appear, bundle, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, flutter, fly, give, hang, hide, hold, keel,
-  launch, look, open, pose, pull, push, reach, ricochet, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
+  launch, look, nod, open, pose, pull, push, reach, ricochet, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
   swarm, swell, swing, throwMove, tilt, topple, tumble, unlatch, walk, warp, recline,
 ];
 
