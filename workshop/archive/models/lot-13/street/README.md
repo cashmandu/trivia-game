@@ -1,17 +1,20 @@
-# Mockups of 2026-12-25: a taller gala building, the street across from the elevator, the night sky
+# The museum, the old town across from the elevator, and the night sky
 
-For Cashus to choose from. Nothing here is in the game. Each script changes a copy of the game folder that it is given, never the game itself.
+Three scripts that made what stands outside in Lot 13. They run as they are, in any order, and as often as you like: each starts from the files as they were in commit `861fd9f`. In `stage.json` they only touch the lines of their own things.
 
 | Script | What it makes |
 | --- | --- |
-| `museum.mjs <copy> a` | Golden palace: giant columns, red banners, tall lit arches on the gala floor, a glass dome |
-| `museum.mjs <copy> b` | Mosaic house: a front that waves, broken tiles, balconies like shells, a scaly roof |
-| `museum.mjs <copy> c` | Glass crown: today's front, with a bronze and glass tower behind it |
-| `across.mjs <copy> a` | Old town |
-| `across.mjs <copy> b` | Avenue |
-| `across.mjs <copy> c` | Full of life: a small scene in every window. The people are museum guests, standing in |
-| `sky.mjs <copy>` | The sky over the street, from the elevator and upstairs. Run it last |
+| `palace.mjs` | The museum's front as Carter drives up: golden stone, six floors, giant columns, red banners, the gala behind tall lit arches on top, a glass dome. The ground floor stayed as it was |
+| `old-town.mjs` | The street across from the glass elevator, the 25 m ride, and the walls of the roofs behind. `houses.mjs` says what each house looks like and is the file to change, `parts.mjs` builds houses, shops, doors, washing and lamps |
+| `sky.mjs` | One dome of night sky for the street, the elevator and all windows upstairs. `STARS` has the real bright stars over Barcelona |
+| `kit.mjs` | What house fronts are built with: openings, mouldings, lit rooms, balconies, balustrades |
+| `save.mjs` | Writes models and things in the way the rest of the files are written |
 
-`node shots.mjs <copy> <out folder> <list.json>` takes pictures of a scene at a second, from where Carter stands or from any place. The list holds `{ "name", "scene", "time", "eye", "look" }`.
+Good to know:
 
-The museum has six floors, at 0, 6.86, 11.4, 15.9, 20.4 and 24.9 m. The ride is 25 m, and the far city ends where it does today. Before one of these goes into the game: Carter needs one look up on the street, the arrival drive must not get slower, and the floor numbers in the elevator have to fit.
+- **Lamps cost, shapes don't.** The palace has 5,000 parts and takes no time worth measuring. Its first set of lamps made the drive up a fifth slower, because light that bounces has to be worked out for everything within reach, the street below included. A lamp with `"bounce": 0` and an `aim` only counts where its beam falls. So two floodlights on the roofs across light the front, and lamps on the ledges draw the columns.
+- **Paving close to Carter is laid in pieces.** A piece that reaches behind her is drawn without its stones.
+- The museum's floors are at 0, 6.86, 11.4, 15.9, 20.4 and 24.9 m, and the ride ends at 25 m. What is far away is at the same height at the top as before.
+- `../city/` and `../elevator/city/` made the first sky, street and houses. Running those again puts the old ones back.
+
+Two more fronts, two more streets and the pictures of all of them were mockups for Cashus to choose from. They are in the commit "Lot 13: mockups of a taller gala building, the street across and the sky".
