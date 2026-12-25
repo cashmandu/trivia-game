@@ -9653,7 +9653,6 @@
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.2,"look":[31.1,-0.73,-8.78]},
         "beside the car": {"at":[3.6,-7.6]},
         "by the valet": {"at":[-0.02,-5.32]},
-        "in the lobby": {"at":[0,2.4]},
         "at reception": {"at":[1.75,10.05],"look":[1.95,1.5,11.6]},
         "at the elevator": {"at":[-3.4,12.75]},
         "in the elevator": {"at":[-3.4,15.1],"look":[-3.4,1.55,12]},
@@ -10871,8 +10870,8 @@
         "reception computer": {
           "label": "Computer",
           "shape": "model",
-          "size": [0.58,0.48,0.2],
-          "at": [2.13,1.05,10.93],
+          "size": [0.58,0.39,0.2],
+          "at": [2.12,1.05,10.93],
           "color": "#9b9ea3",
           "model": "models/lobby-computer.json",
           "facing": 170,

@@ -94,6 +94,22 @@ test('a big turn at the end of a walk is one smooth movement', () => {
   assert.ok(biggestChange(turning) < 40, `jerks by ${biggestChange(turning)}`);
 });
 
+test('on a stroll they look at one sight after the other, never sideways, and end up looking where asked', () => {
+  const stage = stageWith();
+  const seen = frames(stage, { move: 'walk', to: [0, 12], sights: [[0, 6, 14], [9, 1.6, 8], [-9, 1.6, 12]], look: [3, 1.6, 15], seconds: 10 }, ({ camera }) => [camera.yaw, camera.pitch]);
+  const [yaw, pitch] = [0, 1].map((i) => seen.map((angles) => angles[i]));
+  assert.ok(Math.max(...pitch.slice(0, 36)) > 15, 'looks up first');
+  assert.ok(Math.max(...yaw) > 40 && Math.min(...yaw) < -40, `looks right and left: ${Math.max(...yaw)}, ${Math.min(...yaw)}`);
+  assert.ok(yaw.every((angle) => Math.abs(angle) < 45.01), 'never further aside than 45 degrees');
+  assert.ok(yaw.indexOf(Math.max(...yaw)) < yaw.indexOf(Math.min(...yaw)), 'in the order given');
+  assert.ok(Math.abs(yaw.at(-1) - 45) < 0.01 && Math.abs(pitch.at(-1)) < 0.01, `ends at ${yaw.at(-1)}, ${pitch.at(-1)}`);
+  for (const angles of [yaw, pitch]) {
+    const turning = speeds(angles);
+    assert.ok(turning.every((speed) => Math.abs(speed) < 160), `${Math.max(...turning.map(Math.abs))} degrees a second`);
+    assert.ok(biggestChange(turning) < 40, `jerks by ${biggestChange(turning)}`);
+  }
+});
+
 test('someone facing the wrong way turns before setting off', () => {
   const stage = stageWith();
   stage.camera.yaw = 180;

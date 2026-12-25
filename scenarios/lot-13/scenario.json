@@ -99,7 +99,7 @@
         {
           "together": [
             {"move":"cover","with":"dark","amount":0,"seconds":1},
-            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"rollingIn":true},
+            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"seconds":10.2},
             {"move":"drive","thing":"small car","to":[40,-12],"rollingIn":true,"rollingOut":true},
             {"inOrder":[{"pause":4.4},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
@@ -202,36 +202,36 @@
             {"inOrder":[{"pause":0.5},{"move":"look","at":[-0.72,1.45,-4.32]}]}
           ]
         },
-        {"speaker":"valet","line":"Gracias, señora."},
-        {
-          "together": [
-            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-7-steps.mp3"}]},
-            {"move":"walk","to":"in the lobby","via":[[0.12,-4.2]],"look":[0,1.9,13]},
-            {"inOrder":[{"pause":0.3},{"speaker":"director","line":"That was you."}]}
-          ]
-        }
+        {"speaker":"valet","line":"Gracias, señora."}
       ],
       "next": "the lobby"
     },
     "the lobby": {
       "beats": [
         {"move":"pose","thing":"concierge","pose":"grip","seconds":0},
-        {"together":[{"move":"look","at":[0,4.4,7]},{"inOrder":[{"pause":0.5},{"speaker":"carter","line":"Oh my God. It smells like money in here."}]}]},
-        {"move":"look","at":[5.8,1,6.6]},
-        {"pause":0.4},
-        {"move":"look","at":[-5.8,1,6.2]},
-        {"pause":0.3},
         {
           "together": [
-            {"speaker":"director","line":"The gala is upstairs, and it’s private. Get reception to let you up."},
-            {"inOrder":[{"pause":1},{"move":"look","at":[1.95,1.5,11.6]}]}
-          ]
-        },
-        {
-          "together": [
-            {"inOrder":[{"pause":0.25},{"sound":"shared/sounds/heels-7-steps.mp3"}]},
-            {"move":"walk","to":"at reception","look":[1.95,1.5,11.6]},
-            {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"Easy. People love me."}]}
+            {
+              "move": "walk",
+              "note": "one long stroll from the red carpet to the counter, looking up and around on the way",
+              "via": [[0.12,-4.2],[0.2,2.6]],
+              "to": "at reception",
+              "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[6,1,9.5],[-6,1.2,12]],
+              "look": [1.95,1.5,11.6],
+              "seconds": 13
+            },
+            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-16-steps.mp3"},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
+            {
+              "inOrder": [
+                {"pause":0.3},
+                {"speaker":"director","line":"That was you."},
+                {"pause":2.9},
+                {"speaker":"carter","line":"Oh my God. It smells like money in here."},
+                {"pause":0.3},
+                {"speaker":"director","line":"The gala is upstairs, and it’s private. Get reception to let you up."},
+                {"speaker":"carter","line":"Easy. People love me."}
+              ]
+            }
           ]
         }
       ],
@@ -634,12 +634,13 @@
             {"sound":"audio/elevator-doors-open.mp3"}
           ]
         },
-        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"admiring the hall","look":"centre sculpture"}]},
         {
           "together": [
+            {"sound":"shared/sounds/heels-10-steps.mp3"},
+            {"move":"walk","to":"admiring the hall","sights":["centre sculpture",[0,5,11]],"look":[-6.8,2.6,11],"seconds":5.6},
             {
               "inOrder": [
-                {"pause":0.2},
+                {"pause":2.6},
                 {
                   "together": [
                     {"move":"slide","thing":"elevator door left","to":[0.3,0,-0.95],"seconds":1.6},
@@ -649,13 +650,10 @@
                 },
                 {"move":"hide","thing":"elevator lamp"}
               ]
-            },
-            {"inOrder":[{"pause":0.4},{"move":"look","at":[0,4.4,9.5]}]}
+            }
           ]
         },
-        {"pause":1},
-        {"move":"look","at":[-6.8,2.6,11]},
-        {"pause":1},
+        {"pause":0.8},
         {"move":"look","at":[1.95,1.5,8.32]},
         {"pause":0.7}
       ],
