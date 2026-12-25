@@ -2,6 +2,8 @@
 
 Catches the people Carter points him to. Honest, solid, not fast.
 
+**Only in the original for now.** His scenes in Lot 13 are [cut and kept](../story/mission-1/after-the-chase.md).
+
 | | |
 | --- | --- |
 | **Caption colour** | `#8fb4e8` |

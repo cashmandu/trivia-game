@@ -147,8 +147,12 @@ function levelled(up, ray, share) {
   return add(up.map((value) => value * Math.cos(by)), ray, Math.sin(by));
 }
 
+/** Does a hand show one of the pictures of its strip, for a take? */
+const playing = ({ piece, strip }) => Boolean(strip) && piece !== null;
+
 /** How far from the wrist a hand holds things now, as metres to the right and up. */
-const holdsNow = ({ grasp: { from, to, amount }, looks }) => mixed(lookOf(looks[from])?.holds ?? [0, 0.1], lookOf(looks[to])?.holds ?? [0, 0.1], amount);
+const holdsNow = ({ piece, strip, grasp: { from, to, amount }, looks }) =>
+  playing({ piece, strip }) ? (strip.holds ?? [0, 0.1]) : mixed(lookOf(looks[from])?.holds ?? [0, 0.1], lookOf(looks[to])?.holds ?? [0, 0.1], amount);
 
 /** How many metres an arm is too short for where its hand should be. */
 export function shortOf(thing, camera) {
@@ -159,20 +163,23 @@ export function shortOf(thing, camera) {
 
 /**
  * The picture of a hand now, how far from the wrist it holds things, as metres to the right and up, how many
- * degrees it points ahead, and how many metres its back is nearer than when it is open.
+ * degrees it points ahead, how many metres its back is nearer than when it is open, and how many metres the
+ * picture goes on above those of other hands, for something long in the hand.
  */
-function handNow({ grasp: { from, to, amount }, looks, art: everyday }, art) {
+function handNow(thing, art) {
+  const { grasp: { from, to, amount }, looks, art: everyday, strip, piece, size } = thing;
+  if (playing(thing)) return { picture: (art.get(strip.art) ?? art.get(everyday))?.piece(piece), holds: holdsNow(thing), ahead: 0, thick: 0, above: art.get(strip.art) ? strip.size[1] - size[1] : 0 };
   const looksLike = (pose, share) => {
     const look = lookOf(looks[pose]) ?? { art: everyday };
     const { frames = 1 } = look;
     return { picture: (art.get(look.art) ?? art.get(everyday))?.piece(Math.round(share * (frames - 1))) };
   };
-  const holds = holdsNow({ grasp: { from, to, amount }, looks });
+  const holds = holdsNow(thing);
   const ahead = (AHEAD[from] ?? 0) * (1 - amount) + (AHEAD[to] ?? 0) * amount;
   let [pose, share] = [to, amount]; // which of its looks a hand has, and how far it is closed
   if (from !== to && to === 'open') [pose, share] = [from, 1 - amount];
   else if (from !== to && from !== 'open') [pose, share] = amount < 0.5 ? [from, 1 - 2 * amount] : [to, 2 * amount - 1];
-  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share };
+  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share, above: 0 };
 }
 
 /**
@@ -239,19 +246,19 @@ function bent(joint, before, after, from, to) {
 /** Draw an arm, from the shoulder to the fingertips. */
 export function drawArm(renderer, thing, art, camera) {
   const { view } = renderer;
-  const { picture, holds, ahead, thick } = handNow(thing, art);
+  const { picture, holds, ahead, thick, above } = handNow(thing, art);
   const { shoulder, elbow, wrist, up } = bonesOf(thing, camera, view, holds, ahead);
   const [upper, fore] = [unit(less(elbow, shoulder)), unit(less(wrist, elbow))];
   const [width, height] = thing.size;
   const inAMetre = view.focal / Math.max(toView(view, wrist)[2], 0.2) / renderer.looks; // of the feed, how many there are in a metre
-  const [handUp, handDown] = [height * WRIST, height * (1 - WRIST)];
-  const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / height }));
+  const [handUp, handDown] = [height * WRIST + above, height * (1 - WRIST)];
+  const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / (height + above) }));
   const [bareWidth, bareHeight] = [width * BARE[0], height * BARE[1]];
   const top = BARE_WRIST * bareHeight;
   const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top - (top + CUFF) * thing.level).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
   ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
-  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), height * inAMetre, -thick);
+  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), (height + above) * inAMetre, -thick);
 }
 
 const plains = new Map();
@@ -446,6 +453,17 @@ function roundness(picture) {
   }
   shapes.set(picture, shape);
   return shape;
+}
+
+/** Put a hand somewhere in the room at once, for a take that says where it is in each picture. */
+export function holdAt(arm, at) {
+  arm.reach = { from: { at }, to: { at }, amount: 1, over: 0 };
+}
+
+/** The same for its fingers. closed: 0 to 1, how far they are along in the pictures of that pose. */
+export function grasps(arm, pose, closed) {
+  arm.piece = null;
+  arm.grasp = { from: pose, to: pose, amount: closed };
 }
 
 /** What an arm starts out with, on top of what every thing has. */

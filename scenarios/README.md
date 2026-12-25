@@ -483,10 +483,13 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | --- | --- |
 | `at` | Its place, `[east, up, north]` |
 | `picture` | Which picture of its `strip` shows. The strip is `{ "art", "frames", "rows", "size" }`: one image with all pictures side by side, in as many `rows` as you like, each `size` metres |
+| `pose` | For an [arm](#hands-and-arms) of the person on the feed: one of its `looks` and how far it is closed, such as `["pinch", 0.5]`. `at` is then the spot that the fingers hold, and `roll` bends the wrist |
 | `yaw`, `roll`, `tip`, `twist` | How it is turned. A picture with a `yaw` stays in one plane, so hands and props that touch stay together. `twist` turns a model round its own upright middle first |
 | `shape` | How much of each of its `shapes` there is, 0 to 1. These are models with exactly the same parts as its `model`, such as the bag stretched, and the game blends them |
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
+
+An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
 

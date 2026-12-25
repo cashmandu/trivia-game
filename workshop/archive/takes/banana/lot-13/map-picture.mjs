@@ -1,0 +1,12 @@
+import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
+import { readFileSync } from 'node:fs';
+const [svg,out,w,h]=process.argv.slice(2);
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:+w,height:+h},deviceScaleFactor:1.5});
+const { execFileSync } = await import('node:child_process');
+const curl=(u)=>execFileSync('curl',['-sS','-A','Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36',u],{maxBuffer:1<<26});
+let css=curl('https://fonts.googleapis.com/css2?family=Jost:wght@400;600&display=swap').toString();
+css=css.replace(/url\((https:[^)]+)\)/g,(_,u)=>`url(data:font/woff2;base64,${curl(u).toString('base64')})`);
+await p.setContent(`<style>${css}*{margin:0}svg{display:block}</style>${readFileSync(svg,'utf8').replace('<svg ',`<svg width="${w}" height="${h}" `)}`);
+await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);
+console.log(await p.evaluate(()=>[...document.fonts].map(f=>f.family+f.status).join()));
+await p.screenshot({path:out});await b.close();

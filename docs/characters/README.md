@@ -14,7 +14,7 @@ One page for each person: how they talk, what they look like, which hand holds w
 | [The gallery guard](gallery-guard.md) | In front of the dealer’s white room. He never speaks |  |
 | [The auctioneer](auctioneer.md) | On the stage | `#e84122` |
 | [The buyer](buyer.md) | Wants Lot 13 more than Carter does | `#fff1cc` |
-| [The museum guard](museum-guard.md) | In the back hallway, with the banana | `#9ccf8a` |
+| [The museum guard](museum-guard.md) | With the banana: in the art hallway in Lot 13, in the back hallway in the original | `#9ccf8a` |
 | [The captain](captain.md) | The police, on our side | `#8fb4e8` |
 | [The Curator](curator.md) | The one who sells | `#ff5353` |
 | [The valet](valet.md) | At the curb | `#ff9a4a` |
