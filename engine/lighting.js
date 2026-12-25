@@ -4,6 +4,7 @@
 import { color } from './surface.js';
 import { coveredBy } from './curtains.js';
 import { isShown } from './mounts.js';
+import { colouredBy, realLamps } from './real-light.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
 export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
@@ -15,8 +16,8 @@ export const OFF_A_SOLID = 0.04; // metres; the same for whether something is in
 const SPOT = new Float64Array(8);
 export const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
-/** Every lamp in the room now: fixed lights, lit things and flashes. */
-export function lampsIn(stage) {
+/** Every lamp in the room now: fixed lights, lit things and flashes. art is only for a cinematic room, where light starts at the bulb. */
+export function lampsIn(stage, art) {
   const { room, things, flashes } = stage;
   const fromThings = [...things.values()]
     .filter((thing) => thing.light && isShown(thing) && thing.held === null)
@@ -28,24 +29,36 @@ export function lampsIn(stage) {
     }));
   const blocking = (room.walls ?? []).filter((wall) => !wall.glow).flatMap(solidParts);
   for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
-  return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking));
+  const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
+  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp) => lampFrom(lamp, stage, blocking));
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null }, stage, blocking) {
-  const [x, y, z] = at;
-  let toward = null;
-  if (aim) {
-    const line = stage.place(aim).map((value, i) => value - at[i]);
-    const length = Math.hypot(...line) || 1;
-    toward = line.map((value) => value / length);
+const WAYS = { down: [0, -1, 0], up: [0, 1, 0] };
+
+/** Which way a lamp at a place shines, and how far away what it is aimed at is, if that is a place or a thing. */
+export function towardOf(aim, at, on, stage) {
+  if (WAYS[aim]) return { toward: WAYS[aim], far: null };
+  if (aim === 'front') {
+    const yaw = ((on?.yaw ?? 0) * Math.PI) / 180;
+    return { toward: [-Math.sin(yaw), 0, -Math.cos(yaw)], far: null };
   }
+  const line = stage.place(aim).map((value, i) => value - at[i]);
+  const far = Math.hypot(...line) || 1;
+  return { toward: line.map((value) => value / far), far };
+}
+
+function lampFrom({ at, reach, color: paint, strength = 1, share = BOUNCE, surface, aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, evenly = 0, wide = 0, strip = null, soft = false, squarely }, stage, blocking) {
+  const [x, y, z] = at;
+  const toward = aim ? towardOf(aim, at, on, stage).toward : null;
+  const level = near ? (near * evenly) ** 2 + (wide / 2) ** 2 : 0;
+  const tint = parts(paint).map((value) => value * strength);
   const half = (spread * Math.PI) / 360;
   return {
     x,
     y,
     z,
     reach,
-    tint: parts(paint).map((value) => value * strength),
+    tint: soft ? colouredBy(surface).map((value, i) => value * tint[i] * share) : tint,
     toward,
     towardX: toward ? toward[0] : 0,
     towardY: toward ? toward[1] : 0,
@@ -55,10 +68,17 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     shadows,
     view: null, // what it sees, once its shadows are worked out
     on, // the thing it hangs on, if there is one
-    inner: Math.cos(half * 0.35), // full strength inside this
-    outer: Math.cos(half), // nothing outside this
+    soft, // whether it is light that comes off a surface: from a wide patch, so it reaches round things
+    strip, // for a long lamp, the way from its middle to its end
+    long: strip ? Math.hypot(...strip) : 0,
+    // Real light gets weaker with the square of how far it has come. This keeps it
+    // as strong as it was set where the lamp is aimed: full / (square + level). 0 is for no such thing.
+    level,
+    full: near ? near * near + level : 0,
+    inner: squarely?.[0] ?? Math.cos(half * 0.35), // full strength inside this
+    outer: squarely?.[1] ?? Math.cos(half), // nothing outside this
     row: 0, // where its numbers are in a LampTable
-    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
+    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach + (strip ? Math.hypot(...strip) : 0))).map((wall) => seenBy(wall, x, y, z)),
   };
 }
 
@@ -98,18 +118,26 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
   const nx = spot[3];
   const ny = spot[4];
   const nz = spot[5];
-  const dx = lamp.x - x;
-  const dy = lamp.y - y;
-  const dz = lamp.z - z;
+  let dx = lamp.x - x;
+  let dy = lamp.y - y;
+  let dz = lamp.z - z;
+  const { toward, strip } = lamp;
+  if (strip) {
+    // The part of a strip that is nearest.
+    const share = Math.max(-1, Math.min(1, -(dx * strip[0] + dy * strip[1] + dz * strip[2]) / (lamp.long * lamp.long)));
+    dx += strip[0] * share;
+    dy += strip[1] * share;
+    dz += strip[2] * share;
+  }
   const squared = dx * dx + dy * dy + dz * dz;
-  const { toward } = lamp;
   const far = squared / (lamp.reach * lamp.reach);
   if (far >= 1) return;
   const before = dx * nx + dy * ny + dz * nz;
   if (before <= 0 && !upright && !round) return; // the lamp is behind this surface
   const distance = Math.sqrt(squared) || 0.001;
   const facing = before / distance;
-  let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
+  const wide = upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing;
+  let straight = lamp.soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
   if (toward) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
     straight *= smooth((along - lamp.outer) / (lamp.inner - lamp.outer));
@@ -120,7 +148,7 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
     spot[7] = share > 0 && share < 1 ? NaN : share;
   }
   if (straight === 0 && lamp.bounce === 0) return;
-  const bounced = lamp.bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing);
+  const bounced = lamp.bounce * wide;
   const fromX = x + nx * OFF_THE_WALL;
   const fromZ = z + nz * OFF_THE_WALL;
   for (let i = 0; i < walls.length; i++) {
@@ -130,6 +158,7 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
     }
   }
   spot[6] = (1 - far) * (1 - far) * (straight + bounced);
+  if (lamp.full) spot[6] *= lamp.full / (squared + lamp.level);
 }
 
 /** How much of a lamp glints off a polished surface into the eye, from 0 to 1. The spot is [x, y, z] and the way it faces. */
@@ -173,8 +202,8 @@ export function stillReaching(candidates, low, high) {
     const east = Math.max(low[0] - lamp.x, 0, lamp.x - high[0]);
     const up = Math.max(low[1] - lamp.y, 0, lamp.y - high[1]);
     const north = Math.max(low[2] - lamp.z, 0, lamp.z - high[2]);
-    if (east * east + up * up + north * north >= lamp.reach * lamp.reach) continue;
-    if (lamp.toward && lamp.bounce === 0 && !inBeam(lamp, low, high)) continue;
+    if (east * east + up * up + north * north >= (lamp.reach + lamp.long) ** 2) continue;
+    if (lamp.toward && lamp.bounce === 0 && !lamp.long && !inBeam(lamp, low, high)) continue;
     const walls = [];
     let reaches = true;
     for (const wall of before) {

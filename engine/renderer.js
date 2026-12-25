@@ -99,7 +99,7 @@ export class Renderer {
    * The room, what is in it, and the light. For what is seen in a mirror, `shows`
    * says which things to draw, and `lamps` are the ones already worked out.
    */
-  drawRoom(stage, art, { shows, lamps = lampsIn(stage) } = {}) {
+  drawRoom(stage, art, { shows, lamps = lampsIn(stage, art) } = {}) {
     const { surface } = this;
     const room = litRoom(stage);
     this.view = stage.camera.view(surface.width, surface.height);
@@ -207,7 +207,7 @@ export class Renderer {
     const { surface } = this;
     const { room } = stage;
     const { ids, held, inRoom } = sorted(stage);
-    const lamps = lampsIn(stage);
+    const lamps = lampsIn(stage, art);
     const steady = !(stage.warp?.amount > 0); // letters cannot twist along with the room, so they are gone
     if (steady) for (const sign of signsOf(stage)) this.lettersOn(sign, room.ambient, lamps, stage);
     if (standIns && steady) this.labels(inRoom.filter((thing) => thing.shape !== 'mirror' && !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);

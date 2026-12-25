@@ -410,8 +410,8 @@ function around(boxes) {
 }
 
 /** Everything about a lamp that its light depends on, but the things in its way. */
-function numbersOf({ x, y, z, reach, tint, towardX, towardY, towardZ, half, bounce, walls }) {
-  const numbers = [x, y, z, reach, ...tint, towardX, towardY, towardZ, half, bounce];
+function numbersOf({ x, y, z, reach, tint, towardX, towardY, towardZ, half, bounce, full, level, strip, walls }) {
+  const numbers = [x, y, z, reach, ...tint, towardX, towardY, towardZ, half, bounce, full, level, ...(strip ?? [])];
   for (const wall of walls) numbers.push(wall.toX, wall.toZ, wall.off, wall.along, wall.start, wall.end, wall.bottom, wall.top);
   return numbers;
 }

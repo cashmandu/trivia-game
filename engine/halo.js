@@ -1,5 +1,6 @@
 // What shines gives off a soft halo, as it does through a real lens: glowing
-// things, and lamps that can be seen themselves. It is made of the bright parts
+// things, and lamps that can be seen themselves. A lamp that is aimed has one
+// only for who it shines at: from behind or beside it there is none. It is made of the bright parts
 // of the picture alone, spread out at a half, a quarter, an eighth and a
 // sixteenth of its size.
 
@@ -25,7 +26,7 @@ export class Halo {
   draw(colors, fine, over, ids, lamps) {
     const { levels } = this;
     const [first] = levels;
-    const some = this.shining(fine);
+    const some = this.shining(fine, atTheEye(fine.view, ids, lamps));
     if (some) this.withoutWalls();
     if (!this.bulbs(colors, over, ids, lamps) && !some) return null;
     for (let k = 0; k < levels.length; k++) {
@@ -40,8 +41,8 @@ export class Halo {
     return first;
   }
 
-  /** The light of all that glows, at half the size of the picture. */
-  shining({ glow, surface: { width, pixels } }) {
+  /** The light of all that glows, at half the size of the picture. shares is how much of its light each thing sends this way. */
+  shining({ glow, owner, surface: { width, pixels } }, shares) {
     const { w, h, a } = this.levels[0];
     a.fill(0);
     let some = false;
@@ -55,7 +56,8 @@ export class Halo {
         const b = (paint >> 16) & 255;
         const bright = r * 0.35 + g * 0.5 + b * 0.15;
         if (bright <= DIM) continue;
-        const share = smooth((bright - DIM) / (BRIGHT - DIM)) / 16;
+        const share = (smooth((bright - DIM) / (BRIGHT - DIM)) * shares[owner[index]]) / 16;
+        if (share === 0) continue;
         const at = (row + (x >> 2)) * 3;
         a[at] += r * share;
         a[at + 1] += g * share;
@@ -96,10 +98,8 @@ export class Halo {
       if (!id) continue; // it lights the room, but there is nothing to see
       const [right, up, forward] = toView(view, [lamp.x, lamp.y, lamp.z]);
       if (forward < 0.5 || forward > 40) continue;
-      if (lamp.toward) {
-        const [dx, dy, dz] = [view.eye[0] - lamp.x, view.eye[1] - lamp.y, view.eye[2] - lamp.z];
-        if (dx * lamp.towardX + dy * lamp.towardY + dz * lamp.towardZ < lamp.outer * Math.hypot(dx, dy, dz)) continue; // it shines another way
-      }
+      const toUs = shineAt(lamp, view.eye);
+      if (toUs === 0) continue; // it shines another way
       const x = view.centerX + (right * view.focal) / forward;
       const y = view.centerY - (up * view.focal) / forward;
       const size = Math.min(9, Math.max(0.7, (LAMP * view.focal) / forward)); // half its width, in pixels
@@ -115,7 +115,7 @@ export class Halo {
       const lit = seen && smooth((bright / seen - 110) / 90);
       if (!lit) continue;
       some = true;
-      const share = ((seen / 25) * Math.min(1.3, lamp.reach / 9) * LAMP_LIGHT * lit) / Math.max(...lamp.tint);
+      const share = ((seen / 25) * Math.min(1.3, lamp.reach / 9) * LAMP_LIGHT * lit * toUs) / Math.max(...lamp.tint);
       const half = size / 2;
       for (let j = Math.max(0, Math.floor(y / 2 - half - 1)); j < Math.min(h, y / 2 + half + 1); j++) {
         for (let i = Math.max(0, Math.floor(x / 2 - half - 1)); i < Math.min(w, x / 2 + half + 1); i++) {
@@ -128,6 +128,28 @@ export class Halo {
     }
     return some;
   }
+}
+
+/** How much of its light a lamp sends to an eye, from 0 to 1. */
+function shineAt({ x, y, z, toward, towardX, towardY, towardZ, inner, outer }, eye) {
+  if (!toward) return 1;
+  const [dx, dy, dz] = [eye[0] - x, eye[1] - y, eye[2] - z];
+  const straight = (dx * towardX + dy * towardY + dz * towardZ) / (Math.hypot(dx, dy, dz) || 1);
+  return smooth((straight - outer) / (inner - outer));
+}
+
+/** The same for all that is in sight, by its number: 1 for what is no lamp. */
+function atTheEye(view, ids, lamps) {
+  const shares = new Float32Array(ids.size + 1).fill(1);
+  const seen = new Set();
+  for (const lamp of lamps) {
+    const id = ids.get(lamp.on);
+    if (!id) continue;
+    const share = shineAt(lamp, view.eye);
+    shares[id] = seen.has(id) ? Math.max(shares[id], share) : share;
+    seen.add(id);
+  }
+  return shares;
 }
 
 /** Where each pixel of a row, or of a column, falls between those of a smaller picture. */

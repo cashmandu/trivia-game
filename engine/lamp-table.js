@@ -5,7 +5,7 @@
 
 import { FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, smooth } from './lighting.js';
 
-const LAMP = 16; // numbers for each lamp
+const LAMP = 20; // numbers for each lamp
 const WALL = 14; // and for each wall that one lamp has in its way
 export const MOST_EDGED = 48; // lamps with something in their way that are kept apart
 
@@ -22,6 +22,7 @@ export class LampTable {
     this.walls = new Int32Array(4096); // where the numbers of each wall begin
     this.spot = new Float64Array(7); // what to light: where it is, which way it faces, and how polished it is
     this.sum = new Float64Array(6); // the light on it, and what shines off it
+    this.real = false; // whether any lamp is a strip, or gets weaker as real light does
   }
 
   /** Once for each picture: note everything about its lamps. */
@@ -35,6 +36,7 @@ export class LampTable {
     const { lampNumbers, wallNumbers } = this;
     let row = 0;
     let at = 0;
+    this.real = lamps.some((lamp) => lamp.strip || lamp.full);
     for (const lamp of lamps) {
       lamp.row = row;
       lampNumbers[row] = lamp.x;
@@ -45,12 +47,16 @@ export class LampTable {
       lampNumbers[row + 5] = lamp.tint[1];
       lampNumbers[row + 6] = lamp.tint[2];
       lampNumbers[row + 7] = lamp.bounce;
-      lampNumbers[row + 8] = lamp.toward ? 1 : 0;
+      lampNumbers[row + 8] = lamp.toward ? (lamp.soft ? 2 : 1) : 0;
       lampNumbers[row + 9] = lamp.towardX;
       lampNumbers[row + 10] = lamp.towardY;
       lampNumbers[row + 11] = lamp.towardZ;
       lampNumbers[row + 12] = lamp.outer;
       lampNumbers[row + 13] = lamp.inner - lamp.outer;
+      lampNumbers[row + 14] = lamp.full;
+      lampNumbers[row + 15] = lamp.level;
+      for (let k = 0; k < 3; k++) lampNumbers[row + 16 + k] = lamp.strip ? lamp.strip[k] : 0;
+      lampNumbers[row + 19] = lamp.long * lamp.long;
       row += LAMP;
       for (const wall of lamp.walls) {
         wall.row = at;
@@ -108,7 +114,7 @@ export class LampTable {
    * NaN at the edge of one and -1 behind a wall.
    */
   light(upright, round, self, eye, marks, from) {
-    const { spot, sum, lampNumbers: lamp, wallNumbers: wall, lamps, views, rows, first, walls, even } = this;
+    const { spot, sum, lampNumbers: lamp, wallNumbers: wall, lamps, views, rows, first, walls, even, real } = this;
     const x = spot[0];
     const y = spot[1];
     const z = spot[2];
@@ -127,16 +133,23 @@ export class LampTable {
       const mark = k < even ? -1 : from + k - even;
       if (mark >= 0) marks[mark] = 1;
       const row = rows[k];
-      const dx = lamp[row] - x;
-      const dy = lamp[row + 1] - y;
-      const dz = lamp[row + 2] - z;
+      let dx = lamp[row] - x;
+      let dy = lamp[row + 1] - y;
+      let dz = lamp[row + 2] - z;
+      if (real && lamp[row + 19] !== 0) {
+        const share = Math.max(-1, Math.min(1, -(dx * lamp[row + 16] + dy * lamp[row + 17] + dz * lamp[row + 18]) / lamp[row + 19]));
+        dx += lamp[row + 16] * share;
+        dy += lamp[row + 17] * share;
+        dz += lamp[row + 18] * share;
+      }
       const squared = dx * dx + dy * dy + dz * dz;
       const most = lamp[row + 3];
       if (squared >= most) continue; // out of its reach, as most are
       const before = dx * nx + dy * ny + dz * nz;
       if (before <= 0 && !upright && !round) continue; // the lamp is behind this surface
       const bounce = lamp[row + 7];
-      const aimed = lamp[row + 8] === 1;
+      const aimed = lamp[row + 8] !== 0;
+      const soft = lamp[row + 8] === 2;
       let along = 0;
       if (aimed) {
         along = -(dx * lamp[row + 9] + dy * lamp[row + 10] + dz * lamp[row + 11]);
@@ -144,7 +157,8 @@ export class LampTable {
       }
       const distance = Math.sqrt(squared) || 0.001;
       const facing = before / distance; // 1 if the surface faces the lamp
-      let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
+      const wide = upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing; // for light from all around
+      let straight = soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
       if (aimed) straight *= smooth((along / distance - lamp[row + 12]) / lamp[row + 13]);
       const view = views[k];
       if (view !== null && straight > 0) {
@@ -171,11 +185,12 @@ export class LampTable {
         continue each;
       }
       const far = squared / most;
-      const amount = (1 - far) * (1 - far) * (straight + bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing));
+      let amount = (1 - far) * (1 - far) * (straight + bounce * wide);
+      if (real && lamp[row + 14] !== 0) amount *= lamp[row + 14] / (squared + lamp[row + 15]);
       red += lamp[row + 4] * amount;
       green += lamp[row + 5] * amount;
       blue += lamp[row + 6] * amount;
-      if (polish === 0) continue;
+      if (polish === 0 || soft) continue;
       const glint = amount * polish * gleam(lamps[k], spot, eye);
       sum[3] += lamp[row + 4] * glint;
       sum[4] += lamp[row + 5] * glint;
