@@ -63,7 +63,7 @@ The clue is the list in his hand, although it only shows its back.
   - *She steps very carefully over nothing, right past him and into the hall.*
   - Carter: "Okay… thank you."
 
-*After every wrong answer the concierge raises his free hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip, pulls out a Desert Eagle, and shoots her with the hand that does not hold the clipboard. A bright muzzle flash, a heavy kick, an empty case in the air, and she goes down backwards. He puts it away.* Concierge: "Next, please."
+*After every wrong answer the concierge raises his free hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip and pulls out a Desert Eagle with the hand that does not hold the clipboard. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the sky, or at the ceiling if she got inside.* Concierge: "Next, please."
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, he was only holding a list of them.
 
