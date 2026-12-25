@@ -432,6 +432,8 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `parquet` | 1.92 x 1.37 | parquet | a floor, with `repeat` |
 | `marble-floor` | 1.44 x 1.44 | chequered marble | a floor, with `repeat` |
 | `slabs` | 1.80 x 2.40 | stone slabs | a floor, with `repeat` |
+| `stone-wall` | 4.80 x 2.40 | pale stone from the wall in Cashus's photo of a gallery, evened out and joined so that it repeats | the walls of the four-door room, with `repeat` |
+| `stone-floor` | 4.00 x 4.00 | the same stone, darker, as tiles of a metre | the floor of the four-door room, with `repeat` |
 | `pavement` | 2.40 x 2.40 | paving in front of the museum | a floor, with `repeat` |
 | `pond` | 2.40 x 3.90 | pond | a floor, with `repeat` |
 | `runner` | 4.21 x 1.60 | carpet of the auction aisle | a floor, with `repeat` |

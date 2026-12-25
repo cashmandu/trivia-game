@@ -1,0 +1,9 @@
+{
+  "about": "A low bench: an olive leather cushion on walnut.",
+  "parts": [
+    {"name": "cushion", "block": [1.9, 0.15, 0.56], "at": [0, 0.32, 0], "color": "#59523a", "shine": 0.12},
+    {"name": "frame", "block": [1.8, 0.05, 0.48], "at": [0, 0.27, 0], "color": "#4a3020", "shine": 0.2},
+    {"name": "leg", "block": [0.12, 0.27, 0.44], "at": [-0.66, 0, 0], "color": "#4a3020", "shine": 0.2},
+    {"name": "leg", "block": [0.12, 0.27, 0.44], "at": [0.66, 0, 0], "color": "#4a3020", "shine": 0.2}
+  ]
+}

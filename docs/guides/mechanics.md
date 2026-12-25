@@ -126,6 +126,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Light | `light` on any thing | Only lamps you can see give light |
 | A number or a name on a thing | `signs` with `on` | It goes, turns and hides with the thing. `"font": "either"` is ornate from close by and plain from afar |
 | People who stand firmly on the floor | the room's `soles` | A dark patch under each foot |
+| A polished floor that shows the room | `reflects` on the floor | In the four-door room of Lot 13. Soft, and only what is in the picture shows in it |
 | Mirrors, puddles, steam, sparks, tunnels, a time warp | `"shape": "mirror"`, `puddles`, `steam`, `burst` with `streaks`, `tunnel`, `warp`, `fly` | |
 | A curtain that is pulled, a thing that swells or is swallowed | `gathers` with `pull`, `swell`, `swallow` | |
 | Somebody is wound up in cloth | `cloth` on the thing, `bundle` | It comes off a roller and closes in |

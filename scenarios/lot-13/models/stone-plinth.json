@@ -1,0 +1,6 @@
+{
+  "about": "A plinth of pale stone.",
+  "parts": [
+    {"name": "body", "block": [1, 1, 1], "color": "#c3b08f", "speckle": ["#c3b08f", "#c8b595", "#bdaa89", "#c5b292"], "grain": 0.03, "shine": 0.1}
+  ]
+}

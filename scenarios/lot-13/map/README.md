@@ -10,7 +10,7 @@ This shows the rooms as they are in `stage.json`, drawn to scale in the same met
 - **Grey squares:** the piers that hold up the vaulted ceiling of the museum hall.
 - **Art hallway:** the bars on its walls are the pictures, all still stand-ins with a number, and the white one is the canvas with the banana, in the middle between the entrance and the doorway. The doorway to the four-door room is at x -21.625, further in than in the original, where it is at -13.4. The brown bar at the far end is the ornate door, and the red line with four dots is the rope barrier in front of it. Nobody goes through that door for now.
 - **The grey room** was the coatroom. All that is left of it is what one sees through its door from the back corridor.
-- **Small dots:** guests and bidders. **White squares:** sculptures. The black dot beside the salon's entrance is the gallery guard, once he has let Carter in.
+- **Small dots:** guests and bidders. **White squares:** sculptures. In the four-door room, the olive bars at the wall are benches and the pale green one is a glass case. The black dot beside the salon's entrance is the gallery guard, once he has let Carter in.
 
 ![Ceiling height of every room, and what falls from it](heights.png)
 
