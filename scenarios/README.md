@@ -161,7 +161,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
 | `hold` | A thing comes up in front of the lens and stays there, such as somebody else's hand or a map. For the hands of the person on the feed, use `reach`. `amount` 0 lowers it. Its art is copied onto the feed pixel for pixel, in the bottom middle, so draw it up to 320 x 180 Something with a `model` is held up as a solid, 0.6 m from the lens |
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
-| `tumble` | The person on the feed is knocked down, or rolls down the stairs |
+| `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
 | `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way |
 | `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines |
