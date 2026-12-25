@@ -9651,7 +9651,7 @@
       "spots": {
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.43,"look":[31.1,-0.96,-8.78]},
-        "beside the car": {"at":[3.6,-7.6]},
+        "beside the car": {"at":[3.3,-7.6]},
         "by the valet": {"at":[-0.02,-5.32]},
         "in the lobby": {"at":[0,2.4]},
         "at reception": {"at":[1.75,10.05],"look":[1.95,1.5,11.6]},

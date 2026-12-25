@@ -6,7 +6,8 @@ import { DOOR_A, DOOR_B, DOOR_C, belt, sideX, windscreen } from './shape.mjs';
 
 export const LEATHER = { color: '#9e5f42', shine: 0.3 };
 const PERFORATED = { color: '#a6684a', shine: 0.2 };
-const SEAM = { color: '#d79a68' };
+const SEAM = { color: '#cb8f62' };
+const WIDTH = 0.045; // half of a seam, as a share of a diamond
 const SHADED = { color: '#73442e', shine: 0.2 }; // the leather low down
 const GLASS = { color: '#07080d', shine: 0.55, mirror: 0.16 };
 const LACQUER = { color: '#0d0e12', shine: 0.9, mirror: 0.3 };
@@ -123,8 +124,8 @@ function onSeat(line, way, half, x0, z0, s, t, more = 0) {
 /** A thread that stays whole however far away it is. */
 const thread = (points, thick, style) => ({ tube: points.map((point) => [...point, thick]), round: 3, steps: 1, thin: true, ...style });
 
-/** Seams that cross each other at a slant, so that they leave a row of diamonds. close: for a seat that is seen from close by, where they are threads. */
-function quilt(car, facing, point, from, to, columns, rows, close) {
+/** Seams that cross each other at a slant, so that they leave a row of diamonds. They are flat, and just wide enough to stay whole for whoever stands beside the car. */
+function quilt(car, facing, point, from, to, columns, rows) {
   const inside = 0.66;
   for (const way of [1, -1]) {
     for (let k = -rows + 1; k < columns; k++) {
@@ -132,20 +133,19 @@ function quilt(car, facing, point, from, to, columns, rows, close) {
       const ends = [Math.max(0, k), Math.min(columns, k + rows)];
       if (ends[1] - ends[0] < 0.5) continue;
       const dots = span(ends[0], ends[1], Math.max(2, Math.round((ends[1] - ends[0]) * 1.5) + 1));
-      const spot = (u, d = 0) => point(way * mix(-inside, inside, (u + d) / columns), mix(from, to, (u - k) / rows), close ? 0.007 : 0.003);
-      if (close) car.add('seam', thread(dots.map((u) => spot(u)), 0.0045, SEAM));
-      else car.skin('seam', facing, [dots.map((u) => spot(u, -0.022)), dots.map((u) => spot(u, 0.022))], SEAM);
+      const spot = (u, d) => point(way * mix(-inside, inside, (u + d) / columns), mix(from, to, (u - k) / rows), 0.006);
+      car.skin('seam', facing, [dots.map((u) => spot(u, -WIDTH)), dots.map((u) => spot(u, WIDTH))], SEAM);
     }
   }
 }
 
-function seat(car, x, z, { half = 0.265, close = true } = {}) {
+function seat(car, x, z, { half = 0.265 } = {}) {
   for (const [line, way, name, from, to, rows] of [[CUSHION, UP, 'cushion', 2, 5, 3], [BACK, AHEAD, 'back of the seat', 0.7, 4, 4]]) {
     const point = (s, t, more) => onSeat(line, way, half, x, z, s, t, more);
     const sheet = (list, more) => line.map((_, t) => list.map((s) => point(s, t, more)));
     car.skin(name, way, sheet(ACROSS.map(([s]) => s)), LEATHER);
     car.skin(`${name}, middle`, way, line.map((_, t) => t).filter((t) => t >= Math.floor(from) && t <= to).map((t) => [-0.68, -0.35, 0, 0.35, 0.68].map((s) => point(s, Math.max(from - 0.15, t), 0.0015))), PERFORATED);
-    quilt(car, way, point, from, to, 3, rows, close);
+    quilt(car, way, point, from, to, 3, rows);
   }
   // Its sides, and what is behind it
   for (const side of [1, -1]) {
@@ -170,8 +170,8 @@ export function inside(car) {
   for (const [x, wide] of [[0.33, 0.1], [0.22, 0.06]]) car.add('pedal', { block: [wide, 0.075, 0.014], at: [x, FLOOR + 0.09, -0.86], turn: [-24, 0, 0], color: '#55575e', shine: 0.5 });
   seat(car, 0.38, 0.12);
   seat(car, -0.38, 0.12);
-  seat(car, 0.4, 1.12, { half: 0.29, close: false });
-  seat(car, -0.4, 1.12, { half: 0.29, close: false });
+  seat(car, 0.4, 1.12, { half: 0.29 });
+  seat(car, -0.4, 1.12, { half: 0.29 });
   car.add('arm rest at the back', { block: [0.2, 0.3, 0.6], at: [0, FLOOR, 1.12], ...LEATHER });
 
   // The sides at the back, and all that would let the street show through
@@ -183,7 +183,7 @@ export function inside(car) {
   car.skin('shelf at the back', UP, [[1.55, 0.93], [2.34, 0.955]].map(([z, y]) => [-0.86, 0, 0.86].map((x) => [x, y, z])), { color: '#1d1a1b' });
   car.skin('behind the back seats', AHEAD, [FLOOR, 0.94].map((y) => [-0.86, 0, 0.86].map((x) => [x, y, 1.62])), SHADED);
   car.skin('edge of the floor', UP, [[0.85, 0.242], [0.93, 0.21]].map(([x, y]) => [-1.12, 0.2].map((z) => [x, y, z])), both({ color: '#8d9098', shine: 0.7, mirror: 0.3 }));
-  car.skin('foot of the floor', UP, [[0.8, 0.236], [0.93, 0.205]].map(([x, y]) => [-1.12, 1.3].map((z) => [x, y, z])), both(TRIM));
+  car.skin('foot of the floor', UP, [[0.8, 0.236], [0.93, 0.205]].map(([x, y]) => [0.2, 1.3].map((z) => [x, y, z])), both(TRIM));
   // From the seats: behind the edge of the windscreen, and between it and the dashboard.
   car.skin('cowl', UP, [DX.map((x) => [x * 1.03, 0.86, -1.19 - 0.1 * (1 - (x / WIDE) ** 2)]), DX.map((x) => { const s = x / WIDE; const [, y, z] = windscreen(0.02, s); return [s * 0.9, y + 0.004, z + 0.004]; })], { color: '#121113' });
   car.skin('edge of the windscreen behind', RIGHT, span(0, 1, 7).map((v) => { const [x, y, z] = windscreen(v, 0.94); const [px, py, pz] = windscreen(v, 1); return [[px - 0.012, py, pz + 0.062], [x, y, z + 0.004]]; }), both(RUBBER));

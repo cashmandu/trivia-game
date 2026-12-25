@@ -97,7 +97,7 @@ export function outside() {
     skin(`${name} inside`, RIGHT, inner(rows), both(LINING));
   };
   pillar('windscreen pillar', band((v) => pillarA(v) - 0.004, (v) => pillarA(v) + 0.055, 0, 1, 7), BLACK);
-  pillar('door pillar', band(always(DOOR_B - 0.03), always(0.235), 0, TOP, 5, 2, -0.008), TRIM); // it reaches behind the door
+  pillar('door pillar', band(always(DOOR_B - 0.012), always(0.235), 0, TOP, 5, 2, -0.008), TRIM); // it reaches behind the door
   pillar('back pillar', band(always(1.13), always(1.2), 0, TOP, 5), TRIM);
   pillar('last pillar', band(lastEdge, pillarD, 0, 1, 7, 4), BLACK);
   pillar('over the windows', band((v) => pillarA(v) + 0.055, lastEdge, TOP, 1, 2, 9), BLACK);
