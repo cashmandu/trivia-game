@@ -63,3 +63,30 @@ test('stones have joints between them close by, and melt into one tone far away'
   assert.ok(Math.max(...far) - Math.min(...far) < 60);
   assert.equal(stoneAt(wall, 1, 1, 0.01), stoneAt(wall, 1, 1, 0.01));
 });
+
+test('even stones line up from row to row, and others do not', () => {
+  const joints = (more, up) => {
+    const wall = masonry({ size: [0.6, 0.3], joint: 0.03, colors: ['#c0a060'], gap: '#000000', rough: 0, uneven: 0, ...more });
+    return Array.from({ length: 200 }, (_, i) => (stoneAt(wall, i * 0.01, up, 0.005) & 255) < 60).join();
+  };
+  assert.equal(joints({ even: true }, 0.15), joints({ even: true }, 0.45));
+  assert.notEqual(joints({}, 0.15), joints({}, 0.45));
+});
+
+test('walls and floors that are with a thing go and come back with it, also for a painter and after going back', () => {
+  const things = { front: { size: [1, 1], at: [0, 30] } };
+  const stage = new Stage({ room: { sky, things, walls: [{ ...wall, with: 'front' }, wall], floors: [{ area: [0, 0, 1, 1], color: stone, with: 'front' }] } });
+  stage.enter('room');
+  const there = () => [stage.room.walls.length, stage.room.floors.length];
+  assert.deepEqual(there(), [2, 1]);
+  assert.equal(stage.room, stage.rooms.room); // nothing is worked out for a room that is all there
+  const before = stage.snapshot();
+  stage.thing('front').visible = false;
+  assert.deepEqual(there(), [1, 0]);
+  assert.equal(stage.room, stage.room); // the same one each time, so that what is known about it holds
+  const painter = new Stage(stage.rooms);
+  painter.receive(structuredClone({ state: stage.state, roomName: 'room' }));
+  assert.deepEqual([painter.room.walls.length, painter.room.floors.length], [1, 0]);
+  stage.restore(before);
+  assert.deepEqual(there(), [2, 1]);
+});

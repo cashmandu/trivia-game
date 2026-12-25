@@ -442,7 +442,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `facade` | 20.98 x 8.40 | the whole front of the museum, with its doorway | a wall 21 m long |
-| `window` | 1.10 x 2.30 | window at night | a short wall |
 | `wall-light` | 0.16 x 0.42 | wall light | `sides` of a box |
 | `curtain` | 1.60 x 2.70 | crimson curtain | `art` |
 | `stage-curtain` | 1.80 x 6.80 | the same, as tall as the stage | `art` |

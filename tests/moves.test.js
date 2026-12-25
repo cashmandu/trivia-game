@@ -450,6 +450,20 @@ test('parts stay where they are on what they are on, and hide with it', () => {
   assert.ok(!isShown(wheel));
 });
 
+test('what is with something comes and goes with it, and keeps its own place and a hidden of its own', () => {
+  const box = { size: [1, 1], at: [3, 3] };
+  const stage = new Stage({ room: { things: { front: { ...box, at: [0, 0] }, house: { ...box, with: 'front' }, ghost: { ...box, with: 'front', hidden: true } } } });
+  stage.enter('room');
+  const shown = () => ['front', 'house', 'ghost'].filter((name) => isShown(stage.thing(name)));
+  assert.deepEqual(shown(), ['front', 'house']);
+  start(stage, { move: 'hide', thing: 'front' })(1);
+  assert.deepEqual(shown(), []);
+  start(stage, { move: 'appear', thing: 'front' })(1);
+  assert.deepEqual(shown(), ['front', 'house']);
+  start(stage, { move: 'slide', thing: 'front', to: [5, 0] })(1);
+  assert.deepEqual(stage.thing('house').at, [3, 0, 3]);
+});
+
 test('a part that slides goes to a place on what it is on, and stays there as that moves on', () => {
   const stage = stageWith();
   const wheel = stage.thing('front wheel');

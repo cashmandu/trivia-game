@@ -62,6 +62,15 @@ test('walls stop light, doorways and open doors let it through', () => {
   assert.ok(beyond({ wall: withGap, things: { door }, open: 1 }) > 0);
 });
 
+test('light stays within its area, and is the same as ever inside it', () => {
+  const within = { ...lamp, light: { ...lamp.light, within: [-2, -9, 2, 9] } };
+  const [free, kept] = [stageWith({ things: { lamp } }), stageWith({ things: { lamp: within } })];
+  assert.equal(at(kept, [1.5, 0, 0]), at(free, [1.5, 0, 0]));
+  assert.ok(at(free, [2.5, 0, 0]) > 0);
+  assert.equal(at(kept, [2.5, 0, 0]), 0);
+  assert.equal(at(kept, [-2.5, 0, 0]), 0);
+});
+
 test('a spot is brightest where it is aimed, with a soft edge', () => {
   const stage = stageWith({ things: { lamp: { ...lamp, light: { reach: 8, aim: [0, 0, 0], spread: 40 } } } });
   const along = Array.from({ length: 30 }, (_, i) => at(stage, [i * 0.05, 0, 0]));

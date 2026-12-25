@@ -93,6 +93,9 @@ function checkBasics(scenario, rooms, errors) {
       if (!sizes) errors.push(`${where} needs "repeat" to be [width, height] in metres`);
       if (!art) errors.push(`${where} has "repeat" but no "art" to repeat`);
     }
+    for (const { with: other } of [...surfacesOf(room), ...(room.puddles ?? [])]) {
+      if (other !== undefined && !room.things?.[other]) errors.push(`a floor, ceiling, wall or puddle in room "${roomName}" is there with "${other}", which is not in the room`);
+    }
     for (const { thick, facing } of room.walls ?? []) {
       if (thick === undefined) continue;
       if (!(thick > 0)) errors.push(`a wall in room "${roomName}" needs "thick" to be more than 0 metres`);
@@ -147,17 +150,20 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.shapes && !thing.model) errors.push(`${where} has "shapes", so it needs a "model" they are changes of`);
       if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
-        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows'];
+        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows', 'within'];
         for (const key of Object.keys(thing.light)) {
           if (!known.includes(key)) errors.push(`${where} has a "light" with an unknown setting "${key}"; use ${known.join(', ')}`);
         }
         if (!(thing.light.reach > 0)) errors.push(`${where} has a "light" that needs a "reach" in metres`);
-        const { aim, shadows } = thing.light;
+        const { aim, shadows, within } = thing.light;
+        if (within !== undefined && within?.length !== 4) errors.push(`${where} has a "light" that needs "within" to be [west, south, east, north] in metres`);
         if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
         if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
       }
       if (thing.on !== undefined && !room.things[thing.on]) errors.push(`${where} is on "${thing.on}", which is not in the room`);
       if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);
+      if (thing.with !== undefined && !room.things[thing.with]) errors.push(`${where} is there with "${thing.with}", which is not in the room`);
+      if (room.things[thing.with]?.with !== undefined) errors.push(`${where} is there with "${thing.with}", which comes and goes with something itself; name that instead`);
       if (thing.part !== undefined && !VEHICLE_PARTS.includes(thing.part)) errors.push(`${where} has unknown part "${thing.part}"; use ${VEHICLE_PARTS.join(', ')}`);
       for (const key of ['part', 'upright']) if (thing[key] !== undefined && !thing.on) errors.push(`${where} has "${key}", so it needs to be "on" something`);
       if (thing.hinge !== undefined && !['left', 'back'].includes(thing.hinge)) errors.push(`${where} needs "hinge" to be "left", for a door, or "back", for a lid`);

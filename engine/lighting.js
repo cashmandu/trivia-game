@@ -10,6 +10,7 @@ export const BOUNCE = 0.42; // how much of a lamp's light also comes back off fl
 const BRIGHTEST = 0.35; // how far past its painted colour the light can push something
 const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
+const HIGH = 100; // metres; past the top and bottom of any room
 const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
 const SPOT = new Float64Array(8);
 const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
@@ -29,7 +30,7 @@ export function lampsIn(stage) {
   return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking));
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false }, stage, blocking) {
+function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within }, stage, blocking) {
   const [x, y, z] = at;
   let toward = null;
   if (aim) {
@@ -54,7 +55,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     view: null, // what it sees, once its shadows are worked out
     inner: Math.cos(half * 0.35), // full strength inside this
     outer: Math.cos(half), // nothing outside this
-    walls: blocking.filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
+    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
   };
 }
 
@@ -241,6 +242,12 @@ function solidParts({ from, to, height, base = 0, doorways = [] }) {
   }
   parts.push(part(done, length, base, base + height));
   return parts.filter(({ start, end, bottom, top }) => end - start > TRIM && top - bottom > TRIM);
+}
+
+/** Walls that only one lamp has, round the area that its light stays within. */
+function sidesOf([west, south, east, north]) {
+  const side = (from, to) => solidParts({ from, to, height: HIGH * 2, base: -HIGH });
+  return [side([west, south], [east, south]), side([west, north], [east, north]), side([west, south], [west, north]), side([east, south], [east, north])].flat();
 }
 
 /** A door, curtain or screen. A door blocks light from wherever it has swung to. */

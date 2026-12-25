@@ -109,6 +109,8 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Hands that do something | `reach` with the two arms | The hand comes with its whole arm, 0.65 m long. Stand close enough |
 | A door opens by hand | `unlatch` | Hand, handle and door in one move |
 | A doorway with a round top | `"round": true` on the doorway | The four painters' doors of Lot 13. The door is a model with the same curve |
+| A window with a view | a `doorways` opening in the wall, a window model without its panes, and models with `glow` outside | All windows of Lot 13. In a wall 10 cm thick (`thick`), or its dark inside shows in the arch. Far houses are single walls with `stones` that are `even`, so that hundreds of windows cost one surface. [How the city is made](../../workshop/archive/README.md#objects-models) |
+| A place that has to go while another is seen | `with` on its things, walls and floors, then `hide` and `appear` one thing | In Lot 13's "arrival" the street goes and the city outside the windows comes while Carter looks into the hall |
 | Somebody else walks, runs, charges | `slide`, `charge` | Their pictures pick themselves from how they move |
 | Somebody takes up a pose | `pose` | Hold one pose for a whole line |
 | A car drives | `drive` with `via` | Wheels and steering wheel turn by themselves. `carry` puts the camera in the driver's seat |

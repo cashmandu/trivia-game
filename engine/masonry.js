@@ -10,10 +10,11 @@ const PALEST = 1.1; // how light the upper edge of a stone is, where light catch
 /**
  * Ready to use. size: [width, height] of a stone. joint: metres between two.
  * colors: the tones the stones come in. gap: the colour of a joint. rough: 0
- * for smooth, 1 for hewn. uneven: how much the widths differ, 0 to 1.
+ * for smooth, 1 for hewn. uneven: how much the widths differ, 0 to 1. even:
+ * every row starts at the same place, as tiles do, and the windows of a house.
  */
-export function masonry({ size: [width, height], joint = 0.02, colors, gap = '#2a221a', rough = 0.3, uneven = 0.5 }) {
-  return { width, height, joint, paints: colors.map(channels), gap: channels(gap), rough, uneven, last: new Float64Array(12).fill(NaN) };
+export function masonry({ size: [width, height], joint = 0.02, colors, gap = '#2a221a', rough = 0.3, uneven = 0.5, even = false }) {
+  return { width, height, joint, paints: colors.map(channels), gap: channels(gap), rough, uneven, even, last: new Float64Array(12).fill(NaN) };
 }
 
 /** What is wrong with "stones", as a list of ends of sentences. */
@@ -30,15 +31,15 @@ const [ROW, SHIFT, PAIR, SPLIT, STONE, PAINT, TONE, BUMP_ROW, BUMP_SHIFT, BUMP_C
 
 /** The colour at a place on the wall, in metres, where a pixel covers this many metres each way. */
 export function stoneAt(stones, across, up, wide, tall = wide) {
-  const { width, height, joint, paints, gap, rough, uneven, last } = stones;
+  const { width, height, joint, paints, gap, rough, uneven, even, last } = stones;
   const row = Math.floor(up / height);
   if (row !== last[ROW]) {
     last[ROW] = row;
     last[SHIFT] = noise(row, 7) * 0.4;
     last[PAIR] = last[STONE] = NaN;
   }
-  // Every row starts somewhere else, and pairs of stones share their width unevenly.
-  const along = across / width + (row & 1) * 0.5 + last[SHIFT];
+  // Every row starts somewhere else, unless they are even, and pairs of stones share their width unevenly.
+  const along = across / width + (even ? 0 : (row & 1) * 0.5 + last[SHIFT]);
   const pair = Math.floor(along / 2);
   if (pair !== last[PAIR]) {
     last[PAIR] = pair;

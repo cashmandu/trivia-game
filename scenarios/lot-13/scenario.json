@@ -361,6 +361,8 @@
             {"move":"walk","via":["entrance"],"to":"admiring the hall","look":"centre sculpture"}
           ]
         },
+        {"move":"hide","thing":"museum front","note":"and the whole street with it, which is right behind the window of the art hallway"},
+        {"move":"appear","thing":"night sky","note":"and the city with it, to be seen through the windows"},
         {"pause":0.4},
         {"move":"look","at":[0,4.4,9.5]},
         {"pause":1},

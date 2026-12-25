@@ -9,6 +9,7 @@
         {
           "area": [-46,-19.5,46,0],
           "color": "#a89678",
+          "with": "museum front",
           "stones": {"size":[1.15,0.72],"joint":0.022,"colors":["#a89678","#978466","#b5a486","#9f8d6f"],"gap":"#5a4c38","rough":0.22,"uneven":0.35}
         },
         {"area":[-1.15,-4.4,1.15,0],"height":0.02,"color":"#8a081c"},
@@ -57,6 +58,7 @@
           "to": [33.01,-19.5],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.62,0.31],"joint":0.03,"colors":["#c0a06a","#ab8d5a","#d0b27c","#b69662"],"gap":"#58452a","rough":0.35,"uneven":0.35}
         },
         {
@@ -64,6 +66,7 @@
           "to": [19.82,-19.5],
           "height": 11.74,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.74,0.37],"joint":0.03,"colors":["#c9ac78","#b5975f","#d8bd8c","#bfa06c"],"gap":"#5e4a2e","rough":0.3,"uneven":0.3}
         },
         {
@@ -71,6 +74,7 @@
           "to": [6.63,-19.5],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.56,0.28],"joint":0.03,"colors":["#b8925c","#a5804d","#c9a56e","#ad8a56"],"gap":"#523d25","rough":0.35,"uneven":0.4}
         },
         {
@@ -78,6 +82,7 @@
           "to": [-6.56,-19.5],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.62,0.31],"joint":0.03,"colors":["#c0a06a","#ab8d5a","#d0b27c","#b69662"],"gap":"#58452a","rough":0.35,"uneven":0.35}
         },
         {
@@ -85,6 +90,7 @@
           "to": [-19.75,-19.5],
           "height": 11.74,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.74,0.37],"joint":0.03,"colors":["#c9ac78","#b5975f","#d8bd8c","#bfa06c"],"gap":"#5e4a2e","rough":0.3,"uneven":0.3}
         },
         {
@@ -92,6 +98,7 @@
           "to": [-32.94,-19.5],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.56,0.28],"joint":0.03,"colors":["#b8925c","#a5804d","#c9a56e","#ad8a56"],"gap":"#523d25","rough":0.35,"uneven":0.4}
         },
         {
@@ -99,6 +106,7 @@
           "to": [-46.13,-19.5],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.62,0.31],"joint":0.03,"colors":["#c0a06a","#ab8d5a","#d0b27c","#b69662"],"gap":"#58452a","rough":0.35,"uneven":0.35}
         },
         {
@@ -106,6 +114,7 @@
           "to": [-27.19,0],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.74,0.37],"joint":0.03,"colors":["#c9ac78","#b5975f","#d8bd8c","#bfa06c"],"gap":"#5e4a2e","rough":0.3,"uneven":0.3}
         },
         {
@@ -113,6 +122,7 @@
           "to": [-14,0],
           "height": 11.74,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.56,0.28],"joint":0.03,"colors":["#b8925c","#a5804d","#c9a56e","#ad8a56"],"gap":"#523d25","rough":0.35,"uneven":0.4}
         },
         {
@@ -120,6 +130,7 @@
           "to": [27.19,0],
           "height": 11.74,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.62,0.31],"joint":0.03,"colors":["#c0a06a","#ab8d5a","#d0b27c","#b69662"],"gap":"#58452a","rough":0.35,"uneven":0.35}
         },
         {
@@ -127,6 +138,7 @@
           "to": [40.38,0],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.74,0.37],"joint":0.03,"colors":["#c9ac78","#b5975f","#d8bd8c","#bfa06c"],"gap":"#5e4a2e","rough":0.3,"uneven":0.3}
         },
         {
@@ -134,6 +146,7 @@
           "to": [-40.38,0],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.62,0.31],"joint":0.03,"colors":["#c0a06a","#ab8d5a","#d0b27c","#b69662"],"gap":"#58452a","rough":0.35,"uneven":0.35}
         },
         {
@@ -141,6 +154,7 @@
           "to": [46,0],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.56,0.28],"joint":0.03,"colors":["#b8925c","#a5804d","#c9a56e","#ad8a56"],"gap":"#523d25","rough":0.35,"uneven":0.4}
         },
         {
@@ -148,6 +162,7 @@
           "to": [46,-19.5],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.62,0.31],"joint":0.03,"colors":["#c0a06a","#ab8d5a","#d0b27c","#b69662"],"gap":"#58452a","rough":0.35,"uneven":0.35}
         },
         {
@@ -155,6 +170,7 @@
           "to": [-46,0],
           "height": 9.33,
           "color": "#c0a06a",
+          "with": "museum front",
           "stones": {"size":[0.56,0.28],"joint":0.03,"colors":["#b8925c","#a5804d","#c9a56e","#ad8a56"],"gap":"#523d25","rough":0.35,"uneven":0.4}
         },
         {
@@ -163,6 +179,7 @@
           "base": 3.9,
           "height": 4.5,
           "color": "#cdb181",
+          "with": "museum front",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0}
         },
         {
@@ -171,6 +188,7 @@
           "base": 3.9,
           "height": 4.5,
           "color": "#cdb181",
+          "with": "museum front",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0}
         },
         {
@@ -186,6 +204,7 @@
           "to": [-11.05,0],
           "height": 4,
           "color": "#cdb181",
+          "with": "museum front",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0}
         },
         {
@@ -193,6 +212,7 @@
           "to": [14,0],
           "height": 4,
           "color": "#cdb181",
+          "with": "museum front",
           "stones": {"size":[0.95,0.47],"joint":0.018,"colors":["#b89a68","#ad8f5d","#c2a675"],"gap":"#6a5333","rough":0.15,"uneven":0}
         },
         {"from":[-11,0.6],"to":[11,0.6],"height":0.3,"color":"#4c4a48","doorways":[{"along":11,"width":3,"height":0.3}],"thick":0.59,"facing":"north"},
@@ -226,7 +246,17 @@
         },
         {"from":[-11,0],"to":[-11,24],"height":0.53,"base":7.47,"color":"#9c9995","thick":0.2,"facing":"east"},
         {"from":[-28,3.2],"to":[-11,3.2],"height":0.3,"color":"#b3ada1"},
-        {"from":[-28,3.2],"to":[-11,3.2],"height":5,"base":0.3,"color":"#cfc9bd"},
+        {"from":[-28,3.2],"to":[-11,3.2],"height":0.23,"base":0.3,"color":"#cfc9bd"},
+        {
+          "from": [-28,3.2],
+          "to": [-11,3.2],
+          "height": 4.77,
+          "base": 0.53,
+          "color": "#cfc9bd",
+          "doorways": [{"along":2.125,"width":2,"height":3.35,"round":true}],
+          "thick": 0.1,
+          "facing": "north"
+        },
         {"from":[-28,3.2],"to":[-28,7.2],"height":0.3,"color":"#b3ada1"},
         {"from":[-28,3.2],"to":[-28,7.2],"height":5,"base":0.3,"color":"#cfc9bd"},
         {"from":[-28,7.19],"to":[-11,7.19],"height":0.3,"color":"#b3ada1","doorways":[{"along":6.375,"width":2.8,"height":0.3}],"thick":0.21,"facing":"south"},
@@ -242,9 +272,29 @@
         },
         {"from":[-27,7.6],"to":[-11,7.6],"height":7.5,"color":"#dedad1","doorways":[{"along":5.375,"width":2.8,"height":3.4}],"thick":0.2,"facing":"north"},
         {"from":[-27,7.615],"to":[-11,7.615],"height":0.12,"color":"#b9b4aa","doorways":[{"along":5.375,"width":2.8,"height":0.12}]},
-        {"from":[-11.4,7.21],"to":[-11.4,32.8],"height":7.5,"color":"#dedad1","thick":0.2,"facing":"west"},
+        {"from":[-11.4,7.21],"to":[-11.4,32.8],"height":0.53,"color":"#dedad1","thick":0.2,"facing":"west"},
+        {
+          "from": [-11.4,7.21],
+          "to": [-11.4,32.8],
+          "height": 6.97,
+          "base": 0.53,
+          "color": "#dedad1",
+          "doorways": [{"along":22.39,"width":2.6,"height":4.3,"round":true}],
+          "thick": 0.1,
+          "facing": "west"
+        },
         {"from":[-11.415,7.21],"to":[-11.415,32.8],"height":0.12,"color":"#b9b4aa"},
-        {"from":[-27,32.8],"to":[-11,32.8],"height":7.5,"color":"#dedad1"},
+        {"from":[-27,32.8],"to":[-11,32.8],"height":0.53,"color":"#dedad1"},
+        {
+          "from": [-27,32.8],
+          "to": [-11,32.8],
+          "height": 6.97,
+          "base": 0.53,
+          "color": "#dedad1",
+          "doorways": [{"along":3,"width":2.6,"height":4.3,"round":true},{"along":7.8,"width":3.6,"height":5.3,"round":true},{"along":12.6,"width":2.6,"height":4.3,"round":true}],
+          "thick": 0.1,
+          "facing": "south"
+        },
         {"from":[-27,32.785],"to":[-11,32.785],"height":0.12,"color":"#b9b4aa"},
         {"from":[-27,7.2],"to":[-27,32.8],"height":7.5,"color":"#dedad1","doorways":[{"along":3.2,"width":1.34,"height":3.2,"round":true},{"along":9.6,"width":1.34,"height":3.2,"round":true},{"along":16,"width":1.34,"height":3.2,"round":true},{"along":22.4,"width":1.34,"height":3.2,"round":true}],"thick":0.4,"facing":"east"},
         {"from":[-26.985,7.2],"to":[-26.985,32.8],"height":0.12,"color":"#b9b4aa","doorways":[{"along":3.2,"width":1.34,"height":0.12},{"along":9.6,"width":1.34,"height":0.12},{"along":16,"width":1.34,"height":0.12},{"along":22.4,"width":1.34,"height":0.12}]},
@@ -523,6 +573,201 @@
         }
       },
       "things": {
+        "night sky": {
+          "label": "City",
+          "shape": "model",
+          "size": [2954.4,1553.52,2999.98],
+          "at": [-19.2,-103.03,32.8],
+          "color": "#141a34",
+          "model": "models/city-sky.json",
+          "covers": false,
+          "glow": true,
+          "hidden": true
+        },
+        "hills": {
+          "label": "City",
+          "shape": "model",
+          "size": [2600,109.18,98],
+          "at": [-19.2,-11,1137.8],
+          "color": "#141a34",
+          "model": "models/city-hills.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "far roofs": {
+          "label": "City",
+          "shape": "model",
+          "size": [1200,32.6,270],
+          "at": [-19.2,-11,527.8],
+          "color": "#141a34",
+          "model": "models/city-far-roofs.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "basilica": {
+          "label": "City",
+          "shape": "model",
+          "size": [56.96,137.24,37.92],
+          "at": [-3.2,-11,500.8],
+          "color": "#141a34",
+          "model": "models/city-basilica.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "glass tower": {
+          "label": "City",
+          "shape": "model",
+          "size": [30.4,121.6,30.4],
+          "at": [108.8,-11,592.8],
+          "color": "#141a34",
+          "model": "models/city-glass-tower.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "middle roofs": {
+          "label": "City",
+          "shape": "model",
+          "size": [780,27.8,226],
+          "at": [-19.2,-11,281.8],
+          "color": "#141a34",
+          "model": "models/city-middle-roofs.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "near roofs": {
+          "label": "City",
+          "shape": "model",
+          "size": [380,21,132],
+          "at": [-19.2,-11,128.8],
+          "color": "#141a34",
+          "model": "models/city-near-roofs.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "terrace": {
+          "label": "City",
+          "shape": "model",
+          "size": [25.1,9,9.7],
+          "at": [-17.2,-3,37.8],
+          "color": "#141a34",
+          "model": "models/city-terrace.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "west wing": {
+          "label": "City",
+          "shape": "model",
+          "size": [0.36,6.9,3.5],
+          "at": [-27.2,-0.1,34.8],
+          "color": "#141a34",
+          "model": "models/city-west-wing.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "roofs to the east": {
+          "label": "City",
+          "shape": "model",
+          "size": [254.4,21,116],
+          "at": [72.6,-11,29.6],
+          "facing": 270,
+          "color": "#141a34",
+          "model": "models/city-roofs-to-the-east.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "towers to the east": {
+          "label": "City",
+          "shape": "model",
+          "size": [570,31.45,174],
+          "at": [231.6,-11,29.6],
+          "facing": 270,
+          "color": "#141a34",
+          "model": "models/city-towers-to-the-east.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "terrace to the east": {
+          "label": "City",
+          "shape": "model",
+          "size": [14.8,8.2,9.7],
+          "at": [-6.4,-3,31.6],
+          "facing": 270,
+          "color": "#141a34",
+          "model": "models/city-terrace-to-the-east.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "museum wing": {
+          "label": "City",
+          "shape": "model",
+          "size": [0.56,9.5,22.1],
+          "at": [0.1,-0.1,24.1],
+          "facing": 270,
+          "color": "#141a34",
+          "model": "models/city-museum-wing.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "roofs to the port": {
+          "label": "City",
+          "shape": "model",
+          "size": [438,30.2,196],
+          "at": [-139.87,-11,-230.8],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-roofs-to-the-port.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "roofs to the south": {
+          "label": "City",
+          "shape": "model",
+          "size": [236.8,18.78,132],
+          "at": [-85.87,-11,-92.8],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-roofs-to-the-south.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "port": {
+          "label": "City",
+          "shape": "model",
+          "size": [280,69,5],
+          "at": [-169.87,-11,-356.8],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-port.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
+        "terrace to the south": {
+          "label": "City",
+          "shape": "model",
+          "size": [27,9,9.7],
+          "at": [-25.37,-3,-1.8],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-terrace-to-the-south.json",
+          "covers": false,
+          "glow": true,
+          "with": "night sky"
+        },
         "hall vaults": {"label":"Vaulted ceiling","shape":"model","size":[22.6,8.096,24],"at":[0,0,12.3],"color":"#85827e","model":"models/hall-vaults.json"},
         "front ring": {
           "label": "Ring light",
@@ -1062,7 +1307,7 @@
           "at": [-25.875,0.13,3.26],
           "facing": "north",
           "color": "#263564",
-          "model": "models/hallway-window.json",
+          "model": "models/hallway-window-clear.json",
           "light": {"color":"#8fa9e0","up":2.4,"aim":[-23.75,0,6.6],"reach":9,"strength":0.15,"spread":110,"bounce":0.35}
         },
         "hallway lantern 2": {
@@ -1315,7 +1560,7 @@
           "color": "#201e1d",
           "model": "models/crossed-bars-chandelier.json",
           "covers": false,
-          "light": {"color":"#ffdfb4","up":0.32,"reach":26,"strength":1.15,"bounce":0.5,"aim":[-19.2,0,20.2],"spread":172}
+          "light": {"color":"#ffdfb4","up":0.32,"reach":26,"strength":1.15,"bounce":0.5,"aim":[-19.2,0,20.2],"spread":172,"within":[-27.42,7.2,-11,33.2]}
         },
         "picasso door spot 1": {
           "label": "Spotlight",
@@ -1659,6 +1904,7 @@
           "shape": "model",
           "size": [0.156,0.42,0.156],
           "at": [-8.96,2.45,-0.12],
+          "with": "museum front",
           "color": "#ffc880",
           "model": "models/wall-sconce.json",
           "light": {"reach":7,"strength":0.54,"up":0.21}
@@ -1668,16 +1914,18 @@
           "shape": "model",
           "size": [0.156,0.42,0.156],
           "at": [8.96,2.45,-0.12],
+          "with": "museum front",
           "color": "#ffc880",
           "model": "models/wall-sconce.json",
           "light": {"reach":7,"strength":0.54,"up":0.21}
         },
-        "street lamp post": {"label":"Lamp post","shape":"model","size":[0.64,5.05,0.6],"at":[-4.6,0,-5.2],"color":"#3a4256","model":"models/street-lamp.json"},
+        "street lamp post": {"label":"Lamp post","shape":"model","size":[0.64,5.05,0.6],"at":[-4.6,0,-5.2],"with":"museum front","color":"#3a4256","model":"models/street-lamp.json"},
         "street lamp": {
           "label": "Street lamp",
           "shape": "model",
           "size": [0.5,0.223,0.5],
           "at": [-4.6,4.4,-5.2],
+          "with": "museum front",
           "color": "#ffdca8",
           "model": "models/street-lantern.json",
           "light": {"reach":15,"strength":1.05,"up":0.1}
@@ -2719,6 +2967,7 @@
           "shape": "model",
           "size": [2.3,1.76,4.95],
           "at": [3.4,-5.65],
+          "with": "museum front",
           "facing": "west",
           "color": "#2b2f36",
           "model": "models/suv-body.json",
@@ -2936,6 +3185,7 @@
           "shape": "model",
           "size": [1.6,1.42,3.4],
           "at": [1,-12],
+          "with": "museum front",
           "facing": "east",
           "color": "#9c2a22",
           "model": "models/small-car-body.json",
@@ -3003,17 +3253,19 @@
           "size": [1.6,1.42,3.4],
           "covers": [1.2,3],
           "at": [-15.2,-5.3],
+          "with": "museum front",
           "facing": "west",
           "color": "#1b2230",
           "model": "models/small-car-green.json"
         },
-        "car across": {"label":"Car","shape":"model","size":[2.3,1.76,4.95],"covers":[1.75,4.6],"at":[-14,-14.8],"facing":"east","color":"#1b2230","model":"models/suv.json"},
+        "car across": {"label":"Car","shape":"model","size":[2.3,1.76,4.95],"covers":[1.75,4.6],"at":[-14,-14.8],"with":"museum front","facing":"east","color":"#1b2230","model":"models/suv.json"},
         "second car across": {
           "label": "Car",
           "shape": "model",
           "size": [1.6,1.42,3.4],
           "covers": [1.2,3],
           "at": [9.5,-15.1],
+          "with": "museum front",
           "facing": "east",
           "color": "#1b2230",
           "model": "models/small-car-red.json"
@@ -3023,6 +3275,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [39.605,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3033,6 +3286,7 @@
           "shape": "model",
           "size": [13.2,12.7,2.5],
           "at": [26.415,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-b.json",
@@ -3043,6 +3297,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [13.225,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3053,6 +3308,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [0.035,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3063,6 +3319,7 @@
           "shape": "model",
           "size": [13.2,12.7,2.5],
           "at": [-13.155,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-b.json",
@@ -3073,6 +3330,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [-26.345,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3083,6 +3341,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [-39.535,-19.5],
+          "with": "museum front",
           "facing": "north",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3093,6 +3352,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [-33.785,0],
+          "with": "museum front",
           "facing": "south",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3103,6 +3363,7 @@
           "shape": "model",
           "size": [13.2,12.7,2.5],
           "at": [-20.595,0],
+          "with": "museum front",
           "facing": "south",
           "color": "#c2a472",
           "model": "models/house-front-b.json",
@@ -3113,6 +3374,7 @@
           "shape": "model",
           "size": [13.2,12.7,2.5],
           "at": [20.595,0],
+          "with": "museum front",
           "facing": "south",
           "color": "#c2a472",
           "model": "models/house-front-b.json",
@@ -3123,6 +3385,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [33.785,0],
+          "with": "museum front",
           "facing": "south",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3133,6 +3396,7 @@
           "shape": "model",
           "size": [5.6,10.3,2.5],
           "at": [-43.19,0],
+          "with": "museum front",
           "facing": "south",
           "color": "#c2a472",
           "model": "models/house-front-c.json",
@@ -3143,6 +3407,7 @@
           "shape": "model",
           "size": [5.6,10.3,2.5],
           "at": [43.19,0],
+          "with": "museum front",
           "facing": "south",
           "color": "#c2a472",
           "model": "models/house-front-c.json",
@@ -3153,6 +3418,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [46,-12.7],
+          "with": "museum front",
           "facing": "west",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3163,6 +3429,7 @@
           "shape": "model",
           "size": [13.2,10.3,2.5],
           "at": [-46,-12.7],
+          "with": "museum front",
           "facing": "east",
           "color": "#c2a472",
           "model": "models/house-front-a.json",
@@ -3174,6 +3441,7 @@
           "shape": "model",
           "size": [19.5,10.5,3.7],
           "at": [-24.6,-9.75],
+          "with": "museum front",
           "facing": "east",
           "color": "#c2a472",
           "model": "models/street-bridge.json",
@@ -3184,6 +3452,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [-17.4,3.35,-0.95],
+          "with": "museum front",
           "facing": "south",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3194,6 +3463,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [25.4,3.35,-0.95],
+          "with": "museum front",
           "facing": "south",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3204,6 +3474,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [-13.2,3.35,-18.55],
+          "with": "museum front",
           "facing": "north",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3214,6 +3485,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [2.6,3.35,-18.55],
+          "with": "museum front",
           "facing": "north",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3224,6 +3496,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [16.6,3.35,-18.55],
+          "with": "museum front",
           "facing": "north",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3234,6 +3507,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [31.6,3.35,-18.55],
+          "with": "museum front",
           "facing": "north",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3244,6 +3518,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [-30.2,3.35,-18.55],
+          "with": "museum front",
           "facing": "north",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3254,6 +3529,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [-35,3.35,-0.95],
+          "with": "museum front",
           "facing": "south",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3264,6 +3540,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [-45.05,3.35,-7.4],
+          "with": "museum front",
           "facing": "east",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3274,6 +3551,7 @@
           "shape": "model",
           "size": [0.52,1.44,1.9],
           "at": [45.05,3.35,-7.4],
+          "with": "museum front",
           "facing": "west",
           "color": "#ffd9a0",
           "model": "models/wall-lantern.json",
@@ -3283,12 +3561,13 @@
         "west rope 2": {"label":"Rope","shape":"model","size":[1.08,0.99,0.32],"at":[-1.4,0,-1.75],"facing":"east","color":"#8a081c","model":"models/rope-barrier.json"},
         "east rope 1": {"label":"Rope","shape":"model","size":[1.08,0.99,0.32],"at":[1.4,0,-2.75],"facing":"west","color":"#8a081c","model":"models/rope-barrier.json"},
         "east rope 2": {"label":"Rope","shape":"model","size":[1.08,0.99,0.32],"at":[1.4,0,-1.75],"facing":"west","color":"#8a081c","model":"models/rope-barrier.json"},
-        "street lamp post 3": {"label":"Lamp post","shape":"model","size":[0.64,5.05,0.6],"at":[9.5,0,-4.25],"color":"#3a4256","model":"models/street-lamp.json"},
+        "street lamp post 3": {"label":"Lamp post","shape":"model","size":[0.64,5.05,0.6],"at":[9.5,0,-4.25],"with":"museum front","color":"#3a4256","model":"models/street-lamp.json"},
         "street lamp 3": {
           "label": "Street lamp",
           "shape": "model",
           "size": [0.5,0.223,0.5],
           "at": [9.5,4.4,-4.25],
+          "with": "museum front",
           "color": "#ffdca8",
           "model": "models/street-lantern.json",
           "light": {"reach":15,"strength":1.05,"up":0.1}
@@ -3297,6 +3576,7 @@
           "label": "Guest",
           "size": [0.61,1.88],
           "at": [-3.9,-2.1],
+          "with": "museum front",
           "color": "#292b37",
           "art": "art/guest-man-7.png",
           "facing": 290,
@@ -3313,6 +3593,7 @@
           "label": "Guest",
           "size": [0.71,1.76],
           "at": [-3,-2.6],
+          "with": "museum front",
           "color": "#6f3036",
           "art": "art/guest-woman-9.png",
           "facing": 110,
@@ -3329,6 +3610,7 @@
           "label": "Guest",
           "size": [0.69,1.74],
           "at": [4.7,-2],
+          "with": "museum front",
           "color": "#756676",
           "art": "art/guest-woman-33.png",
           "facing": 290,
@@ -3353,6 +3635,7 @@
           "label": "Guest",
           "size": [0.68,1.83],
           "at": [5.6,-1.7],
+          "with": "museum front",
           "color": "#49482f",
           "art": "art/guest-man-15.png",
           "facing": 70,
@@ -3369,6 +3652,7 @@
           "label": "Guest",
           "size": [0.74,1.83],
           "at": [5.4,-2.7],
+          "with": "museum front",
           "color": "#201f1f",
           "art": "art/guest-man-38.png",
           "facing": 120,
@@ -3393,6 +3677,7 @@
           "label": "Guest",
           "size": [0.59,1.62],
           "at": [-6.3,-1.5],
+          "with": "museum front",
           "color": "#d54432",
           "art": "art/guest-woman-5.png",
           "facing": 0,
@@ -6314,7 +6599,7 @@
           "dangles": true
         }
       },
-      "puddles": [{"at":[1.9,-7.15],"size":[1.5,1],"turn":25}]
+      "puddles": [{"at":[1.9,-7.15],"size":[1.5,1],"turn":25,"with":"museum front"}]
     },
     "auction": {
       "sky": "#0b0b12",
@@ -6346,7 +6631,18 @@
       "walls": [
         {"from":[-69,24.5],"to":[-45,24.5],"height":0.88,"color":"#6d2430","art":"art/wainscot.png","repeat":[2,0.88]},
         {"from":[-69,24.5],"to":[-45,24.5],"height":0.6,"base":0.88,"color":"#6d2430","art":"art/cream-low.png","repeat":[1.98,0.6]},
-        {"from":[-69,24.5],"to":[-45,24.5],"height":7.25,"base":1.48,"color":"#6d2430","art":"art/cream.png","repeat":[1.98,5.14]},
+        {
+          "from": [-69,24.5],
+          "to": [-45,24.5],
+          "height": 7.25,
+          "base": 1.48,
+          "color": "#6d2430",
+          "doorways": [{"along":10.25,"width":1.2,"height":2.82},{"along":13.75,"width":1.2,"height":2.82},{"along":17.25,"width":1.2,"height":2.82},{"along":20.75,"width":1.2,"height":2.82}],
+          "art": "art/cream.png",
+          "repeat": [1.98,5.14],
+          "thick": 0.12,
+          "facing": "south"
+        },
         {"from":[-69,24.5],"to":[-45,24.5],"height":1.27,"base":8.73,"color":"#6d2430","art":"art/cream-top.png","repeat":[1.98,1.27]},
         {
           "from": [-69,8],
@@ -6373,7 +6669,7 @@
         },
         {
           "from": [-69,8],
-          "to": [-45,8],
+          "to": [-61.08,8],
           "height": 7.25,
           "base": 1.48,
           "color": "#6d2430",
@@ -6381,6 +6677,18 @@
           "art": "art/cream.png",
           "repeat": [1.98,5.14],
           "thick": 0.4,
+          "facing": "north"
+        },
+        {
+          "from": [-61.08,8],
+          "to": [-45,8],
+          "height": 7.25,
+          "base": 1.48,
+          "color": "#6d2430",
+          "doorways": [{"along":2.33,"width":1.2,"height":2.82},{"along":5.83,"width":1.2,"height":2.82},{"along":9.33,"width":1.2,"height":2.82},{"along":12.83,"width":1.2,"height":2.82}],
+          "art": "art/cream.png",
+          "repeat": [1.98,5.14],
+          "thick": 0.12,
           "facing": "north"
         },
         {"from":[-69,8],"to":[-45,8],"height":1.27,"base":8.73,"color":"#6d2430","art":"art/cream-top.png","repeat":[1.98,1.27],"thick":0.4,"facing":"north"},
@@ -6489,14 +6797,6 @@
         {"from":[-64.96,11.052],"to":[-64.96,13.82],"height":6.8,"base":1,"color":"#8a081c","art":"art/stage-curtain.png","repeat":[2.43,6.8]},
         {"from":[-64.96,18.68],"to":[-64.96,21.447],"height":6.8,"base":1,"color":"#8a081c","art":"art/stage-curtain.png","repeat":[2.43,6.8]},
         {"from":[-64.92,10.782],"to":[-64.92,21.718],"height":0.25,"base":7.8,"color":"#bb7b44"},
-        {"from":[-59.35,24.45],"to":[-58.15,24.45],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-55.85,24.45],"to":[-54.65,24.45],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-52.35,24.45],"to":[-51.15,24.45],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-48.85,24.45],"to":[-47.65,24.45],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-59.35,8.05],"to":[-58.15,8.05],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-55.85,8.05],"to":[-54.65,8.05],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-52.35,8.05],"to":[-51.15,8.05],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
-        {"from":[-48.85,8.05],"to":[-47.65,8.05],"height":2.5,"base":1.8,"color":"#3b5a6e","art":"art/window.png"},
         {"from":[-63.3,6.75],"to":[-60.7,6.75],"height":3,"color":"#2a1a12","doorways":[{"along":1.3,"width":1.5,"height":2.6}],"thick":0.075,"facing":"north"},
         {
           "from": [-63.2,6.6],
@@ -6600,6 +6900,191 @@
         "before the lots": {"at":[-59.5,16.25],"look":[-64.6,1.95,15.45]}
       },
       "things": {
+        "north window 1": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-58.75,1.38,24.53],
+          "facing": "south",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "north window 2": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-55.25,1.38,24.53],
+          "facing": "south",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "north window 3": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-51.75,1.38,24.53],
+          "facing": "south",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "north window 4": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-48.25,1.38,24.53],
+          "facing": "south",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "south window 1": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-58.75,1.38,7.97],
+          "facing": "north",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "south window 2": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-55.25,1.38,7.97],
+          "facing": "north",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "south window 3": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-51.75,1.38,7.97],
+          "facing": "north",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "south window 4": {
+          "label": "Window",
+          "shape": "model",
+          "size": [1.5,3.02,0.3],
+          "at": [-48.25,1.38,7.97],
+          "facing": "north",
+          "color": "#5a3b28",
+          "model": "models/casement.json",
+          "covers": false
+        },
+        "night sky": {
+          "label": "City",
+          "shape": "model",
+          "size": [2954.4,1553.52,2999.98],
+          "at": [-53.5,-103.03,24.5],
+          "color": "#141a34",
+          "model": "models/city-sky.json",
+          "covers": false,
+          "glow": true,
+          "facing": 79
+        },
+        "hills by the auction": {
+          "label": "City",
+          "shape": "model",
+          "size": [2600,104.7,98],
+          "at": [-53.5,-11,1129.5],
+          "color": "#141a34",
+          "model": "models/city-hills-by-the-auction.json",
+          "covers": false,
+          "glow": true
+        },
+        "basilica": {
+          "label": "City",
+          "shape": "model",
+          "size": [56.96,137.24,37.92],
+          "at": [-203.5,-11,477.5],
+          "color": "#141a34",
+          "model": "models/city-basilica.json",
+          "covers": false,
+          "glow": true
+        },
+        "glass tower": {
+          "label": "City",
+          "shape": "model",
+          "size": [30.4,121.6,30.4],
+          "at": [-453.5,-11,564.5],
+          "color": "#141a34",
+          "model": "models/city-glass-tower.json",
+          "covers": false,
+          "glow": true
+        },
+        "middle roofs by the auction": {
+          "label": "City",
+          "shape": "model",
+          "size": [610,38.6,154],
+          "at": [-230.5,-11,237.5],
+          "color": "#141a34",
+          "model": "models/city-middle-roofs-by-the-auction.json",
+          "covers": false,
+          "glow": true
+        },
+        "near roofs by the auction": {
+          "label": "City",
+          "shape": "model",
+          "size": [360.8,30.6,120],
+          "at": [-135.5,-11,100.5],
+          "color": "#141a34",
+          "model": "models/city-near-roofs-by-the-auction.json",
+          "covers": false,
+          "glow": true
+        },
+        "port roofs by the auction": {
+          "label": "City",
+          "shape": "model",
+          "size": [610,41,154],
+          "at": [-230.5,-11,-205],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-port-roofs-by-the-auction.json",
+          "covers": false,
+          "glow": true
+        },
+        "south roofs by the auction": {
+          "label": "City",
+          "shape": "model",
+          "size": [360.8,28.2,120],
+          "at": [-135.5,-11,-68],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-south-roofs-by-the-auction.json",
+          "covers": false,
+          "glow": true
+        },
+        "port by the auction": {
+          "label": "City",
+          "shape": "model",
+          "size": [324,69,5],
+          "at": [-251.5,-11,-322],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-port-by-the-auction.json",
+          "covers": false,
+          "glow": true
+        },
+        "back wing": {
+          "label": "City",
+          "shape": "model",
+          "size": [5.6,3.5,3.7],
+          "at": [-57.5,-0.1,6],
+          "facing": 180,
+          "color": "#141a34",
+          "model": "models/city-back-wing.json",
+          "covers": false,
+          "glow": true
+        },
         "hall ceiling light 1": {
           "label": "Ceiling light",
           "shape": "model",
