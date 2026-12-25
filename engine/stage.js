@@ -473,6 +473,8 @@ function makeThing(name, def) {
     shapes: def.shapes ?? null, // other forms of its model, with the same parts
     shaped: null, // how much of each there is in it, 0 to 1
     line: null, // for a rope, the points it runs through, from its "at"
+    cloth: def.cloth ?? null, // for cloth that hangs along its line, how deep its folds are, and its speckle and grain
+    drawn: null, // for such cloth, how many points of its line are drawn, from the loose end; null for all
     rope: def.rope ?? null, // for a rope, how thick it is, in metres
     rim: def.rim ?? false, // for a solid thing that catches light on its edges, as people do
     shown: null, // for people with views, the side of them that shows

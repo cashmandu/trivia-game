@@ -990,16 +990,12 @@
         {"move":"appear","thing":"right roller"},
         {"together":[{"move":"open","thing":"left wall panel"},{"move":"open","thing":"right wall panel"}]},
         {
-          "together": [{"move":"slide","thing":"left roller","to":[-39.2,21.7],"seconds":1.4},{"move":"slide","thing":"right roller","to":[-39.2,24.7],"seconds":1.4}]
+          "together": [{"move":"slide","thing":"left roller","to":[-39.03,21.95],"seconds":1.4},{"move":"slide","thing":"right roller","via":[[-40.2,25.5]],"to":[-39.03,24.45],"seconds":1.4}]
         },
-        {"move":"appear","thing":"canvas"},
-        {"move":"appear","thing":"more canvas"},
         {
           "together": [
-            {"move":"circle","thing":"left roller","turns":2,"closeTo":0.7,"seconds":3},
-            {"move":"circle","thing":"right roller","turns":2,"closeTo":0.7,"seconds":3},
-            {"move":"circle","thing":"canvas","turns":2,"closeTo":0.4,"seconds":3},
-            {"move":"circle","thing":"more canvas","turns":2,"closeTo":0.4,"seconds":3},
+            {"move":"bundle","thing":"left roller","cloth":"canvas","shows":0.6,"seconds":3},
+            {"move":"bundle","thing":"right roller","cloth":"more canvas","shows":0.6,"seconds":3},
             {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"Okay, this is, like, super slimming."}]},
             {"inOrder":[{"pause":2.2},{"move":"cover","with":"dark","seconds":0.8}]}
           ]

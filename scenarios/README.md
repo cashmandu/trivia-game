@@ -150,6 +150,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
+| `bundle` | Somebody is wound up in cloth: a roller goes round and round them, the `cloth` comes off it and closes in until it is tight. See [Cloth](#cloth) |
 | `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. With `"crashes": true` something stops it all at once at the end. Without `seconds` it goes 7 metres a second. See [Things with parts](#things-with-parts) |
 | `push` | Someone, or the person on the feed if you leave out `by`, pushes something on wheels, such as a trolley or a bed. `via` and `to` are where its front end goes, and the rest trails after it round the corners. Give the top and the foot of a ramp with their heights, such as `[4, 1, 2]` and `[8, 0, 2]`: it tips there and rolls down faster. `rollingIn` and `rollingOut` as for `drive` |
 | `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
@@ -488,6 +489,16 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | `shown` | 1 if it is there, 0 if not |
 
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. It is right for a thin `box` of paper as well, which light shines through.
+
+### Cloth
+
+A length of cloth that comes off a roller is a thing without a model or a picture. It needs `cloth`: how deep its `folds` are, in metres, and the `speckle` and `grain` of what it is woven from, as in a model file. Its `size` is the box it moves in, and as high as the cloth.
+
+```json
+"canvas": { "shape": "model", "size": [3.6, 1.9, 3.6], "at": [-38.2, 0.15, 23.2], "color": "#d8ccb0", "cloth": { "folds": 0.05, "speckle": ["#d8ccb0", "#cec1a4"], "grain": 0.012 }, "covers": false, "hidden": true }
+```
+
+`{ "move": "bundle", "thing": "roller", "cloth": "canvas" }` winds the person on the feed up in it. Start the roller just out of view, about 1.5 metres away, so that nobody sees where the cloth begins. With two rollers, one on each side, it closes in from both; give both moves `"shows": 0.6` then, so that the layers nobody sees from inside aren't drawn.
 
 ### Weight
 

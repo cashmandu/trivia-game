@@ -116,6 +116,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | People who stand firmly on the floor | the room's `soles` | A dark patch under each foot |
 | Mirrors, puddles, steam, sparks, tunnels, a time warp | `"shape": "mirror"`, `puddles`, `steam`, `burst` with `streaks`, `tunnel`, `warp`, `fly` | |
 | A curtain that is pulled, a thing that swells or is swallowed | `gathers` with `pull`, `swell`, `swallow` | |
+| Somebody is wound up in cloth | `cloth` on the thing, `bundle` | It comes off a roller and closes in |
 | People, animals and things that touch the whole time | a take, played with `act` | See [animation.md](animation.md#takes-when-bodies-and-things-touch) |
 
 **First combine what there is.** Almost every disaster so far is a handful of these moves with different things.
@@ -130,7 +131,7 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `bust` | A marble head hits her | She presses a button (`reach`, `slide`); `swing` for a wobble; `launch` at the camera; `shatter`, `burst`, `cover` cracks, `tumble` |
 | `sunflower` | A saw blade cuts her in half | Petals `slide` out one by one, then one wheel takes their place; `spin`; `ricochet` off the floor; `keel` turns the view on its side, her own legs appear in front of it, and small `burst`s of blood follow |
 | `lilies` | The bridge breaks and piranhas come | Planks `sink` a little and hold; then each one `shatter`s; `sink` for the camera; `swarm` with `bite`; `spill` colours the water; up once for a line, and down again |
-| `canvas` | She is rolled in canvas | Two rollers and two sheets `circle` the camera, closing in, while it gets dark. The next scene starts on another spot, high up on the wall |
+| `canvas` | She is rolled in canvas | Two rollers come out of the wall and go round her twice. `bundle` lets a length of cloth come off each, which closes in on her while it gets dark. The next scene starts on another spot, high up on the wall |
 | `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper strips that stay lying on the press, which `catches` them; the flat print of her gloves `flutter`s down onto it, and she steps closer to see |
 | `sleeping cloth` | Put to sleep | Somebody else's hand is `hold`ed over the lens; `cover` dark comes and goes like eyelids; `keel` |
 | `think quick` | A bomb | `throw` at the camera and `carry` in the hands; `flash`, `burst`, `cover` fire; on her back under a swinging chandelier |
