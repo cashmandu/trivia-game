@@ -98,6 +98,8 @@
 <rect x="1536.7" y="1214.4" width="50.6" height="96.8" fill="#8a081c"/>
 <polyline points="1529,1201.2 1595,1201.2" fill="none" stroke="#f6efdc" stroke-width="9"/>
 <text x="1482.8" y="1235.3" font-size="15" fill="#fff" text-anchor="middle">Front door</text>
+<circle cx="1546.2" cy="1309.4" r="7" fill="#d5642e" stroke="#fff" stroke-width="2"/>
+<text x="1509.2" y="1314.5" font-size="14" fill="#fff" text-anchor="middle">Valet</text>
 </g>
 <g>
 <rect x="1402.5" y="867.2" width="46.2" height="39.6" fill="#8a6a45" stroke="#1b2b45" stroke-width="5"/>

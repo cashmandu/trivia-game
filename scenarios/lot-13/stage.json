@@ -9652,6 +9652,7 @@
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.2,"look":[31.1,-0.73,-8.78]},
         "beside the car": {"at":[3.6,-7.6]},
+        "by the valet": {"at":[-0.02,-5.32]},
         "in the lobby": {"at":[0,2.4]},
         "at reception": {"at":[1.75,10.05],"look":[1.95,1.5,11.6]},
         "at the elevator": {"at":[-3.4,12.75]},
@@ -10289,7 +10290,7 @@
         "arriving guest 1": {
           "label": "Guest",
           "size": [0.61,1.88],
-          "at": [-3.9,-2.1],
+          "at": [-4.3,-2.1],
           "color": "#292b37",
           "art": "art/guest-man-7.png",
           "facing": 290,
@@ -10305,7 +10306,7 @@
         "arriving guest 2": {
           "label": "Guest",
           "size": [0.71,1.76],
-          "at": [-3,-2.6],
+          "at": [-3.4,-2.6],
           "color": "#6f3036",
           "art": "art/guest-woman-9.png",
           "facing": 110,
@@ -10455,6 +10456,63 @@
           "glow": true,
           "hidden": true,
           "light": {"reach":2.6,"strength":0.9}
+        },
+        "valet": {
+          "label": "Valet",
+          "crisp": true,
+          "size": [0.91,1.81],
+          "at": [-0.72,-4.32],
+          "color": "#d5642e",
+          "art": "art/valet.png",
+          "blink": "art/valet-blink.png",
+          "facing": "camera",
+          "views": {
+            "quarter": "art/valet-quarter.png",
+            "side": "art/valet-side.png",
+            "quarterBack": "art/valet-quarter-back.png"
+          },
+          "looks": {
+            "talk": {"art":"art/valet-greets.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6},
+            "reach": "art/valet-hand-out.png",
+            "grip": {
+              "art": "art/valet-keys.png",
+              "talk": {"art":"art/valet-keys-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
+            }
+          },
+          "idle": true,
+          "eyes": [[34,13,3],[39,13,3]]
+        },
+        "keys in hand": {
+          "label": "Car keys",
+          "shape": "model",
+          "size": [0.11,0.0925,0.0116],
+          "on": "right arm",
+          "at": [-0.005,-0.065,-0.06],
+          "facing": "south",
+          "color": "#bb7b44",
+          "model": "models/car-keys.json",
+          "hidden": true
+        },
+        "falling keys": {
+          "label": "Car keys",
+          "shape": "model",
+          "size": [0.11,0.0925,0.0116],
+          "at": [-0.324,1.365,-4.622],
+          "facing": 325,
+          "color": "#bb7b44",
+          "model": "models/car-keys.json",
+          "hidden": true
+        },
+        "valet's keys": {
+          "label": "Car keys",
+          "shape": "model",
+          "size": [0.11,0.0925,0.0116],
+          "at": [-0.659,1.02,-4.302],
+          "facing": 325,
+          "color": "#bb7b44",
+          "model": "models/car-keys.json",
+          "covers": false,
+          "hidden": true
         },
         "key in the ignition": {
           "label": "Key in the ignition",

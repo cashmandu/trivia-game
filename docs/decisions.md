@@ -64,6 +64,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 ## The first mission
 
 - **Lot 13 begins in a museum lobby** (25 December 2026). Cashus asked for the lobby with a reception counter, a key card, and an elevator with a talk with the Director. The rest of the story starts when Carter steps out upstairs. Before that, the concierge stood at the front door with a clipboard, and the museum hall was right behind it. The original stays that way.
+- **A valet waits outside in Lot 13** (25 December 2026). Cashus asked for him: Carter greets him and hands him her keys before she walks in. He is the valet from the original, so that he can still run up with his warning if that ending comes back. Claude chose the words, and that he speaks Spanish here too.
 - **What Claude chose for the new beginning,** and what is easy to change: all the new words, the look of the lobby, that the back of the elevator is glass, and that the concierge's question about her name stays and moved to the counter.
 - The goal is an object, not a person, and nobody says what it is. Before that it was about finding a buyer and stopping a weapons shipment.
 - The object is a **tanning bed**. Before that it was a gold makeup compact in a brass case. That earlier version is finished, but only the one with the bed goes into this repository.
