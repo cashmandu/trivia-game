@@ -192,3 +192,34 @@ test('a nod moves the head down in front of the collar and back up, and nothing 
   delete valet.eyes;
   assert.throws(() => begin(stage, { move: 'nod', thing: 'valet' }), /eyes/);
 });
+
+test('whoever notices something looks at it for a while, each in their own time, and nothing waits for them', () => {
+  const views = { quarter: 'quarter.png', side: 'side.png' };
+  const stage = stageWith({ near: guest(-1, { facing: 60, views, art: 'front.png' }), far: guest(1, { facing: 60, views, art: 'front.png' }) });
+  run(stage, 1, () => {});
+  const people = [stage.thing('near'), stage.thing('far')];
+  for (const { name } of people) begin(stage, { move: 'notice', thing: name, stay: 2 });
+  assert.notEqual(people[0].looking.from, people[1].looking.from);
+  assert.equal(withDefaults(moves.notice, { move: 'notice', thing: 'near' }).seconds, 0);
+  const turned = people.map(() => 0);
+  run(stage, 4, () => people.forEach((thing, i) => (turned[i] += thing.looking && Math.abs(thing.glance) > 20 ? 1 / 12 : 0)));
+  for (const seconds of turned) assert.ok(seconds > 1.8 && seconds < 2.3, `${seconds}`);
+  assert.ok(people.every(({ looking }) => looking === null));
+  begin(stage, { move: 'notice', thing: 'near', at: [3, 1, 9] });
+  assert.deepEqual(stage.thing('near').looking.at, [3, 1, 9]);
+});
+
+test('a gesture on cue starts at once, but only from the side its pictures show', () => {
+  const gestures = [{ view: 'front', steps: [['sip.png', 1]] }, { view: 'back', steps: [['wave.png', 1]] }];
+  const stage = stageWith({ guest: guest(0, { art: 'front.png', facing: 'south', views: { back: 'back.png' }, gestures }) });
+  run(stage, 1, () => {});
+  const art = new Map(['front.png', 'back.png', 'sip.png', 'wave.png'].map((name) => [name, name]));
+  const shown = () => artFor(stage.thing('guest'), art, stage.camera.eye, stage.time).picture;
+  begin(stage, { move: 'gesture', thing: 'guest', which: 2 });
+  assert.equal(shown(), 'front.png');
+  begin(stage, { move: 'gesture', thing: 'guest' });
+  assert.equal(shown(), 'sip.png');
+  run(stage, 1.2, () => {});
+  assert.equal(shown(), 'front.png');
+  assert.throws(() => begin(stage, { move: 'gesture', thing: 'guest', which: 3 }), /no gesture 3/);
+});

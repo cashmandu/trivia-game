@@ -229,6 +229,16 @@
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-16-steps.mp3"},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {
               "inOrder": [
+                {"pause":3.2},
+                {"move":"gesture","thing":"lobby guest 7"},
+                {"pause":4},
+                {"move":"notice","thing":"lobby guest 3"},
+                {"move":"notice","thing":"lobby guest 8"},
+                {"move":"gesture","thing":"lobby guest 1"}
+              ]
+            },
+            {
+              "inOrder": [
                 {"pause":0.3},
                 {"speaker":"director","line":"That was you."},
                 {"pause":2.9},

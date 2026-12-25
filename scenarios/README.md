@@ -161,6 +161,8 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box. The names are only slots: put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt` |
 | `nod` | Someone nods, once: only their head goes down a little and comes back up. For a greeting, thanks or a yes, before or after their line and never during it. They need `eyes` |
+| `notice` | Someone looks round at the person on the feed, or at the place in `at`, for `stay` seconds: a head that turns after a loud voice. Give it to two or three people, not to everybody. Nothing waits for it |
+| `gesture` | Someone makes one of their own `gestures` now, such as a sip, instead of when they feel like it. `which` counts them from 1. Only from the side its pictures show. Nothing waits for it |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
 | `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
