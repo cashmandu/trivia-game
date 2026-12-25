@@ -17,6 +17,7 @@ const HIGH = 100; // metres; past the top and bottom of any room
 export const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
 const SPOT = new Float64Array(8);
 export const CLOTH = 2; // as `round`, for a curtain in a cinematic room
+const LOW = 1.6; // metres; light that comes off a floor or a wall goes round a panel lower than this, such as the lid of a crate
 export const THROUGH = 0.12; // of the light on it, what gets through a curtain or deep into its folds
 export const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
@@ -56,7 +57,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).m
   const [x, y, z] = at;
   const toward = aim ? towardOf(aim, at, on, stage).toward : null;
   const level = near ? (near * evenly) ** 2 + (wide / 2) ** 2 : 0;
-  const half = (spread * Math.PI) / 360;
+  const half = squarely ? Math.acos(squarely[1]) : (spread * Math.PI) / 360;
   const full = near ? near * near + level : 0;
   const long = strip ? Math.hypot(...strip) : 0;
   const shows = full ? showsTo(reach, full, level, Math.max(...tint) * (1 + bounce)) : reach;
@@ -86,7 +87,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).m
     inner: squarely?.[0] ?? Math.cos(half * 0.35), // full strength inside this
     outer: squarely?.[1] ?? Math.cos(half), // nothing outside this
     row: 0, // where its numbers are in a LampTable
-    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, shows + long)).map((wall) => seenBy(wall, x, y, z, soft ? Math.min(wide / 2, SOFTEST) : 0)),
+    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, shows + long) && !(soft && wall.low)).map((wall) => seenBy(wall, x, y, z, soft ? Math.min(wide / 2, SOFTEST) : 0)),
   };
 }
 
@@ -311,6 +312,7 @@ function panelPart(thing) {
     bottom: y,
     top: y + height,
     open: START | END | TOP,
+    low: height < LOW,
   };
 }
 

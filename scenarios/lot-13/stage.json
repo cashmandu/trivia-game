@@ -5946,7 +5946,7 @@
         {"from":[-63.3,6.6],"to":[-63.3,8],"height":3,"color":"#2a1a12"},
         {"from":[-60.7,6.6],"to":[-60.7,8],"height":3,"color":"#2a1a12"},
         {"from":[-63,8],"to":[-63,24.5],"height":1,"color":"#5a3d28","art":"art/wainscot.png","repeat":[2,1]},
-        {"from":[-62.98,8],"to":[-62.98,24.5],"height":0.08,"base":0.92,"color":"#bb7b44"},
+        {"from":[-62.98,8],"to":[-62.98,24.5],"height":0.08,"base":0.92,"color":"#8a5a34"},
         {"from":[-65,8],"to":[-65,24.5],"height":2.2,"base":7.8,"color":"#aa9885","art":"art/stone.png","repeat":[2.2,2.74]},
         {"from":[-65,8],"to":[-65,11.052],"height":6.8,"base":1,"color":"#aa9885","art":"art/stone.png","repeat":[2.2,2.74]},
         {"from":[-65,21.447],"to":[-65,24.5],"height":6.8,"base":1,"color":"#aa9885","art":"art/stone.png","repeat":[2.2,2.74]},

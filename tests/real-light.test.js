@@ -127,3 +127,24 @@ test('light off a floor behind a curtain hardly gets through it', () => {
   assert.ok(behind[1] > 0 && behind[1] < behind[0] * 0.4, `${behind[1]} instead of ${behind[0]} from behind`);
   assert.ok(front[1] > front[0] * 0.75, `${front[1]} instead of ${front[0]} from the front`);
 });
+
+test('light off a whole floor comes down again on what is higher than that floor', () => {
+  const stage = stageWith({ lamp: box([-3, 3.9, 0], { aim: 'down', spread: 190, bounce: 0.5, reach: 12 }) }, { floors: [{ area: [-5, -5, 5, 5], color: '#a08060' }, { area: [2, -5, 5, 5], height: 1, color: '#a08060' }], walls: [{ from: [2, -5], to: [2, 5], height: 1, color: '#806040' }] });
+  const lamps = lampsIn(stage);
+  const back = lamps.filter(({ soft }) => soft);
+  const [low, high] = [bright(stage, [1.5, 0, 0], UP, back), bright(stage, [2.5, 1, 0], UP, back)];
+  assert.ok(high > low * 0.3, `${high} on the stage, ${low} on the floor in front of it`);
+  for (const [x, y] of [[1.95, 0.5], [2.5, 1], [1.5, 0]]) {
+    const near = lampsReaching(lamps, [x - 0.1, y - 0.1, -0.1], [x + 0.1, y + 0.1, 0.1]).map(({ lamp }) => lamp);
+    for (const lamp of lamps) if (reaching(lamp, x, y, 0, -1, 0, 0, false) + reaching(lamp, x, y, 0, 0, 1, 0, false) > 0) assert.ok(near.includes(lamp), `a lamp at ${lamp.y} m up is left out at ${x}, ${y}`);
+  }
+});
+
+test('light off a floor goes round a low panel, and not round a door', () => {
+  const lit = (height) => {
+    const lid = { shape: 'panel', size: [1.8, height, 0.1], at: [0, 0, 1], color: '#806040' };
+    const stage = stageWith({ lid, lamp: box([0, 3.9, -3], { aim: 'down', spread: 190, bounce: 0.5 }) }, { ceilings: [] });
+    return Math.max(...lampsIn(stage).filter(({ soft, towardY }) => soft && towardY > 0.5).map((lamp) => reaching(lamp, 0, 0.8, 1.6, 0, 0, -1, false)));
+  };
+  assert.ok(lit(1.3) > 0 && lit(2.2) < lit(1.3) * 0.2, `${lit(1.3)} behind a low one, ${lit(2.2)} behind a door`);
+});

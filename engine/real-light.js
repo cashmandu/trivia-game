@@ -21,6 +21,8 @@ const ACROSS = 2; // times as far as a beam came, the light off a surface goes a
 const BESIDE = 0.3; // of their reach, within which two patches count as one; and as much again for light off a whole floor
 const TOO_WEAK = 0.04; // light off a patch that nobody would see
 const AGAIN = 0.45; // of the light off a whole floor, what has bounced more than once and is all over the room
+const FROM_ABOVE = 1.5; // times as far as it went up, at least, the light off a floor gets once it comes down off the ceiling
+const WHOLE = 0.6; // of a room; what lights less than this only lights a patch
 
 /** The lamps of a room, with the light that comes back off what they shine on. art has the shapes of the lamps. */
 export function realLamps(lamps, stage, art, solidParts) {
@@ -35,7 +37,10 @@ export function realLamps(lamps, stage, art, solidParts) {
     const evenly = far === null ? EVENLY.atRoom : EVENLY.atThing;
     return { ...lamp, at, strip, wide, evenly, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
   });
-  return [...direct, ...together(back).map(asLamp)];
+  const patches = together(back);
+  const goesUp = ({ normal, whole, rides }) => normal[1] > 0.95 && whole > WHOLE && !rides;
+  const down = together(patches.filter(goesUp).map((patch) => offTheCeiling(patch, surfaces)));
+  return [...direct, ...patches.map((patch) => asLamp({ ...patch, again: goesUp(patch) ? 0 : AGAIN })), ...down.map((patch) => asLamp({ ...patch, again: 0 }))];
 }
 
 /** The light that comes off the place where a beam lands. */
@@ -49,6 +54,12 @@ function comingBack({ reach, color: paint, strength = 1, spread = 60, bounce = B
     tint: colouredBy(surface).map((value, i) => value * own[i] * strength * bounce),
     within,
   };
+}
+
+/** The light off a whole floor goes up, and some of it comes down again from the ceiling: onto a stage, a table and the lid of a crate too. */
+function offTheCeiling({ at, normal, whole, reach, tint, within }, surfaces) {
+  const { at: there, normal: back, far, paint } = landing(at, normal, reach, null, surfaces);
+  return { at: there, normal: back, whole, reach: Math.max(reach, far * ACROSS) * FROM_ABOVE, tint: colouredBy(paint).map((value, i) => value * tint[i] * AGAIN * whole), within };
 }
 
 /**
@@ -87,7 +98,7 @@ function isBeside(one, other) {
 }
 
 /** The lamp that stands for the light off a patch. */
-function asLamp({ at, normal, whole, reach, tint, within, apart }) {
+function asLamp({ at, normal, whole, reach, tint, within, apart, again }) {
   const [wide, off, none, all] = ['wide', 'off', 'none', 'all'].map((key) => PATCH[key] + (FLOOR[key] - PATCH[key]) * whole);
   return {
     at: at.map((value, i) => value + normal[i] * off),
@@ -95,7 +106,7 @@ function asLamp({ at, normal, whole, reach, tint, within, apart }) {
     spread: 180,
     reach,
     tint,
-    bounce: AGAIN * whole,
+    bounce: again * whole,
     soft: true,
     wide: wide + apart,
     squarely: [all, none],
