@@ -28,7 +28,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*She takes the key out of the ignition, climbs out and shuts the door. A valet in an orange jacket waits at the end of the red carpet. She walks up to him.*
+*As she parks, a valet in an orange jacket comes out of the museum and waits at the end of the red carpet. She takes the key out of the ignition, climbs out, shuts the door and walks up to him.*
 
 **Carter:** Hi! Good evening.
 
@@ -115,7 +115,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** Ooh, it matches my gloves! Thanks. Love the jacket.
 
-*She walks around the counter to the elevator beside it and holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around, and the doors close.*
+*She walks around the counter to the elevator beside it and holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around. Far off, through the front door, the valet walks to her car. The doors close.*
 
 ## Going up
 
