@@ -487,14 +487,14 @@
           "plate": null
         }
       ],
-      "takes": {"the shot":"takes/the-shot.json","the shot inside":"takes/the-shot-inside.json","stepping aside":"takes/stepping-aside.json"},
+      "takes": {"the shot":"takes/the-shot.json","the shot inside":"takes/the-shot-inside.json"},
       "spots": {
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.2,"look":[31.1,-0.73,-8.78]},
         "beside the car": {"at":[3.6,-7.6]},
-        "at the door": {"at":[0.55,-3.35]},
-        "past the concierge": {"at":[0.95,-2.6]},
-        "inside the door": {"at":[0.95,0.75]},
+        "at the door": {"at":[0.35,-2.75]},
+        "past the concierge": {"at":[0.1,-1.9]},
+        "inside the door": {"at":[-0.1,0.9]},
         "entrance": {"at":[0,0.5]},
         "admiring the hall": {"at":[0,3.5]},
         "in the hall": {"at":[-1.5,5]},
@@ -3240,22 +3240,13 @@
           "shape": "model",
           "size": [0.24,0.322,0.028],
           "on": "concierge",
-          "at": [-0.005,1.1,-0.03],
+          "at": [0.045,1.03,-0.03],
           "facing": "north",
           "tip": -9,
           "color": "#6b4a30",
           "model": "models/clipboard.json"
         },
-        "hand on the guest list": {"label":"His hand","size":[0.156,0.096],"on":"concierge","at":[0.078,1.14,-0.075],"color":"#e8e4dc","art":"art/concierge-grip.png"},
-        "guest list, carried": {
-          "label": "Guest list, as he walks",
-          "shape": "model",
-          "size": [0.24,0.322,0.028],
-          "at": [0.2,1.1,-1.1],
-          "color": "#6b4a30",
-          "model": "models/clipboard.json",
-          "hidden": true
-        },
+        "hand on the guest list": {"label":"His hand","size":[0.132,0.108],"on":"concierge","at":[0.066,1.02,-0.075],"color":"#e8e4dc","art":"art/concierge-grip.png"},
         "pistol": {
           "label": "Desert Eagle",
           "shape": "model",
@@ -3280,7 +3271,7 @@
         "concierge": {
           "label": "Concierge",
           "size": [0.94,1.8],
-          "at": [0,-1.1],
+          "at": [1.35,-0.8],
           "color": "#8a081c",
           "art": "art/concierge-list.png",
           "blink": "art/concierge-list-blink.png",
@@ -3290,9 +3281,15 @@
               "art": "art/concierge-list-palm.png",
               "talk": {"art":"art/concierge-list-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
+            "grip": "art/concierge-list-read.png",
             "reach": "art/concierge-list-reach.png"
           },
-          "strip": {"art":"art/concierge-acts.png","frames":19,"size":[1.128,1.8]},
+          "changes": [
+            {"from":"art/concierge-list.png","to":"art/concierge-list-read.png","art":"art/concierge-list-blink.png","frames":1},
+            {"from":"art/concierge-list.png","to":"art/concierge-list-reach.png","art":"art/concierge-list-to-reach.png","frames":1},
+            {"from":"art/concierge-list.png","to":"art/concierge-list-palm.png","art":"art/concierge-list-to-palm.png","frames":2}
+          ],
+          "strip": {"art":"art/concierge-acts.png","frames":9,"size":[0.94,1.8]},
           "idle": true,
           "eyes": [[35,10,3],[40,10,4]]
         },

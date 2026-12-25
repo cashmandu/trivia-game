@@ -1,6 +1,6 @@
 # The concierge
 
-Stands at the door with the guest list, and shoots people who aren’t on it. He bears no grudge.
+Stands beside the door with the guest list, never leaves his spot, and shoots people who aren’t on it. He bears no grudge.
 
 | | |
 | --- | --- |
@@ -30,4 +30,5 @@ The clipboard with the list in one hand, held still, its back to us. The other h
 ## Watch out for
 
 - He flips no pages and doesn’t look at the list while he talks.
+- In Lot 13 he stands beside the door from the start and only his arm moves when he lets her in. In the original he stands in the doorway and steps aside.
 - He fires with one hand, with a flash and real recoil.

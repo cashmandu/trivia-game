@@ -28,7 +28,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*She climbs out, the door falls shut behind her, and she walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+*She climbs out, the door falls shut behind her, and she walks up the red carpet. The concierge stands beside the door with the guest list in his hand.*
 
 **Concierge** (in a language picked at random each time): Good evening madam, what is your name?
 
@@ -71,7 +71,7 @@ The clue is the list in his hand, although it only shows its back.
 
 **Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-*The concierge glances at his list, steps aside with it and motions her in.*
+*The concierge glances at his list and motions her in with his free hand. He stays where he is, beside the door.*
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
 

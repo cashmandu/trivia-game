@@ -26,6 +26,6 @@ Granite’s. They are in `scenarios/gala/art`, named `gallery-guard…`.
 ## Watch out for
 
 - He isn’t [the museum guard](museum-guard.md) in green.
-- From every side he is as slim as from the front, and it is the same face. From the front, his face is Granite’s picture itself, made small with `pixels.py`. His eyebrows, eyelids and mouth were bent in the large picture first. From the side and half-turned, his head is the museum guard’s, from `C14`, with black hair and in his cap, and his body is the captain’s, made narrower. When the captain gets a new walk, he should too.
+- From every side he is as slim as from the front, and it is the same face. From the side his jacket is 21 pixels deep in Lot 13, standing and walking. The original still has the older ones, 23 and 25. From the front, his face is Granite’s picture itself, made small with `pixels.py`. His eyebrows, eyelids and mouth were bent in the large picture first. From the side and half-turned, his head is the museum guard’s, from `C14`, with black hair and in his cap, and his body is the captain’s, made narrower. When the captain gets a new walk, he should too.
 - For a new expression, bend the large picture the same way, and let only the face change. Don’t draw it in small pixels.
 - He has no pictures with a moving mouth. Give him a line only if Granite wants him to speak.

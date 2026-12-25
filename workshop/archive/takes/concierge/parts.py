@@ -7,7 +7,7 @@ from lib import *
 import cv2
 
 SRC = os.environ.get('PLATES', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'plates'))
-P = {k: plate(f'{SRC}/{f}.png') for k, f in dict(me='02-Concierge', valet='C10-Valet', guard='C14-Museum-guard', captain='06-Captain', dealer='C3-Dealer').items()}
+P = {k: plate(f'{SRC}/{f}.png') for k, f in dict(me='02-Concierge', valet='C10-Valet', guard='C14-Museum-guard', captain='06-Captain', dealer='C3-Dealer', c19='C19').items()}
 SHAPE = P['me'].shape[:2]
 SS = 4
 

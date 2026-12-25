@@ -164,15 +164,15 @@
             },
             {
               "inOrder": [
-                {"move":"look","at":[0,1.5,-1.1],"seconds":0.4},
+                {"move":"look","at":[1.35,1.5,-0.8]},
                 {"pause":3},
                 {"move":"look","at":"guest list","seconds":0.5},
                 {"pause":0.5},
-                {"move":"look","at":[0.9,0.3,-2.2]},
+                {"move":"look","at":[0.7,0.3,-1.5]},
                 {"pause":0.3},
-                {"move":"look","at":[-1.8,3.2,0]},
+                {"move":"look","at":[-0.4,3.2,0]},
                 {"pause":0.4},
-                {"move":"look","at":[0,1.4,-1.1]}
+                {"move":"look","at":[1.35,1.4,-0.8]}
               ]
             }
           ]
@@ -191,14 +191,14 @@
       "explanation": "It is {greeting.language} for “Good evening madam, what is your name?” In our defense, he was only holding a list of them."
     },
     "welcome in": {
-      "beats": [{"move":"face","face":"calm"},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"past the concierge","look":[0.9,1.5,4]}]}],
+      "beats": [{"move":"face","face":"calm"},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"past the concierge","look":[0,1.5,4]}]}],
       "next": "a private event"
     },
     "feeling great": {
       "beats": [
         {"move":"face","face":"calm"},
         {"speaker":"carter","line":"I’m great!"},
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"past the concierge","look":[0.9,1.5,4]}]}
+        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"past the concierge","look":[0,1.5,4]}]}
       ],
       "next": "a private event"
     },
@@ -208,7 +208,7 @@
           "together": [
             {"move":"pose","thing":"concierge","pose":"palm"},
             {"speaker":"concierge","line":"Whoa, whoa. This is a private event."},
-            {"inOrder":[{"pause":0.2},{"move":"look","at":[0,1.45,-1.1]}]}
+            {"inOrder":[{"pause":0.2},{"move":"look","at":[1.35,1.45,-0.8]}]}
           ]
         },
         {"pause":0.5},
@@ -225,7 +225,7 @@
         {
           "together": [
             {"move":"act","take":"the shot","part":"shoot"},
-            {"move":"flash","at":[-0.4,1.45,-1.25],"color":"#ffe2a8","reach":12,"seconds":0.25},
+            {"move":"flash","at":[0.97,1.45,-0.97],"color":"#ffe2a8","reach":12,"seconds":0.25},
             {
               "inOrder": [
                 {"pause":0.16},
@@ -241,7 +241,7 @@
             {
               "inOrder": [
                 {"pause":0.34},
-                {"move":"tumble","to":[1.05,-4.3],"turns":0,"facing":8,"seconds":0.6},
+                {"move":"tumble","to":[-0.9,-2.8],"turns":0,"facing":8,"seconds":0.6},
                 {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0.1}
               ]
             }
@@ -259,18 +259,18 @@
     "watching her step": {
       "beats": [
         {"move":"face","face":"worried"},
-        {"move":"look","at":[0.85,0,-1.35]},
+        {"move":"look","at":[0.1,0,-1.2]},
         {"pause":0.5},
-        {"move":"walk","to":[0.85,-2.5],"look":[0.95,0,-0.5],"seconds":1.7},
+        {"move":"walk","to":[0.15,-1.9],"look":[0,0,0.1],"seconds":1.7},
         {"pause":0.3},
-        {"move":"walk","to":[1,-1.5],"look":[1,0,0.6],"seconds":2},
+        {"move":"walk","to":[0,-0.9],"look":[-0.1,0,1.2],"seconds":2},
         {"pause":0.3},
         {"move":"face","face":"calm"},
         {
           "together": [
             {"speaker":"carter","line":"Okay… thank you."},
             {"sound":"shared/sounds/heels-2-steps.mp3"},
-            {"move":"walk","to":"inside the door","look":[0.9,1.5,6]}
+            {"move":"walk","to":"inside the door","look":[-0.1,1.5,6]}
           ]
         }
       ],
@@ -282,7 +282,7 @@
           "together": [
             {"move":"pose","thing":"concierge","pose":"palm"},
             {"speaker":"concierge","line":"Whoa, whoa. This is a private event."},
-            {"inOrder":[{"pause":0.5},{"move":"look","at":[0,1.45,-1.1]}]}
+            {"inOrder":[{"pause":0.5},{"move":"look","at":[1.35,1.45,-0.8]}]}
           ]
         },
         {"pause":0.5},
@@ -299,7 +299,7 @@
         {
           "together": [
             {"move":"act","take":"the shot inside","part":"shoot"},
-            {"move":"flash","at":[0.35,1.45,-0.95],"color":"#ffe2a8","reach":12,"seconds":0.25},
+            {"move":"flash","at":[1.2,1.45,-0.43],"color":"#ffe2a8","reach":12,"seconds":0.25},
             {
               "inOrder": [
                 {"pause":0.16},
@@ -315,7 +315,7 @@
             {
               "inOrder": [
                 {"pause":0.34},
-                {"move":"tumble","to":[1.15,2.6],"turns":0,"facing":8,"seconds":0.6},
+                {"move":"tumble","to":[-1.3,2.3],"turns":0,"facing":8,"seconds":0.6},
                 {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0.1}
               ]
             }
@@ -336,18 +336,13 @@
         {"speaker":"carter","line":"Agent C-... I mean, I’m Cornucopia Vanderschnoot."},
         {
           "together": [
-            {"move":"act","take":"stepping aside","part":"reading"},
-            {"inOrder":[{"move":"look","at":"guest list","seconds":0.5},{"pause":0.7},{"move":"look","at":[0,1.5,-1.1],"seconds":0.5}]}
+            {"move":"pose","thing":"concierge","pose":"grip"},
+            {"inOrder":[{"move":"look","at":"guest list","seconds":0.5},{"pause":0.7}]}
           ]
         },
+        {"together":[{"move":"pose","thing":"concierge","pose":"stand"},{"move":"look","at":[1.35,1.5,-0.8],"seconds":0.5}]},
         {"pause":0.3},
-        {
-          "together": [
-            {"move":"act","take":"stepping aside","part":"walking"},
-            {"move":"pose","thing":"concierge","pose":"reach"},
-            {"inOrder":[{"pause":0.3},{"move":"look","at":[1.1,1.45,-0.9]}]}
-          ]
-        },
+        {"move":"pose","thing":"concierge","pose":"reach"},
         {"pause":0.9}
       ],
       "next": "arrival"

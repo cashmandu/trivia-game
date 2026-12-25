@@ -35,6 +35,7 @@ In the order they were made, so later is better.
 | `pushing.py` | The buyer pushing the bed: a body from one sheet, and legs that bend at hip, knee and ankle so that no foot slides. It runs as it is: cut out and split sheets 05, C22 and C23 first |
 | `auctioneer.py` | One body for every pose, with the arm of each picture on it, so that his jacket stays open. All in the game's own pixels, nothing turned or scaled. It runs as it is, once sheet M6 is cut out and converted |
 | `red.py` | Another colour for a uniform, and nothing else |
+| `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 
 ## Moments where bodies and things touch: `takes/`
 
@@ -42,7 +43,7 @@ A take is worked out beforehand, one picture after the other, and the game only 
 
 | Folder | What happens in it |
 | --- | --- |
-| `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first |
+| `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first. `lot-13/` holds what is in Lot 13 now, where he stands beside the door: `c19.py` makes his pictures, `takes13.py` the shot |
 | `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
 
 ## The rest
