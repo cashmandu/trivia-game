@@ -803,7 +803,7 @@
           "at": [-7.7,5.2,5.6],
           "color": "#1b1a1b",
           "model": "models/small-ring.json",
-          "light": {"reach":10.5,"strength":1.15,"color":"#fff2e0","aim":[-7.7,8,5.6],"spread":176,"bounce":0.5,"up":0.15}
+          "light": {"reach":10.5,"strength":1.15,"color":"#fff2e0","aim":[-7.7,8,5.6],"spread":176,"bounce":0.5,"up":0.15,"within":[-11,-1,12,25]}
         },
         "east front ring": {
           "label": "Ring light",
@@ -1090,7 +1090,7 @@
           "tip": 138,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":1.36,"color":"#fff3df","aim":[-11,2.2,3],"spread":64,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.36,"color":"#fff3df","aim":[-11,2.2,3],"spread":64,"up":-0.1,"bounce":0,"shadows":true,"within":[-11,-1,12,25]}
         },
         "front spot 3": {
           "label": "Spotlight",
@@ -1123,7 +1123,7 @@
           "tip": 171,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":2.56,"color":"#fff3df","aim":[-7,0,6],"spread":82,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.56,"color":"#fff3df","aim":[-7,0,6],"spread":82,"up":-0.1,"bounce":0,"shadows":true,"within":[-11,-1,12,25]}
         },
         "east front spot 3": {
           "label": "Spotlight",
@@ -1255,7 +1255,7 @@
           "tip": 140,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":1.3,"color":"#fff3df","aim":[-11,1.8,8.4],"spread":66,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.3,"color":"#fff3df","aim":[-11,1.8,8.4],"spread":66,"up":-0.1,"bounce":0,"shadows":true,"within":[-11,-1,12,25]}
         },
         "front spot 7": {
           "label": "Spotlight",
@@ -1560,7 +1560,7 @@
           "color": "#201e1d",
           "model": "models/crossed-bars-chandelier.json",
           "covers": false,
-          "light": {"color":"#ffdfb4","up":0.32,"reach":26,"strength":1.15,"bounce":0.5,"aim":[-19.2,0,20.2],"spread":172,"within":[-60,7.2,0,40]}
+          "light": {"color":"#ffdfb4","up":0.32,"reach":26,"strength":1.15,"bounce":0.5,"aim":[-19.2,0,20.2],"spread":172,"within":[-28.5,7.2,0,40]}
         },
         "picasso door spot 1": {
           "label": "Spotlight",
@@ -2208,7 +2208,7 @@
           "facing": "north",
           "color": "#1c1b20",
           "model": "models/projector.json",
-          "light": {"color":"#ffe0a8","aim":[-32,0,16.8],"spread":130,"reach":13,"strength":0.8,"bounce":0.8}
+          "light": {"color":"#ffe0a8","aim":[-32,0,16.8],"spread":130,"reach":13,"strength":0.8,"bounce":0.8,"within":[-45,7,-11,19.995]}
         },
         "projector 2": {
           "label": "Projector",
@@ -2218,7 +2218,7 @@
           "facing": "south",
           "color": "#1c1b20",
           "model": "models/projector.json",
-          "light": {"color":"#ffe0a8","aim":[-32.5,0,16.8],"spread":130,"reach":13,"strength":0.8,"bounce":0.8}
+          "light": {"color":"#ffe0a8","aim":[-32.5,0,16.8],"spread":130,"reach":13,"strength":0.8,"bounce":0.8,"within":[-45,7,-11,19.995]}
         },
         "projector 3": {
           "label": "Projector",
@@ -2880,7 +2880,7 @@
           "facing": 0,
           "color": "#17161b",
           "model": "models/track-spot.json",
-          "light": {"color":"#a8d0ff","aim":[-31.5,0,31.4],"spread":150,"reach":11,"strength":0.95,"up":-0.03,"bounce":0.85}
+          "light": {"color":"#a8d0ff","aim":[-31.5,0,31.4],"spread":150,"reach":11,"strength":0.95,"up":-0.03,"bounce":0.85,"within":[-42,26,-27.425,37]}
         },
         "garden light 2": {
           "label": "Spotlight",
@@ -2890,7 +2890,7 @@
           "facing": 0,
           "color": "#17161b",
           "model": "models/track-spot.json",
-          "light": {"color":"#a6b4ff","aim":[-37,0,31.4],"spread":150,"reach":11,"strength":0.95,"up":-0.03,"bounce":0.85}
+          "light": {"color":"#a6b4ff","aim":[-37,0,31.4],"spread":150,"reach":11,"strength":0.95,"up":-0.03,"bounce":0.85,"within":[-42,26,-27.425,37]}
         },
         "wisteria light 1": {
           "label": "Spotlight",
