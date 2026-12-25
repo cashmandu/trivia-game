@@ -1,0 +1,6 @@
+{
+  "about": "A thin brass rod that a small spotlight hangs from. Give it the height from the spotlight to the ceiling.",
+  "parts": [
+    {"tube": [[0, 0, 0, 0.024], [0, 1, 0, 0.024]], "round": 6, "steps": 1, "thin": true, "color": "#7d5c30", "shine": 0.4}
+  ]
+}
