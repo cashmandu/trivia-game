@@ -180,7 +180,7 @@ Attach C15 and C2. The handles are 3D models too.
 
 **[C18](C18-Carter-push-and-hold.webp). Pushing and holding.**
 
-Attach C15 and C2. The last two are for the lipstick and the open compact at the end of the new version, where Carter holds the compact up for 20 seconds. Both things are 3D models.
+Attach C15 and C2. The last two were for the lipstick and the open compact in an earlier Lot 13, which isn’t in the game. Both things are 3D models.
 
 > A woman’s own view of her hands in short black leather gloves that end at the wrist, with bare forearms coming in from the bottom. Eight separate hands in two rows of four, all empty. Top row, the right hand, from left to right: fingers coming up to push a door; palm flat against a door that is not drawn; the same push with the whole arm stretched; open, about to take an upright stick. Bottom row, from left to right: the right hand half closed around the stick, which is not drawn; the right hand fully closed around it, all fingers complete; the right hand holding a small upright lipstick between the thumb and two fingers, lipstick not drawn; the left hand palm up, fingers under a small round powder compact and the thumb along its left edge, compact not drawn. The fingers curl naturally at every joint and are never cut off. A thin gold bracelet on the right wrist only. The same size and light every time, clear gaps between them. Realistic painted illustration in the same style as the attached images, plain light grey background, soft light from the upper left, no text.
 
@@ -438,7 +438,7 @@ The middle three people from the attached image, with the blue and white sashes,
 
 **[F1](F1-Ice-Age-forest.webp). Ice Age forest.**
 
-It ends the new version: the forest appears in the mirror of Carter’s compact, and after the time warp it grows until it fills the screen. Today it is flat shapes made in code. No image to attach.
+It ends Lot 13: the forest is at the far end of the tunnel through time, and it grows until it fills the screen. No image to attach.
 
 > A wide view into an Ice Age conifer forest at dawn. Tall dark spruces and pines, patches of snow and frost on low shrubs, thin mist between the trunks, a pale blue sky that fades to peach near the horizon, soft morning light from behind the trees. An open clearing in the middle, seen straight on at eye level. The middle of the picture reads clearly even when it is very small. No people, no animals, no path, no buildings. Realistic painted illustration, widescreen 16:9, filling the whole picture edge to edge, no text.
 

@@ -2,6 +2,7 @@
 // smoothly, spots have a soft edge, and walls and shut doors stop it.
 
 import { color } from './surface.js';
+import { coveredBy } from './curtains.js';
 import { isShown } from './mounts.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
@@ -243,16 +244,18 @@ function solidParts({ from, to, height, base = 0, doorways = [] }) {
 }
 
 /** A door, curtain or screen. A door blocks light from wherever it has swung to. */
-function panelPart({ at: [x, y, z], size: [width, height], yaw, open, swing }) {
+function panelPart(thing) {
+  const { at: [x, y, z], size: [width, height], yaw, open, swing } = thing;
   const shut = (yaw * Math.PI) / 180;
   const angle = shut - (open * swing * Math.PI) / 180;
+  const [start, end] = thing.gathers ? coveredBy(thing) : [0, width];
   return {
     x: x - (Math.cos(shut) * width) / 2, // the hinge, on its left
     z: z + (Math.sin(shut) * width) / 2,
     east: Math.cos(angle),
     north: -Math.sin(angle),
-    start: 0,
-    end: width,
+    start,
+    end,
     bottom: y,
     top: y + height,
   };

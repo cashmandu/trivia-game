@@ -9,6 +9,11 @@ export default {
     count: { type: 'number', default: 40 },
     speed: { type: 'number', default: 4, about: 'metres per second' },
     size: { type: 'number', default: 0.08, about: 'size of a typical piece, in metres' },
+    lasts: { type: 'number', about: 'seconds until a typical piece is gone, such as a spark that goes out; leave out for pieces that stay' },
+    form: { type: 'choice', choices: ['chip', 'leaf', 'ball', 'drop'], about: 'what each piece looks like without art: a square chip, a leaf that turns over as it flies, something round, or a drop that leaves a stain where it lands. A chip if left out' },
+    wet: { type: 'flag', about: 'true for drops, which are gone where they land' },
+    bounces: { type: 'number', about: 'how much of its speed a piece keeps when it hits the ground, 0 to 1; sparks and gravel do' },
+    streaks: { type: 'number', about: 'seconds of its way that each piece draws behind it, such as 0.05 for sparks and splashes' },
     seconds: { type: 'seconds', default: 0.6, about: 'time to wait before the next beat' },
   },
   start(stage, { at, seconds, ...pieces }) {

@@ -1,0 +1,8 @@
+{
+  "about": "The gold lock of a handbag.",
+  "size": [0.06, 0.06, 0.06],
+  "parts": [
+    {"name": "plate", "color": "#e2b04a", "shine": 0.8, "mirror": 0.15, "block": [0.055, 0.01, 0.036], "at": [0, 0.025, 0]},
+    {"name": "turn", "color": "#e2b04a", "shine": 0.8, "mirror": 0.15, "block": [0.014, 0.014, 0.026], "at": [0, 0.035, 0]}
+  ]
+}

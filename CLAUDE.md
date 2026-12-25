@@ -8,6 +8,24 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 
 **The engine never knows about a story.** A new scenario is one new folder in `scenarios/`, with no changes anywhere else. If a story needs something the game cannot do, add it as a reusable piece that any scenario could use, never as a special case.
 
+## Which version? Lot 13, unless someone says otherwise
+
+The first mission exists twice for now, and each has its own copy of the rooms, pictures and questions:
+
+| Version | Folder |
+| --- | --- |
+| **Lot 13**, the newest story. We are working on this one | `scenarios/lot-13/` |
+| **The original**, "The Last Lot" | `scenarios/gala/` |
+
+Until the two are merged into one, every change names the version it is for:
+
+- **If your person names one, change only that one.** "The original" and "The Last Lot" are `scenarios/gala/`. "The gala" alone names neither, because both play at one.
+- **If nobody names one, it is Lot 13.** Say so before you start, such as "I'll do this in Lot 13", so that they can stop you.
+- **All three of us work in Lot 13,** so look at the open pull requests before you start.
+- **Copy nothing to the other version** unless someone asks for it. If the same mistake is in both, say so and let your person choose.
+- **`engine/`, `moves/`, `interface/` and `shared/` reach both.** After a change there, check both and look at both.
+- **Name the version in the pull request's title,** such as "Lot 13: a red coat for the buyer", "Original: …" or "Both: …".
+
 ## Where things go
 
 | Folder | Holds |
@@ -104,7 +122,7 @@ The people here may not know Git. Run the commands for them, say what happened i
 
 1. Commit, then bring in the latest `main`: `git fetch origin`, then `git merge origin/main`.
 2. Run `npm run check` and `npm test`. Both must pass after that merge, not only before it. On a slow computer they take over 20 minutes each. These two check the same in about 5: `node workshop/tools/quick-check.mjs` and `node --test --test-skip-pattern="has no errors" tests/*.test.js`. A run that was cut off has not passed.
-3. Push and open a pull request. Say what changed and how to see it, such as "previewer, gala, sunflower".
+3. Push and open a pull request. Say what changed, in which version, and how to see it, such as "previewer, lot-13, sunflower".
 4. Merge only when your person says to. Then start the next task from the new `main`, on a new branch.
 
 **If there is a conflict**

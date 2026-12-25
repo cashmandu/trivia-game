@@ -32,10 +32,15 @@ function averaged(whole, width, height) {
   const across = whole.width / width;
   const down = whole.height / height;
   for (let y = 0; y < height; y++) {
-    const [top, bottom] = [y * down, Math.min(whole.height, (y + 1) * down)];
+    const top = y * down;
+    const bottom = Math.min(whole.height, (y + 1) * down);
     for (let x = 0; x < width; x++) {
-      const [left, right] = [x * across, Math.min(whole.width, (x + 1) * across)];
-      let [count, r, g, b] = [0, 0, 0, 0];
+      const left = x * across;
+      const right = Math.min(whole.width, (x + 1) * across);
+      let count = 0;
+      let r = 0;
+      let g = 0;
+      let b = 0;
       for (let row = Math.floor(top); row < bottom; row++) {
         const tall = Math.min(bottom, row + 1) - Math.max(top, row);
         for (let column = Math.floor(left); column < right; column++) {
@@ -63,7 +68,10 @@ function sharpened(soft) {
     for (let x = 0; x < width; x++) {
       const paint = pixels[y * width + x];
       if (paint === CLEAR) continue;
-      let [count, r, g, b] = [0, 0, 0, 0];
+      let count = 0;
+      let r = 0;
+      let g = 0;
+      let b = 0;
       for (let row = Math.max(0, y - 1); row <= Math.min(height - 1, y + 1); row++) {
         for (let column = Math.max(0, x - 1); column <= Math.min(width - 1, x + 1); column++) {
           const near = pixels[row * width + column];

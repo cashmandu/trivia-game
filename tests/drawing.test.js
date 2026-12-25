@@ -73,6 +73,41 @@ test('ornate signs fill their plate and get smaller with it', () => {
   assert.equal(lettering('DALÍ', { color: '#ff0000' }).width, lettering('DALI', { color: '#ff0000' }).width);
 });
 
+test('a sign with either lettering is ornate from close by and plain from afar', () => {
+  const same = (far) => {
+    const [either, ornate] = ['either', 'ornate'].map((font) => {
+      const sign = { text: 'XLIV', font, at: [0, 1.6, far], facing: 'south', size: [1, 0.7], color: '#ff0000', glow: true };
+      const stage = new Stage({ room: { sky: '#000000', spots: room.spots, signs: [sign] } });
+      stage.enter('room');
+      stage.standAt('here');
+      return new Renderer(FEED.width, FEED.height).draw(stage, new Map()).pixels;
+    });
+    return either.every((paint, i) => paint === ornate[i]);
+  };
+  assert.ok(same(2));
+  assert.ok(!same(7));
+});
+
+test('a sign on a thing goes, turns and hides with it', () => {
+  const sign = { text: 'I', font: 'ornate', on: 'trolley', at: [0, 1, -0.5], facing: 'south', size: [1.5, 1], color: '#ff0000', plate: '#ff0000', glow: true };
+  const trolley = { shape: 'box', size: [2, 2, 1], at: [0, 6], facing: 'south', color: '#101010' };
+  const stage = new Stage({ room: { sky: '#000000', spots: room.spots, things: { trolley }, signs: [sign] } });
+  stage.enter('room');
+  stage.standAt('here');
+  const middle = () => {
+    const across = [...new Renderer(FEED.width, FEED.height).draw(stage, new Map()).pixels.entries()].filter(([, paint]) => paint === color('#ff0000')).map(([i]) => i % FEED.width);
+    return across.length > 50 ? across.reduce((sum, x) => sum + x, 0) / across.length - FEED.width / 2 : null;
+  };
+  assert.ok(Math.abs(middle()) < 2);
+  stage.thing('trolley').at = [2, 0, 6];
+  assert.ok(middle() > 30, 'it goes along');
+  stage.thing('trolley').yaw = 180;
+  assert.equal(middle(), null, 'it is on the far side now');
+  stage.thing('trolley').yaw = 0;
+  stage.thing('trolley').visible = false;
+  assert.equal(middle(), null, 'and it hides');
+});
+
 test('every pixel is solid', () => {
   const surface = new Renderer(FEED.width, FEED.height).draw(stageWith(), new Map());
   assert.ok(surface.pixels.every((paint) => paint >>> 24 === 255));

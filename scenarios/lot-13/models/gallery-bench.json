@@ -1,0 +1,9 @@
+{
+  "about": "A low gallery bench of black leather on brass legs.",
+  "parts": [
+    {"name": "seat", "block": [1.6, 0.1, 0.5], "at": [0, 0.33, 0], "color": "#26242a", "shine": 0.35},
+    {"name": "rail", "block": [1.5, 0.03, 0.4], "at": [0, 0.3, 0], "color": "#c9964a", "shine": 0.8},
+    {"name": "leg", "block": [0.03, 0.3, 0.4], "at": [-0.7, 0, 0], "color": "#c9964a", "shine": 0.8, "mirror": 0.2},
+    {"name": "leg", "block": [0.03, 0.3, 0.4], "at": [0.7, 0, 0], "color": "#c9964a", "shine": 0.8, "mirror": 0.2}
+  ]
+}

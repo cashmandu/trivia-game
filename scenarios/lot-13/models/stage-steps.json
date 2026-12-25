@@ -1,0 +1,9 @@
+{
+  "about": "Two wooden steps with rounded edges.",
+  "parts": [
+    {"name": "lower step", "block": [1.6, 0.31, 0.4], "at": [0.0, 0, -0.2], "color": "#7a4e2e", "shine": 0.35, "speckle": ["#7a4e2e", "#845635", "#6e4527"], "grain": [0.4, 0.03, 0.03]},
+    {"name": "lower tread", "block": [1.64, 0.025, 0.43], "at": [0.0, 0.31, -0.215], "color": "#8d5c37", "shine": 0.4},
+    {"name": "upper step", "block": [1.6, 0.645, 0.4], "at": [0.0, 0, 0.2], "color": "#7a4e2e", "shine": 0.35, "speckle": ["#7a4e2e", "#845635", "#6e4527"], "grain": [0.4, 0.03, 0.03]},
+    {"name": "upper tread", "block": [1.64, 0.025, 0.43], "at": [0.0, 0.645, 0.185], "color": "#8d5c37", "shine": 0.4}
+  ]
+}

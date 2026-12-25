@@ -1,12 +1,13 @@
 import { turnBetween } from '../engine/camera.js';
 import { between, smooth, steady } from './ease.js';
-import { BOB_TIME, rampOf, turnTime, walkTime } from './pace.js';
+import { bobTime, rampOf, turnTime, walkTime } from './pace.js';
 import { pathThrough } from './path.js';
 
 const LOOK_OVER = 0.35; // part of the last stretch spent turning to "look"
 const SIDEWAYS = 45; // degrees someone looks away from where they walk; the rest is turned standing still
 const FEW_STEPS = 2; // metres; on a walk this short nobody looks at the way there
 const BOB = 0.025; // metres the eyes go up and down from their usual height
+const RUNNING_BOB = 0.035; // the same when they run
 const SLOWEST_TURN = 2; // times the usual time for a turn, if there is a long way to do it in
 
 export default {
@@ -31,7 +32,7 @@ export default {
       const walked = part(now, off, arrive);
       const along = steady(walked, rampOf(path.length, arrive - off, settings.hurry)) * path.length;
       camera.at = path.length ? path.at(along) : [...from.at];
-      camera.bob = path.length ? bobAt(now * slower, off * slower, arrive * slower) : 0;
+      camera.bob = path.length ? bobAt(now * slower, off * slower, arrive * slower, settings.hurry) : 0;
       const heading = path.heading ? path.heading(along) : from.yaw;
       const [left, turned] = [1 - smooth(part(now, 0, away.seconds)), smooth(part(now, aside.start, aside.start + aside.seconds))];
       camera.yaw = heading + away.yaw * left + aside.yaw * turned;
@@ -102,10 +103,11 @@ function plan(stage, { to, via, look, lookOver, hurry }) {
  * walk. They are lowest as every other foot lands, counted from the first step,
  * and the bob comes and goes gently as the walk starts and stops.
  */
-function bobAt(time, off, arrive) {
-  const fade = Math.min(BOB_TIME, arrive - off) / 2;
+export function bobAt(time, off, arrive, hurry) {
+  const dips = bobTime(hurry);
+  const fade = Math.min(dips, arrive - off) / 2;
   const amount = smooth(part(time, off, off + fade)) * (1 - smooth(part(time, arrive - fade, arrive)));
-  return -BOB * amount * Math.cos(((time - off) / BOB_TIME) * Math.PI * 2);
+  return -(hurry ? RUNNING_BOB : BOB) * amount * Math.cos(((time - off) / dips) * Math.PI * 2);
 }
 
 /** How far a time is from start to end, 0 to 1. */

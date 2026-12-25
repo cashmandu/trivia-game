@@ -1,0 +1,10 @@
+{
+  "about": "Five smooth pebbles, balanced on each other.",
+  "parts": [
+    {"name": "lowest", "ball": [0.86, 0.42, 0.66], "at": [0, 0.21, 0], "round": 18, "steps": 10, "color": "#4b4a4d", "shine": 0.35},
+    {"ball": [0.6, 0.38, 0.52], "at": [0.08, 0.58, 0.02], "turn": [0, 20, 5], "round": 18, "steps": 10, "color": "#a5643f", "shine": 0.25},
+    {"ball": [0.72, 0.3, 0.5], "at": [-0.03, 0.89, 0], "turn": [0, -15, -6], "round": 18, "steps": 10, "color": "#b9b2a2", "shine": 0.25},
+    {"ball": [0.4, 0.34, 0.36], "at": [0.05, 1.18, 0], "turn": [0, 0, 4], "round": 16, "steps": 9, "color": "#5d6a63", "shine": 0.35},
+    {"ball": [0.27, 0.22, 0.24], "at": [0.02, 1.44, 0], "turn": [0, 0, -8], "round": 14, "steps": 8, "color": "#c99a4a", "shine": 0.35}
+  ]
+}

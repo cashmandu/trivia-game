@@ -16,16 +16,19 @@ const ROUND = 7; // steps from one look over the shoulder to the next
 const [LOOKS_BACK, LOOKS_AHEAD] = [2, 4.5]; // when in those it begins and ends
 
 /** Every name "looks" can use. */
-export const LOOKS = ['walk', 'cross', 'run', 'lookBack', 'leave', 'talk', 'startled', ...POSES.filter((pose) => pose !== 'stand')];
+export const LOOKS = ['walk', 'cross', 'run', 'lookBack', 'push', 'leave', 'leap', 'pushAway', 'talk', 'startled', ...POSES.filter((pose) => pose !== 'stand')];
 
 /** Every name "views" can use, and how far round from the front it is seen from. */
 export const VIEWS = { quarter: 45, side: 90, quarterBack: 135, back: 180 };
 
-/** How someone walks when they show each of these sides. */
-const STRIDES = { front: 'walk', side: 'cross', back: 'leave' };
+/** Which way someone goes who shows one of these sides. */
+const WAYS = { front: 'toward', side: 'across', back: 'away' };
 
 /** The looks that show someone from the side. They are drawn heading right, and flipped to go left. */
-export const SIDEWAYS = ['cross', 'run', 'lookBack'];
+export const SIDEWAYS = ['cross', 'run', 'lookBack', 'push'];
+
+/** And from behind. */
+const BACKWARD = ['leave', 'leap', 'pushAway'];
 
 /** Which way someone faces, in degrees. Whoever faces the camera turns with it. */
 export function headingOf({ facesCamera, yaw, at }, eye) {
@@ -66,10 +69,13 @@ export function sideShown(thing, eye, inSight) {
 }
 
 /** The look for the way someone is going now, or null while they stand. The next best are left to doing(). */
-function goingAs({ walk, looks, steps }) {
-  if (walk.speed <= WALKING) return null;
-  if (walk.way === 'away' && looks.leave) return 'leave';
-  if (walk.way !== 'across' || !looks.cross) return 'walk';
+function goingAs({ walk, looks, steps, leaping, pushing }, way = walk.way) {
+  if (walk.speed <= WALKING && !pushing) return null;
+  if (way === 'away' && looks.leap && leaping) return 'leap';
+  if (way === 'away' && looks.pushAway && pushing) return 'pushAway';
+  if (way === 'away' && looks.leave) return 'leave';
+  if (way === 'across' && looks.push && pushing) return 'push';
+  if (way !== 'across' || !looks.cross) return 'walk';
   if (walk.speed < RUNNING) return 'cross';
   const step = steps % ROUND;
   if (looks.lookBack && step >= LOOKS_BACK && step < LOOKS_AHEAD) return 'lookBack';
@@ -84,7 +90,7 @@ const FRONT = { name: 'front', mirrored: false, round: 0 };
 /** The side that shows of someone who turns to where they go, and stands facing the camera or their own way. */
 function wantedSide(thing, eye, time) {
   const going = goingAs(thing);
-  if (going === 'leave') return { name: 'back', mirrored: false, round: (thing.shown?.round || thing.walk.across) < 0 ? -180 : 180 };
+  if (BACKWARD.includes(going)) return { name: 'back', mirrored: false, round: (thing.shown?.round || thing.walk.across) < 0 ? -180 : 180 };
   if (SIDEWAYS.includes(going)) return { name: 'side', mirrored: thing.walk.across < 0, round: thing.walk.across < 0 ? -90 : 90 };
   const busy = thing.facesCamera && (thing.talking || thing.hushing || thing.pose !== 'stand' || isStartled(thing, time));
   if (going || busy) return FRONT;
@@ -170,7 +176,7 @@ const sideOf = ({ art, blink, views }, name) => (name === 'front' ? { art, blink
 /** Does someone who turns to where they go still show another side than the one a look is drawn from? */
 function isTurnedFrom(thing, look) {
   const { facesCamera, shown } = thing;
-  const side = look === 'leave' ? 'back' : SIDEWAYS.includes(look) ? 'side' : 'front';
+  const side = BACKWARD.includes(look) ? 'back' : SIDEWAYS.includes(look) ? 'side' : 'front';
   return Boolean((facesCamera || isUnderWay(thing)) && shown) && shown.name !== side;
 }
 
@@ -180,7 +186,7 @@ function doing(thing, side, view, has, time) {
   const turning = thing.settingOff != null;
   let going = goingAs(thing);
   if (turning && !(going && thing.strides)) return undefined; // first they turn
-  if (turning) going = STRIDES[view]; // on the move they stride on for as long as that side shows
+  if (turning) going = goingAs(thing, WAYS[view]); // on the move they stride on for as long as that side shows
   const wanted = [];
   if (going) wanted.push(going, ...(SIDEWAYS.includes(going) ? ['cross'] : []), 'walk');
   if (isStartled(thing, time)) wanted.push('startled');

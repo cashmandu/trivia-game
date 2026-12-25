@@ -4,6 +4,9 @@
 // and disappears along with it.
 
 import { toRadians } from './camera.js';
+import { unswayed } from './ride.js';
+
+const ON_THE_ROAD = ['wheel', 'front wheel']; // they do not lean along with what they are on
 
 /** Tie every thing that is "on" another one to it. */
 export function mount(things, defs) {
@@ -29,7 +32,8 @@ export const facingOf = (thing) => (thing.mount ? thing.mount.yaw + facingOf(thi
 export const rollOf = (thing) => (thing.mount ? thing.roll + rollOf(thing.mount.by) * (1 - thing.mount.upright) : thing.roll);
 
 /** Turn a point on a part into a point on what it is on. */
-export function ontoCarrier({ mount: { at, yaw } }, [x, y, z]) {
+export function ontoCarrier({ part, mount: { by, at, yaw } }, [x, y, z]) {
   const [sin, cos] = [Math.sin(toRadians(yaw)), Math.cos(toRadians(yaw))];
-  return [at[0] + x * cos + z * sin, at[1] + y, at[2] - x * sin + z * cos];
+  const point = [at[0] + x * cos + z * sin, at[1] + y, at[2] - x * sin + z * cos];
+  return by.ride && !by.ride.hangs && ON_THE_ROAD.includes(part) ? unswayed(by.ride, point, by.size[1]) : point;
 }

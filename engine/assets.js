@@ -24,6 +24,7 @@ export function artPaths(scenario, rooms) {
     ...things,
     ...things.flatMap(({ strip }) => strip ?? []),
     ...Object.values(rooms).flatMap(surfacesOf),
+    ...Object.values(rooms).map(({ tunnel }) => tunnel?.end ?? {}),
     ...items,
     ...[...things, ...items].flatMap((one) => [...otherPictures(one), ...Object.values(one.sides ?? {}).map(lookOf)]),
     ...allBeats(scenario).filter((beat) => beat.move),

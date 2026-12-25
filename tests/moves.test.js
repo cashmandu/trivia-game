@@ -462,3 +462,12 @@ test('a vehicle in a hurry takes half the time, and still pulls away and stops g
   const north = frames(stage, { ...beat, hurry: true }, () => stage.thing('van').at[2]);
   assert.ok(biggestChange(speeds(north)) < 2);
 });
+
+test('someone who runs dips in time with quicker steps than someone who walks', () => {
+  const dips = (hurry) => {
+    const stage = stageWith();
+    const seen = frames(stage, { move: 'walk', to: [0, 60], hurry }, () => stage.camera.bob);
+    return (seen.filter((bob, i) => i > 0 && i < seen.length - 1 && bob < seen[i - 1] && bob <= seen[i + 1]).length * 12) / seen.length;
+  };
+  assert.ok(Math.abs(dips(false) - 1) < 0.1 && Math.abs(dips(true) - 1.85) < 0.15, `${dips(false)} and ${dips(true)} dips a second`);
+});

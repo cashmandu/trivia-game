@@ -1,0 +1,6 @@
+{
+  "about": "A low mound of grass, for the edge of a pond.",
+  "parts": [
+    {"ball": [2, 1, 2], "round": 20, "steps": 10, "color": "#2f5a2a", "speckle": ["#2f5a2a", "#3f7332", "#274a24", "#548a3a"], "grain": [0.035, 0.03, 0.035]}
+  ]
+}

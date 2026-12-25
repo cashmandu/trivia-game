@@ -2,7 +2,7 @@
 
 Follow the steps in order. After step 4 the mission can be played from beginning to end with labelled boxes for everything. All later steps make it better, and it stays playable the whole time.
 
-Two examples to look at while you work: `scenarios/_template` is the smallest scenario there is, two questions' worth of everything. `scenarios/gala` is a complete one.
+Two examples to look at while you work: `scenarios/_template` is the smallest scenario there is, two questions' worth of everything. `scenarios/lot-13` is a complete one.
 
 ## 1. The script
 
@@ -45,7 +45,7 @@ Write `stage.json`: floors, walls, lamps, spots and things. Leave out `art` and 
 
 - Give people the same name as in `people`. Then the box shows who is talking.
 - Name spots after what happens there: `"at the button"`.
-- **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how Lot 13 uses the gala's people and rooms.
+- **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how `lot-13` uses the gala's people and rooms.
 - Every room needs a lamp, or it is black.
 
 ## 4. The scenes

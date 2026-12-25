@@ -23,12 +23,12 @@ About 60, round, bald with a rim of grey hair, rosy. **Teal dinner jacket, alway
 
 ## Hands and what they carry
 
-The **gavel in his right hand**, always. So he throws things with his left.
+The **gavel in his right hand**. When he needs that hand, as when he takes the clock off its stand and throws it, the gavel is in his left. It never disappears.
 
 ## Pictures
 
-`04`, `C4` and `M6`. In [`workshop/pictures`](../../workshop/pictures/README.md). Still wanted: `C33`, all his poses with the jacket open ([its description](../../workshop/pictures/still-wanted.md)).
+`04`, `C4` and `M6`. In [`workshop/pictures`](../../workshop/pictures/README.md). For Lot 13 all his poses are made from them with the jacket open, by [`auctioneer.py`](../../workshop/archive/people/auctioneer.py). The original still has some with it buttoned.
 
 ## Watch out for
 
-- Some figures on his sheets have the jacket buttoned and no waistcoat. Don’t use those.
+- Some figures on his sheets have the jacket buttoned and no waistcoat. Don’t use those. Only when he turns half round may it look closed.

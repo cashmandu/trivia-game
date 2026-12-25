@@ -1,0 +1,12 @@
+{
+  "about": "A leather briefcase with brass locks.",
+  "parts": [
+    {"name": "case", "block": [0.43, 0.3, 0.13], "at": [0, 0, 0], "taper": 0.96, "color": "#5a3a28", "speckle": ["#5a3a28", "#6b4832"], "grain": 0.05, "shine": 0.3},
+    {"name": "lid seam", "block": [0.434, 0.012, 0.134], "at": [0, 0.2, 0], "color": "#171210"},
+    {"name": "lock", "block": [0.045, 0.05, 0.142], "at": [-0.13, 0.18, 0], "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "corner", "block": [0.04, 0.04, 0.138], "at": [-0.2, 0, 0], "color": "#6b4832", "shine": 0.4},
+    {"name": "lock", "block": [0.045, 0.05, 0.142], "at": [0.13, 0.18, 0], "color": "#b98a45", "shine": 0.8, "mirror": 0.3},
+    {"name": "corner", "block": [0.04, 0.04, 0.138], "at": [0.2, 0, 0], "color": "#6b4832", "shine": 0.4},
+    {"name": "handle", "tube": [[-0.07, 0.3, 0, 0.022], [-0.06, 0.345, 0, 0.024], [0.06, 0.345, 0, 0.024], [0.07, 0.3, 0, 0.022]], "round": 6, "steps": 1, "color": "#171210", "shine": 0.3}
+  ]
+}

@@ -151,6 +151,32 @@
         { "move": "shower", "speed": 6, "size": 0.12, "color": "#fff1cc", "seconds": 1 },
         { "pause": 0.5 }
       ],
+      "next": "down the drain"
+    },
+    "down the drain": {
+      "beats": [
+        { "pause": 0.3 },
+        { "move": "warp", "at": "vase", "through": "tunnel", "near": 1, "seconds": 3 }
+      ],
+      "next": "the tunnel"
+    },
+    "the tunnel": {
+      "room": "tunnel",
+      "spot": "flying",
+      "beats": [
+        { "move": "fly", "speed": 40, "twist": -1.6, "seconds": 2.5 },
+        { "move": "fly", "speed": 8, "end": 0.9, "seconds": 2.5 }
+      ],
+      "next": "out again"
+    },
+    "out again": {
+      "room": "yard",
+      "spot": "middle",
+      "beats": [
+        { "move": "warp", "through": "tunnel", "seconds": 0 },
+        { "move": "warp", "through": "tunnel", "amount": 0, "seconds": 2.5 },
+        { "pause": 0.4 }
+      ],
       "next": "flash and fire"
     },
     "flash and fire": {

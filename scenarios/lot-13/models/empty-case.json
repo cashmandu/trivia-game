@@ -1,0 +1,6 @@
+{
+  "about": "The empty brass case of a pistol round, lying on its side.",
+  "parts": [
+    {"name": "case", "tube": [[-0.02, 0.011, 0, 0.022], [0.02, 0.011, 0, 0.022]], "round": 6, "steps": 1, "color": "#d9a63c", "shine": 0.7, "mirror": 0.2}
+  ]
+}

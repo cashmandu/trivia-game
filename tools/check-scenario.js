@@ -19,6 +19,7 @@ import { problemsWithStones } from '../engine/masonry.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
 import { problemsWith } from '../engine/solids.js';
 import { problemsWithTake } from '../engine/takes.js';
+import { problemsWithTunnel } from '../engine/tunnel.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { FACE_PICTURES } from '../interface/portrait.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
@@ -102,13 +103,25 @@ function checkBasics(scenario, rooms, errors) {
       problemsWithStones(stones).forEach((text) => errors.push(`a floor or wall in room "${roomName}" ${text}`));
       if (art) errors.push(`a floor or wall in room "${roomName}" has both "stones" and "art"; use one of them`);
     }
-    for (const { text, font } of room.signs ?? []) {
-      const missing = (font === 'ornate' ? lettersMissing : missingLetters)(text ?? '');
-      if (![undefined, 'ornate'].includes(font)) errors.push(`the sign "${text}" in room "${roomName}" has unknown font "${font}"; use "ornate" or leave it out`);
+    for (const { text, font, on } of room.signs ?? []) {
+      if (on && !room.things?.[on]) errors.push(`the sign "${text}" in room "${roomName}" is on "${on}", which is not in the room`);
+      const missing = (font === undefined ? missingLetters : lettersMissing)(text ?? '');
+      if (![undefined, 'ornate', 'either'].includes(font)) errors.push(`the sign "${text}" in room "${roomName}" has unknown font "${font}"; use "ornate", "either" or leave it out`);
       if (missing.length) errors.push(`the lettering has no ${quoted(missing)} in the sign "${text}" in room "${roomName}"`);
     }
     for (const { area, color, clear = 1 } of room.water ?? []) {
       if (area?.length !== 4 || !color || !(clear > 0)) errors.push(`the "water" in room "${roomName}" needs an "area", a "color" and "clear" above 0 metres`);
+    }
+    for (const { at, size } of room.puddles ?? []) {
+      if (at?.length !== 2 || !(size?.length === 2 && size.every((metres) => metres > 0))) errors.push(`a puddle in room "${roomName}" needs an "at" of 2 numbers and a "size" of 2 more than 0`);
+    }
+    for (const { area, count, colors } of room.litter ?? []) {
+      if (area?.length !== 4 || !(count > 0) || !colors?.length) errors.push(`the "litter" in room "${roomName}" needs an "area" of 4 numbers, a "count" and a list of "colors"`);
+    }
+    if (room.tunnel) {
+      problemsWithTunnel(room.tunnel).forEach((text) => errors.push(`the "tunnel" in room "${roomName}" ${text}`));
+      const { toward } = room.tunnel;
+      if (typeof toward === 'string' && !room.things?.[toward] && !room.spots?.[toward]) errors.push(`the "tunnel" in room "${roomName}" goes toward "${toward}", which is not in the room`);
     }
     for (const [shoalName, { model, count, size, area, depths }] of Object.entries(room.shoals ?? {})) {
       const right = typeof model === 'string' && count > 0 && size?.length === 3 && area?.length === 4 && depths?.length === 2;
@@ -147,7 +160,15 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);
       if (thing.part !== undefined && !VEHICLE_PARTS.includes(thing.part)) errors.push(`${where} has unknown part "${thing.part}"; use ${VEHICLE_PARTS.join(', ')}`);
       for (const key of ['part', 'upright']) if (thing[key] !== undefined && !thing.on) errors.push(`${where} has "${key}", so it needs to be "on" something`);
+      if (thing.hinge !== undefined && !['left', 'back'].includes(thing.hinge)) errors.push(`${where} needs "hinge" to be "left", for a door, or "back", for a lid`);
+      if (['springs', 'dangles', 'slips'].filter((key) => thing[key]).length > 1) errors.push(`${where} can only have one of "springs", "dangles" and "slips"`);
+      if (thing.springs !== undefined && typeof thing.springs !== 'boolean') errors.push(`${where} needs "springs" to be true or false`);
+      if (thing.dangles !== undefined && typeof thing.dangles !== 'boolean' && !(thing.dangles > 0 && thing.dangles <= 1)) errors.push(`${where} needs "dangles" to be true, or from 0 to 1 for how stiffly it hangs`);
+      if (thing.slips !== undefined && !(thing.slips?.length === 2 && thing.slips.every((metres) => metres >= 0))) errors.push(`${where} needs "slips" to be [to each side, to the front and back] in metres`);
+      if ((thing.springs || thing.dangles || thing.slips) && !['model', 'box'].includes(thing.shape)) errors.push(`${where} has some give in it, so it needs to be a "model" or a "box"`);
       if (thing.swing !== undefined && typeof thing.swing !== 'number') errors.push(`${where} needs "swing" in degrees`);
+      if (thing.gathers !== undefined && (!['left', 'right'].includes(thing.gathers) || thing.shape !== 'panel' || !thing.model)) errors.push(`${where} "gathers" to "left" or "right", as a panel with a model`);
+      if (thing.drifts !== undefined && !(Array.isArray(thing.drifts) && thing.drifts.length === 2 && thing.drifts.every((value) => value > 0))) errors.push(`${where} needs "drifts" to be [degrees, seconds]`);
       if (thing.covers && !(thing.covers.length === 2 && thing.covers.every((metres) => metres > 0))) errors.push(`${where} needs "covers" to be [width, depth] in metres, or false for no shadow`);
       if (thing.model && !['model', 'panel'].includes(thing.shape)) errors.push(`${where} has a "model", so it needs "shape": "model", or "panel" for a door`);
       if (thing.shape === 'model' && !thing.model && !thing.art && !thing.rope) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
@@ -264,7 +285,7 @@ function checkScenes(scenario, rooms, errors, todo) {
 
     const room = rooms[inRoom.get(id)];
     if (scene.spot && room && !room.spots?.[scene.spot]) problem(`there is no spot "${scene.spot}"`);
-    const context = { scenario, room, problem, words };
+    const context = { scenario, rooms, room, problem, words };
     for (const beat of scene.beats ?? []) checkBeat(beat, context);
 
     const { question } = scene;
@@ -356,7 +377,7 @@ const isMoreThanChat = (beat) => {
   return !['line', 'pause'].includes(type) && !['pose', 'face'].includes(beat.move);
 };
 
-function checkMove(beat, { room, problem }) {
+function checkMove(beat, { rooms, room, problem }) {
   const move = moves[beat.move];
   if (!move) return problem(`there is no move "${beat.move}"; the moves are ${list(moves)}`);
   if (!room) return problem(`uses the move "${beat.move}" before any scene has set a "room"`);
@@ -373,6 +394,7 @@ function checkMove(beat, { room, problem }) {
     shoal: (value) => Boolean(room.shoals?.[value]) || `there is no shoal "${value}" in this room`,
     take: (value) => Boolean(room.takes?.[value]) || `there is no take "${value}" in this room`,
     part: (value) => Boolean(room.takes?.[beat.take]?.marks?.[value]) || `the take "${beat.take}" has no mark "${value}"`,
+    room: (value) => Boolean(rooms[value]?.tunnel) || `there is no room "${value}" with a "tunnel"`,
     place: (value) => isPlace(value) || `there is no spot or thing "${value}" in this room`,
     places: (value) => (Array.isArray(value) && value.every(isPlace)) || `${JSON.stringify(value)} is not a list of places`,
     point: (value) => (Array.isArray(value) && value.length === 3 && value.every((n) => typeof n === 'number')) || `${JSON.stringify(value)} should be 3 numbers`,

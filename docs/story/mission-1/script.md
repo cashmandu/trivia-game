@@ -2,13 +2,7 @@
 
 This is the first mission from beginning to end, in reading order, in its newest version: the one in which everyone is after a tanning bed. For one page instead of the whole thing, read the [summary](summary.md).
 
-**Is this in the game yet?** No, it is being built. `main` still has the first version, "The Last Lot" (`scenarios/gala`). This one brings both together: the new plot, and the questions Garret wrote for the first version. It goes into `scenarios/lot-13` when its last scene is built and Cashus has seen it. From then on, the `script.md` in that folder is the one to trust. More: [status.md](../../status.md).
-
-| Part | How settled it is |
-| --- | --- |
-| Briefing to the handbag | Written and built |
-| Lot 13 to the banana, and out of the museum to the end | Being built. The words are final unless Cashus changes something |
-| The coatroom | Built last, with the room Garret has rebuilt. It is in the gala now. Garret's question and its four outcomes stay |
+**To play it:** run `npm start`, open http://localhost:8080 and choose Lot 13. The folder is [`scenarios/lot-13`](../../../scenarios/lot-13), and its `script.md` holds the same words. If the two ever differ, that one is right. Whoever changes a line changes it in `scenario.json` and in both.
 
 **How to read it**
 
@@ -23,7 +17,7 @@ This is the first mission from beginning to end, in reading order, in its newest
 
 *Fade in silent text. Barcelona, 23:47. Something is being sold at a museum gala tonight. You run the CIA. Guide Carter to it. Bring it home.*
 
-*On the left monitor, all evening: TARGET. Lot 13. Contents: classified. Don’t open. Don’t shake.*
+*On the left monitor, all evening: TARGET. Lot 13. Object: classified. Don’t open. Don’t ask. Under it is a picture of something under a sheet.*
 
 ## Outside the museum
 
@@ -41,7 +35,7 @@ This is the first mission from beginning to end, in reading order, in its newest
 
 **Director:** Exactly.
 
-*She climbs out, the door falls shut behind her, and she walks up the red carpet. The concierge stops her at the door with the guest list in his hand.*
+*She climbs out, the door falls shut behind her, and she walks up the red carpet. The concierge stands beside the door with the guest list in his hand.*
 
 **Concierge** (in a language picked at random each time): Good evening madam, what is your name?
 
@@ -84,7 +78,7 @@ The clue is the list in his hand, although it only shows its back.
 
 **Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-*The concierge glances at his list, steps aside and motions her in.*
+*The concierge glances at his list and motions her in with his free hand. He stays where he is, beside the door.*
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
 
@@ -243,17 +237,11 @@ No timer. The room freezes.
 
 *Carter walks through the third door into a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
 
-*A guard stands in the doorway to the next room. One of his eyebrows is not convinced. He holds up a hand.*
-
-**Gallery guard:** That is close enough, madam.
+*A guard stands in the doorway to the next room. He never says a word. He holds up a hand.*
 
 **Carter:** Hi! I’m the restorer? I, like, restore stuff?
 
-**Gallery guard:** In those heels.
-
-*He steps aside anyway and shows her in with a sweep of his arm.*
-
-**Gallery guard:** In you go. Touch nothing.
+*He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced. Then his face softens. He steps aside and shows her in with a sweep of his arm.*
 
 *She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners and a slim black lamp shines down each painting, and no two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a glowing moon in a brass ring. The back of the painting stays hidden.*
 
@@ -261,11 +249,7 @@ No timer. The room freezes.
 
 **Carter:** Ooh, she’s got drawers! So, like, a dresser?
 
-*The guard walks in after her and takes up his post beside the entrance, facing the Mona Lisa.*
-
-**Gallery guard:** I shall be right behind you.
-
-*She turns back to the dealer.*
+*She turns round. The guard has walked in after her and takes up his post behind her, beside the entrance, facing the Mona Lisa. She turns back to the dealer.*
 
 **Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
 
@@ -292,7 +276,7 @@ No timer. The room freezes.
 - **D. Copper**. Director: "Copper."
   - Dealer: "Copper. That nearly put me to sleep. Permit me to return the favour."
   - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
-  - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her: "I did say right behind you."
+  - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
   - Carter, in the dark: "Five more minutes."
 
 **Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. Carter’s restoration career lasted eight seconds. Her longest yet.
@@ -474,7 +458,13 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION, 
 
 ## Question 4: the coatroom
 
-*This is the part that is built last. The buyer and the bed are somewhere behind one of the four delegations, the bed under a heap of coats. The buyer’s file arrives on the Director’s desk. His name and likes are withheld. His home office, OSLO, is legible.*
+*Carter runs on into the coatroom. Four delegations wait at the counter, and the captain is watching them. Coats lie in heaps behind all of them. The heap by the street door, behind the Norwegians, is the largest. No bed, no buyer.*
+
+**Carter:** Okay. How do you, like, lose a bed?
+
+**Director:** You’d be the first.
+
+*The buyer’s file arrives on the Director’s desk. His name and likes are withheld. His home office, OSLO, is legible. The story waits until it has been read and closed.*
 
 **Captain:** Four delegations. Which one do I follow? (G)
 
@@ -486,11 +476,11 @@ No timer. The room freezes.
 
 - **A. Norway** (correct). Director: "Norway. White jacket, red flower."
 - **B. Sweden**. Director: "Sweden."
-  - The captain hurries off after the wrong delegation. The buyer comes up behind Carter.
+  - The captain hurries off after the wrong delegation. The buyer comes up behind Carter with the bed.
   - Buyer: "Let me get your luggage."
   - Carter: "Aw, a gentleman."
-  - The buyer rams her with the tanning bed and knocks her over the counter onto the moving coat rail.
-  - It carries her off among the fur coats with a claim ticket pinned on.
+  - He pushes the bed straight into her. She flies over the counter onto the moving coat rail.
+  - It carries her off among the fur coats with a claim ticket in her hand, while he rolls the bed out of the door.
 - **C. Finland**. Director: "Finland."
   - Curator: "Watch your step."
   - Carter walks into the Curator’s velvet rope. It stretches and stretches.
@@ -499,7 +489,7 @@ No timer. The room freezes.
   - Carter: "Ooh, cute view."
   - She drops back toward the skylight.
 - **D. Denmark**. Director: "Denmark."
-  - Carter follows the buyer to the pier and is shoved into a shipping crate.
+  - The buyer comes up from behind the coats and pushes the bed, coats and all, out of the street door. Carter follows him to the pier. The heap of coats stands beside an open shipping crate, and she is shoved in.
   - Buyer: "Send this one by sea."
   - Carter: "Ooh, a cruise."
   - The crate is boarded up plank by plank until it is dark.
@@ -507,19 +497,25 @@ No timer. The room freezes.
 
 **Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
 
-*After the right answer the Norwegians step aside. The buyer lets go of the bed and runs, and the captain grabs him.*
+## The bed
+
+*The Norwegians step aside. The buyer comes up from behind the heap of coats and runs. The captain cuts him off, shows his badge, and he puts his hands up.*
 
 **Captain:** I’ve got him. Sending the ship’s name to the port. (G)
 
-*A valet key appears on the counter.*
+*Carter turns back. The coats lose their balance and slide to the floor. There stands the tanning bed.*
+
+**Carter:** Found it.
+
+*A valet key appears on the counter. Carter walks over and picks it up.*
 
 **Carter:** Um, I didn’t ask for my car. But, like, thank you? (G)
 
-*She puts the key in her hand on the bed’s rail and pushes it out herself.*
+*She goes round behind the bed, takes hold of it with both hands and pushes it past the delegations, the captain and the buyer with his hands up, out into the hallway.*
 
 ## Out of the museum
 
-*Carter pushes the tanning bed out herself, both hands on it: along the hallway, where somebody has opened the velvet rope, across the hall between the guests, over the red carpet and round the back of the black SUV. One wheel squeaks. She parks it there, not quite straight.*
+*Out she goes, both hands on the bed: along the hallway, where somebody has opened the velvet rope, across the hall between the guests, over the red carpet and round the back of the black SUV. One wheel squeaks. She parks it there, not quite straight.*
 
 **Carter:** Excuse me. Sorry. Wide load.
 

@@ -24,6 +24,7 @@ Then open http://localhost:8080 and choose a mission. Click to answer, or press 
 ## What is here
 
 - `scenarios/gala/`: "The Last Lot", the first mission. Playable from start to end.
+- `scenarios/lot-13/`: "Lot 13", the newest version of the first mission. Playable from start to end, still without voices.
 - `scenarios/README.md`: how to write a scenario.
 - `CLAUDE.md`: the rules everyone's Claude follows.
 - `workshop/`: tools for filming, timing and pictures, and the original pictures. The game itself doesn't use it.
