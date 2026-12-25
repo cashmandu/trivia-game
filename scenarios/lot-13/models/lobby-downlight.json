@@ -1,0 +1,8 @@
+{
+  "about": "A small round lamp set into a ceiling.",
+  "size": [0.24, 0.04, 0.24],
+  "parts": [
+    {"loft": [[0.01, 0.24, 0.24], [0.04, 0.24, 0.24]], "round": 12, "steps": 1, "color": "#c0903f", "shine": 0.75, "mirror": 0.25},
+    {"loft": [[0, 0.17, 0.17], [0.02, 0.17, 0.17]], "round": 12, "steps": 1, "color": "#ffe9c4", "glow": true}
+  ]
+}

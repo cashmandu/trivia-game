@@ -1,0 +1,8 @@
+{
+  "about": "A wide, flat, almost white vase, round like the moon, with a short gold neck.",
+  "parts": [
+    {"name":"ring","loft":[[0,0.34,0.204],[0.06,0.34,0.204]],"round":14,"steps":1,"color":"#c8923a","shine":0.7},
+    {"name":"body","loft":[[0.06,0.3,0.126],[0.2,0.66,0.277],[0.52,0.92,0.386],[0.84,0.66,0.277],[0.98,0.24,0.101]],"round":14,"color":"#e9e2d3","shine":0.5},
+    {"name":"ring","loft":[[0.98,0.2,0.16],[1.1,0.2,0.16]],"round":14,"steps":1,"color":"#c8923a","shine":0.7}
+  ]
+}

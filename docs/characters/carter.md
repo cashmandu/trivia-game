@@ -1,6 +1,6 @@
 # Agent Carter
 
-The agent whose eyes we see through. Cheerful, fearless, a little airheaded, and never once worried about the right things. She does exactly what the Director says and thinks it was her own idea. Undercover as Cornucopia Vanderschnoot.
+The agent whose eyes we see through. Cheerful, fearless, a little airheaded, and never once worried about the right things. She does exactly what the Director says and thinks it was her own idea. Undercover as Cornucopia Vanderschnoot: old money, never asks what anything costs. In Lot 13 she asks the Director why she was picked. The others all look like agents, says the Director, and she looks lost. She takes that as a compliment.
 
 | | |
 | --- | --- |
@@ -14,6 +14,8 @@ Slightly airheaded, **not blatantly stupid**. She is sure of herself, friendly t
 > “Oh my God, both his eyes are on me.”
 >
 > “Poplar, obviously. And yours is, like, way too close to the lamp.”
+>
+> “Hi! I’m here for the private party. The one upstairs.”
 >
 > “I didn’t know cars could fly.”
 

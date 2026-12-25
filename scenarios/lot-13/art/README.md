@@ -68,19 +68,31 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `concierge-list` | 0.94 x 1.80 | standing, one arm bent to hold the clipboard | `art` |
+| `concierge-list` | 0.94 x 1.80 | standing, one arm bent in front of him | `art` |
 | `concierge-list-talk` | 0.94 x 1.80 | talking, a strip of 4 | look `talk` |
 | `concierge-list-blink` | 0.94 x 1.80 | standing, eyes shut | `blink` |
 | `concierge-list-palm` | 0.94 x 1.80 | free hand raised: stop | look `palm` |
 | `concierge-list-palm-talk` | 0.94 x 1.80 | the same, talking, a strip of 4 | `talk` of look `palm` |
 | `concierge-list-to-palm` | 0.94 x 1.80 | the hand on its way up, a strip of 2 | `changes` |
-| `concierge-list-reach` | 0.94 x 1.80 | welcoming with his free hand | look `reach` |
+| `concierge-list-reach` | 0.94 x 1.80 | his free hand held out, open: pointing at the key card | look `reach` |
 | `concierge-list-to-reach` | 0.94 x 1.80 | that arm just leaving his side | `changes` |
-| `concierge-list-read` | 0.94 x 1.80 | head and eyes down on his list | look `grip` |
+| `concierge-list-read` | 0.94 x 1.80 | head and eyes down, while he types | look `grip` |
 | `concierge-acts` | 0.94 x 1.80 | a strip of 9 for the takes: stands, palm, arm lowered, reaches behind his hip, pistol by the hip, on its way up, aimed, and two of the kick. **A strip must have pictures as wide as the ones above**, or he looks wider while he shoots | `strip` |
-| `concierge-grip` | 0.13 x 0.11 | the glove that holds the clipboard, a card of its own in front of it | `art` |
 
-He stands beside the door all the time and never walks. Both his arms, his open mouth and his lowered head come from `C19`, Cashus's picture of him at the door. Only the open palm and the arm behind his hip are the valet's, in his crimson and white. His mouth is dark red inside, without teeth: at this size teeth turn it grey, and it looks like a bar across his face. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
+He stands behind the reception counter in the lobby all the time and never walks. Both his arms, his open mouth and his lowered head come from `C19`, Cashus's picture of him at the door. Only the open palm and the arm behind his hip are the valet's, in his crimson and white. His mouth is dark red inside, without teeth: at this size teeth turn it grey, and it looks like a bar across his face. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
+
+## The lobby
+
+The rest of the lobby, and the whole elevator, are 3D models in `../models/`, whose names begin with `lobby-` and `elevator-`. The guests there are in [Seated guests](#seated-guests) and [Guests](#guests).
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `lobby-marble` | 3.40 x 4.25 | green marble with light veins, behind the reception and around the elevators | `art` of a wall |
+| `lobby-counter-marble` | 4.80 x 0.75 | pale marble, the top of the reception counter | `top` of a box |
+| `lobby-inlay` | 4.60 x 4.60 | a star in a ring, inlaid in the middle of the floor | `art` of a floor |
+| `lobby-rug-round` | 4.70 x 4.70 | the round rug of the lounge on the right | `art` of a floor |
+| `lobby-rug-square` | 3.40 x 3.62 | the rectangular rug of the lounge on the left | `art` of a floor |
+| `carter-right-keycard` | 0.25 x 0.31 | Carter's right glove with the key card between finger and thumb, as big as her other hands | look `pen` of the right arm |
 
 ## Dealer
 
@@ -242,10 +254,10 @@ The auction does not use these any more. Their chair is part of the picture, so 
 
 ## Seated guests
 
-`seated-man-<number>` and `seated-woman-<number>` are the guests with the same number from the waist up, for someone on a chair, with the same five sides (`-quarter`, `-side`, `-quarter-back`, `-back`). There are 15 men and 15 women. Each picture is as big as the standing one and empty below the waist, so:
+`seated-man-<number>` and `seated-woman-<number>` are the guests with the same number from the waist up, for someone on a chair, with the same five sides (`-quarter`, `-side`, `-quarter-back`, `-back`). There are 15 men and 16 women. `seated-man-35` and `seated-woman-37`, who sit in the lobby, also have the four gestures `-quarter-lift`, `-quarter-sip`, `-quarter-laugh` and `-quarter-talk`. Each picture is as big as the standing one and empty below the waist, so:
 
 - Give it the same `size`, and put it 0.245 times its height under the floor, in the middle of the seat. The head is then where it is on someone sitting.
-- The chair and the lap (`models/lap-trousers.json`, `models/lap-gown-<colour>.json`) are 3D models at the same place, facing the same way.
+- The chair and the lap (`models/lap-trousers.json`, `models/lap-gown-<colour>.json`, and in the lobby `models/lobby-lap-<name>.json`) are 3D models at the same place, facing the same way.
 - Whoever bids holds up an arm with a paddle, which is a model too: `models/raised-paddle-<sleeve>.json` for the left arm, and the same with `-right`. Give it `"rim": true, "soft": true`. `seated-man-16`, `seated-woman-1` and `seated-woman-15` have pictures without the arm that would hang on that side, called `-bidding`, `-bidding-quarter`, `-bidding-quarter-back` and `-bidding-back`. From the side it doesn't show, so `-side` stays.
 - Raise the arm that is further from Carter: the right one for whoever she sees from their left. Those have `-bidding-left` as their `art`, the front the other way round.
 
@@ -313,7 +325,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `guest-list` | 0.24 x 0.32 | the concierge's clipboard from the back | spare |
 | `pistol-front` | 0.27 x 0.36 | his pistol aimed at us, with his glove and sleeve | spare |
 | `pistol-side` | 0.28 x 0.20 | the pistol from the side | spare |
 

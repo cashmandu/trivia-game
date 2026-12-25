@@ -1,0 +1,10 @@
+{
+  "about": "The legs of someone in trousers on a sofa, both feet on the floor. The rest of them is a picture.",
+  "size": [0.6, 0.66, 1.3],
+  "parts": [
+    {"name":"left leg","tube":[[-0.085,0.52,0.12,0.165],[-0.125,0.535,-0.3,0.15],[-0.128,0.5,-0.36,0.135],[-0.125,0.08,-0.36,0.105]],"round":7,"steps":2,"color":"#1d1c21"},
+    {"name":"left shoe","ball":[0.095,0.09,0.28],"at":[-0.135,0.045,-0.42],"turn":[0,12,0],"round":6,"steps":5,"color":"#0e0d11","shine":0.4},
+    {"name":"right leg","tube":[[0.085,0.52,0.12,0.165],[0.125,0.535,-0.3,0.15],[0.128,0.5,-0.36,0.135],[0.125,0.08,-0.36,0.105]],"round":7,"steps":2,"color":"#1d1c21"},
+    {"name":"right shoe","ball":[0.095,0.09,0.28],"at":[0.135,0.045,-0.42],"turn":[0,-12,0],"round":6,"steps":5,"color":"#0e0d11","shine":0.4}
+  ]
+}

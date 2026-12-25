@@ -1,0 +1,10 @@
+{
+  "about": "A small black machine that hands out key cards through a slot with a brass lip in its top.",
+  "size": [0.15,0.09,0.12],
+  "parts": [
+    {"name": "foot", "block": [0.15, 0.012, 0.12], "at": [0, 0, 0], "facets": true, "color": "#c2974e", "shine": 0.7, "mirror": 0.3},
+    {"name": "box", "block": [0.142, 0.07, 0.112], "at": [0, 0.012, 0], "facets": true, "color": "#232125", "shine": 0.5, "mirror": 0.06, "taper": 0.94},
+    {"name": "lip", "block": [0.108, 0.006, 0.026], "at": [0, 0.081, 0.005], "facets": true, "color": "#c2974e", "shine": 0.7, "mirror": 0.3},
+    {"name": "slot", "block": [0.096, 0.003, 0.012], "at": [0, 0.0862, 0.005], "facets": true, "color": "#050506"}
+  ]
+}

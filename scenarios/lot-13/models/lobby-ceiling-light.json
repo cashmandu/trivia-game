@@ -1,0 +1,11 @@
+{
+  "about": "A panel of warm light in a brass frame, for a coffer.",
+  "size": [1.4, 0.08, 1.9],
+  "parts": [
+    {"block": [1.28, 0.06, 1.78], "at": [0, 0.02, 0], "color": "#ffe9c4", "glow": true},
+    {"block": [0.06, 0.08, 1.9], "at": [-0.67, 0, 0], "color": "#c0903f", "shine": 0.75, "mirror": 0.25},
+    {"block": [1.28, 0.08, 0.06], "at": [0, 0, -0.92], "color": "#c0903f", "shine": 0.75, "mirror": 0.25},
+    {"block": [0.06, 0.08, 1.9], "at": [0.67, 0, 0], "color": "#c0903f", "shine": 0.75, "mirror": 0.25},
+    {"block": [1.28, 0.08, 0.06], "at": [0, 0, 0.92], "color": "#c0903f", "shine": 0.75, "mirror": 0.25}
+  ]
+}

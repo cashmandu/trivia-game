@@ -8,6 +8,7 @@
 - No two people near each other share a face or the colour of their clothes.
 - A champagne glass in the right hand.
 - Outside the museum the same rule holds for passers-by.
+- **In the lobby of Lot 13** there are 11, `lobby guest 1` to `11`. Five sit in the two lounges and six stand around talking. They are guests of the four-door room upstairs, in the same clothes, whom Carter meets much later. So nobody in the museum hall, which she sees first, looks like them. Whoever changes the clothes of one changes them in both rooms.
 - On chairs they are quieter still. Whoever bids has a paddle in the hand that is further from the aisle.
 
 **Pictures:** `G1` to `G8` for the eight, `A1` and `A2` for the gestures of the first two, `10` and `C6` for the seated ones, `M8` and `M9` for turning and startled. In [`workshop/pictures`](../../workshop/pictures/README.md).

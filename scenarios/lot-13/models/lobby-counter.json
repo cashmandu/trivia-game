@@ -1,0 +1,21 @@
+{
+  "about": "The reception counter without its top: walnut slats between two slabs of marble, with a base and a strip of brass.",
+  "size": [4.8,0.99,0.75],
+  "parts": [
+    {"name": "end", "block": [0.09, 0.99, 0.75], "at": [-2.355, 0, 0], "facets": true, "color": "#978d7f", "shine": 0.5},
+    {"name": "end", "block": [0.09, 0.99, 0.75], "at": [2.355, 0, 0], "facets": true, "color": "#978d7f", "shine": 0.5},
+    {"name": "base", "block": [4.62, 0.12, 0.555], "at": [0, 0, -0.0375], "facets": true, "color": "#c2974e", "shine": 0.7, "mirror": 0.3},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [-2.1, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [-1.68, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [-1.26, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [-0.84, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [-0.42, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [0, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [0.42, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [0.84, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [1.26, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [1.68, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "slats", "block": [0.42, 0.8, 0.54], "at": [2.1, 0.12, -0.03], "facets": true, "color": "#6d452a", "shine": 0.3, "stones": {"size": [0.1, 12], "joint": 0.022, "colors": ["#74492c", "#6b4328", "#7b4f31", "#6f462a"], "gap": "#2c190d", "rough": 0, "uneven": 0}},
+    {"name": "strip", "block": [4.62, 0.07, 0.555], "at": [0, 0.92, -0.0375], "facets": true, "color": "#c2974e", "shine": 0.7, "mirror": 0.3}
+  ]
+}

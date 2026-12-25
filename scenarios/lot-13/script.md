@@ -1,6 +1,6 @@
 # Lot 13
 
-The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more, but here the admirer asks about a different capital city each time.
+The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more. Here Carter comes in through a lobby and takes an elevator up to the gala, and the admirer asks about a different capital city each time.
 
 Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there. After a wrong answer that kills her, the Director chooses to restart from the last line before that question or from the beginning.
 
@@ -28,11 +28,27 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*She climbs out, the door falls shut behind her, and she walks up the red carpet. The concierge stands beside the door with the guest list in his hand.*
+*She climbs out, the door falls shut behind her, and she walks up the red carpet and in through the open front door.*
+
+## The lobby
+
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter stops and looks around.*
+
+**Carter:** Oh my God. It smells like money in here.
+
+**Director:** The gala is upstairs, and it’s private. Get reception to let you up.
+
+**Carter** (on her way to the counter): Easy. People love me.
+
+*The concierge types with his eyes down. She only sees the back of his computer, which hides his hands.*
+
+**Carter:** Hi! I’m here for the private party. The one upstairs.
+
+*He looks up.*
 
 **Concierge** (in a language picked at random each time): Good evening madam, what is your name?
 
-**Carter:** Uhhh… *(for a very long time, looking at him, the list, her shoes and the sky)*
+**Carter:** Uhhh… *(for a very long time, looking at him, his computer, the counter and the wall behind him)*
 
 ## Question 0: the guest list
 
@@ -51,31 +67,89 @@ No timer. The room freezes. The phrase is what he just said, in the language tha
 - Irish: Tráthnóna maith duit, a bhean uasal. Cad is ainm duit?
 - Swahili: Habari za jioni, mama. Jina lako ni nani?
 
-The clue is the list in his hand, although it only shows its back.
+The clue is his computer, which has the guest list on it, although she only sees its back.
 
 - **A. Welcome in, madam.** Director: "He said welcome in."
-  - *She walks past him.*
+  - *She sets off for the elevator.*
 - **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
 - **C. How are you tonight, madam?** Director: "He asked how you are tonight."
   - Carter (bubbly): "I’m great!"
-  - *She walks past him.*
+  - *She sets off for the elevator.*
 - **D. Watch your step, madam.** Director: "He told you to watch your step."
-  - *She steps very carefully over nothing, right past him and into the hall.*
+  - *She steps very carefully over nothing, along the counter and on towards the elevator.*
   - Carter: "Okay… thank you."
 
-*After every wrong answer the concierge raises his free hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip and pulls out a Desert Eagle with the hand that does not hold the clipboard. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the sky, or at the ceiling if she got inside.* Concierge: "Next, please."
+*After every wrong answer the concierge raises his hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip, pulls out a Desert Eagle and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby.* Concierge: "Next, please."
 
-**Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, he was only holding a list of them.
+**Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, the list was on his side of the computer.
 
-## Arrival
+## The key card
 
 **Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
 
-*The concierge glances at his list and motions her in with his free hand. He stays where he is, beside the door.*
+*The concierge looks down and types, then looks up again.*
 
-**Carter** (to the concierge, on the way in): Bye! Love the jacket.
+**Concierge:** Of course. Top floor, Miss Vanderschnoot.
 
-*She walks into the museum hall, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time.*
+*A small machine on the counter pushes out a black key card, and he points at it.*
+
+**Concierge:** Your key for the elevator.
+
+*She takes the card and holds it up.*
+
+**Carter:** Ooh, it matches my gloves! Thanks. Love the jacket.
+
+*She walks around the counter to the elevator beside it and holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around, and the doors close.*
+
+## Going up
+
+*The elevator rises from 0 to 5, with music. She looks at the doors and up at the number.*
+
+**Carter:** Okay, quick question. Who is Cornucopia Vanderschnoot?
+
+**Director:** Old money. She never asks what anything costs.
+
+**Carter:** And when I’m not her?
+
+**Director:** Agent Carter, CIA. You almost told reception.
+
+*She turns to the glass. The street sinks away below her, and behind the roofs the whole city comes into view.*
+
+**Carter:** Ooh, pretty.
+
+**Director:** Focus. There’s an auction up there that doesn’t officially exist. You’re buying Lot 13 before somebody worse does.
+
+**Carter:** Is it shoes?
+
+**Director:** It’s not shoes.
+
+**Carter:** Why’d you pick me, anyway? You have, like, a whole building of agents.
+
+**Director:** They all look like agents. You look lost.
+
+**Carter:** Aw. Thank you.
+
+**Director:** I see and hear everything you do. If you don’t know something, ask me.
+
+**Carter:** And if you don’t know?
+
+**Director:** Then I guess, and we find out.
+
+**Carter:** We?
+
+**Director:** You.
+
+*She turns back to the doors.*
+
+**Director:** Top floor. From here on, you’ve never heard of me.
+
+**Carter:** Never heard of who?
+
+**Director:** Perfect.
+
+## Arrival
+
+*A bell rings and the doors open. She steps out into the museum hall upstairs, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time.*
 
 ## Question ½: the admirer
 

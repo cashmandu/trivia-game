@@ -1,0 +1,11 @@
+{
+  "about": "A slim brass floor lamp with a linen shade.",
+  "size": [0.5, 1.75, 0.5],
+  "parts": [
+    {"name": "foot", "loft": [[0, 0.32, 0.32], [0.022, 0.31, 0.31], [0.03, 0.05, 0.05]], "round": 14, "steps": 1, "color": "#a17c3f", "shine": 0.7, "mirror": 0.4},
+    {"tube": [[0, 0.02, 0, 0.028], [0, 1.45, 0, 0.028]], "round": 5, "steps": 1, "thin": true, "color": "#a17c3f", "shine": 0.7, "mirror": 0.4, "name": "stem"},
+    {"name": "shade", "loft": [[1.38, 0.46, 0.46], [1.68, 0.38, 0.38]], "round": 16, "steps": 1, "color": "#ffdfa8", "glow": true},
+    {"name": "edge", "loft": [[1.368, 0.468, 0.468], [1.394, 0.468, 0.468]], "round": 16, "steps": 1, "color": "#a17c3f", "shine": 0.7, "mirror": 0.4},
+    {"name": "edge", "loft": [[1.666, 0.388, 0.388], [1.692, 0.388, 0.388]], "round": 16, "steps": 1, "color": "#a17c3f", "shine": 0.7, "mirror": 0.4}
+  ]
+}

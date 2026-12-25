@@ -1,0 +1,7 @@
+{
+  "about": "A small black spot for the ceiling, with a lit lens.",
+  "parts": [
+    {"name":"housing","loft":[[0.02,0.17,0.17],[0.2,0.17,0.17],[0.26,0.09,0.09]],"round":10,"steps":1,"color":"#2a2421","shine":0.3},
+    {"name":"lens","loft":[[0,0.13,0.13],[0.03,0.15,0.15]],"round":10,"steps":1,"color":"#fff0d2","glow":true}
+  ]
+}

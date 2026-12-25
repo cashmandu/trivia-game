@@ -14,6 +14,8 @@ Smart, not nerdy. Short sentences. Tired of Carter and fond of her. She jokes ra
 >
 > “That’s above your pay grade.” “What’s my pay grade?” “Exactly.”
 >
+> “They all look like agents. You look lost.”
+>
 > “He’s running, Carter. That’s your cue.”
 
 ## What they look like
@@ -27,5 +29,6 @@ Only her desk: `46` to `53` in [`workshop/pictures`](../../workshop/pictures/REA
 ## Watch out for
 
 - She never says what Lot 13 is, and never shows that she expected what happens at the end.
+- In the elevator in Lot 13 she explains the evening: who Carter is pretending to be, that the auction officially doesn’t exist, that Carter has to buy Lot 13 before somebody worse does, and that she sees and hears everything. Asked why she picked Carter, she only says that the others all look like agents and Carter looks lost. Nothing there may sound as if there were more behind it.
 - One look at the handbag that lasts a little too long is the only hint she gives. It always has a harmless explanation.
 - A classical quotation or a riddle. It was tried and dropped: too clever.

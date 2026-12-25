@@ -1,0 +1,15 @@
+{
+  "about": "The ceiling lamp of the elevator: milk glass between thin bars of brass.",
+  "size": [1.46,0.05,1.4],
+  "parts": [
+    {"block":[1.46,0.02,1.4],"at":[0,0.02,0],"color":"#ffefd2","glow":true},
+    {"block":[0.018,0.02,1.4],"at":[-0.73,0,0],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[0.018,0.02,1.4],"at":[-0.36,0,0],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[0.018,0.02,1.4],"at":[0.36,0,0],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[0.018,0.02,1.4],"at":[0.73,0,0],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[1.46,0.02,0.018],"at":[0,0,-0.7],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[1.46,0.02,0.018],"at":[0,0,-0.34],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[1.46,0.02,0.018],"at":[0,0,0.34],"color":"#8f6a30","shine":0.35,"thin":true},
+    {"block":[1.46,0.02,0.018],"at":[0,0,0.7],"color":"#8f6a30","shine":0.35,"thin":true}
+  ]
+}

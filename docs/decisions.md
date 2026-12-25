@@ -63,6 +63,8 @@ What was decided, what was tried and turned down, and what is still open. It is 
 
 ## The first mission
 
+- **Lot 13 begins in a museum lobby** (25 December 2026). Cashus asked for the lobby with a reception counter, a key card, and an elevator with a talk with the Director. The rest of the story starts when Carter steps out upstairs. Before that, the concierge stood at the front door with a clipboard, and the museum hall was right behind it. The original stays that way.
+- **What Claude chose for the new beginning,** and what is easy to change: all the new words, the look of the lobby, that the back of the elevator is glass, and that the concierge's question about her name stays and moved to the counter.
 - The goal is an object, not a person, and nobody says what it is. Before that it was about finding a buyer and stopping a weapons shipment.
 - The object is a **tanning bed**. Before that it was a gold makeup compact in a brass case. That earlier version is finished, but only the one with the bed goes into this repository.
 - **It brings both stories together:** the plot is the new one, and the questions Garret wrote for the first version stay in it word for word.
@@ -70,7 +72,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - The auction question has four things on stage with four different Roman numerals. One is the bed.
 - The buyer pushes the bed down the hallway on its wheels.
 - **Lot 13 stops once he is out of view** (25 December). Everything after that is cut and [kept](story/mission-1/after-the-chase.md): the coatroom, the curb and the fall through time.
-- **The banana is in the opening of Lot 13,** in a hallway with art between the first room and the four-door room, taped to the middle of a white canvas. Its guard has the same face as before and wears red. In the original it stays in the back hallway.
+- **The banana comes early in Lot 13,** in a hallway with art between the museum hall and the four-door room, taped to the middle of a white canvas. Its guard has the same face as before and wears red. In the original it stays in the back hallway.
 - When Carter picks up the banana, it is a flat picture like her hand, because the hand has to close around it. Everywhere else it is a model.
 - **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word. Three are waiting there now.
 - The house never says "thirteen", so Lot 13 is printed as XLIV. (Claude's idea, not turned down.)

@@ -1,0 +1,10 @@
+{
+  "about": "A black key card with a gold edge and a small gold emblem, 86 by 54 millimetres.",
+  "size": [0.086,0.054,0.003],
+  "parts": [
+    {"name": "edge", "block": [0.086, 0.054, 0.0016], "at": [0, 0, 0], "facets": true, "color": "#e2b552", "shine": 0.6, "mirror": 0.15},
+    {"name": "face", "block": [0.0764, 0.0444, 0.0026], "at": [0, 0.0048, 0], "facets": true, "color": "#141217", "shine": 0.2},
+    {"name": "emblem", "skin": [[[0, 0.0175, 0.0015], [-0.0095, 0.027, 0.0015]], [[0.0095, 0.027, 0.0015], [0, 0.0365, 0.0015]]], "color": "#e2b552", "shine": 0.6, "mirror": 0.15},
+    {"name": "emblem", "skin": [[[0, 0.0175, -0.0015], [0.0095, 0.027, -0.0015]], [[-0.0095, 0.027, -0.0015], [0, 0.0365, -0.0015]]], "color": "#e2b552", "shine": 0.6, "mirror": 0.15}
+  ]
+}

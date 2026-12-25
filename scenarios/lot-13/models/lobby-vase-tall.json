@@ -1,0 +1,8 @@
+{
+  "about": "A tall dark green vase with a long neck and gold at the foot and the mouth.",
+  "parts": [
+    {"name":"ring","loft":[[0,0.24,0.24],[0.05,0.24,0.24]],"round":14,"steps":1,"color":"#c8923a","shine":0.7},
+    {"name":"body","loft":[[0.05,0.2,0.2],[0.3,0.34,0.34],[0.62,0.4,0.4],[0.88,0.28,0.28],[1.1,0.12,0.12],[1.4,0.1,0.1],[1.52,0.17,0.17]],"round":14,"color":"#24493b","shine":0.7},
+    {"name":"ring","loft":[[1.52,0.19,0.19],[1.56,0.19,0.19]],"round":14,"steps":1,"color":"#c8923a","shine":0.7}
+  ]
+}

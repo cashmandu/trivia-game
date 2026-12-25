@@ -1,6 +1,6 @@
 # After the chase: what Lot 13 used to end with
 
-On 25 December 2026 Cashus cut Lot 13 off where the buyer runs down the hallway and out of view, and moved the banana into the opening. This is everything that came after that, word for word. Nothing here goes back in unless Cashus asks for it.
+On 25 December 2026 Cashus cut Lot 13 off where the buyer runs down the hallway and out of view, and moved the banana to the start of the evening. This is everything that came after that, word for word. Nothing here goes back in unless Cashus asks for it.
 
 **To play it,** put the version from before the cut in a folder of its own and start it there:
 
@@ -11,6 +11,8 @@ npm start
 ```
 
 Its scenes, rooms, pictures, sounds and models are all in that commit too, in `scenarios/lot-13`. To bring one back, such as the captain: `git checkout 604f7d1 -- scenarios/lot-13/art/captain.png`. The original, "The Last Lot", still has the coatroom, the pier, the curb and the scrapyard in the game, with the same two questions.
+
+**What has changed since.** The museum hall, the hallway and the coatroom are upstairs now, and the street is on the ground floor, with a lobby and an elevator in between. So the ways from up there to the street, such as Carter pushing the bed out over the red carpet, need a new route before this can come back.
 
 **What went out with it**
 

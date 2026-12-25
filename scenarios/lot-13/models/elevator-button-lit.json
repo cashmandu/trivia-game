@@ -1,0 +1,8 @@
+{
+  "about": "A round button that is lit: laid over the top one.",
+  "size": [0.05,0.05,0.02],
+  "parts": [
+    {"loft":[[0,0.05,0.05],[0.009,0.05,0.05]],"round":14,"steps":1,"at":[0,0.025,0.005],"turn":[-90,0,0],"color":"#ffb43c","glow":true},
+    {"loft":[[0,0.034,0.034],[0.011,0.03,0.03]],"round":14,"steps":1,"at":[0,0.025,0.004],"turn":[-90,0,0],"color":"#fff3c8","glow":true}
+  ]
+}
