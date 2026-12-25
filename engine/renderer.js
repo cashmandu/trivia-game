@@ -173,10 +173,10 @@ export class Renderer {
         ];
       })
       .filter(Boolean);
-    const rims = [];
+    const rims = new Array(ids.size + 1).fill(null); // by number, the light on the edges of each thing
     this.soft = new Uint8Array(ids.size + 1); // by number, the solid things that are lit as people are
     for (const thing of showing) if (thing.soft) this.soft[ids.get(thing)] = 1;
-    for (const thing of showing) if (!thing.swims) rims[ids.get(thing) - 1] = rimOf(thing, stage.camera, this.view.focal, lamps);
+    for (const thing of showing) if (!thing.swims) rims[ids.get(thing)] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
     for (const sign of signsOf(stage)) this.sign(sign, room.ambient, lamps, stage);
     if (!shows) {

@@ -4,7 +4,7 @@
 // that shows the same spot of the same thing keeps the light it had.
 
 import { CLEAR, pack } from './surface.js';
-import { eased, gleam, lampsReaching, misses, parts, reachingSpot, stillReaching } from './lighting.js';
+import { FROM_THE_SIDE, eased, gleam, lampsReaching, misses, parts, reachingSpot, smooth, stillReaching } from './lighting.js';
 import { isOver, leftBy } from './shading.js';
 
 const AREA = 80; // pixels; lamps are first chosen for a part of the picture this big,
@@ -15,6 +15,8 @@ const MOST_EDGED = 48; // lamps with something in their way that a block keeps a
 const FLAT = 0.0006; // and less than this out of line, on a piece without folds
 const CLOSE = 0.04; // two pixels of one thing that differ less than this in distance are beside each other on it
 const NO_RIM = [0, 0, 0];
+const NUMBERS = 13; // about each of the lamps that nothing is in the way of
+const [AIMED, BLOCKED] = [1, 2]; // one of those: a spotlight, and a lamp that has something in its way after all, because too many have
 const GLINT = 150; // how bright a glint on something polished can get, out of 255
 const ALIKE = 0.998; // two spots on a model this close to facing the same way get the same light
 const MOST_WAYS = 60000; // that something flat can face, before it starts to count again
@@ -39,6 +41,7 @@ export class RoomLight {
     this.boxes = new Float64Array(Math.ceil(width / BLOCK) * Math.ceil(height / BLOCK) * 6); // what part of the room each block shows
     this.last = null; // the view, lamps and shadows of last time
     this.even = []; // the lamps whose light falls evenly on the block being worked on,
+    this.plain = new Float64Array(64 * NUMBERS); // all that their light depends on, side by side, which is much quicker to read
     this.edged = []; // and those with something in the way for some of it
     this.marks = new Float32Array((SPARE + 1) * MOST_EDGED); // what each of those shows of itself to the first pixel of each group
     this.asked = new Uint8Array(GROUPS * GROUPS); // 1 for the groups that have those
@@ -47,7 +50,7 @@ export class RoomLight {
     this.glint = new Float64Array(3); // and what shines off it
   }
 
-  /** The renderer has drawn the room, unlit. rims has the light on the edges of each thing. */
+  /** The renderer has drawn the room, unlit. rims has the light on the edges of each thing, by its number. */
   draw(renderer, { ambient = '#ffffff', walls }, lamps, shadows, rims) {
     const { width, height } = renderer.surface;
     this.base = parts(ambient);
@@ -142,16 +145,9 @@ export class RoomLight {
 
   /** A block whose light is still right. Mostly its pixels even come out the same. */
   again(renderer, { left, top, right, bottom }, shadows) {
-    const { width, pixels } = renderer.surface;
-    const [low, high] = this.boxOf(left, top, width);
+    const [low, high] = this.boxOf(left, top, renderer.surface.width);
     const dark = this.sameShadows ? shadows : shadows.filter((shadow) => isOver(shadow, low, high));
-    for (let y = top; y < bottom; y++) {
-      for (let index = y * width + left; index < y * width + right; index++) {
-        if (this.depth[index] === NOTHING) continue;
-        if (this.paint[index] === pixels[index] && this.result[index] !== CLEAR && (this.sameShadows || !renderer.ground[index])) pixels[index] = this.result[index];
-        else this.finish(renderer, index, index - y * width, y, dark);
-      }
-    }
+    this.finish(renderer, left, top, right, bottom, dark, true);
   }
 
   /** Where in the room is each pixel of a block? Gives false if no lamp can light any of them. */
@@ -190,13 +186,14 @@ export class RoomLight {
   /** Light a block. near has the lamps that can reach it. */
   block(renderer, { left, top, right, bottom, low, high }, near, dark) {
     const { width } = renderer.surface;
-    const { known, depth, marks } = this;
+    const { known, marks } = this;
     this.even.length = this.edged.length = 0;
     for (const { lamp, walls } of near) {
       const view = lamp.view && !lamp.view.isClear(low, high) ? lamp.view : null;
       const list = (walls.length || view) && this.edged.length < MOST_EDGED ? this.edged : this.even;
       list.push({ lamp, walls, view });
     }
+    this.layOut(this.even);
     // Light barely changes from one pixel to the next, except at the edge of a
     // shadow. So first ask the lamps once for every two by two.
     for (let y = top, down = 0; y < bottom; y += 2, down++) {
@@ -230,14 +227,9 @@ export class RoomLight {
             else this.ask(renderer, index, SPARE);
           }
         }
-        for (let py = y; py < y + 2 && py < bottom; py++) {
-          for (let px = x; px < x + 2 && px < right; px++) {
-            const index = py * width + px;
-            if (depth[index] !== NOTHING) this.finish(renderer, index, px, py, dark);
-          }
-        }
       }
     }
+    this.finish(renderer, left, top, right, bottom, dark, false);
   }
 
   /** Are four pixels on one flat piece, without a fold or a dent between them? */
@@ -291,44 +283,122 @@ export class RoomLight {
     }
   }
 
+  /** Lay out the numbers of some lamps for ask(). */
+  layOut(lamps) {
+    if (this.plain.length < lamps.length * NUMBERS) this.plain = new Float64Array(lamps.length * NUMBERS * 2);
+    const { plain } = this;
+    for (let k = 0, i = 0; k < lamps.length; k++, i += NUMBERS) {
+      const { lamp, walls, view } = lamps[k];
+      plain[i] = lamp.x;
+      plain[i + 1] = lamp.y;
+      plain[i + 2] = lamp.z;
+      plain[i + 3] = lamp.reach * lamp.reach;
+      plain[i + 4] = lamp.tint[0];
+      plain[i + 5] = lamp.tint[1];
+      plain[i + 6] = lamp.tint[2];
+      plain[i + 7] = lamp.bounce;
+      plain[i + 8] = walls.length || view ? BLOCKED : lamp.toward ? AIMED : 0;
+      plain[i + 9] = lamp.towardX;
+      plain[i + 10] = lamp.towardY;
+      plain[i + 11] = lamp.towardZ;
+      plain[i + 12] = lamp.outer;
+    }
+  }
+
   /** Ask the lamps for the light on a pixel, and note for its group what each edged one shows of itself there. */
   ask(renderer, index, group) {
-    const { owner, facing, normals, slopes, shine, view, soft } = renderer;
-    const { places, light, sheen, spot, sum, glint, even, edged } = this;
+    const { owner, facing, normals, slopes, shine, view: { eye }, soft } = renderer;
+    const { places, light, sheen, spot, sum, glint, even, plain, edged } = this;
     const i = index * 3;
     this.note(renderer, index);
     const round = this.way[index] === 0;
     let upright = false;
     if (round) {
-      const length = Math.sqrt(slopes[i] ** 2 + slopes[i + 1] ** 2 + slopes[i + 2] ** 2) || 1;
-      for (let k = 0; k < 3; k++) spot[3 + k] = slopes[i + k] / length;
+      const sx = slopes[i];
+      const sy = slopes[i + 1];
+      const sz = slopes[i + 2];
+      const length = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1;
+      spot[3] = sx / length;
+      spot[4] = sy / length;
+      spot[5] = sz / length;
       upright = soft[owner[index]] === 1;
     } else {
       const flat = normals[facing[index]];
-      for (let k = 0; k < 3; k++) spot[3 + k] = flat.normal[k];
+      const { normal } = flat;
+      spot[3] = normal[0];
+      spot[4] = normal[1];
+      spot[5] = normal[2];
       upright = flat.upright;
     }
-    for (let k = 0; k < 3; k++) {
-      spot[k] = places[i + k];
-      sum[k] = glint[k] = 0;
-    }
+    const x = (spot[0] = places[i]);
+    const y = (spot[1] = places[i + 1]);
+    const z = (spot[2] = places[i + 2]);
+    const nx = spot[3];
+    const ny = spot[4];
+    const nz = spot[5];
     const polish = shine[index];
+    let red = 0;
+    let green = 0;
+    let blue = 0;
+    glint[0] = glint[1] = glint[2] = 0;
+    // Nothing is in the way of most lamps, so this is misses() and reachingSpot() without the walls and shadows.
+    for (let k = 0, at = 0; k < even.length; k++, at += NUMBERS) {
+      const kind = plain[at + 8];
+      if (kind === BLOCKED) {
+        if (misses(even[k].lamp, spot)) continue;
+        sum[0] = red;
+        sum[1] = green;
+        sum[2] = blue;
+        this.reach(even[k], upright, round, upright ? owner[index] : 0, polish, eye);
+        red = sum[0];
+        green = sum[1];
+        blue = sum[2];
+        continue;
+      }
+      const dx = plain[at] - x;
+      const dy = plain[at + 1] - y;
+      const dz = plain[at + 2] - z;
+      const squared = dx * dx + dy * dy + dz * dz;
+      const most = plain[at + 3];
+      if (squared >= most) continue;
+      const distance = Math.sqrt(squared) || 0.001;
+      const toward = (dx * nx + dy * ny + dz * nz) / distance; // 1 if the surface faces the lamp
+      if (toward <= 0 && !upright && !round) continue; // the lamp is behind this surface
+      const bounce = plain[at + 7];
+      let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * toward : Math.max(0, toward);
+      if (kind === AIMED) {
+        const along = -(dx * plain[at + 9] + dy * plain[at + 10] + dz * plain[at + 11]) / distance;
+        const outer = plain[at + 12];
+        straight = along <= outer ? 0 : straight * smooth((along - outer) / (even[k].lamp.inner - outer));
+      }
+      if (straight === 0 && bounce === 0) continue;
+      const far = squared / most;
+      const amount = (1 - far) * (1 - far) * (straight + bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * toward : 0.5 + 0.5 * toward));
+      red += plain[at + 4] * amount;
+      green += plain[at + 5] * amount;
+      blue += plain[at + 6] * amount;
+      if (polish !== 0) this.shines(even[k].lamp, amount * polish * gleam(even[k].lamp, spot, eye));
+    }
+    sum[0] = red;
+    sum[1] = green;
+    sum[2] = blue;
     const self = upright ? owner[index] : 0;
-    for (let k = 0; k < even.length; k++) if (!misses(even[k].lamp, spot)) this.reach(even[k], upright, round, self, polish, view.eye);
     for (let k = 0; k < edged.length; k++) {
       spot[7] = 1;
-      if (!misses(edged[k].lamp, spot)) this.reach(edged[k], upright, round, self, polish, view.eye);
+      if (!misses(edged[k].lamp, spot)) this.reach(edged[k], upright, round, self, polish, eye);
       this.marks[group * MOST_EDGED + k] = spot[7];
     }
-    for (let k = 0; k < 3; k++) {
-      light[i + k] = sum[k];
-      sheen[i + k] = glint[k];
-    }
+    light[i] = sum[0];
+    light[i + 1] = sum[1];
+    light[i + 2] = sum[2];
+    sheen[i] = glint[0];
+    sheen[i + 1] = glint[1];
+    sheen[i + 2] = glint[2];
   }
 
   /** Add what one lamp gives the pixel at this.spot to this.sum, and its glint if the pixel is polished. */
   reach({ lamp, walls, view }, upright, round, self, polish, eye) {
-    const { spot, sum, glint } = this;
+    const { spot, sum } = this;
     reachingSpot(lamp, spot, upright, walls, view, round, self);
     const amount = spot[6];
     if (amount === 0) return;
@@ -337,41 +407,60 @@ export class RoomLight {
     sum[1] += tint[1] * amount;
     sum[2] += tint[2] * amount;
     if (polish === 0) return;
-    const share = amount * polish * gleam(lamp, spot, eye);
+    this.shines(lamp, amount * polish * gleam(lamp, spot, eye));
+  }
+
+  /** Add a lamp's glint. */
+  shines({ tint }, share) {
+    const { glint } = this;
     glint[0] += tint[0] * share;
     glint[1] += tint[1] * share;
     glint[2] += tint[2] * share;
   }
 
-  /** Give a pixel its colour, now that the light on it is known. */
-  finish(renderer, index, x, y, dark) {
-    const { surface, ground, mirror, view } = renderer;
-    const { places, light, sheen, base } = this;
-    const i = index * 3;
-    const paint = surface.pixels[index];
-    const red = base[0] + light[i];
-    const green = base[1] + light[i + 1];
-    const blue = base[2] + light[i + 2];
-    const bright = Math.max(red, green, blue);
-    let kept = bright <= 1 ? 1 : eased(red, green, blue); // and what shadows leave of it
-    if (ground[index] && dark.length) kept *= leftBy(dark, places, i);
-    if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * this.mirrorAt(renderer, index, view.eye);
-    const rim = this.rims[renderer.owner[index] - 1];
-    const edge = rim ? this.rimAt(renderer, rim, index, x, y) : NO_RIM;
-    let r = (paint & 255) * red * kept + edge[0] + sheen[i] * GLINT;
-    let g = ((paint >> 8) & 255) * green * kept + edge[1] + sheen[i + 1] * GLINT;
-    let b = ((paint >> 16) & 255) * blue * kept + edge[2] + sheen[i + 2] * GLINT;
-    if (r > 255 || g > 255 || b > 255) {
-      // Too bright for the screen: as in solidOf(), but this runs for every pixel.
-      const over = Math.max(r, g, b) / 255;
-      r /= over;
-      g /= over;
-      b /= over;
+  /**
+   * Give the pixels of a block their colours, now that the light on them is
+   * known. `again` is for a block whose light is as it was: a pixel that has the
+   * same paint as before then gets the same colour, unless a shadow has moved.
+   */
+  finish(renderer, left, top, right, bottom, dark, again) {
+    const { ground, mirror, owner, view: { eye }, surface: { width, pixels } } = renderer;
+    const { places, light, sheen, base, rims, result, paint: before, depth, sameShadows } = this;
+    const [baseRed, baseGreen, baseBlue] = base;
+    for (let y = top; y < bottom; y++) {
+      for (let x = left; x < right; x++) {
+        const index = y * width + x;
+        if (depth[index] === NOTHING) continue;
+        const paint = pixels[index];
+        if (again && before[index] === paint && result[index] !== CLEAR && (sameShadows || !ground[index])) {
+          pixels[index] = result[index];
+          continue;
+        }
+        const i = index * 3;
+        const red = baseRed + light[i];
+        const green = baseGreen + light[i + 1];
+        const blue = baseBlue + light[i + 2];
+        let kept = red <= 1 && green <= 1 && blue <= 1 ? 1 : eased(red, green, blue); // and what shadows leave of it
+        if (dark.length && ground[index]) kept *= leftBy(dark, places, i);
+        if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * this.mirrorAt(renderer, index, eye);
+        const rim = rims[owner[index]];
+        const edge = rim ? this.rimAt(renderer, rim, index, x, y) : NO_RIM;
+        let r = (paint & 255) * red * kept + edge[0] + sheen[i] * GLINT;
+        let g = ((paint >> 8) & 255) * green * kept + edge[1] + sheen[i + 1] * GLINT;
+        let b = ((paint >> 16) & 255) * blue * kept + edge[2] + sheen[i + 2] * GLINT;
+        if (r > 255 || g > 255 || b > 255) {
+          // Too bright for the screen: as in solidOf(), but this runs for every pixel.
+          const over = Math.max(r, g, b) / 255;
+          r /= over;
+          g /= over;
+          b /= over;
+        }
+        const lit = pack(r, g, b);
+        pixels[index] = lit;
+        before[index] = paint;
+        result[index] = rim ? CLEAR : lit;
+      }
     }
-    surface.pixels[index] = pack(r, g, b);
-    this.paint[index] = paint;
-    if (rim) this.result[index] = CLEAR;
-    else this.result[index] = surface.pixels[index];
   }
 
   /** How bright the room is that a polished pixel shows. */

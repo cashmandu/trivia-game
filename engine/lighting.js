@@ -8,7 +8,7 @@ import { isShown } from './mounts.js';
 export const SWING = 88; // degrees a door turns to be fully open
 export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
 const BRIGHTEST = 0.35; // how far past its painted colour the light can push something
-const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
+export const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
 const HIGH = 100; // metres; past the top and bottom of any room
 const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
@@ -207,7 +207,7 @@ function inBeam({ x, y, z, toward, half }, low, high) {
   return Math.acos(Math.max(-1, Math.min(1, along))) < half + Math.asin(radius / far);
 }
 
-const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /** What to multiply light by so bright spots level off instead of bleaching. */
 export function eased(r, g, b) {

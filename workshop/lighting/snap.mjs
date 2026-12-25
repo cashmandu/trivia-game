@@ -6,7 +6,7 @@ import { serialize } from 'node:v8';
 import { open, playScene } from '../tools/game.mjs';
 
 const [folder, ...wanted] = process.argv.slice(2);
-const world = await open('lot-13');
+const world = await open(process.env.MISSION ?? 'lot-13');
 const moments = wanted.map((word) => {
   const [, name, scene, seconds, more = 1] = /^(.+?)=(.+)@([\d.]+)(?:\+(\d+))?$/.exec(word);
   return { name, scene, first: Math.round(seconds * 12), more: Number(more) };
