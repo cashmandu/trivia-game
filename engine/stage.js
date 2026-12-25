@@ -203,8 +203,10 @@ export class Stage {
     const across = right * Math.cos(yaw) - ahead * Math.sin(yaw); // -1 left, 1 right
     const away = right * Math.sin(yaw) + ahead * Math.cos(yaw); // -1 toward, 1 away
     // Going slantwise they keep to the side they showed, or they would flip to and fro round a corner.
-    const fits = (part, way) => part > (walk?.way === way ? 0.6 : 0.7);
-    const way = fits(away, 'away') ? 'away' : fits(Math.abs(across), 'across') ? 'across' : 'toward';
+    const fits = (part, way, least) => part > (walk?.way === way ? least - 0.1 : least);
+    // Whoever pushes shows their side for longer: from behind nobody sees that they hold on.
+    const [behind, beside] = pushing ? [0.87, 0.5] : [0.7, 0.7];
+    const way = fits(away, 'away', behind) ? 'away' : fits(Math.abs(across), 'across', beside) ? 'across' : 'toward';
     return { speed, across, away, way }; // the speed is in metres per second
   }
 
