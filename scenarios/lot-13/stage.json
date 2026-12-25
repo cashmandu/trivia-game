@@ -6980,6 +6980,14 @@
           "model": "models/casement.json",
           "covers": false
         },
+        "side door jamb": {
+          "label": "Inside the wall beside the side door, where the piece of wall is too narrow to stop light",
+          "shape": "panel",
+          "size": [0.5,7.25],
+          "at": [-61,1.48,7.99],
+          "facing": "north",
+          "color": "#6d2430"
+        },
         "night sky": {
           "label": "City",
           "shape": "model",
