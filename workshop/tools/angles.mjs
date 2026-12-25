@@ -6,7 +6,8 @@
 //
 // 0 degrees is straight at her, 90 across her view and 180 straight away.
 // Lists what is more than 30 degrees off for two pictures or longer, and with
-// --all every walk. Pushing is left out, because hands have to be seen on the rail.
+// --all every walk. Pushing is left out, because hands have to be seen on the rail,
+// and so are takes, which bring pictures of their own.
 
 import { open, options } from './game.mjs';
 
@@ -56,7 +57,7 @@ for (const [id, answers] of routes(scenario)) {
     for (const thing of stage.things.values()) {
       const was = before.get(thing);
       before.set(thing, [...thing.at]);
-      if (!was || seen.has(scene) || !thing.visible || thing.shape !== 'card' || thing.mount || thing.pushing || thing.held != null) continue;
+      if (!was || seen.has(scene) || !thing.visible || thing.shape !== 'card' || thing.mount || thing.pushing || thing.held != null || thing.piece != null) continue;
       if (!Object.keys(DRAWN).some((look) => thing.looks?.[look])) continue;
       const [east, north] = [thing.at[0] - was[0], thing.at[2] - was[2]];
       const speed = Math.hypot(east, north) * FRAMES_PER_SECOND;
