@@ -581,7 +581,7 @@
         { "speaker": "director", "line": "Carter, look at the doors." },
         { "together": [
           { "sound": "shared/sounds/heels-6-steps.mp3" },
-          { "move": "walk", "to": "loop", "look": [-12.28, 1.1, 23.22], "note": "at a red dress, not at the doors" },
+          { "move": "walk", "to": "loop", "look": "fourth sculpture", "note": "at the balanced pebbles, not at the doors" },
           { "inOrder": [
             { "speaker": "carter", "line": "Gotta go! Love your money!" },
             { "speaker": "baron", "line": "Charming girl. Obviously a spy." }
@@ -598,15 +598,6 @@
     },
     "doors": {
       "beats": [
-        { "together": [
-          { "move": "reach", "thing": "left arm", "inFront": [-0.07, -0.13, 0.46], "pose": "tug", "turn": 20 },
-          { "move": "reach", "thing": "right arm", "to": [0.01, -0.01, 0], "on": "left arm", "pose": "tug", "turn": -35 }
-        ] },
-        { "move": "reach", "thing": "right arm", "to": [0.0, -0.045, 0], "on": "left arm" },
-        { "move": "reach", "thing": "right arm", "to": [0.01, -0.01, 0], "on": "left arm" },
-        { "move": "reach", "thing": "right arm", "to": [0.0, -0.05, 0], "on": "left arm" },
-        { "pause": 0.15 },
-        { "together": [{ "move": "reach", "thing": "left arm", "away": true }, { "move": "reach", "thing": "right arm", "away": true }] },
         { "speaker": "carter", "line": "Okay, so many doors. Which room do I take, babe?" }
       ],
       "question": {

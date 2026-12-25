@@ -2750,17 +2750,6 @@
           "art": "art/curator.png",
           "looks": {"reach":{"art":"art/curator-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}}
         },
-        "ceiling lamp": {
-          "label": "Ceiling lamp",
-          "shape": "box",
-          "size": [0.16,0.02,0.1],
-          "on": "suv",
-          "at": [0,1.585,-0.22],
-          "color": "#fff0cf",
-          "glow": true,
-          "hidden": true,
-          "light": {"reach":2.6,"strength":0.9}
-        },
         "small car": {
           "label": "Small car",
           "shape": "model",
