@@ -33,6 +33,9 @@ const PUSHING = { toward: 0, across: 60, away: 220 };
 /** The ways that nobody shows without a look of that name. */
 const SLANTWISE = ['approach', 'depart'];
 
+/** Who can't be seen walking straight at the eye or away from it, but can slantwise, does that instead of gliding. */
+const STRAIGHT = { toward: ['walk', 'approach'], away: ['leave', 'depart'] };
+
 const KEEPS = 4; // degrees past half way for which someone keeps the side they show, or they would flip to and fro round a corner
 
 /** The side each look for someone on the move is drawn from. The rest show the front. */
@@ -50,8 +53,9 @@ export const FLIPPED = Object.keys(SIDES).filter((look) => SIDES[look] !== 'back
 export function wayOf({ looks, pushing }, degrees, last) {
   const routes = pushing ? PUSHING : ROUTES;
   const off = (way) => Math.abs(degrees - routes[way]) - (way === last ? 2 * KEEPS : 0);
+  const glides = (way) => !pushing && STRAIGHT[way] && !looks[STRAIGHT[way][0]] && looks[STRAIGHT[way][1]];
   return Object.keys(routes)
-    .filter((way) => !SLANTWISE.includes(way) || looks[way])
+    .filter((way) => (!SLANTWISE.includes(way) || looks[way]) && !glides(way))
     .reduce((best, way) => (off(way) < off(best) ? way : best));
 }
 

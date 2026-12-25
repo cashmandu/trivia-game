@@ -372,13 +372,15 @@
         {"move":"look","at":[0,4.4,9.5]},
         {"pause":1},
         {"move":"look","at":[-6.8,2.6,11]},
-        {"pause":1}
+        {"pause":1},
+        {"move":"look","at":[1.95,1.5,8.32]},
+        {"pause":0.7}
       ],
       "next": "the admirer"
     },
     "the admirer": {
       "beats": [
-        {"together":[{"move":"slide","thing":"admirer","to":[0.5,5.65]},{"inOrder":[{"pause":0.2},{"move":"look","at":[0.5,1.5,5.65]}]}]},
+        {"together":[{"move":"slide","thing":"admirer","to":[0.82,5.54]},{"move":"look","at":[0.82,1.5,5.54],"seconds":2}]},
         {"pause":0.2},
         {"move":"pose","thing":"admirer","pose":"grip","note":"half way into his bow, and half way out of it below"},
         {"move":"pose","thing":"admirer","pose":"reach"},
@@ -410,15 +412,15 @@
       "explanation": "{capital.city} is the capital of {capital.country}. He would have shown you the photographs."
     },
     "loves the first": {
-      "beats": [{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongA}! That’s like my favorite country!"}],
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongA}! That’s like my favorite country!"}],
       "next": "dismissed"
     },
     "loves the second": {
-      "beats": [{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongB}! That’s like my favorite country!"}],
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongB}! That’s like my favorite country!"}],
       "next": "dismissed"
     },
-    "loves the third": {"beats":[{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongC}! That’s like my favorite country!"}],"next":"dismissed"},
-    "loves the right one": {"beats":[{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.country}! That’s like my favorite country!"}],"next":"charmed"},
+    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongC}! That’s like my favorite country!"}],"next":"dismissed"},
+    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.country}! That’s like my favorite country!"}],"next":"charmed"},
     "dismissed": {
       "beats": [
         {"move":"pose","thing":"admirer","pose":"palm"},
@@ -426,8 +428,8 @@
         {
           "together": [
             {"speaker":"admirer","line":"A shame, the lower classes truly must educate themselves. I despise peasants."},
-            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[4.6,3.2]}]},
-            {"inOrder":[{"pause":0.4},{"move":"look","at":[1,1.5,5.65],"seconds":1.2}]}
+            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32]}]},
+            {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
           ]
         },
         {"move":"pose","thing":"admirer","pose":"stand"}
@@ -960,13 +962,13 @@
         {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"in the salon","look":"dealer and study"}]},
         {"move":"pose","thing":"gallery guard","pose":"stand"},
         {"move":"look","at":[-38.9,1.5,20.1]},
-        {"speaker":"carter","line":"Ooh, she’s got drawers! So, like, a dresser?"},
         {
           "together": [
-            {"move":"look","at":[-37.55,1.45,24.6]},
-            {"inOrder":[{"pause":0.5},{"move":"slide","thing":"gallery guard","via":[[-36.6,24.05],[-37.65,24.05]],"to":[-37.65,25.1]}]}
+            {"speaker":"carter","line":"Ooh, she’s got drawers! So, like, a dresser?"},
+            {"move":"slide","thing":"gallery guard","via":[[-36.6,24.05],[-37.65,24.05]],"to":[-37.65,25.1]}
           ]
         },
+        {"move":"look","at":[-37.55,1.45,24.6]},
         {"pause":0.8},
         {"move":"look","at":"dealer and study"},
         {"speaker":"carter","line":"He’s checking the door for, like, fingerprints. His own, I think. Cute, though."},

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { artPaths, imageArt } from '../engine/assets.js';
-import { artFor, otherPictures, sideShown } from '../engine/looks.js';
+import { artFor, otherPictures, sideShown, wayOf } from '../engine/looks.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { Surface, color } from '../engine/surface.js';
@@ -36,6 +36,15 @@ test('someone who walks slantwise shows the side in between, if there is a pictu
   assert.equal(slant('approach', -1, pictures), 'talk mirrored');
   assert.equal(slant('depart', 1, pictures), 'raise');
   assert.equal(slant('depart', -1, pictures), 'usual');
+});
+
+test('someone with only a slantwise walk uses it to come straight up too, instead of gliding', () => {
+  const way = (looks, degrees, more) => wayOf({ looks, ...more }, degrees);
+  assert.equal(way({ approach: 'talk.png' }, 0), 'approach');
+  assert.equal(way({ approach: 'talk.png', walk: 'walk.png' }, 0), 'toward');
+  assert.equal(way({ depart: 'talk.png' }, 180), 'depart');
+  assert.equal(way({}, 0), 'toward');
+  assert.equal(way({ approach: 'talk.png' }, 10, { pushing: true }), 'toward');
 });
 
 test('someone who turns a corner goes from side to side without a jump, striding on', () => {

@@ -3359,7 +3359,7 @@
         "admirer": {
           "label": "Guest",
           "size": [0.91,1.85],
-          "at": [3.6,7.2],
+          "at": [1.95,8.32],
           "color": "#3f293e",
           "facing": "camera",
           "art": "art/admirer.png",
@@ -3368,14 +3368,18 @@
             "talk": {"art":"art/admirer-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6},
             "walk": {"art":"art/admirer-walk.png","frames":8,"steps":2},
             "cross": {"art":"art/admirer-cross.png","frames":8,"steps":2},
-            "leave": "art/admirer-leave.png",
+            "leave": {"art":"art/admirer-leave.png","frames":8,"steps":2},
             "grip": "art/admirer-bow-half.png",
             "reach": "art/admirer-bow.png",
             "raise": {"art":"art/admirer-curious.png","talk":{"art":"art/admirer-curious-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "palm": {"art":"art/admirer-scoff.png","talk":{"art":"art/admirer-scoff-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "point": "art/admirer-cuff.png"
           },
-          "views": {"quarter":"art/admirer-quarter.png"},
+          "views": {
+            "quarter": {"art":"art/admirer-quarter.png","left":"art/admirer-quarter-left.png"},
+            "side": "art/admirer-side.png",
+            "quarterBack": "art/admirer-quarter-back.png"
+          },
           "idle": true,
           "stride": 0.6,
           "eyes": [[34,12,2],[39,12,4]],
@@ -3791,10 +3795,10 @@
         "hall guest 22": {
           "label": "Guest",
           "size": [0.75,1.86],
-          "at": [5.27,7.91],
+          "at": [3.3,8.75],
           "color": "#542328",
           "art": "art/guest-man-22.png",
-          "facing": 128,
+          "facing": 111,
           "views": {
             "quarter": "art/guest-man-22-quarter.png",
             "side": "art/guest-man-22-side.png",
@@ -3815,10 +3819,10 @@
         "hall guest 23": {
           "label": "Guest",
           "size": [0.72,1.81],
-          "at": [5.05,9.01],
+          "at": [2.85,9.85],
           "color": "#afb0b4",
           "art": "art/guest-woman-16.png",
-          "facing": 28,
+          "facing": 24,
           "views": {
             "quarter": "art/guest-woman-16-quarter.png",
             "side": "art/guest-woman-16-side.png",
@@ -3839,10 +3843,10 @@
         "hall guest 24": {
           "label": "Guest",
           "size": [0.68,1.84],
-          "at": [4.2,8.28],
+          "at": [1.72,9.5],
           "color": "#425769",
           "art": "art/guest-man-18.png",
-          "facing": 254,
+          "facing": 300,
           "views": {
             "quarter": "art/guest-man-18-quarter.png",
             "side": "art/guest-man-18-side.png",
@@ -5686,6 +5690,7 @@
             "talk": {"art":"art/dealer-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6},
             "cross": {"art":"art/dealer-cross.png","frames":6,"steps":2},
             "leave": {"art":"art/dealer-leave.png","frames":8,"steps":2},
+            "depart": {"art":"art/dealer-depart.png","frames":8,"steps":2},
             "raise": "art/dealer-raise.png",
             "reach": "art/dealer-reach.png",
             "grip": "art/dealer-loupe.png",
@@ -9037,6 +9042,7 @@
           "looks": {
             "cross": "art/buyer-stroll.png",
             "leave": {"art":"art/buyer-run-away.png","frames":4,"steps":2,"stride":1.3},
+            "approach": {"art":"art/buyer-run-up.png","frames":8,"steps":2,"stride":1.3},
             "talk": {"art":"art/buyer-talk.png","frames":2,"framesPerSecond":6,"order":[0,1,1,1,1,0,1,1,1,1,1,0]},
             "surrender": "art/buyer-surrender.png",
             "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1,"stride":1.3},
