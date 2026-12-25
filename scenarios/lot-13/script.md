@@ -48,7 +48,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 ## The lobby
 
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter stops and looks around.*
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, looking up at the globes, then right and left at the lounges, all the way to the counter.*
 
 **Carter:** Oh my God. It smells like money in here.
 

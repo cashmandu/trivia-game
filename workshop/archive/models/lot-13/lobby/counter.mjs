@@ -38,18 +38,23 @@ function save(name, about, size, parts) {
   ]);
 }
 
-// --- The computer, its screen to the south: a thin panel on a bent foot. Its back is what guests see. ---
-save('lobby-computer', 'A modern all-in-one computer: a thin silver panel on a foot, a brass disc on its back, and a lit screen in front.', [0.58, 0.48, 0.2], [
-  block('panel', [0.57, 0.35, 0.016], [0, 0.12, 0], SILVER),
-  block('back', [0.5, 0.29, 0.014], [0, 0.15, 0.014], SILVER),
-  block('bezel', [0.55, 0.32, 0.004], [0, 0.14, -0.0095], { color: '#17181c', shine: 0.5 }),
-  block('screen', [0.52, 0.29, 0.004], [0, 0.155, -0.0125], { color: '#c9dcec', glow: true }),
-  block('bar', [0.52, 0.04, 0.003], [0, 0.405, -0.014], { color: '#3c5a78', glow: true }),
-  range(5).map((i) => block('name on the list', [0.26 + 0.05 * ((i * 3) % 4), 0.014, 0.003], [-0.06 + 0.025 * ((i * 3) % 4), 0.365 - i * 0.04, -0.014], { color: i === 2 ? '#c2974e' : '#7d93a8', glow: true })),
-  { name: 'disc', tube: [[0, 0.325, 0.02, 0.054], [0, 0.325, 0.026, 0.054]], round: 14, steps: 1, facets: true, ...BRASS },
-  block('neck', [0.13, 0.22, 0.012], [0, 0.005, 0.045], SILVER, { turn: [-6, 0, 0] }),
-  block('foot', [0.2, 0.01, 0.17], [0, 0, 0.005], SILVER),
-]);
+// --- The computer, its screen to the south: a thin panel, low on its bent foot. Its back is what guests see. It is just
+// high enough to hide the hands of whoever types, and leaves their chest and face in view. ---
+{
+  const LOW = 0.035; // how far the panel is above the counter
+  const front = (name, size, [x, y, z], style) => block(name, size, [x, y + LOW, z], style);
+  save('lobby-computer', 'A modern all-in-one computer: a thin silver panel on a low foot, a brass disc on its back, and a lit screen in front.', [0.58, 0.39, 0.2], [
+    front('panel', [0.57, 0.35, 0.016], [0, 0, 0], SILVER),
+    front('back', [0.5, 0.29, 0.014], [0, 0.03, 0.014], SILVER),
+    front('bezel', [0.55, 0.32, 0.004], [0, 0.02, -0.0095], { color: '#17181c', shine: 0.5 }),
+    front('screen', [0.52, 0.29, 0.004], [0, 0.035, -0.0125], { color: '#c9dcec', glow: true }),
+    front('bar', [0.52, 0.04, 0.003], [0, 0.285, -0.014], { color: '#3c5a78', glow: true }),
+    range(5).map((i) => front('name on the list', [0.26 + 0.05 * ((i * 3) % 4), 0.014, 0.003], [-0.06 + 0.025 * ((i * 3) % 4), 0.245 - i * 0.04, -0.014], { color: i === 2 ? '#c2974e' : '#7d93a8', glow: true })),
+    { name: 'disc', tube: [[0, LOW + 0.205, 0.02, 0.054], [0, LOW + 0.205, 0.026, 0.054]], round: 14, steps: 1, facets: true, ...BRASS },
+    block('neck', [0.13, 0.15, 0.012], [0, 0.005, 0.045], SILVER, { turn: [-6, 0, 0] }),
+    block('foot', [0.2, 0.01, 0.17], [0, 0, 0.005], SILVER),
+  ]);
+}
 
 // --- A keyboard and a mouse, for whoever sits to their south. ---
 save('lobby-keyboard', 'A flat keyboard with a mouse beside it.', [0.62, 0.035, 0.14], [
