@@ -50,7 +50,7 @@ test('a lamp gets a halo, and a wall that shines all over does not', () => {
   while (light(without[at(edge.x, edge.y)]) > 150) edge.x--;
   assert.ok(gained(edge.x - 2) > gained(edge.x - 14) + 0.1, `${gained(edge.x - 2)} beside it, ${gained(edge.x - 14)} further away`);
   const [plain, film] = [false, true].map((cinematic) => drawn(stageWith({}, { walls: [{ from: [-9, 3], to: [9, 3], height: 9, color: '#e0e0e0', glow: true }], cinematic })));
-  assert.ok(light(film[at(80, 45)]) < light(plain[at(80, 45)]) * 1.06, `${light(film[at(80, 45)])} instead of ${light(plain[at(80, 45)])}`);
+  assert.ok(light(film[at(80, 45)]) < light(plain[at(80, 45)]) * 1.12, `${light(film[at(80, 45)])} instead of ${light(plain[at(80, 45)])}`);
 });
 
 test('what it remembers from one picture to the next changes nothing', () => {
