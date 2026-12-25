@@ -44,6 +44,16 @@ test('someone in the doorway of a thick wall sees its inside, and out both ways'
   assert.equal(openings({}, [0, 5], 90), FEED.width);
 });
 
+test('a round doorway is as wide as a square one below its arch, and narrows above it', () => {
+  // Eyes are 1.6 m up. Its arch starts 1.4 m up and ends at 2.
+  const round = { doorways: [{ along: 9, width: 1.2, height: 2, round: true }] };
+  const row = (up) => Math.round(90 - ((up - 1.6) / 4) * (FEED.width / 2 / Math.tan(toRadians(CAMERA.horizontalFieldOfView) / 2)));
+  near(openings(round, [0, 1], 0, row(1.2)), doorwayFrom(4));
+  near(openings(round, [0, 1], 0, row(1.85)), doorwayFrom(4) * Math.sqrt(1 - (0.45 / 0.6) ** 2));
+  near(openings({}, [0, 1], 0, row(1.85)), doorwayFrom(4));
+  assert.ok(openings({ ...round, ...thick }, [0, 1], 0, row(1.85)) < openings(round, [0, 1], 0, row(1.85))); // the inside of the arch
+});
+
 test('stones have joints between them close by, and melt into one tone far away', () => {
   const wall = masonry({ size: [0.6, 0.3], joint: 0.03, colors: ['#c0a060'], gap: '#000000', rough: 0 });
   const brightness = (pixel) => Array.from({ length: 400 }, (_, i) => stoneAt(wall, i * 0.013, 0.15 + (i % 7) * 0.3, pixel) & 255);

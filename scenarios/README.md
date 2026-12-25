@@ -477,6 +477,8 @@ Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": tru
 
 A part with `glass`, 0 clear to 1 black, is a pane you can see through. Tinted windows look dark from outside, with the street showing in them, and lighter to someone who sits behind them. Lamps shine through any tint. `stones` cuts a part out of stones, as below.
 
+A part with `"art": true` shows the thing's own `art`, seen from the front and as wide and as high as the thing, so a carved or round-topped door can have the grain of a real one. Draw it at 80 pixels to a metre. Without a picture the part keeps its `color`. From behind it is mirrored.
+
 ### Things with parts
 
 A car is a body, wheels, a door and a steering wheel. Each part is a thing of its own, so any move can turn it, but it stays with the body and hides with it:
@@ -640,6 +642,7 @@ Without `thick`, a wall is as thin as paper, which shows wherever someone looks 
 
 - 0.2 to 0.3 suits a wall inside a house, 0.4 a museum, and 0.6 or more an outside wall.
 - The inside of a doorway carries on the wall's picture.
+- `"round": true` on a doorway makes its top a half circle, as wide as the doorway. Its `height` is to the highest point. A thin wall can have one too. Give a wall that shares it from behind the same.
 - For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
 - Doors, signs and lamps go on the front of the wall, not on the middle of it.
 

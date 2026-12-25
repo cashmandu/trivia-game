@@ -434,6 +434,7 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `slabs` | 1.80 x 2.40 | stone slabs | a floor, with `repeat` |
 | `stone-wall` | 4.80 x 2.40 | pale stone from the wall in Cashus's photo of a gallery, evened out and joined so that it repeats | the walls of the four-door room, with `repeat`. Its columns and vaults have the same colours, as `speckle` |
 | `stone-floor` | 4.00 x 4.00 | the same stone, darker, as tiles of a metre | the floor of the four-door room, with `repeat` |
+| `oak-door` | 1.34 x 3.20 | the oak of the door in Cashus's photo, without its handle and shadows | the four painters' doors: `art` of the thing, shown by the parts of `models/arched-oak-door.json` that have `"art": true` |
 | `pavement` | 2.40 x 2.40 | paving in front of the museum | a floor, with `repeat` |
 | `pond` | 2.40 x 3.90 | pond | a floor, with `repeat` |
 | `runner` | 4.21 x 1.60 | carpet of the auction aisle | a floor, with `repeat` |

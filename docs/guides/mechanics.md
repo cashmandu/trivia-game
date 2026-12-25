@@ -108,6 +108,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Someone goes somewhere, looks at something | `walk`, `look` | Leave out `seconds`. One `walk` with `via` for corners |
 | Hands that do something | `reach` with the two arms | The hand comes with its whole arm, 0.65 m long. Stand close enough |
 | A door opens by hand | `unlatch` | Hand, handle and door in one move |
+| A doorway with a round top | `"round": true` on the doorway | The four painters' doors of Lot 13. The door is a model with the same curve |
 | Somebody else walks, runs, charges | `slide`, `charge` | Their pictures pick themselves from how they move |
 | Somebody takes up a pose | `pose` | Hold one pose for a whole line |
 | A car drives | `drive` with `via` | Wheels and steering wheel turn by themselves. `carry` puts the camera in the driver's seat |

@@ -11,7 +11,7 @@ import { crisped, holeless, shrunk } from './shrink.js';
 import { sharpen } from './crisp.js';
 import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
-import { brokenUp, puffedUp, solidFrom } from './solids.js';
+import { brokenUp, puffedUp, solidFrom, withPicture } from './solids.js';
 import { hanging } from './curtains.js';
 import { clothAlong } from './cloth.js';
 import { turned } from './shards.js';
@@ -47,6 +47,8 @@ const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const NARROW = 8; // pixels; in a triangle no wider than this, trying them all is quicker than working out where to begin
 const BIG = 2000; // triangles; for a model with more, a second look at whether it can be seen pays off
 const THREAD = 1.42; // pixels; a square rod thinner than this can slip between two rows of pixels
+const ARCH_HALF = 6; // straight pieces in half a round top
+const ARCH = Array.from({ length: ARCH_HALF * 2 + 1 }, (_, i) => (Math.PI * i) / (ARCH_HALF * 2)).map((turn) => [-Math.cos(turn), Math.sin(turn)]); // its corners, across from -1 to 1 and up from 0 to 1
 const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] }); // the shape of a box
 const LETTERS = '#0b0b12'; // the colour of the letters on a sign
@@ -309,9 +311,12 @@ export class Renderer {
       const corners = [corner(along, bottom, 0), corner(along, bottom, thick, inside), corner(along, upTo, thick, inside), corner(along, upTo, 0)];
       this.shape(corners, paintFrom(beside - along), glow, false, false, 0, full);
     };
-    const over = (start, stop, y) => {
-      if (thick === 0 || eye[1] >= y || y >= top) return;
-      const corners = [corner(start, y, 0), corner(stop, y, 0), corner(stop, y, thick, stop, y + thick), corner(start, y, thick, start, y + thick)];
+    // What someone sees who looks up in it, from one place along the wall to another.
+    const under = ([start, low], [stop, high]) => {
+      const y = (low + high) / 2;
+      const facing = (eye[1] - low) * (stop - start) - (beside - start) * (high - low); // below it, square to it
+      if (thick === 0 || facing >= 0 || y >= top) return;
+      const corners = [corner(start, low, 0), corner(stop, high, 0), corner(stop, high, thick, stop, high + thick), corner(start, low, thick, start, low + thick)];
       // Lamps hang above it, so all it gets is what comes back up off the floor.
       const { at } = corner((start + stop) / 2, 0, thick / 2);
       const light = lightOn(at);
@@ -320,13 +325,29 @@ export class Renderer {
       const paint = paintFrom(y - eye[1]);
       this.shape(corners, glow ? paint : (u, v, forward) => lit(paint(u, v, forward), tint), true);
     };
+    // The round top of a doorway: the two corners of wall beside it, and the inside of the arch.
+    const arch = ({ along, width, height: open }) => {
+      const spring = Math.max(base, base + open - width / 2);
+      const points = ARCH.map(([across, up]) => [along + (across * width) / 2, spring + up * (base + open - spring)]);
+      for (let i = 1; i < points.length; i++) {
+        const [[start, low], [stop, high]] = [points[i - 1], points[i]];
+        if (seen) {
+          const edge = along + (Math.sign(i - ARCH_HALF - 0.5) * width) / 2;
+          const corners = [[edge, base + open], [start, low], [stop, high]].map(([x, y]) => corner(x, Math.min(y, top), near));
+          this.shape(corners, paint, glow, false, false, 0, full);
+        }
+        under([start, low], [stop, high]);
+      }
+      return spring;
+    };
     let done = 0;
     for (const gap of [...doorways].sort((a, b) => a.along - b.along)) {
       piece(done, gap.along - gap.width / 2, base, top);
       piece(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height, top);
-      end(gap.along - gap.width / 2, 1, base, Math.min(top, base + gap.height));
-      end(gap.along + gap.width / 2, -1, base, Math.min(top, base + gap.height));
-      over(gap.along - gap.width / 2, gap.along + gap.width / 2, base + gap.height);
+      const straight = gap.round ? arch(gap) : base + gap.height; // how high its sides go straight up
+      end(gap.along - gap.width / 2, 1, base, Math.min(top, straight));
+      end(gap.along + gap.width / 2, -1, base, Math.min(top, straight));
+      if (!gap.round) under([gap.along - gap.width / 2, straight], [gap.along + gap.width / 2, straight]);
       done = gap.along + gap.width / 2;
     }
     piece(done, length, base, top);
@@ -960,8 +981,9 @@ function solidFor(thing, art, time = 0) {
   if (thing.line) return thing.cloth ? hungAlong(thing) : ropeThrough(thing);
   const made = art.get(thing.model)?.solid;
   if (made && thing.shaped) return reshaped(thing, made, art);
-  if (made || thing.model) return made ?? null;
+  if (made ? !made.pictured.length : thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);
+  if (made) return picture ? withPicture(made, picture) : made;
   return picture ? puffedUp(picture) : null;
 }
 
