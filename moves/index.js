@@ -17,6 +17,7 @@ import fall from './fall.js';
 import flash from './flash.js';
 import flutter from './flutter.js';
 import fly from './fly.js';
+import gesture from './gesture.js';
 import give from './give.js';
 import hang from './hang.js';
 import hide from './hide.js';
@@ -25,6 +26,7 @@ import keel from './keel.js';
 import launch from './launch.js';
 import look from './look.js';
 import nod from './nod.js';
+import notice from './notice.js';
 import open from './open.js';
 import pose from './pose.js';
 import pull from './pull.js';
@@ -54,8 +56,8 @@ import warp from './warp.js';
 import recline from './recline.js';
 
 const all = [
-  act, appear, bundle, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, flutter, fly, give, hang, hide, hold, keel,
-  launch, look, nod, open, pose, pull, push, reach, ricochet, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
+  act, appear, bundle, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, flutter, fly, gesture, give, hang, hide, hold, keel,
+  launch, look, nod, notice, open, pose, pull, push, reach, ricochet, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
   swarm, swell, swing, throwMove, tilt, topple, tumble, unlatch, walk, warp, recline,
 ];
 
