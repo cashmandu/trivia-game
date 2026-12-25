@@ -2,6 +2,7 @@
 // the museum's windows and the auction hall's. Its lights are the city's glow in the haze, thin clouds lit from below, a moon with a halo,
 // and stars. The bright stars are the real ones, where they stand over Barcelona on a late January evening.
 import { mix, rng } from './kit.mjs'; import { before, dropModel, putThings, saveModel } from './save.mjs';
+const ROOF = [-150, -30]; // where Carter sees the edge of the museum's roof when she looks up. A high cloud there looks like smoke from it
 const rad = Math.PI / 180; const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)); const LATITUDE = 41.4, SIDEREAL = 5.1; const MOON = 71; // the way to the moon, degrees from north
 const smooth = (t) => t * t * (3 - 2 * t);
 /** Soft, wide unevenness, the same every time. */
@@ -63,7 +64,7 @@ function parts({ from, to, top, north, moon = 15, eye, far = 1500, moonSize = 0.
     } };
   for (let yaw = from + 6; yaw < to - 6; yaw += 17 + 15 * r()) { const up = 5.5 + 21 * r() ** 1.3; const [long, tilt] = [24 + 26 * r(), 0.05 * (r() - 0.35)]; const mid = clamp(yaw, from + long / 2 + 1, to - long / 2 - 1); const count = 3 + Math.floor(3 * r()); for (let i = 0; i < count; i++) wisp(mid + (r() - 0.5) * long * 0.7, up + (i - count / 2) * (0.7 + 0.7 * r()), long * (0.45 + 0.5 * r()), 0.6 + (0.05 * up + 0.5) * r(), 0.26 + 0.26 * r(), tilt); }
   for (let yaw = from + 9; yaw < to - 9; yaw += 13 + 9 * r()) wisp(yaw, 2.6 + 2.6 * r(), 14 + 12 * r(), 0.5 + 0.5 * r(), 0.3 + 0.2 * r(), 0);
-  for (let yaw = from + 12; yaw < to - 12; yaw += 30 + 20 * r()) { const up = 33 + 24 * r(); if (up > top - 6) continue; for (let i = 0; i < 3; i++) wisp(yaw + (r() - 0.5) * 16, up + i * (1.6 + r()), 26 + 16 * r(), 1.6 + 1.8 * r(), 0.36 + 0.18 * r(), 0.08 * (r() - 0.3)); }
+  for (let yaw = from + 12; yaw < to - 12; yaw += 30 + 20 * r()) { const up = 33 + 24 * r(); if (up > top - 6 || (yaw > ROOF[0] && yaw < ROOF[1])) continue; for (let i = 0; i < 3; i++) wisp(yaw + (r() - 0.5) * 16, up + i * (1.6 + r()), 26 + 16 * r(), 1.6 + 1.8 * r(), 0.36 + 0.18 * r(), 0.08 * (r() - 0.3)); }
   return out;
 }
 

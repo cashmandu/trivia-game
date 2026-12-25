@@ -11934,8 +11934,8 @@
         "elevator-street-west-far-high": {
           "label": "House",
           "shape": "model",
-          "size": [9.2,12,5.4],
-          "at": [-13.9,11.08,25.38],
+          "size": [9.2,12,9],
+          "at": [-13.9,11.08,27.38],
           "color": "#c2a472",
           "model": "models/elevator-street-west-far-high.json",
           "covers": false,
@@ -11954,8 +11954,8 @@
         "elevator-street-west-high": {
           "label": "House",
           "shape": "model",
-          "size": [8,13.7,5.4],
-          "at": [-5.9,11.08,25.38],
+          "size": [8,13.7,9],
+          "at": [-5.9,11.08,27.38],
           "color": "#c2a472",
           "model": "models/elevator-street-west-high.json",
           "covers": false,
@@ -11994,8 +11994,8 @@
         "elevator-street-east-far-high": {
           "label": "House",
           "shape": "model",
-          "size": [8.2,13.04,5.4],
-          "at": [10.6,10.66,25.38],
+          "size": [8.2,13.05,9],
+          "at": [10.6,10.66,27.38],
           "color": "#c2a472",
           "model": "models/elevator-street-east-far-high.json",
           "covers": false,
@@ -12900,9 +12900,9 @@
         "elevator-street-west-far-high": {
           "label": "House",
           "shape": "model",
-          "size": [9.2,12,5.4],
+          "size": [9.2,12,9],
           "on": "city",
-          "at": [-10.5,12.33,-310.5],
+          "at": [-10.5,12.33,-308.5],
           "color": "#c2a472",
           "model": "models/elevator-street-west-far-high.json",
           "covers": false
@@ -12920,9 +12920,9 @@
         "elevator-street-west-high": {
           "label": "House",
           "shape": "model",
-          "size": [8,13.7,5.4],
+          "size": [8,13.7,9],
           "on": "city",
-          "at": [-2.5,12.33,-310.5],
+          "at": [-2.5,12.33,-308.5],
           "color": "#c2a472",
           "model": "models/elevator-street-west-high.json",
           "covers": false
@@ -12960,9 +12960,9 @@
         "elevator-street-east-far-high": {
           "label": "House",
           "shape": "model",
-          "size": [8.2,13.04,5.4],
+          "size": [8.2,13.05,9],
           "on": "city",
-          "at": [14,11.91,-310.5],
+          "at": [14,11.91,-308.5],
           "color": "#c2a472",
           "model": "models/elevator-street-east-far-high.json",
           "covers": false
