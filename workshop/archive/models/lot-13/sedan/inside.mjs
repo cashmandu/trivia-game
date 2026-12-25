@@ -9,7 +9,9 @@ const PERFORATED = { color: '#a6684a', shine: 0.2 };
 const SEAM = { color: '#cb8f62' };
 const WIDTH = 0.045; // half of a seam, as a share of a diamond
 const SHADED = { color: '#73442e', shine: 0.2 }; // the leather low down
-const GLASS = { color: '#07080d', shine: 0.55, mirror: 0.16 };
+const GLASS = { color: '#1a1b21', shine: 0.55, mirror: 0.16 };
+const OFF = { color: '#000000', glow: true }; // a screen that is off: black in any light, so it stands out from the glass round it
+const BEZEL = { color: '#565962', shine: 0.4 };
 const LACQUER = { color: '#0d0e12', shine: 0.9, mirror: 0.3 };
 const STRIPE = { color: '#857462' };
 const CARPET = { color: '#663f2a' };
@@ -27,6 +29,7 @@ const glassZ = (y) => mix(-0.648, -0.602, (PANEL[0] - y) / 0.23);
 /** A place on the black glass. */
 export const onGlass = (x, y, out = 0) => [x, y, glassZ(y) + bow(x) + out];
 
+const SCREENS = [[-0.165, 0.165, 0.645, 0.822], [-0.62, -0.29, 0.738, 0.818]]; // from side to side, and from their lower to their upper edge
 function dashboard(car) {
   const row = ([z, y], k) => DX.map((x) => [x, y - 0.022 * Math.abs(x / WIDE) ** 3, z + bow(x) * (z > -1.1 ? 1 : 0) - (k ? 0 : 0.1 * (1 - (x / WIDE) ** 2))]);
   car.skin('top of the dashboard', UP, DASH.map(row), { color: '#92573c', shine: 0.22 });
@@ -39,6 +42,14 @@ function dashboard(car) {
   car.skin('chrome under the glass', BEHIND, [[0, 0.004], [-0.011, 0.006]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), CHROME);
   car.skin('front of the dashboard', BEHIND, [[-0.01, 0], [-0.07, -0.02], [-0.16, -0.09], [-0.26, -0.2]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), SHADED);
 
+  // The screens as they are when they are off, each with a thin edge round it. What they show is in screens().
+  for (const [x0, x1, y0, y1] of SCREENS) {
+    const across = span(x0, x1, 5);
+    const piece = (name, xs, ys, out, style) => car.skin(name, BEHIND, ys.map((y) => xs.map((x) => onGlass(x, y, out))), style);
+    piece('screen that is off', across, [y0, y1], 0.0015, OFF);
+    for (const [low, high] of [[y0 - EDGE, y0], [y1, y1 + EDGE]]) piece('edge of a screen', [x0 - EDGE, ...across, x1 + EDGE], [low, high], 0.003, BEZEL);
+    for (const [left, right] of [[x0 - EDGE, x0], [x1, x1 + EDGE]]) piece('edge of a screen', [left, right], [y0, y1], 0.003, BEZEL);
+  }
   // Round vents at both ends
   for (const side of [1, -1]) {
     const [vx, vy, vz] = onGlass(0.745 * side, 0.775, 0.006);
@@ -54,12 +65,14 @@ function dashboard(car) {
   car.add('middle of the lock', { tube: [[kx, ky, kz, 0.03], [kx, ky, kz + 0.0095, 0.03]], round: 10, steps: 1, color: '#15161b', shine: 0.5 });
 }
 
+const EDGE = 0.005; // metres, round a screen
 export const DIALS = { x: 0.38, apart: 0.105, y: 0.876, z: -0.63 };
 const [HALF, LOW, HIGH] = [0.19, 0.8, 0.942]; // half as wide as the instruments are, and their lower and upper edge
 const onDials = (u, v, out = 0) => [DIALS.x + u, v, DIALS.z + (v - LOW) * -0.12 + out];
 function instruments(car) {
   const { x, z } = DIALS;
-  car.skin('instrument frame', BEHIND, [[LOW - 0.01, 1], [LOW, 1.02], [HIGH, 1.02], [HIGH + 0.012, 0.97]].map(([v, k]) => [-1, 0, 1].map((s) => onDials(s * HALF * k, v, 0.004))), { color: '#0b0b0e', shine: 0.6 });
+  car.skin('instrument frame', BEHIND, [[LOW - 0.01, 1], [LOW, 1.02], [HIGH, 1.02], [HIGH + 0.012, 0.97]].map(([v, k]) => [-1, 0, 1].map((s) => onDials(s * HALF * k, v, 0.004))), { color: '#24252c', shine: 0.4 });
+  car.skin('screen that is off', BEHIND, [LOW + 0.006, HIGH - 0.008].map((v) => [-1, 1].map((s) => onDials(s * (HALF - 0.012), v, 0.005))), OFF);
   car.skin('instrument hood', UP, [[-0.2, -0.05], [-0.06, 0.001], [0.01, 0.004]].map(([d, up]) => [-1, -0.7, 0, 0.7, 1].map((s) => [x + s * (HALF + 0.004), HIGH + 0.012 + up, z + d])), { color: '#141316', shine: 0.25 });
   for (const s of [1, -1]) car.skin('side of the instruments', [s, 0, 0], [LOW - 0.01, HIGH + 0.01].map((v) => [-0.16, 0.004].map((d) => [x + s * (HALF + 0.003), v, z + d])), { color: '#101013', shine: 0.25 });
   const [cx, cy, cz] = [x, 0.79, -0.56];
@@ -70,15 +83,15 @@ function instruments(car) {
 /** What is lit on the dashboard: a model of its own, so that it can go out. Dark glass is left behind it. It gives light, so it is flat color without shading. */
 export function screens() {
   const car = new Model();
-  const show = (x0, x1, y0, y1, color, out = 0.003, lean = 0) => car.skin('screen', BEHIND, [[y0, 0], [y1, lean]].map(([y, d]) => [onGlass(x0 + d, y, out), onGlass(x1 + d, y, out)]), { color, glow: true });
-  show(-0.165, 0.165, 0.645, 0.822, '#1d1a33');
+  const show = (x0, x1, y0, y1, color, out = 0.003, lean = 0) => car.skin('screen', BEHIND, [[y0, 0], [y1, lean]].map(([y, d]) => span(x0 + d, x1 + d, x1 - x0 > 0.2 ? 5 : 2).map((x) => onGlass(x, y, out))), { color, glow: true });
+  show(...SCREENS[0], '#1d1a33');
   for (const [y, tall, lean, color] of [[0.768, 0.03, 0.1, '#6d6488'], [0.752, 0.014, 0.1, '#d9cfe0'], [0.728, 0.018, 0.05, '#4a4468'], [0.712, 0.008, 0.05, '#a99fbe']]) {
     car.skin('sweep of light', BEHIND, [0, 1].map((v) => span(-0.163, 0.163, 6).map((x) => onGlass(x, y + tall * v * (1 - Math.abs(x) * 3) - lean * (x + 0.05) ** 2 * 3 + 0.012 * v, 0.0045))), { color, glow: true });
   }
   show(-0.155, -0.045, 0.797, 0.811, '#f0edf5', 0.005); // the line to type in where to go
   show(-0.158, -0.148, 0.797, 0.811, '#4fb36b', 0.0055);
   for (const [i, color] of ['#c9d3ea', '#4d7dff', '#e8e4ee', '#f2c14b', '#e8e4ee', '#ff4d5e', '#c9d3ea'].entries()) show(-0.135 + i * 0.043, -0.123 + i * 0.043, 0.654, 0.664, color, 0.005);
-  show(-0.62, -0.29, 0.738, 0.818, '#121120');
+  show(...SCREENS[1], '#121120');
   for (const [y, tall, color] of [[0.775, 0.022, '#57507a'], [0.765, 0.009, '#d8c9d8']]) {
     car.skin('sweep of light', BEHIND, [0, 1].map((v) => span(-0.615, -0.295, 5).map((x) => onGlass(x, y + tall * v * (0.4 + (x + 0.62) * 2) + 0.08 * (x + 0.45), 0.0045))), { color, glow: true });
   }

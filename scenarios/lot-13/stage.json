@@ -9714,6 +9714,7 @@
           "color": "#15161b",
           "model": "models/sedan-body.json",
           "covers": [1.75,5.1],
+          "inside": {"outline":[[0.2,0.9,-1.35,1.95],[1.05,0.94,-1.32,2.15],[1.45,0.6,-0.34,1.45]],"letsIn":0.38},
           "springs": true
         },
         "driver door": {
@@ -9921,9 +9922,9 @@
           "on": "suv",
           "with": "dials and screens",
           "at": [0.16,0.8,-0.44],
-          "color": "#a9c9f2",
+          "color": "#b4b8f4",
           "glow": true,
-          "light": {"reach":1.5,"strength":0.55}
+          "light": {"reach":1,"strength":0.4}
         },
         "headlight": {
           "label": "Headlight",
