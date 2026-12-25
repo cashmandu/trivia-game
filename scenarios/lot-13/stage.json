@@ -6654,7 +6654,12 @@
           "color": "#1c0d0b",
           "font": "ornate",
           "plate": null
-        }
+        },
+        {"text": "0:04", "on": "timer 4", "at": [0,0.0172,0.037], "facing": "south", "size": [0.084,0.0344], "color": "#ff6040", "glow": true, "plate": null},
+        {"text": "0:03", "on": "timer 3", "at": [0,0.0172,0.037], "facing": "south", "size": [0.084,0.0344], "color": "#ff6040", "glow": true, "plate": null},
+        {"text": "0:02", "on": "timer 2", "at": [0,0.0172,0.037], "facing": "south", "size": [0.084,0.0344], "color": "#ff6040", "glow": true, "plate": null},
+        {"text": "0:01", "on": "timer 1", "at": [0,0.0172,0.037], "facing": "south", "size": [0.084,0.0344], "color": "#ff6040", "glow": true, "plate": null},
+        {"text": "0:00", "on": "timer 0", "at": [0,0.0172,0.037], "facing": "south", "size": [0.084,0.0344], "color": "#ff6040", "glow": true, "plate": null}
       ],
       "spots": {
         "behind the curtain": {"at":[-42.4,19.35],"look":[-42.4,1.6,18.5]},
@@ -8902,6 +8907,11 @@
           "model": "models/explosive-block.json",
           "on": "clock in the air"
         },
+        "timer 4": {"label":"0:04 on the timer","shape":"model","size":[0.084,0.0344,0.002],"at":[0,0.065,-0.0445],"color":"#2b0706","model":"models/timer-screen.json","on":"c4"},
+        "timer 3": {"label":"0:03 on the timer","shape":"model","size":[0.084,0.0344,0.002],"at":[0,0.065,-0.0445],"color":"#2b0706","model":"models/timer-screen.json","on":"c4","hidden":true},
+        "timer 2": {"label":"0:02 on the timer","shape":"model","size":[0.084,0.0344,0.002],"at":[0,0.065,-0.0445],"color":"#2b0706","model":"models/timer-screen.json","on":"c4","hidden":true},
+        "timer 1": {"label":"0:01 on the timer","shape":"model","size":[0.084,0.0344,0.002],"at":[0,0.065,-0.0445],"color":"#2b0706","model":"models/timer-screen.json","on":"c4","hidden":true},
+        "timer 0": {"label":"0:00 on the timer","shape":"model","size":[0.084,0.0344,0.002],"at":[0,0.065,-0.0445],"color":"#2b0706","model":"models/timer-screen.json","on":"c4","hidden":true},
         "curator hand": {"label":"The Curator’s glove","size":[0.8,0.46],"at":[0,0],"color":"#8a081c","hidden":true,"art":"art/curator-fist.png"},
         "buyer": {
           "label": "Buyer",
