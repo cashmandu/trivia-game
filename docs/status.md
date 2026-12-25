@@ -58,6 +58,6 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **Dark patches under people's feet** (`soles`), so they stand on the floor and not over it.
 - **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
-- **People** turn through their side views, run, and look back over a shoulder.
+- **People** turn through their side views, run, and look back over a shoulder. The picture of a walk follows the real angle to Carter, half-turned ones included (`approach`, `depart`).
 - **Seated guests** in real chairs, seen from any side.
-- **Phrases picked at random**, as at the museum door.
+- **Phrases picked at random**, as at the museum door, and questions whose city and answers change with them.

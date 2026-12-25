@@ -28,4 +28,5 @@ In Lot 13 he has no case. He pushes the tanning bed with both hands. In `scenari
 ## Watch out for
 
 - The carnation and the case change sides when he is mirrored, so he has `left` pictures.
+- In the auction he comes running past Carter: slantwise up, across, slantwise away. The two slantwise runs are made from `M3` without the case ([how](../../workshop/archive/people/slantwise.py)).
 - Pushing the bed is made from `05`, `C22` and `C23` ([how](../../workshop/archive/people/pushing.py)). His hands are 0.57 m ahead of where he stands and 0.87 m up, right on the rail. Change the bed or his distance to it, and they no longer meet.
