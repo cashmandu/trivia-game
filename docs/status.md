@@ -31,7 +31,7 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 | --- | --- | --- |
 | Voices for everybody | Not decided who | Subtitles, with mouths that move for as long as the line takes |
 | A sound for gunshots, and for a few other things. `npm run check` lists them as "to do" | Shared sounds: Granite | Silence |
-| How Lot 13 goes on after the chase | Cashus | The picture goes black, and the report says that the story isn't finished |
+| How Lot 13 goes on after the chase | Cashus | The picture goes black, and one can start again |
 | Pictures for the six paintings in Lot 13's art hallway | Cashus makes the pictures | Frames with a number on them |
 | The buyer running left. [The exact words for it](../workshop/pictures/still-wanted.md) | Cashus makes the picture | In the original the case changes hands |
 | Questions that a version leaves out | Cashus says when | [Saved with all their lines](story/mission-1/saved-for-later.md) |
