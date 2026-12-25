@@ -58,3 +58,20 @@ test('what hangs on a wire drifts to and fro, slowly', () => {
   assert.ok(Math.max(...seen) > 12 && Math.max(...seen) <= 20 && Math.min(...seen) < -12 && Math.min(...seen) >= -20);
   assert.ok(seen.every((yaw, i) => !i || Math.abs(yaw - seen[i - 1]) < 1));
 });
+
+test('drawn aside, its narrow folds go into wide pleats that share one colour', () => {
+  const folds = Array.from({ length: 8 }, (_, i) => ({ block: [0.24, 3, i % 2 ? 0.02 : 0.2], at: [i * 0.25, 0, 0], color: i % 2 ? '#480a13' : '#9a1a2a' }));
+  const pleated = solidFrom({ parts: folds });
+  const stage = stageWith({ curtain: curtain('left') });
+  const thing = stage.thing('curtain');
+  const reds = () => {
+    const { corners, normals, paints } = hanging(pleated, thing);
+    const front = [...paints.keys()].filter((face) => pleated.normals[corners[face * 3] * 3 + 2] < -0.9);
+    return new Set(front.map((face) => paints[face] & 255));
+  };
+  assert.deepEqual([...reds()].sort((a, b) => a - b), [0x48, 0x9a]);
+  thing.open = 1;
+  stage.update(1 / 12);
+  const after = [...reds()];
+  assert.ok(Math.max(...after) < 0x9a && Math.min(...after) > 0x30, 'neither the light nor the dark folds are left');
+});
