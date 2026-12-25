@@ -93,6 +93,7 @@ The player sees through Carter's eyes. When she does something with her hands in
 - An arm reaches 0.65 m from the shoulder. Stand about 0.6 m from a door, and look at the hand while it works.
 - The hand moves first and fastest in the first third of the way, then slows down as it gets there. It takes 0.3 seconds, plus 1 second for every 1.5 metres.
 - **A door by hand (`unlatch`):** the hand comes over the handle and presses, the handle is down after 0.4 seconds, the door gives just before, the hand pushes it along for a bit, lets go, and the door swings on alone. These times come from film of real people opening doors.
+- **Nobody stops in front of a door.** The hand goes for the handle during the last steps, lands on it about 0.3 seconds before the feet stop, and the door gives as they arrive. Put the `reach` and the `unlatch` beside the walk, both with `"onward": true`. The numbers are in `scenarios/README.md`, under Hands and arms.
 - Closed hands show in front of what they hold, so nothing pokes through the fingers.
 
 ## Things

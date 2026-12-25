@@ -382,6 +382,28 @@ The moves `reach` and `unlatch` do the rest. They are timed from films of real p
 ] }
 ```
 
+That is somebody who already stands at the door. Somebody who comes walking doesn't stop first, so all of it goes beside the walk that leads there, with `onward`:
+
+```json
+{ "together": [
+  { "move": "walk", "to": "outside", "look": [-27, 1.22, 10.8] },
+  { "inOrder": [
+    { "pause": 6.9 },
+    { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip", "onward": true },
+    { "together": [
+      { "move": "unlatch", "thing": "door", "by": "right arm", "handle": "door handle", "degrees": 40, "onward": true },
+      { "inOrder": [{ "pause": 0.4 }, { "move": "walk", "to": "inside" }] }
+    ] }
+  ] }
+] }
+```
+
+- The first `pause` is as long as the walk minus 1 second. `npm run check` says so if the second walk begins before the first is over, and `node workshop/tools/timeline.mjs <name> <scene>` shows how long each move takes.
+- The spot "outside" is 0.42 m from the middle of the closed door, and 0.33 m from its centre line towards the handle, so that the door swings past them. They look at a point just above the handle.
+- `onward` makes the hand quicker, because the walk brings it nearer. It stays open until it is almost there. The door opens a little faster too, so that it is out of the way.
+
+What the settings do:
+
 - `to` is where the hand goes: a thing, a spot or a place in the room. With `on` it is measured on that thing, and the hand goes along with it, as on a handle or a steering wheel. When that turns, the wrist gives way as a real one does: it goes part of the way round with the wheel, and the arm does the rest.
 - The hand is quickest early on and slows down for the last bit. It opens on the way, comes over the thing, and closes once it is there. `over` changes how far it comes over it, in metres; less than 0 comes from underneath.
 - `unlatch` opens something by the handle that the hand is on. Leave out `handle` if the handle is part of the door. With `degrees` it turns about its middle, like a lever, and without it opens on its own hinge. The hand goes along until the arm is too short or the door is nearly half open, and then lets go and drops out of sight, so no `away` is needed. `lean` is how much the body goes along. Let them walk on, or climb in, while the door is still opening, as people do.

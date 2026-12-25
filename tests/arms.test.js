@@ -154,6 +154,28 @@ test('a hand comes over a handle, opens on the way and closes on it, and is quic
   assert.ok(way[3].left < 1e-6);
 });
 
+test('the hand of someone who walks up to a thing is quicker, and closes once it is there', () => {
+  const { stage } = setUp();
+  const beat = { thing: 'right arm', to: [0.1, 1.2, 1], pose: 'grip', onward: true };
+  const usual = moves.reach.pace(stage, withDefaults(moves.reach, { ...beat, onward: false }));
+  assert.ok(moves.reach.pace(stage, withDefaults(moves.reach, beat)) < 0.8 * usual);
+  const step = moves.reach.start(stage, withDefaults(moves.reach, beat));
+  const { grasp } = stage.thing('right arm');
+  step(0.95);
+  assert.ok(grasp.amount < 0.1, 'it is still open while the thing is out of reach');
+  stage.camera.at = [0, 0, 0.5];
+  step(0.95);
+  assert.ok(grasp.amount > 0.8, 'and closes as the walk brings it there');
+  step(1);
+  assert.equal(grasp.amount, 1);
+});
+
+test('a door opens a little faster for someone who goes straight on', () => {
+  const { stage } = setUp({ door: { shape: 'panel', size: [1, 2, 0.05], at: [-0.1, 0.5], swing: 88, color: '#808080' } });
+  const [usual, onward, hurry] = [{}, { onward: true }, { hurry: true }].map((how) => moves.unlatch.pace(stage, { thing: 'door', ...how }));
+  assert.ok(hurry < onward && onward < usual, `${hurry}, ${onward} and ${usual} seconds`);
+});
+
 test('a hand opens a door by its handle, goes along with it and lets go', () => {
   const { stage, play } = setUp({
     door: { shape: 'panel', size: [1, 2, 0.05], at: [-0.1, 0.5], swing: 88, color: '#808080' },

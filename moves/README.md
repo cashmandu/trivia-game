@@ -27,8 +27,8 @@ They are in `pace.js`, and for cars in `drive.js` and `duck.js`, so changing one
 | --- | --- | --- |
 | Walking | 2.4 metres a second, plus 0.6 seconds to get going and stop | Twice as fast |
 | Turning | 0.35 seconds, plus 1 second for every 100 degrees | Twice as fast |
-| A hand reaching for something | 0.3 seconds, plus 1 second for every 1.5 metres; quickest after a third of the time | Twice as fast |
-| A hand opening a door | The handle is down after 0.4 seconds and the door gives just before; then 0.35 seconds, plus 1 second for every 75 degrees | Twice as fast |
+| A hand reaching for something | 0.3 seconds, plus 1 second for every 1.5 metres; quickest after a third of the time. For somebody who comes walking (`onward`) 1 second for every 3 metres | Twice as fast |
+| A hand opening a door | The handle is down after 0.4 seconds and the door gives just before; then 0.35 seconds, plus 1 second for every 75 degrees. For somebody who comes walking (`onward`) 1.3 times as fast | Twice as fast |
 | Fastest turn at any moment | 160 degrees a second | 320 |
 | Driving | 7 metres a second, 3.5 seconds to get going or stop | Twice as fast |
 | Climbing out of a car | 1.7 seconds, after turning to the door | Twice as fast |
