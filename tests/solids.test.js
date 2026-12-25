@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { modelArt } from '../engine/assets.js';
+import { imageArt, modelArt } from '../engine/assets.js';
 import { Renderer } from '../engine/renderer.js';
 import { brokenUp, problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
 import { Stage } from '../engine/stage.js';
-import { CLEAR, Surface } from '../engine/surface.js';
+import { CLEAR, Surface, color } from '../engine/surface.js';
 
 const parts = {
   ball: { ball: [1, 1, 1] },
@@ -91,6 +91,22 @@ test('a model close enough to pass the eye is cut off cleanly', () => {
 test('a model whose file is missing is a labelled box', () => {
   const { wide } = feedOf({ shape: 'model', size: [1, 1, 1], model: 'gone.json' }, new Map());
   assert.ok(wide > 10);
+});
+
+test('a part can show the picture of its thing, and keeps its colour without one', () => {
+  const art = new Map([['door.json', modelArt({ size: [2, 2, 0.4], parts: [{ block: [2, 2, 0.4], color: '#00ff00', art: true }, { block: [0.4, 0.4, 0.5], at: [0, 0.8, 0], color: '#0000ff' }] })]]);
+  const door = { shape: 'model', size: [2, 2, 0.4], model: 'door.json', art: 'oak.png' };
+  const seen = (pictures) => {
+    const { surface } = feedOf(door, new Map([...art, ...pictures])).renderer;
+    const has = (test) => [...surface.pixels].filter((paint) => test(paint & 255, (paint >> 8) & 255, (paint >> 16) & 255)).length;
+    return { red: has((r, g, b) => r > 40 && g < 10 && b < 10), green: has((r, g, b) => g > 40 && r < 10 && b < 10), blue: has((r, g, b) => b > 40 && r < 10 && g < 10) };
+  };
+  const oak = new Surface(4, 4);
+  oak.pixels.fill(color('#ff0000'));
+  const pictured = seen([['oak.png', imageArt(oak, { path: 'oak.png' })]]);
+  assert.ok(pictured.red > 500 && pictured.green === 0 && pictured.blue > 10, JSON.stringify(pictured));
+  const plain = seen([]);
+  assert.ok(plain.green > 500 && plain.red === 0 && plain.blue > 10, JSON.stringify(plain));
 });
 
 test('a vault arches over its bay and is seen from below', () => {

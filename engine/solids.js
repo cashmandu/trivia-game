@@ -16,7 +16,7 @@ const PARTS = {
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
   skin: { list: true, rows: true, about: 'at least two rows of [east, up, north] points, all rows equally long' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -59,6 +59,7 @@ class Mesh {
   mirrors = []; // one to a triangle, 0 to 1
   glows = []; // one to a triangle, 1 for a part that gives light
   specks = []; // one to a triangle, which of the solid's speckles it has, counted from 1, or 0
+  pictured = []; // the triangles that show the thing's own picture, by number
   glasses = []; // one to a triangle, how dark the glass is, or 0 for what is no glass
   threads = []; // what must stay a line however far away it is: { from, to, thick } and the style of its triangles
 
@@ -104,7 +105,8 @@ class Mesh {
     this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0 }) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false }) {
+    if (art) this.pictured.push(this.paints.length);
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
@@ -152,6 +154,7 @@ class Mesh {
       specks: Uint8Array.from(this.specks),
       glasses: Float32Array.from(this.glasses),
       hasGlass: this.glasses.some(Boolean),
+      pictured: this.pictured,
       threads: this.threads,
       blocking: Uint32Array.from(this.corners.filter((_, i) => !this.glasses[Math.floor(i / 3)])), // the corners of what light can't pass
       foot: footOf(places),
@@ -182,7 +185,7 @@ export function solidFrom({ parts, size }) {
     const { color: paint = '#c9c2b4', shine = 0, mirror = 0, glow = false, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
     if (part.speckle) speckles.push(speckled({ colors: part.speckle, grain: part.grain, holes: part.holes }));
     if (part.stones) speckles.push(masonry(part.stones));
-    const style = { paint: color(paint), shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass };
+    const style = { paint: color(paint), shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
     const move = placer(at, turn);
     const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
     make((row) => row);
@@ -327,6 +330,18 @@ function puffUp(picture) {
   mesh.sheet(behind, style);
   mesh.sheet([behind.at(-1), spots.at(-1)], style); // what it stands on
   return { ...mesh.finished({ fit: false }), picture: bled(picture) };
+}
+
+const shown = new WeakMap(); // solids with a picture on them, by the solid without it
+
+/** A solid from a model file with a picture on the parts that ask for one: seen from the front, as wide and as high as the thing. */
+export function withPicture(solid, picture) {
+  if (shown.get(solid)?.picture !== picture) {
+    const paints = solid.paints.slice();
+    for (const face of solid.pictured) paints[face] = CLEAR;
+    shown.set(solid, { ...solid, paints, picture });
+  }
+  return shown.get(solid);
 }
 
 const broken = new WeakMap(); // pieces of solids, by how many
