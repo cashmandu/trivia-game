@@ -116,6 +116,16 @@ const mistakes = {
     ({ scenes }) => (scenes.inside.beats[1] = { background: [{ move: 'look', at: 'road' }], until: [{ pause: 1 }] }),
     /people in the "background" are cut off/,
   ],
+  'a thing with one that is not there': [(_, rooms) => (rooms.gatehouse.things.knight.with = 'dragon'), /is there with "dragon", which is not in the room/],
+  'a floor with a thing that is not there': [(_, rooms) => (rooms.gatehouse.floors[0].with = 'dragon'), /floor, ceiling, wall or puddle in room "gatehouse" is there with "dragon"/],
+  'a chain of things that come and go': [
+    (_, { gatehouse: { things } }) => ((things.squire = { ...things.knight, with: 'knight' }), (things.page = { ...things.knight, with: 'squire' })),
+    /comes and goes with something itself; name that instead/,
+  ],
+  'light within half an area': [
+    (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, within: [0, 1] }),
+    /needs "within" to be \[west, south, east, north\]/,
+  ],
   'an unknown view': [(_, rooms) => (rooms.gatehouse.things.knight.views = { top: 'art/x.png' }), /unknown view "top"/],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],

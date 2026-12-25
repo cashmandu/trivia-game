@@ -10,7 +10,7 @@ import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
 import { isSomeone, speak, startle } from './body.js';
 import { changeOf, wayOf } from './looks.js';
-import { facingOf, mount } from './mounts.js';
+import { facingOf, isShown, mount, roomNow } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { enterTunnel, flyThrough, tunnelOf } from './tunnel.js';
 import { driftOn } from './steam.js';
@@ -60,9 +60,18 @@ export class Stage {
     this.face = 'calm'; // the look on the face of the person on the feed
   }
 
+  /** The room as it is now. Walls and floors can come and go with a thing. */
+  get room() {
+    return roomNow(this.wholeRoom, this.things);
+  }
+
+  set room(room) {
+    this.wholeRoom = room;
+  }
+
   /** A copy of how everything stands now, to go back to with restore(). */
   snapshot() {
-    const { room, roomName, face, state } = this;
+    const { wholeRoom: room, roomName, face, state } = this;
     // Copied in one go, so things being carried stay with their carrier.
     return { ...structuredClone(state), room, roomName, face };
   }
@@ -317,7 +326,7 @@ export class Stage {
 
   /** The space taken up by everything that a loose piece can land on, the head of the person on the feed included. */
   solids() {
-    const solid = ({ shape, shard, visible, held }) => visible && !shard && held === null && (shape === 'box' || shape === 'model');
+    const solid = ({ shape, shard, visible, held, with: other }) => visible && !shard && held === null && (!other || isShown(other)) && (shape === 'box' || shape === 'model');
     const { eye } = this.camera;
     const head = { name: 'camera', low: eye.map((value) => value - HEAD), high: eye.map((value) => value + HEAD) };
     return [head, ...[...this.things.values()].filter(solid).map(spaceOf)];
@@ -440,6 +449,7 @@ function makeThing(name, def) {
     hinge: def.hinge ?? 'left', // or "back", for a lid
     swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
     mount: null, // what it is a part of, and where on it
+    with: null, // what it comes and goes with
     part: def.part ?? null, // what it does as a part of a vehicle
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
     ride: newRide(def), // how its body gives, for a car with springs, what hangs and what lies loose

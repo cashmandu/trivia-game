@@ -54,6 +54,7 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **A tunnel through time**, with a picture at its end, and the way in and out of it (`tunnel`, `warp`, `swallow`).
 - **Real mirrors** on cars, **puddles** and **polished floors** that reflect (`reflects`), **steam**, **stains**, things that fall and stay lying, and **paper** that sinks, turns over and lies on tables as well as on the floor.
 - **Pushing things on wheels**, round corners and down ramps, by somebody else or by Carter with both hands (`push`), and **lying back** (`recline`).
+- **Things that come and go together** (`with`): one `hide` clears a whole street, its walls and floors included. A lamp can stay `within` an area, and `stones` can be `even`, as the windows of a house. In Lot 13 all three make the city outside the windows.
 - **Numbers and names on things** that move with them (`signs` with `on`), and lettering that is ornate up close and clear from afar.
 - **Dark patches under people's feet** (`soles`), so they stand on the floor and not over it.
 - **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).

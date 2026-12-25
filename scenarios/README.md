@@ -200,6 +200,7 @@ Each room can have:
 - **`walls`**: `from` and `to` on the floor, a `height`, a `color`, an optional `trim`, and `doorways` placed `along` the wall. Give a wall with a doorway a thickness: see [Thick walls](#thick-walls). `base` lets it start higher up, in metres.
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - A floor or wall can have **`stones`** instead, for paving or a wall of cut stones. See [Walls and streets of stone](#walls-and-streets-of-stone).
+- A floor, ceiling, wall or puddle that is there **`with`** a thing goes when that thing is hidden, and comes back when it appears. So can other things, and one `hide` then clears a whole street: see [Things that come and go together](#things-that-come-and-go-together).
 - **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. With `"font": "either"` it is ornate from close by and in plain letters, which are clearer, from afar. The letters stand 4 cm in front of `at`. Lettering is drawn last, over steam and smoke, so keep it away from them. A sign that is `on` a thing, such as the number on a car, goes, turns and hides with it, and its `at` and `facing` are measured like those of [a part](#things-with-parts).
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`puddles`**: rain left on a street or a drink on a floor: `[{ "at": [1.9, -7.2], "size": [1.5, 1], "turn": 25 }]`, with a `height` if the floor has one. The edge is uneven and damp, and what stands around shows in it, people left out. A thing that falls in sends out rings, and so does every drop of a `burst` that is `wet`.
@@ -238,6 +239,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
+| `with` | Only there while another thing is. See [Things that come and go together](#things-that-come-and-go-together) |
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
@@ -500,6 +502,17 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 
 The gala's black SUV has all of these.
 
+### Things that come and go together
+
+A whole street or the city outside a window is many things, walls and floors. Let them come and go `with` one of them, so that one move does it for all:
+
+```json
+"museum front": { "shape": "model", "size": [22.7, 8.65, 1.1], "at": [0, 0], "model": "models/museum-front.json" },
+"house 1": { "shape": "model", "size": [13.2, 9.7, 0.88], "at": [39.6, -19.5], "with": "museum front", "model": "models/house-front-a.json" }
+```
+
+`{ "move": "hide", "thing": "museum front" }` takes the house away too, and every wall, floor and puddle with `"with": "museum front"`. Unlike a part, something `with` another thing keeps its own place and can move about, and a `hidden` of its own still counts. Do it where nobody can see it happen. It is for what would otherwise be in the way, such as a street right behind a window that looks out over the city, and it saves the time to draw what a scene is done with. What such a thing is `with` can't itself be `with` another.
+
 ### Takes
 
 Use a take when people, animals and props touch each other the whole time, as in a tug of war. Moves on their own drift apart there. A take fixes, for each of the 12 pictures a second, where everything is and what it looks like. Work it out with a script, name the file in the room, and play it with `act`:
@@ -559,7 +572,7 @@ A length of cloth that comes off a roller is a thing without a model or a pictur
   "stones": { "size": [0.62, 0.31], "colors": ["#c0a06a", "#ab8d5a", "#d0b27c"], "gap": "#58452a", "rough": 0.35 } }
 ```
 
-`size` is one stone, `[width, height]` in metres, and `colors` are the tones they come in. `joint` is the gap between two, in metres, and `gap` its colour. `rough` is 0 for smooth to 1 for hewn, and `uneven`, 0 to 1, is how much the widths differ. For a house, put a stone wall behind a model of its windows, doors and ledges, as in the gala's street.
+`size` is one stone, `[width, height]` in metres, and `colors` are the tones they come in. `joint` is the gap between two, in metres, and `gap` its colour. `rough` is 0 for smooth to 1 for hewn, and `uneven`, 0 to 1, is how much the widths differ. `"even": true` starts every row at the same place, for tiles. With `"uneven": 0` and a wide `joint` as well, the stones become the windows of a house far away: they melt together there instead of flickering. For a house, put a stone wall behind a model of its windows, doors and ledges, as in the gala's street.
 
 ### Water and fish
 
@@ -630,7 +643,7 @@ A room with a `tunnel` shows it wherever nothing stands. They fly along it by th
 - The top of a floor's picture is north. Copies start in the north-west corner.
 - See-through pixels are holes, for arches and fences. `doorways` are cut out of the picture.
 - `frames` and `framesPerSecond` work here too, for water.
-- Doors, lamps, windows and curtains are better as `panel` things in front of the wall. A skyline is a wall far away with `glow`.
+- Doors, lamps, windows and curtains are better as `panel` things in front of the wall. A skyline is a wall or models far away with `glow`.
 - The `color` is used until the picture exists.
 
 ### Thick walls
@@ -689,6 +702,7 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `up` | How high on the thing the light is, in metres. Usually its middle |
 | `bounce` | How much of the light comes back off the room and softly fills it, 0 to 1. Usually 0.42 |
 | `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |
+| `within` | `[west, south, east, north]`: the light stays inside this area. For a strong lamp in a room with an open arch, which would otherwise throw a bright patch with hard edges on a wall of the next room |
 
 - Walls, shut doors and other `panel` things stop light. Doorways let it through.
 - Light moves with its lamp and goes out when the lamp is hidden.

@@ -37,6 +37,7 @@ const minus = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const clamp = (value) => Math.min(1, Math.max(0, value));
+const FAR_OFF = 100; // metres; whatever is wider than this is a sky or a city far off, which nothing can run into
 const isPerson = ({ shape, views, looks }) => shape === 'card' && Boolean(views || looks?.walk || looks?.cross);
 
 const solids = new Map();
@@ -46,6 +47,7 @@ const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] });
 function solidOf(thing) {
   if (thing.shape === 'box') return CUBE;
   if (thing.shape !== 'model' || !thing.model || thing.line || thing.gathers || thing.shapes) return null;
+  if (Math.max(...thing.size) > FAR_OFF) return null;
   if (!solids.has(thing.model)) {
     let solid = null;
     try {
