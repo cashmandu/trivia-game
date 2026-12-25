@@ -40,12 +40,12 @@ function housing(model, { middle, size: [wide, tall], deep, yaw, tip }, shell) {
     const [y, z] = [up * Math.cos(t) + out * Math.sin(t), out * Math.cos(t) - up * Math.sin(t)];
     return [middle[0] + x * Math.cos(a) + z * Math.sin(a), middle[1] + y, middle[2] + z * Math.cos(a) - x * Math.sin(a)];
   };
-  const ring = (w, h, z) => Array.from({ length: 21 }, (_, i) => {
-    const [c, s] = [Math.cos((2 * Math.PI * i) / 20), Math.sin((2 * Math.PI * i) / 20)];
+  const ring = (w, h, z) => Array.from({ length: 17 }, (_, i) => {
+    const [c, s] = [Math.cos((2 * Math.PI * i) / 16), Math.sin((2 * Math.PI * i) / 16)];
     return at((Math.sign(c) * Math.sqrt(Math.abs(c)) * w) / 2, (Math.sign(s) * Math.sqrt(Math.abs(s)) * h) / 2, z);
   });
   const [W, H] = [wide + 0.014, tall + 0.014];
-  model.skin('mirror housing', null, [ring(W, H, -0.0035), ...[[1, 0.22], [0.975, 0.45], [0.91, 0.66], [0.8, 0.82], [0.63, 0.93], [0.4, 0.985], [0.02, 1]].map(([k, z]) => ring(W * k, H * k, deep * z))].toReversed(), shell);
+  model.skin('mirror housing', null, [ring(W, H, -0.0035), ...[[1, 0.22], [0.96, 0.52], [0.82, 0.8], [0.52, 0.965], [0.02, 1]].map(([k, z]) => ring(W * k, H * k, deep * z))].toReversed(), shell);
   model.skin('mirror housing rim', null, [ring(wide, tall, 0.002), ring(wide, tall, -0.0035), ring(W, H, -0.0035)].toReversed(), { color: '#121316', shine: 0.3 });
   model.skin('mirror housing plate', null, [ring(wide, tall, 0.002), ring(0.002, 0.002, 0.002)], { color: '#46505f', shine: 0.6 });
 }

@@ -81,7 +81,7 @@ function instruments(car) {
   car.add('sign in the middle', { tube: [[x, y - 0.012, z + 0.005, 0.02], [x, y + 0.008, z + 0.003, 0.004]], round: 3, steps: 1, color: '#e6ddf0', glow: true });
   for (const side of [-1, 1]) {
     car.add('dial', { tube: span(-45, 225, 13).map((k) => [...at(side * apart + 0.054 * Math.cos(rad(k)), y + 0.054 * Math.sin(rad(k)), 0.0085), 0.0065]), round: 4, steps: 1, color: '#eef2ff', glow: true });
-    for (const k of span(-45, 225, 7)) car.add('mark', { tube: [0.04, 0.05].map((r) => [...at(side * apart + r * Math.cos(rad(k)), y + r * Math.sin(rad(k)), 0.0085), 0.004]), round: 3, steps: 1, color: '#aab4dc', glow: true });
+    for (const k of span(-45, 225, 7)) car.skin('mark', BEHIND, [0.04, 0.05].map((r) => [-0.002, 0.002].map((d) => at(side * apart + r * Math.cos(rad(k)) - d * Math.sin(rad(k)), y + r * Math.sin(rad(k)) + d * Math.cos(rad(k)), 0.0085))), { color: '#aab4dc', glow: true });
   }
   const [cx, cy, cz] = [x, 0.79, -0.56];
   car.add('steering column', { tube: [[cx, cy, cz + 0.06, 0.09], [cx, cy - 0.06, cz - 0.12, 0.12]], round: 8, steps: 1, color: '#161518', shine: 0.2 });
@@ -139,13 +139,13 @@ function quilt(car, facing, point, from, to, columns, rows) {
   }
 }
 
-function seat(car, x, z, { half = 0.265 } = {}) {
+function seat(car, x, z, { half = 0.265, front = true } = {}) {
   for (const [line, way, name, from, to, rows] of [[CUSHION, UP, 'cushion', 2, 5, 3], [BACK, AHEAD, 'back of the seat', 0.7, 4, 4]]) {
     const point = (s, t, more) => onSeat(line, way, half, x, z, s, t, more);
     const sheet = (list, more) => line.map((_, t) => list.map((s) => point(s, t, more)));
     car.skin(name, way, sheet(ACROSS.map(([s]) => s)), LEATHER);
     car.skin(`${name}, middle`, way, line.map((_, t) => t).filter((t) => t >= Math.floor(from) && t <= to).map((t) => [-0.68, -0.35, 0, 0.35, 0.68].map((s) => point(s, Math.max(from - 0.15, t), 0.0015))), PERFORATED);
-    quilt(car, way, point, from, to, 3, rows);
+    if (front || way !== UP) quilt(car, way, point, from, to, 3, rows); // nobody sees what one sits on in the back
   }
   // Its sides, and what is behind it
   for (const side of [1, -1]) {
@@ -154,9 +154,10 @@ function seat(car, x, z, { half = 0.265 } = {}) {
   }
   car.skin('behind the seat', BEHIND, BACK.map(([dz, y], t) => [-1, 0, 1].map((s) => { const [px] = onSeat(BACK, AHEAD, half, x, z, s, t); return [px, y, z + dz + 0.13]; })), SHADED);
   car.skin('top of the back', UP, [0, 0.13].map((d) => [-1, 0, 1].map((s) => { const [px] = onSeat(BACK, AHEAD, half, x, z, s, 5); return [px, 1.02, z + 0.35 + d]; })), LEATHER);
-  car.add('head rest', { loft: [[0, 0.2, 0.07], [0.03, 0.27, 0.1], [0.13, 0.27, 0.1], [0.17, 0.22, 0.06]], at: [x, 1.045, z + 0.4], round: 12, steps: 1, ...LEATHER });
-  car.add('foot of the head rest', { tube: [[x + 0.05, 1.0, z + 0.4, 0.014], [x + 0.05, 1.07, z + 0.4, 0.014]], round: 5, steps: 1, ...CHROME });
-  car.add('foot of the head rest', { tube: [[x - 0.05, 1.0, z + 0.4, 0.014], [x - 0.05, 1.07, z + 0.4, 0.014]], round: 5, steps: 1, ...CHROME });
+  car.add('head rest', { loft: [[0, 0.2, 0.07], [0.03, 0.27, 0.1], [0.13, 0.27, 0.1], [0.17, 0.22, 0.06]], at: [x, 1.045, z + 0.4], round: front ? 12 : 8, steps: 1, ...LEATHER });
+  if (!front) return;
+  car.add('foot of the head rest', { tube: [[x + 0.05, 1.0, z + 0.4, 0.014], [x + 0.05, 1.07, z + 0.4, 0.014]], round: 4, steps: 1, ...CHROME });
+  car.add('foot of the head rest', { tube: [[x - 0.05, 1.0, z + 0.4, 0.014], [x - 0.05, 1.07, z + 0.4, 0.014]], round: 4, steps: 1, ...CHROME });
 }
 
 /** All that is inside, apart from the doors in front. */
@@ -170,8 +171,8 @@ export function inside(car) {
   for (const [x, wide] of [[0.33, 0.1], [0.22, 0.06]]) car.add('pedal', { block: [wide, 0.075, 0.014], at: [x, FLOOR + 0.09, -0.86], turn: [-24, 0, 0], color: '#55575e', shine: 0.5 });
   seat(car, 0.38, 0.12);
   seat(car, -0.38, 0.12);
-  seat(car, 0.4, 1.12, { half: 0.29 });
-  seat(car, -0.4, 1.12, { half: 0.29 });
+  seat(car, 0.4, 1.12, { half: 0.29, front: false });
+  seat(car, -0.4, 1.12, { half: 0.29, front: false });
   car.add('arm rest at the back', { block: [0.2, 0.3, 0.6], at: [0, FLOOR, 1.12], ...LEATHER });
 
   // The sides at the back, and all that would let the street show through

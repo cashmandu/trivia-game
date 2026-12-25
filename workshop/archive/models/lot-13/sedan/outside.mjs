@@ -53,7 +53,7 @@ export function outside() {
     skin(`${name}, black`, LEFT, blackRows(zs), both(BLACK));
   }
   // The doors are drawn as lines, which stay whole however far away the car is.
-  const seam = (z, top = 1) => [...LOWER.map((v) => mix(low(z), split(z), v)), belt(z)].map((y) => [sideX(z, y) - 0.001, y * (y > split(z) ? top : 1), z, 0.007]);
+  const seam = (z) => [0, 0.32, 0.7, 1].map((v) => mix(low(z), belt(z), v)).map((y) => [sideX(z, y) - 0.001, y, z, 0.007]);
   for (const z of [DOOR_A, DOOR_B, DOOR_C]) car.add('line of a door', { tube: seam(z), round: 4, steps: 1, thin: true, mirrored: true, ...DARK });
   const along = (y, out, a, b, n) => span(a, b, n).map((z) => [sideX(z, y) + out, y, z]);
   skin('sill', LEFT, [[0.15, -0.05], [0.185, 0.004], [0.225, 0.008]].map(([y, out]) => along(y, out, -1.26, 1.26, 5)), both(TRIM));
@@ -161,7 +161,7 @@ function front(car) {
   car.skin('grille', AHEAD, shape.map(([y, half]) => span(-1, 1, 7).map((s) => flat(s * half, y, 0.004))), { color: '#0a0b0e' });
   for (const x of span(-0.36, 0.36, 15)) {
     const [lo, hi] = reach(Math.abs(x));
-    car.add('bar', { tube: [lo, (lo + hi) / 2, hi].map((y) => [...flat(x, y, 0.012), 0.013]), round: 4, steps: 1, thin: true, ...CHROME });
+    car.add('bar', { tube: [lo, hi].map((y) => [...flat(x, y, 0.014), 0.013]), round: 4, steps: 1, thin: true, ...CHROME });
   }
   const outline = [...shape.map(([y, half]) => flat(half, y, 0.014)), ...shape.toReversed().map(([y, half]) => flat(-half, y, 0.014))];
   car.add('grille frame', { tube: outline.map((point) => [...point, 0.038]), round: 6, steps: 1, closed: true, ...CHROME });
