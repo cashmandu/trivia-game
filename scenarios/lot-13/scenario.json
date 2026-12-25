@@ -6,6 +6,7 @@
   "people": {
     "director": {"name":"Director","color":"#ffc532"},
     "carter": {"name":"Agent Carter","color":"#48f9dc","portrait":"art/carter-portrait.png"},
+    "valet": {"name":"Valet","color":"#ff9a4a"},
     "concierge": {"name":"Concierge","color":"#ff9c8a"},
     "admirer": {"name":"Guest","color":"#d3a6f2"},
     "baroness": {"name":"Baroness","color":"#ff9d8c"},
@@ -119,13 +120,20 @@
         {"move":"carry"},
         {"move":"hide","thing":"small car"},
         {"move":"look","at":[0,1.45,0]},
-        {"move":"hide","thing":"headlight"},
-        {"move":"reach","thing":"right arm","away":true},
-        {"pause":0.2},
         {
           "together": [
-            {"move":"look","at":[2.95,0.98,-6.5]},
-            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
+            {"move":"look","at":"key in the ignition"},
+            {"inOrder":[{"pause":0.3},{"move":"reach","thing":"right arm","to":[0,0.09,0.01],"on":"key in the ignition","pose":"pinch"}]}
+          ]
+        },
+        {"move":"hide","thing":"headlight"},
+        {"move":"hide","thing":"key in the ignition"},
+        {"move":"appear","thing":"keys in hand"},
+        {
+          "together": [
+            {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
+            {"inOrder":[{"pause":0.45},{"move":"look","at":[2.95,0.98,-6.5]}]},
+            {"inOrder":[{"pause":1.15},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
           ]
         },
         {
@@ -151,8 +159,52 @@
         {"pause":0.2},
         {
           "together": [
-            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-12-steps.mp3"}]},
-            {"move":"walk","to":"in the lobby","via":[[2.6,-8.3],[0.1,-7.6],[0,-5]],"look":[0,1.9,13]}
+            {"inOrder":[{"pause":0.3},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
+            {"move":"walk","to":"by the valet","via":[[2.6,-8.3],[0.5,-7.5]],"look":[-0.72,1.4,-4.32]},
+            {"inOrder":[{"pause":2},{"speaker":"carter","line":"Hi! Good evening."}]}
+          ]
+        },
+        {"speaker":"valet","line":"Buenas noches, señora."},
+        {"move":"appear","thing":"keys in hand"},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","inFront":[0.13,-0.12,0.5],"pose":"pinch"},
+            {"move":"look","at":[-0.6,1.36,-4.22]},
+            {"speaker":"carter","line":"Careful, it pulls a little to the left. Or maybe that’s me."},
+            {"inOrder":[
+              {"pause":1},
+              {"move":"pose","thing":"valet","pose":"reach"},
+              {"pause":1.6},
+              {"move":"reach","thing":"right arm","to":[-0.358,1.43,-4.573]}
+            ]}
+          ]
+        },
+        {"move":"hide","thing":"keys in hand"},
+        {"move":"appear","thing":"falling keys"},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","to":[-0.292,1.45,-4.527],"pose":"drop","hurry":true},
+            {"move":"fall","thing":"falling keys","onto":[-0.371,1.225,-4.374],"turns":0,"seconds":0.25}
+          ]
+        },
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","away":true},
+            {"inOrder":[
+              {"pause":0.45},
+              {"move":"hide","thing":"falling keys"},
+              {"move":"appear","thing":"valet's keys"},
+              {"move":"pose","thing":"valet","pose":"grip"}
+            ]},
+            {"inOrder":[{"pause":0.5},{"move":"look","at":[-0.72,1.45,-4.32]}]}
+          ]
+        },
+        {"speaker":"valet","line":"Gracias, señora."},
+        {
+          "together": [
+            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-7-steps.mp3"}]},
+            {"move":"walk","to":"in the lobby","via":[[0.12,-4.2]],"look":[0,1.9,13]},
+            {"inOrder":[{"pause":0.3},{"speaker":"director","line":"That was you."}]}
           ]
         }
       ],

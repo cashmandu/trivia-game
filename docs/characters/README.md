@@ -17,7 +17,7 @@ One page for each person: how they talk, what they look like, which hand holds w
 | [The museum guard](museum-guard.md) | With the banana: in the art hallway in Lot 13, in the back hallway in the original | `#9ccf8a` |
 | [The captain](captain.md) | The police, on our side | `#8fb4e8` |
 | [The Curator](curator.md) | The one who sells | `#ff5353` |
-| [The valet](valet.md) | At the curb | `#ff9a4a` |
+| [The valet](valet.md) | At the curb: takes Carter’s keys in Lot 13, warns her in the original | `#ff9a4a` |
 | [The informant](informant.md) | A voice on the phone | `#bb7b44` |
 | [Guests and delegations](guests-and-delegations.md) | Everybody else |  |
 

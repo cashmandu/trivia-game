@@ -28,7 +28,23 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*She climbs out, the door falls shut behind her, and she walks up the red carpet and in through the open front door.*
+*She takes the key out of the ignition, climbs out and shuts the door. A valet in an orange jacket waits at the end of the red carpet. She walks up to him.*
+
+**Carter:** Hi! Good evening.
+
+**Valet:** Buenas noches, señora.
+
+*She holds up the car keys. He holds out his hand.*
+
+**Carter:** Careful, it pulls a little to the left. Or maybe that’s me.
+
+*She drops them into his hand, and he closes it around them.*
+
+**Valet:** Gracias, señora.
+
+**Director:** That was you.
+
+*Carter is already walking, up the red carpet and in through the open front door.*
 
 ## The lobby
 

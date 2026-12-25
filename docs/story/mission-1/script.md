@@ -10,7 +10,7 @@ This is the first mission in reading order, in its newest version: the one in wh
 - The Director speaks for the player: what the player picks is what she says into the headset. All four replies sound equally sure.
 - Under each answer is what follows from it. A wrong answer usually kills Carter. Then the punchline and the right answer are shown, and the player restarts from the last line before that question or from the beginning.
 - Lines marked (G) came with Garret's questions, or were in the game before Lot 13. They stay word for word.
-- The lobby, the key card and the talk in the elevator are new since 25 December 2026. Claude chose the new words, and they are easy to change.
+- The valet, the lobby, the key card and the talk in the elevator are new since 25 December 2026. Claude chose the new words, and they are easy to change.
 
 **What the player is never told in this mission:** what the tanning bed really does, or why the Director looks at the handbag for a moment too long. There are only hints, and each has a harmless explanation.
 
@@ -36,7 +36,23 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 **Director:** Exactly.
 
-*She climbs out, the door falls shut behind her, and she walks up the red carpet and in through the open front door.*
+*She takes the key out of the ignition, climbs out and shuts the door. A valet in an orange jacket waits at the end of the red carpet. She walks up to him.*
+
+**Carter:** Hi! Good evening.
+
+**Valet:** Buenas noches, señora.
+
+*She holds up the car keys. He holds out his hand.*
+
+**Carter:** Careful, it pulls a little to the left. Or maybe that’s me.
+
+*She drops them into his hand, and he closes it around them.*
+
+**Valet:** Gracias, señora.
+
+**Director:** That was you.
+
+*Carter is already walking, up the red carpet and in through the open front door.*
 
 ## The lobby
 
