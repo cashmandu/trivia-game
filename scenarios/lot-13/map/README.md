@@ -2,15 +2,17 @@
 
 ![Floor plan of the gala, with Carter's route and every question and disaster](map.png)
 
-This shows the rooms as they are in `stage.json`, drawn to scale in the same metres, with north at the top.
+This shows the rooms as they are in `stage.json`, drawn to scale in the same metres, with north at the top. The story plays on two floors, so there are two plans: the top floor with all the rooms of the gala, and under it the ground floor with the street and the lobby.
 
-- **Red line:** Carter's route when every answer is right. It ends in the back corridor, where Lot 13 stops for now. The white dots are the way the buyer takes with the bed.
-- **Red numbers:** where each question is asked. `0` is the one at the front door, where every wrong answer ends on the spot. `½` is the guest in the museum hall, where a wrong answer only costs Carter his good opinion. `⅔` is the banana and `¾` the small talk with the baron and baroness, where nobody dies either.
+- **Red line:** Carter's route when every answer is right. It starts at the car, goes through the lobby to the reception and into the elevator, and goes on upstairs in the museum hall. It ends in the back corridor, where Lot 13 stops for now. The white dots are the way the buyer takes with the bed.
+- **Red numbers:** where each question is asked. `0` is the one at the reception in the lobby, where every wrong answer ends within a few steps. `½` is the guest in the museum hall, where a wrong answer only costs Carter his good opinion. `⅔` is the banana and `¾` the small talk with the baron and baroness, where nobody dies either.
 - **Black markers:** where each wrong answer goes wrong, such as `1A` for answer A to question 1. `T` is running out of time.
+- **Elevator:** the white dots between the two plans are the ride, with the talk between Carter and the Director. In `stage.json` the ride is a room of its own, `elevator`, and the lobby is another one, with the street. The elevator stands 3.4 m further west in the lobby than upstairs, where it is in the south wall of the hall, and its doors open to the south below and to the north above. Nobody can tell, because the doors are shut on the way. The second elevator in the lobby, with the cross, never opens.
+- **Lobby:** green, cream and brown are the seats of the two lounges, on their rugs. The dotted circle is the artwork that hangs from the ceiling. The black mark on the counter is the computer.
 - **Grey squares:** the piers that hold up the vaulted ceiling of the museum hall.
 - **Art hallway:** the bars on its walls are the pictures, all still stand-ins with a number, and the white one is the canvas with the banana, in the middle between the entrance and the doorway. The doorway to the four-door room is at x -21.625, further in than in the original, where it is at -13.4. The brown bar at the far end is the ornate door, and the red line with four dots is the rope barrier in front of it. Nobody goes through that door for now.
 - **The grey room** was the coatroom. All that is left of it is what one sees through its door from the back corridor.
-- **Small dots:** guests and bidders. **White squares:** sculptures. In the four-door room, the olive bars at the wall are benches and the pale green one is a glass case. The black dot beside the salon's entrance is the gallery guard, once he has let Carter in.
+- **Small dots:** guests and bidders. The dark red one with a white edge in the lobby is the concierge. **White squares:** sculptures. In the four-door room, the olive bars at the wall are benches and the pale green one is a glass case. The black dot beside the salon's entrance is the gallery guard, once he has let Carter in.
 
 ![Ceiling height of every room, and what falls from it](heights.png)
 

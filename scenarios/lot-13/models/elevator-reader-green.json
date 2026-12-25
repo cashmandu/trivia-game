@@ -1,0 +1,7 @@
+{
+  "about": "The green light of the card reader.",
+  "size": [0.05,0.016,0.006],
+  "parts": [
+    {"block":[0.05,0.016,0.004],"at":[0,0,0],"color":"#5df07a","glow":true}
+  ]
+}

@@ -116,7 +116,8 @@ Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup 
 
 ## Changed since the first version
 
+- **The concierge at the front door.** Until 25 December 2026 Lot 13 began like the original: he stood beside the front door with the guest list on a clipboard, and behind the door was the museum hall. After a wrong answer Carter walked past him, and he shot her on the steps or inside. After the right one he glanced at his list and motioned her in. Carter: "Bye! Love the jacket." The dry line was: "In our defense, he was only holding a list of them." Now he stands behind a counter in a lobby, downstairs from the hall. The original, `scenarios/gala`, still plays a scene at the front door. Lot 13's own, where he stays beside the door, is in Git: `git show ef56dd3:scenarios/lot-13/scenario.json`, under `the guest list`, `welcome in`, `feeling great`, `watching her step`, `a private event`, `a private event inside`, `on the list` and `arrival`. His clipboard, the glove on it and the two takes of the shot are in that commit too.
 - **Goal.** "The Last Lot" was about a person: identify the buyer and stop a weapons shipment. Lot 13 is about an object that nobody explains.
 - **The cloakroom ticket.** The buyer used to drop one by the side door, and Carter followed it. Now she runs after him.
 - **The director's jokes between questions.** Six were written and taken out again. She jokes rarely, and mostly while giving orders.
-- **Wrong answers at the door.** The new ones let Carter walk right past the concierge before he shoots.
+- **Wrong answers to the concierge.** The new ones let Carter walk off, past him in the original and towards the elevator in Lot 13, before he shoots.

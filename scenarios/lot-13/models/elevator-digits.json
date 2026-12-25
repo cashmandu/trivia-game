@@ -1,0 +1,7 @@
+{
+  "about": "One number of the floor display: only the holder of its sign.",
+  "size": [0.02,0.02,0.002],
+  "parts": [
+    {"block":[0.02,0.02,0.002],"at":[0,0,0],"color":"#201d1c","shine":0.45}
+  ]
+}

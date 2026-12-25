@@ -1,0 +1,10 @@
+{
+  "about": "A card reader on the wall: black glass in a frame of brass. It is on the wall behind it.",
+  "size": [0.1,0.17,0.03],
+  "parts": [
+    {"block":[0.1,0.17,0.02],"at":[0,0,0.005],"color":"#c39a52","shine":0.55},
+    {"block":[0.084,0.154,0.006],"at":[0,0.008,-0.006],"color":"#201d1c","shine":0.45},
+    {"block":[0.046,0.03,0.002],"at":[0,0.05,-0.009],"color":"#6f6a60"},
+    {"block":[0.046,0.006,0.002],"at":[0,0.066,-0.01],"color":"#3a3734"}
+  ]
+}

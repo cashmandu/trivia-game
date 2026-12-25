@@ -1,0 +1,8 @@
+{
+  "about": "A vase like a gourd, amber as the hanging glass, with a gold ring around its waist.",
+  "parts": [
+    {"name":"body","loft":[[0,0.26,0.177],[0.1,0.42,0.286],[0.36,0.58,0.394],[0.64,0.34,0.231],[0.72,0.24,0.163]],"round":14,"color":"#b8571f","shine":0.65},
+    {"name":"ring","loft":[[0.7,0.27,0.184],[0.74,0.27,0.184]],"round":14,"steps":1,"color":"#c8923a","shine":0.7},
+    {"name":"body","loft":[[0.72,0.22,0.15],[0.92,0.38,0.258],[1.1,0.3,0.204],[1.24,0.14,0.095],[1.3,0.17,0.116]],"round":14,"color":"#b8571f","shine":0.65}
+  ]
+}

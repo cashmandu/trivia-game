@@ -1,0 +1,23 @@
+{
+  "about": "A low round marble table on a brass foot, with two glasses of champagne and two art books.",
+  "size": [1.12, 0.7, 1.12],
+  "parts": [
+    {"name": "top", "loft": [[0.355, 1.08, 1.08], [0.373, 1.1, 1.1], [0.389, 1.1, 1.1], [0.4, 1.088, 1.088]], "round": 24, "steps": 1, "color": "#d8d0c2", "shine": 0.6, "speckle": ["#d8d0c2", "#ddd6c9", "#d3cabb", "#c9bfae"], "grain": [0.16, 0.05, 0.09]},
+    {"name": "rim", "loft": [[0.335, 0.9, 0.9], [0.357, 1.02, 1.02]], "round": 18, "steps": 1, "color": "#a17c3f", "shine": 0.7, "mirror": 0.4},
+    {"name": "foot", "loft": [[0, 0.64, 0.64], [0.02, 0.63, 0.63], [0.05, 0.4, 0.4], [0.16, 0.24, 0.24], [0.27, 0.34, 0.34], [0.34, 0.6, 0.6]], "round": 14, "steps": 1, "color": "#a17c3f", "shine": 0.7, "mirror": 0.4},
+    {"name": "foot", "loft": [[0, 0.066, 0.066], [0.006, 0.012, 0.012]], "at": [0.3, 0.4, 0.2], "round": 6, "steps": 1, "color": "#cfd3cf", "shine": 0.6},
+    {"tube": [[0.3, 0.4, 0.2, 0.01], [0.3, 0.49, 0.2, 0.01]], "round": 3, "steps": 1, "thin": true, "color": "#cfd3cf", "shine": 0.6, "name": "stem"},
+    {"name": "champagne", "loft": [[0.08, 0.012, 0.012], [0.11, 0.05, 0.05], [0.185, 0.056, 0.056]], "at": [0.3, 0.4, 0.2], "round": 6, "steps": 1, "color": "#e6b854", "shine": 0.5},
+    {"name": "rim", "loft": [[0.185, 0.056, 0.056], [0.225, 0.05, 0.05]], "at": [0.3, 0.4, 0.2], "round": 6, "steps": 1, "color": "#e9ebe4", "shine": 0.7},
+    {"name": "foot", "loft": [[0, 0.066, 0.066], [0.006, 0.012, 0.012]], "at": [-0.3, 0.4, 0.24], "round": 6, "steps": 1, "color": "#cfd3cf", "shine": 0.6},
+    {"tube": [[-0.3, 0.4, 0.24, 0.01], [-0.3, 0.49, 0.24, 0.01]], "round": 3, "steps": 1, "thin": true, "color": "#cfd3cf", "shine": 0.6, "name": "stem"},
+    {"name": "champagne", "loft": [[0.08, 0.012, 0.012], [0.11, 0.05, 0.05], [0.185, 0.056, 0.056]], "at": [-0.3, 0.4, 0.24], "round": 6, "steps": 1, "color": "#e6b854", "shine": 0.5},
+    {"name": "rim", "loft": [[0.185, 0.056, 0.056], [0.225, 0.05, 0.05]], "at": [-0.3, 0.4, 0.24], "round": 6, "steps": 1, "color": "#e9ebe4", "shine": 0.7},
+    {"name": "pages", "block": [0.34, 0.033, 0.26], "at": [0.04, 0.406, -0.12], "turn": [0, 18, 0], "color": "#e6dcc6"},
+    {"name": "cover", "block": [0.36, 0.008, 0.28], "at": [0.04, 0.437, -0.12], "turn": [0, 18, 0], "color": "#1f2f4a", "shine": 0.25},
+    {"name": "cover", "block": [0.36, 0.008, 0.28], "at": [0.04, 0.4, -0.12], "turn": [0, 18, 0], "color": "#1f2f4a", "shine": 0.25},
+    {"name": "pages", "block": [0.27, 0.023, 0.21], "at": [0.05, 0.451, -0.12], "turn": [0, 34, 0], "color": "#e6dcc6"},
+    {"name": "cover", "block": [0.29, 0.008, 0.23], "at": [0.05, 0.472, -0.12], "turn": [0, 34, 0], "color": "#b0452c", "shine": 0.25},
+    {"name": "cover", "block": [0.29, 0.008, 0.23], "at": [0.05, 0.445, -0.12], "turn": [0, 34, 0], "color": "#b0452c", "shine": 0.25}
+  ]
+}

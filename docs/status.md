@@ -15,6 +15,10 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. For a disaster, start at its question and answer wrong. [How it works](guides/mechanics.md#checkpoints).
 
+**Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, walks into a fancy lobby and asks at the reception to go up to the private party. With the right answer she gets a key card. In the elevator she and the Director talk about who she is and what she is here for. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
+
+**The sounds of that beginning** were made by code: the typing, the key card machine, the card reader, and the elevator with its bell, doors, hum and music. Nobody has listened to them yet. The music lasts exactly as long as the scene `going up`, and the hum as long as the elevator moves in it, so whoever changes the words there or records voices for them makes both again. [How](../workshop/archive/README.md#the-rest).
+
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
 
 **So where do changes go? Into Lot 13, unless someone names the original.** Every change says which version it is for, until the two are merged into one. Each has its own copies of the rooms, pictures and questions, so a change to one doesn't reach the other, and nothing is copied over unless someone asks. Changes to `engine/`, `moves/`, `interface/` and `shared/` reach both, so check both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
@@ -31,8 +35,9 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 
 | What | Whose area | Until then |
 | --- | --- | --- |
-| Voices for everybody | Not decided who | Subtitles, with mouths that move for as long as the line takes |
+| Voices for everybody. Nothing has voices yet, the new beginning of Lot 13 included | Not decided who | Subtitles, with mouths that move for as long as the line takes |
 | A sound for gunshots, and for a few other things. `npm run check` lists them as "to do" | Shared sounds: Granite | Silence |
+| Somebody who listens to the sounds of Lot 13's new beginning | Not decided who | The sounds as the code made them |
 | How Lot 13 goes on after the chase | Cashus | The picture goes black, and one can start again |
 | Pictures for the six paintings in Lot 13's art hallway | Cashus makes the pictures | Frames with a number on them |
 | The buyer running left. [The exact words for it](../workshop/pictures/still-wanted.md) | Cashus makes the picture | In the original the case changes hands |
@@ -62,4 +67,4 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **People** turn through their side views, run, and look back over a shoulder. The picture of a walk follows the real angle to Carter, half-turned ones included (`approach`, `depart`).
 - **Speakers with clearer faces** (`crisp`): the smoothing of the feed leaves them alone by a little over half. In Lot 13 that is the concierge, the admirer, the red guard, the Baron, the Baroness, the dealer and the auctioneer.
 - **Seated guests** in real chairs, seen from any side.
-- **Phrases picked at random**, as at the museum door, and questions whose city and answers change with them.
+- **Phrases picked at random**, as when the concierge greets Carter, and questions whose city and answers change with them.

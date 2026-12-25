@@ -1,0 +1,17 @@
+{
+  "about": "White hydrangeas in a low black bowl.",
+  "size": [0.44,0.36,0.42],
+  "parts": [
+    {"name": "bowl", "loft": [[0, 0.13, 0.13], [0.015, 0.14, 0.14], [0.05, 0.22, 0.22], [0.1, 0.27, 0.27], [0.13, 0.265, 0.265], [0.134, 0.24, 0.24]], "round": 14, "steps": 1, "color": "#232125", "shine": 0.5, "mirror": 0.06},
+    {"name": "leaf", "ball": [0.15, 0.02, 0.08], "at": [0.16, 0.14, -0.06], "turn": [0, 25, 14], "round": 6, "steps": 3, "color": "#3f6a3a", "shine": 0.2},
+    {"name": "leaf", "ball": [0.15, 0.02, 0.08], "at": [-0.15, 0.14, -0.08], "turn": [0, -160, 14], "round": 6, "steps": 3, "color": "#3f6a3a", "shine": 0.2},
+    {"name": "leaf", "ball": [0.15, 0.02, 0.08], "at": [0.02, 0.135, 0.17], "turn": [0, -80, 14], "round": 6, "steps": 3, "color": "#3f6a3a", "shine": 0.2},
+    {"name": "leaf", "ball": [0.15, 0.02, 0.08], "at": [-0.17, 0.14, 0.09], "turn": [0, 200, 14], "round": 6, "steps": 3, "color": "#3f6a3a", "shine": 0.2},
+    {"name": "leaf", "ball": [0.15, 0.02, 0.08], "at": [0.12, 0.135, 0.13], "turn": [0, -45, 14], "round": 6, "steps": 3, "color": "#3f6a3a", "shine": 0.2},
+    {"name": "blossom", "ball": [0.17, 0.1394, 0.17], "at": [0, 0.26, 0], "round": 10, "steps": 6, "color": "#bdb9ac", "speckle": ["#cfcabd", "#b9b5a6", "#9da08c", "#dad6ca"], "grain": 0.026},
+    {"name": "blossom", "ball": [0.15, 0.123, 0.15], "at": [0.11, 0.21, 0.03], "round": 10, "steps": 6, "color": "#bdb9ac", "speckle": ["#cfcabd", "#b9b5a6", "#9da08c", "#dad6ca"], "grain": 0.026},
+    {"name": "blossom", "ball": [0.155, 0.1271, 0.155], "at": [-0.11, 0.215, 0.01], "round": 10, "steps": 6, "color": "#bdb9ac", "speckle": ["#cfcabd", "#b9b5a6", "#9da08c", "#dad6ca"], "grain": 0.026},
+    {"name": "blossom", "ball": [0.15, 0.123, 0.15], "at": [0.03, 0.2, -0.1], "round": 10, "steps": 6, "color": "#bdb9ac", "speckle": ["#cfcabd", "#b9b5a6", "#9da08c", "#dad6ca"], "grain": 0.026},
+    {"name": "blossom", "ball": [0.15, 0.123, 0.15], "at": [-0.04, 0.2, 0.1], "round": 10, "steps": 6, "color": "#bdb9ac", "speckle": ["#cfcabd", "#b9b5a6", "#9da08c", "#dad6ca"], "grain": 0.026}
+  ]
+}

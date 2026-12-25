@@ -1,0 +1,7 @@
+{
+  "about": "The strip of light under the ledge of that surround.",
+  "size": [1.3,0.02,0.04],
+  "parts": [
+    {"block":[1.3,0.02,0.04],"at":[0,0,0],"color":"#ffefd2","glow":true,"thin":true}
+  ]
+}

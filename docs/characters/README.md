@@ -6,7 +6,7 @@ One page for each person: how they talk, what they look like, which hand holds w
 | --- | --- | --- |
 | [Agent Carter](carter.md) | The one on the feed | `#48f9dc` |
 | [The Director](director.md) | The player, in the first mission | `#ffc532` |
-| [The concierge](concierge.md) | At the museum door | `#ff9c8a` |
+| [The concierge](concierge.md) | Behind the reception counter in Lot 13, at the front door in the original | `#ff9c8a` |
 | [The admirer](admirer.md) | The flirty guest in the hall. His caption says “Guest” | `#d3a6f2` |
 | [The baron and the baroness](baron-and-baroness.md) | The rich couple in the four-door room | `#ff9d8c` |
 | [Dividend](dividend.md) | The baroness’s dog |  |

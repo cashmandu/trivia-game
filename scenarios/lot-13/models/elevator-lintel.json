@@ -1,0 +1,9 @@
+{
+  "about": "The wall over the elevator doors, seen from inside, with the dark glass of the floor display.",
+  "size": [1.1,0.25,0.05],
+  "parts": [
+    {"block":[1.1,0.25,0.05],"at":[0,0,0],"color":"#7a4f30","speckle":["#7a4f30","#845736","#70472a","#7e5233"],"grain":[0.014,5,0.014],"shine":0.18},
+    {"block":[0.24,0.13,0.012],"at":[0,0.065,-0.03],"color":"#c39a52","shine":0.55},
+    {"block":[0.216,0.106,0.012],"at":[0,0.077,-0.034],"color":"#161413","shine":0.08}
+  ]
+}
