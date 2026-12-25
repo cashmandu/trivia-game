@@ -53,4 +53,5 @@ A take is worked out beforehand, one picture after the other, and the game only 
 ## The rest
 
 - `sounds/sounds.py`: sounds made by code, without recordings.
+- `sounds/bed.py` and `sounds/bed.mjs`: the wheels of Lot 13's tanning bed, worked out from how fast it is pushed. Run them again when its way or the buyer's `pace` changes: `python3 workshop/archive/sounds/bed.py . scenarios/lot-13/audio/`.
 - `map/`: drawing the floor plan, and moving rooms and doors on it.

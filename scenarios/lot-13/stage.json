@@ -1317,6 +1317,7 @@
           },
           "idle": true,
           "stride": 0.66,
+          "pace": [1.3,2],
           "eyes": [[35,13,3],[40,13,4]],
           "strip": {"art":"art/museum-guard-taping.png","frames":59,"size":[0.94,1.85]}
         },
@@ -3506,6 +3507,7 @@
           },
           "idle": true,
           "stride": 0.6,
+          "pace": 1.2,
           "eyes": [[34,12,2],[39,12,4]],
           "gestures": [{"view":"front","steps":[["art/admirer-cuff.png",2]]}]
         },
@@ -5784,7 +5786,7 @@
           "blink": "art/gallery-guard-blink.png",
           "looks": {
             "walk": {"art":"art/gallery-guard-walk.png","frames":8,"steps":2},
-            "cross": {"art":"art/gallery-guard-cross.png","frames":6,"steps":2,"left":"art/gallery-guard-cross-left.png","stride":0.54},
+            "cross": {"art":"art/gallery-guard-cross.png","frames":6,"steps":2,"left":"art/gallery-guard-cross-left.png"},
             "leave": {"art":"art/gallery-guard-leave.png","frames":8,"steps":2},
             "palm": "art/gallery-guard-palm.png",
             "raise": "art/gallery-guard-raise.png",
@@ -5797,7 +5799,8 @@
             "quarterBack": "art/gallery-guard-quarter-back.png"
           },
           "idle": true,
-          "stride": 0.64,
+          "stride": 0.55,
+          "pace": 1.1,
           "eyes": [[44,15,1],[49,15,1]],
           "changes": [{"from":"art/gallery-guard.png","to":"art/gallery-guard-raise.png","art":"art/gallery-guard-to-raise.png","frames":14},{"from":"art/gallery-guard-raise.png","to":"art/gallery-guard-soft.png","art":"art/gallery-guard-raise-to-soft.png"}]
         },
@@ -5838,6 +5841,7 @@
           "views": {"quarter":"art/dealer-quarter.png","side":"art/dealer-side.png","quarterBack":"art/dealer-quarter-back.png"},
           "idle": true,
           "stride": 0.55,
+          "pace": 1.1,
           "eyes": [[30,11,4],[36,11,4]],
           "gestures": [{"view":"front","steps":[["art/dealer-raise.png",1.4],["art/dealer-loupe.png",0.6]]},{"view":"front","steps":[["art/dealer-glove.png",2]]}]
         },
@@ -8650,6 +8654,10 @@
           "model": "models/auction-paddle.json",
           "hidden": true
         },
+        "paddle 44": {"label":"44 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-44.json","hidden":true},
+        "paddle 46": {"label":"46 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-46.json","hidden":true},
+        "paddle 54": {"label":"54 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-54.json","hidden":true},
+        "paddle 64": {"label":"64 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-64.json","hidden":true},
         "auctioneer": {
           "label": "Auctioneer",
           "crisp": true,
@@ -8672,6 +8680,8 @@
           "changes": [{"from":"art/auctioneer-raise.png","to":"art/auctioneer-tap.png","art":"art/auctioneer-swing.png","frames":1}],
           "views": {"quarter":{"art":"art/auctioneer-quarter.png","left":"art/auctioneer-quarter-left.png"},"quarterBack":"art/auctioneer-quarter-back.png"},
           "idle": true,
+          "stride": 0.6,
+          "pace": 1.2,
           "eyes": [[39,20,2],[45,20,2]]
         },
         "left sign strap": {"label":"Strap","shape":"model","size":[0.1,4.2,0.04],"at":[-64.53,5.8,13.686],"facing":"east","color":"#4a2f20","model":"models/sign-strap.json"},
@@ -8791,12 +8801,13 @@
             "surrender": "art/buyer-surrender.png",
             "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1,"stride":1.3},
             "leap": "art/buyer-leaps.png",
-            "push": {"art":"art/buyer-push.png","left":"art/buyer-push-left.png","frames":8,"steps":2},
-            "pushAway": {"art":"art/buyer-push-away.png","frames":4,"steps":2,"stride":1.2}
+            "push": {"art":"art/buyer-push.png","left":"art/buyer-push-left.png","frames":8,"steps":2,"stride":0.82},
+            "pushAway": {"art":"art/buyer-push-away.png","frames":4,"steps":2,"stride":0.82}
           },
           "views": {"side":"art/buyer-stroll.png"},
           "idle": true,
-          "stride": 0.88
+          "stride": 0.7,
+          "pace": [1.4,3.4]
         },
         "side door curtain": {
           "label": "Curtain",
@@ -9356,6 +9367,7 @@
           },
           "idle": true,
           "stride": 0.66,
+          "pace": [1.3,2],
           "eyes": [[35,13,3],[40,13,4]]
         },
         "corridor light 1": {
@@ -9469,7 +9481,7 @@
         "buyer": {
           "label": "Buyer",
           "size": [1.25,1.87],
-          "at": [-56.6,5.6],
+          "at": [-53.6,5.6],
           "color": "#eae1c6",
           "facing": "camera",
           "hidden": false,
@@ -9477,16 +9489,19 @@
           "looks": {
             "talk": {"art":"art/buyer-talk.png","frames":2,"order":[0,1,1,1,1,0,1,1,1,1,1,0],"framesPerSecond":6},
             "cross": "art/buyer-stroll.png",
-            "leave": {"art":"art/buyer-leave.png","frames":8,"steps":2},
+            "leave": {"art":"art/buyer-run-away.png","frames":4,"steps":2,"stride":1.3},
+            "push": {"art":"art/buyer-push.png","left":"art/buyer-push-left.png","frames":8,"steps":2,"stride":0.82},
+            "pushAway": {"art":"art/buyer-push-away.png","frames":4,"steps":2,"stride":0.82},
             "grip": "art/buyer-grip.png",
             "raise": "art/buyer-raise.png",
             "reach": "art/buyer.png",
             "surrender": "art/buyer-surrender.png",
-            "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1},
+            "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1,"stride":1.3},
             "walk": {"art":"art/buyer-hurries.png","frames":2,"steps":2}
           },
           "views": {"side":"art/buyer-stroll.png"},
-          "stride": 0.88,
+          "stride": 0.7,
+          "pace": [1.4,3.4],
           "eyes": [[55,11,3],[60,11,4]],
           "idle": true
         },
@@ -9499,7 +9514,7 @@
           "model": "models/wall-sconce.json",
           "light": {"reach":4,"strength":0.9,"up":0.21}
         },
-        "tanning bed": {"label":"Tanning bed","shape":"model","size":[2.05,0.92,0.86],"covers":[2,0.86],"at":[-55,5.6],"color":"#c9ccd0","model":"models/tanning-bed.json"}
+        "tanning bed": {"label":"Tanning bed","shape":"model","size":[2.05,0.92,0.86],"covers":[2,0.86],"at":[-52,5.6],"color":"#c9ccd0","model":"models/tanning-bed.json"}
       }
     }
   }
