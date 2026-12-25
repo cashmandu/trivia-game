@@ -31,7 +31,9 @@ export function house(b, kind, at, { mirrored = false, lit = 0.5, seed = 1, cut 
   }
   for (const p of parts) {
     const points = p.skin ? p.skin.flat() : p.tube ?? [p.at]; const xs = points.map(([x]) => at + side * x); if (!seen(Math.min(...xs) - 0.7, Math.max(...xs) + 0.7)) continue;
-    const shade = (c, n) => times(p.color, lightOn(c, n));
+    // Painted lighter and a little wider than in the street: thin black bars before a lit room flicker while the city sinks past.
+    const isBar = p.name === 'mullion' || p.name === 'crosspiece'; if (isBar) p.block = p.block.map((v) => (v === 0.05 ? 0.085 : v));
+    const shade = (c, n) => times(isBar ? '#8a6a48' : p.color, lightOn(c, n));
     if (p.block) {
       const [bw, tall, bd] = p.block; const n = Math.max(1, Math.ceil(bw / 1.3)); const floors = tall > 2.5 ? Math.ceil(tall / 0.9) : 1; const bh = tall / floors; // what is long comes in pieces, so that the light on it can change
       for (let k = 0; k < floors; k++) for (let i = 0; i < n; i++) {
