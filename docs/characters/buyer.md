@@ -23,9 +23,9 @@ In Lot 13 he has no case. He pushes the tanning bed with both hands. In `scenari
 
 ## Pictures
 
-`05`, `C5`, `M3` and `C21` to `C23`. In [`workshop/pictures`](../../workshop/pictures/README.md). Still wanted: a new `C21`, running left, and three in which he pushes the tanning bed ([their descriptions](../../workshop/pictures/still-wanted.md)).
+`05`, `C5`, `M3` and `C21` to `C23`. In [`workshop/pictures`](../../workshop/pictures/README.md). Still wanted: a new `C21`, running left ([its description](../../workshop/pictures/still-wanted.md)).
 
 ## Watch out for
 
 - The carnation and the case change sides when he is mirrored, so he has `left` pictures.
-- Pushing a bed is a pose he has no pictures for yet.
+- Pushing the bed is made from `05`, `C22` and `C23` ([how](../../workshop/archive/people/pushing.py)). His hands are 0.57 m ahead of where he stands and 0.87 m up, right on the rail. Change the bed or his distance to it, and they no longer meet.

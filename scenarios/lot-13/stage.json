@@ -5695,7 +5695,7 @@
             "point": {"art":"art/dealer-explain.png","talk":{"art":"art/dealer-explain-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "palm": {
               "art": "art/dealer-bow.png",
-              "talk": {"art":"art/dealer-bow-talk.png","frames":3,"order":[0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,2,0,1,1,1,1,0],"framesPerSecond":6}
+              "talk": {"art":"art/dealer-bow-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
             "startled": "art/dealer-startled.png",
             "surrender": "art/dealer-glove.png"
@@ -8920,7 +8920,7 @@
             "reach": {"art":"art/auctioneer-reach.png","talk":{"art":"art/auctioneer-reach-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "grip": "art/auctioneer-swing.png",
             "point": {"art":"art/auctioneer-throw.png","talk":{"art":"art/auctioneer-throw-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
-            "palm": "art/auctioneer-sweep.png",
+            "palm": {"art":"art/auctioneer-sweep.png","talk":{"art":"art/auctioneer-sweep-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
             "surrender": {"art":"art/auctioneer-laugh.png","laugh":true}
           },
           "idle": true,
@@ -9036,11 +9036,13 @@
           "art": "art/buyer.png",
           "looks": {
             "cross": "art/buyer-stroll.png",
-            "leave": {"art":"art/buyer-leave.png","frames":8,"steps":2},
+            "leave": {"art":"art/buyer-run-away.png","frames":4,"steps":2,"stride":1.3},
             "talk": {"art":"art/buyer-talk.png","frames":2,"framesPerSecond":6,"order":[0,1,1,1,1,0,1,1,1,1,1,0]},
             "surrender": "art/buyer-surrender.png",
-            "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1},
-            "leap": "art/buyer-leaps.png"
+            "run": {"art":"art/buyer-run.png","left":"art/buyer-run-left.png","frames":2,"steps":1,"stride":1.3},
+            "leap": "art/buyer-leaps.png",
+            "push": {"art":"art/buyer-push.png","left":"art/buyer-push-left.png","frames":8,"steps":2},
+            "pushAway": {"art":"art/buyer-push-away.png","frames":4,"steps":2,"stride":1.2}
           },
           "views": {"side":"art/buyer-stroll.png"},
           "idle": true,

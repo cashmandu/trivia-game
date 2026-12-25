@@ -277,6 +277,7 @@ Point `art` at a file in the scenario folder, or start the path with `shared/`.
 | `leap` | In the air, seen from behind, for a `slide` away from us with a `leap`. Without it they keep the stride they left the ground with |
 | `run` | Running sideways, drawn heading right, above 3.2 metres a second. Without it, `cross` shows |
 | `lookBack` | The same as `cross` or `run`, with their head turned to look behind them. Shows for two steps and a half out of seven |
+| `push`, `pushAway` | Behind something they `push`, sideways and seen from behind, with their hands on its rail, 0.55 metres ahead of the middle of the picture. The sideways one is drawn heading right and can have a `left`. Without them, whoever pushes walks behind it with empty hands |
 | `startled` | Hands up in fright. Shows for a moment when something heavy lands or breaks close by |
 | `talk` | Speaking. The thing needs the same name as the person in `people` |
 | `raise`, `palm`, `point`, `reach`, `grip`, `surrender` | In that pose, set by the `pose` move |
