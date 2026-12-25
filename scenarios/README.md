@@ -476,7 +476,7 @@ Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shi
 
 For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
 
-Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": true`. They then stay an unbroken, thin line however far away they are. Without it, anything thinner than a pixel breaks up and flickers.
+Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": true`. They then stay an unbroken, thin line however far away they are. Without it, anything thinner than a pixel breaks up and flickers. A gap between two surfaces, such as the one round a door, breaks up in the same way: slope the edge beside it, 2 to 3 cm wide, so that a line stays in view (`models/arched-oak-frame.json` in Lot 13).
 
 A part with `glass`, 0 clear to 1 black, is a pane you can see through. Tinted windows look dark from outside, with the street showing in them, and lighter to someone who sits behind them. Lamps shine through any tint. `stones` cuts a part out of stones, as below.
 
@@ -655,7 +655,7 @@ A room with a `tunnel` shows it wherever nothing stands. They fly along it by th
 Without `thick`, a wall is as thin as paper, which shows wherever someone looks through a doorway or past its end. `thick` is in metres, and `facing` is the way its front looks. The front stays on the line from `from` to `to`, and the rest of the wall is behind it.
 
 - 0.2 to 0.3 suits a wall inside a house, 0.4 a museum, and 0.6 or more an outside wall.
-- The inside of a doorway carries on the wall's picture.
+- The inside of a doorway carries on the wall's picture. So let the wall run on past the doorway by at least its own thickness. Where it ends sooner, the picture runs out and the inside is one flat colour. It may overlap the next wall, if both have the same picture and it lines up.
 - `"round": true` on a doorway makes its top a half circle, as wide as the doorway. Its `height` is to the highest point. A thin wall can have one too. Give a wall that shares it from behind the same.
 - For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
 - Doors, signs and lamps go on the front of the wall, not on the middle of it.
