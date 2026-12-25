@@ -197,6 +197,7 @@ Look at it, picture by picture. The tools are in [`workshop/tools`](../../worksh
 - [ ] `film.mjs` the scene. Does it read without sound?
 - [ ] `angles.mjs`: nobody walks one way and shows another
 - [ ] `steps.mjs`: nobody's legs go too fast, and nobody's feet slide
+- [ ] `clashes.mjs`: Carter and the things that move go through nothing
 - [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back. People who start or stop walking are on its list too, and those are meant
 - [ ] `pixels.py measure <strip> <how many pictures>`: outside the acting part, 0 pixels change. While talking, 7 to 14 do. Two different steps of a walk change more than 100%, and that is fine
 - [ ] Clothes, colours, face and shoes match in all of a person's pictures

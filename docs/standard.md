@@ -71,6 +71,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | All other tests pass | `node --test --test-skip-pattern="has no errors" tests/*.test.js` |
 | Everybody walks the way their picture shows | `node workshop/tools/angles.mjs <mission>` |
 | Legs fit how fast and how far people go | `node workshop/tools/steps.mjs <mission>` |
+| Nothing goes through anything else | `node workshop/tools/clashes.mjs <mission>`. Compare the list with the one from `main`, and film whatever is new on it |
 | Nobody twitches or flips | `node workshop/tools/flash.mjs <mission>`. Compare the list with the one from `main` |
 | It isn't slower | `node workshop/tools/speed.mjs <mission>` |
 | **It looks right** | `node workshop/tools/film.mjs <mission> "<scene>" sheet.png --every 3`, and then really look at the sheet |
