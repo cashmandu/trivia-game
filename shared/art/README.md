@@ -4,7 +4,7 @@ Pictures that more than one scenario can use. How the arms work is in `scenarios
 
 ## Carter's arms
 
-Cut from Cashus's pictures of her hands and straightened. `grip` and `hold` close from picture to picture as Cashus drew them (pictures C16 and C18 of the image list); in the others the steps in between were bent from one picture. 460 pixels are a metre. Each hand is 116 x 144 pixels with the wrist at 58, 94, and a strip has six of them, from open to closed. The sleeve is 64 x 262 pixels: black knit, as on Carter's portrait, cut from one of the people in Cashus's picture of the Finnish delegation walking away, until there is a picture of Carter's. The gold bracelet is on the right wrist.
+Cut from Cashus's pictures of her hands and straightened. `grip` and `hold` close from picture to picture as Cashus drew them (pictures C16 and C18 of the image list); in the others the steps in between were bent from one picture. 460 pixels are a metre. Each hand is 116 x 144 pixels with the wrist at 58, 94, and a strip has six of them, from open to closed. The sleeve is 64 x 262 pixels: black knit, as on Carter's portrait, cut from one of the people in Cashus's picture of the Finnish delegation walking away, until there is a picture of Carter's. The gold bracelet is on the right wrist. The cuffs end level: `workshop/archive/people/cuffs.py` takes off corners that would stick out beside the sleeve, so run it after adding a hand.
 
 | Picture | Shows | Used for |
 | --- | --- | --- |
