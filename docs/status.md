@@ -13,6 +13,8 @@ Run `npm start`, open http://localhost:8080 and choose one. The addresses in the
 
 The game opens on a start screen with a button for each folder in `scenarios/`. Reload the page to come back to it.
 
+**To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. For a disaster, start at its question and answer wrong. [How it works](guides/mechanics.md#checkpoints).
+
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
 
 **So where do changes go? Into Lot 13, unless someone names the original.** Every change says which version it is for, until the two are merged into one. Each has its own copies of the rooms, pictures and questions, so a change to one doesn't reach the other, and nothing is copied over unless someone asks. Changes to `engine/`, `moves/`, `interface/` and `shared/` reach both, so check both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).

@@ -66,6 +66,8 @@ They blink by themselves and talk during their own lines. The `face` move sets `
 
 After a `failure` the player chooses to restart from the checkpoint or from the beginning. You do not set checkpoints. The game goes back to the last spoken line before the question they got wrong, with the room and the desk as they were then. So end the lead-up to a question with a line that works as a way back in.
 
+The menu during the game, and "Start from a checkpoint" on the start screen, list more checkpoints: every scene on the way through with the right answers, and the last words before each question. That list makes itself too. It shows the names of the scenes, except right after a question, so don't give an answer away in them. How: [Checkpoints](../docs/guides/mechanics.md#checkpoints).
+
 ### Beats
 
 | Beat | What it does |

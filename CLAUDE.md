@@ -83,7 +83,7 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 
 - Only multiple choice works. Typed answers and numbers go in `interface/question-types/` later.
 - Rules that change from one scenario to another are parked.
-- The start screen has a button for every scenario and nothing else. There is no way to unlock or link them.
+- The start screen has a button for every scenario, and one for its checkpoints. There is no way to unlock or link them.
 
 ## Working together
 
