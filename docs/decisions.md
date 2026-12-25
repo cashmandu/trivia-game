@@ -29,7 +29,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | Steady camera, 84 degrees wide, eyes at 1.6 m | 76 degrees felt narrow. No shake, no zoom |
 | A slight bob of 2.5 cm while walking (Granite) | At first there was none. Cashus chose to keep Granite's |
 | Rooms follow photos of real places that Cashus chose | Invented rooms |
-| Lot 13's four-door room keeps its arches, but is dim and warm: pale stone, a polished floor, and black spots on two tracks, three for every door. The original keeps the bright one | White arches with gold lanterns. A flat dark ceiling without the arches and windows |
+| Lot 13's four-door room keeps its arches and has the look of its Dalí room: smooth off-white walls and vaults, oak boards, black spots on two tracks, three for every door, and one big chandelier of crossed black bars in the middle. The original keeps the bright one | White arches with gold lanterns. For a few hours, pale stone with a polished stone floor. A black ceiling, in which the bars disappear. Rings, rods, squares or a starburst instead of the bars, and seven smaller ones instead of one |
 | Lot 13's four painters' doors are oak with a round top, a slim oak frame and a black handle with a round lock under it, after Cashus's photo | Dark panelled doors with a brass handle |
 | Rooms where something falls on Carter have high ceilings, so the fall is seen from the start | |
 | Claude draws no people, places or paintings. It converts pictures that Cashus sends, and builds objects as models | |
