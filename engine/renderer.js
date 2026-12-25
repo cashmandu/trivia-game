@@ -239,10 +239,7 @@ export class Renderer {
     const end = Math.min(surface.width - 1, Math.ceil(view.centerX + Math.max(right * scale, (right * view.focal) / forward) + reach * scale));
     const top = Math.max(0, Math.floor(view.centerY - Math.max(up * scale, (up * view.focal) / forward) - reach * scale));
     const bottom = Math.min(surface.height - 1, Math.ceil(view.centerY - Math.min(up * scale, (up * view.focal) / forward) + reach * scale));
-    for (let y = top; y <= bottom; y++) {
-      for (let x = left; x <= end; x++) if (depth[y * surface.width + x] < 1 / nearest) return false;
-    }
-    return true;
+    return this.hidden.isBehind(left, top, end, bottom, depth, 1 / nearest);
   }
 
   /** Something held up to the lens: copied on pixel for pixel, lit by the room. */
@@ -494,12 +491,12 @@ export class Renderer {
       const cy = seen[c * 3 + 1];
       const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
       if (area < 1e-9) continue; // its back is turned
-      if (hidden.covers(ax, ay, ad, bx, by, bd, cx, cy, cd)) continue;
       const left = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5));
       const right = Math.min(surface.width - 1, Math.floor(Math.max(ax, bx, cx) - 0.5));
       const top = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5));
       const bottom = Math.min(surface.height - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
-      if (left > right) continue;
+      if (left > right || top > bottom) continue; // it falls between the pixels, as most of something small does
+      if (hidden.covers(ax, ay, ad, bx, by, bd, cx, cy, cd)) continue;
       const wide = right - left > NARROW;
       if (wide) rows.with(ax, ay, bx, by, cx, cy, area, left, right);
       for (let y = top; y <= bottom; y++) {

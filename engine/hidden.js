@@ -83,6 +83,22 @@ export class Hidden {
     return furthest;
   }
 
+  /** Is everything in a part of the picture, its last column and row included, nearer than 1 / d? */
+  isBehind(left, top, right, bottom, depth, d) {
+    const { width, across, furthest } = this;
+    for (let y = Math.floor(top / BLOCK); y * BLOCK <= bottom; y++) {
+      for (let x = Math.floor(left / BLOCK); x * BLOCK <= right; x++) {
+        if (furthest[y * across + x] >= d || this.update(x, y, depth, d) >= d) continue;
+        // Something further away is in this block, or maybe there is. Is it in the part that counts?
+        const [from, to] = [Math.max(left, x * BLOCK), Math.min(right, x * BLOCK + BLOCK - 1)];
+        for (let row = Math.max(top, y * BLOCK); row <= Math.min(bottom, y * BLOCK + BLOCK - 1); row++) {
+          for (let i = row * width + from; i <= row * width + to; i++) if (depth[i] < d) return false;
+        }
+      }
+    }
+    return true;
+  }
+
   /** Is a triangle out of the picture, or behind everything in the blocks it touches? */
   covers(ax, ay, ad, bx, by, bd, cx, cy, cd) {
     const { across, down, furthest } = this;

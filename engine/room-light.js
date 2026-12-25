@@ -15,7 +15,7 @@ const MOST_EDGED = 48; // lamps with something in their way that a block keeps a
 const FLAT = 0.0006; // and less than this out of line, on a piece without folds
 const CLOSE = 0.04; // two pixels of one thing that differ less than this in distance are beside each other on it
 const NO_RIM = [0, 0, 0];
-const NUMBERS = 13; // about each of the lamps that nothing is in the way of
+const NUMBERS = 14; // about each of the lamps that nothing is in the way of
 const [AIMED, BLOCKED] = [1, 2]; // one of those: a spotlight, and a lamp that has something in its way after all, because too many have
 const GLINT = 150; // how bright a glint on something polished can get, out of 255
 const ALIKE = 0.998; // two spots on a model this close to facing the same way get the same light
@@ -72,6 +72,7 @@ export class RoomLight {
     this.changed = still ? lights.flatMap((light, i) => (last.lights[i].shade === light.shade && alikeNumbers(last.lights[i].numbers, light.numbers) ? [] : [last.lights[i].lamp, light.lamp])) : null;
     this.sameShadows = Boolean(still) && last.dark.length === dark.length && dark.every((numbers, i) => alikeNumbers(numbers, last.dark[i]));
     this.last = { ambient, walls, lights, eyes, dark };
+    this.changing = (this.changed ?? []).map((lamp) => ({ lamp, walls: [] }));
     if (this.ways.size > MOST_WAYS) {
       this.ways.clear();
       this.changed = null;
@@ -108,7 +109,7 @@ export class RoomLight {
   isKnown({ surface: { width }, depth, glow, owner, facing, slopes, shine }, { left, top, right, bottom }) {
     const { known, changed } = this;
     let all = true;
-    const lost = changed === null || (changed.length > 0 && this.isReached(changed, left, top, width));
+    const lost = changed === null || (changed.length > 0 && this.isReached(this.changing, left, top, width));
     for (let y = top; y < bottom; y++) {
       for (let index = y * width + left; index < y * width + right; index++) {
         const lit = depth[index] !== 0 && !glow[index];
@@ -140,7 +141,7 @@ export class RoomLight {
   /** Can any of these lamps reach what a block showed last time? */
   isReached(lamps, left, top, width) {
     const [low, high] = this.boxOf(left, top, width);
-    return low[0] <= high[0] && stillReaching(lamps.map((lamp) => ({ lamp, walls: [] })), low, high).length > 0;
+    return low[0] <= high[0] && stillReaching(lamps, low, high).length > 0;
   }
 
   /** A block whose light is still right. Mostly its pixels even come out the same. */
@@ -270,17 +271,24 @@ export class RoomLight {
     this.way[index] = way;
     this.shine[index] = shine[index];
     if (way !== 0) return;
-    for (let i = index * 3; i < index * 3 + 3; i++) this.slopes[i] = slopes[i];
+    const i = index * 3;
+    this.slopes[i] = slopes[i];
+    this.slopes[i + 1] = slopes[i + 1];
+    this.slopes[i + 2] = slopes[i + 2];
   }
 
   /** The same light as another pixel. */
   copy(renderer, from, to) {
     const { light, sheen } = this;
     this.note(renderer, to);
-    for (let k = 0; k < 3; k++) {
-      light[to * 3 + k] = light[from * 3 + k];
-      sheen[to * 3 + k] = sheen[from * 3 + k];
-    }
+    const i = from * 3;
+    const j = to * 3;
+    light[j] = light[i];
+    light[j + 1] = light[i + 1];
+    light[j + 2] = light[i + 2];
+    sheen[j] = sheen[i];
+    sheen[j + 1] = sheen[i + 1];
+    sheen[j + 2] = sheen[i + 2];
   }
 
   /** Lay out the numbers of some lamps for ask(). */
@@ -302,6 +310,7 @@ export class RoomLight {
       plain[i + 10] = lamp.towardY;
       plain[i + 11] = lamp.towardZ;
       plain[i + 12] = lamp.outer;
+      plain[i + 13] = lamp.inner - lamp.outer;
     }
   }
 
@@ -361,16 +370,18 @@ export class RoomLight {
       const squared = dx * dx + dy * dy + dz * dz;
       const most = plain[at + 3];
       if (squared >= most) continue;
-      const distance = Math.sqrt(squared) || 0.001;
-      const toward = (dx * nx + dy * ny + dz * nz) / distance; // 1 if the surface faces the lamp
-      if (toward <= 0 && !upright && !round) continue; // the lamp is behind this surface
+      const before = dx * nx + dy * ny + dz * nz;
+      if (before <= 0 && !upright && !round) continue; // the lamp is behind this surface
       const bounce = plain[at + 7];
-      let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * toward : Math.max(0, toward);
+      let along = 0;
       if (kind === AIMED) {
-        const along = -(dx * plain[at + 9] + dy * plain[at + 10] + dz * plain[at + 11]) / distance;
-        const outer = plain[at + 12];
-        straight = along <= outer ? 0 : straight * smooth((along - outer) / (even[k].lamp.inner - outer));
+        along = -(dx * plain[at + 9] + dy * plain[at + 10] + dz * plain[at + 11]);
+        if (bounce === 0 && (along <= 0 || along * along < plain[at + 12] * plain[at + 12] * squared)) continue; // outside its beam
       }
+      const distance = Math.sqrt(squared) || 0.001;
+      const toward = before / distance; // 1 if the surface faces the lamp
+      let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * toward : Math.max(0, toward);
+      if (kind === AIMED) straight *= smooth((along / distance - plain[at + 12]) / plain[at + 13]);
       if (straight === 0 && bounce === 0) continue;
       const far = squared / most;
       const amount = (1 - far) * (1 - far) * (straight + bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * toward : 0.5 + 0.5 * toward));

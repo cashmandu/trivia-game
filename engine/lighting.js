@@ -104,9 +104,10 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
   const { toward } = lamp;
   const far = squared / (lamp.reach * lamp.reach);
   if (far >= 1) return;
+  const before = dx * nx + dy * ny + dz * nz;
+  if (before <= 0 && !upright && !round) return; // the lamp is behind this surface
   const distance = Math.sqrt(squared) || 0.001;
-  const facing = (dx * nx + dy * ny + dz * nz) / distance;
-  if (facing <= 0 && !upright && !round) return; // the lamp is behind this surface
+  const facing = before / distance;
   let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
   if (toward) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
