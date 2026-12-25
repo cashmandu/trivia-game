@@ -716,10 +716,11 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 
 In a `cinematic` room, lamps shine as real ones do:
 
-- **Only where they point.** Behind and beside its beam a lamp with an `aim` lights nothing, and it has a halo only for someone it shines at. A lamp without one shines all round, like a bulb or a lantern. So give every lamp with a shade, a back or a housing an `aim`: `"down"` with a `spread` of 190 for a flat ceiling light, which also reaches the tops of the walls beside it, and about 130 for a table lamp. Turn the lamp itself the same way, with `facing` and `tip`.
+- **Only where they point.** Behind and beside its beam a lamp with an `aim` lights nothing, and it has a halo only for someone it shines at. A sign has none unless it has `glow`. A lamp without one shines all round, like a bulb or a lantern. So give every lamp with a shade, a back or a housing an `aim`: `"down"` with a `spread` of 190 for a flat ceiling light, which also reaches the tops of the walls beside it, and about 130 for a table lamp. Turn the lamp itself the same way, with `facing` and `tip`.
 - **From what glows on it**, wherever that is on the model, so `up` is not needed. A long one, such as a tube over a painting, lights along its whole length.
 - **Weaker with the square of the distance.** `strength` is how bright it is at what it is aimed at, or where its beam lands. Nearer by it is brighter, further away soon dimmer, and `reach` is where it ends.
 - **Back off what it hits.** `bounce` is how much light comes off the wall, floor or ceiling where the beam lands, in a little of the colour of that. Give a small spot `"bounce": 0`. Do not add a lamp by hand for light that comes off a wall.
+- **Hardly through a curtain.** One that `gathers` stays dark deep in its folds, however bright it is behind it.
 
 The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
 

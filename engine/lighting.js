@@ -16,6 +16,8 @@ const TRIM = 0.25; // metres; beams and shelves smaller than this do not block l
 const HIGH = 100; // metres; past the top and bottom of any room
 export const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
 const SPOT = new Float64Array(8);
+export const CLOTH = 2; // as `round`, for a curtain in a cinematic room
+export const THROUGH = 0.12; // of the light on it, what gets through a curtain or deep into its folds
 export const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
 /** Every lamp in the room now: fixed lights, lit things and flashes. art is only for a cinematic room, where light starts at the bulb. */
@@ -109,6 +111,7 @@ export const parts = (paint) => [0, 8, 16].map((shift) => ((color(paint) >> shif
  * way the surface there faces. `upright` is for flat pictures of round things,
  * which catch some light from every side. `round` is for models: light that
  * comes back off the room also reaches a little way round to their far side.
+ * With CLOTH it hardly does, so the folds of a curtain stay deep.
  * `self` is the number of the flat thing the point is on, for shadows.
  */
 export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls, round = false, self = 0) {
@@ -155,7 +158,7 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
   if (before <= 0 && !upright && !round) return; // the lamp is behind this surface
   const distance = Math.sqrt(squared) || 0.001;
   const facing = before / distance;
-  const wide = upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing;
+  const wide = upright ? 0.75 : round === CLOTH ? THROUGH + (1 - THROUGH) * Math.max(0, facing) : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing;
   let straight = lamp.soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
   if (toward) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;

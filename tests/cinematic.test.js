@@ -91,3 +91,36 @@ test('lettering stays as sharp and as bright as it was', () => {
   assert.ok(letters > 20, `${letters} dark pixels`);
   plain.forEach((paint, i) => light(paint) < 12 && assert.equal(film[i], paint));
 });
+
+test('a sign gives no halo, unless it is lit from inside', () => {
+  const around = (glow) => {
+    const signs = [{ text: ' ', at: [0, 1.6, 2.9], size: [2.4, 0.5], facing: 'south', plate: '#ffffff', glow }];
+    const [plain, film] = [[], signs].map((some) => drawn(stageWith({}, { ambient: '#ffffff', signs: some, cinematic: true })));
+    const top = film.findIndex((paint, i) => i % WIDTH === 80 && light(paint) > light(plain[i]) + 40);
+    return light(film[top - 3 * WIDTH]) - light(plain[top - 3 * WIDTH]);
+  };
+  const [dull, lit] = [around(false), around(true)];
+  assert.ok(dull < 2, `${dull} brighter beside a sign`);
+  assert.ok(lit > 10, `${lit} brighter beside one that is lit`);
+});
+
+test('what shines by itself gets no shade from the corner it is in', () => {
+  // A long strip of light under a ledge, seen at a slant.
+  const strip = { shape: 'box', size: [5, 0.08, 0.05], at: [0, 1.9, 2.95], color: '#e8e0d0', glow: true };
+  const ledge = { shape: 'box', size: [5, 0.1, 0.5], at: [0, 2, 2.75], color: '#806040' };
+  const renderer = new SmoothRenderer(WIDTH, HEIGHT);
+  const [alone, under] = [{ strip }, { strip, ledge }].map((things) => {
+    const stage = stageWith(things, { ambient: '#ffffff', cinematic: true });
+    stage.camera.at = [-2, 0, 0];
+    return drawn(stage, renderer);
+  });
+  const { glow, surface: { width } } = renderer.fine;
+  let shines = 0;
+  for (let i = 0; i < under.length; i++) {
+    const from = (Math.floor(i / WIDTH) * width + (i % WIDTH)) * 2;
+    if (!(glow[from] && glow[from + 1] && glow[from + width] && glow[from + width + 1])) continue;
+    shines++;
+    assert.ok(Math.abs(light(under[i]) - light(alone[i])) < 3, `${light(under[i])} under a ledge, ${light(alone[i])} without`);
+  }
+  assert.ok(shines > 20, `${shines} pixels of it`);
+});

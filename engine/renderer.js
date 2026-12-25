@@ -52,6 +52,7 @@ const ARCH = Array.from({ length: ARCH_HALF * 2 + 1 }, (_, i) => (Math.PI * i) /
 const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] }); // the shape of a box
 const LETTERS = '#0b0b12'; // the colour of the letters on a sign
+const LIT_ALREADY = 2; // in glow, for a sign: the light is in its paint, but it gives none, as what glows does
 const ORNATE = 220; // how many times the size of its dots away a sign with "either" lettering is still ornate
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
 
@@ -76,7 +77,7 @@ export class Renderer {
     this.still = new Still();
     const size = width * height;
     this.depth = new Float32Array(size);
-    this.glow = new Uint8Array(size);
+    this.glow = new Uint8Array(size); // 1 for what shines by itself, and LIT_ALREADY for signs
     this.ground = new Uint8Array(size); // floors and the tops of boxes
     this.owner = new Uint16Array(size); // which thing, counted from 1
     this.facing = new Uint16Array(size); // which of this.normals
@@ -178,9 +179,14 @@ export class Renderer {
     const rims = new Array(ids.size + 1).fill(null); // by number, the light on the edges of each thing
     this.soft = new Uint8Array(ids.size + 1); // by number, the solid things that are lit as people are
     for (const thing of showing) if (thing.soft) this.soft[ids.get(thing)] = 1;
+    this.hangs = new Uint8Array(ids.size + 1); // by number, the curtains in a cinematic room, which let hardly any light through
+    if (room.cinematic) for (const thing of showing) if (thing.gathers) this.hangs[ids.get(thing)] = 1;
     for (const thing of showing) if (!thing.swims) rims[ids.get(thing)] = rimOf(thing, stage.camera, this.view.focal, lamps);
     this.lighting.draw(this, room, lamps, shadows, rims);
-    for (const sign of signsOf(stage)) this.sign(sign, room.ambient, lamps, stage);
+    for (const sign of signsOf(stage)) {
+      this.drawing = sign.on ? ids.get(stage.thing(sign.on)) : 0; // it belongs to what it is on
+      this.sign(sign, room.ambient, lamps, stage);
+    }
     if (!shows) {
       const mirrors = inRoom.filter((thing) => thing.shape === 'mirror').map((thing) => ({ thing, id: ids.get(thing) }));
       drawMirrors(this, mirrors, { stage, art, lamps, place, another: (width, height) => new Renderer(width, height) });
@@ -669,7 +675,7 @@ export class Renderer {
             surface.pixels[index] = value;
           }
           depth[index] = d;
-          this.glow[index] = glow ? 1 : 0;
+          this.glow[index] = glow ? Number(glow) : 0;
           this.ground[index] = ground ? 1 : 0;
           this.owner[index] = this.drawing;
           this.shine[index] = shine;
@@ -712,13 +718,14 @@ export class Renderer {
   /** The plate of a sign. Ornate lettering is part of the plate and fills it. */
   sign(sign, ambient, lamps, stage) {
     const { text, font, size, color: paint = LETTERS, light, shade, plate = '#eae1c6' } = sign;
+    const lights = sign.glow ? 1 : LIT_ALREADY;
     const { yaw, corner, tint } = signIn(sign, ambient, lamps, stage);
     const [w, h] = [size[0] / 2, size[1] / 2];
     if (plate) {
       this.shape(
         [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => ({ at: corner(x, y), u: 0, v: 0 })),
         solid(shaded(color(plate), tint)),
-        true,
+        lights,
       );
     }
     if (font === undefined || (font === 'either' && !this.closeTo(sign, corner))) return;
@@ -736,7 +743,7 @@ export class Renderer {
         const dotted = pixels[Math.min(height - 1, Math.max(0, Math.floor(v))) * width + Math.min(width - 1, Math.max(0, Math.floor(u)))];
         return dotted === CLEAR ? CLEAR : shaded(dotted, tint);
       },
-      true,
+      lights,
     );
   }
 

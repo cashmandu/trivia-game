@@ -49,7 +49,7 @@ export class Halo {
     for (let y = 0; y < h * 4; y++) {
       const row = (y >> 2) * w;
       for (let x = 0, index = y * width; x < w * 4; x++, index++) {
-        if (glow[index] === 0) continue;
+        if (glow[index] !== 1) continue;
         const paint = pixels[index];
         const r = paint & 255;
         const g = (paint >> 8) & 255;

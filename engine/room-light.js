@@ -5,7 +5,7 @@
 
 import { CLEAR, pack } from './surface.js';
 import { LampTable, MOST_EDGED } from './lamp-table.js';
-import { eased, lampsReaching, parts, stillReaching } from './lighting.js';
+import { CLOTH, eased, lampsReaching, parts, stillReaching } from './lighting.js';
 import { isOver, leftBy } from './shading.js';
 
 const AREA = 80; // pixels; lamps are first chosen for a part of the picture this big,
@@ -282,14 +282,15 @@ export class RoomLight {
 
   /** Ask the lamps for the light on a pixel, and note for its group what each edged one shows of itself there. */
   ask(renderer, index, group) {
-    const { owner, facing, normals, slopes, shine, view: { eye }, soft } = renderer;
+    const { owner, facing, normals, slopes, shine, view: { eye }, soft, hangs } = renderer;
     const { places, light, sheen, table } = this;
     const { spot, sum } = table;
     const i = index * 3;
     this.note(renderer, index);
-    const round = this.way[index] === 0;
+    const shaped = this.way[index] === 0;
+    const round = shaped ? (hangs[owner[index]] === 1 ? CLOTH : 1) : 0;
     let upright = false;
-    if (round) {
+    if (shaped) {
       const sx = slopes[i];
       const sy = slopes[i + 1];
       const sz = slopes[i + 2];

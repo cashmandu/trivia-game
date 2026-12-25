@@ -3,7 +3,7 @@
 // way is laid out beforehand as numbers side by side, which are the quickest to
 // read. It gives exactly what reachingSpot() in lighting.js does.
 
-import { FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, past, smooth } from './lighting.js';
+import { CLOTH, THROUGH, FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, past, smooth } from './lighting.js';
 
 const LAMP = 21; // numbers for each lamp
 const WALL = 18; // and for each wall that one lamp has in its way
@@ -161,7 +161,7 @@ export class LampTable {
       }
       const near = 1 / (Math.sqrt(squared) || 0.001);
       const facing = before * near; // 1 if the surface faces the lamp
-      const wide = upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing; // for light from all around
+      const wide = upright ? 0.75 : round === CLOTH ? THROUGH + (1 - THROUGH) * (facing > 0 ? facing : 0) : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing; // for light from all around
       let straight = soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : facing > 0 ? facing : 0;
       if (aimed !== 0) {
         const inside = (along * near - lamp[row + 12]) * lamp[row + 13];

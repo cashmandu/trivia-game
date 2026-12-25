@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LampTable } from '../engine/lamp-table.js';
-import { lampsIn, lampsReaching, lightAt, reaching } from '../engine/lighting.js';
+import { CLOTH, lampsIn, lampsReaching, lightAt, reaching } from '../engine/lighting.js';
 import { Stage } from '../engine/stage.js';
 
 const stageWith = (things, more = {}) => {
@@ -118,4 +118,12 @@ test('in a room without it, lamps are as they were', () => {
   const lamps = lampsIn(stageWith(things, { cinematic: false }));
   assert.equal(lamps.length, 1);
   assert.deepEqual([lamps[0].full, lamps[0].strip, lamps[0].bounce > 0], [0, null, true]);
+});
+
+test('light off a floor behind a curtain hardly gets through it', () => {
+  const lamps = lampsIn(stageWith({ lamp: box([0, 3.5, 0], { aim: 'down', spread: 60, bounce: 0.5 }) }));
+  const back = lamps.find(({ soft }) => soft);
+  const [behind, front] = [[0, 0, -1], [0, 0, 1]].map((normal) => [1, CLOTH].map((round) => reaching(back, 0, 1.5, -2, ...normal, false, [], round)));
+  assert.ok(behind[1] > 0 && behind[1] < behind[0] * 0.4, `${behind[1]} instead of ${behind[0]} from behind`);
+  assert.ok(front[1] > front[0] * 0.75, `${front[1]} instead of ${front[0]} from the front`);
 });

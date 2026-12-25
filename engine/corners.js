@@ -55,7 +55,7 @@ export class Corners {
   draw(colors, fine, over, flat) {
     const changed = this.look(fine);
     if (changed) this.workOut(changed, fine.view.focal / (fine.surface.width / this.width));
-    this.lay(colors, over, flat);
+    this.lay(colors, over, flat, fine);
   }
 
   /** See where everything is now. Gives the part of the picture where that is different from last time, or null. */
@@ -76,7 +76,7 @@ export class Corners {
           away = 1 / d;
           const which = facing[from];
           const shape = normals[which];
-          is = glow[from] || (shape && shape.upright) ? GIVES : TAKES;
+          is = glow[from] === 1 || (shape && shape.upright) ? GIVES : TAKES;
           if (is === TAKES) {
             let way = ways[which];
             if (!way) {
@@ -206,10 +206,11 @@ export class Corners {
     }
   }
 
-  /** Lay the shade over the picture, which is twice the size. Each pixel takes it from those round it that are as far away. */
-  lay(colors, { depth, owner }, flat) {
+  /** Lay the shade over the picture, which is twice the size. Each pixel takes it from those round it that are as far away. What shines by itself gets none: of a pixel, only the part that does not shine. */
+  lay(colors, { depth, owner }, flat, { glow, surface: { width: finer } }) {
     const { width, height, kind, forward, dark } = this;
     const wide = width * 2;
+    const looks = finer / wide; // side by side in a pixel
     for (let y = 0; y < height * 2; y++) {
       const above = y === 0 ? 0 : (y - 1) >> 1;
       const row = above * width;
@@ -228,6 +229,9 @@ export class Corners {
         if (flat[owner[index]] === 1) continue;
         const away = 1 / d;
         if (away <= BESIDE) continue;
+        const from = (y * finer + x) * looks;
+        const shines = (glow[from] === 1) + (glow[from + 1] === 1) + (glow[from + finer] === 1) + (glow[from + finer + 1] === 1);
+        if (shines === 4) continue;
         const aside = x === 0 ? 0 : x & 1 ? 0.25 : 0.75;
         let sum = 0;
         let weight = 0;
@@ -240,7 +244,7 @@ export class Corners {
           weight += share;
         }
         if (weight < 0.001) continue;
-        const much = (away >= BESIDE + BEGINS ? 1 : smooth((away - BESIDE) / BEGINS)) * (sum / weight);
+        const much = (away >= BESIDE + BEGINS ? 1 : smooth((away - BESIDE) / BEGINS)) * (sum / weight) * (1 - shines / 4);
         const i = index * 3;
         colors[i] *= 1 - much * 0.94;
         colors[i + 1] *= 1 - much;
