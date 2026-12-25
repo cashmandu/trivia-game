@@ -8648,6 +8648,10 @@
           "model": "models/auction-paddle.json",
           "hidden": true
         },
+        "paddle 44": {"label":"44 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-44.json","hidden":true},
+        "paddle 46": {"label":"46 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-46.json","hidden":true},
+        "paddle 54": {"label":"54 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-54.json","hidden":true},
+        "paddle 64": {"label":"64 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-64.json","hidden":true},
         "auctioneer": {
           "label": "Auctioneer",
           "size": [1.01,1.88],
