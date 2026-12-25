@@ -1,0 +1,24 @@
+# The banana in the art hallway
+
+How Lot 13's opening got its hallway, how Carter eats the banana, and how the guard tapes up another. Made on 25 December 2026. Paths that start with `/tmp/work` have to be changed first.
+
+## Carter eats it: `eating/`
+
+- `layers.py` takes her right glove from picture 13, where it holds a paddle, straightens it and splits it into what is behind the thing in her hand and what is in front of it. That is why the banana sits **between** palm and fingers and doesn't lie on top of a fist.
+- `paint.py` puts the banana between the two layers, in 14 pictures: whole, three strips of peel coming down, bare, bitten. `write.py` saves them as one strip. After that, `../../people/cuffs.py scenarios/lot-13/art` makes the cuff end level, like those of her other gloves.
+- `tape.mjs` bends the tape: flat on the wall, over the banana, and peeling off from the top. It writes models with exactly the same parts, which the game blends (`shapes`).
+- `art.mjs` is the take. The left hand holds the banana before the right one touches the tape, and each hand's `at` is worked out from the banana's or the tape's, never the other way round, so nothing drifts apart.
+
+## The guard tapes one up: `guard/`
+
+- `doll.py` cuts him out of sheet C14, where he is seen from the side: head, body, and arms in pieces that bend at shoulder, elbow and wrist. The front of his jacket, which the arms hide on the sheet, is the only thing that is painted.
+- `geom.mjs` says where on his picture a place on the wall is, seen from where Carter stands. So the hands can be aimed at the real tape and the real banana.
+- `frames.py` draws the 41 pictures, `take.mjs` moves the models of the banana and the tape along with his hands. The banana comes out of the jacket behind his hand and stays 3 mm in front of the canvas. His left hand holds it until his right has pressed both ends of the tape down.
+- `walk.py` draws his way over to the canvas, 18 pictures half-turned to us, because he goes slantwise across the picture there. It takes head and body from the third figure of C14, who walks just like that, bends the legs with `legs.py`, puts the pictures behind the 41 in the same strip and writes the take "over to the canvas". The foot that is on the floor stays where it is while he moves on.
+- `red2.py` makes the crimson uniform out of the green one: cloth only, so face, cap badge, buttons and skin stay the very same pixels.
+
+## The rooms and scenes: `lot-13/`
+
+`lot13.mjs` reads Lot 13 as it was before (`604f7d1`) and writes it with the hallway (`hallway.mjs`), the new scenes (`scenes.mjs`) and without what came after the chase (`cut.mjs`). `WHOLE=1` leaves the last one out. `unused.mjs` lists files that no scene uses any more. `map.py` changed the floor plan, and `map-picture.mjs` turns it into a picture.
+
+`zoom.py` cuts the same spot out of every picture of a film sheet and enlarges it. That is how each picture of the hands was looked at.

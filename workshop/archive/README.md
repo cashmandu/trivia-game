@@ -36,6 +36,7 @@ In the order they were made, so later is better.
 | `slantwise.py` | **Somebody who walks or runs half-turned**, from their half-turned standing picture: the body stays, the legs bend at hip, knee and ankle and are seen at 45 degrees. For a new person, mark the hem, the hands and the joints of both legs. It runs as it is, once the sheets are cut out and split. It also makes the admirer's walk away from us |
 | `admirer_sides.py`, `badge_left.py` | The side view of the admirer from one step of his walk, and what belongs on somebody's left put back there after flipping |
 | `auctioneer.py` | One body for every pose, with the arm of each picture on it, so that his jacket stays open. All in the game's own pixels, nothing turned or scaled. It runs as it is, once sheet M6 is cut out and converted |
+| `cuffs.py` | Takes the pointed corners off the cuffs of Carter's gloves. It runs as it is |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 
@@ -47,6 +48,7 @@ A take is worked out beforehand, one picture after the other, and the game only 
 | --- | --- |
 | `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first. `lot-13/` holds what is in Lot 13 now, where he stands beside the door: `c19.py` makes his pictures, `takes13.py` the shot |
 | `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
+| `banana/` | Carter peels a banana off a wall and eats it, and a guard tapes up another. A thing between palm and fingers, tape that bends, a guard whose arms reach real things on the wall |
 
 ## The rest
 

@@ -147,8 +147,12 @@ function levelled(up, ray, share) {
   return add(up.map((value) => value * Math.cos(by)), ray, Math.sin(by));
 }
 
+/** Does a hand show one of the pictures of its strip, for a take? */
+const playing = ({ piece, strip }) => Boolean(strip) && piece !== null;
+
 /** How far from the wrist a hand holds things now, as metres to the right and up. */
-const holdsNow = ({ grasp: { from, to, amount }, looks }) => mixed(lookOf(looks[from])?.holds ?? [0, 0.1], lookOf(looks[to])?.holds ?? [0, 0.1], amount);
+const holdsNow = ({ piece, strip, grasp: { from, to, amount }, looks }) =>
+  playing({ piece, strip }) ? (strip.holds ?? [0, 0.1]) : mixed(lookOf(looks[from])?.holds ?? [0, 0.1], lookOf(looks[to])?.holds ?? [0, 0.1], amount);
 
 /** How many metres an arm is too short for where its hand should be. */
 export function shortOf(thing, camera) {
@@ -159,20 +163,23 @@ export function shortOf(thing, camera) {
 
 /**
  * The picture of a hand now, how far from the wrist it holds things, as metres to the right and up, how many
- * degrees it points ahead, and how many metres its back is nearer than when it is open.
+ * degrees it points ahead, how many metres its back is nearer than when it is open, and how many metres the
+ * picture goes on above those of other hands, for something long in the hand.
  */
-function handNow({ grasp: { from, to, amount }, looks, art: everyday }, art) {
+function handNow(thing, art) {
+  const { grasp: { from, to, amount }, looks, art: everyday, strip, piece, size } = thing;
+  if (playing(thing)) return { picture: (art.get(strip.art) ?? art.get(everyday))?.piece(piece), holds: holdsNow(thing), ahead: 0, thick: 0, above: art.get(strip.art) ? strip.size[1] - size[1] : 0 };
   const looksLike = (pose, share) => {
     const look = lookOf(looks[pose]) ?? { art: everyday };
     const { frames = 1 } = look;
     return { picture: (art.get(look.art) ?? art.get(everyday))?.piece(Math.round(share * (frames - 1))) };
   };
-  const holds = holdsNow({ grasp: { from, to, amount }, looks });
+  const holds = holdsNow(thing);
   const ahead = (AHEAD[from] ?? 0) * (1 - amount) + (AHEAD[to] ?? 0) * amount;
   let [pose, share] = [to, amount]; // which of its looks a hand has, and how far it is closed
   if (from !== to && to === 'open') [pose, share] = [from, 1 - amount];
   else if (from !== to && from !== 'open') [pose, share] = amount < 0.5 ? [from, 1 - 2 * amount] : [to, 2 * amount - 1];
-  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share };
+  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share, above: 0 };
 }
 
 /**
@@ -239,19 +246,19 @@ function bent(joint, before, after, from, to) {
 /** Draw an arm, from the shoulder to the fingertips. */
 export function drawArm(renderer, thing, art, camera) {
   const { view } = renderer;
-  const { picture, holds, ahead, thick } = handNow(thing, art);
+  const { picture, holds, ahead, thick, above } = handNow(thing, art);
   const { shoulder, elbow, wrist, up } = bonesOf(thing, camera, view, holds, ahead);
   const [upper, fore] = [unit(less(elbow, shoulder)), unit(less(wrist, elbow))];
   const [width, height] = thing.size;
   const inAMetre = view.focal / Math.max(toView(view, wrist)[2], 0.2) / renderer.looks; // of the feed, how many there are in a metre
-  const [handUp, handDown] = [height * WRIST, height * (1 - WRIST)];
-  const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / height }));
+  const [handUp, handDown] = [height * WRIST + above, height * (1 - WRIST)];
+  const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / (height + above) }));
   const [bareWidth, bareHeight] = [width * BARE[0], height * BARE[1]];
   const top = BARE_WRIST * bareHeight;
   const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top - (top + CUFF) * thing.level).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
   ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
-  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), height * inAMetre, -thick);
+  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), (height + above) * inAMetre, -thick);
 }
 
 const plains = new Map();
@@ -271,13 +278,14 @@ function plain(paint, wide) {
 
 /**
  * A picture along a bent line, from its bottom to its top, turned to the viewer everywhere. The outline comes
- * from the picture itself, and the colours from a copy with pixels as large as those of the feed.
+ * from the picture itself, evened out, and the colours from a copy with pixels as large as those of the feed.
  * onScreen: how many of those it is tall. back: metres to put it further away.
  */
 function ribbon(renderer, spots, width, outline, onScreen, back) {
   const { view } = renderer;
   const picture = widened(shrunk(outline, 2 ** (Math.round(Math.log2(onScreen / COARSE) * SIZES) / SIZES)));
   const shape = roundness(picture);
+  const even = evened(outline);
   const edge = spots.map(({ at, way, v }) => {
     const ray = unit(less(at, view.eye));
     const side = unit(cross(way, ray));
@@ -292,8 +300,8 @@ function ribbon(renderer, spots, width, outline, onScreen, back) {
     if (below.left.near || below.right.near || above.left.near || above.right.near) continue;
     // Towards the viewer is away along the ray.
     const lights = { side: above.side, way: spots[i].way, out: unit(less(view.eye, spots[i].at)) };
-    fill(renderer, [below.left, below.right, above.right], outline, picture, shape, lights);
-    fill(renderer, [below.left, above.right, above.left], outline, picture, shape, lights);
+    fill(renderer, [below.left, below.right, above.right], even, picture, shape, lights);
+    fill(renderer, [below.left, above.right, above.left], even, picture, shape, lights);
   }
 }
 
@@ -315,6 +323,7 @@ function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slop
   const [sideX, sideY, sideZ] = side;
   const [wayX, wayY, wayZ] = way;
   const [outX, outY, outZ] = out;
+  const { painted, width: wide, height: tall } = outline;
   for (let row = top; row <= bottom; row++) {
     const dy = (row + 0.5) * looks - a.y;
     let entered = false;
@@ -331,10 +340,18 @@ function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slop
       const d = wa * ad + wb * bd + wc * cd;
       const u = (wa * au * ad + wb * bu * bd + wc * cu * cd) / d;
       const v = (wa * av * ad + wb * bv * bd + wc * cv * cd) / d;
-      const own = outline.pixels[pixelAt(outline, u, v)];
-      if (own === CLEAR) continue;
+      // In between four pixels of the outline, more than half of what is around has to be painted.
+      const x = Math.min(wide - 1, Math.max(0, u * wide - 0.5));
+      const y = Math.min(tall - 1, Math.max(0, v * tall - 0.5));
+      const corner = Math.floor(y) * wide + Math.floor(x);
+      const [next, below] = [x < wide - 1 ? 1 : 0, y < tall - 1 ? wide : 0];
+      const [aside, down] = [x % 1, y % 1];
+      const high = painted[corner] * (1 - aside) + painted[corner + next] * aside;
+      const low = painted[corner + below] * (1 - aside) + painted[corner + below + next] * aside;
+      if (high * (1 - down) + low * down < 0.5) continue;
       const from = pixelAt(picture, u, v);
-      const paint = picture.pixels[from] === CLEAR ? own : picture.pixels[from];
+      const paint = picture.pixels[from];
+      if (paint === CLEAR) continue;
       const across = shape[from * 2];
       const along = shape[from * 2 + 1];
       const ahead = Math.sqrt(1 - across * across - along * along);
@@ -354,6 +371,28 @@ function fill({ surface, depth, glow, ground, owner, shine, mirror, facing, slop
       }
     }
   }
+}
+
+const evens = new WeakMap(); // for each picture, how much is painted around each of its pixels
+
+/** How much is painted around each pixel of a picture, 0 to 1. Where that is more than half is inside an outline that runs evenly at any angle, without the odd pixel that sticks out. */
+function evened(picture) {
+  if (!evens.has(picture)) {
+    const { width, height, pixels } = picture;
+    const painted = new Float32Array(width * height);
+    for (let i = 0; i < painted.length; i++) {
+      const x = i % width;
+      for (const [aside, counts] of [[-1, 1], [0, 2], [1, 1]]) {
+        if (x + aside < 0 || x + aside >= width) continue;
+        // Above the top and below the bottom a picture goes on: a glove goes on in its sleeve.
+        const above = i < width ? i : i - width;
+        const under = i + width < painted.length ? i + width : i;
+        for (const [from, weighs] of [[above, 1], [i, 2], [under, 1]]) if (pixels[from + aside] !== CLEAR) painted[i] += (counts * weighs) / 16;
+      }
+    }
+    evens.set(picture, { width, height, painted });
+  }
+  return evens.get(picture);
 }
 
 const wider = new WeakMap(); // for each picture, the same one with a wider edge
@@ -414,6 +453,17 @@ function roundness(picture) {
   }
   shapes.set(picture, shape);
   return shape;
+}
+
+/** Put a hand somewhere in the room at once, for a take that says where it is in each picture. */
+export function holdAt(arm, at) {
+  arm.reach = { from: { at }, to: { at }, amount: 1, over: 0 };
+}
+
+/** The same for its fingers. closed: 0 to 1, how far they are along in the pictures of that pose. */
+export function grasps(arm, pose, closed) {
+  arm.piece = null;
+  arm.grasp = { from: pose, to: pose, amount: closed };
 }
 
 /** What an arm starts out with, on top of what every thing has. */

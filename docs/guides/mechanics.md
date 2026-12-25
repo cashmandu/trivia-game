@@ -102,7 +102,8 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Something on wheels is pushed, such as a bed or a trolley | `push` with `via` | By somebody, or by the person on the feed if you leave out `by`. The front end leads, the rest trails round the corners, and on a ramp it tips and speeds up |
 | Getting in or out of a car, sitting down, lying back | `duck`, `recline` | `duck` to sit down first, then `recline` |
 | Something falls, is thrown, is launched | `fall`, `throw`, `launch`, `drop` | Aim at `"camera"` to hit the lens |
-| Something breaks | `shatter`, `burst`, `shower` | Pieces bounce, land and lie there. In water some float |
+| Something breaks | `shatter`, `burst`, `shower` | Pieces bounce, land and lie there. In water some float. Loose bits lie on the floor, and on things that have `catches` |
+| Paper, leaves, feathers | `burst` and `shower` with `flutters`, `flutter` for one sheet | The air stops them at once, and they sink about a metre a second, turning over |
 | Something tips, swings, spins, rolls | `topple`, `swing`, `spin`, `tilt`, `ricochet`, `roll` | |
 | The person on the feed is knocked over | `tumble`, `keel`, `sink` | |
 | The lens gets dark, wet, bloody, cracked or burnt | `cover` | |
@@ -115,6 +116,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | People who stand firmly on the floor | the room's `soles` | A dark patch under each foot |
 | Mirrors, puddles, steam, sparks, tunnels, a time warp | `"shape": "mirror"`, `puddles`, `steam`, `burst` with `streaks`, `tunnel`, `warp`, `fly` | |
 | A curtain that is pulled, a thing that swells or is swallowed | `gathers` with `pull`, `swell`, `swallow` | |
+| Somebody is wound up in cloth | `cloth` on the thing, `bundle` | It comes off a roller and closes in |
 | People, animals and things that touch the whole time | a take, played with `act` | See [animation.md](animation.md#takes-when-bodies-and-things-touch) |
 
 **First combine what there is.** Almost every disaster so far is a handful of these moves with different things.
@@ -129,8 +131,8 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `bust` | A marble head hits her | She presses a button (`reach`, `slide`); `swing` for a wobble; `launch` at the camera; `shatter`, `burst`, `cover` cracks, `tumble` |
 | `sunflower` | A saw blade cuts her in half | Petals `slide` out one by one, then one wheel takes their place; `spin`; `ricochet` off the floor; `keel` turns the view on its side, her own legs appear in front of it, and small `burst`s of blood follow |
 | `lilies` | The bridge breaks and piranhas come | Planks `sink` a little and hold; then each one `shatter`s; `sink` for the camera; `swarm` with `bite`; `spill` colours the water; up once for a line, and down again |
-| `canvas` | She is rolled in canvas | Two rollers and two sheets `circle` the camera, closing in, while it gets dark. The next scene starts on another spot, high up on the wall |
-| `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper |
+| `canvas` | She is rolled in canvas | Two rollers come out of the wall and go round her twice. `bundle` lets a length of cloth come off each, which closes in on her while it gets dark. The next scene starts on another spot, high up on the wall |
+| `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper strips that stay lying on the press, which `catches` them; the flat print of her gloves `flutter`s down onto it, and she steps closer to see |
 | `sleeping cloth` | Put to sleep | Somebody else's hand is `hold`ed over the lens; `cover` dark comes and goes like eyelids; `keel` |
 | `think quick` | A bomb | `throw` at the camera and `carry` in the hands; `flash`, `burst`, `cover` fire; on her back under a swinging chandelier |
 | `crocodile` | A crocodile | The crate's lid rattles (`swing`) and opens; a low `throw`, a `slide` up the aisle, a `throw` at the camera |
@@ -145,10 +147,16 @@ Lot 13 has the same disasters, some of them built anew, and these scenes of its 
 | Scene | What happens | Recipe |
 | --- | --- | --- |
 | `the handbag` | A dog and a lady fight over a bag | One take in four parts, played with `act`. [How takes are made](animation.md#takes-when-bodies-and-things-touch) |
-| `sold`, `the banana` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |
+| `the banana`, `philistine` | A banana is peeled off a wall and eaten, and a fresh one is taped up | Two takes. In the first, both of Carter's arms play, with a `pose` for each picture, and an arm with a `strip` of its own holds the banana while it is peeled and bitten. The tape is a model with `shapes` from flat to peeled off. In the second, the guard's `strip` plays in the plane of the wall, and the banana and the tape are models that go from his hand to the canvas |
+| `sold`, `gone with the bed` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |
 | `piano` | A piano drops on her | Its number, straps and cable are `on` the piano, so one `slide`, `swing` and `fall` moves everything. Behind the `dark` it `shatter`s from a point under it, and she lies among the pieces |
 | `auction` | A crate opens | Its lid `slide`s aside in front of it. The crocodile stands far enough inside for the walls to hide its tail, and `appear`s while the lid is still shut |
 | `think quick` | A clock with explosives | The auctioneer `slide`s over to its stand, walking, and `reach`es out beside him, where the clock then `slide`s up into his open hand. So stand someone where the picture's hand meets the thing. Its flight is a take, so it turns over in the air and lands in both hands (`reach` with the pose `cup`), and from there it is `carry`ed by the camera. `flash`, `shatter` and `burst`s with `streaks` from where the clock is, on her back under a swinging chandelier |
+
+The next ones are out of Lot 13 since 25 December 2026. They are in the version from before: `git worktree add ../lot-13-before 604f7d1`.
+
+| Scene | What happens | Recipe |
+| --- | --- | --- |
 | `claim ticket` | Rammed with the bed | `push` straight at her with `hurry` and `rollingOut`. As it arrives, the camera is `carry`ed by an invisible hook, which is `throw`n over the counter and then `slide`s along the rail |
 | `norway` | The bed is found | It stands there all along under a heap of coats. The heap is one thing, and a short `throw` lets it slide to the floor |
 | `the way out` | Carter pushes the bed herself | Both arms `reach` for the rail `on` the bed with the pose `grip`, then one `push` without `by`, 22 seconds long, with the whole route in `via` |

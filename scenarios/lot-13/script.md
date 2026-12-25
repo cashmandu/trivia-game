@@ -1,8 +1,8 @@
 # Lot 13
 
-The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. The questions are the same in both, but here the admirer asks about a different capital city each time.
+The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more, but here the admirer asks about a different capital city each time.
 
-Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter brings it out. After a wrong answer that kills her, the Director chooses to restart from the last line before that question or from the beginning.
+Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there. After a wrong answer that kills her, the Director chooses to restart from the last line before that question or from the beginning.
 
 **What the player must never be told:** what the tanning bed really is, or why the Director wants it. There are only hints, and each one has a harmless explanation. The Director is a little too interested in the handbag.
 
@@ -91,7 +91,7 @@ The clue is the list in his hand, although it only shows its back.
 
 ### Where is *(that city)*?
 
-No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four-door room. The city is one of ten, and each brings its own four countries:
+No timer. The room freezes. Nobody dies here: after every answer the story goes on to the hallway with the art. The city is one of ten, and each brings its own four countries:
 
 | City | A | B | C | D (correct) |
 | --- | --- | --- | --- | --- |
@@ -118,9 +118,60 @@ After every wrong answer the guest scoffs and walks back to his group. Guest: "A
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
+## A little art
+
+*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there.*
+
+**Director:** That was weird.
+
+**Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
+
+*She walks in and looks at one painting on the right, briefly.*
+
+**Carter:** Mm. Very… framed.
+
+*Then at one on the left, just as briefly.*
+
+**Carter:** Ooh. This one’s bigger.
+
+*She turns back to the hallway. In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
+
+**Carter:** Ooh, snacks.
+
+*The paintings are stand-ins with a number on them until there are pictures. The banana is not.*
+
+## Question ⅔: the banana
+
+*She walks up to it. One hand takes hold of the banana, the other peels the tape down, and it comes off the canvas. She peels it, and takes one large bite. The guard hurries over, horrified, with his palm up.*
+
+**Guard:** Madam! That is a work of art! Do you have any idea what it’s worth?
+
+**Carter:** *(whispering to the Director)* Director, how much was that banana?
+
+### What did a banana taped to a wall sell for at auction in 2024?
+
+No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four-door room.
+
+- **A. $620**. Director: "Six hundred and twenty dollars."
+  - Carter: "Six hundred and twenty dollars? I’ve had pricier smoothies."
+- **B. $6.2 million** (correct). Director: "Six point two million dollars."
+  - Carter: "Six point two million dollars. Wait, WHAT?"
+  - Guard: "At last, someone who understands art."
+  - Carter: "It was kinda mushy."
+- **C. $62,000**. Director: "Sixty-two thousand dollars."
+  - Carter: "Sixty-two thousand? So, like, a handbag."
+- **D. $620,000**. Director: "Six hundred and twenty thousand dollars."
+  - Carter: "Six hundred and twenty thousand? Does that include the tape?"
+
+After every wrong answer the guard corrects her. Guard: "Six point two MILLION, you philistine." He takes a fresh banana out of his jacket, holds it to the canvas, pulls the tape across it and presses it down until it holds. Carter: "Oh my God, there’s more?"
+
+**Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+*She walks on along the hallway and turns right, through the door in front of the velvet rope.*
+
 ## Blending in
 
-*She walks on through the hall into the four-door room and stops just inside.*
+*Behind the door is the four-door room. She stops just inside.*
 
 **Director:** Stop there. My informant hasn’t called. Blend in until he does.
 
@@ -425,215 +476,8 @@ Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at 
 
 **Guard:** No running in the museum!
 
-*Carter is catching up. Then she passes a banana taped to the wall, stops and looks at it, while the squeaking gets fainter: man and bed disappear into the coatroom at the far end.*
+*Carter runs after him, but he is faster. Man and bed roll away down the long hallway and around the corner at its end, and the squeaking gets fainter.*
 
-## Question 3½: the banana
+*The picture goes black. For now Lot 13 stops here, neither won nor lost.*
 
-**Carter:** Ooh, snacks.
-
-**Director:** Carter. The bed.
-
-*She peels it off the wall and eats it anyway. The guard hurries up, horrified.*
-
-**Guard:** Madam! That is a work of art! Do you have any idea what it’s worth?
-
-**Carter:** *(whispering to the Director)* Director, how much was that banana?
-
-### What did a banana taped to a wall sell for at auction in 2024?
-
-No timer. The room freezes. Nobody dies here: after every answer the story goes on to the cloakroom.
-
-- **A. $620**. Director: "Six hundred and twenty dollars."
-  - Carter: "Six hundred and twenty dollars? I’ve had pricier smoothies."
-- **B. $6.2 million** (correct). Director: "Six point two million dollars."
-  - Carter: "Six point two million dollars. Wait, WHAT?"
-  - Guard: "At last, someone who understands art."
-  - Carter: "It was kinda mushy."
-- **C. $62,000**. Director: "Sixty-two thousand dollars."
-  - Carter: "Sixty-two thousand? So, like, a handbag."
-- **D. $620,000**. Director: "Six hundred and twenty thousand dollars."
-  - Carter: "Six hundred and twenty thousand? Does that include the tape?"
-
-After every wrong answer the guard corrects her. Guard: "Six point two MILLION, you philistine." He tapes a fresh banana from his jacket to the wall. Carter: "Oh my God, there’s more?"
-
-**Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
-
-**Carter**, setting off again: "Right. The bed."
-
-## Question 4: the coatroom
-
-*Garret’s coatroom, question, lines and disasters, word for word (pull request 70). New are the bed, the coats, and the three lines marked "new".*
-
-*Carter runs on into the coatroom. Four delegations wait at the counter, and the captain is watching them. Coats lie in heaps behind all of them. The heap by the street door, behind the Norwegians, is the largest. No bed, no buyer.*
-
-**Carter:** Okay. How do you, like, lose a bed? *(new)*
-
-**Director:** You’d be the first. *(new)*
-
-*The buyer’s file arrives on the Director’s desk. His name and likes are withheld. His home office, OSLO, is legible.*
-
-*Wait: file read and closed.*
-
-**Captain:** Four delegations. Which one do I follow?
-
-**Carter:** Director, be a doll and give him the country.
-
-### Which country is Oslo in?
-
-No timer. The room freezes.
-
-- **A. Norway** (correct). Director: "Norway. White jacket, red flower."
-- **B. Sweden**. Director: "Sweden."
-  - The captain hurries off after the wrong delegation. The buyer comes up behind Carter with the bed.
-  - Buyer: "Let me get your luggage."
-  - Carter: "Aw, a gentleman."
-  - He pushes the bed straight into her. She flies over the counter onto the moving coat rail.
-  - It carries her off among the fur coats with a claim ticket in her hand, while he rolls the bed out of the door.
-- **C. Finland**. Director: "Finland."
-  - Curator: "Watch your step."
-  - Carter walks into the Curator’s velvet rope. It stretches and stretches.
-  - Carter, as it stretches: "Not in these heels!"
-  - It fires her backward and out through the skylight. She hangs over Barcelona at night for a moment.
-  - Carter: "Ooh, cute view."
-  - She drops back toward the skylight.
-- **D. Denmark**. Director: "Denmark."
-  - The buyer comes up from behind the coats and pushes the bed, coats and all, out of the street door. Carter follows him to the pier. The heap of coats stands beside an open shipping crate, and she is shoved in.
-  - Buyer: "Send this one by sea."
-  - Carter: "Ooh, a cruise."
-  - The crate is boarded up plank by plank until it is dark.
-  - Two yellow eyes open beside her. It is the crocodile from Lot 64.
-
-**Punchline:** Oslo is the capital of Norway. The captain appreciates the tour of Scandinavia.
-
-## The bed
-
-*The Norwegians step aside. The buyer comes up from behind the heap of coats and runs. The captain cuts him off, shows his badge, and he puts his hands up.*
-
-**Captain:** I’ve got him. Sending the ship’s name to the port.
-
-*Carter turns back. The coats lose their balance and slide to the floor. There stands the tanning bed.*
-
-**Carter:** Found it. *(new)*
-
-*A valet key appears on the counter. Carter walks over and picks it up.*
-
-**Carter:** Um, I didn’t ask for my car. But, like, thank you?
-
-*She goes round behind the bed, takes hold of it with both hands and pushes it past the delegations, the captain and the buyer with his hands up, out into the hallway.*
-
-## Out of the museum
-
-*Carter pushes the tanning bed out herself, both hands on it: along the hallway, where somebody has opened the velvet rope, across the hall between the guests, over the red carpet and round the back of the black SUV. One wheel squeaks. She parks it there, not quite straight.*
-
-**Carter:** Excuse me. Sorry. Wide load.
-
-**Director:** Straight to the curb, Carter.
-
-**Carter:** It, like, has a mind of its own.
-
-**Director:** It has wheels.
-
-## Question 5: the curb
-
-*She walks round to the driver's door. Someone in a crimson collar sits at the wheel, behind the dark glass.*
-
-**Carter:** Same car. Different driver. Ooh, cuter.
-
-*The valet runs up with his palm raised.*
-
-**Valet:** ¡Señora! ¡No subas al coche!
-
-### What does “¡No subas al coche!” mean?
-
-Timer: 8 seconds. While waiting: The valet keeps his palm raised. The Spanish warning stays visible in the question.
-
-- **A. Get in the car**. Director: "Get in."
-  - Carter opens the door, gets in and shuts it. The Curator appears in the rear-view mirror.
-  - Curator: "I thought you’d never ask."
-  - Carter: "Buckle up, handsome."
-  - A glove covers the camera.
-- **B. Drive away now**. Director: "Drive away now."
-  - Carter drives off and the SUV races down the port road toward a shut gate.
-  - Carter: "Okay, the brakes are, like, so over it."
-  - The SUV crashes through the gate and into a shipping container. It steams. A second later, the airbag comes out.
-- **C. Don’t get in** (correct). Director: "Don’t get in. Drop the keys."
-- **D. Start the engine**. Director: "Start the engine."
-  - Carter: "It’s already running. So efficient."
-  - She turns the key anyway. A harbour crane’s magnet swings over the SUV and lifts it off the curb with her inside.
-  - Carter: "Weeeeee! I didn’t know cars could fly."
-  - It drops her into the crusher at the scrapyard, which folds the SUV into a neat cube and leaves her facing a stack of others.
-- **Time runs out**
-  - The SUV swings round as headlights sweep across the curb, and the valet runs clear.
-  - Valet: "¡Cuidado!"
-  - Carter: "Aw, you too!"
-  - The SUV's white reversing lights come on, and it backs straight into her. She lands looking up at the stars.
-
-**Punchline:** The valet said “Don’t get in the car.” That first word was doing a lot of work.
-
-## Carter clear
-
-*Carter holds the keys out over a puddle and lets go. The driver's door opens. The Curator steps out in a crimson collar and signet ring, and the captain is there already. Her hands go up.*
-
-**Captain:** Buyer and Curator in custody. That thing is all yours.
-
-*Carter looks over at the bed.*
-
-**Carter:** Director? I, like, totally owe you a drink.
-
-**Director:** Make it two. One for the man who called.
-
-*She looks at the valet.*
-
-## Five minutes
-
-*Later. The car and the people are gone. The bed stands under a street lamp.*
-
-**Carter:** My feet are, like, done.
-
-**Director:** Van’s on its way. Stay with it.
-
-**Carter:** I’m just gonna lie down for, like, five minutes.
-
-**Director:** Carter.
-
-*The cord is looped over the rail. She holds the plug up to the camera.*
-
-**Carter:** It’s not even plugged in.
-
-*She walks round to the front, lifts the lid with both hands, sits down among the dark tubes and lies back.*
-
-**Carter:** Ooh. Stars.
-
-*The lid comes down by itself and clicks. It is dark.*
-
-**Carter:** Hey. It, like, closed.
-
-*One tube blinks and comes on. In front of her hangs a small green panel: a dial from minus to plus, and a counter that says 0.*
-
-**Carter:** Ooh. It’s, like, warming up.
-
-*One after the other the rest come on. The hum climbs. The needle goes over to minus, and the counter reads -450, then -3 200, then -12 000.*
-
-**Director:** Carter, get off the merchandise.
-
-**Carter:** The dial says, like, minus something. Is that hot?
-
-*The tubes bend, then twist, and are pulled into a hole in the middle of the picture.*
-
-**Carter:** Is it supposed to—
-
-## The time warp
-
-*She falls through a tunnel of days and nights going by, faster and faster. The plug, a flip-flop, a fur coat and a pair of tanning goggles tumble past her.*
-
-**Director:** Carter? Car—
-
-**Carter:** Director? You’re, like, breaking up.
-
-*Far ahead is a snowy forest at sunrise, small and round. It comes closer.*
-
-**Carter:** Ooh, pretty.
-
-*It opens up around her until there is only the forest. A moment of quiet. Cut to black. The report reads: Lot 13: recovered. Agent Carter: out of range.*
-
-*Nobody says what the object is. The next mission starts in those woods.*
+What used to come after this is kept word for word in `docs/story/mission-1/after-the-chase.md`.

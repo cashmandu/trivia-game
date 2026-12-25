@@ -146,9 +146,11 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `steam` | Steam or smoke shoots out, slows down, swells, rises, and rolls along a floor or ceiling |
 | `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
 | `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat. With `"evenly": true` it neither starts nor stops, for what is already drifting. A part does it on what it belongs to: a car window going down into its door |
+| `flutter` | Something flat and light sinks like a sheet of paper, gliding from side to side, and lies down where you want it. Give it a thin `box` with a picture on its `top` |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
+| `bundle` | Somebody is wound up in cloth: a roller goes round and round them, the `cloth` comes off it and closes in until it is tight. See [Cloth](#cloth) |
 | `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. With `"crashes": true` something stops it all at once at the end. Without `seconds` it goes 7 metres a second. See [Things with parts](#things-with-parts) |
 | `push` | Someone, or the person on the feed if you leave out `by`, pushes something on wheels, such as a trolley or a bed. `via` and `to` are where its front end goes, and the rest trails after it round the corners. Give the top and the foot of a ramp with their heights, such as `[4, 1, 2]` and `[8, 0, 2]`: it tips there and rolls down faster. `rollingIn` and `rollingOut` as for `drive` |
 | `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
@@ -164,10 +166,10 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
 | `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way |
-| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines |
+| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
 | `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |
-| `shower` | Paper, keys, snow or confetti rains down |
+| `shower` | Paper, keys, snow or confetti rains down. For paper and leaves use `form` and `flutters`, as for `burst` |
 | `flash` | A gunshot, lightning or explosion lights the room, or headlights sweep across it |
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
 | `warp` | The whole picture twists into one place, like water down a drain, and the tunnel of another room opens up there. See [Tunnels and warps](#tunnels-and-warps) |
@@ -226,6 +228,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
+| `catches` | `true` for a table, a crate or anything else with a flat top: loose bits from a `burst` or a `shower` that come down on it stay there. A number is how high up its flat part is, in metres, when something sticks out above it. Without it they fall through to the floor. For what stays where it is |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
@@ -484,10 +487,13 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | --- | --- |
 | `at` | Its place, `[east, up, north]` |
 | `picture` | Which picture of its `strip` shows. The strip is `{ "art", "frames", "rows", "size" }`: one image with all pictures side by side, in as many `rows` as you like, each `size` metres |
+| `pose` | For an [arm](#hands-and-arms) of the person on the feed: one of its `looks` and how far it is closed, such as `["pinch", 0.5]`. `at` is then the spot that the fingers hold, and `roll` bends the wrist |
 | `yaw`, `roll`, `tip`, `twist` | How it is turned. A picture with a `yaw` stays in one plane, so hands and props that touch stay together. `twist` turns a model round its own upright middle first |
 | `shape` | How much of each of its `shapes` there is, 0 to 1. These are models with exactly the same parts as its `model`, such as the bag stretched, and the game blends them |
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
+
+An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
 
@@ -502,6 +508,18 @@ Three keys give a thing some weight. Nothing else has to be said: how it leans, 
 | `"slips": [0.1, 0.2]` | It lies loose on what it is `on`, and slides up to so many metres to the sides and to the front and back when that brakes or turns hard |
 
 A `drive` with `crashes`, an `open` with `hits` and anything that lands with a bang shake what `springs` or `dangles` close by. To let go of something that dangles, `drop` it. When a crane picks up a car with springs, `hang` it: then it swings from `chain` metres of chain until `hang` with a `chain` of 0 lets it go.
+
+### Cloth
+
+A length of cloth that comes off a roller is a thing without a model or a picture. It needs `cloth`: how deep its `folds` are, in metres, and the `speckle` and `grain` of what it is woven from, as in a model file. Its `size` is the box it moves in, and as high as the cloth.
+
+```json
+"canvas": { "shape": "model", "size": [3.6, 1.9, 3.6], "at": [-38.2, 0.15, 23.2], "color": "#d8ccb0", "cloth": { "folds": 0.05, "speckle": ["#d8ccb0", "#cec1a4"], "grain": 0.012 }, "covers": false, "hidden": true }
+```
+
+`{ "move": "bundle", "thing": "roller", "cloth": "canvas" }` winds the person on the feed up in it. Start the roller just out of view, about 1.5 metres away, so that nobody sees where the cloth begins. With two rollers, one on each side, it closes in from both; give both moves `"shows": 0.6` then, so that the layers nobody sees from inside aren't drawn.
+
+`"soft": true` is right for a thin `box` of paper or cloth as well, which light shines through.
 
 ### Walls and streets of stone
 

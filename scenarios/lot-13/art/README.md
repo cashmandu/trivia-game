@@ -1,6 +1,6 @@
-# The gala's pictures
+# Lot 13's pictures
 
-Made from the numbered reference images. Each one is ready to use: name it in `stage.json` or `scenario.json` as `art/<name>.png`, with the size given here so that it keeps its shape.
+This list began as a copy of the original's and still names some pictures that only the original has. The captain, the valet, the Curator, the delegations and the coatroom went out with [the end of the story](../../../docs/story/mission-1/after-the-chase.md). Made from the numbered reference images. Each one is ready to use: name it in `stage.json` or `scenario.json` as `art/<name>.png`, with the size given here so that it keeps its shape.
 
 - People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
 - `nothing.png` is empty. Give it to the sides of a box that should not show.
@@ -136,8 +136,6 @@ He stands beside the door all the time and never walks. Both his arms, his open 
 | `buyer` | 1.25 x 1.87 | standing | `art` |
 | `buyer-talk` | 1.25 x 1.87 | talking, a strip of 2 | look `talk` |
 | `buyer-blink` | 1.25 x 1.87 | holding the case, eyes shut | `blink` |
-| `buyer-cross` | 1.25 x 1.87 | running with the case, a strip of 2 | look `cross` |
-| `buyer-cross-left` | 1.25 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 2 | `left` of the look `cross` |
 | `buyer-leave` | 1.25 x 1.87 | walking away, a strip of 8 | look `leave` |
 | `buyer-quarter` | 1.25 x 1.87 | half-turned to us | view `quarter` |
 | `buyer-quarter-left` | 1.25 x 1.87 | the same to the left, with the flower and the case where they were | `left` of the view `quarter` |
@@ -162,68 +160,6 @@ He stands beside the door all the time and never walks. Both his arms, his open 
 | `buyer-tie` | 1.25 x 1.87 | straightening his tie | a gesture, view `front` |
 | `buyer-away` | 1.25 x 1.87 | running away with the case, a strip of 2 | look `leave` |
 | `buyer-swung` | 1.25 x 1.87 | the case swung through | look `reach` |
-
-## Captain
-
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `captain` | 0.82 x 1.86 | standing | `art` |
-| `captain-talk` | 0.82 x 1.86 | talking, a strip of 3 | look `talk` |
-| `captain-walk` | 0.82 x 1.86 | walking toward us, a strip of 8 | look `walk` |
-| `captain-blink` | 0.82 x 1.86 | standing, eyes shut | `blink` |
-| `captain-cross` | 0.82 x 1.86 | walking sideways, a strip of 6 | look `cross` |
-| `captain-leave` | 0.82 x 1.86 | walking away, a strip of 8 | look `leave` |
-| `captain-run-away` | 0.82 x 1.86 | running away, a strip of 2 | look `leave` in the cloakroom |
-| `captain-quarter` | 0.82 x 1.86 | half-turned to us | view `quarter` |
-| `captain-quarter-left` | 0.82 x 1.86 | the same to the left, with the badge where it was | `left` of the view `quarter` |
-| `captain-side` | 0.82 x 1.86 | from the side | view `side` |
-| `captain-quarter-back` | 0.82 x 1.86 | half-turned away | view `quarterBack` |
-| `captain-run` | 0.82 x 1.86 | running, a strip of 4 | look `run` |
-| `captain-run-left` | 0.82 x 1.86 | the same heading left, with the badge on his left, a strip of 4 | `left` of the look `run` |
-| `captain-raise` | 0.82 x 1.86 | showing his badge | look `raise` |
-| `captain-raise-talk` | 0.82 x 1.86 | the same, talking, a strip of 4 | `talk` of the look `raise` |
-| `captain-point` | 0.82 x 1.86 | pointing | look `point` |
-| `captain-raise-case` | 0.82 x 1.86 | the same, with the case in his other hand | look `raise` in the cloakroom |
-| `captain-grip` | 0.82 x 1.86 | holding the case in his left hand, so his right one stays free | look `grip` |
-| `captain-badge` | 0.82 x 1.86 | taking his badge out, the case in his other hand | look `reach` |
-| `captain-radio` | 0.82 x 1.86 | speaking into his radio, the case in his other hand | look `palm` |
-| `captain-radio-talk` | 0.82 x 1.86 | the same, talking, a strip of 3 | `talk` of the look `palm` |
-| `captain-sigh` | 0.82 x 1.86 | pushing his cap up | a gesture, view `front` |
-| `captain-startled` | 0.82 x 1.86 | hands up in fright | look `startled` |
-
-## Valet
-
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `valet` | 0.91 x 1.81 | standing | `art` |
-| `valet-talk` | 0.91 x 1.81 | shouting, palm up, a strip of 4 | look `talk` |
-| `valet-blink` | 0.91 x 1.81 | standing, eyes shut | `blink` |
-| `valet-cross` | 0.91 x 1.81 | walking sideways, a strip of 6 | look `cross` |
-| `valet-leave` | 0.91 x 1.81 | walking away, a strip of 8 | look `leave` |
-| `valet-quarter` | 0.91 x 1.81 | half-turned to us | view `quarter` |
-| `valet-side` | 0.91 x 1.81 | from the side | view `side` |
-| `valet-quarter-back` | 0.91 x 1.81 | half-turned away | view `quarterBack` |
-| `valet-startled` | 0.91 x 1.81 | hands up in fright | look `startled` |
-| `valet-palm` | 0.91 x 1.81 | out of breath, palm up | look `palm` |
-| `valet-calm` | 0.91 x 1.81 | talking calmly | spare, for look `talk` |
-| `valet-run` | 0.91 x 1.81 | running toward us, a strip of 8 | look `walk` |
-| `valet-knees` | 0.91 x 1.81 | out of breath, hands on his knees | look `grip` |
-| `valet-look-back` | 0.91 x 1.81 | looking back over his shoulder | look `reach` |
-
-## Curator
-
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `curator` | 0.82 x 1.81 | standing | `art` |
-| `curator-talk` | 0.82 x 1.81 | talking, a strip of 3 | look `talk` |
-| `curator-cross` | 0.82 x 1.81 | walking sideways | look `cross` |
-| `curator-leave` | 0.82 x 1.81 | seen from behind | look `leave` |
-| `curator-walk` | 0.82 x 1.81 | walking toward us, a strip of 8 | look `walk` |
-| `curator-grip` | 0.82 x 1.81 | pulling the rope | look `grip` |
-| `curator-grip-talk` | 0.82 x 1.81 | the same, talking, a strip of 3 | `talk` of the look `grip` |
-| `curator-surrender` | 0.82 x 1.81 | hands up | look `surrender` |
-| `curator-ring` | 0.82 x 1.81 | turning her signet ring | look `palm` |
-| `curator-smile` | 0.82 x 1.81 | a thin smile | look `reach` |
 
 ## Guests
 
@@ -271,17 +207,19 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 
 ### The banana and its guard
 
-All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide. A strip of two is twice as wide. The banana, its tape and the peeled one in Carter's hand need no pictures: they are 3D models in `../models/`.
+All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his taping 86. A strip of two is twice as wide. They are the original's green ones with only the cloth in crimson, pixel for pixel, made by [`red2.py`](../../../workshop/archive/takes/banana/red2.py). The banana, its canvas and its tape are 3D models in `../models/`.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
-| `guard` | standing | `art` |
-| `guard-walk` | hurrying toward us, a strip of 4 | look `walk` |
-| `guard-talk` | talking, a strip of 4 | look `talk` |
-| `guard-blink` | standing, eyes shut | `blink` |
-| `guard-palm` | horrified, one hand up | look `palm` |
-| `guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
-| `guard-reach` | taping a banana to the wall on his right, seen from the side | look `reach` |
+| `museum-guard` | standing | `art` |
+| `museum-guard-walk` | hurrying toward us, a strip of 4 | look `walk` |
+| `museum-guard-talk` | talking, a strip of 4 | look `talk` |
+| `museum-guard-blink` | standing, eyes shut | `blink` |
+| `museum-guard-palm` | horrified, one hand up | look `palm` |
+| `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
+| `museum-guard-startled` | hands up in fright | look `startled` |
+| `museum-guard-taping` | seen from the side: takes a banana out of his jacket, holds it to the wall, tapes it and lets go. 41 pictures. then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up another` and `over to the canvas` |
+| `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the take `eating the art` |
 
 ### Carter's legs
 
@@ -311,24 +249,6 @@ The auction does not use these any more. Their chair is part of the picture, so 
 - Whoever bids holds up an arm with a paddle, which is a model too: `models/raised-paddle-<sleeve>.json` for the left arm, and the same with `-right`. Give it `"rim": true, "soft": true`. `seated-man-16`, `seated-woman-1` and `seated-woman-15` have pictures without the arm that would hang on that side, called `-bidding`, `-bidding-quarter`, `-bidding-quarter-back` and `-bidding-back`. From the side it doesn't show, so `-side` stays.
 - Raise the arm that is further from Carter: the right one for whoever she sees from their left. Those have `-bidding-left` as their `art`, the front the other way round.
 
-## Delegations
-
-Twelve delegates, each a figure of their own who can turn: `delegate-swede-1` to `-3`, `delegate-finn-1` to `-3`, `delegate-dane-1` to `-3` and `delegate-norwegian-1` to `-3`. All pictures are 64 x 156 pixels, 0.77 x 1.875 m; the men's `-cross` is 92 wide, for their stride. Their briefcases are 3D models, so nobody holds anything.
-
-The fronts are cut from pictures E1 to E3 of the image list, the Norwegians from their group picture. All else is made from Cashus's pictures in each delegate's own colours: the men from the dealer (standing and from behind) and the flirty guest (walking sideways), the women from the two in the Finnish delegation walking away, the guests with the bun and with the bob, and the stride of the woman in red.
-
-| Picture | Shows | Goes in |
-| --- | --- | --- |
-| `delegate-<who>` | facing us | `art` |
-| the same with `-quarter`, `-side` or `-quarter-back` | seen from there, heading right | the view of that name |
-| the same with `-walk`, `-cross` or `-leave` | walking toward us, sideways or away, a strip of 8 | the look of that name |
-| any of these with `-left` | the same heading left | `left` of that view or look |
-
-- A sash goes from the right shoulder to the left hip, so it looks different from the left than from the right. Whoever is seen from both sides has a `-left` picture too. Whoever is seen from their left only has that picture under the plain name, and the game turns it round.
-- Only what the scenes show is here. If a scene shows someone from a new side, that picture has to be made; until then the nearest one is used, and the sash may be on the other shoulder.
-
-The groups of three in one picture are spare now: `delegation-sweden`, `delegation-finland`, `delegation-denmark` and `delegation-norway`, each also with `-walk`, `delegation-sweden-leaving`, `delegation-finland-leaving` and `delegation-finland-turning`.
-
 ## Hands
 
 Carter's arms and gloved hands are in `shared/art/`, because every scenario she is in can use them. The pictures here whose names begin with `carter-hand` are spare since she has them.
@@ -353,7 +273,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `carter-hands-shielding` | 198 x 136 pixels | both hands up against something that falls | a thing that is brought up with `hold` |
 | `carter-hands-glove` | 180 x 149 pixels | tugging at a glove | a thing that is brought up with `hold` |
 | `curator-fist` | 0.18 x 0.13 | the signet ring | a thing that is brought up with `hold` |
-| `curator-palm` | 0.24 x 0.23 | reaching for the lens | a thing that is brought up with `hold` |
 
 ## Car
 
@@ -369,7 +288,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
-| `door` | 1.09 x 2.60 | door | `art` |
 | `door-frame` | 1.36 x 2.76 | its frame | `art` |
 | `double-door` | 2.93 x 3.30 | stand-in for the ornate door at the end of the hallway, made of `door` and `door-frame` | `front` of a box |
 | `hallway-rug` | 9.00 x 3.00 | the rug in the hallway | `top` of a box |
@@ -387,7 +305,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `sunflower-edge` | 0.48 x 1.50 | from the edge | `art`, on a thing that appears in place of the first |
 | `sunflower-stem` | 0.41 x 1.65 | its stem | `art` |
 | `bridge-deck` | 383 x 67 pixels | the deck from above, 4.6 x 0.8 m | `sides` of a box |
-| `bridge-rail` | 4.61 x 1.26 | one railing | `art` |
 | `bridge-broken` | 8.75 x 1.20 | the whole bridge, broken | `art`, on a thing that appears in place of the first |
 | `lily-pad` | 0.91 x 0.90 | lily pad from above | `art` |
 | `lily-pad-under` | 0.90 x 0.90 | and from below | `art` |
@@ -456,25 +373,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `crocodile-walk` | 1.70 x 1.20 | crocodile charging, a strip of 12 | look `walk` |
 | `c4` | 0.34 x 0.22 | a block of C4 with three seconds left | `art` |
 
-## Question 4
-
-| Picture | Size in metres | Shows | Goes in |
-| --- | --- | --- | --- |
-| `brass-case` | 0.57 x 0.50 | brass case | `art` |
-| `brass-case-end` | 0.19 x 0.50 | its end | `art`, on a thing that appears in place of the first |
-| `brass-case-open` | 0.58 x 0.55 | open | `art`, on a thing that appears in place of the first |
-| `cloakroom-ticket` | 0.15 x 0.10 | blank ticket | `art` |
-| `rope` | 0.92 x 1.00 | velvet rope | `art` |
-| `rope-low` | 0.91 x 1.00 | pulled low | `art`, on a thing that appears in place of the first |
-| `rope-post` | 0.32 x 0.99 | one brass post of the rope barrier in the hallway | `art` |
-| `rope-swag` | 1.05 x 0.43 | the velvet rope between two of them, 0.44 m up | `art` |
-| `shipping-crate` | 1.28 x 2.20 | shipping crate | `art` |
-| `shipping-crate-inside` | 320 x 180 pixels | from inside, fills the feed | a thing that is brought up with `hold` |
-| `fur-coat-1` to `fur-coat-4` | 0.80 x 1.45 | fur coats on hangers | `art` |
-| `rope-stretched` | 320 x 64 pixels | the velvet rope pulled across the view | a thing that is brought up with `hold` |
-| `crocodile-eye-barely` | 0.11 x 0.034 | one crocodile eye in the dark, barely open | `art` |
-| `crocodile-eye-open` | 0.11 x 0.08 | the same, open | `art` |
-
 ## Question 5
 
 | Picture | Size in metres | Shows | Goes in |
@@ -506,9 +404,7 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | --- | --- | --- | --- |
 | `debris-marble` | 78 x 26 pixels | 3 pieces side by side | `burst` or `shower`, `frames` 3 |
 | `debris-splinters` | 108 x 34 pixels | 6 pieces side by side | `burst` or `shower`, `frames` 6 |
-| `debris-crystals` | 144 x 26 pixels | 6 pieces side by side | `burst` or `shower`, `frames` 6 |
 | `debris-paper` | 152 x 22 pixels | 4 pieces side by side | `burst` or `shower`, `frames` 4 |
-| `debris-brass` | 48 x 34 pixels | 2 pieces side by side | `burst` or `shower`, `frames` 2 |
 | `debris-piano-keys` | 220 x 34 pixels | 5 pieces side by side | `burst` or `shower`, `frames` 5 |
 
 ## Desk
@@ -524,7 +420,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | --- | --- | --- | --- |
 | `stone` | 2.20 x 2.74 | hall wall, the part that goes up | a wall, with `repeat` |
 | `skirting` | 2.08 x 0.30 | hall wall, along the floor | a wall, with `repeat` |
-| `cornice` | 4.18 x 0.53 | hall wall, along the ceiling | a wall, with `repeat` |
 | `stone-base` | 8.47 x 2.00 | large blocks under the floor line | a wall, with `repeat` |
 | `walnut` | 2.94 x 4.68 | walnut room, the part that goes up | a wall, with `repeat` |
 | `walnut-low` | 2.93 x 0.80 | walnut room, along the floor | a wall, with `repeat` |
@@ -538,7 +433,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `marble-floor` | 1.44 x 1.44 | chequered marble | a floor, with `repeat` |
 | `slabs` | 1.80 x 2.40 | stone slabs | a floor, with `repeat` |
 | `pavement` | 2.40 x 2.40 | paving in front of the museum | a floor, with `repeat` |
-| `street` | 3.50 x 2.60 | wet street | a floor, with `repeat` |
 | `pond` | 2.40 x 3.90 | pond | a floor, with `repeat` |
 | `runner` | 4.21 x 1.60 | carpet of the auction aisle | a floor, with `repeat` |
 | `plaster` | 8.02 x 2.80 | plaster | a ceiling, with `repeat` |
@@ -613,7 +507,6 @@ All pictures of him are 94 x 156 pixels, a strip is that many times wider. His f
 | `counter` | 1.44 x 0.96 | one panel of the counter | spare, a 3D model now |
 | `step-front` | 2.83 x 0.17 | one stair, its front, with the red runner | `sides` of a box |
 | `step-top` | 2.80 x 0.30 | the same, its top | `sides` of a box |
-| `harbour` | 448 x 131 pixels | ship, crane and containers against the night sky | a wall far away |
 | `gate-shut` | 17.88 x 5.00 | port gate | a wall |
 | `gate-broken` | 17.88 x 5.00 | after the car goes through it | a wall |
 | `car-inside` | 320 x 180 pixels | inside the car, fills the feed, clear where the glass and the mirror are | a thing that is brought up with `hold` |
@@ -640,4 +533,3 @@ All pictures of him are 94 x 156 pixels, a strip is that many times wider. His f
 | `catalogue` | 51 x 32 pixels | open catalogue | desk look `sealed` |
 | `catalogue-page` | 136 x 176 pixels | its page held up, with a slip of paper | desk look `open` |
 | `catalogue-picture` | 66 x 112 pixels | lot number circled in red | `art` of a letter |
-| `buyer-file-picture` | 148 x 110 pixels | the buyer's file, mostly blacked out | `art` of a letter |

@@ -2,7 +2,7 @@
 
 Follow the steps in order. After step 4 the mission can be played from beginning to end with labelled boxes for everything. All later steps make it better, and it stays playable the whole time.
 
-Two examples to look at while you work: `scenarios/_template` is the smallest scenario there is, two questions' worth of everything. `scenarios/lot-13` is a complete one.
+Two examples to look at while you work: `scenarios/_template` is the smallest scenario there is, two questions' worth of everything. `scenarios/gala` is a complete one, and `scenarios/lot-13` is the newest, which stops after the auction for now.
 
 ## 1. The script
 

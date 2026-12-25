@@ -12,6 +12,7 @@ import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
 import { brokenUp, puffedUp, solidFrom } from './solids.js';
 import { hanging } from './curtains.js';
+import { clothAlong } from './cloth.js';
 import { turned } from './shards.js';
 import { BOUNCE, lampsIn, lightAt } from './lighting.js';
 import { RoomLight, solidOf } from './room-light.js';
@@ -25,6 +26,7 @@ import { drawWarp } from './warp.js';
 import { drawPuddles } from './puddles.js';
 import { drawWater } from './water.js';
 import { drawStain } from './stains.js';
+import { drawStrip } from './paper.js';
 import { drawGlass } from './glass.js';
 import { drawSteam } from './steam.js';
 import { drawMirrors } from './mirrors.js';
@@ -183,7 +185,7 @@ export class Renderer {
     drawGlass(this, this.panes, stage, lamps);
     drawSteam(this, stage.puffs, room.ambient, lamps);
     this.drawing = 0;
-    const lit = (place) => lightAt(place, room.ambient, lamps);
+    const lit = (place, normal) => lightAt(place, room.ambient, lamps, normal);
     for (const bit of stage.bits.map((one) => (one.form === 'drop' ? { ...one, color: shaded(color(one.color), lit(one.at)) } : one))) {
       for (const at of bit.streaks ? streakOf(bit, this.view) : [bit.at]) this.bit(bit.streaks ? { ...bit, at } : bit, art.get(bit.art), lit);
     }
@@ -359,7 +361,7 @@ export class Renderer {
         shade === 1 || thing.glow ? covered : darker(covered, shade),
         thing.glow,
         side === 'top',
-        thing.shape === 'card',
+        thing.shape === 'card' || thing.soft,
       );
     };
     const w = width / 2;
@@ -389,7 +391,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, threads, picture: art }, camera) {
+  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art }, camera) {
     const { view, surface, depth, slopes, hidden, rows } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
@@ -437,6 +439,7 @@ export class Renderer {
     // Pieces tumble about at every distance, so they share a few sizes of their picture.
     const across = Math.max(middle[2], 0.4) / view.focal; // metres in a pixel
     const grains = speckles?.map((speckle) => (speckle.joint === undefined ? coarseness(speckle, across) : across));
+    const grained = woven ?? places; // the grain of cloth goes along with it, however it hangs
     const small = art && shrunk(art, thing.shard ? 2 ** Math.round(Math.log2(tall)) : tall);
     for (let face = 0; (inView || hasGlass) && face < paints.length; face++) {
       const a = corners[face * 3];
@@ -498,9 +501,9 @@ export class Renderer {
             if (paint === CLEAR) continue;
           } else if (speckles && specks[face]) {
             const which = specks[face] - 1;
-            const px = (sa * places[a * 3] + sb * places[b * 3] + sc * places[c * 3]) * width;
-            const py = (sa * places[a * 3 + 1] + sb * places[b * 3 + 1] + sc * places[c * 3 + 1]) * height;
-            const pz = (sa * places[a * 3 + 2] + sb * places[b * 3 + 2] + sc * places[c * 3 + 2]) * deep;
+            const px = (sa * grained[a * 3] + sb * grained[b * 3] + sc * grained[c * 3]) * width;
+            const py = (sa * grained[a * 3 + 1] + sb * grained[b * 3 + 1] + sc * grained[c * 3 + 1]) * height;
+            const pz = (sa * grained[a * 3 + 2] + sb * grained[b * 3 + 2] + sc * grained[c * 3 + 2]) * deep;
             paint = grainAt(speckles[which], px, py, pz, grains[which], normals, a * 3);
             if (paint === CLEAR) continue;
           }
@@ -764,6 +767,7 @@ export class Renderer {
   bit(whole, art, lightOn) {
     const { at, color: paint, size, piece, form, seed, landed } = whole;
     if (form === 'drop' && landed) return drawStain(this, whole, paint);
+    if (form === 'strip') return drawStrip(this, whole, lightOn, (light) => shaded(color(paint), light));
     const spot = project(this.view, at);
     if (!spot) return;
     if (art && size * spot.scale >= SMALLEST_PIECE * this.looks) return this.piece(art.piece(piece), size * spot.scale, spot, lightOn(at));
@@ -940,7 +944,7 @@ function solidFor(thing, art, time = 0) {
   if (thing.gathers) return hanging(solidFor({ ...thing, gathers: null }, art, time), thing);
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
-  if (thing.line) return ropeThrough(thing);
+  if (thing.line) return thing.cloth ? hungAlong(thing) : ropeThrough(thing);
   const made = art.get(thing.model)?.solid;
   if (made && thing.shaped) return reshaped(thing, made, art);
   if (made || thing.model) return made ?? null;
@@ -962,6 +966,9 @@ const ropeThrough = (thing) =>
     size: thing.size,
     parts: [{ tube: thing.line.map((point) => [...point, thing.rope]), round: 6, steps: 2, color: thing.color, thin: true }],
   }));
+
+/** Cloth that hangs along its line now. */
+const hungAlong = (thing) => lasting(thing, thing.line, () => clothAlong(thing.line, { size: thing.size, color: thing.color, drawn: thing.drawn, ...thing.cloth }));
 
 /** Something soft, part of the way to its other shapes. They have the same corners, so each corner moves on its own. */
 const reshaped = (thing, usual, art) =>
@@ -1008,7 +1015,7 @@ function casterFor(thing, id, art, stage) {
   }
   const solid = thing.shape === 'model' ? solidFor(thing, art, stage.time) : CUBE;
   if (!solid) return null;
-  const key = casterKey(thing, id);
+  const key = casterKey(thing, id, thing.line?.at(-1).map((value) => value.toFixed(2)).join(' '));
   if (!worldly.has(solid)) worldly.set(solid, new Map());
   const known = worldly.get(solid);
   return {
