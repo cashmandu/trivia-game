@@ -229,7 +229,7 @@ export function doorInside(car, side) {
     for (const way of [0, 1]) {
       const [[a, v0], [b, v1]] = seams(-0.6 + k * 0.14, -0.6 + (k + 1) * 0.14);
       const ends = way ? [[b, v0], [a, v1]] : [[a, v0], [b, v1]];
-      car.add('seam', thread(span(0, 1, 3).map((t) => { const [x, y, z] = card(mix(ends[0][0], ends[1][0], t), mix(ends[0][1], ends[1][1], t), 0.003); return [side * x, y, z]; }), 0.0045, SEAM));
+      car.add('seam', thread(span(0, 1, 3).map((t) => { const [x, y, z] = card(mix(ends[0][0], ends[1][0], t), mix(ends[0][1], ends[1][1], t), 0.009); return [side * x, y, z]; }), 0.0045, SEAM));
     }
   }
   // A round loudspeaker low down, and one by the foot of the windscreen
