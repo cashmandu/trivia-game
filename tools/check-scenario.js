@@ -169,6 +169,8 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.swing !== undefined && typeof thing.swing !== 'number') errors.push(`${where} needs "swing" in degrees`);
       if (thing.gathers !== undefined && (!['left', 'right'].includes(thing.gathers) || thing.shape !== 'panel' || !thing.model)) errors.push(`${where} "gathers" to "left" or "right", as a panel with a model`);
       if (thing.drifts !== undefined && !(Array.isArray(thing.drifts) && thing.drifts.length === 2 && thing.drifts.every((value) => value > 0))) errors.push(`${where} needs "drifts" to be [degrees, seconds]`);
+      if (thing.catches !== undefined && !(thing.catches === true || (thing.catches > 0 && thing.catches <= thing.size?.[1]))) errors.push(`${where} needs "catches" to be true, or how high its flat part is, in metres`);
+      if (thing.catches && !['model', 'box'].includes(thing.shape)) errors.push(`${where} "catches" loose pieces, so it needs to be a "model" or a "box"`);
       if (thing.covers && !(thing.covers.length === 2 && thing.covers.every((metres) => metres > 0))) errors.push(`${where} needs "covers" to be [width, depth] in metres, or false for no shadow`);
       if (thing.model && !['model', 'panel'].includes(thing.shape)) errors.push(`${where} has a "model", so it needs "shape": "model", or "panel" for a door`);
       if (thing.shape === 'model' && !thing.model && !thing.art && !thing.rope) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);

@@ -14,6 +14,7 @@ import duck from './duck.js';
 import face from './face.js';
 import fall from './fall.js';
 import flash from './flash.js';
+import flutter from './flutter.js';
 import fly from './fly.js';
 import hang from './hang.js';
 import hide from './hide.js';
@@ -50,7 +51,7 @@ import warp from './warp.js';
 import recline from './recline.js';
 
 const all = [
-  act, appear, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, fly, hang, hide, hold, keel,
+  act, appear, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, flutter, fly, hang, hide, hold, keel,
   launch, look, open, pose, pull, push, reach, ricochet, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
   swarm, swell, swing, throwMove, tilt, topple, tumble, unlatch, walk, warp, recline,
 ];

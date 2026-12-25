@@ -102,7 +102,8 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Something on wheels is pushed, such as a bed or a trolley | `push` with `via` | By somebody, or by the person on the feed if you leave out `by`. The front end leads, the rest trails round the corners, and on a ramp it tips and speeds up |
 | Getting in or out of a car, sitting down, lying back | `duck`, `recline` | `duck` to sit down first, then `recline` |
 | Something falls, is thrown, is launched | `fall`, `throw`, `launch`, `drop` | Aim at `"camera"` to hit the lens |
-| Something breaks | `shatter`, `burst`, `shower` | Pieces bounce, land and lie there. In water some float |
+| Something breaks | `shatter`, `burst`, `shower` | Pieces bounce, land and lie there. In water some float. Loose bits lie on the floor, and on things that have `catches` |
+| Paper, leaves, feathers | `burst` and `shower` with `flutters`, `flutter` for one sheet | The air stops them at once, and they sink about a metre a second, turning over |
 | Something tips, swings, spins, rolls | `topple`, `swing`, `spin`, `tilt`, `ricochet`, `roll` | |
 | The person on the feed is knocked over | `tumble`, `keel`, `sink` | |
 | The lens gets dark, wet, bloody, cracked or burnt | `cover` | |
@@ -130,7 +131,7 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `sunflower` | A saw blade cuts her in half | Petals `slide` out one by one, then one wheel takes their place; `spin`; `ricochet` off the floor; `keel` turns the view on its side, her own legs appear in front of it, and small `burst`s of blood follow |
 | `lilies` | The bridge breaks and piranhas come | Planks `sink` a little and hold; then each one `shatter`s; `sink` for the camera; `swarm` with `bite`; `spill` colours the water; up once for a line, and down again |
 | `canvas` | She is rolled in canvas | Two rollers and two sheets `circle` the camera, closing in, while it gets dark. The next scene starts on another spot, high up on the wall |
-| `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper |
+| `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper strips that stay lying on the press, which `catches` them; the flat print of her gloves `flutter`s down onto it, and she steps closer to see |
 | `sleeping cloth` | Put to sleep | Somebody else's hand is `hold`ed over the lens; `cover` dark comes and goes like eyelids; `keel` |
 | `think quick` | A bomb | `throw` at the camera and `carry` in the hands; `flash`, `burst`, `cover` fire; on her back under a swinging chandelier |
 | `crocodile` | A crocodile | The crate's lid rattles (`swing`) and opens; a low `throw`, a `slide` up the aisle, a `throw` at the camera |

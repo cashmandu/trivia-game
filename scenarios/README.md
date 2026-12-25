@@ -146,6 +146,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `steam` | Steam or smoke shoots out, slows down, swells, rises, and rolls along a floor or ceiling |
 | `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
 | `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat. With `"evenly": true` it neither starts nor stops, for what is already drifting. A part does it on what it belongs to: a car window going down into its door |
+| `flutter` | Something flat and light sinks like a sheet of paper, gliding from side to side, and lies down where you want it. Give it a thin `box` with a picture on its `top` |
 | `slide` | A thing or character glides to a place, past the places in `via` if it has them |
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
@@ -164,10 +165,10 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
 | `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way |
-| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines |
+| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
 | `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |
-| `shower` | Paper, keys, snow or confetti rains down |
+| `shower` | Paper, keys, snow or confetti rains down. For paper and leaves use `form` and `flutters`, as for `burst` |
 | `flash` | A gunshot, lightning or explosion lights the room, or headlights sweep across it |
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
 | `warp` | The whole picture twists into one place, like water down a drain, and the tunnel of another room opens up there. See [Tunnels and warps](#tunnels-and-warps) |
@@ -226,6 +227,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
+| `catches` | `true` for a table, a crate or anything else with a flat top: loose bits from a `burst` or a `shower` that come down on it stay there. A number is how high up its flat part is, in metres, when something sticks out above it. Without it they fall through to the floor. For what stays where it is |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
@@ -485,7 +487,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
 
-`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
+`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. It is right for a thin `box` of paper as well, which light shines through.
 
 ### Weight
 

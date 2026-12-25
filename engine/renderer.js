@@ -25,6 +25,7 @@ import { drawWarp } from './warp.js';
 import { drawPuddles } from './puddles.js';
 import { drawWater } from './water.js';
 import { drawStain } from './stains.js';
+import { drawStrip } from './paper.js';
 import { drawGlass } from './glass.js';
 import { drawSteam } from './steam.js';
 import { drawMirrors } from './mirrors.js';
@@ -183,7 +184,7 @@ export class Renderer {
     drawGlass(this, this.panes, stage, lamps);
     drawSteam(this, stage.puffs, room.ambient, lamps);
     this.drawing = 0;
-    const lit = (place) => lightAt(place, room.ambient, lamps);
+    const lit = (place, normal) => lightAt(place, room.ambient, lamps, normal);
     for (const bit of stage.bits.map((one) => (one.form === 'drop' ? { ...one, color: shaded(color(one.color), lit(one.at)) } : one))) {
       for (const at of bit.streaks ? streakOf(bit, this.view) : [bit.at]) this.bit(bit.streaks ? { ...bit, at } : bit, art.get(bit.art), lit);
     }
@@ -359,7 +360,7 @@ export class Renderer {
         shade === 1 || thing.glow ? covered : darker(covered, shade),
         thing.glow,
         side === 'top',
-        thing.shape === 'card',
+        thing.shape === 'card' || thing.soft,
       );
     };
     const w = width / 2;
@@ -764,6 +765,7 @@ export class Renderer {
   bit(whole, art, lightOn) {
     const { at, color: paint, size, piece, form, seed, landed } = whole;
     if (form === 'drop' && landed) return drawStain(this, whole, paint);
+    if (form === 'strip') return drawStrip(this, whole, lightOn, (light) => shaded(color(paint), light));
     const spot = project(this.view, at);
     if (!spot) return;
     if (art && size * spot.scale >= SMALLEST_PIECE * this.looks) return this.piece(art.piece(piece), size * spot.scale, spot, lightOn(at));
