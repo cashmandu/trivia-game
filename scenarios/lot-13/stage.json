@@ -6385,6 +6385,9 @@
       "sky": "#0b0b12",
       "ambient": "#000000",
       "soles": true,
+      "lights": [
+        {"label":"What the floor light behind the stage gives back off the wall","at":[-67.8,5,16.25],"aim":[-67.8,9,16.25],"spread":2,"color":"#ffecd0","reach":15,"strength":2}
+      ],
       "floors": [
         {"area":[-69,8,-45,24.5],"color":"#6d4a34","art":"art/parquet.png","repeat":[1.92,1.368]},
         {"area":[-45,13.5,-41,19.7],"color":"#6d4a34","art":"art/parquet.png","repeat":[1.92,1.368]},
@@ -6608,7 +6611,7 @@
           "facing": "south",
           "size": [1.0032,0.36960000000000004],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         },
         {
@@ -6618,7 +6621,7 @@
           "facing": "south",
           "size": [1.0639999999999998,0.392],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         },
         {
@@ -6628,7 +6631,7 @@
           "facing": "south",
           "size": [0.8739999999999999,0.322],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         },
         {
@@ -6638,7 +6641,7 @@
           "facing": "south",
           "size": [0.9728,0.35840000000000005],
           "color": "#1c0d0b",
-          "font": "either",
+          "font": "ornate",
           "plate": null
         }
       ],
@@ -8693,7 +8696,7 @@
           "at": [-67.8,1,16.25],
           "color": "#ffecd0",
           "model": "models/flood-light.json",
-          "light": {"aim":[-66.4,7.2,16.25],"spread":80,"reach":14,"strength":2,"up":0.125}
+          "light": {"aim":[-66.4,7.2,16.25],"spread":80,"reach":14,"strength":2,"up":0.125,"bounce":0}
         },
         "sign spot": {
           "label": "Spot",
