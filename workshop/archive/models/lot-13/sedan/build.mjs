@@ -2,16 +2,16 @@
 //
 //   node workshop/archive/models/lot-13/sedan/build.mjs scenarios/lot-13/models
 //
-// It writes sedan-body, sedan-door, sedan-wheel, sedan-steering-wheel and sedan-needle, and prints where
-// what hangs on the car belongs in stage.json. shape.mjs has its outline, outside.mjs its paint, chrome and
+// It writes sedan-body, sedan-door, sedan-wheel, sedan-steering-wheel, sedan-needle, sedan-screens and sedan-lamps,
+// and prints where what hangs on the car belongs in stage.json. shape.mjs has its outline, outside.mjs its paint, chrome and
 // glass, and inside.mjs its seats, dashboard and doors.
 
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Model, r3, rad, tidy, text } from './lib.mjs';
 import { DOOR_A, EYE, SIZE, WHEEL, sideX } from './shape.mjs';
-import { doorOutside, outside, wheel } from './outside.mjs';
-import { DIALS, LEVER, card, doorInside, inside, needle, onGlass, steeringWheel } from './inside.mjs';
+import { doorOutside, lamps, outside, wheel } from './outside.mjs';
+import { DIALS, LEVER, card, doorInside, inside, needle, onGlass, screens, steeringWheel } from './inside.mjs';
 
 const folder = process.argv[2] ?? 'scenarios/lot-13/models';
 const save = (name, model) => {
@@ -90,11 +90,20 @@ door.parts = door.parts.map((part) => {
   return p;
 });
 
-save('sedan-body', { about: "Carter's car: a long sedan, black above and tan below, without its wheels, its steering wheel, its needles and the door on the driver's side, which are things of their own. Its nose is at the front. Built after Cashus's pictures of one.", size: SIZE, parts: tidy(body.parts) });
+save('sedan-body', { about: "Carter's car: a long sedan, black above and tan below, without its wheels, its steering wheel, its needles, whatever is lit and the door on the driver's side, which are things of their own. Its nose is at the front. Built after Cashus's pictures of one.", size: SIZE, parts: tidy(body.parts) });
 save('sedan-door', { about: "The door on the driver's side of the sedan. Its hinge is at the left edge.", size: [DOOR.wide, SIZE[1], 0.5], parts: tidy(door.parts) });
 save('sedan-wheel', { about: 'A wheel of the sedan, its outside at the front.', size: [WHEEL.radius * 2, WHEEL.radius * 2, 0.26], parts: tidy(wheel().parts) });
 save('sedan-steering-wheel', { about: 'The steering wheel of the sedan, its face at the front.', size: [0.4, 0.4, 0.1], parts: tidy(steeringWheel().parts) });
 save('sedan-needle', { about: 'The needle of a dial in the sedan. It points down to the left at zero.', size: [0.11, 0.11, 0.012], parts: tidy(needle().parts) });
+
+/** What is lit on the dashboard, with its own middle, so that nothing more than the dashboard is looked through for it. */
+const LIT = { at: [-0.03, 0.64, -0.62], size: [1.2, 0.3, 0.14] };
+const lit = screens().parts.map((part) => {
+  const moved = ([x, y, z, ...more]) => [x - LIT.at[0], y - LIT.at[1], z - LIT.at[2], ...more];
+  return part.skin ? { ...part, skin: part.skin.map((row) => row.map(moved)) } : { ...part, tube: part.tube.map(moved) };
+});
+save('sedan-screens', { about: 'What is lit on the dashboard of the sedan: its dials and both screens. Without it they are black glass.', size: LIT.size, parts: tidy(lit) });
+save('sedan-lamps', { about: 'The lamps at the front and the back of the sedan while they are lit. It belongs where the body is.', size: SIZE, parts: tidy(lamps().parts) });
 
 const [leverX] = card(LEVER.z, 0.76, 0.012);
 const [keyX, keyY, keyZ] = onGlass(0.13, 0.7, 0.012);
@@ -102,6 +111,7 @@ console.log(JSON.stringify({
   door: { at: DOOR.at },
   lever: { at: [r3(LEVER.z - DOOR.at[2]), LEVER.y, r3(HINGE[0] - leverX + 0.024)] },
   needles: [1, -1].map((side) => [r3(DIALS.x + side * DIALS.apart), r3(DIALS.y - 0.055), r3(DIALS.z + 0.0035)]),
+  screens: LIT,
   key: [r3(keyX), r3(keyY), r3(keyZ)],
   mirrors: placed,
 }, null, 1));

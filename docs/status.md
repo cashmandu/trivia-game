@@ -17,7 +17,7 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, hands her keys to a valet, walks into a fancy lobby and asks at the reception to go up to the private party. With the right answer she gets a key card. In the elevator she and the Director talk about who she is and what she is here for. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
 
-**Carter's car in Lot 13** is a long sedan, black above and tan below, with quilted tan seats, modelled after two photos from Cashus. The original keeps its black SUV. [How it was made](../workshop/archive/README.md#objects-models).
+**Carter's car in Lot 13** is a long sedan, black above and tan below, with quilted tan seats, modelled after two photos from Cashus. Its lamps, dials and screens are things of their own, so it goes dark when she takes the key out. The original keeps its black SUV. [How it was made](../workshop/archive/README.md#objects-models).
 
 **The sounds of that beginning** were made by code: the typing, the key card machine, the card reader, and the elevator with its bell, doors, hum and music. Nobody has listened to them yet. The music lasts exactly as long as the scene `going up`, and the hum as long as the elevator moves in it, so whoever changes the words there or records voices for them makes both again. [How](../workshop/archive/README.md#the-rest).
 

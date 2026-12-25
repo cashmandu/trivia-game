@@ -9741,11 +9741,23 @@
           "color": "#26262a",
           "model": "models/sedan-steering-wheel.json"
         },
+        "dials and screens": {
+          "label": "Dials and screens",
+          "shape": "model",
+          "size": [1.2,0.3,0.14],
+          "on": "suv",
+          "at": [-0.03,0.64,-0.62],
+          "color": "#a9c9f2",
+          "glow": true,
+          "hidden": true,
+          "model": "models/sedan-screens.json"
+        },
         "speedometer needle": {
           "label": "Needle",
           "shape": "model",
           "size": [0.11,0.11,0.012],
           "on": "suv",
+          "with": "dials and screens",
           "part": "needle",
           "at": [0.485,0.821,-0.626],
           "facing": "north",
@@ -9758,6 +9770,7 @@
           "shape": "model",
           "size": [0.11,0.11,0.012],
           "on": "suv",
+          "with": "dials and screens",
           "part": "needle",
           "at": [0.275,0.821,-0.626],
           "facing": "north",
@@ -9908,6 +9921,7 @@
           "shape": "box",
           "size": [0.002,0.002,0.002],
           "on": "suv",
+          "with": "dials and screens",
           "at": [0.16,0.8,-0.44],
           "color": "#a9c9f2",
           "glow": true,
@@ -9923,6 +9937,17 @@
           "glow": true,
           "hidden": true,
           "light": {"reach":16,"strength":4,"aim":"headlight beam","spread":50}
+        },
+        "car lamps": {
+          "label": "Car lamps",
+          "shape": "model",
+          "size": [2.3,1.5,5.8],
+          "on": "suv",
+          "with": "headlight",
+          "at": [0,0,0],
+          "color": "#fff4d8",
+          "glow": true,
+          "model": "models/sedan-lamps.json"
         },
         "headlight beam": {"label":"Beam","size":[0.1,0.1],"on":"suv","at":[0,0,-10],"hidden":true},
         "small car": {

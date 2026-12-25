@@ -93,6 +93,7 @@
         {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"appear","thing":"headlight"},
+        {"move":"appear","thing":"dials and screens"},
         {"move":"appear","thing":"small car"},
         {"move":"carry","by":"suv"},
         {
@@ -131,6 +132,11 @@
         {"move":"appear","thing":"keys in hand"},
         {
           "together": [
+            {"inOrder":[
+              {"move":"spin","thing":"rev counter needle","speed":112,"seconds":0.2},
+              {"move":"spin","thing":"rev counter needle","speed":0,"seconds":0.2},
+              {"move":"hide","thing":"dials and screens"}
+            ]},
             {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
             {"inOrder":[{"pause":0.45},{"move":"look","at":[2.95,0.98,-6.5]}]},
             {"inOrder":[{"pause":1.15},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}

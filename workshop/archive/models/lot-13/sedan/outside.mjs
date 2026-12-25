@@ -172,8 +172,7 @@ function front(car) {
     const xs = (list) => list.map((x) => x * side);
     const put = (name, list, lower, upper, out, style, m) => patch(car, name, AHEAD, onFront, xs(list), lower, upper, out, style, m);
     put('headlight housing', [0.47, 0.58, 0.7, 0.79, 0.835], [0.63, 0.6, 0.595, 0.615, 0.66], [0.685, 0.7, 0.715, 0.725, 0.728], 0.006, { color: '#1b1f27', shine: 0.9, mirror: 0.3 });
-    put('headlight', [0.53, 0.63, 0.73, 0.79], [0.648, 0.642, 0.645, 0.655], [0.672, 0.678, 0.684, 0.686], 0.013, { color: '#fff4d8', glow: true }, 2);
-    put('daytime light', [0.48, 0.58, 0.7, 0.79, 0.83], [0.675, 0.69, 0.704, 0.713, 0.717], [0.685, 0.7, 0.715, 0.725, 0.728], 0.014, { color: '#ffffff', glow: true }, 2);
+    put('headlight glass', [0.53, 0.63, 0.73, 0.79], [0.648, 0.642, 0.645, 0.655], [0.672, 0.678, 0.684, 0.686], 0.01, { color: '#7d858f', shine: 0.9, mirror: 0.3 }, 2);
     put('side inlet frame', [0.4, 0.46, 0.66, 0.78, 0.81], [0.235, 0.232, 0.24, 0.275, 0.33], [0.36, 0.435, 0.46, 0.44, 0.36], 0.008, CHROME);
     put('side inlet', [0.47, 0.54, 0.67, 0.75, 0.775], [0.272, 0.27, 0.278, 0.3, 0.335], [0.35, 0.405, 0.43, 0.415, 0.36], 0.016, { color: '#0b0c0f' });
     car.add('side marker', { block: [0.012, 0.022, 0.09], at: [side * (sideX(-2.17, 0.6) - 0.002), 0.6, -2.18], turn: [0, side * 14, 0], color: '#c8641c', shine: 0.7 });
@@ -191,13 +190,24 @@ function back(car) {
   for (const side of [1, -1]) {
     const xs = (list) => list.map((x) => x * side);
     put('back light', xs([0.4, 0.55, 0.7, 0.79, 0.84]), 0.7, 0.8, 0.007, { color: '#6a0d14', shine: 0.8 });
-    put('back light glow', xs([0.42, 0.55, 0.7, 0.79, 0.835]), 0.755, 0.78, 0.014, { color: '#ff3a30', glow: true }, 2);
     put('exhaust', xs([0.42, 0.55, 0.68]), 0.255, 0.32, 0.014, CHROME, 2);
     put('exhaust hole', xs([0.445, 0.55, 0.655]), 0.27, 0.305, 0.02, { color: '#050506' }, 2);
   }
   put('chrome strip', [-0.4, 0, 0.4], 0.795, 0.815, 0.012, CHROME, 2);
   put('back bumper', [-0.78, -0.4, 0, 0.4, 0.78], 0.205, 0.25, 0.01, TRIM, 2);
   car.add('number plate', { block: [0.5, 0.11, 0.015], at: [0, 0.56, r3(onBack(0, 0.6)[2] + 0.008)], color: '#e9e9e2' });
+}
+
+/** The lamps while they are lit: a model of its own, so that they can go out. The body has their glass. */
+export function lamps() {
+  const car = new Model();
+  for (const side of [1, -1]) {
+    const put = (name, way, on, list, lower, upper, out, color) => patch(car, name, way, on, list.map((x) => x * side), lower, upper, out, { color, glow: true }, 2);
+    put('headlight', AHEAD, onFront, [0.53, 0.63, 0.73, 0.79], [0.648, 0.642, 0.645, 0.655], [0.672, 0.678, 0.684, 0.686], 0.013, '#fff4d8');
+    put('daytime light', AHEAD, onFront, [0.48, 0.58, 0.7, 0.79, 0.83], [0.675, 0.69, 0.704, 0.713, 0.717], [0.685, 0.7, 0.715, 0.725, 0.728], 0.014, '#ffffff');
+    put('back light', BEHIND, onBack, [0.42, 0.55, 0.7, 0.79, 0.835], Array(5).fill(0.755), Array(5).fill(0.78), 0.014, '#ff3a30');
+  }
+  return car;
 }
 
 /** A wheel: its outside is at -z, and it stands on the ground. */

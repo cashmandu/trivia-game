@@ -39,19 +39,6 @@ function dashboard(car) {
   car.skin('chrome under the glass', BEHIND, [[0, 0.004], [-0.011, 0.006]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), CHROME);
   car.skin('front of the dashboard', BEHIND, [[-0.01, 0], [-0.07, -0.02], [-0.16, -0.09], [-0.26, -0.2]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), SHADED);
 
-  // The screens. What they show gives light, so it is flat color without shading.
-  const show = (x0, x1, y0, y1, color, out = 0.003, lean = 0) => car.skin('screen', BEHIND, [[y0, 0], [y1, lean]].map(([y, d]) => [onGlass(x0 + d, y, out), onGlass(x1 + d, y, out)]), { color, glow: true });
-  show(-0.165, 0.165, 0.645, 0.822, '#1d1a33');
-  for (const [y, tall, lean, color] of [[0.768, 0.03, 0.1, '#6d6488'], [0.752, 0.014, 0.1, '#d9cfe0'], [0.728, 0.018, 0.05, '#4a4468'], [0.712, 0.008, 0.05, '#a99fbe']]) {
-    car.skin('sweep of light', BEHIND, [0, 1].map((v) => span(-0.163, 0.163, 6).map((x) => onGlass(x, y + tall * v * (1 - Math.abs(x) * 3) - lean * (x + 0.05) ** 2 * 3 + 0.012 * v, 0.0045))), { color, glow: true });
-  }
-  show(-0.155, -0.045, 0.797, 0.811, '#f0edf5', 0.005); // the line to type in where to go
-  show(-0.158, -0.148, 0.797, 0.811, '#4fb36b', 0.0055);
-  for (const [i, color] of ['#c9d3ea', '#4d7dff', '#e8e4ee', '#f2c14b', '#e8e4ee', '#ff4d5e', '#c9d3ea'].entries()) show(-0.135 + i * 0.043, -0.123 + i * 0.043, 0.654, 0.664, color, 0.005);
-  show(-0.62, -0.29, 0.738, 0.818, '#121120');
-  for (const [y, tall, color] of [[0.775, 0.022, '#57507a'], [0.765, 0.009, '#d8c9d8']]) {
-    car.skin('sweep of light', BEHIND, [0, 1].map((v) => span(-0.615, -0.295, 5).map((x) => onGlass(x, y + tall * v * (0.4 + (x + 0.62) * 2) + 0.08 * (x + 0.45), 0.0045))), { color, glow: true });
-  }
   // Round vents at both ends
   for (const side of [1, -1]) {
     const [vx, vy, vz] = onGlass(0.745 * side, 0.775, 0.006);
@@ -68,24 +55,44 @@ function dashboard(car) {
 }
 
 export const DIALS = { x: 0.38, apart: 0.105, y: 0.876, z: -0.63 };
+const [HALF, LOW, HIGH] = [0.19, 0.8, 0.942]; // half as wide as the instruments are, and their lower and upper edge
+const onDials = (u, v, out = 0) => [DIALS.x + u, v, DIALS.z + (v - LOW) * -0.12 + out];
 function instruments(car) {
-  const { x, apart, y, z } = DIALS;
-  const [half, low, high] = [0.19, 0.8, 0.942];
-  const at = (u, v, out = 0) => [x + u, v, z + (v - low) * -0.12 + out];
-  car.skin('instrument frame', BEHIND, [[low - 0.01, 1], [low, 1.02], [high, 1.02], [high + 0.012, 0.97]].map(([v, k]) => [-1, 0, 1].map((s) => at(s * half * k, v, 0.004))), { color: '#0b0b0e', shine: 0.6 });
-  car.skin('instrument hood', UP, [[-0.2, -0.05], [-0.06, 0.001], [0.01, 0.004]].map(([d, up]) => [-1, -0.7, 0, 0.7, 1].map((s) => [x + s * (half + 0.004), high + 0.012 + up, z + d])), { color: '#141316', shine: 0.25 });
-  for (const s of [1, -1]) car.skin('side of the instruments', [s, 0, 0], [low - 0.01, high + 0.01].map((v) => [-0.16, 0.004].map((d) => [x + s * (half + 0.003), v, z + d])), { color: '#101013', shine: 0.25 });
-  const show = (name, u0, u1, v0, v1, color, out) => car.skin(name, BEHIND, [[u0, u1].map((u) => at(u, v0, out)), [u0, u1].map((u) => at(u, v1, out))], { color, glow: true });
-  show('instrument screen', -half + 0.012, half - 0.012, low + 0.006, high - 0.008, '#0e0d18', 0.006);
-  for (const [k, color] of [[0.05, '#2b2748'], [0.036, '#6c6590']]) show('glow in the middle', -k, k, low + 0.012, low + k * 1.5, color, 0.0065 + 0.05 / k / 1000);
-  car.add('sign in the middle', { tube: [[x, y - 0.012, z + 0.005, 0.02], [x, y + 0.008, z + 0.003, 0.004]], round: 3, steps: 1, color: '#e6ddf0', glow: true });
-  for (const side of [-1, 1]) {
-    car.add('dial', { tube: span(-45, 225, 13).map((k) => [...at(side * apart + 0.054 * Math.cos(rad(k)), y + 0.054 * Math.sin(rad(k)), 0.0085), 0.0065]), round: 4, steps: 1, color: '#eef2ff', glow: true });
-    for (const k of span(-45, 225, 7)) car.skin('mark', BEHIND, [0.04, 0.05].map((r) => [-0.002, 0.002].map((d) => at(side * apart + r * Math.cos(rad(k)) - d * Math.sin(rad(k)), y + r * Math.sin(rad(k)) + d * Math.cos(rad(k)), 0.0085))), { color: '#aab4dc', glow: true });
-  }
+  const { x, z } = DIALS;
+  car.skin('instrument frame', BEHIND, [[LOW - 0.01, 1], [LOW, 1.02], [HIGH, 1.02], [HIGH + 0.012, 0.97]].map(([v, k]) => [-1, 0, 1].map((s) => onDials(s * HALF * k, v, 0.004))), { color: '#0b0b0e', shine: 0.6 });
+  car.skin('instrument hood', UP, [[-0.2, -0.05], [-0.06, 0.001], [0.01, 0.004]].map(([d, up]) => [-1, -0.7, 0, 0.7, 1].map((s) => [x + s * (HALF + 0.004), HIGH + 0.012 + up, z + d])), { color: '#141316', shine: 0.25 });
+  for (const s of [1, -1]) car.skin('side of the instruments', [s, 0, 0], [LOW - 0.01, HIGH + 0.01].map((v) => [-0.16, 0.004].map((d) => [x + s * (HALF + 0.003), v, z + d])), { color: '#101013', shine: 0.25 });
   const [cx, cy, cz] = [x, 0.79, -0.56];
   car.add('steering column', { tube: [[cx, cy, cz + 0.06, 0.09], [cx, cy - 0.06, cz - 0.12, 0.12]], round: 8, steps: 1, color: '#161518', shine: 0.2 });
   for (const side of [1, -1]) car.add('stalk', { tube: [[cx + side * 0.03, cy + 0.045, cz + 0.05, 0.016], [cx + side * 0.14, cy + 0.062, cz + 0.055, 0.02], [cx + side * 0.155, cy + 0.064, cz + 0.055, 0.02]], round: 6, steps: 1, ...CHROME });
+}
+
+/** What is lit on the dashboard: a model of its own, so that it can go out. Dark glass is left behind it. It gives light, so it is flat color without shading. */
+export function screens() {
+  const car = new Model();
+  const show = (x0, x1, y0, y1, color, out = 0.003, lean = 0) => car.skin('screen', BEHIND, [[y0, 0], [y1, lean]].map(([y, d]) => [onGlass(x0 + d, y, out), onGlass(x1 + d, y, out)]), { color, glow: true });
+  show(-0.165, 0.165, 0.645, 0.822, '#1d1a33');
+  for (const [y, tall, lean, color] of [[0.768, 0.03, 0.1, '#6d6488'], [0.752, 0.014, 0.1, '#d9cfe0'], [0.728, 0.018, 0.05, '#4a4468'], [0.712, 0.008, 0.05, '#a99fbe']]) {
+    car.skin('sweep of light', BEHIND, [0, 1].map((v) => span(-0.163, 0.163, 6).map((x) => onGlass(x, y + tall * v * (1 - Math.abs(x) * 3) - lean * (x + 0.05) ** 2 * 3 + 0.012 * v, 0.0045))), { color, glow: true });
+  }
+  show(-0.155, -0.045, 0.797, 0.811, '#f0edf5', 0.005); // the line to type in where to go
+  show(-0.158, -0.148, 0.797, 0.811, '#4fb36b', 0.0055);
+  for (const [i, color] of ['#c9d3ea', '#4d7dff', '#e8e4ee', '#f2c14b', '#e8e4ee', '#ff4d5e', '#c9d3ea'].entries()) show(-0.135 + i * 0.043, -0.123 + i * 0.043, 0.654, 0.664, color, 0.005);
+  show(-0.62, -0.29, 0.738, 0.818, '#121120');
+  for (const [y, tall, color] of [[0.775, 0.022, '#57507a'], [0.765, 0.009, '#d8c9d8']]) {
+    car.skin('sweep of light', BEHIND, [0, 1].map((v) => span(-0.615, -0.295, 5).map((x) => onGlass(x, y + tall * v * (0.4 + (x + 0.62) * 2) + 0.08 * (x + 0.45), 0.0045))), { color, glow: true });
+  }
+  // The dials behind the wheel
+  const { x, apart, y, z } = DIALS;
+  const dial = (name, u0, u1, v0, v1, color, out) => car.skin(name, BEHIND, [[u0, u1].map((u) => onDials(u, v0, out)), [u0, u1].map((u) => onDials(u, v1, out))], { color, glow: true });
+  dial('instrument screen', -HALF + 0.012, HALF - 0.012, LOW + 0.006, HIGH - 0.008, '#0e0d18', 0.006);
+  for (const [k, color] of [[0.05, '#2b2748'], [0.036, '#6c6590']]) dial('glow in the middle', -k, k, LOW + 0.012, LOW + k * 1.5, color, 0.0065 + 0.05 / k / 1000);
+  car.add('sign in the middle', { tube: [[x, y - 0.012, z + 0.005, 0.02], [x, y + 0.008, z + 0.003, 0.004]], round: 3, steps: 1, color: '#e6ddf0', glow: true });
+  for (const side of [-1, 1]) {
+    car.add('dial', { tube: span(-45, 225, 13).map((k) => [...onDials(side * apart + 0.054 * Math.cos(rad(k)), y + 0.054 * Math.sin(rad(k)), 0.0085), 0.0065]), round: 4, steps: 1, color: '#eef2ff', glow: true });
+    for (const k of span(-45, 225, 7)) car.skin('mark', BEHIND, [0.04, 0.05].map((r) => [-0.002, 0.002].map((d) => onDials(side * apart + r * Math.cos(rad(k)) - d * Math.sin(rad(k)), y + r * Math.sin(rad(k)) + d * Math.cos(rad(k)), 0.0085))), { color: '#aab4dc', glow: true });
+  }
+  return car;
 }
 
 // ---- Between the seats: black lacquer with pale lines along it, and an arm rest
