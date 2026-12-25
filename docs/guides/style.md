@@ -35,9 +35,9 @@ Crimson and vermilion belong to danger and to the Curator's side. Nobody in a cr
 - Light comes only from lamps that can be seen, or through a window. A room without lamps is black.
 - Smooth falloff. No dithering, no visible steps.
 - Crisp shadows from the main spotlights, a soft dark patch under every foot and prop, and a thin line of light on the side of people that faces a lamp.
-- A lamp near the floor behind a step or a stage cuts a hard line across people in front of it. Give it `"bounce": 0`, and let a light in `lights`, higher up, be what comes back off the wall. The stage of Lot 13's auction does that.
+- A lamp near the floor behind a step or a stage cuts a hard line across people in front of it. Where a room is not `cinematic`, give it `"bounce": 0`, and let a light in `lights`, higher up, be what comes back off the wall. In a `cinematic` room that happens by itself.
 - A room starts with a few wide lamps that point at the ceiling and fill it softly. Then narrow spots pick out what matters.
-- In Lot 13 the light of a film goes over all that (`cinematic`). It deepens what the lamps do and adds none of its own, so set the lamps first, with it on.
+- In Lot 13 the light of a film goes over all that (`cinematic`). It deepens what the lamps do and adds none of its own, so set the lamps first, with it on. Lamps there shine as real ones do: only the way they point, from the bulb, weaker the further away, and back off what they hit. A picture lamp is brightest at the top of its painting and leaves the wall above it alone.
 - Bright enough to see every face. "Too gloomy" was the first complaint, and a fair one.
 
 The numbers are at the top of `engine/lighting.js` and `engine/shading.js`.

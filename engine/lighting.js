@@ -36,6 +36,7 @@ export function lampsIn(stage, art) {
 }
 
 const WAYS = { down: [0, -1, 0], up: [0, 1, 0] };
+export const AIMS = [...Object.keys(WAYS), 'front']; // what a lamp can be aimed at by a word: "front" is the way it faces
 
 /** Which way a lamp at a place shines, and how far away what it is aimed at is, if that is a place or a thing. */
 export function towardOf(aim, at, on, stage) {

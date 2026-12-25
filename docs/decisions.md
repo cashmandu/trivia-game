@@ -23,6 +23,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | **The current look stays.** Only the feed is smoothed a little, so thin lines don't flicker | A version without any smoothing was built too, and not chosen |
 | Whoever talks to Carter is a little less smoothed than the rest, so that their face can be read. In Lot 13 for now, and the whole person, with the same pictures | No smoothing on them at all, only the face, or finer pixels |
 | Lot 13 has the light of a film, in every room and in three layers: soft shade in corners and under things, glowing lamps and beams, and cooler, darker places where no lamp reaches. The Last Lot stays without | Only one or two of the layers, or all three stronger |
+| In Lot 13 a lamp lights and glows only the way it points, as real ones do (Cashus). What the rest of the room gets comes off the place where the beam lands | Lamps that also shine softly to all sides, which lit the wall above a picture lamp |
 | **People are flat pictures** made from painted sheets | 3D people were studied for a day: blocks, faceted shapes, pixel skin on a skeleton. All turned down |
 | **Everything else is a 3D model** | Flat cut-outs of furniture and statues, which seemed to turn on the spot |
 | Lot 13's four-door room has seven sculptures of its own: clay mended in gold, one ring caught at thirteen moments, a column that comes apart, an impossible balance, discs with holes, a loop with a drop, and a mobile of stained glass. The original keeps the first ones | Two more versions of each, and the plain ones |

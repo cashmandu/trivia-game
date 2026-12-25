@@ -14,6 +14,7 @@ import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { lettersMissing } from '../engine/lettering.js';
 import { HANDS } from '../engine/arms.js';
+import { AIMS } from '../engine/lighting.js';
 import { FLIPPED, LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
@@ -161,7 +162,7 @@ function checkBasics(scenario, rooms, errors) {
         const { aim, shadows, within } = thing.light;
         if (within !== undefined && within?.length !== 4) errors.push(`${where} has a "light" that needs "within" to be [west, south, east, north] in metres`);
         if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
-        if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
+        if (typeof aim === 'string' && !AIMS.includes(aim) && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room; use a place, a thing, a spot, or ${AIMS.join(', ')}`);
       }
       if (thing.on !== undefined && !room.things[thing.on]) errors.push(`${where} is on "${thing.on}", which is not in the room`);
       if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);

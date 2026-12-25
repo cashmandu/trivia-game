@@ -91,6 +91,10 @@ const mistakes = {
     /unknown side "inside"/,
   ],
   'a light with no reach': [(_, rooms) => (rooms.gatehouse.things.knight.light = {}), /needs a "reach"/],
+  'a light aimed sideways': [
+    (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 3, aim: 'sideways' }),
+    /aims its light at "sideways".*or down, up, front/,
+  ],
   'a light aimed at nothing': [
     (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 3, aim: 'moon' }),
     /aims its light at "moon"/,

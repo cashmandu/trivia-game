@@ -53,6 +53,17 @@ test('a lamp gets a halo, and a wall that shines all over does not', () => {
   assert.ok(light(film[at(80, 45)]) < light(plain[at(80, 45)]) * 1.12, `${light(film[at(80, 45)])} instead of ${light(plain[at(80, 45)])}`);
 });
 
+test('a lamp that points away has no halo, and one that points here does', () => {
+  const beside = (aim) => {
+    const [without, lit] = [false, true].map((cinematic) => drawn(stageWith({ lamp: { ...lamp, at: [0, 1.15, 0], light: { reach: 9, aim, spread: 60, bounce: 0 } } }, { ambient: '#606060', walls: [], ceilings: [], cinematic })));
+    let i = without.reduce((best, paint, k) => (light(paint) > light(without[best]) ? k : best), 0);
+    while (light(without[i]) > 150) i--;
+    return light(lit[i - 2]) - light(without[i - 2]);
+  };
+  const [here, away] = [beside([0, 1.3, -3]), beside([0, 1.3, 3])];
+  assert.ok(here > away + 10, `${here} brighter beside it when it points here, ${away} when it points away`);
+});
+
 test('what it remembers from one picture to the next changes nothing', () => {
   const stage = stageWith({ lamp, guest, table }, { cinematic: true });
   const renderer = new SmoothRenderer(WIDTH, HEIGHT);
