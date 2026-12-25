@@ -183,8 +183,8 @@ export function inside(car) {
   car.skin('sill of the windows', UP, [trimZ.map((z) => trim(1, z)), trimZ.map((z) => [sideX(z, belt(z)) - 0.008, belt(z) + 0.006, z])], both(TRIM));
   car.skin('shelf at the back', UP, [[1.55, 0.93], [2.34, 0.955]].map(([z, y]) => [-0.86, 0, 0.86].map((x) => [x, y, z])), { color: '#1d1a1b' });
   car.skin('behind the back seats', AHEAD, [FLOOR, 0.94].map((y) => [-0.86, 0, 0.86].map((x) => [x, y, 1.62])), SHADED);
-  car.skin('edge of the floor', UP, [[0.85, 0.242], [0.93, 0.21]].map(([x, y]) => [-1.12, 0.2].map((z) => [x, y, z])), both({ color: '#8d9098', shine: 0.7, mirror: 0.3 }));
-  car.skin('foot of the floor', UP, [[0.8, 0.236], [0.93, 0.205]].map(([x, y]) => [0.2, 1.3].map((z) => [x, y, z])), both(TRIM));
+  car.skin('edge of the floor', UP, [[0.84, 0.243], [0.88, 0.225]].map(([x, y]) => [-1.12, 0.2].map((z) => [x, y, z])), both({ color: '#8d9098', shine: 0.7, mirror: 0.3 }));
+  car.skin('foot of the floor', UP, [[0.8, 0.236], [0.88, 0.215]].map(([x, y]) => [0.2, 1.3].map((z) => [x, y, z])), both(TRIM));
   // From the seats: behind the edge of the windscreen, and between it and the dashboard.
   car.skin('cowl', UP, [DX.map((x) => [x * 1.03, 0.86, -1.19 - 0.1 * (1 - (x / WIDE) ** 2)]), DX.map((x) => { const s = x / WIDE; const [, y, z] = windscreen(0.02, s); return [s * 0.9, y + 0.004, z + 0.004]; })], { color: '#121113' });
   car.skin('edge of the windscreen behind', RIGHT, span(0, 1, 7).map((v) => { const [x, y, z] = windscreen(v, 0.94); const [px, py, pz] = windscreen(v, 1); return [[px - 0.012, py, pz + 0.062], [x, y, z + 0.004]]; }), both(RUBBER));

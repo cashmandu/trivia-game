@@ -53,8 +53,8 @@ export function outside() {
     skin(`${name}, black`, LEFT, blackRows(zs), both(BLACK));
   }
   // The doors are drawn as lines, which stay whole however far away the car is.
-  const seam = (z) => [0, 0.32, 0.7, 1].map((v) => mix(low(z), belt(z), v)).map((y) => [sideX(z, y) - 0.001, y, z, 0.007]);
-  for (const z of [DOOR_A, DOOR_B, DOOR_C]) car.add('line of a door', { tube: seam(z), round: 4, steps: 1, thin: true, mirrored: true, ...DARK });
+  const seam = (z) => [...LOWER.map((v) => mix(low(z), split(z), v)), belt(z)].map((y) => [sideX(z, y), y, z, 0.007]); // at the heights the paint bends at, or it sinks into it
+  for (const z of [DOOR_A, DOOR_B, DOOR_C]) car.add('line of a door', { tube: seam(z), round: 3, steps: 1, thin: true, mirrored: true, ...DARK });
   const along = (y, out, a, b, n) => span(a, b, n).map((z) => [sideX(z, y) + out, y, z]);
   skin('sill', LEFT, [[0.15, -0.05], [0.185, 0.004], [0.225, 0.008]].map(([y, out]) => along(y, out, -1.26, 1.26, 5)), both(TRIM));
   car.add('chrome strip', { tube: span(-1.2, 1.24, 5).map((z) => [sideX(z, 0.275) + 0.002, 0.275, z, 0.026]), round: 5, steps: 1, thin: true, mirrored: true, ...CHROME });
