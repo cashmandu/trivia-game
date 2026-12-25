@@ -82,37 +82,48 @@ The clue is the list in his hand, although it only shows its back.
 
 **Carter** (to the concierge, on the way in): Bye! Love the jacket.
 
-*She walks into the museum hall, stops and admires it: the ceiling, the sculptures, the guests.*
+*She walks into the museum hall, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time.*
 
 ## Question ½: the admirer
 
-*A guest with white hair and a plum dinner jacket walks up to Carter and bows slightly.*
+*The guest walks straight up to Carter and bows slightly.*
 
 **Guest:** Madam, you look absolutely ravishing tonight.
 
 **Carter:** Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup.
 
-**Guest:** *(with an inquisitive face)* Interesting. Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!
+**Guest:** *(with an inquisitive face)* Interesting. Anyways, I’ve recently returned from holiday in *(a capital city, picked at random)*. It was absolutely wonderful!
 
 **Carter:** *(whispering to the Director through her microphone)* Where is that?
 
-### Where is Ljubljana?
+### Where is *(that city)*?
 
-No timer. The room freezes. Nobody dies here: after every answer the story goes on to the hallway with the art.
+No timer. The room freezes. Nobody dies here: after every answer the story goes on to the hallway with the art. The city is one of ten, and each brings its own four countries:
+
+| City | A | B | C | D (correct) |
+| --- | --- | --- | --- | --- |
+| Ljubljana | Slovakia | Croatia | Latvia | Slovenia |
+| Tallinn | Finland | Lithuania | Latvia | Estonia |
+| Bishkek | Tajikistan | Kazakhstan | Uzbekistan | Kyrgyzstan |
+| Thimphu | Nepal | Mongolia | Myanmar | Bhutan |
+| Windhoek | Botswana | Zambia | Zimbabwe | Namibia |
+| Paramaribo | Guyana | Paraguay | Belize | Suriname |
+| Tegucigalpa | Guatemala | Nicaragua | Costa Rica | Honduras |
+| Ouagadougou | Ghana | Senegal | Mali | Burkina Faso |
+| Antananarivo | Mozambique | Mauritius | Tanzania | Madagascar |
+| Vientiane | Cambodia | Vietnam | Thailand | Laos |
 
 Whatever the Director says, Carter tells the guest: "Oh my God, I LOVE *(that country)*! That’s like my favorite country!"
 
-- **A. Slovakia**. Director: "Slovakia."
-- **B. Croatia**. Director: "Croatia."
-- **C. Latvia**. Director: "Latvia."
-- **D. Slovenia** (correct). Director: "Slovenia."
-  - Guest: "Wow, educated and dashing. Would you be inclined to let me lick your bare feet?"
-  - Carter: "Ew, what the fuck?"
-  - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
+- **A, B, C.** Director: "*(That country.)*"
+- **D** (correct). Director: "*(That country.)*"
+  - Guest: "Wow, educated and dashing. Come back to my yacht. My wife is on the other one."
+  - Carter: "Ew."
+  - Guest, as Carter turns and walks away: "Wait, wait! I have a third one!"
 
-After every wrong answer the guest scoffs and walks off. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
+After every wrong answer the guest scoffs and walks back to his group. Guest: "A shame, the lower classes truly must educate themselves. I despise peasants."
 
-**Punchline:** Ljubljana is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
+**Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
 ## A little art
 

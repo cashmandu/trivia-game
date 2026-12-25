@@ -28,6 +28,18 @@
       {"language":"Maltese","text":"Bonswa, sinjura. X’jismek?"},
       {"language":"Irish","text":"Tráthnóna maith duit, a bhean uasal. Cad is ainm duit?"},
       {"language":"Swahili","text":"Habari za jioni, mama. Jina lako ni nani?"}
+    ],
+    "capital": [
+      {"city":"Ljubljana","country":"Slovenia","wrongA":"Slovakia","wrongB":"Croatia","wrongC":"Latvia"},
+      {"city":"Tallinn","country":"Estonia","wrongA":"Finland","wrongB":"Lithuania","wrongC":"Latvia"},
+      {"city":"Bishkek","country":"Kyrgyzstan","wrongA":"Tajikistan","wrongB":"Kazakhstan","wrongC":"Uzbekistan"},
+      {"city":"Thimphu","country":"Bhutan","wrongA":"Nepal","wrongB":"Mongolia","wrongC":"Myanmar"},
+      {"city":"Windhoek","country":"Namibia","wrongA":"Botswana","wrongB":"Zambia","wrongC":"Zimbabwe"},
+      {"city":"Paramaribo","country":"Suriname","wrongA":"Guyana","wrongB":"Paraguay","wrongC":"Belize"},
+      {"city":"Tegucigalpa","country":"Honduras","wrongA":"Guatemala","wrongB":"Nicaragua","wrongC":"Costa Rica"},
+      {"city":"Ouagadougou","country":"Burkina Faso","wrongA":"Ghana","wrongB":"Senegal","wrongC":"Mali"},
+      {"city":"Antananarivo","country":"Madagascar","wrongA":"Mozambique","wrongB":"Mauritius","wrongC":"Tanzania"},
+      {"city":"Vientiane","country":"Laos","wrongA":"Cambodia","wrongB":"Vietnam","wrongC":"Thailand"}
     ]
   },
   "desk": {
@@ -353,13 +365,15 @@
         {"move":"look","at":[0,4.4,9.5]},
         {"pause":1},
         {"move":"look","at":[-6.8,2.6,11]},
-        {"pause":1}
+        {"pause":1},
+        {"move":"look","at":[1.95,1.5,8.32]},
+        {"pause":0.7}
       ],
       "next": "the admirer"
     },
     "the admirer": {
       "beats": [
-        {"together":[{"move":"slide","thing":"admirer","to":[0.5,5.65]},{"inOrder":[{"pause":0.2},{"move":"look","at":[0.5,1.5,5.65]}]}]},
+        {"together":[{"move":"slide","thing":"admirer","to":[0.82,5.54]},{"move":"look","at":[0.82,1.5,5.54],"seconds":2}]},
         {"pause":0.2},
         {"move":"pose","thing":"admirer","pose":"grip","note":"half way into his bow, and half way out of it below"},
         {"move":"pose","thing":"admirer","pose":"reach"},
@@ -374,32 +388,32 @@
         {"move":"pose","thing":"admirer","pose":"point","note":"he straightens his cuff"},
         {"pause":1},
         {"move":"pose","thing":"admirer","pose":"stand"},
-        {"speaker":"admirer","line":"Anyways, I’ve recently returned from holiday in Ljubljana. It was absolutely wonderful!"},
+        {"speaker":"admirer","line":"Anyways, I’ve recently returned from holiday in {capital.city}. It was absolutely wonderful!"},
         {"move":"look","at":[-0.5,1.2,5.5]},
         {"speaker":"carter","line":"(whispers) Where is that?"}
       ],
       "question": {
-        "prompt": "Where is Ljubljana?",
+        "prompt": "Where is {capital.city}?",
         "correct": "D",
         "options": [
-          {"id":"A","label":"Slovakia","reply":"Slovakia.","next":"loves slovakia"},
-          {"id":"B","label":"Croatia","reply":"Croatia.","next":"loves croatia"},
-          {"id":"C","label":"Latvia","reply":"Latvia.","next":"loves latvia"},
-          {"id":"D","label":"Slovenia","reply":"Slovenia.","next":"loves slovenia"}
+          {"id":"A","label":"{capital.wrongA}","reply":"{capital.wrongA}.","next":"loves the first"},
+          {"id":"B","label":"{capital.wrongB}","reply":"{capital.wrongB}.","next":"loves the second"},
+          {"id":"C","label":"{capital.wrongC}","reply":"{capital.wrongC}.","next":"loves the third"},
+          {"id":"D","label":"{capital.country}","reply":"{capital.country}.","next":"loves the right one"}
         ]
       },
-      "explanation": "Ljubljana is the capital of Slovenia. He would have shown you the photographs."
+      "explanation": "{capital.city} is the capital of {capital.country}. He would have shown you the photographs."
     },
-    "loves slovakia": {
-      "beats": [{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE Slovakia! That’s like my favorite country!"}],
+    "loves the first": {
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongA}! That’s like my favorite country!"}],
       "next": "dismissed"
     },
-    "loves croatia": {
-      "beats": [{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE Croatia! That’s like my favorite country!"}],
+    "loves the second": {
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongB}! That’s like my favorite country!"}],
       "next": "dismissed"
     },
-    "loves latvia": {"beats":[{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE Latvia! That’s like my favorite country!"}],"next":"dismissed"},
-    "loves slovenia": {"beats":[{"move":"look","at":[0.5,1.5,5.65]},{"speaker":"carter","line":"Oh my God, I LOVE Slovenia! That’s like my favorite country!"}],"next":"charmed"},
+    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongC}! That’s like my favorite country!"}],"next":"dismissed"},
+    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.country}! That’s like my favorite country!"}],"next":"charmed"},
     "dismissed": {
       "beats": [
         {"move":"pose","thing":"admirer","pose":"palm"},
@@ -407,8 +421,8 @@
         {
           "together": [
             {"speaker":"admirer","line":"A shame, the lower classes truly must educate themselves. I despise peasants."},
-            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[4.6,3.2]}]},
-            {"inOrder":[{"pause":0.4},{"move":"look","at":[1,1.5,5.65],"seconds":1.2}]}
+            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32]}]},
+            {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
           ]
         },
         {"move":"pose","thing":"admirer","pose":"stand"}
@@ -417,15 +431,15 @@
     },
     "charmed": {
       "beats": [
-        {"speaker":"admirer","line":"Wow, educated and dashing. Would you be inclined to let me lick your bare feet?"},
+        {"speaker":"admirer","line":"Wow, educated and dashing. Come back to my yacht. My wife is on the other one."},
         {"pause":0.4},
         {"move":"face","face":"worried"},
-        {"speaker":"carter","line":"Ew, what the fuck?"},
+        {"speaker":"carter","line":"Ew."},
         {
           "together": [
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"},{"speaker":"director","line":"That was weird."}]}
+            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I have a third one!"},{"speaker":"director","line":"That was weird."}]}
           ]
         }
       ],
@@ -1051,13 +1065,13 @@
         {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"in the salon","look":"dealer and study"}]},
         {"move":"pose","thing":"gallery guard","pose":"stand"},
         {"move":"look","at":[-38.9,1.5,20.1]},
-        {"speaker":"carter","line":"Ooh, she’s got drawers! So, like, a dresser?"},
         {
           "together": [
-            {"move":"look","at":[-37.55,1.45,24.6]},
-            {"inOrder":[{"pause":0.5},{"move":"slide","thing":"gallery guard","via":[[-36.6,24.05],[-37.65,24.05]],"to":[-37.65,25.1]}]}
+            {"speaker":"carter","line":"Ooh, she’s got drawers! So, like, a dresser?"},
+            {"move":"slide","thing":"gallery guard","via":[[-36.6,24.05],[-37.65,24.05]],"to":[-37.65,25.1]}
           ]
         },
+        {"move":"look","at":[-37.55,1.45,24.6]},
         {"pause":0.8},
         {"move":"look","at":"dealer and study"},
         {"speaker":"carter","line":"He’s checking the door for, like, fingerprints. His own, I think. Cute, though."},

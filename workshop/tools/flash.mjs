@@ -28,7 +28,7 @@ for (const { things = {} } of Object.values(rooms)) {
       const sides = looks.lookOf(thing.views?.[view] ?? {});
       for (const look of [sides, ...looks.otherPictures(sides)]) for (const path of [look?.art, look?.left]) if (path) angles.set(path, degrees);
     }
-    for (const [look, degrees] of [['cross', 90], ['run', 90], ['leave', 180]]) {
+    for (const [look, degrees] of [['approach', 45], ['cross', 90], ['run', 90], ['depart', 135], ['leave', 180]]) {
       const own = thing.looks?.[look];
       if (own) for (const path of [looks.lookOf(own).art, looks.lookOf(own).left]) if (path) angles.set(path, degrees);
     }
@@ -37,7 +37,7 @@ for (const { things = {} } of Object.values(rooms)) {
 const steps = new Set();
 for (const { things = {} } of Object.values(rooms)) {
   for (const thing of Object.values(things)) {
-    for (const look of ['walk', 'cross', 'leave', 'run']) if (thing.looks?.[look]) steps.add(looks.lookOf(thing.looks[look]).art);
+    for (const look of ['walk', 'approach', 'cross', 'depart', 'leave', 'run']) if (thing.looks?.[look]) steps.add(looks.lookOf(thing.looks[look]).art);
   }
 }
 

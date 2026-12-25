@@ -5,7 +5,8 @@ import { FRAMES_PER_SECOND } from './config.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
 export const TIMEOUT = Symbol('let the timer run out');
-const LONGEST_RUN = 600; // seconds of story before we call it stuck
+export const LONGEST_RUN = 600; // seconds of story before we call it stuck
+const FRAME = 1 / FRAMES_PER_SECOND;
 
 /** Every scene a scene can lead to, with the answer that leads there. */
 export function exits(scene) {
@@ -33,14 +34,12 @@ export function routes(scenario) {
 }
 
 /**
- * Run the game until `until(game)` is true, giving these answers in order and
- * using anything on the desk the story is waiting for.
+ * A game that plays itself, one frame for each call: it gives these answers in
+ * order and uses anything on the desk the story is waiting for.
  */
-export function autoplay(game, answers, until, eachFrame = () => {}) {
+export function playItself(game, answers) {
   const left = [...answers];
-  const frame = 1 / FRAMES_PER_SECOND;
-  for (let time = 0; time < LONGEST_RUN; time += frame) {
-    if (until(game)) return time;
+  return () => {
     const { player, desk } = game;
     if (!player.question) game.lastAsked = null; // the same one can come round again
     else if (player.question !== game.lastAsked) {
@@ -51,11 +50,22 @@ export function autoplay(game, answers, until, eachFrame = () => {}) {
     }
     const item = desk.reading ?? desk.items.find((one) => desk.canUse(one) && !desk.happened.has(`${one.name}.closed`));
     if (item) desk.use(item);
-    game.update(frame);
+    game.update(FRAME);
+  };
+}
+
+/** Let the game play itself, with these answers, until `until(game)` is true. */
+export function autoplay(game, answers, until, eachFrame = () => {}) {
+  const next = playItself(game, answers);
+  for (let time = 0; time < LONGEST_RUN; time += FRAME) {
+    if (until(game)) return time;
+    next();
     eachFrame(game);
   }
-  throw new Error(`got stuck in "${game.player.sceneId}"; is it waiting for something that never happens?`);
+  throw stuck(game);
 }
+
+export const stuck = (game) => new Error(`got stuck in "${game.player.sceneId}"; is it waiting for something that never happens?`);
 
 /** How the stage stands in the first few pictures of a new game, every so many, for painters to practise on. */
 export function opening(game, count = 6, apart = 3) {

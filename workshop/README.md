@@ -10,7 +10,7 @@ What the game is made with. **Nothing here is part of the game**: it never loads
 
 ## The tools
 
-Run them from the game's folder. The first six need only Node, version 20 or later, like the game.
+Run them from the game's folder. The first seven need only Node, version 20 or later, like the game.
 
 | Command | Does | Takes about |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Run them from the game's folder. The first six need only Node, version 20 or lat
 | `node workshop/tools/film.mjs gala bust bust.mp4` | A film. Needs `ffmpeg` | 1 minute |
 | `node workshop/tools/film.mjs gala doors wait.png --waiting 3` | Also what happens while the player thinks. `--names` writes on boxes what they are | 10 seconds |
 | `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 30 seconds |
+| `node workshop/tools/angles.mjs gala` | Finds people whose picture doesn't fit the way they walk. `--scenes "arrival,salon"` for only some, `--all` for every walk | 1 minute |
 | `node workshop/tools/speed.mjs gala` | How long pictures take to draw, and how much is loaded | 1 to 3 minutes |
 | `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster. Several names, or none for all scenarios | 1 minute a mission |
 | `node workshop/tools/cut.mjs cut sheet.png` | Takes the background away from a picture | 10 seconds a picture |
@@ -30,7 +31,7 @@ How long things take was measured on a cloud computer with four processors. Ever
 
 ### Setting up the two for pictures
 
-The game needs no packages, and neither do the first six tools. Only these two do, and **they are installed outside the game's folder**, so that nothing gets into the game:
+The game needs no packages, and neither do the first seven tools. Only these two do, and **they are installed outside the game's folder**, so that nothing gets into the game:
 
 ```
 pip install numpy scipy scikit-image scikit-learn pillow

@@ -64,6 +64,9 @@ People are flat painted figures that always face the camera, in a room that is 3
 - **Tie the steps to the ground covered, not to the clock.** `stride` is how many metres one round of the strip covers. Feet then never slide, however fast the person goes.
 - The body is lowest as a foot lands and highest as the legs pass each other.
 - Arms swing opposite to the legs, elbows loose. The head and the body keep their shape.
+- **The picture fits the angle.** What counts is the path and the line from that person to Carter, not where she looks. Straight at her is the front, 45 degrees off is half-turned, 90 is the side. The game picks the picture by itself (`walk`, `approach`, `cross`, `depart`, `leave`). Your part is a route they have pictures for. The simplest one: somebody who comes up to Carter walks straight along her line of sight.
+- **A route past Carter shows many sides in a second.** Let it happen while she looks elsewhere, or keep it far from her.
+- A half-turned walk can be made from a half-turned standing picture: the body stays, only the legs move ([slantwise.py](../../workshop/archive/people/slantwise.py)).
 - In a side view, one leg is in front for half the round, then the other. If both halves show the same leg in front, it looks like limping. It is the most common mistake in generated pictures.
 - Usual speed 2.4 m a second, hurry twice as fast. Everyone, always.
 
@@ -191,6 +194,7 @@ So a new scene needs three things: the pictures of any new person ([pictures.md]
 Look at it, picture by picture. The tools are in [`workshop/tools`](../../workshop/tools).
 
 - [ ] `film.mjs` the scene. Does it read without sound?
+- [ ] `angles.mjs`: nobody walks one way and shows another
 - [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back. People who start or stop walking are on its list too, and those are meant
 - [ ] `pixels.py measure <strip> <how many pictures>`: outside the acting part, 0 pixels change. While talking, 7 to 14 do. Two different steps of a walk change more than 100%, and that is fine
 - [ ] Clothes, colours, face and shoes match in all of a person's pictures

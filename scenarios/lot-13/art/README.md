@@ -91,6 +91,7 @@ He stands beside the door all the time and never walks. Both his arms, his open 
 | `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
 | `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 6 | look `cross` |
 | `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 8 | look `leave` |
+| `dealer-depart` | 0.84 x 1.82 | walking slantwise away, a strip of 8 | look `depart` |
 | `dealer-quarter` | 0.84 x 1.82 | half-turned to us | view `quarter` |
 | `dealer-side` | 0.84 x 1.82 | from the side | view `side` |
 | `dealer-quarter-back` | 0.84 x 1.82 | half-turned away | view `quarterBack` |
@@ -151,6 +152,8 @@ He stands beside the door all the time and never walks. Both his arms, his open 
 | `buyer-push-left` | 1.54 x 1.87 | the same heading left, with the flower and the pocket square on his left, a strip of 8 | `left` of the look `push` |
 | `buyer-push-away` | 1.39 x 1.87 | pushing it away from us, hands in front of him, a strip of 4 | look `pushAway` |
 | `buyer-run-away` | 1.39 x 1.87 | running away with empty hands, a strip of 4 | look `leave` in the auction |
+| `buyer-run-up` | 1.49 x 1.87 | running slantwise toward us with empty hands, a strip of 8 | look `approach` in the auction |
+| `buyer-run-off` | 1.49 x 1.87 | running slantwise away with empty hands, a strip of 8 | look `depart` in the auction |
 | `buyer-stroll` | 1.25 x 1.87 | walking sideways without the case | spare, for look `cross` |
 | `buyer-surrender` | 1.25 x 1.87 | giving up, hands raised | look `surrender` |
 | `buyer-smug` | 1.25 x 1.87 | a smug smile | a gesture, view `front` |
@@ -189,7 +192,7 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | `admirer-blink` | standing, eyes shut | `blink` |
 | `admirer-walk` | walking toward us, a strip of 8 | look `walk` |
 | `admirer-cross` | walking sideways, a strip of 8 | look `cross` |
-| `admirer-leave` | seen from behind | look `leave` |
+| `admirer-leave` | walking away, a strip of 8 | look `leave` |
 | `admirer-bow-half` | half way into his bow | look `grip` |
 | `admirer-bow` | bowing | look `reach` |
 | `admirer-curious` | an inquisitive face | look `raise` |
@@ -197,6 +200,9 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | `admirer-scoff` | scoffing | look `palm` |
 | `admirer-scoff-talk` | the same, talking, a strip of 3 | `talk` of the look `palm` |
 | `admirer-quarter` | half-turned to us | view `quarter` |
+| `admirer-quarter-left` | the same to the left, with the pocket square on his left | `left` of the view `quarter` |
+| `admirer-side` | from the side | view `side` |
+| `admirer-quarter-back` | half-turned away | view `quarterBack` |
 | `admirer-cuff` | straightening his cuff | look `point`, and a gesture, view `front` |
 
 ### The banana and its guard

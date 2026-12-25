@@ -29,4 +29,5 @@ A **brass loupe** that he raises to his eye, in his right hand. He parts the cur
 
 ## Watch out for
 
+- In Lot 13 his way round the easel to the curtain is slantwise, so he has a picture for that, `dealer-depart`, made from `M4` with [slantwise.py](../../workshop/archive/people/slantwise.py).
 - Next to the concierge: same age, same hair. The moustache, the green tie and the black jacket tell them apart.
