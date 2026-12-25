@@ -1,4 +1,4 @@
-import { HANDS } from '../engine/arms.js';
+import { HANDS, shortOf } from '../engine/arms.js';
 import { between, reaching, smooth } from './ease.js';
 
 const SETTING_OFF = 0.3; // seconds that getting going and stopping add
@@ -11,6 +11,8 @@ const RELAXED = 0.45; // how far the fingers of a hand that does nothing are ben
 const OVER = { grip: 0.05, take: 0.03 }; // metres a hand comes over what it takes hold of
 const TRAILS = 14; // degrees the hand hangs back at the wrist while the arm is quickest
 const FINGERS = 0.42; // seconds they take when the hand stays where it is
+const BROUGHT = 2; // times as quickly a hand gets there when the walk brings it nearer
+const CLOSE = 0.35; // metres from it at which the hand of someone who walks up to a thing begins to close
 
 export default {
   name: 'reach',
@@ -25,10 +27,11 @@ export default {
     pose: { type: 'choice', choices: HANDS, about: 'what the fingers do on the way there' },
     over: { type: 'number', about: 'metres the hand comes over the thing before it lands on it; less than 0 comes from underneath' },
     turn: { type: 'number', about: 'degrees the hand is bent at the wrist, clockwise' },
+    onward: { type: 'flag', about: 'true when they are still walking up to it: the walk brings the hand nearer, so it takes less time, and it closes once it is there' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace' },
   },
-  pace(stage, { thing: name, to, on, inFront, away, down, hurry }) {
+  pace(stage, { thing: name, to, on, inFront, away, down, onward, hurry }) {
     const { eye } = stage.camera;
     const { visible, at, reach } = stage.thing(name);
     const beside = [eye[0], eye[1] - 0.75, eye[2]];
@@ -39,10 +42,10 @@ export default {
       const end = away || down ? beside : inFront ? [eye[0], eye[1] + inFront[1], eye[2] + inFront[2]] : stage.place(to);
       return far(end, visible ? at : beside);
     };
-    const usual = to || inFront || away || down ? SETTING_OFF + metres() / SPEED : FINGERS;
+    const usual = to || inFront || away || down ? SETTING_OFF + metres() / (onward ? SPEED * BROUGHT : SPEED) : FINGERS;
     return usual / (hurry ? 2 : 1);
   },
-  start(stage, { thing: name, to, on, inFront, away, down, pose, over, turn }) {
+  start(stage, { thing: name, to, on, inFront, away, down, pose, over, turn, onward }) {
     const arm = stage.thing(name);
     if (arm.shape !== 'arm') throw new Error(`"${name}" cannot reach for anything; only a thing with "shape": "arm" can`);
     const goes = Boolean(to || inFront || away || down);
@@ -69,10 +72,14 @@ export default {
       if (away) return (1 - RELAXED) * smooth(Math.min(1, t / 0.5));
       return smooth(goes ? Math.max(0, (t - CLOSING) / (1 - CLOSING)) : t);
     };
+    const near = () => {
+      stage.settle();
+      return 1 - Math.min(1, shortOf(arm, stage.camera) / CLOSE);
+    };
     return (t) => {
       // Letting go is reaching the other way round: the hand is slow to leave.
       if (goes) arm.reach.amount = away ? 1 - reaching(1 - t) : reaching(t);
-      if (!still) arm.grasp.amount = fingers(t);
+      if (!still) arm.grasp.amount = fingers(t) * (onward && t > WIDEST && t < 1 ? near() : 1);
       arm.turn = between(bent, turn ?? (away ? 0 : bent), smooth(t)) + trails * Math.sin(Math.PI * smooth(t));
       if (t >= 1 && away) arm.visible = false;
     };
