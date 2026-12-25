@@ -37,6 +37,7 @@ In the order they were made, so later is better.
 | `admirer_sides.py`, `badge_left.py` | The side view of the admirer from one step of his walk, and what belongs on somebody's left put back there after flipping |
 | `auctioneer.py` | One body for every pose, with the arm of each picture on it, so that his jacket stays open. All in the game's own pixels, nothing turned or scaled. It runs as it is, once sheet M6 is cut out and converted |
 | `cuffs.py` | Takes the pointed corners off the cuffs of Carter's gloves. It runs as it is |
+| `steady_clothes.py` | Gives Lot 13's guests, the Baron and the admirer the clothes and skin of their standing picture in every pose, where a shadow had come out black or a stripe pale. It runs as it is |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 
