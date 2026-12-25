@@ -225,17 +225,17 @@ export function doorInside(car, side) {
   put('arm rest', UP, [rest(0.085, 0.585), rest(0.09, 0.6), rest(0, 0.612)], LACQUER);
   put('side of the arm rest', RIGHT, [rest(0, 0.45), rest(0.07, 0.52), rest(0.088, 0.59)], LEATHER);
   car.add('chrome on the arm rest', tube(rest(0.088, 0.592), 0.011, CHROME));
-  const seams = (z0, z1) => [[z0, 0.14], [z1, 0.42]];
+  // Diamonds below it, as on the seats
   for (let k = 0; k < 5; k++) {
-    for (const way of [0, 1]) {
-      const [[a, v0], [b, v1]] = seams(-0.6 + k * 0.14, -0.6 + (k + 1) * 0.14);
-      const ends = way ? [[b, v0], [a, v1]] : [[a, v0], [b, v1]];
-      car.add('seam', thread(span(0, 1, 3).map((t) => { const [x, y, z] = card(mix(ends[0][0], ends[1][0], t), mix(ends[0][1], ends[1][1], t), 0.009); return [side * x, y, z]; }), 0.0045, SEAM));
+    for (const way of [1, -1]) {
+      const middle = -0.53 + k * 0.14;
+      put('seam', RIGHT, [-0.0045, 0.0045].map((d) => span(-1, 1, 4).map((t) => card(middle + way * t * 0.07 + d, 0.165 + t * 0.11, 0.008))), SEAM);
     }
   }
   // A round loudspeaker low down, and one by the foot of the windscreen
-  const [lx, ly, lz] = card(-0.8, 0.3);
-  car.add('loudspeaker', { ball: [0.024, 0.15, 0.15], at: [side * lx, ly, lz], round: 12, steps: 4, color: '#5b4a40', shine: 0.7, mirror: 0.25 });
+  const low = (r, out) => span(0, 360, 17).map((a) => { const [x, y, z] = card(-0.8 + r * Math.cos(rad(a)), 0.3 + (r * Math.sin(rad(a))) / 0.65, 0.006 + out); return [x, y, z]; });
+  put('loudspeaker', RIGHT, [low(0.075, 0), low(0.07, 0.008), low(0.062, 0.008)], { color: '#8a7a6c', shine: 0.7, mirror: 0.3 });
+  put('loudspeaker, middle', RIGHT, [low(0.062, 0.008), low(0.03, 0.002), low(0, 0.002)], { color: '#2e2723', shine: 0.5 });
   const [tx, ty, tz] = [sideX(-0.93, belt(-0.93)) - 0.075, belt(-0.93) + 0.03, -0.905];
   const [turn, r] = [rad(38), 0.05];
   const ring = (k, out) => span(0, 360, 13).map((a) => { const [p, q] = [r * k * Math.cos(rad(a)), r * k * Math.sin(rad(a))]; return [tx - Math.sin(turn) * out + Math.cos(turn) * p * 0.9, ty + q, tz + Math.cos(turn) * out + Math.sin(turn) * p * 0.9]; });

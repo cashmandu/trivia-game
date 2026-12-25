@@ -146,7 +146,7 @@
         {
           "together": [
             {"move":"walk","to":[3.36,-7.62],"look":[2.82,1.0,-7.15]},
-            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.17,0.05],"on":"driver door","pose":"grip"}]}
+            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.06,0.06],"on":"driver door","pose":"grip"}]}
           ]
         },
         {
