@@ -1279,17 +1279,17 @@
         {"pause":0.6},
         {"move":"reach","thing":"right arm","away":true},
         {"move":"hide","thing":"paddle"},
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"by the stage","look":"auctioneer"}]},
-        {"move":"pose","thing":"auctioneer","pose":"reach"},
-        {"pause":0.35},
-        {"move":"hide","thing":"clock"},
-        {"move":"appear","thing":"clock in the air"},
         {
           "together": [
-            {"move":"slide","thing":"clock in the air","via":[[-64.9,2.3,17.45]],"to":[-63.7,2.3925,17.3],"seconds":0.6},
-            {"inOrder":[{"pause":0.2},{"move":"pose","thing":"auctioneer","pose":"raise"}]}
+            {"sound":"shared/sounds/heels-2-steps.mp3"},
+            {"move":"walk","to":"by the stage","look":[-65.85,2.05,17.75]},
+            {"inOrder":[{"move":"slide","thing":"auctioneer","to":[-65.9,1,18.02]},{"move":"pose","thing":"auctioneer","pose":"reach"}]}
           ]
         },
+        {"pause":0.15},
+        {"move":"hide","thing":"clock"},
+        {"move":"appear","thing":"clock in the air"},
+        {"move":"slide","thing":"clock in the air","to":[-65.88,2.185,17.62],"seconds":0.4},
         {"pause":0.2},
         {
           "together": [
@@ -1421,8 +1421,7 @@
         {"move":"pose","thing":"auctioneer","pose":"raise"},
         {"speaker":"auctioneer","line":"Going, going… gone."},
         {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12},
-        {"move":"pose","thing":"auctioneer","pose":"reach"},
-        {"pause":0.5},
+        {"pause":0.8},
         {"move":"hold","thing":"curator hand","pose":"grip","seconds":0.4},
         {"speaker":"carter","line":"Ooh, nice ring. You single?"},
         {"move":"cover","with":"dark","seconds":0.4},
@@ -2559,8 +2558,7 @@
               "inOrder": [
                 {"move":"pose","thing":"auctioneer","pose":"raise"},
                 {"pause":0.35},
-                {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12},
-                {"move":"pose","thing":"auctioneer","pose":"reach"}
+                {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12}
               ]
             },
             {

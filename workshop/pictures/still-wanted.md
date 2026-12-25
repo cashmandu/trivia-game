@@ -4,14 +4,7 @@ Cashus makes these. When one arrives, convert it as [pictures.md](../../docs/gui
 
 | Picture | For | What the game shows until then |
 | --- | --- | --- |
-| C33, the auctioneer in one outfit | Every version of the mission | His jacket is open when he talks, and buttoned when he taps, brings the gavel down or throws. In the original also when he laughs |
 | C21, the buyer running left with the case | `scenarios/gala`, where he carries a case | He has the case in his other hand when he runs left |
-
-## C33. The auctioneer in one outfit
-
-Attach a picture that shows only the open jacket: cut one figure like that out of [04](04-Auctioneer.webp) or [C4](C4-Auctioneer.webp). Don't attach the whole sheets, because they show both outfits.
-
-> The man from the attached image, the same face and exactly the same clothes, shown six times in a row. In every figure his teal jacket hangs open and is never buttoned, so that we see the teal waistcoat with its buttons and the wide white shirt front, the dark teal bow tie, the white pocket square on the right side of the picture and the black trousers. The gavel is always in the same hand, the one on the left side of the picture. From left to right: the gavel raised high beside his head, a big smile, the other hand on his belly; the gavel in front of his shoulder on its way down, his eyes on it; leaning forward a little and stretching the gavel forward and down, as if tapping a desk that is not drawn; the gavel hanging down at his side, the other arm stretched toward us with an open palm, having just thrown something underhand; laughing heartily with his mouth wide open, the gavel hanging down at his side, the other hand on his belly; startled, leaning back a little, his eyebrows up, the gavel hanging down at his side, the other hand half raised. Only the arms, head and expression change, and the upper body leans a little in the third, fourth and sixth figures. The legs, feet and trousers are identical in every figure and the same as in the attached image. Full body from head to shoes, all at the same scale with their feet on one level line, clear gaps between them, background visible between the arms and the body, seen straight on at eye level. Realistic painted illustration in the same style as the attached image, plain light grey background, no table, no shadow, soft even light, no text.
 
 ## C21. The buyer running left with the case
 
