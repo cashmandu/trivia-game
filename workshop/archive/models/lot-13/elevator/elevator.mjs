@@ -56,6 +56,9 @@ save('elevator-cab', 'The elevator: floor, glass back, ceiling, handrail and the
   // The frame of the doorway, seen from inside.
   bothSides((s) => block(BRASS, [0.03, 2.2, 0.092], [s * 0.56, 0.012, -0.876])),
   block(BRASS, [1.15, 0.03, 0.092], [0, 2.195, -0.876]),
+  // The dark slot the doors slide into, seen from outside beside an open door.
+  // Only a face, and a little back from the edge, so that from inside nothing of it shows.
+  bothSides((s) => ({ skin: [0.012, 2.212].map((y) => [-1, 1].map((k) => [s * 0.562 + k * 0.013, y, -0.9235])), color: '#2b2018' })),
   // Behind the wall outside, so that nobody looks into the shaft past the doors.
   bothSides((s) => block(BRASS, [0.8, 2.5, 0.059], [s * 0.95, 0, -1.0075])),
   block(BRASS, [1.1, 0.3, 0.059], [0, 2.2, -1.0075]),

@@ -98,7 +98,7 @@ const panel = (x1, x2, high) => [
 const lift = (x) => {
   const [half, high, wide, out, slope] = [0.55, 2.2, 0.14, 0.05, 0.035];
   const line = (more, z) => [[x - half - more, 0, z], [x - half - more, high + more, z], [x + half + more, high + more, z], [x + half + more, 0, z]];
-  const lines = [line(0, 0.24), line(0, -0.01), line(slope, -out), line(wide, -out), line(wide, 0.02)];
+  const lines = [line(0, 0.24), line(0, -0.007), line(slope, -out), line(wide, -out), line(wide, 0.02)];
   const [end, top] = [half + wide + 0.02, high + wide];
   return [
     ...lines.slice(1).map((outer, i) => ({ skin: [lines[i], outer], facets: true, ...BRASS })),
