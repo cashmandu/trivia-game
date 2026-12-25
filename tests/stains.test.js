@@ -39,3 +39,12 @@ test('drops stay where they land, other wet pieces are gone', () => {
   assert.equal(stage.bits.length, 5);
   assert.ok(stage.bits.every(({ landed, form }) => landed && form === 'drop'));
 });
+
+test('what bursts is spread out from its first picture, and never starts below where it burst', () => {
+  const stage = new Stage({ room: { spots: {}, things: {} } });
+  stage.enter('room');
+  stage.burst({ at: [0, 1, 0], count: 40, color: '#ffffff', speed: 4, size: 0.05 });
+  const across = stage.bits.map(({ at }) => at[0]);
+  assert.ok(Math.max(...across) - Math.min(...across) > 0.2);
+  assert.ok(stage.bits.every(({ at }) => at[1] >= 1));
+});
