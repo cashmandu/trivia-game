@@ -209,6 +209,23 @@ test('whoever notices something looks at it for a while, each in their own time,
   assert.deepEqual(stage.thing('near').looking.at, [3, 1, 9]);
 });
 
+test('whoever "settles" does not glance aside between two things they do, and the others may', () => {
+  const soonest = (settles) => {
+    const views = { quarter: 'quarter.png', side: 'side.png' };
+    const stage = stageWith(Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`guest ${i + 1}`, guest((i - 20) / 10, { views, art: 'front.png', settles })])));
+    const people = [...stage.things.values()].filter(({ views: sides }) => sides);
+    for (const thing of people) thing.pose = 'point';
+    run(stage, 1, () => {});
+    for (const thing of people) thing.pose = 'stand';
+    const since = stage.time;
+    let first = Infinity;
+    run(stage, 30, () => people.some(({ glance }) => glance) && (first = Math.min(first, stage.time - since)));
+    return first;
+  };
+  assert.ok(soonest(2) > 1.8 && soonest(2) < 30);
+  assert.ok(soonest(undefined) < 0.2);
+});
+
 test('a gesture on cue starts at once, but only from the side its pictures show', () => {
   const gestures = [{ view: 'front', steps: [['sip.png', 1]] }, { view: 'back', steps: [['wave.png', 1]] }];
   const stage = stageWith({ guest: guest(0, { art: 'front.png', facing: 'south', views: { back: 'back.png' }, gestures }) });
