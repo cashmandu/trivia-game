@@ -11148,11 +11148,19 @@
           "color": "#c0903f",
           "model": "models/lobby-floor-uplight.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":8,"strength":0.8,"aim":"up","spread":115,"bounce":0}
+          "light": {"color":"#fff2e0","reach":8,"strength":2.5,"aim":"up","spread":115,"bounce":0}
         },
         "lobby corner light 2": {"like":"lobby corner light 1","at":[8.4,0,1.2]},
         "lobby corner light 3": {"like":"lobby corner light 1","at":[-8.4,0,13]},
         "lobby corner light 4": {"like":"lobby corner light 1","at":[8.4,0,13]},
+        "lobby wall light 1": {
+          "like": "lobby corner light 1",
+          "at": [-1.4,0,13.2],
+          "light": {"color":"#fff2e0","reach":8,"strength":1.7,"aim":"up","spread":115,"bounce":0}
+        },
+        "lobby wall light 2": {"like":"lobby wall light 1","at":[5.3,0,13.2]},
+        "lobby wall light 3": {"like":"lobby wall light 1","at":[-8.7,0,7.1]},
+        "lobby wall light 4": {"like":"lobby wall light 1","at":[8.6,0,7.1]},
         "lobby shelf light 1": {
           "label": "Light",
           "shape": "box",
@@ -11161,7 +11169,7 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":14,"strength":0.2,"aim":[-4.8,6,12.2],"spread":170,"bounce":0.5}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.35,"aim":[-4.8,6,12.2],"spread":170,"bounce":0}
         },
         "lobby shelf light 2": {
           "label": "Light",
@@ -11171,7 +11179,7 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":14,"strength":0.2,"aim":[2,6,12.2],"spread":170,"bounce":0.5}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.3,"aim":[2,6,12.2],"spread":170,"bounce":0}
         },
         "lobby spot 1": {
           "label": "Lamp",
