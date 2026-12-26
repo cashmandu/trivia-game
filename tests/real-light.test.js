@@ -30,6 +30,33 @@ test('a picture lamp lights the painting under it, most at the top, and nothing 
   assert.ok(top > middle && middle > bottom && bottom > 0, `${top} at the top, ${middle} in the middle, ${bottom} at the bottom`);
 });
 
+test('a lamp that lights a painting evenly is as bright at its edges as in the middle, and soon dark beyond', () => {
+  const painting = { shape: 'box', size: [1.6, 1.2, 0.04], at: [0, 1, 4.95], color: '#ffffff' };
+  for (const at of [[0, 2.35, 4.8], [0.5, 3.8, 2]]) { // close to the wall above it, and on the ceiling
+    const stage = stageWith({ painting, lamp: box(at, { aim: 'painting', evenly: 'painting', spread: 100, bounce: 0, strength: 0.8 }) });
+    for (const [x, y] of [[0, 1.6], [-0.79, 1.01], [0.79, 1.01], [-0.79, 2.19], [0.79, 2.19]]) {
+      const light = bright(stage, [x, y, 4.93], NORTH_WALL);
+      assert.ok(Math.abs(light - 0.8) < 0.01, `${light} at ${x}, ${y}`);
+    }
+    assert.equal(bright(stage, [2, 1.6, 5], NORTH_WALL), 0);
+    assert.equal(bright(stage, [0, 3.2, 5], NORTH_WALL), 0);
+    assert.ok(bright(stage, [0, 0.8, 5], NORTH_WALL) < 0.5, 'the wall under it gets less');
+  }
+});
+
+test('that light has the shape of the frame, or goes round several', () => {
+  const diamond = { places: [0, 0, -0.5, 0.5, 0.5, -0.5, 0, 1, -0.5, -0.5, 0.5, -0.5, 0, 0, 0.5, 0.5, 0.5, 0.5, 0, 1, 0.5, -0.5, 0.5, 0.5], corners: [], glows: [] };
+  const frame = (x) => ({ shape: 'model', model: 'diamond.json', size: [1.2, 1.2, 0.04], at: [x, 1, 4.95], color: '#ffffff' });
+  const lit = (evenly, point) => {
+    const stage = stageWith({ one: frame(-0.7), two: frame(0.7), lamp: box([0, 3.8, 2], { aim: [0, 1.6, 4.95], evenly, spread: 40, bounce: 0 }) });
+    return bright(stage, point, NORTH_WALL, lampsIn(stage, new Map([['diamond.json', { solid: diamond }]])));
+  };
+  assert.ok(lit('one', [-0.7, 2.15, 4.93]) > 0.99, 'its tip');
+  assert.ok(lit('one', [-0.15, 2.15, 4.93]) < 0.5, 'beside its tip');
+  assert.ok(lit('one', [0.7, 1.6, 4.93]) < 0.1, 'the one beside it');
+  for (const x of [-0.7, 0, 0.7]) assert.ok(lit(['one', 'two'], [x, 1.6, 4.93]) > 0.99);
+});
+
 test('the light of a lamp comes off the place where its beam lands, in the colour of that', () => {
   const stage = stageWith({ lamp: box([0, 3.5, 0], { aim: 'down', spread: 60, bounce: 0.5 }) }, { floors: [{ area: [-5, -5, 5, 5], color: '#d02020' }] });
   const lamps = lampsIn(stage);
@@ -93,7 +120,7 @@ test('spots that land beside each other share the light that comes back', () => 
 
 test('the numbers laid out for speed give the same light', () => {
   const wall = { from: [-5, 0], to: [5, 0], height: 4, color: '#ffffff', doorways: [{ along: 5, width: 1.2, height: 2.2 }] };
-  const things = { flat: box([1, 3.9, -2], { aim: 'down', spread: 190 }, { size: [1, 0.05, 1] }), tube: box([-2, 2.6, 4.7], { aim: [-2, 1.5, 5], spread: 100 }, { size: [0.9, 0.05, 0.05] }), bulb: box([-3, 2, -3], {}) };
+  const things = { flat: box([1, 3.9, -2], { aim: 'down', spread: 190 }, { size: [1, 0.05, 1] }), tube: box([-2, 2.6, 4.7], { aim: [-2, 1.5, 5], spread: 100 }, { size: [0.9, 0.05, 0.05] }), bulb: box([-3, 2, -3], {}), painting: { shape: 'box', size: [1.6, 1.2, 0.04], at: [2, 1, 4.95], color: '#ffffff' }, over: box([2, 2.4, 4.8], { aim: 'painting', evenly: 'painting', spread: 100 }) };
   const stage = stageWith(things, { walls: [wall, { from: [-5, 5], to: [5, 5], height: 4, color: '#e0d8c8' }] });
   const lamps = lampsIn(stage);
   const table = new LampTable();

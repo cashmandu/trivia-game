@@ -154,12 +154,16 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.shapes && !thing.model) errors.push(`${where} has "shapes", so it needs a "model" they are changes of`);
       if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
-        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows', 'within'];
+        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows', 'within', 'evenly'];
         for (const key of Object.keys(thing.light)) {
           if (!known.includes(key)) errors.push(`${where} has a "light" with an unknown setting "${key}"; use ${known.join(', ')}`);
         }
         if (!(thing.light.reach > 0)) errors.push(`${where} has a "light" that needs a "reach" in metres`);
-        const { aim, shadows, within } = thing.light;
+        const { aim, shadows, within, evenly } = thing.light;
+        if (evenly !== undefined) {
+          if (!aim) errors.push(`${where} has a "light" that shines "evenly", so it needs an "aim"`);
+          for (const name of [evenly].flat()) if (!room.things[name]) errors.push(`${where} lights "${name}" evenly, which is not in the room; name a thing, or a list of them`);
+        }
         if (within !== undefined && within?.length !== 4) errors.push(`${where} has a "light" that needs "within" to be [west, south, east, north] in metres`);
         if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
         if (typeof aim === 'string' && !AIMS.includes(aim) && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room; use a place, a thing, a spot, or ${AIMS.join(', ')}`);

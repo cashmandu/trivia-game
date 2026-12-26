@@ -134,6 +134,11 @@ const mistakes = {
     (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, within: [0, 1] }),
     /needs "within" to be \[west, south, east, north\]/,
   ],
+  'a painting to light that is not there': [
+    (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, aim: 'down', evenly: 'dragon' }),
+    /lights "dragon" evenly, which is not in the room/,
+  ],
+  'an even light aimed at nothing': [(_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, evenly: 'knight' }), /shines "evenly", so it needs an "aim"/],
   'an unknown view': [(_, rooms) => (rooms.gatehouse.things.knight.views = { top: 'art/x.png' }), /unknown view "top"/],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],

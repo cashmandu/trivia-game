@@ -4,6 +4,7 @@
 // read. It gives exactly what reachingSpot() in lighting.js does.
 
 import { CLOTH, THROUGH, FROM_THE_SIDE, OFF_A_SOLID, OFF_THE_WALL, gleam, past, smooth } from './lighting.js';
+import { onArea } from './picture-light.js';
 
 const LAMP = 21; // numbers for each lamp
 const WALL = 18; // and for each wall that one lamp has in its way
@@ -48,7 +49,7 @@ export class LampTable {
       lampNumbers[row + 5] = lamp.tint[1];
       lampNumbers[row + 6] = lamp.tint[2];
       lampNumbers[row + 7] = lamp.bounce;
-      lampNumbers[row + 8] = lamp.toward ? (lamp.soft ? 2 : 1) : 0;
+      lampNumbers[row + 8] = lamp.area ? 3 : lamp.toward ? (lamp.soft ? 2 : 1) : 0;
       lampNumbers[row + 9] = lamp.towardX;
       lampNumbers[row + 10] = lamp.towardY;
       lampNumbers[row + 11] = lamp.towardZ;
@@ -152,18 +153,19 @@ export class LampTable {
       const before = dx * nx + dy * ny + dz * nz;
       if (before <= 0 && !upright && !round) continue; // the lamp is behind this surface
       const bounce = lamp[row + 7];
-      const aimed = lamp[row + 8]; // 0 if it shines everywhere, and 2 for light off a surface
+      const aimed = lamp[row + 8]; // 0 if it shines everywhere, 2 for light off a surface, and 3 for a lamp over a painting
+      const evenly = aimed === 3;
       const soft = aimed === 2;
       let along = 0;
-      if (aimed !== 0) {
+      if (aimed !== 0 && !evenly) {
         along = -(dx * lamp[row + 9] + dy * lamp[row + 10] + dz * lamp[row + 11]);
         if (bounce === 0 && lamp[row + 12] >= 0 && (along <= 0 || along * along < lamp[row + 12] * lamp[row + 12] * squared)) continue; // outside its beam
       }
       const near = 1 / (Math.sqrt(squared) || 0.001);
       const facing = before * near; // 1 if the surface faces the lamp
       const wide = upright ? 0.75 : round === CLOTH ? THROUGH + (1 - THROUGH) * (facing > 0 ? facing : 0) : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing; // for light from all around
-      let straight = soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : facing > 0 ? facing : 0;
-      if (aimed !== 0) {
+      let straight = evenly ? onArea(lamps[k].area, dx, dy, dz, 1 / near, facing, upright) : soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : facing > 0 ? facing : 0;
+      if (aimed !== 0 && !evenly) {
         const inside = (along * near - lamp[row + 12]) * lamp[row + 13];
         if (inside < 1) straight *= inside > 0 ? inside * inside * (3 - 2 * inside) : 0; // as smooth()
       }
@@ -207,7 +209,8 @@ export class LampTable {
         continue each;
       }
       const far = squared / lamp[row + 3];
-      let amount = (1 - far) * (1 - far) * (straight + bounce * wide);
+      const fades = far < 1 ? (1 - far) * (1 - far) : 0;
+      let amount = evenly ? straight + fades * bounce * wide : fades * (straight + bounce * wide);
       if (real && lamp[row + 14] !== 0) amount *= lamp[row + 14] / (squared + lamp[row + 15]);
       if (hidden > 0) amount *= 1 - smooth(hidden);
       red += lamp[row + 4] * amount;

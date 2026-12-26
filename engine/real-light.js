@@ -11,7 +11,7 @@ import { place } from './renderer.js';
 const [LONG, NARROW] = [0.2, 3]; // metres, and how many times longer than wide, from which a lamp is a strip and not a bulb
 const TAKES_COLOR = 0.25; // how much of the colour of a surface the light that comes off it has
 const TO_A_VAULT = 0.25; // of its reach, for a beam that lands on nothing the room knows of, such as a vault
-const EVENLY = { atThing: 0.9, atRoom: 0.45 }; // of the way to what a lamp is meant for: nearer than this its light hardly gets stronger. A panel that lights a room is much stronger on the wall beside it
+const CLOSEST = { atThing: 0.9, atRoom: 0.45 }; // of the way to what a lamp is meant for: nearer than this its light hardly gets stronger. A panel that lights a room is much stronger on the wall beside it
 const WIDE = 150; // degrees; a wider lamp is there to fill the room, whatever it is aimed at
 // A narrow beam lights a patch, and what comes off that goes mostly straight back.
 // A wide one lights a whole floor, and then it comes from everywhere in front of it.
@@ -34,8 +34,9 @@ export function realLamps(lamps, stage, art, solidParts) {
     const { toward, far } = towardOf(lamp.aim, at, lamp.on, stage);
     const landed = landing(at, toward, lamp.reach, far, surfaces);
     if (lamp.bounce !== 0) back.push({ ...comingBack(lamp, landed), rides: Boolean(lamp.on?.mount) });
-    const evenly = far === null ? EVENLY.atRoom : EVENLY.atThing;
-    return { ...lamp, at, strip, wide, evenly, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
+    if (lamp.evenly) return { ...lamp, at, bounce: 0 }; // its reflector makes up for the distance
+    const closest = far === null ? CLOSEST.atRoom : CLOSEST.atThing;
+    return { ...lamp, at, strip, wide, closest, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
   });
   const patches = together(back);
   const goesUp = ({ normal, whole, rides }) => normal[1] > 0.95 && whole > WHOLE && !rides;

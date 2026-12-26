@@ -4,6 +4,7 @@
 import { color } from './surface.js';
 import { coveredBy } from './curtains.js';
 import { isShown } from './mounts.js';
+import { areaOf, onArea } from './picture-light.js';
 import { BOTTOM, END, START, TOP, realLamps, wallsOf } from './real-light.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
@@ -35,7 +36,7 @@ export function lampsIn(stage, art) {
   const blocking = room.cinematic ? [...wallsOf(room, solidParts)] : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
   for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
   const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
-  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp) => lampFrom(lamp, stage, blocking));
+  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp) => lampFrom(lamp, stage, blocking, art));
 }
 
 const WAYS = { down: [0, -1, 0], up: [0, 1, 0] };
@@ -53,14 +54,15 @@ export function towardOf(aim, at, on, stage) {
   return { toward: line.map((value) => value / far), far };
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, evenly = 0, wide = 0, strip = null, soft = false, squarely }, stage, blocking) {
+function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, closest = 0, wide = 0, strip = null, soft = false, squarely, evenly }, stage, blocking, art) {
   const [x, y, z] = at;
   const toward = aim ? towardOf(aim, at, on, stage).toward : null;
-  const level = near ? (near * evenly) ** 2 + (wide / 2) ** 2 : 0;
+  const level = near ? (near * closest) ** 2 + (wide / 2) ** 2 : 0;
   const half = squarely ? Math.acos(squarely[1]) : (spread * Math.PI) / 360;
   const full = near ? near * near + level : 0;
   const long = strip ? Math.hypot(...strip) : 0;
-  const shows = full ? showsTo(reach, full, level, Math.max(...tint) * (1 + bounce)) : reach;
+  const area = evenly ? areaOf(evenly, at, toward, half, stage, art) : null;
+  const shows = area ? area.shows : full ? showsTo(reach, full, level, Math.max(...tint) * (1 + bounce)) : reach;
   return {
     x,
     y,
@@ -76,6 +78,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).m
     shadows,
     view: null, // what it sees, once its shadows are worked out
     on, // the thing it hangs on, if there is one
+    area, // the paintings it lights evenly, if it does
     soft, // whether it is light that comes off a surface: from a wide patch, so it reaches round things
     strip, // for a long lamp, the way from its middle to its end
     long,
@@ -160,8 +163,8 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
   const distance = Math.sqrt(squared) || 0.001;
   const facing = before / distance;
   const wide = upright ? 0.75 : round === CLOTH ? THROUGH + (1 - THROUGH) * Math.max(0, facing) : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing;
-  let straight = lamp.soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
-  if (toward) {
+  let straight = lamp.area ? onArea(lamp.area, dx, dy, dz, distance, facing, upright) : lamp.soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
+  if (toward && !lamp.area) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
     straight *= smooth((along - lamp.outer) / (lamp.inner - lamp.outer));
   }
@@ -181,7 +184,8 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
       return;
     }
   }
-  spot[6] = (1 - far) * (1 - far) * (straight + bounced);
+  const fades = far < 1 ? (1 - far) * (1 - far) : 0;
+  spot[6] = lamp.area ? straight + fades * bounced : fades * (straight + bounced);
   if (hidden > 0) spot[6] *= 1 - smooth(hidden);
   if (lamp.full) spot[6] *= lamp.full / (squared + lamp.level);
 }
@@ -243,7 +247,8 @@ export function stillReaching(candidates, low, high) {
 }
 
 /** Could a spotlight's beam touch a box? Only a ball round the box is tried, so a near miss may pass. */
-function inBeam({ x, y, z, toward, half, long }, low, high) {
+function inBeam({ x, y, z, toward, half: beam, area, long }, low, high) {
+  const half = area ? area.half : beam;
   const middle = low.map((value, i) => (value + high[i]) / 2);
   const radius = Math.hypot(...high.map((value, i) => value - middle[i])) + long; // light leaves a strip all along it
   const line = [middle[0] - x, middle[1] - y, middle[2] - z];
