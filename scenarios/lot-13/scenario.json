@@ -89,11 +89,12 @@
       "spot": "at the wheel",
       "beats": [
         {"move":"cover","with":"dark","seconds":0},
-        {"move":"slide","thing":"suv","to":[41,-8.4],"seconds":0},
+        {"move":"slide","thing":"suv","to":[41,-0.13,-8.4],"seconds":0},
         {"move":"slide","thing":"valet","to":[0.4,0.3],"seconds":0},
         {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"appear","thing":"headlight"},
+        {"move":"appear","thing":"dials and screens"},
         {"move":"appear","thing":"small car"},
         {"move":"carry","by":"suv"},
         {
@@ -133,6 +134,11 @@
         {"move":"appear","thing":"keys in hand"},
         {
           "together": [
+            {"inOrder":[
+              {"move":"spin","thing":"rev counter needle","speed":112,"seconds":0.2},
+              {"move":"spin","thing":"rev counter needle","speed":0,"seconds":0.2},
+              {"move":"hide","thing":"dials and screens"}
+            ]},
             {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
             {"inOrder":[{"pause":0.45},{"move":"look","at":[2.95,0.98,-6.5]}]},
             {"inOrder":[{"pause":1.15},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
@@ -148,12 +154,12 @@
         {
           "together": [
             {"move":"walk","to":[3.36,-7.62],"look":[2.82,1.0,-7.15]},
-            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.17,0.05],"on":"driver door","pose":"grip"}]}
+            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.06,0.06],"on":"driver door","pose":"grip"}]}
           ]
         },
         {
           "together": [
-            {"move":"shut","thing":"driver door","seconds":1.1},
+            {"move":"shut","thing":"driver door","seconds":1.1,"rocks":0.1},
             {"move":"walk","to":[3.58,-7.66],"look":[3.1,1,-6.8]},
             {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
           ]
@@ -215,7 +221,7 @@
             {
               "move": "walk",
               "note": "one long stroll from the red carpet to the counter, looking up and around on the way",
-              "via": [[0.12,-4.2],[0.2,2.6]],
+              "via": ["on the red carpet",[0.2,2.6]],
               "to": "at reception",
               "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[6,1,9.5],[-6,1.2,12]],
               "look": [1.95,1.5,11.6],
@@ -276,7 +282,7 @@
             {"move":"face","face":"worried"},
             {
               "together": [
-                {"speaker":"carter","line":"Um..."},
+                {"speaker":"carter","line":"Um…"},
                 {"inOrder":[{"pause":0.3},{"move":"look","at":[2.15,1.28,10.93]}]}
               ]
             },
@@ -290,7 +296,7 @@
         "prompt": "What does “{greeting.text}” mean?",
         "correct": "B",
         "options": [
-          {"id":"A","label":"Welcome in, madam.","reply":"No. He said welcome in.","next":"welcome in"},
+          {"id":"A","label":"Welcome in, madam.","reply":"He said welcome in.","next":"welcome in"},
           {"id":"B","label":"Good evening madam, what is your name?","reply":"He asked what your name was.","next":"on the list"},
           {"id":"C","label":"How are you tonight, madam?","reply":"He asked how you are tonight.","next":"feeling great"},
           {"id":"D","label":"Watch your step, madam.","reply":"He told you to watch your step.","next":"watching her step"}
@@ -421,7 +427,7 @@
     "on the list": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Agent C-... I mean, I’m Cornucopia Vanderschnoot."},
+        {"speaker":"carter","line":"Agent C-… I mean, I’m Cornucopia Vanderschnoot."},
         {"together":[{"move":"pose","thing":"concierge","pose":"grip"},{"inOrder":[{"pause":0.2},{"sound":"audio/typing.mp3"}]}]},
         {"pause":1.4},
         {"move":"pose","thing":"concierge","pose":"stand"},
@@ -523,7 +529,7 @@
         {"move":"pose","thing":"valet","pose":"stand","seconds":0},
         {
           "together": [
-            {"move":"slide","thing":"valet","via":[[-0.1,-7.5]],"to":[1.4,-7.8]},
+            {"move":"slide","thing":"valet","via":[[-0.64,0,-4.42],[-0.6,-0.13,-4.6],[-0.1,-0.13,-7.5]],"to":[1.4,-0.13,-7.8]},
             {
               "inOrder": [
                 {"move":"reach","thing":"right arm","to":[-4.15,1.4,14.062],"pose":"point"},
@@ -677,7 +683,7 @@
         {"speaker":"carter","line":"Me? Wow! And I’m not even wearing that much makeup."},
         {"move":"pose","thing":"admirer","pose":"raise"},
         {"pause":0.5},
-        {"speaker":"admirer","line":"Interesting..."},
+        {"speaker":"admirer","line":"Interesting…"},
         {"pause":0.4},
         {"move":"pose","thing":"admirer","pose":"stand"},
         {"pause":0.4},
@@ -698,15 +704,15 @@
       "explanation": "{capital.city} is the capital of {capital.country}. He would have shown you the photographs."
     },
     "loves the first": {
-      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.wrongA}, right?"}],
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.wrongA}, right?"}],
       "next": "dismissed"
     },
     "loves the second": {
-      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.wrongB}, right?"}],
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.wrongB}, right?"}],
       "next": "dismissed"
     },
-    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.wrongC}, right?"}],"next":"dismissed"},
-    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.country}, right?"}],"next":"charmed"},
+    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.wrongC}, right?"}],"next":"dismissed"},
+    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.country}, right?"}],"next":"charmed"},
     "dismissed": {
       "beats": [
         {"move":"pose","thing":"admirer","pose":"palm"},
@@ -744,7 +750,7 @@
           "together": [
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":4.5},{"speaker":"director","line":"Weird. Anyways..."}]}
+            {"inOrder":[{"pause":4.5},{"speaker":"director","line":"Weird. Anyways…"}]}
           ]
         }
       ],
@@ -795,7 +801,7 @@
         "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
         "correct": "B",
         "options": [
-          {"id":"A","label":"$1","reply":"Less than a dollar.","next":"just a banana"},
+          {"id":"A","label":"Less than $1","reply":"Less than a dollar.","next":"just a banana"},
           {"id":"B","label":"$6.2 million","reply":"Six point two million dollars.","next":"six million"},
           {"id":"C","label":"$120,000","reply":"A hundred and twenty thousand dollars.","next":"no way"},
           {"id":"D","label":"$4.2 million","reply":"Four point two million dollars.","next":"way too much"}
@@ -847,9 +853,10 @@
         {"move":"reach","thing":"hand with the banana","inFront":[0.12,-0.1,0.46],"turn":8},
         {"pause":0.3},
         {"move":"look","at":[-18.925,1.5,4.35]},
-        {"together":[{"speaker":"carter","line":"Here."},{"move":"walk","to":[-17.95,4.13],"look":[-18.925,1.4,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.12,0.62],"turn":0}]},
-        {"pause":0.4},
-        {"together":[{"move":"act","take":"the guard has it"},{"move":"reach","thing":"right arm","inFront":[0.02,-0.12,0.62],"pose":"take","seconds":0}]},
+        {"together":[{"speaker":"carter","line":"Here."},{"move":"walk","to":[-17.8,4.1],"look":[-18.925,1.35,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.12,0.62],"turn":0},{"inOrder":[{"pause":0.5},{"move":"pose","thing":"guard","pose":"reach"}]}]},
+        {"pause":0.2},
+        {"together":[{"move":"look","at":[-18.9,1.28,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.27,0.86],"turn":-10,"note":"into his left hand"}]},
+        {"together":[{"move":"act","take":"the guard has it"},{"move":"reach","thing":"right arm","inFront":[0.1,-0.27,0.86],"pose":"take","seconds":0}]},
         {
           "together": [
             {"move":"reach","thing":"right arm","away":true},
@@ -859,7 +866,7 @@
         {
           "together": [
             {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},
-            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas with it"}]}
+            {"inOrder":[{"pause":0.3},{"together":[{"move":"act","take":"over to the canvas with it"},{"move":"pose","thing":"guard","pose":"stand"}]}]}
           ]
         },
         {"move":"act","take":"taping up hers"},
@@ -870,14 +877,14 @@
     "philistine": {
       "beats": [
         {"speaker":"guard","line":"Six point two MILLION. I was supposed to guard it with my fucking LIFE."},
-        {"speaker":"carter","line":"Oh my god."},
+        {"speaker":"carter","line":"Oh my God."},
         {"move":"act","take":"another from her purse"},
         {"move":"look","at":[-18.04,0.9,4.15],"note":"down into her purse, which has no picture yet"},
         {"pause":0.4},
         {"move":"reach","thing":"hand with the banana","inFront":[0.12,-0.1,0.46],"turn":8},
         {"pause":0.3},
         {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"at the banana","look":[-17.375,1.43,3.2]}]},
-        {"together":[{"move":"reach","thing":"hand with the banana","to":[-17.4485,1.2193,3.5114],"turn":10.3704},{"inOrder":[{"pause":0.2},{"move":"reach","thing":"left arm","to":[-17.1411,1.0446,3.5884],"pose":"pinch","turn":30.112}]}]},
+        {"together":[{"move":"reach","thing":"hand with the banana","to":[-17.4703,1.06,3.5687],"turn":14,"note":"down, where her left hand takes it"},{"move":"reach","thing":"left arm","to":[-17.1411,1.0446,3.5884],"pose":"pinch","turn":30.112}]},
         {"move":"act","take":"putting one back"},
         {"pause":0.2},
         {"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]},

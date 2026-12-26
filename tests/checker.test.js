@@ -19,6 +19,14 @@ for (const name of scenarioNames({ hidden: true })) {
 }
 
 const mistakes = {
+  'an inside from the top down': [
+    (_, rooms) => (Object.values(Object.values(rooms)[0].things)[0].inside = { outline: [[1, 0.5, -1, 1], [0, 0.5, -1, 1]] }),
+    /needs the "outline" of its "inside" from the bottom up/,
+  ],
+  'an inside that lets in more light than there is': [
+    (_, rooms) => (Object.values(Object.values(rooms)[0].things)[0].inside = { outline: [[0, 0.5, -1, 1], [1, 0.5, -1, 1]], letsIn: 2 }),
+    /needs "letsIn" to be from 0/,
+  ],
   'an answer that leads nowhere': [
     ({ scenes }) => (scenes.gate.question.options[0].next = 'dragon'),
     /leads to "dragon", which does not exist/,

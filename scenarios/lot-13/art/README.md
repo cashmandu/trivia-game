@@ -115,7 +115,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `dealer` | 0.84 x 1.82 | standing | `art` |
-| `dealer-talk` | 0.84 x 1.82 | talking, a strip of 3 | look `talk` |
+| `dealer-talk` | 0.84 x 1.82 | talking with his arms down, a strip of 3: only his mouth moves | look `talk` |
 | `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
 | `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 6 | look `cross` |
 | `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 8 | look `leave` |
@@ -138,7 +138,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `auctioneer` | 1.01 x 1.88 | standing | `art` |
-| `auctioneer-talk` | 1.01 x 1.88 | talking, a strip of 3 | look `talk` |
+| `auctioneer-talk` | 1.01 x 1.88 | talking as he stands, a strip of 3: only his mouth moves | look `talk` |
 | `auctioneer-cross` | 1.01 x 1.88 | walking sideways | look `cross` |
 | `auctioneer-leave` | 1.01 x 1.88 | walking away, a strip of 8 | look `leave` |
 | `auctioneer-raise` | 1.01 x 1.88 | gavel up | look `raise` |
@@ -245,7 +245,8 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-palm` | horrified, one hand up | look `palm` |
 | `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `museum-guard-startled` | hands up in fright | look `startled` |
-| `museum-guard-taping` | seen from the side: takes a banana out of his jacket, holds it to the wall, tapes it and lets go. 41 pictures. then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
+| `museum-guard-hand` | holds out his left hand for the banana | look `reach` |
+| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
 | `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `another from her purse` |
 
 ### Carter's legs

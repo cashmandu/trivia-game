@@ -255,10 +255,10 @@ export class Stage {
     if (this.rings.length > MOST_RINGS) this.rings.splice(this.rings.indexOf(this.rings.reduce((a, b) => (b.power < a.power ? b : a))), 1);
   }
 
-  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1. */
-  startle(at, power) {
+  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1, and rocks how much of it a car feels. */
+  startle(at, power, rocks = 1) {
     startle(this, at, power);
-    shake(this, at, power);
+    shake(this, at, power * rocks);
   }
 
   /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */
@@ -460,6 +460,7 @@ function makeThing(name, def) {
     with: null, // what it comes and goes with
     part: def.part ?? null, // what it does as a part of a vehicle
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
+    inside: def.inside ?? null, // where in it the light outside hardly gets: { outline, letsIn }
     ride: newRide(def), // how its body gives, for a car with springs, what hangs and what lies loose
     carried: null, // what it goes along with
     velocity: null, // metres a second, once it has been launched

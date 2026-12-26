@@ -29,5 +29,6 @@ A **brass loupe** that he raises to his eye, in his right hand. He parts the cur
 
 ## Watch out for
 
+- One face: in Lot 13 every picture of him from the front has the head of the standing one, made with [`dealer_face.py`](../../workshop/archive/people/dealer_face.py). He talks with his arms down, and only his mouth moves. A new pose needs that head too.
 - In Lot 13 his way round the easel to the curtain is slantwise, so he has a picture for that, `dealer-depart`, made from `M4` with [slantwise.py](../../workshop/archive/people/slantwise.py).
 - Next to the concierge: same age, same hair. The moustache, the green tie and the black jacket tell them apart.
