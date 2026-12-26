@@ -1,5 +1,5 @@
 // Is it ready for a pull request? Runs every check of the workshop on a
-// mission, and on main as well, and lists only what your change made worse.
+// mission, and on main without your change, and lists only what it made worse.
 //
 //   npm run ready -- <scenario> [scenario ...]
 //   node workshop/tools/ready.mjs <scenario> [--everything] [--speed] [--main <folder>]
@@ -9,7 +9,7 @@
 //
 // --everything   lists what was there before you as well, for a new mission or a review
 // --speed        also compares how fast pictures are drawn; let nothing else run meanwhile
-// --main         a folder with the version to compare with, if not the newest main
+// --main         a folder with the version to compare with, if not main
 //
 // Takes about 3 minutes a mission, and 5 more for the tests, on four processors.
 
@@ -26,6 +26,7 @@ const ROOT = resolve(HERE, '../..');
 const SHARED = ['engine', 'moves', 'interface', 'shared']; // folders that reach every mission
 const AT_ONCE = Math.min(4, cpus().length);
 const SLOWER = 0.05; // part of the time to draw a picture that nobody can measure reliably
+const BROKEN = 'could not run'; // how a tool that stopped with an error is listed
 const running = new Set();
 const TOOLS = {
   tuning: 'fine-tuning that is missing',
@@ -58,11 +59,13 @@ try {
 }
 process.exitCode = bad ? 1 : 0;
 
-/** The newest main in a folder of its own, or null without git or the internet. */
+/** The main that this branch started from or last brought in, in a folder of its own, or null without git. */
 function checkOut() {
   attempt(() => git('fetch', '--quiet', 'origin', 'main'));
+  const newer = Number(attempt(() => git('rev-list', '--count', 'HEAD..origin/main')));
+  if (newer) console.log(`Main has ${newer} newer ${newer === 1 ? 'change' : 'changes'}. Bring them in first (git merge origin/main) and run this again after that, because only then it counts.\n`);
   const folder = join(mkdtempSync(join(tmpdir(), 'ready-')), 'main');
-  return attempt(() => (git('worktree', 'add', '--detach', '--quiet', folder, 'origin/main'), folder));
+  return attempt(() => (git('worktree', 'add', '--detach', '--quiet', folder, git('merge-base', 'HEAD', 'origin/main')), folder));
 }
 
 /** The missions that what you changed can be seen in. */
@@ -106,11 +109,11 @@ async function play(names) {
 
 /** Lists what one tool finds now and did not find before. */
 function report(name, about, now, old) {
-  const known = counted(old ? findings(old) : []);
+  const earlier = counted(old ? findings(old) : []);
   const fresh = findings(now).filter(({ key }) => {
-    const left = known.get(key) ?? 0;
-    if (left) known.set(key, left - 1);
-    return !left;
+    const left = earlier.get(key) ?? 0;
+    if (left) earlier.set(key, left - 1);
+    return !left || key.startsWith(BROKEN);
   });
   bad += fresh.length;
   console.log(`${fresh.length ? '✗' : '✓'} ${name}: ${about}${fresh.length ? '' : ': nothing new'}`);
@@ -118,7 +121,9 @@ function report(name, about, now, old) {
 }
 
 /** What a tool found, a line each. Seconds and sizes don't count as a difference: they shift with every change. */
-const findings = (said) => said.split('\n').filter(Boolean).map((text) => ({ text, key: text.replace(/\d+(\.\d+)?/g, '#') }));
+function findings(said) {
+  return said.split('\n').filter(Boolean).map((text) => ({ text, key: text.replace(/\d+(\.\d+)?/g, '#') }));
+}
 
 function counted(list) {
   const times = new Map();
@@ -159,7 +164,7 @@ function start([program, ...rest]) {
     child.stdout.on('data', (data) => (said += data));
     child.stderr.on('data', (data) => (wrong += data));
     child.on('close', (code) => {
-      if (code && wrong) said += `\ncould not run: ${/^\w*Error: .*/m.exec(wrong)?.[0] ?? wrong.trim().split('\n')[0]}\n`;
+      if (code && wrong) said += `\n${BROKEN}: ${/^\w*Error: .*/m.exec(wrong)?.[0] ?? wrong.trim().split('\n')[0]}\n`;
       done(said);
     });
   });
