@@ -56,9 +56,11 @@ People are flat painted figures that always face the camera, in a room that is 3
 
 ### Turning
 
-- Eyes, then head, then shoulders, 1/6 second each.
+- **In new scenes, whoever looks somewhere turns the head and not the body.** Up from a book, at a screen, at Carter, over to someone else: the body, the arms and the legs stay the very same picture, and what the hands were at goes on. Make a set of heads for one body, and join two of them with a strip in `changes`, such as the head half way with the eyes shut. For someone with hands on a table add `"keeps": true` to it, so that the hands stay too. The concierge in Lot 13 is the example: [`looks.py`](../../workshop/archive/takes/concierge/lot-13/looks.py). Nothing does this by itself, and the people who are in the game already stay as they are, unless someone asks for it.
+- When the whole person turns: eyes, then head, then shoulders, 1/6 second each.
 - Through the side views there are pictures for: front, half-turned, side, half-turned away, back. Never flip from front to back in one picture.
 - When somebody sets off, 1/12 second for each side, during the first step. `slide` says which way they are about to go, so they have turned before they really move and never glide off while still facing us.
+- Somebody who has had enough of Carter and walks off doesn't look back at her when they arrive. Give that `slide` `"stayTurned": true`, and they stay turned the way they went.
 
 ### Walking and running
 
@@ -140,6 +142,8 @@ A person is one flat picture, so somebody who stands behind a counter has their 
 2. **Their forearms and hands,** a thing of its own: a `panel` with `"soft": true` and [`with` and `during`](../../scenarios/README.md#things-that-come-and-go-together), so that it comes and goes with that pose by itself. Its base is at the tips of the fingers, a finger's thickness over the keys, and `tip` leans it back to the elbows, about -75 degrees. So it lies where real forearms do, and the hands stay on the keys from wherever one looks.
 
 Only the hands move, and the forearms a little with them, in 3 or 4 pictures at 6 a second, never both down at once for long. Put what they work on 20 to 30 cm from the edge on their side. A screen may hide the hands, but not the way to them: one has to see a forearm that comes over the edge of the table and goes on to the keys. Add pictures in between (`changes`) for the hands on the way there, and look at it from above with `workshop/tools/peek.mjs`, because from the front one can't tell whether the fingers are on the keys or beside them. The concierge in Lot 13 does all of this. [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py) made his pictures out of his own sleeves and gloves, and works out where the panel goes.
+
+When a hand goes to something else on the table, such as a mouse, it has to end on it as seen from Carter's eye, and lie over it, not behind it. The pictures for that are a `strip` on a longer panel that leans less, and a take gives it `at` and `tip` with every picture.
 
 What went wrong before: he typed with an arm that hung down behind the counter, while his keyboard stood on top of it.
 

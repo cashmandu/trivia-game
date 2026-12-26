@@ -280,7 +280,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
-| `with`, `during` | Only there while another thing is, or while that person holds a pose. See [Things that come and go together](#things-that-come-and-go-together) |
+| `with`, `during` | Only there while another thing is, or while that person holds a pose, or one of several. See [Things that come and go together](#things-that-come-and-go-together) |
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
@@ -359,7 +359,7 @@ A pose can have a strip of its own with the mouth moving, in `talk`. It shows wh
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
-**Pictures in between** take someone from one picture to another in steps, such as half-turned on the way round. Use whole pictures of them, not ones pieced together from cut-out arms, and leave them out if you have none. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
+**Pictures in between** take someone from one picture to another in steps, such as half-turned on the way round. Use whole pictures of them, not ones pieced together from cut-out arms, and leave them out if you have none. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise. `"keeps": true` is for a way on which only the head moves: hands that lie on a table [as a thing of their own](#things-that-come-and-go-together) stay there.
 
 ```json
 "changes": [
@@ -380,7 +380,7 @@ One strip does for both ways: it plays backward to go back. It takes as long as 
 
 `art` is the front. `views` can have `quarter` (half turned, front showing), `side`, `quarterBack` (half turned, back showing) and `back`. Draw the first three heading right; they are flipped for left. All are optional, and a missing one falls back to the nearest. While someone is in sight they never skip a side, so with only some of the pictures they keep the one they show until they are out of the picture. Someone who walks, poses, or talks towards us shows their `looks` instead.
 
-**People who face us** and then go somewhere turn round on the way with `"facing": "camera"`. Give them `views` too. They face whoever is on the feed, and when they set off to a side or away, or stop, they turn through the pictures of the sides in between, one each frame, instead of flipping. With a `slide` they turn during the first step, before they have really moved. A view can have a picture for `left` too, for a flower or a badge that must not change sides: `"quarter": { "art": "art/buyer-quarter.png", "left": "art/buyer-quarter-left.png" }`. People who face their own way, with `facing` in degrees or a direction, turn through their sides in the same way.
+**People who face us** and then go somewhere turn round on the way with `"facing": "camera"`. Give them `views` too. They face whoever is on the feed, and when they set off to a side or away, or stop, they turn through the pictures of the sides in between, one each frame, instead of flipping. With a `slide` they turn during the first step, before they have really moved. Once they are there they turn back to us, which suits somebody who only steps aside. **Whoever leaves for good gets `"stayTurned": true` on that `slide`:** they go on facing the way they went. Put them back in the pose `stand` as they set off, because a pose shows them from the front, and give them the view that they then show, mostly `back`. A view can have a picture for `left` too, for a flower or a badge that must not change sides: `"quarter": { "art": "art/buyer-quarter.png", "left": "art/buyer-quarter-left.png" }`. People who face their own way, with `facing` in degrees or a direction, turn through their sides in the same way.
 
 Someone who faces a friend can also talk and pose without turning to us. Give that view its own `looks`, and `blink` if you have it, made from that side and flipped along with it:
 
@@ -581,7 +581,7 @@ A whole street or the city outside a window is many things, walls and floors. Le
 
 `{ "move": "hide", "thing": "museum front" }` takes the house away too, and every wall, floor and puddle with `"with": "museum front"`. Unlike a part, something `with` another thing keeps its own place and can move about, and a `hidden` of its own still counts. Do it where nobody can see it happen. It is for what would otherwise be in the way, such as a street right behind a window that looks out over the city, and it saves the time to draw what a scene is done with. What such a thing is `with` can't itself be `with` another.
 
-With `during`, it is only there while the person it is `with` holds that pose, once they have got to it: `"with": "clerk", "during": "grip"`. That is for hands at work on a table, which are a picture of their own: see [Hands at work on a table](../docs/guides/animation.md#hands-at-work-on-a-table).
+With `during`, it is only there while the person it is `with` holds that pose, once they have got to it: `"with": "clerk", "during": "grip"`. Several poses go in a list, such as `["grip", "raise"]`, and with `"keeps": true` on the pictures in between, in the person's `changes`, it stays in sight on the way from one to the other too. That is for hands at work on a table, which are a picture of their own: see [Hands at work on a table](../docs/guides/animation.md#hands-at-work-on-a-table).
 
 ### Takes
 

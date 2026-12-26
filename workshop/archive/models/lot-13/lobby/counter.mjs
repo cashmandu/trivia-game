@@ -78,7 +78,7 @@ save('keycard', 'A black key card with a gold edge and a small gold emblem, 86 b
   [-1, 1].map((s) => ({ name: 'emblem', skin: [[[0, 0.0175], [0.0095 * s, 0.027]], [[-0.0095 * s, 0.027], [0, 0.0365]]].map((row) => row.map(([x, y]) => [x, y, -0.0015 * s])), ...GOLD })),
 ]);
 
-// --- The alarm on the wall beside the reception: a red lamp on a brass bracket. Lit, only its glass is another one. ---
+// --- The alarm on the wall beside the reception: a red lamp on a brass bracket. Lit, only its glass is another one. Not in the game now. ---
 {
   const GLASS = [[0.055, 0.12, 0.12], [0.13, 0.12, 0.12], [0.165, 0.1, 0.1], [0.185, 0.06, 0.06], [0.19, 0.01, 0.01]];
   const lamp = (name, about, glass, wider) => save(name, about, [0.16, 0.2, 0.16], [

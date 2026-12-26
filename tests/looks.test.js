@@ -272,3 +272,28 @@ test('someone who walks off turns with the first step, instead of moving along w
   assert.ok(seen.leave < 0.2, `he had already gone ${seen.leave.toFixed(2)} m`);
   assert.ok(gone('quarter').leave > 0, 'without a picture of his back standing still, he waits until he really goes');
 });
+
+test('someone who walks off turns back to us, unless they are to stay turned the way they went', () => {
+  const pictures = ['front', 'quarter', 'side', 'quarterBack', 'back', 'leave'];
+  const art = new Map(pictures.map((name) => [name, { name, piece() {} }]));
+  const after = (more) => {
+    const views = Object.fromEntries(['quarter', 'side', 'quarterBack', 'back'].map((name) => [name, name]));
+    const man = { size: [0.6, 1.8], at: [0, 5], facing: 'camera', art: 'front', looks: { leave: 'leave' }, views };
+    const stage = new Stage({ room: { spots: { here: { at: [0, 0], look: [0, 1, 5] } }, things: { man } } });
+    stage.enter('room');
+    stage.standAt('here');
+    const it = stage.thing('man');
+    const settings = withDefaults(moves.slide, { thing: 'man', to: [2, 9], ...more });
+    const seconds = moves.slide.pace(stage, settings);
+    const step = moves.slide.start(stage, { ...settings, seconds });
+    const seen = [];
+    for (let i = 0; i <= Math.ceil(seconds * 12) + 24; i++) {
+      step(Math.min(1, i / (seconds * 12)));
+      stage.update(1 / 12);
+      seen.push(artFor(it, art, stage.camera.eye, stage.time).picture.name);
+    }
+    return seen.slice(seen.lastIndexOf('leave') + 1).filter((one, i, all) => one !== all[i - 1]);
+  };
+  assert.deepEqual(after({}), ['back', 'quarterBack', 'side', 'quarter', 'front']);
+  assert.deepEqual(after({ stayTurned: true }), ['back']);
+});

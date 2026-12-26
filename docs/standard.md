@@ -26,7 +26,7 @@ The whole guide is [animation.md](guides/animation.md), and the numbers are in [
 
 1. **Only what acts changes.** Every other pixel of a person stays the very same from one picture to the next. Start a pose from the standing picture and run `pixels.py lock` on it.
 2. **Never cut a painted person up to turn the arms or the head.** It was tried, and people seemed to change shape. Take a figure from a sheet, or ask for one.
-3. **While someone talks, only the mouth and the eyes move.**
+3. **While someone talks, only the mouth and the eyes move.** In new scenes, **whoever looks somewhere turns the head and not the body** ([how](guides/animation.md#turning)). Leave the people who are there already as they are.
 4. Gestures and talking use 6 pictures a second. Walking, running and falling use 12.
 5. **Nobody flips from front to back.** They turn through their side views.
 6. **A walk is 8 pictures, a run 4 to 8**, with two different steps, tied to the ground with `stride`, so that feet don't slide. **Legs go as fast as real ones:** about 2 steps a second, and 3 when they run. So someone with steps of 60 cm needs a `pace` of 1.2 metres a second, not the 2.4 of the camera. `steps.mjs` finds everyone whose legs don't fit how fast and how far they go.

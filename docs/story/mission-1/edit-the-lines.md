@@ -25,7 +25,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 1. **Before the first edit,** look at the open pull requests, because others edit this file too. If one changes the same line, tell your person and ask which to keep. Then compare the left column with `scenarios/lot-13/scenario.json` on the latest `main`. If a line has changed since, update both columns, except where someone has already edited the right one.
 2. **Write what your person says into the right column only.** To take a line out, empty its right side. For a new line, add a row with an empty left side.
 3. **When they are done,** the rows where the two sides differ are the changes. Put them into `scenario.json`, `scenarios/lot-13/script.md` and [the whole script](script.md). They are for Lot 13 only.
-4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
+4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
 5. **Show your person the scenes before anything is merged.** In the same pull request, copy the right column to the left, so that the next edit starts from what the game says.
 
 ## 1. Outside the museum
@@ -48,7 +48,6 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Oh my God. It smells like money in here. | **CARTER:** Oh my God. It smells like money in here. |
 | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. |
 | **CARTER:** Roger roger. | **CARTER:** Roger roger. |
 | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. |
@@ -87,14 +86,14 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked how old you are. | **DIRECTOR:** He asked how old you are. |
-| **CARTER:** Rude. I’m twenty-nine, I know I look younger. | **CARTER:** Rude. I’m twenty-nine, I know I look younger. |
+| **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. | **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. |
 | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… |
 
 ### After any wrong answer
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! | **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! |
+| **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! | **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! |
 | **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
 
 ### Answer B: Good evening madam, what is your name? (right)
