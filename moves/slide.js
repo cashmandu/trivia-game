@@ -1,3 +1,4 @@
+import { toDegrees } from '../engine/camera.js';
 import { steady } from './ease.js';
 import { rampOf, speedOf, walkTime } from './pace.js';
 import { pathThrough } from './path.js';
@@ -14,6 +15,7 @@ export default {
     to: { type: 'place', required: true },
     hurry: { type: 'flag', about: 'true for twice the usual pace: someone running' },
     leap: { type: 'places', default: [], about: 'two places on the way, such as the edge of a stage and the floor before it, in metres with their heights: they jump from one to the other without stopping' },
+    stayTurned: { type: 'flag', about: 'true for someone who walks off and has nothing more to say to us: they go on facing the way they went once they are there, instead of turning back to us' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace of someone walking' },
   },
   pace: (stage, settings) => usual(stage, settings, route(stage, settings)),
@@ -25,10 +27,12 @@ export default {
     if (path.length < 0.001) return () => {};
     const along = (t) => steady(t, ramp) * path.length;
     const first = path.length > 2 * FIRST_STEP && seconds > 0 && direction(path.at(0), path.at(FIRST_STEP));
+    const facing = settings.stayTurned && facingAlong(direction(path.at(Math.max(0, path.length - FIRST_STEP)), path.at(path.length)));
     const leap = settings.leap.length === 2 && leaping(path, along, seconds, settings.leap.map((place) => stage.place(place)));
     return (t) => {
       moving.at = path.at(along(t));
       moving.headed = first && along(t) < FIRST_STEP ? first : null; // they turn that way with the first step, not after it
+      if (settings.stayTurned) [moving.facesCamera, moving.yaw] = [false, facing];
       if (!leap) return;
       moving.at[1] = leap.height(t);
       moving.leaping = leap.isUp(t); // their legs keep the stride they left the ground with
@@ -42,6 +46,9 @@ function direction(from, to) {
   const far = Math.hypot(east, north) || 1;
   return [east / far, north / far];
 }
+
+/** The "facing" of someone who looks where they go, in degrees. */
+const facingAlong = ([east, north]) => toDegrees(Math.atan2(east, north)) - 180;
 
 /** A jump on the way, from one place to another, each [x, y, z]: when it is, and how high they are at any time. */
 function leaping(path, along, seconds, [from, to]) {

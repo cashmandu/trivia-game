@@ -238,15 +238,15 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I love that city
   - Guest: "Educated and dashing! Allow me to show you my yacht. My wife prefers the other one."
   - Carter: "Ew."
   - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
-  - Director (scoffing): "Men."
+  - Director (scoffing), right after him: "Men."
 
-After every wrong answer the guest scoffs and walks back to his group. Guest: "I mistook you for a woman who could read a map." Director: "Weird. Anyways…"
+After every wrong answer the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
 ## A little art
 
-*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there.*
+*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there. The Director goes on talking while she walks.*
 
 **Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
 
