@@ -56,10 +56,6 @@ for x0, x1 in ((-46, CROSSING[0]), (CROSSING[1], 46)):
     for v0 in (2.2, WIDE - 2.3): floor(x0, NORTH - v0 - 0.12, x1, NORTH - v0, UP, color=PAINT, art=dashes, repeat=[4, 0.12])
 stripes = [[1.4, 5.4, 0.42 + k, 0.92 + k] for k in range(11)] + [[6.3, 6.7, 2.35, 5.66], [0.1, 0.5, 5.86, WIDE - 2.35]]  # and a line to stop at on each side
 picture, solid = worn(7.6, WIDE, stripes, 0.04, 36); floor(CROSSING[0], SOUTH, CROSSING[1], NORTH, UP, color=PAINT, art=save_art('street-crossing', picture, 3, solid))
-# nobody parks in front of the museum: a yellow zigzag and two yellow lines
-ppm = 50; h, w = round(0.42 * ppm), 2 * ppm; u = (np.arange(w) + 0.5) / ppm; zigzag = np.where(u < 1, u, 2 - u) * 0.3 + 0.06; solid = np.abs((np.arange(h)[:, None] + 0.5) / ppm - zigzag) < 0.055
-floor(-4.6, NORTH - 2.14, 8.4, NORTH - 1.72, UP, color=YELLOW, art=save_art('street-yellow', np.ones((h, w, 3)) * hexa(YELLOW), 2, solid), repeat=[2, 0.42])
-for off in (0.38, 0.62): floor(-4.6, NORTH - off - 0.1, 8.4, NORTH - off, UP, color=YELLOW)
 
 # --- iron: covers and drains in the road, lids in the sidewalk
 def iron(name, wide, tall, draw):
