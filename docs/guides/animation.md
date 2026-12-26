@@ -35,7 +35,7 @@ People are flat painted figures that always face the camera, in a room that is 3
 
 - **Breath:** the chest and shoulders rise by one pixel (0.012 m in this style), hold, and drop again. Once every 4.6 to 6.2 seconds, everybody at a different time. Head and legs don't move.
 - **Blink:** 1/6 second, about every 4 seconds.
-- **A glance or a gesture:** one person in the room at a time, once in 10 to 24 seconds. Never within 2 seconds of walking, talking or posing.
+- **A glance or a gesture:** one person in the room at a time, once in 10 to 24 seconds. Never within 2 seconds of walking, talking or posing. For glances, whoever speaks or poses needs `"settles": 2` for that.
 - These happen by themselves (`engine/idle.js`). A gesture that the player must see is a `pose` in the scene. One that is only nice to see at the right moment is a `gesture`, and heads that turn to Carter are a `notice`.
 
 ### Talking

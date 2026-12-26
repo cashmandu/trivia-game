@@ -228,6 +228,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `views` | Pictures of someone from other sides. With them, `"facing"` can also be `"camera"`. See below |
 | `blink` | The front of someone again, with their eyes shut. See below |
 | `idle` | `true` for someone who breathes, blinks and looks aside now and then while they stand still, or `"seated"` on a chair. See below |
+| `settles` | How many seconds someone who is `idle` stands before they glance aside, after they walked, spoke or posed: `2`. Without it they may look away for a moment between two things they do |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `stride` | Metres that one step covers in the pictures of them walking. See below |
 | `pace` | How many metres a second they walk, or walk and hurry: `1.2` or `[1.2, 3.4]`. See below |

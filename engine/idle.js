@@ -21,7 +21,7 @@ const AT_ONCE = 1; // gestures in one room
 const BETWEEN = [10, 24]; // seconds from one gesture to the next, shortest and longest
 export const FIRST = 3; // seconds in a room before the first gesture
 const REST = 40; // seconds before the same person makes another
-const SETTLED = 2; // seconds someone stands before they feel like one, or look aside, after they walked, spoke or posed
+const SETTLED = 2; // seconds someone stands before they feel like one, after they walked, spoke or posed
 const BLINK = 0.17; // seconds, two pictures
 const LOWERED = 0.02; // metres their head is down in a nod when their eyes shut
 const OPEN = 4; // seconds from one blink to the next, more or less
@@ -173,13 +173,13 @@ function lookAbout(stage, people) {
     }
     if (!ease) {
       thing.restUntil = Math.max(thing.restUntil, time + SETTLED);
-      thing.calmFrom = time + SETTLED;
+      thing.calmFrom = time + thing.settles;
       if (!looks) thing.glance = 0; // eyes on whoever they speak to
       continue;
     }
     const seed = seedOf(thing.name);
     const seated = thing.idle === 'seated';
-    const settled = !(time < thing.calmFrom); // nobody looks away for a moment between two things they do
+    const settled = !(time < thing.calmFrom); // or they look away for a moment between two things they do
     const aside = thing.views && !looks && settled ? resting(seed, 6, time, (14 + scatter(seed, 8) * 20) * (seated ? PATIENT : 1), 0.01) : 0;
     if (!looks) thing.glance = Math.abs(aside) > (seated ? 0.85 : 0.7) ? Math.sign(aside) * GLANCE : 0;
     if (thing.gestures.length && time >= thing.restUntil) willing.push(thing);

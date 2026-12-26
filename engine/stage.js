@@ -471,6 +471,7 @@ function makeThing(name, def) {
     talking: false,
     pose: 'stand',
     idle: def.idle ?? false, // breathes and shifts about while standing still
+    settles: def.settles ?? 0, // seconds they stand before they glance aside, after they walked, spoke or posed
     stride: def.stride ?? null, // metres of ground a step covers in the pictures of them walking
     pace: def.pace && [def.pace].flat(), // metres a second they walk and hurry, so that their legs go at a natural rate
     eyes: def.eyes ?? null, // where the eyes are on "art"
