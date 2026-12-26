@@ -21,6 +21,7 @@ import { flyOn, isWithin, piecesOf, spaceOf } from './shards.js';
 import { flutter } from './paper.js';
 
 const GRAVITY = 9.8;
+const FACE = 0.84; // of somebody's height, how far up it is
 const FASTEST = 5; // metres a second anyone runs; more than this is being put somewhere
 const QUICKEST = 5.8; // steps a second
 const BOUNCES = 0.8; // metres a second; a loose bit that lands slower than this stays where it is
@@ -30,6 +31,12 @@ const GRIP = 0.7; // how much of its speed along the ground it keeps when it bou
 const HEAD = 0.4; // metres; no loose piece gets closer to the lens than this
 const KEPT = 0.12; // how much of its speed something keeps when it hits and breaks
 const SINCE = 0.06; // seconds since something burst, in the first picture that shows it
+
+/** Whose face "dealer's face" is, if one of these things has that name. */
+export function ownerOf(place, things) {
+  const [, name] = /^(.+)['’]s face$/.exec(place) ?? [];
+  return name && things.has(name) ? name : null;
+}
 
 export class Stage {
   /** rooms: the "rooms" part of a scenario's stage.json. */
@@ -137,15 +144,16 @@ export class Stage {
 
   /**
    * Where something is, as [x, y, z]. Accepts "camera", a spot, a thing (its
-   * middle), [x, z] on the floor, or [x, y, z].
+   * middle), somebody's face, as "dealer's face", [x, z] on the floor, or [x, y, z].
    */
   place(target) {
     if (Array.isArray(target)) return target.length === 2 ? [target[0], 0, target[1]] : [...target];
     if (target === 'camera') return this.camera.eye;
     const spot = this.room.spots?.[target];
     if (spot) return [spot.at[0], spot.floor ?? 0, spot.at[1]];
-    const thing = this.thing(target);
-    return [thing.at[0], thing.at[1] + thing.size[1] / 2, thing.at[2]];
+    const owner = this.things.has(target) ? null : ownerOf(target, this.things);
+    const { at: [x, y, z], size } = this.thing(owner ?? target);
+    return [x, y + size[1] * (owner ? FACE : 1 / 2), z];
   }
 
   /** Throw loose pieces out from a point: rubble, splinters, gore. */

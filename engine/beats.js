@@ -3,6 +3,7 @@
 // that is given the seconds since the last frame and returns true when done.
 
 import { moves, withDefaults } from '../moves/index.js';
+import { doorSounds, throughDoor } from './doorway.js';
 
 const WORDS_PER_SECOND = 2.9;
 const PAUSE_AFTER_LINE = 0.25;
@@ -25,22 +26,27 @@ export const beatTypes = {
   },
 
   // { "move": "fall", "thing": "piano", "onto": "camera" }
-  move(beat, { stage, onMove }) {
+  move(beat, { stage, sound, onMove }) {
     const move = moves[beat.move];
     if (!move) throw new Error(`There is no move called "${beat.move}"`);
     const settings = withDefaults(move, beat);
     const usual = move.pace?.(stage, settings); // seconds, for moves people make
     settings.seconds ??= usual;
     onMove?.({ beat, seconds: settings.seconds, usual });
+    const sounds = [...(move.sounds?.(stage, settings) ?? [])]; // each with the second it starts
     const step = move.start(stage, settings);
     let elapsed = 0;
     if (settings.seconds > 0) step(0);
     return (seconds) => {
       elapsed += seconds;
+      while (sounds.length && sounds[0][0] <= elapsed) sound.play(sounds.shift()[1]);
       step(settings.seconds > 0 ? Math.min(1, elapsed / settings.seconds) : 1);
       return elapsed >= settings.seconds - 1e-6;
     };
   },
+
+  // { "through": "west door", "to": "inside" } walks up to a door, opens it by hand and walks on.
+  through: (beat, world) => startBeat(throughDoor(beat, world.stage), world),
 
   // { "together": [ ...beats ] } runs them at once and ends with the last one.
   together(beat, world) {
@@ -115,6 +121,9 @@ export function startBeat(beat, world) {
   if (!type) throw new Error(`Not a beat this game knows: ${JSON.stringify(beat)}`);
   return beatTypes[type](beat, world);
 }
+
+/** The recordings a beat plays by itself, besides those it names. */
+export const recordingsOf = (beat) => (beatType(beat) === 'through' ? doorSounds(beat) : (moves[beat.move]?.recordings?.(beat) ?? []));
 
 /** The beats inside this one, if it is the kind that has any. */
 export const beatsInside = ({ together = [], inOrder = [], background = [], until = [] }) => [...together, ...inOrder, ...background, ...until];

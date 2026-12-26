@@ -18,7 +18,9 @@ import { FLIPPED, LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js
 import { problemsWithStones } from '../engine/masonry.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
 import { problemsWith } from '../engine/solids.js';
+import { ownerOf } from '../engine/stage.js';
 import { problemsWithTake } from '../engine/takes.js';
+import { settings as doorway } from '../engine/doorway.js';
 import { problemsWithTunnel } from '../engine/tunnel.js';
 import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { FACE_PICTURES } from '../interface/portrait.js';
@@ -135,6 +137,7 @@ function checkBasics(scenario, rooms, errors) {
     }
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
+      if (thing.like !== undefined) errors.push(`${where} is like "${thing.like}", which there isn't; name something as "room/thing", or a thing in the same room`);
       const sizes = ['box', 'model'].includes(thing.shape) || thing.model ? 3 : 2;
       if (!Array.isArray(thing.at)) errors.push(`${where} has no "at"`);
       if (thing.size?.length !== sizes) errors.push(`${where} needs a "size" of ${sizes} numbers`);
@@ -377,6 +380,8 @@ function checkBeat(beat, context) {
     }
     case 'move':
       return checkMove(beat, context);
+    case 'through':
+      return checkSettings(beat, 'through', doorway, context);
   }
 }
 
@@ -392,15 +397,21 @@ const isMoreThanChat = (beat) => {
 function checkMove(beat, { rooms, room, problem }) {
   const move = moves[beat.move];
   if (!move) return problem(`there is no move "${beat.move}"; the moves are ${list(moves)}`);
-  if (!room) return problem(`uses the move "${beat.move}" before any scene has set a "room"`);
-  const say = (text) => problem(`${beat.move}: ${text}`);
+  checkSettings(beat, beat.move, move.settings, { rooms, room, problem });
+}
+
+/** Does something that happens have all the settings it needs, and no others? */
+function checkSettings(beat, name, settings, { rooms, room, problem }) {
+  if (!room) return problem(`uses the move "${name}" before any scene has set a "room"`);
+  const say = (text) => problem(`${name}: ${text}`);
   for (const key of Object.keys(beat)) {
-    if (!move.settings[key] && !NOT_SETTINGS.includes(key)) say(`has no setting "${key}"; it has ${list(move.settings)}`);
+    if (!settings[key] && !NOT_SETTINGS.includes(key)) say(`has no setting "${key}"; it has ${list(settings)}`);
   }
+  const people = new Map(Object.entries(room.things ?? {}));
   const isPlace = (value) =>
     Array.isArray(value)
       ? [2, 3].includes(value.length) && value.every((n) => typeof n === 'number')
-      : value === 'camera' || Boolean(room.spots?.[value] || room.things?.[value]);
+      : value === 'camera' || Boolean(room.spots?.[value] || room.things?.[value] || ownerOf(value, people));
   const tests = {
     thing: (value) => Boolean(room.things?.[value]) || `there is no thing "${value}" in this room`,
     shoal: (value) => Boolean(room.shoals?.[value]) || `there is no shoal "${value}" in this room`,
@@ -417,7 +428,7 @@ function checkMove(beat, { rooms, room, problem }) {
     art: (value) => (typeof value === 'string' && isFile(value)) || `${JSON.stringify(value)} should be an art file`,
     choice: (value, spec) => spec.choices.includes(value) || `"${value}" should be one of ${spec.choices.join(', ')}`,
   };
-  for (const [key, spec] of Object.entries(move.settings)) {
+  for (const [key, spec] of Object.entries(settings)) {
     if (beat[key] === undefined) {
       if (spec.required) say(`needs "${key}"`);
       continue;

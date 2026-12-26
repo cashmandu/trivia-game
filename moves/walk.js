@@ -1,5 +1,6 @@
 import { turnBetween } from '../engine/camera.js';
 import { between, smooth, steady } from './ease.js';
+import { heelsFiles, heelsFor } from './heels.js';
 import { bobTime, rampOf, turnTime, walkTime } from './pace.js';
 import { pathThrough } from './path.js';
 
@@ -20,10 +21,18 @@ export default {
     look: { type: 'place', about: 'what to be facing on arrival, where it is as the walk begins' },
     lookOver: { type: 'number', default: LOOK_OVER, about: 'how much of the last stretch is spent turning to "look": 1 is all of it' },
     sights: { type: 'places', default: [], about: 'things to look at on the way there, one after the other, all for equally long; never further aside than 45 degrees' },
+    heels: { type: 'flag', about: 'true for the sound of heels, in time with the walk; there are none for a hurry yet' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace' },
   },
   pace: (stage, settings) => plan(stage, settings).seconds,
+  recordings: ({ heels, hurry }) => (heels && !hurry ? heelsFiles : []),
+  sounds(stage, settings) {
+    if (!settings.heels || settings.hurry) return [];
+    const { off, arrive, seconds, path } = plan(stage, settings);
+    const slower = (settings.seconds ?? seconds) / seconds;
+    return path.length ? heelsFor(off * slower, arrive * slower) : [];
+  },
   start(stage, settings) {
     const { camera } = stage;
     const { path, seconds, off, arrive, away, aside, glances, from, target } = plan(stage, settings);
