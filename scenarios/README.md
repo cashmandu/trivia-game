@@ -171,7 +171,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
-| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way |
+| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
 | `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
 | `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |
@@ -246,6 +246,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
+| `inside` | It is darker inside it than outside, as in a car or a hut. See [Things with parts](#things-with-parts) |
 | `hinge` | What it turns round on `open`: its `left` edge, like a door, or its `back` edge, like a lid, where `swing` 100 is a little past upright |
 | `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
 | `gathers` | `left` or `right`, for a `panel` with the `model` of a curtain. `open` then draws it to that side, seen from its front, where its folds go into a few wide pleats, and its hem swings after it. `shut` draws it back |
@@ -501,9 +502,10 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 - A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
 - A part can `slide` as well. The places are then measured like its `at`, so a hand that slides to a handle `on` a door goes along as the door opens.
 - A lamp can be a part too. Headlights are a lamp `on` the car, with an `aim` at a hidden thing `on` the car in front of it.
+- `inside` keeps the light of the street out of a car: `"inside": { "outline": [[0.2, 0.9, -1.3, 2], [1, 0.9, -1.3, 2], [1.45, 0.6, -0.3, 1.4]], "letsIn": 0.4 }`. Each row of the `outline`, from the bottom up, is a height, half as wide as the inside is there, and where its front and its back are, measured like the `at` of a part. `letsIn` is how much of the light around it gets in through the windows, 0 to 1. The car's own headlights light nothing in there, and those of another car no more than an ordinary lamp. A lamp that is inside, such as the glow of the dials, shines as usual. So does all light on the outside of the car. A door that opens gets lighter bit by bit as it turns away from the car.
 - To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
 
-The gala's black SUV has all of these.
+The gala's black SUV and Lot 13's sedan have all of these.
 
 ### Things that come and go together
 
