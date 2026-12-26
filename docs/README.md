@@ -25,7 +25,9 @@ It is made by three people, Cashus, Garret and Granite, each with a Claude of th
 7. **Claude draws no people and no places.** Ask for pictures, all of a person's at once. Until they arrive, things show as boxes with labels, and the game is playable. [How](guides/pictures.md).
 8. **People are calm.** Only what acts changes from one picture to the next. This went wrong once and is now the first rule of [animation](guides/animation.md).
 9. **Nothing gives an answer away**, and every wrong answer has a disaster of its own.
-10. **Check with your eyes.** The checks find mistakes, not ugliness. Film the scene and look at it.
+10. **Check with your eyes.** `npm run ready` finds mistakes, not ugliness. Film the scene and look at it.
+
+And whatever you have fine-tuned by hand, [pass it on](standard.md#pass-on-what-you-learned), so that the next scene starts with it.
 
 ## What to read for your job
 
@@ -128,6 +130,7 @@ node workshop/tools/timeline.mjs my-test shield
 | `node workshop/tools/quick-check.mjs <name>` | The same check, much faster. Without a name: all scenarios | 1 to 2 minutes for a whole mission |
 | `npm test` | Tests everything, all scenarios too | As long as checking all of them |
 | `node --test --test-skip-pattern="has no errors" tests/*.test.js` | All tests but the ones that play every route | About a minute |
+| `npm run ready` | **Before every pull request.** Runs every check on what you changed and on `main`, and lists only what your change made worse | About 7 minutes a mission |
 | `node workshop/tools/film.mjs <name> "<scene>" <file>` | Films a scene as a sheet (`.png`) or a video (`.mp4`) | Seconds |
 | `node workshop/tools/timeline.mjs <name> "<scene>"` | What happens when, second by second | Seconds |
 

@@ -148,8 +148,11 @@ test('a story that asks something before it shows a room has no opening to pract
 });
 
 test('each pixel of the feed is the average of four looks', () => {
-  const game = new Game(readScenario('_template'));
-  game.stage.enter(Object.keys(game.stage.rooms)[0]);
+  const { scenario, rooms } = readScenario('_template');
+  const [first] = Object.keys(rooms);
+  rooms[first].cinematic = false; // the light of a film, which new rooms have by themselves, goes on top of the average
+  const game = new Game({ scenario, rooms });
+  game.stage.enter(first);
   const options = { standIns: false };
   const { pixels } = new SmoothRenderer(80, 45).draw(game.stage, game.art, options);
   const fine = new Renderer(160, 90).draw(game.stage, game.art, options);

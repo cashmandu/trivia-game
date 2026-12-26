@@ -47,4 +47,5 @@ A walk takes longer if it starts or ends with a big turn. To time a sound, a rin
 
 - Take the time from `t`, which goes from 0 to 1, and shape it with `ease.js`: `smooth` for a short movement, `steady` for a journey, `gravity` for a drop and `settle` for something knocked over. Never use plain `t` for something that starts or ends standing still.
 - If a person makes the move, give it a `pace(stage, settings)` that returns the usual seconds from `pace.js`, and leave its `seconds` without a default.
+- If it makes a sound that has to fit how long it takes, as heels fit a `walk`, give it `sounds(stage, settings)`, a list of `[second, file]`, and `recordings(settings)`, the files it may need.
 - Start from where things are now, never from where they ought to be.

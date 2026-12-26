@@ -35,7 +35,7 @@ People are flat painted figures that always face the camera, in a room that is 3
 
 - **Breath:** the chest and shoulders rise by one pixel (0.012 m in this style), hold, and drop again. Once every 4.6 to 6.2 seconds, everybody at a different time. Head and legs don't move.
 - **Blink:** 1/6 second, about every 4 seconds.
-- **A glance or a gesture:** one person in the room at a time, once in 10 to 24 seconds. Never within 2 seconds of walking, talking or posing. For glances, whoever speaks or poses needs `"settles": 2` for that.
+- **A glance or a gesture:** one person in the room at a time, once in 10 to 24 seconds. Never within 2 seconds of walking, talking or posing. (`"settles": 2`, which people in new scenes have by themselves.)
 - These happen by themselves (`engine/idle.js`). A gesture that the player must see is a `pose` in the scene. One that is only nice to see at the right moment is a `gesture`, and heads that turn to Carter are a `notice`.
 
 ### Talking
@@ -117,6 +117,25 @@ The player sees through Carter's eyes. When she does something with her hands in
 
 - Pieces and drops are thrown by a formula from the moment they start. They land, bounce once or twice and lie still. They stay where they are: the room should look like what happened there.
 - Cloth, crashes and struggles are worked out by a script before the game runs, never during it.
+- Nothing hangs in the air. A lamp has a rod or a chain, a picture has a wall. Look at it from the side with `peek.mjs`.
+
+### Handing something over
+
+It takes about a second, and every part of it shows:
+
+1. Whoever takes it puts out an open hand **before** the thing comes. For a person that is a pose with a flat hand at the height of the ribs.
+2. Carter's hand moves toward that hand: aim at two thirds of the line from her eye to it, so that it stays in view.
+3. Her fingers open, and the thing goes the rest of that line by itself, in 2 to 4 pictures. It is one thing all the way. If it has to be swapped for another one, such as the one in their picture, swap it in the same frame and the same place.
+4. Her hand moves aside at once, or it hides the moment.
+5. The other hand closes, and keeps the thing in sight until it is put away.
+
+What went wrong before: a banana that jumped 31 cm from her glove to somebody's hip in one picture, while he never lifted a hand. `tuning.mjs` finds jumps like that. Also look at the last pictures after a hand went down: whatever it held goes down with it and never stays behind at the edge of the picture.
+
+### Edges that stay whole
+
+- An edge thinner than a pixel breaks up into dashes. Slope it by 3 cm or more, or make it thicker.
+- Thin dark bars on something bright flicker as she walks. At least 1.5 pixels wide where they are seen from, and closer to it in color.
+- A gap of 2 mm between two walls shows as specks of light. Let them overlap. Only surfaces that lie flat on each other need a gap, of 1 mm or more, or they flicker in stripes.
 
 ## The view
 
@@ -124,7 +143,8 @@ The player sees through Carter's eyes. When she does something with her hands in
 - A walk bobs by 2.5 cm, once a second, lowest as every other foot lands. `walk` does it by itself.
 - One move at a time turns the view. Fastest turn: 160 degrees a second.
 - **Look before it happens.** Turn the view to where something will happen, wait a moment, then let it happen. The player should see the cause and the start of every disaster.
-- When someone talks to Carter, she looks at them, level, from 1.2 to 2 metres away.
+- When someone talks to Carter, she looks at them, level, from 1.2 to 2 metres away: `"look": "dealer's face"`.
+- **A room is shown on a stroll, not from a tripod.** Standing still and looking round feels like a security camera. Let her walk slowly through it instead, at about 1.2 metres a second, with two to five `sights` on the way, none more than 45 degrees aside.
 - The view tips only when she falls over or lies down: `tumble`, `keel`, `sink`, `recline`.
 
 ## A disaster in seconds
@@ -182,29 +202,32 @@ What a new scene gets without any work, as long as it is built from things and m
 
 | You write | You get |
 | --- | --- |
-| A thing with a `stand`, `side`, `back` picture | Breathing, blinking, turning through its sides, facing the way it walks |
-| `slide` or `charge` with the name of a person | Steps tied to the ground, setting off and stopping gently |
-| A `line` with a `speaker` | Moving mouth, pose held, the others looking over |
-| `walk`, `look` | Speed, bob, footsteps, no turn too fast |
+| A person with `views` | Breathing, blinking, glances, turning through their sides, facing the way they walk, a dark patch under each foot |
+| `stride` and the pictures of a walk | Two steps a second, three when they run, tied to the ground, setting off and stopping gently |
+| A `line` with a `speaker` | A moving mouth in a good rhythm, a clearer face, the pose held, the others looking over |
+| `"like": "lobby/valet"` | Somebody from another room with everything that was measured for them |
+| `walk`, `look` | Speed, bob, no turn too fast. With `"heels": true`, footsteps that fit |
+| `"look": "valet's face"` | The right height for the eyes |
+| `{ "through": "west door", "to": "inside" }` | The whole way through a door: hand, handle, sound, and no stop |
 | `fall`, `throw`, `burst`, `shatter` with a bang | People near it flinch, pieces stay |
 | `light` on lamps | Shadows, bright edges, bounce, moving light |
 
-So a new scene needs three things: the pictures of any new person ([pictures.md](pictures.md#what-to-ask-for)), models of new things, and the beats.
+So a new scene needs three things: the pictures of any new person ([pictures.md](pictures.md#what-to-ask-for)), models of new things, and the beats. What it can't know is what to look at, and when. The timings to start from: [a disaster in seconds](#a-disaster-in-seconds).
+
+Found something by hand that would be right in any scene? [Pass it on](../standard.md#pass-on-what-you-learned), so that this table gets longer.
 
 ## Before you call it finished
 
 Look at it, picture by picture. The tools are in [`workshop/tools`](../../workshop/tools).
 
 - [ ] `film.mjs` the scene. Does it read without sound?
-- [ ] `angles.mjs`: nobody walks one way and shows another
-- [ ] `steps.mjs`: nobody's legs go too fast, and nobody's feet slide
-- [ ] `clashes.mjs`: Carter and the things that move go through nothing
-- [ ] `flash.mjs`: no picture shows for a single moment, nobody flips from front to back. People who start or stop walking are on its list too, and those are meant
+- [ ] `npm run ready`: nothing on its list that isn't meant
+- [ ] `heads.mjs`: every person has one face, one haircut and one collar in all of their pictures
+- [ ] Is it framed well? Does Carter stand where a film would put the camera, and is what matters near the middle, large enough and lit?
 - [ ] `pixels.py measure <strip> <how many pictures>`: outside the acting part, 0 pixels change. While talking, 7 to 14 do. Two different steps of a walk change more than 100%, and that is fine
 - [ ] Clothes, colours, face and shoes match in all of a person's pictures
 - [ ] What people carry stays in its hand
 - [ ] Feet don't slide, and stand on the floor with a shadow under them
 - [ ] Every impact, its sound and its flash are in the same frame
 - [ ] The player saw the cause before the disaster
-- [ ] `speed.mjs`: no slower than before
-- [ ] `npm run check -- <name>` has nothing left
+- [ ] `npm run ready -- <name> --speed`: no slower than before

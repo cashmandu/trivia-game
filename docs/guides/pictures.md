@@ -104,6 +104,6 @@ Then:
 Everything that isn't alive is a model: a JSON file with a list of parts, described under "3D models" in [`scenarios/README.md`](../../scenarios/README.md). The larger ones are written by Python scripts, kept in [`workshop/archive/models`](../../workshop/archive/models). Change the script and run it again, not the JSON.
 
 - Real sizes. The model's front faces south.
-- Give surfaces that touch a gap of at least 1 mm, or they flicker in stripes.
+- Surfaces that lie flat on each other need a gap of at least 1 mm, or they flicker in stripes. Walls and boards that meet at an edge have to overlap instead, or the gap shows as bright specks.
 - Anything that moves on its own is a part with a name: `wheel`, `needle`, `door`.
 - Look at it from every side the camera can reach, and from the closest place.

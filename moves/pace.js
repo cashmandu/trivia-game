@@ -6,7 +6,7 @@ const SETTING_OFF = 0.6; // seconds that getting going and stopping add to a wal
 const TURNING = 100; // degrees a second in a long turn
 const STARTING_TO_TURN = 0.35; // seconds that starting and stopping add to a turn
 const LONGEST_RAMP = 1 / 3; // most of a journey's time that goes on getting up to speed
-const FOOTSTEP = 0.5; // seconds from one footstep to the next, as in the heels recordings
+export const FOOTSTEP = 0.5; // seconds from one footstep to the next, as in the heels recordings
 const RUNNING_STEP = 0.27; // the same when they run
 const PULLING_AWAY = 3; // metres a second gained each second, for things faster than people
 

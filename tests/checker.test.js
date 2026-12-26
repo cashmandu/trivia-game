@@ -43,6 +43,11 @@ const mistakes = {
     ({ scenes }) => (scenes.gate.question.options[1].next = 'portcullis'),
     /sends two options to the same scene/,
   ],
+  'a door gone through to nowhere': [({ scenes }) => (scenes.inside.beats[0] = { through: 'gate' }), /through: needs "to"/],
+  'a door that is not there': [({ scenes }) => (scenes.inside.beats[0] = { through: 'barn door', to: 'courtyard' }), /there is no thing "barn door"/],
+  'a door without a handle': [({ scenes }) => (scenes.inside.beats[0] = { through: 'gate', to: 'courtyard' }), /has no handle to take hold of/],
+  'a thing like one that is not there': [(_, rooms) => (rooms.gatehouse.things.twin = { like: 'hall/knight', at: [0, 0], size: [1, 2] }), /"twin" in room "gatehouse" is like "hall\/knight", which there isn't/],
+  'the face of nobody': [({ scenes }) => (scenes.portcullis.beats[1].at = "baker's face"), /"baker's face"/],
   'an unknown move': [({ scenes }) => (scenes.shield.beats[1].move = 'fling'), /no move "fling"/],
   'a misspelled setting': [({ scenes }) => (scenes.shield.beats[1].turnz = 2), /has no setting "turnz"/],
   'a move on a missing thing': [({ scenes }) => (scenes.shield.beats[1].thing = 'spoon'), /no thing "spoon"/],
@@ -188,4 +193,8 @@ test('the checker catches a pose of another height, but lets it be wider', async
   } finally {
     for (const name of files) rmSync(fileURLToPath(new URL(`../scenarios/_template/${name}`, import.meta.url)));
   }
+});
+
+test('somebody\'s face is a place to look at', async () => {
+  assert.equal(await errorsAfter(({ scenes }) => (scenes.portcullis.beats[1].at = "knight's face")), '');
 });
