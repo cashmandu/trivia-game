@@ -264,8 +264,8 @@ No timer. The room freezes. Nobody dies here: after every answer the story goes 
   - *She takes a banana out of her purse and gives it to the guard, who tapes it to the canvas.*
 - **C. $120,000**. Director: "A hundred and twenty thousand dollars."
   - Carter (whispering to the Director): "Haha no way." (out loud) "A hundred and twenty thousand?"
-- **D. $5.2 million**. Director: "Five point two million dollars."
-  - Carter (whispering to the Director): "What the fuck." (out loud) "Five point two million?"
+- **D. $4.2 million**. Director: "Four point two million dollars."
+  - Carter (whispering to the Director): "What the fuck." (out loud) "Four point two million?"
 
 After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my god." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family." Carter: "The old one was mushy anyways."
 

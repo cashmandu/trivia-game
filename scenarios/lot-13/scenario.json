@@ -798,7 +798,7 @@
           {"id":"A","label":"$1","reply":"Less than a dollar.","next":"just a banana"},
           {"id":"B","label":"$6.2 million","reply":"Six point two million dollars.","next":"six million"},
           {"id":"C","label":"$120,000","reply":"A hundred and twenty thousand dollars.","next":"no way"},
-          {"id":"D","label":"$5.2 million","reply":"Five point two million dollars.","next":"way too much"}
+          {"id":"D","label":"$4.2 million","reply":"Four point two million dollars.","next":"way too much"}
         ]
       },
       "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
@@ -831,7 +831,7 @@
       "beats": [
         {"speaker":"carter","line":"(whispers) What the fuck."},
         {"move":"look","at":[-18.925,1.5,4.35]},
-        {"speaker":"carter","line":"Five point two million?"}
+        {"speaker":"carter","line":"Four point two million?"}
       ],
       "next": "philistine"
     },
