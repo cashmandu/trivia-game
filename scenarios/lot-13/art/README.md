@@ -115,7 +115,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `dealer` | 0.84 x 1.82 | standing | `art` |
-| `dealer-talk` | 0.84 x 1.82 | talking, a strip of 3 | look `talk` |
+| `dealer-talk` | 0.84 x 1.82 | talking with his arms down, a strip of 3: only his mouth moves | look `talk` |
 | `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
 | `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 6 | look `cross` |
 | `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 8 | look `leave` |
@@ -138,7 +138,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `auctioneer` | 1.01 x 1.88 | standing | `art` |
-| `auctioneer-talk` | 1.01 x 1.88 | talking, a strip of 3 | look `talk` |
+| `auctioneer-talk` | 1.01 x 1.88 | talking as he stands, a strip of 3: only his mouth moves | look `talk` |
 | `auctioneer-cross` | 1.01 x 1.88 | walking sideways | look `cross` |
 | `auctioneer-leave` | 1.01 x 1.88 | walking away, a strip of 8 | look `leave` |
 | `auctioneer-raise` | 1.01 x 1.88 | gavel up | look `raise` |
@@ -245,7 +245,8 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-palm` | horrified, one hand up | look `palm` |
 | `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `museum-guard-startled` | hands up in fright | look `startled` |
-| `museum-guard-taping` | seen from the side: takes a banana out of his jacket, holds it to the wall, tapes it and lets go. 41 pictures. then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
+| `museum-guard-hand` | holds out his left hand for the banana | look `reach` |
+| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
 | `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `another from her purse` |
 
 ### Carter's legs
@@ -492,8 +493,6 @@ New pictures again, not copies. Their frames are 3D models of the same shape. A 
 | Picture | Size in metres | Shape and frame | Shows | After |
 | --- | --- | --- | --- | --- |
 | `dali-eye-of-spheres` | 1.00 x 1.00 | round, `frame-round` | an eye made of balls over the sea | Galatea of the Spheres |
-| `dali-rising-rose` | 0.62 x 0.84 | oval, `frame-oval` | a rose rising like the sun | Meditative Rose |
-| `dali-sleeping-moon` | 0.92 x 0.80 | six-sided, `frame-hexagon` | the moon asleep on crutches | Sleep |
 | `dali-elephant-lake` | 2.00 x 0.62 | very long, `frame-panorama` | boats that look like elephants in the water | Swans Reflecting Elephants |
 | `dali-lady-of-flowers` | 0.80 x 1.25 | round top, `frame-arch` | a lady with flowers for a head and drawers in her chest | The Burning Giraffe |
 | `dali-butterfly-mill` | 0.90 x 0.90 | on its corner, `frame-diamond` | a windmill with butterflies for sails | Ship with Butterfly Sails |

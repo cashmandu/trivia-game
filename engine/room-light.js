@@ -4,18 +4,17 @@
 // that shows the same spot of the same thing keeps the light it had.
 
 import { CLEAR, pack } from './surface.js';
-import { eased, gleam, lampsReaching, misses, parts, reachingSpot, stillReaching } from './lighting.js';
+import { LampTable, MOST_EDGED } from './lamp-table.js';
+import { CLOTH, eased, lampsReaching, parts, stillReaching } from './lighting.js';
 import { isOver, leftBy } from './shading.js';
 
 const AREA = 80; // pixels; lamps are first chosen for a part of the picture this big,
 const BLOCK = 20; // and from those for a smaller part
 const GROUPS = BLOCK / 2; // of two by two pixels, side by side in a block
 const SPARE = GROUPS * GROUPS; // one more place to note something for a group
-const MOST_EDGED = 48; // lamps with something in their way that a block keeps apart
 const FLAT = 0.0006; // and less than this out of line, on a piece without folds
 const CLOSE = 0.04; // two pixels of one thing that differ less than this in distance are beside each other on it
 const NO_RIM = [0, 0, 0];
-const NOTHING_NEAR = [];
 const GLINT = 150; // how bright a glint on something polished can get, out of 255
 const ALIKE = 0.998; // two spots on a model this close to facing the same way get the same light
 const MOST_WAYS = 60000; // that something flat can face, before it starts to count again
@@ -39,23 +38,18 @@ export class RoomLight {
     this.ways = new Map();
     this.boxes = new Float64Array(Math.ceil(width / BLOCK) * Math.ceil(height / BLOCK) * 6); // what part of the room each block shows
     this.last = null; // the view, lamps and shadows of last time
-    this.even = []; // the lamps whose light falls evenly on the block being worked on,
-    this.edged = []; // and those with something in the way for some of it
-    this.dimmed = []; // those of both whose light hardly gets to some of it, because that is inside a car
-    this.marks = new Float32Array((SPARE + 1) * MOST_EDGED); // what each of those shows of itself to the first pixel of each group
+    this.table = new LampTable();
+    this.marks = new Float32Array((SPARE + 1) * MOST_EDGED); // what each lamp with something in its way shows of itself to the first pixel of each group
     this.asked = new Uint8Array(GROUPS * GROUPS); // 1 for the groups that have those
-    this.spot = new Float64Array(8); // where the pixel being worked on is, which way it faces, what a lamp gives it and what of the lamp shows
-    this.sum = new Float64Array(3); // the light on the pixel being worked on
-    this.glint = new Float64Array(3); // and what shines off it
   }
 
-  /** The renderer has drawn the room, unlit. rims has the light on the edges of each thing. */
+  /** The renderer has drawn the room, unlit. rims has the light on the edges of each thing, by its number. */
   draw(renderer, { ambient = '#ffffff', walls }, lamps, shadows, rims) {
     const { width, height } = renderer.surface;
     this.base = parts(ambient);
     this.rims = rims;
     this.lookBack(renderer, lamps, shadows, ambient, walls);
-    this.insides = [...new Set(lamps.flatMap(({ outside }) => outside.map(({ inside }) => inside)))]; // of cars and the like
+    this.table.lay(lamps);
     this.facing = renderer.normals.map((flat) => (flat ? this.wayOf(flat) : 0));
     for (let top = 0; top < height; top += AREA) {
       for (let left = 0; left < width; left += AREA) this.area(renderer, left, top, Math.min(left + AREA, width), Math.min(top + AREA, height), lamps, shadows);
@@ -72,6 +66,7 @@ export class RoomLight {
     this.changed = still ? lights.flatMap((light, i) => (last.lights[i].shade === light.shade && alikeNumbers(last.lights[i].numbers, light.numbers) ? [] : [last.lights[i].lamp, light.lamp])) : null;
     this.sameShadows = Boolean(still) && last.dark.length === dark.length && dark.every((numbers, i) => alikeNumbers(numbers, last.dark[i]));
     this.last = { ambient, walls, lights, eyes, dark };
+    this.changing = (this.changed ?? []).map((lamp) => ({ lamp, walls: [] }));
     if (this.ways.size > MOST_WAYS) {
       this.ways.clear();
       this.changed = null;
@@ -90,7 +85,7 @@ export class RoomLight {
     for (let y = top; y < bottom; y += BLOCK) {
       for (let x = left; x < right; x += BLOCK) {
         const block = { left: x, top: y, right: Math.min(x + BLOCK, right), bottom: Math.min(y + BLOCK, bottom) };
-        if (this.isKnown(renderer, block)) this.again(renderer, block, shadows);
+        if (this.changed !== null && this.isKnown(renderer, block)) this.again(renderer, block, shadows);
         else if (this.locate(renderer, block)) fresh.push(block);
       }
     }
@@ -108,7 +103,7 @@ export class RoomLight {
   isKnown({ surface: { width }, depth, glow, owner, facing, slopes, shine }, { left, top, right, bottom }) {
     const { known, changed } = this;
     let all = true;
-    const lost = changed === null || (changed.length > 0 && this.isReached(changed, left, top, width));
+    const lost = changed === null || (changed.length > 0 && this.isReached(this.changing, left, top, width));
     for (let y = top; y < bottom; y++) {
       for (let index = y * width + left; index < y * width + right; index++) {
         const lit = depth[index] !== 0 && !glow[index];
@@ -140,26 +135,20 @@ export class RoomLight {
   /** Can any of these lamps reach what a block showed last time? */
   isReached(lamps, left, top, width) {
     const [low, high] = this.boxOf(left, top, width);
-    return low[0] <= high[0] && stillReaching(lamps.map((lamp) => ({ lamp, walls: [] })), low, high).length > 0;
+    return low[0] <= high[0] && stillReaching(lamps, low, high).length > 0;
   }
 
   /** A block whose light is still right. Mostly its pixels even come out the same. */
   again(renderer, { left, top, right, bottom }, shadows) {
-    const { width, pixels } = renderer.surface;
-    const [low, high] = this.boxOf(left, top, width);
+    const [low, high] = this.boxOf(left, top, renderer.surface.width);
     const dark = this.sameShadows ? shadows : shadows.filter((shadow) => isOver(shadow, low, high));
-    for (let y = top; y < bottom; y++) {
-      for (let index = y * width + left; index < y * width + right; index++) {
-        if (this.depth[index] === NOTHING) continue;
-        if (this.paint[index] === pixels[index] && this.result[index] !== CLEAR && (this.sameShadows || !renderer.ground[index])) pixels[index] = this.result[index];
-        else this.finish(renderer, index, index - y * width, y, dark);
-      }
-    }
+    this.finish(renderer, left, top, right, bottom, dark, true);
   }
 
-  /** Where in the room is each pixel of a block? Gives false if no lamp can light any of them. */
+  /** Where in the room is each pixel of a block? Gives false if no lamp can light any of them. If nothing is right from last time, it notes that too. */
   locate({ surface: { width }, depth, glow, view }, block) {
-    const { places } = this;
+    const { places, known } = this;
+    const anew = this.changed === null;
     const [eyeX, eyeY, eyeZ] = view.eye;
     const [low, high] = this.boxOf(block.left, block.top, width);
     low.fill(Infinity);
@@ -167,7 +156,12 @@ export class RoomLight {
     for (let y = block.top; y < block.bottom; y++) {
       for (let x = block.left; x < block.right; x++) {
         const index = y * width + x;
-        if (depth[index] === 0 || glow[index]) continue;
+        const lit = depth[index] !== 0 && !glow[index];
+        if (anew) {
+          known[index] = lit ? 0 : 1;
+          if (!lit) this.depth[index] = NOTHING;
+        }
+        if (!lit) continue;
         const forward = 1 / depth[index];
         const aside = ((x + 0.5 - view.centerX) * forward) / view.focal;
         const above = ((view.centerY - y - 0.5) * forward) / view.focal;
@@ -193,21 +187,9 @@ export class RoomLight {
   /** Light a block. near has the lamps that can reach it. */
   block(renderer, { left, top, right, bottom, low, high }, near, dark) {
     const { width } = renderer.surface;
-    const { known, depth, marks } = this;
-    this.even.length = this.edged.length = this.dimmed.length = 0;
-    const inCar = this.insides.some((inside) => inside.holds(low, high) !== 'none');
-    for (const { lamp, walls } of near) {
-      const outside = inCar ? lamp.outside.filter(({ inside }) => inside.holds(low, high) !== 'none') : NOTHING_NEAR;
-      const partly = outside.some(({ inside }) => inside.holds(low, high) === 'some');
-      const share = outside.reduce((left, { letsIn }) => left * letsIn, 1); // of its light, if all of this is inside a car
-      if (share === 0 && !partly) continue;
-      const view = lamp.view && !lamp.view.isClear(low, high) ? lamp.view : null;
-      const list = (walls.length || view) && this.edged.length < MOST_EDGED ? this.edged : this.even;
-      const [red, green, blue] = lamp.tint;
-      const entry = { lamp, walls, view, red: red * share, green: green * share, blue: blue * share, outside };
-      list.push(entry);
-      if (partly) this.dimmed.push(entry); // that differs from spot to spot
-    }
+    const { known, marks } = this;
+    this.table.choose(near, low, high);
+    const { edged } = this.table;
     // Light barely changes from one pixel to the next, except at the edge of a
     // shadow. So first ask the lamps once for every two by two.
     for (let y = top, down = 0; y < bottom; y += 2, down++) {
@@ -230,7 +212,7 @@ export class RoomLight {
           let even = this.asked[group] === 1 && x + 2 < right && y + 2 < bottom && this.isEven(renderer, first, group);
           if (!even && this.asked[group] && !known[last] && this.isSame(renderer, first, last)) {
             this.ask(renderer, last, SPARE);
-            even = alikeMarks(marks, group, SPARE, this.edged.length) && this.isLevel(renderer, first);
+            even = alikeMarks(marks, group, SPARE, edged) && this.isLevel(renderer, first);
           } else if (!known[last]) {
             if (even && this.isSame(renderer, first, last)) this.copy(renderer, first, last);
             else this.ask(renderer, last, SPARE);
@@ -241,14 +223,9 @@ export class RoomLight {
             else this.ask(renderer, index, SPARE);
           }
         }
-        for (let py = y; py < y + 2 && py < bottom; py++) {
-          for (let px = x; px < x + 2 && px < right; px++) {
-            const index = py * width + px;
-            if (depth[index] !== NOTHING) this.finish(renderer, index, px, py, dark);
-          }
-        }
       }
     }
+    this.finish(renderer, left, top, right, bottom, dark, false);
   }
 
   /** Are four pixels on one flat piece, without a fold or a dent between them? */
@@ -266,7 +243,7 @@ export class RoomLight {
       if (!this.asked[next] || owner[index] !== owner[first] || facing[index] !== facing[first]) return false;
       if (Math.abs(depth[index] - depth[first]) > depth[first] * 2 * CLOSE) return false;
       if (Math.abs(depth[first] + depth[index] - 2 * depth[first + down * width + right]) > depth[first] * FLAT) return false;
-      if (!alikeMarks(this.marks, group, next, this.edged.length)) return false;
+      if (!alikeMarks(this.marks, group, next, this.table.edged)) return false;
     }
     return true;
   }
@@ -289,113 +266,109 @@ export class RoomLight {
     this.way[index] = way;
     this.shine[index] = shine[index];
     if (way !== 0) return;
-    for (let i = index * 3; i < index * 3 + 3; i++) this.slopes[i] = slopes[i];
+    const i = index * 3;
+    this.slopes[i] = slopes[i];
+    this.slopes[i + 1] = slopes[i + 1];
+    this.slopes[i + 2] = slopes[i + 2];
   }
 
   /** The same light as another pixel. */
   copy(renderer, from, to) {
     const { light, sheen } = this;
     this.note(renderer, to);
-    for (let k = 0; k < 3; k++) {
-      light[to * 3 + k] = light[from * 3 + k];
-      sheen[to * 3 + k] = sheen[from * 3 + k];
-    }
+    const i = from * 3;
+    const j = to * 3;
+    light[j] = light[i];
+    light[j + 1] = light[i + 1];
+    light[j + 2] = light[i + 2];
+    sheen[j] = sheen[i];
+    sheen[j + 1] = sheen[i + 1];
+    sheen[j + 2] = sheen[i + 2];
   }
 
   /** Ask the lamps for the light on a pixel, and note for its group what each edged one shows of itself there. */
   ask(renderer, index, group) {
-    const { owner, facing, normals, slopes, shine, view, soft } = renderer;
-    const { places, light, sheen, spot, sum, glint, even, edged } = this;
+    const { owner, facing, normals, slopes, shine, view: { eye }, soft, hangs } = renderer;
+    const { places, light, sheen, table } = this;
+    const { spot, sum } = table;
     const i = index * 3;
     this.note(renderer, index);
-    const round = this.way[index] === 0;
+    const shaped = this.way[index] === 0;
+    const round = shaped ? (hangs[owner[index]] === 1 ? CLOTH : 1) : 0;
     let upright = false;
-    if (round) {
-      const length = Math.sqrt(slopes[i] ** 2 + slopes[i + 1] ** 2 + slopes[i + 2] ** 2) || 1;
-      for (let k = 0; k < 3; k++) spot[3 + k] = slopes[i + k] / length;
+    if (shaped) {
+      const sx = slopes[i];
+      const sy = slopes[i + 1];
+      const sz = slopes[i + 2];
+      const length = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1;
+      spot[3] = sx / length;
+      spot[4] = sy / length;
+      spot[5] = sz / length;
       upright = soft[owner[index]] === 1;
     } else {
       const flat = normals[facing[index]];
-      for (let k = 0; k < 3; k++) spot[3 + k] = flat.normal[k];
+      const { normal } = flat;
+      spot[3] = normal[0];
+      spot[4] = normal[1];
+      spot[5] = normal[2];
       upright = flat.upright;
     }
-    for (let k = 0; k < 3; k++) {
-      spot[k] = places[i + k];
-      sum[k] = glint[k] = 0;
-    }
-    if (this.dimmed.length) this.dim();
-    const polish = shine[index];
-    const self = upright ? owner[index] : 0;
-    for (let k = 0; k < even.length; k++) if (!misses(even[k].lamp, spot)) this.reach(even[k], upright, round, self, polish, view.eye);
-    for (let k = 0; k < edged.length; k++) {
-      spot[7] = 1;
-      if (!misses(edged[k].lamp, spot)) this.reach(edged[k], upright, round, self, polish, view.eye);
-      this.marks[group * MOST_EDGED + k] = spot[7];
-    }
-    for (let k = 0; k < 3; k++) {
-      light[i + k] = sum[k];
-      sheen[i + k] = glint[k];
-    }
+    spot[0] = places[i];
+    spot[1] = places[i + 1];
+    spot[2] = places[i + 2];
+    spot[6] = shine[index];
+    table.light(upright, round, upright ? owner[index] : 0, eye, this.marks, group * MOST_EDGED);
+    light[i] = sum[0];
+    light[i + 1] = sum[1];
+    light[i + 2] = sum[2];
+    sheen[i] = sum[3];
+    sheen[i + 1] = sum[4];
+    sheen[i + 2] = sum[5];
   }
 
-  /** How much of the light of each lamp gets to the pixel at this.spot, where that is or may be inside a car? */
-  dim() {
-    for (const inside of this.insides) inside.look(this.spot);
-    for (const entry of this.dimmed) {
-      const { tint } = entry.lamp;
-      let left = 1;
-      for (const { inside, letsIn } of entry.outside) left *= 1 - (1 - letsIn) * inside.dark;
-      entry.red = tint[0] * left;
-      entry.green = tint[1] * left;
-      entry.blue = tint[2] * left;
+  /**
+   * Give the pixels of a block their colours, now that the light on them is
+   * known. `again` is for a block whose light is as it was: a pixel that has the
+   * same paint as before then gets the same colour, unless a shadow has moved.
+   */
+  finish(renderer, left, top, right, bottom, dark, again) {
+    const { ground, mirror, owner, view: { eye }, surface: { width, pixels } } = renderer;
+    const { places, light, sheen, base, rims, result, paint: before, depth, sameShadows } = this;
+    const [baseRed, baseGreen, baseBlue] = base;
+    for (let y = top; y < bottom; y++) {
+      for (let x = left; x < right; x++) {
+        const index = y * width + x;
+        if (depth[index] === NOTHING) continue;
+        const paint = pixels[index];
+        if (again && before[index] === paint && result[index] !== CLEAR && (sameShadows || !ground[index])) {
+          pixels[index] = result[index];
+          continue;
+        }
+        const i = index * 3;
+        const red = baseRed + light[i];
+        const green = baseGreen + light[i + 1];
+        const blue = baseBlue + light[i + 2];
+        let kept = red <= 1 && green <= 1 && blue <= 1 ? 1 : eased(red, green, blue); // and what shadows leave of it
+        if (dark.length && ground[index]) kept *= leftBy(dark, places, i);
+        if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * this.mirrorAt(renderer, index, eye);
+        const rim = rims[owner[index]];
+        const edge = rim ? this.rimAt(renderer, rim, index, x, y) : NO_RIM;
+        let r = (paint & 255) * red * kept + edge[0] + sheen[i] * GLINT;
+        let g = ((paint >> 8) & 255) * green * kept + edge[1] + sheen[i + 1] * GLINT;
+        let b = ((paint >> 16) & 255) * blue * kept + edge[2] + sheen[i + 2] * GLINT;
+        if (r > 255 || g > 255 || b > 255) {
+          // Too bright for the screen: as in solidOf(), but this runs for every pixel.
+          const over = Math.max(r, g, b) / 255;
+          r /= over;
+          g /= over;
+          b /= over;
+        }
+        const lit = pack(r, g, b);
+        pixels[index] = lit;
+        before[index] = paint;
+        result[index] = rim ? CLEAR : lit;
+      }
     }
-  }
-
-  /** Add what one lamp gives the pixel at this.spot to this.sum, and its glint if the pixel is polished. */
-  reach({ lamp, walls, view, red, green, blue }, upright, round, self, polish, eye) {
-    const { spot, sum, glint } = this;
-    reachingSpot(lamp, spot, upright, walls, view, round, self);
-    const amount = spot[6];
-    if (amount === 0) return;
-    sum[0] += red * amount;
-    sum[1] += green * amount;
-    sum[2] += blue * amount;
-    if (polish === 0) return;
-    const share = amount * polish * gleam(lamp, spot, eye);
-    glint[0] += red * share;
-    glint[1] += green * share;
-    glint[2] += blue * share;
-  }
-
-  /** Give a pixel its colour, now that the light on it is known. */
-  finish(renderer, index, x, y, dark) {
-    const { surface, ground, mirror, view } = renderer;
-    const { places, light, sheen, base } = this;
-    const i = index * 3;
-    const paint = surface.pixels[index];
-    const red = base[0] + light[i];
-    const green = base[1] + light[i + 1];
-    const blue = base[2] + light[i + 2];
-    const bright = Math.max(red, green, blue);
-    let kept = bright <= 1 ? 1 : eased(red, green, blue); // and what shadows leave of it
-    if (ground[index] && dark.length) kept *= leftBy(dark, places, i);
-    if (mirror[index]) kept *= 1 - mirror[index] + mirror[index] * this.mirrorAt(renderer, index, view.eye);
-    const rim = this.rims[renderer.owner[index] - 1];
-    const edge = rim ? this.rimAt(renderer, rim, index, x, y) : NO_RIM;
-    let r = (paint & 255) * red * kept + edge[0] + sheen[i] * GLINT;
-    let g = ((paint >> 8) & 255) * green * kept + edge[1] + sheen[i + 1] * GLINT;
-    let b = ((paint >> 16) & 255) * blue * kept + edge[2] + sheen[i + 2] * GLINT;
-    if (r > 255 || g > 255 || b > 255) {
-      // Too bright for the screen: as in solidOf(), but this runs for every pixel.
-      const over = Math.max(r, g, b) / 255;
-      r /= over;
-      g /= over;
-      b /= over;
-    }
-    surface.pixels[index] = pack(r, g, b);
-    this.paint[index] = paint;
-    if (rim) this.result[index] = CLEAR;
-    else this.result[index] = surface.pixels[index];
   }
 
   /** How bright the room is that a polished pixel shows. */
@@ -444,8 +417,8 @@ function around(boxes) {
 }
 
 /** Everything about a lamp that its light depends on, but the things in its way. */
-function numbersOf({ x, y, z, reach, tint, towardX, towardY, towardZ, half, bounce, walls, outside }) {
-  const numbers = [x, y, z, reach, ...tint, towardX, towardY, towardZ, half, bounce];
+function numbersOf({ x, y, z, reach, tint, towardX, towardY, towardZ, half, bounce, full, level, strip, area, walls, outside }) {
+  const numbers = [x, y, z, reach, ...tint, towardX, towardY, towardZ, half, bounce, full, level, ...(strip ?? []), ...(area ? [area.far, ...area.facing, ...area.sides] : [])];
   for (const wall of walls) numbers.push(wall.toX, wall.toZ, wall.off, wall.along, wall.start, wall.end, wall.bottom, wall.top);
   for (const { inside, letsIn } of outside) numbers.push(letsIn, ...inside.numbers);
   return numbers;

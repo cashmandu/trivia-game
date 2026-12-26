@@ -173,12 +173,14 @@ function lookAbout(stage, people) {
     }
     if (!ease) {
       thing.restUntil = Math.max(thing.restUntil, time + SETTLED);
+      thing.calmFrom = time + thing.settles;
       if (!looks) thing.glance = 0; // eyes on whoever they speak to
       continue;
     }
     const seed = seedOf(thing.name);
     const seated = thing.idle === 'seated';
-    const aside = thing.views && !looks ? resting(seed, 6, time, (14 + scatter(seed, 8) * 20) * (seated ? PATIENT : 1), 0.01) : 0;
+    const settled = !(time < thing.calmFrom); // or they look away for a moment between two things they do
+    const aside = thing.views && !looks && settled ? resting(seed, 6, time, (14 + scatter(seed, 8) * 20) * (seated ? PATIENT : 1), 0.01) : 0;
     if (!looks) thing.glance = Math.abs(aside) > (seated ? 0.85 : 0.7) ? Math.sign(aside) * GLANCE : 0;
     if (thing.gestures.length && time >= thing.restUntil) willing.push(thing);
   }

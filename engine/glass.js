@@ -54,7 +54,7 @@ export function drawGlass(renderer, panes, { room }, lamps) {
       blue *= through[2] + (1 - through[2]) * dazzles;
       if (outside) {
         light ??= lightAt(middle, room.ambient, lamps, normal);
-        near ??= lampsReaching(lamps, middle, middle).map(({ lamp }) => lamp);
+        near ??= lampsReaching(lamps, middle, middle).map(({ lamp }) => lamp).filter((lamp) => !lamp.soft); // light off a floor makes no glint
         const across = right * view.cosLean + up * view.sinLean;
         const over = up * view.cosLean - right * view.sinLean;
         const ahead = forward * view.cosPitch - over * view.sinPitch;

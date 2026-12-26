@@ -46,6 +46,7 @@ In the order they were made, so later is better.
 | `cuffs.py` | Takes the pointed corners off the cuffs of Carter's gloves. It runs as it is |
 | `steady_clothes.py` | Gives Lot 13's guests, the Baron and the admirer the clothes and skin of their standing picture in every pose, where a shadow had come out black or a stripe pale, or the jacket's colour had got into a bow tie or a hand. It runs as it is |
 | `one_face.py` | **One head for every picture of somebody.** Puts the head of the admirer's standing picture on all his poses and steps, draws three mouths on it, and takes his side view from the sheet where he looks ahead. Start here when somebody looks like another person from one pose to the next. It wants the pictures as they were before |
+| `dealer_face.py`, `auctioneer_face.py` | The same for the dealer and the auctioneer: one head in every pose from the front, and arms that stay still while they talk. They want the pictures as they were before |
 | `seated.py` | Seated pictures of guests who had only standing ones, cut at the hips like the bidders. It runs as it is |
 | `hand_with_card.py` | A small object put between Carter's finger and thumb, measured and not painted. It runs as it is |
 | `valet_keys.py` | New poses out of pictures that are there already: an arm from one picture on the body of another, and a calm mouth, all in the game's own pixels. It runs as it is |
