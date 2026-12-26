@@ -162,7 +162,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `buyer` | 1.25 x 1.87 | standing | `art` |
-| `buyer-talk` | 1.25 x 1.87 | talking, a strip of 2 | look `talk` |
+| `buyer-talk` | 1.25 x 1.87 | the same with a mouth that opens, a strip of 3 | look `talk` |
 | `buyer-blink` | 1.25 x 1.87 | holding the case, eyes shut | `blink` |
 | `buyer-leave` | 1.25 x 1.87 | walking away, a strip of 8 | look `leave` |
 | `buyer-quarter` | 1.25 x 1.87 | half-turned to us | view `quarter` |

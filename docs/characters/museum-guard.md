@@ -35,5 +35,6 @@ Lot 13's are made from the green ones, pixel for pixel, with only the cloth in a
 
 ## Watch out for
 
+- One face: in Lot 13 every picture of him from the front has the head of the standing one, cap included, and only his mouth moves when he talks ([`speaking_faces.py`](../../workshop/archive/people/speaking_faces.py)). A new pose needs that head too.
 - He isn’t [the gallery guard](gallery-guard.md), who has a full dark moustache and gold braid. In Lot 13 both wear crimson, but nobody sees them together.
 - His limp in the older walk is gone in Lot 13: the fourth picture of `museum-guard-walk.png` showed the same leg in front as the second.

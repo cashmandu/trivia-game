@@ -1,8 +1,9 @@
 // Finds the fine-tuning a scene still lacks, by what turned out to matter in
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth or never blink, things that jump, pop up or vanish in plain sight,
-// doors that open by themselves, and replies that give the answer away.
-// Plays every scene without drawing it.
+// doors that open by themselves, faces in the dark, people who turn into
+// another drawing as they begin to talk, and replies that give the answer away.
+// Plays every scene and draws it only to see how lit a face is.
 //
 //   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
 //
@@ -20,7 +21,7 @@ if (!name) throw new Error('Usage: node workshop/tools/tuning.mjs <scenario> [--
 const world = await open(name, folder);
 const { root, scenario, project, config: { FEED, FRAMES_PER_SECOND } } = world;
 const part = (file) => import(pathToFileURL(join(root, file)));
-const [{ place }, { isShown }, { allBeats }] = await Promise.all([part('engine/renderer.js'), part('engine/mounts.js'), part('engine/assets.js')]);
+const [{ place }, { isShown }, { allBeats }, { Stage }] = await Promise.all(['renderer', 'mounts', 'assets', 'stage'].map((file) => part(`engine/${file}.js`)));
 const wanted = only?.split(',').map((scene) => scene.trim());
 
 const SILENT = 1; // metres Carter may walk without a sound; less is only a step aside
@@ -33,6 +34,11 @@ const SWAPS = 0.3; // metres between two things of which one takes the other's p
 const REACH = 1.6; // metres from a door to somebody who could have opened it
 const JUST_BEGUN = 0.3; // seconds of a scene in which things are put in their places
 const EDGE = 6; // pixels at the edge of the picture where things may come and go
+const FACE = 0.91; // of someone's height, where the middle of the face is
+const HALF_A_FACE = 0.03; // of their height
+const FACING_US = 2.5; // metres; whoever is this near is looked at, also when they say nothing
+const DARK = 0.55; // of its colours; a face that shows less than this is hard to read
+const SAME_DRAWING = 0.01; // of a figure; if more changes as they begin to talk, it is another drawing
 const VERDICT = /^(yes|no|nope|right|wrong|correct|exactly)\b/i;
 
 const found = new Map(); // by scene, then by what it is
@@ -47,6 +53,25 @@ function footstepsIn(file) {
   const [, running, steps] = /heels-(running-)?(\d+)-steps/.exec(file) ?? [];
   if (steps) return steps * (running ? 0.27 : 0.5);
   return /heels|footstep|steps/.test(file) ? 3 : 0;
+}
+
+const art = await world.loadArt();
+const inDaylight = Object.fromEntries(Object.entries(world.rooms).map(([id, room]) => [id, { ...room, ambient: '#ffffff' }]));
+const sides = [world.rooms, inDaylight].map((rooms) => ({ stage: new Stage(rooms), painter: new world.SmoothRenderer(FEED.width, FEED.height) }));
+const lookedAt = new Set();
+
+/** How much of the paint of a face is to be seen in the light it is in, from 0 to 1. */
+function lightOnFace({ state, roomName }, { x, y }, half) {
+  const [now, full] = sides.map(({ stage, painter }) => {
+    stage.receive(structuredClone({ state, roomName }));
+    const { pixels } = painter.draw(stage, art, { standIns: false });
+    let sum = 0;
+    for (let row = Math.round(y - half); row <= y + half; row++) {
+      for (let column = Math.round(x - half); column <= x + half; column++) sum += [0, 8, 16].reduce((all, shift) => all + ((pixels[row * FEED.width + column] >> shift) & 255), 0);
+    }
+    return sum;
+  });
+  return full ? now / full : 1; // nothing to see: the picture is dark on purpose
 }
 
 const movesMouth = ({ looks, views }) => Boolean(looks?.talk || Object.values(views ?? {}).some((view) => view?.looks?.talk));
@@ -77,6 +102,7 @@ const played = playEveryScene(world, {
     if (run.scene !== scene) Object.assign(run, { scene, before: [] });
     if (!stage.roomName) return;
     listen(stage, player, seconds, run);
+    faces(stage, player, seconds, scene);
     run.before = watch(stage, seconds, run);
   },
 });
@@ -118,6 +144,26 @@ function listen({ camera, things, roomName }, { show: { subtitle } }, seconds, r
   if (!speaker.eyes && !speaker.blink) note(scene, `${speaker.name} never blinks: "eyes" or a "blink" picture is missing`, seconds);
 }
 
+/** Whether the face of whoever speaks or stands close by can be made out. Each is looked at once in each place. */
+function faces(stage, { show: { subtitle } }, seconds, scene) {
+  const { camera, things, roomName } = stage;
+  const view = camera.view(FEED.width, FEED.height);
+  for (const person of things.values()) {
+    if (person.shape !== 'card' || !(person.views || movesMouth(person)) || !isShown(person)) continue;
+    const [x, y, z] = person.at;
+    const speaks = subtitle?.speaker === person.name;
+    if (!speaks && Math.hypot(x - camera.eye[0], z - camera.eye[2]) > FACING_US) continue;
+    const key = [roomName, person.name, Math.round(x), Math.round(z)].join();
+    const [, height] = person.size;
+    const spot = project(view, [x, y + height * FACE, z]);
+    const half = spot && Math.max(1, height * HALF_A_FACE * spot.scale);
+    if (lookedAt.has(key) || !spot || spot.x < EDGE + half || spot.x > FEED.width - EDGE - half || spot.y < EDGE + half || spot.y > FEED.height - EDGE - half) continue;
+    lookedAt.add(key);
+    const light = lightOnFace(stage, spot, half);
+    if (light < DARK) note(scene, `${person.name}'s face is in the dark: it shows ${Math.round(light * 100)}% of its colours`, seconds);
+  }
+}
+
 /** Small things that go from one place to another without a way in between. Returns the last three pictures, newest first. */
 function watch(stage, seconds, { scene, before: [one, two, three] }) {
   const things = handled(stage);
@@ -133,6 +179,35 @@ function watch(stage, seconds, { scene, before: [one, two, three] }) {
     if (a && b && c && far(a, b) > JUMP && far(at, a) < JUMP / 3 && far(b, c) < JUMP / 3) note(scene, `${thing} jumps ${Math.round(far(a, b) * 100)} cm in one picture`, seconds - 1 / FRAMES_PER_SECOND);
   }
   return [{ roomName: stage.roomName, at: [...stage.camera.at], things, shown }, one, two];
+}
+
+/** Everyone's still pictures that have one with a moving mouth, side by side with its first picture. */
+function mouthsOn({ art: still, looks, views }) {
+  const own = [...Object.values(looks ?? {}), ...Object.values(views ?? {}).flatMap((view) => [{ art: view.art, talk: view.looks?.talk }, ...Object.values(view.looks ?? {})])];
+  return [{ art: still, talk: looks?.talk }, ...own].filter((look) => look?.art && look.talk).map((look) => [look.art, look.talk.art ?? look.talk]);
+}
+
+/** How much of a figure is different in two pictures of it, from 0 to 1. */
+function changed(one, other) {
+  if (one.width !== other.width || one.height !== other.height) return 1;
+  let [figure, off] = [0, 0];
+  one.pixels.forEach((pixel, i) => {
+    if (pixel || other.pixels[i]) figure++;
+    if (pixel !== other.pixels[i]) off++;
+  });
+  return off / figure;
+}
+
+// Whoever begins to talk stays the very same person.
+const compared = new Set();
+if (!wanted) for (const { things = {} } of Object.values(world.rooms)) for (const [name, thing] of Object.entries(things)) {
+  for (const [still, talk] of mouthsOn(thing)) {
+    const [one, other] = [still, talk].map((path) => art.get(path)?.frame?.(0));
+    if (!one || !other || compared.has(still + talk)) continue;
+    compared.add(still + talk);
+    const off = changed(one, other);
+    if (off > SAME_DRAWING) note('pictures of people', `${name} turns into another drawing on beginning to talk: ${Math.max(1, Math.round(off * 100))}% of ${talk} is not as in ${still}`);
+  }
 }
 
 // What people say, as it is written.
