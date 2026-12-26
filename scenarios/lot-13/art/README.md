@@ -234,6 +234,7 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | `admirer-quarter-left` | the same to the left, with the pocket square on his left | `left` of the view `quarter` |
 | `admirer-side` | from the side | view `side` |
 | `admirer-quarter-back` | half-turned away | view `quarterBack` |
+| `admirer-back` | from behind, standing | view `back` |
 
 ### The banana and its guard
 

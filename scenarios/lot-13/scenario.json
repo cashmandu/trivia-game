@@ -731,11 +731,11 @@
         {
           "together": [
             {"speaker":"admirer","line":"I mistook you for a woman who could read a map."},
-            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32]}]},
+            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32],"stayTurned":true}]},
+            {"inOrder":[{"pause":2.6},{"move":"pose","thing":"admirer","pose":"stand"}]},
             {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
           ]
-        },
-        {"move":"pose","thing":"admirer","pose":"stand"}
+        }
       ],
       "next": "on to the doors"
     },
@@ -749,7 +749,7 @@
           "together": [
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"},{"pause":0.6},{"speaker":"director","line":"Men."}]}
+            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"},{"speaker":"director","line":"Men."},{"move":"face","face":"calm"},{"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."}]}
           ]
         }
       ],
@@ -761,7 +761,7 @@
           "together": [
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":4.5},{"speaker":"director","line":"Weird. Anyways…"}]}
+            {"inOrder":[{"pause":0.9},{"speaker":"director","line":"Weird. Anyways…"},{"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."}]}
           ]
         }
       ],
@@ -770,7 +770,6 @@
     "some art": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."},
         {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"by the first picture","look":"art 1"}]},
         {"pause":0.3},
         {"speaker":"carter","line":"Mm. Very… framed."},
