@@ -366,7 +366,7 @@ export function brokenUp(solid, { index, count }) {
   return known.get(count)[index];
 }
 
-function breakUp({ places, normals, corners, paints, shines, mirrors, glows, specks, glasses, speckles, picture, textures, laid }, count) {
+function breakUp({ size, places, normals, corners, paints, shines, mirrors, glows, specks, glasses, speckles, picture, textures, laid }, count) {
   const spots = middles(count);
   const stone = picture ? averageOf(picture) : null;
   const shares = spots.map(() => []); // which triangles go to each piece: the ones nearest its middle
@@ -425,11 +425,12 @@ function breakUp({ places, normals, corners, paints, shines, mirrors, glows, spe
       const share = (Math.atan2(dot(out, over), dot(out, across)) / Math.PI + 1) / 2;
       sides[Math.floor(share * RAW_FACES) % RAW_FACES].push({ points: [point(b), point(a), inside], paint: paint === CLEAR ? stone : paint });
     }
+    const kept = mesh.places.length / 3; // up to here its corners are those of the solid
     for (const side of sides) {
       const slope = unit(side.reduce((sum, { points }) => squareTo(...points).map((value, k) => sum[k] + value), [0, 0, 0]));
       for (const { points, paint } of side) mesh.triangle(points, { paint }, slope);
     }
-    return { ...mesh.finished({ fit: false }), picture, speckles };
+    return { ...mesh.finished({ fit: false }), size, kept, picture, speckles };
   });
 }
 

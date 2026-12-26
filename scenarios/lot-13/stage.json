@@ -5146,7 +5146,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":"mona lisa","evenly":"mona lisa","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
+          "light": {"aim":"mona lisa's place","evenly":"mona lisa's place","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
         },
         "mona lisa spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
@@ -5321,6 +5321,7 @@
         },
         "study pedestal": {"label":"Pedestal","shape":"model","size":[0.9,1,0.9],"at":[-40.5,23.2],"facing":"east","color":"#dcd8ce","model":"models/white-plinth.json","catches":true},
         "mona lisa": {"label":"Mona Lisa","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","sides":{"front":"art/mona-lisa.png"}},
+        "mona lisa's place": {"label":"Where her lamp shines","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","hidden":true},
         "wooden back": {
           "label": "Poplar back",
           "shape": "panel",
@@ -5635,12 +5636,12 @@
           "covers": false,
           "hidden": true
         },
-        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.65],"color":"#4a4c60","model":"models/iron-screw.json"},
-        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.75],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.61],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.79],"color":"#4a4c60","model":"models/iron-screw.json"},
         "press plate": {
           "label": "Paper press",
           "shape": "model",
-          "size": [0.9,0.2,0.9],
+          "size": [0.88,0.2,0.88],
           "at": [-40.5,0.7,23.2],
           "facing": "east",
           "color": "#5f6478",
@@ -11127,7 +11128,7 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":6,"strength":0.9,"aim":[-4.8,0,13.1],"spread":165,"bounce":0.15,"up":-0.05}
+          "light": {"color":"#fff2e0","reach":6,"strength":0.9,"aim":[-4.8,0,13.1],"spread":165,"bounce":0,"up":-0.05}
         },
         "lobby reception light": {
           "label": "Light",
@@ -11137,8 +11138,21 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":6.5,"strength":1.05,"aim":[2,0,13.2],"spread":165,"bounce":0.15,"up":-0.05}
+          "light": {"color":"#fff2e0","reach":6.5,"strength":1.05,"aim":[2,0,13.2],"spread":165,"bounce":0,"up":-0.05}
         },
+        "lobby corner light 1": {
+          "label": "Floor lamp",
+          "shape": "model",
+          "size": [0.24,0.03,0.24],
+          "at": [-8.4,0,1.2],
+          "color": "#c0903f",
+          "model": "models/lobby-floor-uplight.json",
+          "covers": false,
+          "light": {"color":"#fff2e0","reach":8,"strength":0.8,"aim":"up","spread":115,"bounce":0}
+        },
+        "lobby corner light 2": {"like":"lobby corner light 1","at":[8.4,0,1.2]},
+        "lobby corner light 3": {"like":"lobby corner light 1","at":[-8.4,0,13]},
+        "lobby corner light 4": {"like":"lobby corner light 1","at":[8.4,0,13]},
         "lobby shelf light 1": {
           "label": "Light",
           "shape": "box",

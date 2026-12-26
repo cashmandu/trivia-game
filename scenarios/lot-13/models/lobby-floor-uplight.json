@@ -1,0 +1,8 @@
+{
+  "about": "A round lamp set into a floor, that lights the corner and the ceiling above it.",
+  "size": [0.24, 0.03, 0.24],
+  "parts": [
+    {"loft": [[0, 0.24, 0.24], [0.02, 0.24, 0.24], [0.03, 0.2, 0.2]], "round": 12, "steps": 1, "color": "#c0903f", "shine": 0.75, "mirror": 0.25},
+    {"loft": [[0.02, 0.17, 0.17], [0.03, 0.17, 0.17]], "round": 12, "steps": 1, "color": "#ffe9c4", "glow": true}
+  ]
+}

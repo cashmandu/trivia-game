@@ -1490,8 +1490,8 @@
         {
           "together": [
             {"move":"slide","thing":"press plate","to":[-40.5,2.05,23.2],"seconds":1},
-            {"move":"slide","thing":"left press post","to":[-40.5,0,22.65],"seconds":1},
-            {"move":"slide","thing":"right press post","to":[-40.5,0,23.75],"seconds":1},
+            {"move":"slide","thing":"left press post","to":[-40.5,0,22.61],"seconds":1},
+            {"move":"slide","thing":"right press post","to":[-40.5,0,23.79],"seconds":1},
             {"speaker":"carter","line":"Ooh, what’s this do?"}
           ]
         },
