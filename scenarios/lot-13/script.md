@@ -56,7 +56,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Carter** (on her way to the counter): Easy. People love me.
 
-*The concierge types with his eyes down, both hands on the keys. Of his computer she only sees the back, which is black and has a little banana on it.*
+*The concierge types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
 
 **Carter:** Hi! I’m here for the private party. The one upstairs.
 

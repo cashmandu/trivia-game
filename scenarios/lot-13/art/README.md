@@ -78,7 +78,7 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `concierge-list-to-reach` | 0.94 x 1.80 | that arm just leaving his side | `changes` |
 | `concierge-list-types` | 0.94 x 1.80 | typing: head and eyes down, both arms bent, without his forearms | look `grip` |
 | `concierge-list-to-types` | 0.94 x 1.80 | his hands on the way to the keys, a strip of 3 | `changes` |
-| `concierge-hands` | 0.66 x 0.42 | his forearms and hands on the keys, a strip of 4 | the thing `concierge's hands`, a panel that leans back from the keys to his elbows |
+| `concierge-hands` | 0.66 x 0.46 | his forearms and hands on the keys, a strip of 4 | the thing `concierge's hands`, a panel that leans back from the keys to his elbows |
 | `concierge-list-read` | 0.94 x 1.80 | head and eyes down. Not in use | |
 | `concierge-acts` | 0.94 x 1.80 | a strip of 9 for the takes: stands, palm, arm lowered, reaches behind his hip, pistol by the hip, on its way up, aimed, and two of the kick. **A strip must have pictures as wide as the ones above**, or he looks wider while he shoots | `strip` |
 

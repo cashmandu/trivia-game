@@ -37,39 +37,30 @@ function save(name, about, size, parts) {
   ]);
 }
 
-// --- The computer, its screen to the south: a thin black panel on its bent foot. Its back is what guests see, with a
-// little banana for a logo. It stands beside whoever types, turned to them, so that their hands and the keys stay in view. ---
+// --- The computer, its screen to the south: a thin black panel, low on its bent foot. Its plain back is what guests see. It is
+// just high enough to hide the keyboard and the hands on it, and leaves the arms, chest and face of whoever types in view. ---
 const NIGHT = { color: '#26252b', shine: 0.3 }; // lighter than black, or its edges, its neck and the keys can't be told apart
 const DEEP = { color: '#17161a', shine: 0.35 };
 {
   const LOW = 0.035; // how far the panel is above the counter
   const front = (name, size, [x, y, z], style) => block(name, size, [x, y + LOW, z], style);
-  // The banana lies on the back like a smile, a little tilted: rings of points, each [along, up, thick], pressed flat.
-  const [LEAN, LARGE, MIDDLE] = [-22, 1.25, [0, LOW + 0.222]];
-  const onBack = ([x, y, thick]) => { const a = (LEAN * PI) / 180; const [u, v] = [x * LARGE, (y - 0.026) * LARGE]; return [-(u * cos(a) - v * sin(a)) + MIDDLE[0], u * sin(a) + v * cos(a) + MIDDLE[1], 0.021, thick * LARGE]; };
-  const peel = range(13).map((i) => { const s = i / 6 - 1; return [s * 0.06, 0.044 * s * s, 0.018 + 0.026 * (1 - Math.abs(s) ** 3)]; });
-  const flat = (name, points, style) => ({ name, tube: points.map(onBack), flat: 0.16, round: 8, steps: 1, ...style });
-  save('lobby-computer', 'A modern all-in-one computer: a thin black panel on a low foot, a little banana for a logo on its back, and a lit screen in front.', [0.58, 0.39, 0.2], [
+  save('lobby-computer', 'A modern all-in-one computer: a thin black panel on a low foot, with a plain back, and a lit screen in front.', [0.58, 0.39, 0.2], [
     front('panel', [0.57, 0.35, 0.016], [0, 0, 0], NIGHT),
     front('back', [0.5, 0.29, 0.014], [0, 0.03, 0.014], NIGHT),
     front('bezel', [0.55, 0.32, 0.004], [0, 0.02, -0.0095], { color: '#17181c', shine: 0.5 }),
     front('screen', [0.52, 0.29, 0.004], [0, 0.035, -0.0125], { color: '#c9dcec', glow: true }),
     front('bar', [0.52, 0.04, 0.003], [0, 0.285, -0.014], { color: '#3c5a78', glow: true }),
     range(5).map((i) => front('name on the list', [0.26 + 0.05 * ((i * 3) % 4), 0.014, 0.003], [-0.06 + 0.025 * ((i * 3) % 4), 0.245 - i * 0.04, -0.014], { color: i === 2 ? '#c2974e' : '#7d93a8', glow: true })),
-    flat('banana', peel, { color: '#f2c62c', shine: 0.15 }),
-    flat('stem', [[0.058, 0.043, 0.017], [0.067, 0.058, 0.012], [0.071, 0.072, 0.013]], { color: '#d9b02a', shine: 0.15 }),
-    flat('end of the stem', [[0.0705, 0.071, 0.0145], [0.072, 0.077, 0.0145]], { color: '#6b4718' }),
-    flat('tip', [[-0.0595, 0.044, 0.0165], [-0.0665, 0.0535, 0.012]], { color: '#6b4718' }),
-    block('neck', [0.13, 0.12, 0.012], [0, 0.005, 0.045], DEEP, { turn: [-6, 0, 0] }),
+    block('neck', [0.13, 0.15, 0.012], [0, 0.005, 0.045], DEEP, { turn: [-6, 0, 0] }),
     block('foot', [0.2, 0.01, 0.17], [0, 0, 0.005], DEEP),
   ]);
 }
 
-// --- A keyboard and a mouse that go with it, for whoever sits to their south. The board is in the middle, where the hands are. ---
-save('lobby-keyboard', 'A flat black keyboard with a black mouse beside it.', [0.76, 0.035, 0.14], [
-  block('board', [0.43, 0.014, 0.125], [0, 0, 0], DEEP),
-  block('keys', [0.41, 0.006, 0.105], [0, 0.014, 0], { color: '#3b3a42', speckle: ['#3f3e46', '#35343c', '#4a4952'], grain: [0.02, 0.05, 0.02] }),
-  { name: 'mouse', ball: [0.062, 0.05, 0.11], at: [0.32, 0.008, 0], round: 8, steps: 5, ...NIGHT },
+// --- A black keyboard and a mouse, for whoever sits to their south. ---
+save('lobby-keyboard', 'A flat black keyboard with a black mouse beside it.', [0.62, 0.035, 0.14], [
+  block('board', [0.43, 0.014, 0.125], [-0.09, 0, 0], DEEP),
+  block('keys', [0.41, 0.006, 0.105], [-0.09, 0.014, 0], { color: '#3b3a42', speckle: ['#3f3e46', '#35343c', '#4a4952'], grain: [0.02, 0.05, 0.02] }),
+  { name: 'mouse', ball: [0.062, 0.05, 0.11], at: [0.24, 0.008, 0], round: 8, steps: 5, ...NIGHT },
 ]);
 
 // --- The machine that makes the key cards: a black box with a slot in its top. ---

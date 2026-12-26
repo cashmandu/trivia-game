@@ -23,7 +23,7 @@ About 60, silver-grey hair combed back, clean-shaven. **Crimson double-breasted 
 
 ## Hands and what they carry
 
-**Lot 13:** nothing at first. While he types, both his hands are on the black keyboard in front of him, on the counter where we see them. They are a picture of their own that lies on the keys, because he himself stands behind the counter ([how](../guides/animation.md#hands-at-work-on-a-table), made by [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py)). His computer is black, has a little banana for a logo, and stands beside him with its back to us. He nods when Carter thanks him. He hands nothing over: a small machine on the counter pushes the key card for the elevator out, and he points at it with his open hand. The gun comes from behind his hip.
+**Lot 13:** nothing at first. While he types, both his hands are on the black keyboard behind his computer. We see one forearm come over the counter and go behind the screen, and the edge of a glove that moves. His forearms and hands are a picture of their own that lies on the keys, because he himself stands behind the counter ([how](../guides/animation.md#hands-at-work-on-a-table), made by [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py)). His computer is black, with a plain back. He nods when Carter thanks him. He hands nothing over: a small machine on the counter pushes the key card for the elevator out, and he points at it with his open hand. The gun comes from behind his hip.
 
 **The original:** the clipboard with the list in one hand, held still, its back to us. The other hand is free: it invites people in, and draws the gun.
 

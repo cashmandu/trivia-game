@@ -9,17 +9,19 @@ of it. So he has two pictures, both made of his own sleeves and gloves:
 
 The hands lie in the room the way forearms do, as a panel that leans back from the keys to his elbows ("concierge's
 hands" in stage.json). It is drawn so that both fit together from where Carter stands at the counter, and because it lies
-where the arms would be, they also do from anywhere else.
+where the arms would be, they also do from anywhere else. His computer hides most of the hands from her: she sees one
+forearm go behind it, and the edge of a glove.
 
   ART=<the original's art folder> PLATES=<Cashus's pictures as png> python3 keys.py <the art folder of Lot 13>
 
-It prints what stage.json needs. If he, Carter or the keyboard moves, change HE, EYE or KEYS and run it again.
+It prints what stage.json needs. If he, Carter or the keyboard moves, change HE, EYE, KEYS or SIDE and run it again.
 """
 import math
 from c19 import *
 
 HE, EYE = (1.95, 11.6), (1.75, 1.6, 10.05)     # where he stands, and her eye: east, (up,) north
-KEYS = 0.405, 1.079                            # where the tips of his fingers are: metres in front of him, and how high
+KEYS = 0.45, 1.079                             # where the tips of his fingers are: metres in front of him, and how high
+SIDE = 0.14                                    # metres that they are to the right of him, as she sees him, because his keyboard is
 ELBOWS = 0.0, 1.18                             # the same for his elbows
 WIDE, ACROSS = 0.66, 112                       # metres of the panel, and its pixels in a metre: as large on the screen as his own
 PX = 1 / 83.333                                # metres of one of his pixels
@@ -31,6 +33,7 @@ GLOVE = [(144,313),(148,310),(156,307),(166,305),(176,306.5),(184,307.5),(189,31
 ELBOW, FROM, TO = (236, 290), (238, 285), (222, 303)   # what it bends about, and between which places it eases in
 DOWN, NEARER = -33, 0.17                       # degrees that the forearm goes down to the keys, and how much larger it gets on the way to us
 WRIST = (190, 322)
+GOES_ALONG = 0.3                               # how much of a hand's turn its forearm makes as well
 MIDDLE = 147.5                                 # his middle, where the other arm is mirrored
 
 def eased(piece, degrees=DOWN, grows=NEARER, part=None):
@@ -74,7 +77,8 @@ COLUMNS, ROWS = round(WIDE * ACROSS), round(LONG * UP)
 def laid(piece, cell=4):
     """A picture as she sees it, as the picture on the panel, in the game's pixels."""
     size = (COLUMNS * cell, ROWS * cell); corner = [(0, 0), (size[0], 0), (size[0], size[1]), (0, size[1])]
-    there = [seen(on_panel((x / size[0] - 0.5) * WIDE, (1 - y / size[1]) * LONG)) for x, y in corner]
+    # the elbows stay where they are, and the hands lie SIDE further along the keyboard
+    there = [seen(on_panel((x / size[0] - 0.5) * WIDE - SIDE * y / size[1], (1 - y / size[1]) * LONG)) for x, y in corner]
     M = cv2.getPerspectiveTransform(np.float32(corner), np.float32(there))
     f = lambda a: cv2.warpPerspective(a, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=0)
     s = f(piece[1]); rgb = np.where(s[..., None] > 0.001, f(piece[0] * piece[1][..., None]) / np.maximum(s, 0.001)[..., None], 0)
@@ -103,7 +107,8 @@ if __name__ == '__main__':
     body = put(with_arms(DOWN, NEARER, -0.6))
     # on the way there: his free hand comes up from behind the counter, and both go down to the keys
     on_the_way = [put(looking_down(over(arms()['lower'], bare()))), put(with_arms(-6, 0)), put(with_arms(-20, 0.08))]
-    fore = lambda tap, slide=0: over(eased(his(SLEEVE), part=0.15), eased(tapping(tap, slide)))
+    # with a finger down, the whole forearm goes along a little: that is what shows beside the computer
+    fore = lambda tap, slide=0: over(eased(his(SLEEVE), DOWN - tap * GOES_ALONG, part=0.15), eased(tapping(tap, slide), DOWN - tap * GOES_ALONG))
     both = lambda left, right, slide=0: over(mirrored(fore(right, slide)), fore(left, slide))
     hands = [laid(p) for p in (both(0, 0), both(9, -5), both(-5, 9), both(3, 3, -5))]
     for name, a in (('list-types', body), ('list-to-types', np.hstack(on_the_way)), ('hands', np.hstack(hands))):
