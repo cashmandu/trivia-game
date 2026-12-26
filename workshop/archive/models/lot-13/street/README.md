@@ -1,6 +1,6 @@
-# The museum, the old town across from the elevator, and the night sky
+# The museum, the street in front of it, the old town across from the elevator, and the night sky
 
-Three scripts that made what stands outside in Lot 13. They run as they are, in any order, and as often as you like: each starts from the files as they were in commit `861fd9f`. In `stage.json` they only touch the lines of their own things.
+The scripts that made what stands outside in Lot 13. The three in JavaScript run as they are, in any order, and as often as you like: each starts from the files as they were in commit `861fd9f`. In `stage.json` they only touch the lines of their own things.
 
 | Script | What it makes |
 | --- | --- |
@@ -18,3 +18,23 @@ Good to know:
 - `../city/` and `../elevator/city/` made the first sky, street and houses. Running those again puts the old ones back.
 
 Two more fronts, two more streets and the pictures of all of them were mockups for Cashus to choose from. They are in the commit "Lot 13: mockups of a taller gala building, the street across and the sky".
+
+## The street and the city beyond
+
+`python3 workshop/archive/models/lot-13/street/asphalt.py` makes the asphalt street with its curbs, sidewalks and markings, the narrow one across from the elevator, and the city at both ends. It needs numpy and Pillow, and it runs as often as you like: it starts from the files as they are and only touches the lines of what it makes.
+
+| Script | What it makes |
+| --- | --- |
+| `asphalt.py` | The road, markings, iron covers, sidewalks and curbs, and where cars and lamp posts stand. The colors and measures are at the top |
+| `beyond.py` | The city from 46 m on: houses, shops, side streets, trees, cars, lamps, the bell tower and the hills. `BLOCKS` and `SIDE_STREETS` say what is where, in metres beyond the old houses |
+| `stage_lines.py` | Writes models, pictures, things and floors in the way the rest of the files are written |
+
+Good to know:
+
+- **`old-town.mjs` puts the old paving across from the elevator back.** Run `asphalt.py` after it.
+- **The road is 13 cm lower than the sidewalk** (`DROP`), so whatever is on it needs that height: cars in `stage.json`, the spots `at the wheel`, `beside the car` and `by the valet`, and the car and the valet in `scenario.json`. Those spots and the moves were changed by hand. The spot `on the red carpet` brings Carter back up.
+- **The city beyond has its light painted on** (`glow`), because nobody gets there. It has no lamps and takes no time worth measuring.
+- **Far houses are three or four shapes each.** Their windows are `stones` with a wide `joint`. The first houses at the west end have real windows and balconies, because Carter looks at them through the bridge. The east end only shows in the mirrors of her car.
+- **Markings are small pictures with holes that repeat.** They stay sharper than paint in the picture of the road, and all of them together are 30 KB.
+
+Two more streets, an everyday one and an old one with patches, were mockups for Cashus to choose from.
