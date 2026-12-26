@@ -41,6 +41,7 @@ And whatever you have fine-tuned by hand, [pass it on](standard.md#pass-on-what-
 | Change a scene | [How the game works](guides/mechanics.md), `scenarios/README.md`, [`moves/README.md`](../moves/README.md) |
 | Animate people, animals, hands or things | [How everything is animated](guides/animation.md) |
 | Order or convert pictures | [Pictures](guides/pictures.md) |
+| Change what people say in Lot 13 | [Edit the lines](story/mission-1/edit-the-lines.md), old and new side by side |
 | Write lines for someone | [Character sheets](characters/README.md) |
 | Make the game in another art style | [Style guide](guides/style.md) |
 | Add a move or a feature | [How the game works](guides/mechanics.md#adding-a-move) |
