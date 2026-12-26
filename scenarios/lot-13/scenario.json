@@ -853,9 +853,10 @@
         {"move":"reach","thing":"hand with the banana","inFront":[0.12,-0.1,0.46],"turn":8},
         {"pause":0.3},
         {"move":"look","at":[-18.925,1.5,4.35]},
-        {"together":[{"speaker":"carter","line":"Here."},{"move":"walk","to":[-17.95,4.13],"look":[-18.925,1.4,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.12,0.62],"turn":0}]},
-        {"pause":0.4},
-        {"together":[{"move":"act","take":"the guard has it"},{"move":"reach","thing":"right arm","inFront":[0.02,-0.12,0.62],"pose":"take","seconds":0}]},
+        {"together":[{"speaker":"carter","line":"Here."},{"move":"walk","to":[-17.8,4.1],"look":[-18.925,1.35,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.12,0.62],"turn":0},{"inOrder":[{"pause":0.5},{"move":"pose","thing":"guard","pose":"reach"}]}]},
+        {"pause":0.2},
+        {"together":[{"move":"look","at":[-18.9,1.28,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.27,0.86],"turn":-10,"note":"into his left hand"}]},
+        {"together":[{"move":"act","take":"the guard has it"},{"move":"reach","thing":"right arm","inFront":[0.1,-0.27,0.86],"pose":"take","seconds":0}]},
         {
           "together": [
             {"move":"reach","thing":"right arm","away":true},
@@ -865,7 +866,7 @@
         {
           "together": [
             {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},
-            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas with it"}]}
+            {"inOrder":[{"pause":0.3},{"together":[{"move":"act","take":"over to the canvas with it"},{"move":"pose","thing":"guard","pose":"stand"}]}]}
           ]
         },
         {"move":"act","take":"taping up hers"},
@@ -883,7 +884,7 @@
         {"move":"reach","thing":"hand with the banana","inFront":[0.12,-0.1,0.46],"turn":8},
         {"pause":0.3},
         {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"at the banana","look":[-17.375,1.43,3.2]}]},
-        {"together":[{"move":"reach","thing":"hand with the banana","to":[-17.4485,1.2193,3.5114],"turn":10.3704},{"inOrder":[{"pause":0.2},{"move":"reach","thing":"left arm","to":[-17.1411,1.0446,3.5884],"pose":"pinch","turn":30.112}]}]},
+        {"together":[{"move":"reach","thing":"hand with the banana","to":[-17.4703,1.06,3.5687],"turn":14,"note":"down, where her left hand takes it"},{"move":"reach","thing":"left arm","to":[-17.1411,1.0446,3.5884],"pose":"pinch","turn":30.112}]},
         {"move":"act","take":"putting one back"},
         {"pause":0.2},
         {"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]},
