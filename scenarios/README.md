@@ -212,6 +212,7 @@ The game fills in what turned out right in the scenes before (`engine/finish.js`
 | A strip of a walk | `steps`: 2 |
 | Every room | `soles`: a dark patch under each foot |
 | Every room | `cinematic`: the light of a film |
+| Whatever has `floats` | `"flat"`: planks and railings that break off whole don't stand on end in the water |
 
 What you still have to measure in each new picture of a person: `stride`, `eyes`, and `blink` or a fourth picture in `talk`. `npm run ready` names whoever lacks them.
 
@@ -272,7 +273,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `like` | Another thing to take everything over from. See [What you don't have to write](#what-you-dont-have-to-write) |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
-| `floats` | Pieces of it float when they end up in water |
+| `floats` | `true` for wood and whatever else is light: pieces of it float when they end up in water. Something that breaks off whole, with `"count": 1`, then lies down flat and drifts round to a side |
 | `catches` | `true` for a table, a crate or anything else with a flat top: loose bits from a `burst` or a `shower` that come down on it stay there. A number is how high up its flat part is, in metres, when something sticks out above it. Without it they fall through to the floor. For what stays where it is |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
@@ -771,7 +772,7 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |
 | `within` | `[west, south, east, north]`: the light stays inside this area. For a strong lamp in a room with an open arch, which would otherwise throw a bright patch with hard edges on a wall of the next room. Through a door that swings, let it reach a door's width further, so that the open door stays lit |
 
-- Walls, shut doors and other `panel` things stop light. Doorways let it through. So does a piece of wall that is less than 25 cm wide or high, such as one left over beside a doorway: put a `panel` 1 cm behind its front, inside the wall. A wall with a skirting of its own lets a thin line of light from the room behind it onto the floor: keep that lamp `within` its own room.
+- Walls, shut doors and other `panel` things stop light. Doorways let it through. So does a piece of wall that is less than 25 cm wide or high, such as one left over beside a doorway: put a `panel` 1 cm behind its front, inside the wall. A wall with a skirting of its own lets a thin line of light from the room behind it onto the floor: keep that lamp `within` its own room. Bright specks in a corner have the same cause, because within 2 cm of a wall its other side counts as in front of it: put a second wall 2.2 cm behind the first, where nobody sees it.
 - Light moves with its lamp and goes out when the lamp is hidden.
 - Hang lamps just under the ceiling. For a room to feel lit, use a wide ceiling light and add spots on what matters.
 - Around 15 lamps can reach any one place before the game slows down. A narrow spot with `"bounce": 0` only counts where its beam falls, so there can be dozens of those.
