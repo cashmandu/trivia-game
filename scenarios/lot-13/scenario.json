@@ -94,6 +94,7 @@
         {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"appear","thing":"headlight"},
+        {"move":"appear","thing":"dials and screens"},
         {"move":"appear","thing":"small car"},
         {"move":"carry","by":"suv"},
         {
@@ -133,6 +134,11 @@
         {"move":"appear","thing":"keys in hand"},
         {
           "together": [
+            {"inOrder":[
+              {"move":"spin","thing":"rev counter needle","speed":112,"seconds":0.2},
+              {"move":"spin","thing":"rev counter needle","speed":0,"seconds":0.2},
+              {"move":"hide","thing":"dials and screens"}
+            ]},
             {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
             {"inOrder":[{"pause":0.45},{"move":"look","at":[2.95,0.98,-6.5]}]},
             {"inOrder":[{"pause":1.15},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
@@ -148,12 +154,12 @@
         {
           "together": [
             {"move":"walk","to":[3.36,-7.62],"look":[2.82,1.0,-7.15]},
-            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.17,0.05],"on":"driver door","pose":"grip"}]}
+            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.06,0.06],"on":"driver door","pose":"grip"}]}
           ]
         },
         {
           "together": [
-            {"move":"shut","thing":"driver door","seconds":1.1},
+            {"move":"shut","thing":"driver door","seconds":1.1,"rocks":0.1},
             {"move":"walk","to":[3.58,-7.66],"look":[3.1,1,-6.8]},
             {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
           ]

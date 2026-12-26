@@ -3,6 +3,7 @@
 
 import { color } from './surface.js';
 import { coveredBy } from './curtains.js';
+import { insidesOf, leftInside, outsideOf } from './inside.js';
 import { isShown } from './mounts.js';
 import { areaOf, onArea } from './picture-light.js';
 import { BOTTOM, END, START, TOP, realLamps, wallsOf } from './real-light.js';
@@ -36,8 +37,9 @@ export function lampsIn(stage, art) {
   const walls = room.cinematic ? wallsOf(room, solidParts) : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
   const panels = [];
   for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) panels.push(panelPart(thing));
+  const insides = insidesOf(things);
   const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
-  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp, i) => lampFrom(lamp, stage, { walls, panels }, art, i));
+  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp, i) => lampFrom(lamp, stage, { walls, panels, insides }, art, i));
 }
 
 const WAYS = { down: [0, -1, 0], up: [0, 1, 0] };
@@ -55,7 +57,7 @@ export function towardOf(aim, at, on, stage) {
   return { toward: line.map((value) => value / far), far };
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, closest = 0, wide = 0, strip = null, soft = false, squarely, evenly, toward: way = null }, stage, blocking, art, number) {
+function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, closest = 0, wide = 0, strip = null, soft = false, squarely, evenly, toward: way = null, from = on }, stage, blocking, art, number) {
   const [x, y, z] = at;
   const toward = way ?? (aim ? towardOf(aim, at, on, stage).toward : null);
   const level = near ? (near * closest) ** 2 + (wide / 2) ** 2 : 0;
@@ -91,6 +93,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).m
     inner: squarely?.[0] ?? Math.cos(half * 0.35), // full strength inside this
     outer: squarely?.[1] ?? Math.cos(half), // nothing outside this
     row: 0, // where its numbers are in a LampTable
+    outside: outsideOf(blocking.insides, { at, strength: soft ? Math.max(...tint) : strength, on: from }), // what hardly any of its light gets into, such as a car
     walls: inTheWay(blocking, within, number, x, y, z, shows + long, soft, soft ? Math.min(wide / 2, SOFTEST) : 0),
   };
 }
@@ -142,12 +145,13 @@ export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls,
   SPOT[4] = ny;
   SPOT[5] = nz;
   reachingSpot(lamp, SPOT, upright, walls, lamp.view, round, self);
-  return SPOT[6];
+  return SPOT[6] && SPOT[6] * leftInside(lamp.outside, SPOT);
 }
 
 /**
  * The same for a spot, which is [x, y, z, nx, ny, nz, the answer, and what of
- * the lamp shows]. That last one is left as it is where nothing is in the way.
+ * the lamp shows]. It does not know of the insides of things: see leftInside().
+ * That last number is left as it is where nothing is in the way.
  * It becomes 0 in a shadow, NaN at the edge of one and -1 behind a wall. Every
  * pixel asks this of many lamps. Handing over numbers one by one would leave a
  * lot to clean up after each picture.

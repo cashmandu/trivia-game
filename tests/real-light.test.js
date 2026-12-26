@@ -147,9 +147,18 @@ test('spots that land beside each other share the light that comes back', () => 
   assert.equal(soft({ cart, a: spot(-0.5, 0), b: { ...spot(0, 0), at: [0, 0.6, 0], on: 'cart' } }).length, 2);
 });
 
+const van = { shape: 'box', size: [2, 1.5, 4], at: [2, 0, -2], facing: 'south', color: '#808080', inside: { outline: [[0.2, 0.9, -1, 1.5], [1, 0.9, -1, 1.5], [1.4, 0.6, -0.4, 1]], letsIn: 0.4 } };
+
+test('the headlights of a car do not light the inside of it, not even off the road', () => {
+  const stage = stageWith({ van, headlight: { ...box([0, 0.6, -2.1], { aim: [2, 0, 2], spread: 50, strength: 4 }), on: 'van' }, 'street lamp': box([-2, 3.5, -2], { aim: 'down', spread: 100 }) });
+  const [own, street] = [true, false].map((rides) => lampsIn(stage).filter((lamp) => lamp.outside.length && (lamp.outside[0].letsIn === 0) === rides));
+  assert.deepEqual([own, street].map((lamps) => lamps.filter((lamp) => lamp.soft).length > 0), [true, true]);
+  assert.ok(street.every((lamp) => lamp.outside[0].letsIn <= 0.4));
+});
+
 test('the numbers laid out for speed give the same light', () => {
   const wall = { from: [-5, 0], to: [5, 0], height: 4, color: '#ffffff', doorways: [{ along: 5, width: 1.2, height: 2.2 }] };
-  const things = { flat: box([1, 3.9, -2], { aim: 'down', spread: 190 }, { size: [1, 0.05, 1] }), tube: box([-2, 2.6, 4.7], { aim: [-2, 1.5, 5], spread: 100 }, { size: [0.9, 0.05, 0.05] }), bulb: box([-3, 2, -3], {}), painting: { shape: 'box', size: [1.6, 1.2, 0.04], at: [2, 1, 4.95], color: '#ffffff' }, over: box([2, 2.4, 4.8], { aim: 'painting', evenly: 'painting', spread: 100 }) };
+  const things = { flat: box([1, 3.9, -2], { aim: 'down', spread: 190 }, { size: [1, 0.05, 1] }), tube: box([-2, 2.6, 4.7], { aim: [-2, 1.5, 5], spread: 100 }, { size: [0.9, 0.05, 0.05] }), bulb: box([-3, 2, -3], {}), painting: { shape: 'box', size: [1.6, 1.2, 0.04], at: [2, 1, 4.95], color: '#ffffff' }, over: box([2, 2.4, 4.8], { aim: 'painting', evenly: 'painting', spread: 100 }), van };
   const stage = stageWith(things, { walls: [wall, { from: [-5, 5], to: [5, 5], height: 4, color: '#e0d8c8' }] });
   const lamps = lampsIn(stage);
   const table = new LampTable();

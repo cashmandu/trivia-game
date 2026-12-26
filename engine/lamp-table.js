@@ -8,6 +8,7 @@ import { onArea } from './picture-light.js';
 
 const LAMP = 21; // numbers for each lamp
 const WALL = 18; // and for each wall that one lamp has in its way
+const NOWHERE = [];
 export const MOST_EDGED = 48; // lamps with something in their way that are kept apart
 
 export class LampTable {
@@ -17,6 +18,9 @@ export class LampTable {
     this.lamps = []; // the ones chosen for the part of the picture being worked on: first those whose light falls evenly on it,
     this.even = 0; // which are this many, and then those with something in the way for some of it
     this.edged = 0; // which are this many
+    this.gets = new Float64Array(1024); // how much of the light of each gets here, which is not all of it inside a car
+    this.dimmed = []; // the ones for which that differs from spot to spot: their place in the list, and what they are outside of
+    this.insides = []; // of cars and the like
     this.views = []; // what each of them sees, if something throws a shadow there
     this.rows = new Int32Array(1024); // where the numbers of each begin
     this.first = new Int32Array(1025); // and its walls, in the next list
@@ -32,12 +36,13 @@ export class LampTable {
     for (const lamp of lamps) count += lamp.walls.length;
     if (this.lampNumbers.length < lamps.length * LAMP) this.lampNumbers = new Float64Array(lamps.length * LAMP * 2);
     if (this.wallNumbers.length < count * WALL) this.wallNumbers = new Float64Array(count * WALL * 2);
-    if (this.rows.length < lamps.length) [this.rows, this.first] = [new Int32Array(lamps.length * 2), new Int32Array(lamps.length * 2 + 1)];
+    if (this.rows.length < lamps.length) [this.rows, this.first, this.gets] = [new Int32Array(lamps.length * 2), new Int32Array(lamps.length * 2 + 1), new Float64Array(lamps.length * 2)];
     if (this.walls.length < count) this.walls = new Int32Array(count * 2);
     const { lampNumbers, wallNumbers } = this;
     let row = 0;
     let at = 0;
     this.real = lamps.some((lamp) => lamp.strip || lamp.full);
+    this.insides = [...new Set(lamps.flatMap(({ outside }) => outside.map(({ inside }) => inside)))];
     for (const lamp of lamps) {
       lamp.row = row;
       lampNumbers[row] = lamp.x;
@@ -87,14 +92,20 @@ export class LampTable {
 
   /** Choose the lamps for a part of the room, from corner low to corner high. near has { lamp, walls } for those that can reach it. */
   choose(near, low, high) {
-    const { lamps, views, rows, first, walls } = this;
+    const { lamps, views, rows, first, walls, gets, dimmed } = this;
     const open = []; // whether each has nothing in its way
+    const inCar = this.insides.some((inside) => inside.holds(low, high) !== 'none');
+    dimmed.length = 0;
     let edged = 0;
     for (const { lamp, walls: inTheWay } of near) {
+      const outside = inCar ? lamp.outside.filter(({ inside }) => inside.holds(low, high) !== 'none') : NOWHERE;
+      const partly = outside.some(({ inside }) => inside.holds(low, high) === 'some');
+      const share = outside.reduce((sum, { letsIn }) => sum * letsIn, 1); // of its light, if all of this is inside a car
+      if (share === 0 && !partly) continue;
       const view = lamp.view && !lamp.view.isClear(low, high) ? lamp.view : null;
       const apart = (inTheWay.length > 0 || view !== null) && edged < MOST_EDGED;
       if (apart) edged++;
-      open.push({ lamp, inTheWay, view, apart });
+      open.push({ lamp, inTheWay, view, apart, share, outside: partly ? outside : null });
     }
     let count = 0;
     let at = 0;
@@ -104,6 +115,8 @@ export class LampTable {
         lamps[count] = one.lamp;
         views[count] = one.view;
         rows[count] = one.lamp.row;
+        gets[count] = one.share;
+        if (one.outside) dimmed.push({ place: count, outside: one.outside });
         first[count++] = at;
         for (const wall of one.inTheWay) walls[at++] = wall.row;
       }
@@ -113,6 +126,16 @@ export class LampTable {
     this.even = count - edged;
   }
 
+  /** How much of the light of each lamp gets to this.spot, where that is or may be inside a car? */
+  dim() {
+    for (const inside of this.insides) inside.look(this.spot);
+    for (const { place, outside } of this.dimmed) {
+      let left = 1;
+      for (const { inside, letsIn } of outside) left *= 1 - (1 - letsIn) * inside.dark;
+      this.gets[place] = left;
+    }
+  }
+
   /**
    * The light that the chosen lamps give this.spot, in this.sum. `upright`,
    * `round` and `self` are as in reaching(). In marks, from place `from` on, it
@@ -120,7 +143,8 @@ export class LampTable {
    * NaN at the edge of one and -1 behind a wall.
    */
   light(upright, round, self, eye, marks, from) {
-    const { spot, sum, lampNumbers: lamp, wallNumbers: wall, lamps, views, rows, first, walls, even, real } = this;
+    const { spot, sum, lampNumbers: lamp, wallNumbers: wall, lamps, views, rows, first, walls, gets, even, real } = this;
+    if (this.dimmed.length > 0) this.dim();
     const x = spot[0];
     const y = spot[1];
     const z = spot[2];
@@ -213,6 +237,7 @@ export class LampTable {
       let amount = evenly ? straight + fades * bounce * wide : fades * (straight + bounce * wide);
       if (real && lamp[row + 14] !== 0) amount *= lamp[row + 14] / (squared + lamp[row + 15]);
       if (hidden > 0) amount *= 1 - smooth(hidden);
+      if (gets[k] !== 1) amount *= gets[k];
       red += lamp[row + 4] * amount;
       green += lamp[row + 5] * amount;
       blue += lamp[row + 6] * amount;

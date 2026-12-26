@@ -34,7 +34,7 @@ export function realLamps(lamps, stage, art, solidParts) {
     const { at, strip, wide } = bulbOf(lamp, art, stage.camera);
     const { toward, far } = towardOf(lamp.aim, at, lamp.on, stage);
     const landed = landing(at, toward, lamp.reach, far, surfaces);
-    if (lamp.bounce !== 0) back.push({ ...comingBack(lamp, landed), rides: Boolean(lamp.on?.mount) });
+    if (lamp.bounce !== 0) back.push({ ...comingBack(lamp, landed), rides: Boolean(lamp.on?.mount), from: lamp.on?.mount ? lamp.on : null });
     if (lamp.evenly) return { ...lamp, at, toward, bounce: 0 }; // its reflector makes up for the distance
     const closest = far === null ? CLOSEST.atRoom : CLOSEST.atThing;
     return { ...lamp, at, toward, strip, wide, closest, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
@@ -100,7 +100,7 @@ function isBeside(one, other) {
 }
 
 /** The lamp that stands for the light off a patch. */
-function asLamp({ at, normal, whole, reach, tint, within, apart, again }) {
+function asLamp({ at, normal, whole, reach, tint, within, apart, again, from }) {
   const [wide, off, none, all] = ['wide', 'off', 'none', 'all'].map((key) => PATCH[key] + (FLOOR[key] - PATCH[key]) * whole);
   return {
     at: at.map((value, i) => value + normal[i] * off),
@@ -113,6 +113,7 @@ function asLamp({ at, normal, whole, reach, tint, within, apart, again }) {
     wide: wide + apart,
     squarely: [all, none],
     within,
+    from, // the thing that rides on something whose light this was: headlights do not light the car they are on, not even off the road
   };
 }
 
