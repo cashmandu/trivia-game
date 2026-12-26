@@ -14,6 +14,7 @@ import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
 import { lettersMissing } from '../engine/lettering.js';
 import { HANDS } from '../engine/arms.js';
+import { AIMS } from '../engine/lighting.js';
 import { FLIPPED, LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
@@ -106,6 +107,9 @@ function checkBasics(scenario, rooms, errors) {
       problemsWithStones(stones).forEach((text) => errors.push(`a floor or wall in room "${roomName}" ${text}`));
       if (art) errors.push(`a floor or wall in room "${roomName}" has both "stones" and "art"; use one of them`);
     }
+    if (![undefined, true, false].includes(room.cinematic)) errors.push(`"cinematic" in room "${roomName}" needs to be true or false`);
+    const other = Object.keys(rooms).find((name) => rooms[name].cinematic === true);
+    if (room.cinematic === undefined && other) errors.push(`room "${roomName}" has no "cinematic", but room "${other}" does, so the light would change from one to the next; give it true, or false if that is meant to be`);
     for (const { text, font, on } of room.signs ?? []) {
       if (on && !room.things?.[on]) errors.push(`the sign "${text}" in room "${roomName}" is on "${on}", which is not in the room`);
       const missing = (font === undefined ? missingLetters : lettersMissing)(text ?? '');
@@ -150,15 +154,19 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.shapes && !thing.model) errors.push(`${where} has "shapes", so it needs a "model" they are changes of`);
       if (thing.blink !== undefined && typeof lookOf(thing.blink)?.art !== 'string') errors.push(`${where} needs "blink" to be an art file`);
       if (thing.light) {
-        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows', 'within'];
+        const known = ['reach', 'color', 'strength', 'aim', 'spread', 'up', 'bounce', 'shadows', 'within', 'evenly'];
         for (const key of Object.keys(thing.light)) {
           if (!known.includes(key)) errors.push(`${where} has a "light" with an unknown setting "${key}"; use ${known.join(', ')}`);
         }
         if (!(thing.light.reach > 0)) errors.push(`${where} has a "light" that needs a "reach" in metres`);
-        const { aim, shadows, within } = thing.light;
+        const { aim, shadows, within, evenly } = thing.light;
+        if (evenly !== undefined) {
+          if (!aim) errors.push(`${where} has a "light" that shines "evenly", so it needs an "aim"`);
+          for (const name of [evenly].flat()) if (!room.things[name]) errors.push(`${where} lights "${name}" evenly, which is not in the room; name a thing, or a list of them`);
+        }
         if (within !== undefined && within?.length !== 4) errors.push(`${where} has a "light" that needs "within" to be [west, south, east, north] in metres`);
         if (shadows && !aim) errors.push(`${where} has a "light" with "shadows", so it needs an "aim"`);
-        if (typeof aim === 'string' && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room`);
+        if (typeof aim === 'string' && !AIMS.includes(aim) && !room.things[aim] && !room.spots?.[aim]) errors.push(`${where} aims its light at "${aim}", which is not in the room; use a place, a thing, a spot, or ${AIMS.join(', ')}`);
       }
       if (thing.on !== undefined && !room.things[thing.on]) errors.push(`${where} is on "${thing.on}", which is not in the room`);
       if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);

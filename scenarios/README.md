@@ -210,6 +210,7 @@ Each room can have:
 - **`litter`**: small loose things that lie about, such as leaves, paper or shavings: `[{ "area": [0, 0, 4, 3], "count": 40, "colors": ["#8a7a30"], "size": 0.05 }]`. They cost next to nothing until a `pull` or a bang moves them.
 - **`tunnel`**: in place of a sky, a tunnel to fly through. See [Tunnels and warps](#tunnels-and-warps).
 - **`soles`**: `true` puts a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. The gala does without.
+- **`cinematic`**: `true` lays the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Give it to every room of a scenario, or the light changes from one to the next; `false` leaves out a room on purpose. Lot 13 has it, and the gala does without.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
 - **`things`**: everything else, props and people alike.
@@ -704,7 +705,8 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `reach` | How far the light gets, in metres. It fades smoothly to nothing there |
 | `strength` | 1 is full. Most lamps are 0.5 to 1 |
 | `color` | The colour of the light, if it is not the colour of the thing |
-| `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows. `spread` is how wide the beam is, in degrees |
+| `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows, or `"down"`, `"up"` or `"front"`, the way the lamp faces. `spread` is how wide the beam is, in degrees |
+| `evenly` | The name of a painting, or a list of paintings that hang side by side. The lamp then lights all of it the same, from edge to edge and in the shape of its frame, as picture lamps in a museum do. `strength` is how bright that is, and 0.6 to 0.9 is usual. `aim` it at the painting too: `spread` is how far the light goes on the wall around it |
 | `up` | How high on the thing the light is, in metres. Usually its middle |
 | `bounce` | How much of the light comes back off the room and softly fills it, 0 to 1. Usually 0.42 |
 | `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |
@@ -715,6 +717,14 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 - Hang lamps just under the ceiling. For a room to feel lit, use a wide ceiling light and add spots on what matters.
 - Around 15 lamps can reach any one place before the game slows down. A narrow spot with `"bounce": 0` only counts where its beam falls, so there can be dozens of those.
 - For a room lit by spots, point a few wide lamps at the ceiling to fill it softly, then add spots with `"bounce": 0, "shadows": true` on what matters. The gala's main hall does this.
+
+In a `cinematic` room, lamps shine as real ones do:
+
+- **Only where they point.** Behind and beside its beam a lamp with an `aim` lights nothing, and it has a halo only for someone it shines at. A sign has none unless it has `glow`. A lamp without one shines all round, like a bulb or a lantern. So give every lamp with a shade, a back or a housing an `aim`: `"down"` with a `spread` of 190 for a flat ceiling light, which also reaches the tops of the walls beside it, and about 130 for a table lamp. Turn the lamp itself the same way, with `facing` and `tip`.
+- **From what glows on it**, wherever that is on the model, so `up` is not needed. A long one, such as a tube over a painting, lights along its whole length.
+- **Weaker with the square of the distance.** `strength` is how bright it is at what it is aimed at, or where its beam lands. Nearer by it is brighter, further away soon dimmer, and `reach` is where it ends.
+- **Back off what it hits.** `bounce` is how much light comes off the wall, floor or ceiling where the beam lands, in a little of the colour of that. Off a whole floor, some of it comes down again from the ceiling, so a stage or a table gets it too. Give a small spot `"bounce": 0`. Do not add a lamp by hand for light that comes off a wall.
+- **Hardly through a curtain.** One that `gathers` stays dark deep in its folds, however bright it is behind it.
 
 The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
 

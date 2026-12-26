@@ -24,5 +24,5 @@ export function speckleAt({ paints, cell, holes }, x, y, z, coarse) {
   mixed = Math.imul(mixed ^ (mixed >>> 13), 1540483477);
   mixed = (mixed ^ (mixed >>> 15)) >>> 0;
   if (holes && (mixed >>> 12) % 1024 < holes) return CLEAR;
-  return paints[mixed % paints.length];
+  return paints[mixed - Math.floor(mixed / paints.length) * paints.length]; // what is left over; % is slow for numbers this big
 }

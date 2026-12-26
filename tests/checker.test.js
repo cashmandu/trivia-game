@@ -61,6 +61,10 @@ const mistakes = {
       }),
     /"hen" in room "\w+" is on something that is on it/,
   ],
+  'the light of a film in only one room': [
+    (_, rooms) => ((rooms.gatehouse.cinematic = true), (rooms.cellar = structuredClone(rooms.gatehouse)), delete rooms.cellar.cinematic),
+    /room "cellar" has no "cinematic", but room "gatehouse" does/,
+  ],
   'a wall of stones without a size': [(_, rooms) => (rooms.gatehouse.walls[0].stones = { colors: ['#808080'] }), /"stones" that need a "size"/],
   'a thick wall with no front': [(_, rooms) => delete rooms.gatehouse.walls[0].facing, /needs "facing"/],
   'an action written as prose': [({ scenes }) => scenes.shield.beats.push({ action: 'A piano drops.' }), /does not understand/],
@@ -95,6 +99,10 @@ const mistakes = {
     /unknown side "inside"/,
   ],
   'a light with no reach': [(_, rooms) => (rooms.gatehouse.things.knight.light = {}), /needs a "reach"/],
+  'a light aimed sideways': [
+    (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 3, aim: 'sideways' }),
+    /aims its light at "sideways".*or down, up, front/,
+  ],
   'a light aimed at nothing': [
     (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 3, aim: 'moon' }),
     /aims its light at "moon"/,
@@ -134,6 +142,11 @@ const mistakes = {
     (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, within: [0, 1] }),
     /needs "within" to be \[west, south, east, north\]/,
   ],
+  'a painting to light that is not there': [
+    (_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, aim: 'down', evenly: 'dragon' }),
+    /lights "dragon" evenly, which is not in the room/,
+  ],
+  'an even light aimed at nothing': [(_, rooms) => (rooms.gatehouse.things.knight.light = { reach: 5, evenly: 'knight' }), /shines "evenly", so it needs an "aim"/],
   'an unknown view': [(_, rooms) => (rooms.gatehouse.things.knight.views = { top: 'art/x.png' }), /unknown view "top"/],
   'missing art on a wall': [(_, rooms) => (rooms.gatehouse.floors[0].art = 'art/stone.png'), /stone.png does not exist/],
   'missing art': [(_, rooms) => (rooms.gatehouse.things.knight.art = 'art/knight.png'), /knight.png does not exist/],
