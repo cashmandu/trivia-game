@@ -865,6 +865,7 @@
         },
         {
           "together": [
+            {"sound":"shared/sounds/heels-2-steps.mp3"},
             {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},
             {"inOrder":[{"pause":0.3},{"together":[{"move":"act","take":"over to the canvas with it"},{"move":"pose","thing":"guard","pose":"stand"}]}]}
           ]

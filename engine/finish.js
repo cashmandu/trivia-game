@@ -10,6 +10,7 @@ import { allBeats } from './assets.js';
 import { beatType } from './beats.js';
 import { lookOf } from './looks.js';
 
+const ROOM = { soles: true, cinematic: true }; // dark patches under feet, and the light of a film
 const STEPS = 2; // a second, for somebody who walks: what a real person takes
 const RUNNING_STEPS = 3; // and for somebody who runs
 const WALKS = ['walk', 'approach', 'cross', 'depart', 'leave']; // the looks that are strips of someone walking
@@ -31,7 +32,7 @@ export function finished({ rooms = {}, plain = false }, scenario) {
   const alike = mapped(rooms, (room, name) => (room.things ? { ...room, things: withLikes(room.things, name, rooms) } : room));
   if (plain) return alike;
   const speakers = speakersIn(scenario);
-  return mapped(alike, (room) => ({ soles: true, ...room, ...(room.things && { things: mapped(room.things, (thing, name) => tuned(thing, speakers.has(name))) }) }));
+  return mapped(alike, (room) => ({ ...ROOM, ...room, ...(room.things && { things: mapped(room.things, (thing, name) => tuned(thing, speakers.has(name))) }) }));
 }
 
 /** Whoever says something in a scene, apart from the player and the person on the feed, whom nobody sees. */

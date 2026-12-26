@@ -5,19 +5,26 @@ import { color } from './surface.js';
 import { coveredBy } from './curtains.js';
 import { insidesOf, leftInside, outsideOf } from './inside.js';
 import { isShown } from './mounts.js';
+import { areaOf, onArea } from './picture-light.js';
+import { BOTTOM, END, START, TOP, realLamps, wallsOf } from './real-light.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
 export const BOUNCE = 0.42; // how much of a lamp's light also comes back off floors and walls
 const BRIGHTEST = 0.35; // how far past its painted colour the light can push something
-const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
+export const FROM_THE_SIDE = 0.6; // what a flat picture of a person keeps of light from beside or above
+const SOFTEST = 0.8; // metres to either side, that the shadow of an edge gets soft at most. Softer looks no different, and takes longer
+const FAINT = 0.005; // light weaker than this shows on nothing: it is about one of the 256 steps of a colour
 const TRIM = 0.25; // metres; beams and shelves smaller than this do not block light
 const HIGH = 100; // metres; past the top and bottom of any room
-const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
+export const OFF_A_SOLID = 0.04; // metres; the same for whether something is in its light
 const SPOT = new Float64Array(8);
-const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
+export const CLOTH = 2; // as `round`, for a curtain in a cinematic room
+const LOW = 1.6; // metres; light that comes off a floor or a wall goes round a panel lower than this, such as the lid of a crate
+export const THROUGH = 0.12; // of the light on it, what gets through a curtain or deep into its folds
+export const OFF_THE_WALL = 0.01; // metres; a point on a wall is judged from just in front of it
 
-/** Every lamp in the room now: fixed lights, lit things and flashes. */
-export function lampsIn(stage) {
+/** Every lamp in the room now: fixed lights, lit things and flashes. art is only for a cinematic room, where light starts at the bulb. */
+export function lampsIn(stage, art) {
   const { room, things, flashes } = stage;
   const fromThings = [...things.values()]
     .filter((thing) => thing.light && isShown(thing) && thing.held === null)
@@ -27,27 +34,44 @@ export function lampsIn(stage) {
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
       on: thing,
     }));
-  const blocking = (room.walls ?? []).filter((wall) => !wall.glow).flatMap(solidParts);
-  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
+  const walls = room.cinematic ? wallsOf(room, solidParts) : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
+  const panels = [];
+  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) panels.push(panelPart(thing));
   const insides = insidesOf(things);
-  return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking, insides));
+  const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
+  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp, i) => lampFrom(lamp, stage, { walls, panels, insides }, art, i));
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null }, stage, blocking, insides) {
-  const [x, y, z] = at;
-  let toward = null;
-  if (aim) {
-    const line = stage.place(aim).map((value, i) => value - at[i]);
-    const length = Math.hypot(...line) || 1;
-    toward = line.map((value) => value / length);
+const WAYS = { down: [0, -1, 0], up: [0, 1, 0] };
+export const AIMS = [...Object.keys(WAYS), 'front']; // what a lamp can be aimed at by a word: "front" is the way it faces
+
+/** Which way a lamp at a place shines, and how far away what it is aimed at is, if that is a place or a thing. */
+export function towardOf(aim, at, on, stage) {
+  if (WAYS[aim]) return { toward: WAYS[aim], far: null };
+  if (aim === 'front') {
+    const yaw = ((on?.yaw ?? 0) * Math.PI) / 180;
+    return { toward: [-Math.sin(yaw), 0, -Math.cos(yaw)], far: null };
   }
-  const half = (spread * Math.PI) / 360;
+  const line = stage.place(aim).map((value, i) => value - at[i]);
+  const far = Math.hypot(...line) || 1;
+  return { toward: line.map((value) => value / far), far };
+}
+
+function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, closest = 0, wide = 0, strip = null, soft = false, squarely, evenly, toward: way = null, from = on }, stage, blocking, art, number) {
+  const [x, y, z] = at;
+  const toward = way ?? (aim ? towardOf(aim, at, on, stage).toward : null);
+  const level = near ? (near * closest) ** 2 + (wide / 2) ** 2 : 0;
+  const half = squarely ? Math.acos(squarely[1]) : (spread * Math.PI) / 360;
+  const full = near ? near * near + level : 0;
+  const long = strip ? Math.hypot(...strip) : 0;
+  const area = evenly ? areaOf(evenly, at, toward, half, stage, art, number) : null;
+  const shows = area ? area.shows : full ? showsTo(reach, full, level, Math.max(...tint) * (1 + bounce)) : reach;
   return {
     x,
     y,
     z,
     reach,
-    tint: parts(paint).map((value) => value * strength),
+    tint,
     toward,
     towardX: toward ? toward[0] : 0,
     towardY: toward ? toward[1] : 0,
@@ -56,11 +80,50 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     bounce,
     shadows,
     view: null, // what it sees, once its shadows are worked out
-    inner: Math.cos(half * 0.35), // full strength inside this
-    outer: Math.cos(half), // nothing outside this
-    outside: outsideOf(insides, { at, strength, on }), // what hardly any of its light gets into, such as a car
-    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
+    on, // the thing it hangs on, if there is one
+    area, // the paintings it lights evenly, if it does
+    soft, // whether it is light that comes off a surface: from a wide patch, so it reaches round things
+    strip, // for a long lamp, the way from its middle to its end
+    long,
+    // Real light gets weaker with the square of how far it has come. This keeps it
+    // as strong as it was set where the lamp is aimed: full / (square + level). 0 is for no such thing.
+    level,
+    full,
+    shows, // how far anyone would see it: its reach, or less for light that fades as real light does
+    inner: squarely?.[0] ?? Math.cos(half * 0.35), // full strength inside this
+    outer: squarely?.[1] ?? Math.cos(half), // nothing outside this
+    row: 0, // where its numbers are in a LampTable
+    outside: outsideOf(blocking.insides, { at, strength: soft ? Math.max(...tint) : strength, on: from }), // what hardly any of its light gets into, such as a car
+    walls: inTheWay(blocking, within, number, x, y, z, shows + long, soft, soft ? Math.min(wide / 2, SOFTEST) : 0),
   };
+}
+
+/**
+ * The walls and panels within reach of a lamp, as it has them. In a cinematic
+ * room, where the walls stay the same list, those of a lamp that has not changed
+ * since the picture before are not worked out again.
+ */
+const standing = new WeakMap(); // by the walls of a room, for each lamp
+function inTheWay({ walls, panels }, within, number, x, y, z, far, soft, broad) {
+  const near = (parts) => parts.filter((wall) => isNear(wall, x, z, far) && !(soft && wall.low)).map((wall) => seenBy(wall, x, y, z, broad));
+  if (!standing.has(walls)) standing.set(walls, []);
+  const known = standing.get(walls);
+  let last = known[number];
+  if (!last || last.x !== x || last.y !== y || last.z !== z || last.far !== far || last.soft !== soft || last.broad !== broad) last = known[number] = { x, y, z, far, soft, broad, walls: near(walls) };
+  return [...last.walls, ...near(panels), ...(within ? near(sidesOf(within)) : [])];
+}
+
+/** How far away light that fades with the square of the distance is still seen, to 0.1 m. */
+function showsTo(reach, full, level, most) {
+  let [near, far] = [0, reach];
+  while (far - near > 0.1) {
+    const middle = (near + far) / 2;
+    const squared = middle * middle;
+    const left = 1 - squared / (reach * reach);
+    if ((most * left * left * full) / (squared + level) > FAINT) near = middle;
+    else far = middle;
+  }
+  return far;
 }
 
 /** Each colour of a paint, from 0 to 1. */
@@ -71,6 +134,7 @@ export const parts = (paint) => [0, 8, 16].map((shift) => ((color(paint) >> shif
  * way the surface there faces. `upright` is for flat pictures of round things,
  * which catch some light from every side. `round` is for models: light that
  * comes back off the room also reaches a little way round to their far side.
+ * With CLOTH it hardly does, so the folds of a curtain stay deep.
  * `self` is the number of the flat thing the point is on, for shadows.
  */
 export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls, round = false, self = 0) {
@@ -100,18 +164,27 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
   const nx = spot[3];
   const ny = spot[4];
   const nz = spot[5];
-  const dx = lamp.x - x;
-  const dy = lamp.y - y;
-  const dz = lamp.z - z;
+  let dx = lamp.x - x;
+  let dy = lamp.y - y;
+  let dz = lamp.z - z;
+  const { toward, strip } = lamp;
+  if (strip) {
+    // The part of a strip that is nearest.
+    const share = Math.max(-1, Math.min(1, -(dx * strip[0] + dy * strip[1] + dz * strip[2]) / (lamp.long * lamp.long)));
+    dx += strip[0] * share;
+    dy += strip[1] * share;
+    dz += strip[2] * share;
+  }
   const squared = dx * dx + dy * dy + dz * dz;
-  const { toward } = lamp;
+  if (squared >= lamp.shows * lamp.shows) return;
   const far = squared / (lamp.reach * lamp.reach);
-  if (far >= 1) return;
+  const before = dx * nx + dy * ny + dz * nz;
+  if (before <= 0 && !upright && !round) return; // the lamp is behind this surface
   const distance = Math.sqrt(squared) || 0.001;
-  const facing = (dx * nx + dy * ny + dz * nz) / distance;
-  if (facing <= 0 && !upright && !round) return; // the lamp is behind this surface
-  let straight = upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
-  if (toward) {
+  const facing = before / distance;
+  const wide = upright ? 0.75 : round === CLOTH ? THROUGH + (1 - THROUGH) * Math.max(0, facing) : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing;
+  let straight = lamp.area ? onArea(lamp.area, dx, dy, dz, distance, facing, upright) : lamp.soft ? wide : upright ? FROM_THE_SIDE + (1 - FROM_THE_SIDE) * facing : Math.max(0, facing);
+  if (toward && !lamp.area) {
     const along = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
     straight *= smooth((along - lamp.outer) / (lamp.inner - lamp.outer));
   }
@@ -121,28 +194,20 @@ export function reachingSpot(lamp, spot, upright, walls, view, round, self) {
     spot[7] = share > 0 && share < 1 ? NaN : share;
   }
   if (straight === 0 && lamp.bounce === 0) return;
-  const bounced = lamp.bounce * (upright ? 0.75 : round ? 0.64 + 0.36 * facing : 0.5 + 0.5 * facing);
+  const bounced = lamp.bounce * wide;
   const fromX = x + nx * OFF_THE_WALL;
   const fromZ = z + nz * OFF_THE_WALL;
+  let hidden = 0;
   for (let i = 0; i < walls.length; i++) {
-    if (blocks(walls[i], fromX, y, fromZ)) {
+    if (lamp.soft ? (hidden += hides(walls[i], fromX, y, fromZ)) >= 1 : blocks(walls[i], fromX, y, fromZ)) {
       spot[7] = -1;
       return;
     }
   }
-  spot[6] = (1 - far) * (1 - far) * (straight + bounced);
-}
-
-/** Is a spot out of a lamp's reach, or outside the beam of one that has no bounce? Most are, so ask this first: it is quick. */
-export function misses(lamp, spot) {
-  const dx = spot[0] - lamp.x;
-  const dy = spot[1] - lamp.y;
-  const dz = spot[2] - lamp.z;
-  const squared = dx * dx + dy * dy + dz * dz;
-  if (squared >= lamp.reach * lamp.reach) return true;
-  if (!lamp.toward || lamp.bounce !== 0) return false;
-  const along = dx * lamp.towardX + dy * lamp.towardY + dz * lamp.towardZ;
-  return along <= 0 || along * along < lamp.outer * lamp.outer * squared;
+  const fades = far < 1 ? (1 - far) * (1 - far) : 0;
+  spot[6] = lamp.area ? straight + fades * bounced : fades * (straight + bounced);
+  if (hidden > 0) spot[6] *= 1 - smooth(hidden);
+  if (lamp.full) spot[6] *= lamp.full / (squared + lamp.level);
 }
 
 /** How much of a lamp glints off a polished surface into the eye, from 0 to 1. The spot is [x, y, z] and the way it faces. */
@@ -186,7 +251,7 @@ export function stillReaching(candidates, low, high) {
     const east = Math.max(low[0] - lamp.x, 0, lamp.x - high[0]);
     const up = Math.max(low[1] - lamp.y, 0, lamp.y - high[1]);
     const north = Math.max(low[2] - lamp.z, 0, lamp.z - high[2]);
-    if (east * east + up * up + north * north >= lamp.reach * lamp.reach) continue;
+    if (east * east + up * up + north * north >= (lamp.shows + lamp.long) ** 2) continue;
     if (lamp.toward && lamp.bounce === 0 && !inBeam(lamp, low, high)) continue;
     const walls = [];
     let reaches = true;
@@ -202,9 +267,10 @@ export function stillReaching(candidates, low, high) {
 }
 
 /** Could a spotlight's beam touch a box? Only a ball round the box is tried, so a near miss may pass. */
-function inBeam({ x, y, z, toward, half }, low, high) {
+function inBeam({ x, y, z, toward, half: beam, area, long }, low, high) {
+  const half = area ? area.half : beam;
   const middle = low.map((value, i) => (value + high[i]) / 2);
-  const radius = Math.hypot(...high.map((value, i) => value - middle[i]));
+  const radius = Math.hypot(...high.map((value, i) => value - middle[i])) + long; // light leaves a strip all along it
   const line = [middle[0] - x, middle[1] - y, middle[2] - z];
   const far = Math.hypot(...line);
   if (far <= radius) return true;
@@ -212,7 +278,7 @@ function inBeam({ x, y, z, toward, half }, low, high) {
   return Math.acos(Math.max(-1, Math.min(1, along))) < half + Math.asin(radius / far);
 }
 
-const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+export const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 
 /** What to multiply light by so bright spots level off instead of bleaching. */
 export function eased(r, g, b) {
@@ -233,8 +299,8 @@ export function lightAt([x, y, z], ambient, lamps, normal) {
   return total.map((value) => value * ease);
 }
 
-/** The solid parts of a wall: between its doorways, and above them. */
-function solidParts({ from, to, height, base = 0, doorways = [] }) {
+/** The solid parts of a wall: between its doorways, and above them. Those smaller than `least` metres do not count. */
+function solidParts({ from, to, height, base = 0, doorways = [] }, least = TRIM) {
   const length = Math.hypot(to[0] - from[0], to[1] - from[1]);
   const [east, north] = [(to[0] - from[0]) / length, (to[1] - from[1]) / length];
   const part = (start, end, bottom, top) => ({ x: from[0], z: from[1], east, north, start, end, bottom, top });
@@ -246,7 +312,7 @@ function solidParts({ from, to, height, base = 0, doorways = [] }) {
     done = along + width / 2;
   }
   parts.push(part(done, length, base, base + height));
-  return parts.filter(({ start, end, bottom, top }) => end - start > TRIM && top - bottom > TRIM);
+  return parts.filter(({ start, end, bottom, top }) => end - start > least && top - bottom > least);
 }
 
 /** Walls that only one lamp has, round the area that its light stays within. */
@@ -270,6 +336,8 @@ function panelPart(thing) {
     end,
     bottom: y,
     top: y + height,
+    open: START | END | TOP,
+    low: height < LOW,
   };
 }
 
@@ -284,7 +352,7 @@ function isNear({ x, z, east, north, start, end }, lampX, lampZ, reach) {
  * it a point is, and how far that is for the lamp. Working that out beforehand
  * matters, because every pixel asks it of many walls.
  */
-function seenBy({ x, z, east, north, start, end, bottom, top }, lampX, lampY, lampZ) {
+function seenBy({ x, z, east, north, start, end, bottom, top, open }, lampX, lampY, lampZ, broad) {
   const side = east * (lampZ - z) - north * (lampX - x);
   const way = side > 0 ? 1 : -1;
   return {
@@ -302,13 +370,19 @@ function seenBy({ x, z, east, north, start, end, bottom, top }, lampX, lampY, la
     end,
     bottom,
     top,
+    // How soft the shadow of each edge is, for a lamp this broad. An edge that nothing shines past is not.
+    softStart: open & START ? broad : 0,
+    softEnd: open & END ? broad : 0,
+    softBottom: open & BOTTOM ? broad : 0,
+    softTop: open & TOP ? broad : 0,
+    row: 0, // where its numbers are in a LampTable
   };
 }
 
 /** Metres to the lamp's side of a wall, or to the far side when negative. */
 const sideOf = (wall, x, z) => wall.toX * x + wall.toZ * z + wall.off;
 
-/** Is a wall in the way between the lamp and a point? */
+/** Is a wall in the way between the lamp and a point, which is OFF_THE_WALL in front of a surface? */
 function blocks(wall, x, y, z) {
   const ofPoint = wall.toX * x + wall.toZ * z + wall.off;
   if (ofPoint >= wall.on) return false;
@@ -320,9 +394,29 @@ function blocks(wall, x, y, z) {
   return up >= wall.bottom && up <= wall.top;
 }
 
+/**
+ * How much of a broad lamp a wall hides from a point, from 0 to 1. Behind the
+ * edge of a doorway that is only a part of it, and the more so the further the
+ * point is from the wall. Two walls that meet there hide all of it together.
+ */
+function hides(wall, x, y, z) {
+  const ofPoint = wall.toX * x + wall.toZ * z + wall.off;
+  if (ofPoint >= wall.on) return 0;
+  const share = ofPoint / (ofPoint - wall.lamp);
+  const ownAlong = x * wall.east + z * wall.north;
+  const along = ownAlong + (wall.ofLamp - ownAlong) * share - wall.along;
+  const aside = past(along - wall.start, wall.softStart * share) - past(along - wall.end, wall.softEnd * share);
+  if (aside <= 0) return 0;
+  const up = y + (wall.lampY - y) * share;
+  return aside * Math.max(0, past(up - wall.bottom, wall.softBottom * share) - past(up - wall.top, wall.softTop * share));
+}
+
+/** How far past an edge something is, from 0 to 1, if the edge is this soft to both sides. */
+export const past = (metres, soft) => (metres >= soft ? 1 : metres <= -soft ? 0 : 0.5 + metres / (2 * soft));
+
 /** Does a wall keep a lamp's light from "all", "some" or "none" of a box? */
 function shades(wall, low, high) {
-  const { toX, toZ, off, east, north, lampY, start, end, bottom, top } = wall;
+  const { toX, toZ, off, east, north, lampY, start, end, bottom, top, softStart, softEnd, softBottom, softTop } = wall;
   // Most walls have the lamp and the whole box on one side. Rule those out first.
   if ((toX > 0 ? low[0] : high[0]) * toX + (toZ > 0 ? low[2] : high[2]) * toZ + off > -2 * OFF_THE_WALL) return 'none';
   let [left, right, under, over] = [0, 0, 0, 0]; // corners whose light passes the wall on that side
@@ -341,11 +435,11 @@ function shades(wall, low, high) {
     const ownAlong = x * east + z * north;
     const along = ownAlong + (wall.ofLamp - ownAlong) * share - wall.along;
     const up = y + (lampY - y) * share;
-    if (along < start) left++;
-    if (along > end) right++;
-    if (up < bottom) under++;
-    if (up > top) over++;
-    if (along >= start && along <= end && up >= bottom && up <= top) through++;
+    if (along < start - softStart * share) left++;
+    if (along > end + softEnd * share) right++;
+    if (up < bottom - softBottom * share) under++;
+    if (up > top + softTop * share) over++;
+    if (along >= start + softStart * share && along <= end - softEnd * share && up >= bottom + softBottom * share && up <= top - softTop * share) through++;
   }
   if (through === 8) return 'all';
   return same === 8 || left === 8 || right === 8 || under === 8 || over === 8 ? 'none' : 'some';

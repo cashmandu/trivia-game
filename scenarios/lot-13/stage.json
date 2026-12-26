@@ -4,6 +4,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [],
       "floors": [
         {"area":[-11,0,11,24],"color":"#d0aa7f","art":"art/parquet-pale.png","repeat":[1.92,1.368],"shine":0.5},
@@ -670,7 +671,7 @@
           "tip": 129,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.78,"color":"#fff3df","aim":[-6.8,1.8,11],"spread":30,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.05,"color":"#fff3df","aim":[-6.8,1.8,11],"spread":30,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west spot 1": {
           "label": "Spotlight",
@@ -681,7 +682,7 @@
           "tip": 147,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.61,"color":"#fff3df","aim":[-6.8,1.7,11],"spread":34,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":0.82,"color":"#fff3df","aim":[-6.8,1.7,11],"spread":34,"up":-0.1,"bounce":0,"shadows":true}
         },
         "east front spot 1": {
           "label": "Spotlight",
@@ -692,7 +693,7 @@
           "tip": 122,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.78,"color":"#fff3df","aim":[6.8,1.8,12.2],"spread":30,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.17,"color":"#fff3df","aim":[6.8,1.8,12.2],"spread":30,"up":-0.1,"bounce":0,"shadows":true}
         },
         "east spot 1": {
           "label": "Spotlight",
@@ -703,7 +704,7 @@
           "tip": 161,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.61,"color":"#fff3df","aim":[6.8,1.7,12.2],"spread":36,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":0.92,"color":"#fff3df","aim":[6.8,1.7,12.2],"spread":36,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west spot 2": {
           "label": "Spotlight",
@@ -714,7 +715,7 @@
           "tip": 129,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.78,"color":"#fff3df","aim":[-6.2,1.9,19.6],"spread":32,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.48,"color":"#fff3df","aim":[-6.2,1.9,19.6],"spread":32,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west back spot 1": {
           "label": "Spotlight",
@@ -725,7 +726,7 @@
           "tip": 162,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.54,"color":"#fff3df","aim":[-6.2,1.9,19.6],"spread":40,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.03,"color":"#fff3df","aim":[-6.2,1.9,19.6],"spread":40,"up":-0.1,"bounce":0,"shadows":true}
         },
         "east spot 2": {
           "label": "Spotlight",
@@ -736,7 +737,7 @@
           "tip": 129,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.78,"color":"#fff3df","aim":[6.2,1.9,19.6],"spread":32,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.4,"color":"#fff3df","aim":[6.2,1.9,19.6],"spread":32,"up":-0.1,"bounce":0,"shadows":true}
         },
         "east back spot 1": {
           "label": "Spotlight",
@@ -747,7 +748,7 @@
           "tip": 162,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":0.54,"color":"#fff3df","aim":[6.2,1.9,19.6],"spread":40,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":0.97,"color":"#fff3df","aim":[6.2,1.9,19.6],"spread":40,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west spot 3": {
           "label": "Spotlight",
@@ -765,11 +766,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [9.3,5.08,14.4],
-          "facing": -90,
-          "tip": 153,
+          "facing": -65,
+          "tip": 152,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":1.61,"color":"#fff3df","aim":[11,1.8,14.4],"spread":76,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.0,"color":"#fff3df","aim":[11,1.5,13.6],"spread":94,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west back spot 2": {
           "label": "Spotlight",
@@ -919,11 +920,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [1.93,5.08,19.02],
-          "facing": -51,
-          "tip": 176,
+          "facing": -173,
+          "tip": 173,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":2.42,"color":"#fff3df","aim":[2.2,0,18.8],"spread":78,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.42,"color":"#fff3df","aim":[2.0,0,19.6],"spread":94,"up":-0.1,"bounce":0,"shadows":true}
         },
         "front spot 5": {
           "label": "Spotlight",
@@ -963,11 +964,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [2.31,5.08,13.95],
-          "facing": -112,
-          "tip": 167,
+          "facing": -121,
+          "tip": 166,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":1.6,"color":"#fff3df","aim":[3.4,0,14.4],"spread":76,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.6,"color":"#fff3df","aim":[3.4,0,14.6],"spread":92,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west spot 4": {
           "label": "Spotlight",
@@ -1024,6 +1025,17 @@
           "model": "models/spotlight.json",
           "light": {"reach":13,"strength":1.3,"color":"#fff3df","aim":[-11,1.8,8.4],"spread":66,"up":-0.1,"bounce":0,"shadows":true,"within":[-11,-1,12,25]}
         },
+        "front spot 8": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.15,0.285,0.15],
+          "at": [1.25,5.08,3.24],
+          "facing": 169,
+          "tip": 145,
+          "color": "#1b1a1b",
+          "model": "models/spotlight.json",
+          "light": {"reach":13,"strength":1.4,"color":"#fff3df","aim":[0.82,1.8,5.54],"spread":34,"up":-0.1,"bounce":0,"shadows":true}
+        },
         "front spot 7": {
           "label": "Spotlight",
           "shape": "model",
@@ -1065,7 +1077,7 @@
           "at": [-25.875,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway window 1": {
           "label": "Window",
@@ -1084,7 +1096,7 @@
           "at": [-21.625,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 3": {
           "label": "Lantern",
@@ -1093,7 +1105,7 @@
           "at": [-17.375,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 4": {
           "label": "Lantern",
@@ -1102,7 +1114,7 @@
           "at": [-13.125,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway spot 1": {
           "label": "Spotlight",
@@ -1113,7 +1125,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 2": {
           "label": "Spotlight",
@@ -1124,7 +1136,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 3": {
           "label": "Spotlight",
@@ -1135,7 +1147,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway rug": {"label":"Rug","shape":"box","size":[9,0.02,3],"at":[-17.375,5.2],"color":"#7c3f4a","sides":{"top":"art/hallway-rug.png"}},
         "hallway spot 1 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-23.75,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
@@ -1153,7 +1165,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-13.125,1.56,7.19],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-13.125,1.56,7.19],"spread":125,"reach":2.8,"strength":0.75,"up":0.045,"bounce":0,"color":"#fff3de","evenly":"art 1 frame"}
         },
         "art 2 frame": {
           "label": "Frame",
@@ -1173,7 +1185,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-13.125,1.95,3.2],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-13.125,1.95,3.2],"spread":125,"reach":2.8,"strength":0.75,"up":0.045,"bounce":0,"color":"#fff3de","evenly":"art 2 frame"}
         },
         "art 3 frame": {
           "label": "Frame",
@@ -1195,6 +1207,16 @@
           "model": "models/frame-black-gold.json"
         },
         "art 4": {"label":"ART 4","shape":"box","size":[1,0.92,0.02],"at":[-17.55,1.16,7.164],"facing":"south","color":"#9a90a4"},
+        "picture lamp 3": {
+          "label": "Picture lamp",
+          "shape": "model",
+          "size": [0.32,0.105,0.235],
+          "at": [-16.5,2.32,7.065],
+          "facing": "south",
+          "color": "#17161b",
+          "model": "models/picture-lamp.json",
+          "light": {"aim":[-16.5,1.62,7.19],"spread":125,"reach":2.8,"strength":0.6,"up":0.045,"bounce":0,"color":"#fff3de","evenly":"art 3 frame"}
+        },
         "picture lamp 4": {
           "label": "Picture lamp",
           "shape": "model",
@@ -1203,7 +1225,17 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-17.55,1.6,7.19],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-17.55,1.6,7.19],"spread":125,"reach":2.8,"strength":0.65,"up":0.045,"bounce":0,"color":"#fff3de","evenly":"art 4 frame"}
+        },
+        "picture lamp 5": {
+          "label": "Picture lamp",
+          "shape": "model",
+          "size": [0.32,0.105,0.235],
+          "at": [-18.6,2.555,7.065],
+          "facing": "south",
+          "color": "#17161b",
+          "model": "models/picture-lamp.json",
+          "light": {"aim":[-18.6,1.62,7.19],"spread":125,"reach":2.8,"strength":0.6,"up":0.045,"bounce":0,"color":"#fff3de","evenly":"art 5 frame"}
         },
         "art 5 frame": {"label":"Frame","shape":"model","size":[0.52,1.45,0.05],"at":[-18.6,0.895,7.16],"facing":"south","color":"#5e2f1f","model":"models/frame-tower.json"},
         "art 5": {"label":"ART 5","shape":"box","size":[0.42,1.35,0.02],"at":[-18.6,0.945,7.164],"facing":"south","color":"#a39a80"},
@@ -1225,7 +1257,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-21.625,1.3,3.2],"spread":112,"reach":2.8,"strength":1.6,"up":0.045,"bounce":0,"color":"#fff3de"}
+          "light": {"aim":[-21.625,1.3,3.2],"spread":125,"reach":2.8,"strength":0.65,"up":0.045,"bounce":0,"color":"#fff3de","evenly":"art 6 frame"}
         },
         "white canvas": {
           "label": "White canvas",
@@ -1254,9 +1286,10 @@
           "size": [0.15,0.285,0.15],
           "at": [-17.375,3.95,5.6],
           "facing": 0,
+          "tip": 136,
           "color": "#e8e6e0",
           "model": "models/white-spotlight.json",
-          "light": {"reach":6,"strength":0.55,"color":"#fff6e6","aim":[-17.375,1.5,3.2],"spread":44,"up":-0.1,"bounce":0}
+          "light": {"reach":6,"strength":0.45,"color":"#fff6e6","aim":[-17.375,1.5,3.2],"spread":44,"bounce":0,"evenly":"white canvas"}
         },
         "banana": {
           "label": "Banana",
@@ -1509,7 +1542,7 @@
           "tip": 117,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#fff4e2","aim":[-21.6,1.5,24],"up":-0.32,"bounce":0,"strength":0.85,"spread":28,"shadows":true}
+          "light": {"reach":13,"color":"#fff4e2","aim":[-21.6,1.5,24],"up":-0.32,"bounce":0,"strength":1.15,"spread":28,"shadows":true}
         },
         "sculpture spot 3": {
           "label": "Spotlight",
@@ -1520,7 +1553,7 @@
           "tip": 143,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-12,1.9,9],"up":-0.32,"bounce":0,"strength":0.85,"spread":54,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-12,1.9,9],"up":-0.32,"bounce":0,"strength":1.44,"spread":54,"shadows":true}
         },
         "sculpture spot 4": {
           "label": "Spotlight",
@@ -1531,7 +1564,7 @@
           "tip": 143,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-12.2,1.9,23.4],"up":-0.32,"bounce":0,"strength":0.85,"spread":56,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-12.2,1.9,23.4],"up":-0.32,"bounce":0,"strength":1.1,"spread":56,"shadows":true}
         },
         "sculpture spot 5": {
           "label": "Spotlight",
@@ -1542,7 +1575,7 @@
           "tip": 152,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-15.6,1.2,28.6],"up":-0.32,"bounce":0,"strength":0.85,"spread":56,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-15.6,1.2,28.6],"up":-0.32,"bounce":0,"strength":1.61,"spread":56,"shadows":true}
         },
         "sculpture spot 6": {
           "label": "Spotlight",
@@ -1553,7 +1586,7 @@
           "tip": 123,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":11,"color":"#fff4e2","aim":[-20,1.6,20],"up":-0.32,"bounce":0,"strength":0.85,"spread":34,"shadows":true}
+          "light": {"reach":11,"color":"#fff4e2","aim":[-20,1.6,20],"up":-0.32,"bounce":0,"strength":1.1,"spread":34,"shadows":true}
         },
         "sculpture spot 7": {
           "label": "Spotlight",
@@ -1663,7 +1696,7 @@
           "at": [-32.21,6.25,7.3],
           "color": "#f4f9ff",
           "model": "models/light-strip.json",
-          "light": {"color":"#f3f3f4","aim":[-32.21,8,9.6],"spread":176,"reach":13,"strength":0.72,"bounce":0.95}
+          "light": {"color":"#f3f3f4","aim":[-32.21,8,9.6],"spread":176,"reach":13,"strength":0.72,"bounce":0.7}
         },
         "cove light 2": {
           "label": "Cove light",
@@ -1672,7 +1705,7 @@
           "at": [-32.21,6.25,13.5],
           "color": "#f4f9ff",
           "model": "models/light-strip.json",
-          "light": {"color":"#f3f3f4","aim":[-32.21,8,11.2],"spread":176,"reach":13,"strength":0.72,"bounce":0.95}
+          "light": {"color":"#f3f3f4","aim":[-32.21,8,11.2],"spread":176,"reach":13,"strength":0.72,"bounce":0.7}
         },
         "cove light 3": {"label":"Cove light","shape":"model","size":[0.12,0.05,6.1],"at":[-36.9,6.25,10.4],"color":"#f4f9ff","model":"models/light-strip.json"},
         "cove light 4": {"label":"Cove light","shape":"model","size":[0.12,0.05,6.1],"at":[-27.52,6.25,10.4],"color":"#f4f9ff","model":"models/light-strip.json"},
@@ -1773,7 +1806,7 @@
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
           "tip": 129,
-          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-31.9,1.9,7.2],"spread":36,"up":-0.1,"bounce":0}
+          "light": {"reach":12,"strength":0.8,"color":"#fff1da","aim":[-31.9,1.9,7.2],"spread":36,"up":-0.1,"bounce":0,"evenly":"large painting frame"}
         },
         "picasso spot 4": {
           "label": "Spotlight",
@@ -1784,51 +1817,51 @@
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
           "tip": 131,
-          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-34.2,1.6,13.6],"spread":32,"up":-0.1,"bounce":0}
+          "light": {"reach":12,"strength":0.8,"color":"#fff1da","aim":[-34.2,1.6,13.6],"spread":32,"up":-0.1,"bounce":0,"evenly":"small painting frame"}
         },
         "picasso spot 5": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.285,0.15],
-          "at": [-32.2,6.54,12.86],
+          "at": [-32.2,6.54,7.94],
           "facing": -180,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "tip": 178,
-          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-32.2,0.9,13.05],"spread":24,"up":-0.1,"bounce":0}
+          "tip": 137,
+          "light": {"reach":12,"strength":1.5,"color":"#fff1da","aim":"owl vase","spread":22,"up":-0.1,"bounce":0}
         },
         "picasso spot 6": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.285,0.15],
-          "at": [-30.6,6.54,12.86],
-          "facing": -180,
+          "at": [-30.95,6.54,7.94],
+          "facing": -176,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "tip": 178,
-          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-30.6,0.9,13.05],"spread":24,"up":-0.1,"bounce":0}
+          "tip": 137,
+          "light": {"reach":12,"strength":1.5,"color":"#fff1da","aim":"tall vase","spread":22,"up":-0.1,"bounce":0}
         },
         "picasso spot 7": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.285,0.15],
-          "at": [-29,6.54,12.86],
-          "facing": 180,
+          "at": [-28.75,6.54,7.94],
+          "facing": 177,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "tip": 178,
-          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-29,0.9,13.05],"spread":24,"up":-0.1,"bounce":0}
+          "tip": 137,
+          "light": {"reach":12,"strength":1.5,"color":"#fff1da","aim":"second jug","spread":22,"up":-0.1,"bounce":0}
         },
         "picasso spot 8": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.285,0.15],
-          "at": [-29.2,6.54,7.94],
-          "facing": 0,
+          "at": [-29.4,6.54,12.86],
+          "facing": -2,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "tip": 180,
-          "light": {"reach":12,"strength":1,"color":"#fff1da","aim":[-29.2,0.9,7.9],"spread":24,"up":-0.1,"bounce":0}
+          "tip": 138,
+          "light": {"reach":12,"strength":1.5,"color":"#fff1da","aim":"clay jug","spread":22,"up":-0.1,"bounce":0}
         },
         "picasso spot 9": {
           "label": "Spotlight",
@@ -1932,7 +1965,7 @@
           "facing": "north",
           "color": "#1c1b20",
           "model": "models/projector.json",
-          "light": {"color":"#ffe0a8","aim":[-32,0,16.8],"spread":130,"reach":13,"strength":0.8,"bounce":0.8,"within":[-45,7,-11,19.995]}
+          "light": {"color":"#ffe0a8","aim":"front","spread":130,"reach":13,"strength":1.15,"bounce":0.8,"within":[-45,7,-11,19.995]}
         },
         "projector 2": {
           "label": "Projector",
@@ -1942,26 +1975,28 @@
           "facing": "south",
           "color": "#1c1b20",
           "model": "models/projector.json",
-          "light": {"color":"#ffe0a8","aim":[-32.5,0,16.8],"spread":130,"reach":13,"strength":0.8,"bounce":0.8,"within":[-45,7,-11,19.995]}
+          "light": {"color":"#ffe0a8","aim":"front","spread":130,"reach":13,"strength":1.15,"bounce":0.8,"within":[-45,7,-11,19.995]}
         },
         "projector 3": {
-          "label": "Projector",
+          "label": "Spotlight",
           "shape": "model",
-          "size": [0.5,0.75,0.468],
-          "at": [-30.2,5.75,18.7],
-          "facing": "south",
+          "size": [0.15,0.34,0.15],
+          "at": [-30.2,6.5,18.7],
+          "facing": 67,
+          "tip": 134,
           "color": "#1c1b20",
-          "model": "models/projector.json",
+          "model": "models/black-track-spot.json",
           "light": {"color":"#fff0cc","aim":[-34.6,1.8,16.8],"spread":56,"reach":10,"strength":0.8,"bounce":0,"shadows":true}
         },
         "projector 4": {
-          "label": "Projector",
+          "label": "Spotlight",
           "shape": "model",
-          "size": [0.5,0.75,0.468],
-          "at": [-28.6,5.75,16],
-          "facing": "north",
+          "size": [0.15,0.34,0.15],
+          "at": [-28.6,6.5,16],
+          "facing": 93,
+          "tip": 158,
           "color": "#1c1b20",
-          "model": "models/projector.json",
+          "model": "models/black-track-spot.json",
           "light": {"color":"#fff0cc","aim":[-30.8,1,16.1],"spread":56,"reach":10,"strength":0.8,"bounce":0,"shadows":true}
         },
         "stand here circle": {"label":"Circle of light","shape":"model","size":[1.215,0.05,1.215],"at":[-30.2,0.005,16.8],"color":"#f6f3ff","model":"models/light-circle.json"},
@@ -2149,137 +2184,167 @@
         "exhibit spot 1": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-29.6,4.95,21.9],
+          "size": [0.15,0.34,0.15],
+          "at": [-29.6,5.37,21.9],
+          "facing": 172,
+          "tip": 128,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,26.4],"spread":120,"reach":10,"strength":0.62,"up":-0.03,"bounce":0.55,"color":"#fff4e2"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-30.200000000000003,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 2": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-29.6,4.95,24.5],
+          "size": [0.15,0.34,0.15],
+          "at": [-29.6,5.37,24.5],
+          "facing": 8,
+          "tip": 128,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,20],"spread":120,"reach":10,"strength":0.62,"up":-0.03,"bounce":0.55,"color":"#fff4e2"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-30.200000000000003,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 3": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-34.4,4.95,21.9],
+          "size": [0.15,0.34,0.15],
+          "at": [-34.4,5.37,21.9],
+          "facing": 172,
+          "tip": 128,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-35,1.8,26.4],"spread":120,"reach":10,"strength":0.62,"up":-0.03,"bounce":0.55,"color":"#fff4e2"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-35,1.8,26.4],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 4": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-34.4,4.95,24.5],
+          "size": [0.15,0.34,0.15],
+          "at": [-34.4,5.37,24.5],
+          "facing": 8,
+          "tip": 128,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-35,1.8,20],"spread":120,"reach":10,"strength":0.62,"up":-0.03,"bounce":0.55,"color":"#fff4e2"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-35,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 5": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-34,4.95,23.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-34,5.37,23.2],
+          "facing": 126,
+          "tip": 135,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-37,1.7,25.4],"spread":58,"reach":8,"strength":0.8,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-37,1.7,25.4],"spread":58,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":["watercolour 1 frame","watercolour 3 frame","watercolour 7 frame","watercolour 9 frame"]}
         },
         "exhibit spot 6": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-33.6,4.95,22.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-33.6,5.37,22.2],
+          "facing": 71,
+          "tip": 131,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-37,2.2,21],"spread":58,"reach":8,"strength":0.7,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-37,2.2,21],"spread":58,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 7": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-29.9,4.95,23.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-29.9,5.37,23.6],
+          "facing": 123,
+          "tip": 140,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-32.1,2.2,25.05],"spread":52,"reach":8,"strength":1.5,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-32.1,2.2,25.05],"spread":52,"reach":8,"strength":1.5,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 8": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-34.6,4.95,23.8],
+          "size": [0.15,0.34,0.15],
+          "at": [-34.6,5.37,23.8],
+          "facing": -117,
+          "tip": 137,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-32.1,2.4,25.05],"spread":46,"reach":8,"strength":0.8,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-32.1,2.4,25.05],"spread":46,"reach":8,"strength":0.8,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 9": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-30.6,4.95,22.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-30.6,5.37,22.6],
+          "facing": 51,
+          "tip": 146,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-32.6,1.6,21],"spread":36,"reach":8,"strength":1.4,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-32.6,1.6,21],"spread":36,"reach":8,"strength":1.4,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 10": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-33.9,4.95,22.9],
+          "size": [0.15,0.34,0.15],
+          "at": [-33.9,5.37,22.9],
+          "facing": 43,
+          "tip": 145,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-35.7,1.6,21],"spread":44,"reach":8,"strength":1.4,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-35.7,1.6,21],"spread":44,"reach":8,"strength":1.4,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 11": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-32.9,4.95,24],
+          "size": [0.15,0.34,0.15],
+          "at": [-32.9,5.37,24],
+          "facing": 156,
+          "tip": 153,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-33.75,1.2,25.95],"spread":28,"reach":8,"strength":1.2,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-33.75,1.2,25.95],"spread":28,"reach":8,"strength":1.2,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 12": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-29.4,4.95,22.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-29.4,5.37,22.6],
+          "facing": 13,
+          "tip": 144,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-30,1.7,20],"spread":54,"reach":8,"strength":0.9,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-30,1.7,20],"spread":54,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":["castle on stilts frame","golden procession frame"]}
         },
         "exhibit spot 13": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-34.2,4.95,22.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-34.2,5.37,22.6],
+          "facing": 0,
+          "tip": 143,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-34.2,1.9,20],"spread":44,"reach":8,"strength":0.9,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-34.2,1.9,20],"spread":44,"reach":8,"strength":0.6,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":"cliff of drawers frame"}
         },
         "exhibit spot 14": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-35.35,4.95,24.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-35.35,5.37,24.2],
+          "facing": -180,
+          "tip": 148,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-35.35,1.9,26.4],"spread":44,"reach":8,"strength":0.9,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-35.35,1.9,26.4],"spread":44,"reach":8,"strength":0.65,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":"desert egg frame"}
         },
         "exhibit spot 15": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-29.6,4.95,24.4],
+          "size": [0.15,0.34,0.15],
+          "at": [-29.6,5.37,24.4],
+          "facing": -180,
+          "tip": 151,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-29.6,1.7,26.4],"spread":44,"reach":8,"strength":0.9,"up":-0.03,"bounce":0,"color":"#fff4e2","shadows":true}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-29.6,1.7,26.4],"spread":44,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":"blue horse frame"}
         },
         "monet truss": {"label":"Pipes","shape":"model","size":[12.69,0.36,8.64],"at":[-34.4,5.05,31.6],"color":"#26242b","model":"models/stage-truss.json"},
         "wisteria arbour": {
@@ -2483,7 +2548,7 @@
           "facing": "east",
           "color": "#6fc4ff",
           "model": "models/blue-doorway.json",
-          "light": {"color":"#4aa8ff","reach":7,"strength":0.7,"up":1.2}
+          "light": {"color":"#4aa8ff","reach":7,"strength":0.7,"aim":"front","spread":190}
         },
         "bank 1": {"label":"Grass","shape":"model","size":[2.55,1.11,2.04],"at":[-30,-1.05,28],"color":"#2f5a2a","model":"models/mossy-bank.json"},
         "bank 2": {"label":"Grass","shape":"model","size":[1.87,1.16,2.72],"at":[-29.9,-1.05,29.6],"color":"#2f5a2a","model":"models/mossy-bank.json"},
@@ -2604,7 +2669,7 @@
           "facing": 0,
           "color": "#17161b",
           "model": "models/track-spot.json",
-          "light": {"color":"#a8d0ff","aim":[-31.5,0,31.4],"spread":150,"reach":11,"strength":0.95,"up":-0.03,"bounce":0.85,"within":[-42,26,-27.425,37]}
+          "light": {"color":"#a8d0ff","aim":[-31.5,0,31.4],"spread":150,"reach":11,"strength":0.72,"up":-0.03,"bounce":0.55,"within":[-42,26,-27.425,37]}
         },
         "garden light 2": {
           "label": "Spotlight",
@@ -2614,27 +2679,29 @@
           "facing": 0,
           "color": "#17161b",
           "model": "models/track-spot.json",
-          "light": {"color":"#a6b4ff","aim":[-37,0,31.4],"spread":150,"reach":11,"strength":0.95,"up":-0.03,"bounce":0.85,"within":[-42,26,-27.425,37]}
+          "light": {"color":"#a6b4ff","aim":[-37,0,31.4],"spread":150,"reach":11,"strength":0.72,"up":-0.03,"bounce":0.55,"within":[-42,26,-27.425,37]}
         },
         "wisteria light 1": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-32.2,5.1,28.9],
-          "facing": 0,
+          "size": [0.15,0.34,0.15],
+          "at": [-32.2,5.52,28.9],
+          "facing": 160,
+          "tip": 132,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"color":"#ffd9ee","aim":[-33.2,2.9,31.6],"spread":56,"reach":9,"strength":1.7,"up":-0.03,"bounce":0}
+          "model": "models/black-track-spot.json",
+          "light": {"color":"#ffd9ee","aim":[-33.2,2.9,31.6],"spread":56,"reach":9,"strength":1.7,"bounce":0}
         },
         "wisteria light 2": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-36.6,5.1,29.2],
-          "facing": 0,
+          "size": [0.15,0.34,0.15],
+          "at": [-36.6,5.52,29.2],
+          "facing": -157,
+          "tip": 135,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"color":"#ffe2f0","aim":[-35.6,2.9,31.6],"spread":56,"reach":9,"strength":1.7,"up":-0.03,"bounce":0}
+          "model": "models/black-track-spot.json",
+          "light": {"color":"#ffe2f0","aim":[-35.6,2.9,31.6],"spread":56,"reach":9,"strength":1.7,"bounce":0}
         },
         "pond light 1": {
           "label": "Spotlight",
@@ -2659,32 +2726,35 @@
         "pale light": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-36.8,5.1,30.4],
-          "facing": 0,
+          "size": [0.15,0.34,0.15],
+          "at": [-36.8,5.52,30.4],
+          "facing": 48,
+          "tip": 146,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"color":"#fff0d8","aim":[-38.8,1.6,28.6],"spread":44,"reach":8,"strength":1.2,"up":-0.03,"bounce":0}
+          "model": "models/black-track-spot.json",
+          "light": {"color":"#fff0d8","aim":[-38.8,1.6,28.6],"spread":44,"reach":8,"strength":1.2,"bounce":0}
         },
         "bank light": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-29.2,5.1,32.6],
-          "facing": 0,
+          "size": [0.15,0.34,0.15],
+          "at": [-29.2,5.52,32.6],
+          "facing": 5,
+          "tip": 158,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"color":"#e4ffd8","aim":[-29.4,0,30.4],"spread":84,"reach":8,"strength":1.2,"up":-0.03,"bounce":0}
+          "model": "models/black-track-spot.json",
+          "light": {"color":"#e4ffd8","aim":[-29.4,0,30.4],"spread":84,"reach":8,"strength":1.2,"bounce":0}
         },
         "bridge light": {
           "label": "Spotlight",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-30.6,5.1,33.4],
-          "facing": 0,
+          "size": [0.15,0.34,0.15],
+          "at": [-30.6,5.52,33.4],
+          "facing": 61,
+          "tip": 153,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"color":"#fff0d8","aim":[-32.8,0.6,32.2],"spread":50,"reach":8,"strength":0.8,"up":-0.03,"bounce":0}
+          "model": "models/black-track-spot.json",
+          "light": {"color":"#fff0d8","aim":[-32.8,0.6,32.2],"spread":50,"reach":8,"strength":0.8,"bounce":0}
         },
         "left arm": {
           "label": "Carter's left arm",
@@ -5002,45 +5072,117 @@
           "model": "models/corner-bulb.json",
           "light": {"reach":5.6,"strength":0.65,"up":0.07,"color":"#ffe9cb"}
         },
+        "pedestal spot 1": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-42.65,3.173,23.8],
+          "facing": 124,
+          "tip": 149,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"burning giraffe","spread":34,"reach":4,"strength":1.7,"bounce":0,"color":"#fff4e2","shadows":true}
+        },
+        "pedestal spot 2": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-42.65,3.173,22.7],
+          "facing": 57,
+          "tip": 149,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"lobster telephone","spread":34,"reach":4,"strength":1.7,"bounce":0,"color":"#fff4e2","shadows":true}
+        },
+        "pedestal spot 3": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-39.85,3.173,25.42],
+          "facing": 163,
+          "tip": 153,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"hollow head","spread":34,"reach":4,"strength":1.7,"bounce":0,"color":"#fff4e2","shadows":true}
+        },
+        "pedestal spot 4": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-38.4,3.173,25.5],
+          "facing": -139,
+          "tip": 151,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"winged snail","spread":34,"reach":4,"strength":1.7,"bounce":0,"color":"#fff4e2","shadows":true}
+        },
+        "pedestal spot 5": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-38.45,3.173,20.95],
+          "facing": -41,
+          "tip": 151,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"drawer torso","spread":34,"reach":4,"strength":1.7,"bounce":0,"color":"#fff4e2","shadows":true}
+        },
+        "pedestal spot 1 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-42.65,3.17,23.8],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 2 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-42.65,3.17,22.7],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 3 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-39.85,3.17,25.42],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 4 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.4,3.17,25.5],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 5 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.45,3.17,20.95],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "mona lisa spot": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-38.2,3.173,23.2],
+          "facing": 90,
+          "tip": 128,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"mona lisa","evenly":"mona lisa","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
+        },
+        "mona lisa spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",
-          "size": [0.9,0.168,0.17],
-          "at": [-40.5,3.232,25.17],
+          "size": [0.9,0.6,0.17],
+          "at": [-40.5,2.8,25.17],
           "facing": "south",
           "color": "#17161b",
           "model": "models/ceiling-picture-lamp.json",
-          "light": {"aim":[-40.5,3.34,24.15],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
+          "light": {"aim":[-40.5,3.34,24.15],"spread":104,"reach":4.3,"strength":0.28,"color":"#fff3de","bounce":0,"evenly":"ceiling painting"}
         },
         "east ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",
-          "size": [0.9,0.168,0.17],
-          "at": [-38.53,3.232,23.2],
+          "size": [0.9,0.6,0.17],
+          "at": [-38.53,2.8,23.2],
           "facing": "west",
           "color": "#17161b",
           "model": "models/ceiling-picture-lamp.json",
-          "light": {"aim":[-39.55,3.34,23.2],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
+          "light": {"aim":[-39.55,3.34,23.2],"spread":104,"reach":4.3,"strength":0.28,"color":"#fff3de","bounce":0,"evenly":"ceiling painting"}
         },
         "south ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",
-          "size": [0.9,0.168,0.17],
-          "at": [-40.5,3.232,21.23],
+          "size": [0.9,0.6,0.17],
+          "at": [-40.5,2.8,21.23],
           "facing": "north",
           "color": "#17161b",
           "model": "models/ceiling-picture-lamp.json",
-          "light": {"aim":[-40.5,3.34,22.25],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
+          "light": {"aim":[-40.5,3.34,22.25],"spread":104,"reach":4.3,"strength":0.28,"color":"#fff3de","bounce":0,"evenly":"ceiling painting"}
         },
         "west ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",
-          "size": [0.9,0.168,0.17],
-          "at": [-42.47,3.232,23.2],
+          "size": [0.9,0.6,0.17],
+          "at": [-42.47,2.8,23.2],
           "facing": "east",
           "color": "#17161b",
           "model": "models/ceiling-picture-lamp.json",
-          "light": {"aim":[-41.45,3.34,23.2],"spread":104,"reach":4.3,"strength":2.3,"up":-0.552,"color":"#fff3de","bounce":0}
+          "light": {"aim":[-41.45,3.34,23.2],"spread":104,"reach":4.3,"strength":0.28,"color":"#fff3de","bounce":0,"evenly":"ceiling painting"}
         },
         "curtain passage light": {
           "label": "Wall light",
@@ -5197,7 +5339,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"eye of spheres frame"}
         },
         "rising rose frame": {
           "label": "Frame",
@@ -5225,7 +5367,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.79,21.32],"spread":112,"reach":2.7,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-44,1.79,21.32],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"rising rose frame"}
         },
         "sleeping moon frame": {
           "label": "Frame",
@@ -5253,7 +5395,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.59,25.12],"spread":112,"reach":2.7,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-44,1.59,25.12],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"sleeping moon frame"}
         },
         "elephant lake frame": {
           "label": "Frame",
@@ -5281,7 +5423,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-41.6,1.53,26.7],"spread":150,"reach":2.7,"strength":2.88,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-41.6,1.53,26.7],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"elephant lake frame"}
         },
         "lady of flowers frame": {
           "label": "Frame",
@@ -5309,7 +5451,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-39.25,1.52,26.7],"spread":112,"reach":3.1,"strength":2.5,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-39.25,1.52,26.7],"spread":112,"reach":3.1,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"lady of flowers frame"}
         },
         "butterfly mill frame": {
           "label": "Frame",
@@ -5337,7 +5479,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-40.55,1.66,19.7],"spread":112,"reach":2.7,"strength":1.8,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-40.55,1.66,19.7],"spread":112,"reach":2.7,"strength":0.6,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"butterfly mill frame"}
         },
         "nothing touches frame": {
           "label": "Frame",
@@ -5365,7 +5507,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-38.65,1.52,19.7],"spread":112,"reach":3.1,"strength":1.8,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-38.65,1.52,19.7],"spread":112,"reach":3.1,"strength":0.7,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"nothing touches frame"}
         },
         "ant frame": {
           "label": "Frame",
@@ -5393,7 +5535,7 @@
           "facing": "west",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-37.3,1.32,21.1],"spread":112,"reach":2.7,"strength":1.8,"up":0.045,"bounce":0.12,"color":"#fff3de"}
+          "light": {"aim":[-37.3,1.32,21.1],"spread":112,"reach":2.7,"strength":0.65,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"ant frame"}
         },
         "burning giraffe pedestal": {
           "label": "Pedestal",
@@ -5621,7 +5763,7 @@
           "color": "#ffefd2",
           "model": "models/elevator-lamp.json",
           "covers": false,
-          "light": {"reach":4.6,"strength":1,"color":"#ffecd0","bounce":0.6,"up":-0.04},
+          "light": {"reach":4.6,"strength":1,"color":"#ffecd0","bounce":0.6,"aim":"down","spread":190},
           "on": "elevator"
         },
         "elevator buttons": {
@@ -5684,7 +5826,7 @@
           "color": "#ffefd2",
           "model": "models/elevator-doorway-lamp.json",
           "covers": false,
-          "light": {"reach":2.4,"strength":0.7,"color":"#ffe4ba","bounce":0.25,"up":-0.03},
+          "light": {"reach":2.4,"strength":0.7,"color":"#ffe4ba","bounce":0.25,"aim":"down","spread":190},
           "on": "elevator"
         },
         "elevator surround": {
@@ -5706,7 +5848,7 @@
           "model": "models/elevator-surround-lamp.json",
           "covers": false,
           "facing": "north",
-          "light": {"reach":4.5,"strength":1,"color":"#ffedd2","bounce":0.3,"up":-0.04}
+          "light": {"reach":4.5,"strength":1,"color":"#ffedd2","bounce":0.3,"aim":"down","spread":190}
         }
       }
     },
@@ -5714,9 +5856,7 @@
       "sky": "#0b0b12",
       "ambient": "#000000",
       "soles": true,
-      "lights": [
-        {"label":"What the floor light behind the stage gives back off the wall","at":[-67.8,5,16.25],"aim":[-67.8,9,16.25],"spread":2,"color":"#ffecd0","reach":15,"strength":2}
-      ],
+      "cinematic": true,
       "floors": [
         {"area":[-69,8,-45,24.5],"color":"#6d4a34","art":"art/parquet.png","repeat":[1.92,1.368]},
         {"area":[-45,13.5,-41,19.7],"color":"#6d4a34","art":"art/parquet.png","repeat":[1.92,1.368]},
@@ -5899,7 +6039,7 @@
         {"from":[-63.3,6.6],"to":[-63.3,8],"height":3,"color":"#2a1a12"},
         {"from":[-60.7,6.6],"to":[-60.7,8],"height":3,"color":"#2a1a12"},
         {"from":[-63,8],"to":[-63,24.5],"height":1,"color":"#5a3d28","art":"art/wainscot.png","repeat":[2,1]},
-        {"from":[-62.98,8],"to":[-62.98,24.5],"height":0.08,"base":0.92,"color":"#bb7b44"},
+        {"from":[-62.98,8],"to":[-62.98,24.5],"height":0.08,"base":0.92,"color":"#8a5a34"},
         {"from":[-65,8],"to":[-65,24.5],"height":2.2,"base":7.8,"color":"#aa9885","art":"art/stone.png","repeat":[2.2,2.74]},
         {"from":[-65,8],"to":[-65,11.052],"height":6.8,"base":1,"color":"#aa9885","art":"art/stone.png","repeat":[2.2,2.74]},
         {"from":[-65,21.447],"to":[-65,24.5],"height":6.8,"base":1,"color":"#aa9885","art":"art/stone.png","repeat":[2.2,2.74]},
@@ -6201,7 +6341,7 @@
           "at": [-60.5,9.82,12.2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.72,"up":-0.02}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
         },
         "hall ceiling light 2": {
           "label": "Ceiling light",
@@ -6210,7 +6350,7 @@
           "at": [-60.5,9.82,20.3],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.72,"up":-0.02}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
         },
         "hall ceiling light 3": {
           "label": "Ceiling light",
@@ -6219,7 +6359,7 @@
           "at": [-53.5,9.82,12.2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.72,"up":-0.02}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
         },
         "hall ceiling light 4": {
           "label": "Ceiling light",
@@ -6228,7 +6368,7 @@
           "at": [-53.5,9.82,20.3],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.72,"up":-0.02}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
         },
         "hall ceiling light 5": {
           "label": "Ceiling light",
@@ -6237,7 +6377,7 @@
           "at": [-47.2,9.82,12.2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.72,"up":-0.02}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
         },
         "hall ceiling light 6": {
           "label": "Ceiling light",
@@ -6246,7 +6386,7 @@
           "at": [-47.2,9.82,20.3],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.72,"up":-0.02}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
         },
         "way in light": {
           "label": "Ceiling light",
@@ -6255,43 +6395,51 @@
           "at": [-43,4.52,16],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":9,"strength":1.2,"up":-0.02}
+          "light": {"reach":9,"strength":1.2,"aim":"down","spread":190}
         },
         "north picture spot 1": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-58.75,9.368,22.3],
+          "size": [0.15,0.34,0.15],
+          "at": [-58.75,9.788,22.3],
+          "facing": -180,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-58.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-58.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north picture spot 2": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-55.25,9.368,22.3],
+          "size": [0.15,0.34,0.15],
+          "at": [-55.25,9.788,22.3],
+          "facing": -180,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-55.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-55.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north picture spot 3": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-51.75,9.368,22.3],
+          "size": [0.15,0.34,0.15],
+          "at": [-51.75,9.788,22.3],
+          "facing": -180,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-51.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-51.75,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north picture spot 4": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-48.25,9.368,22.3],
+          "size": [0.15,0.34,0.15],
+          "at": [-48.25,9.788,22.3],
+          "facing": -180,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-48.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-48.25,2.7,24.4],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "north wall light 1": {
           "label": "Wall light",
@@ -6341,38 +6489,46 @@
         "south picture spot 1": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-58.75,9.368,10.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-58.75,9.788,10.2],
+          "facing": 0,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-58.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-58.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south picture spot 2": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-55.25,9.368,10.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-55.25,9.788,10.2],
+          "facing": 0,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-55.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-55.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south picture spot 3": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-51.75,9.368,10.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-51.75,9.788,10.2],
+          "facing": 0,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-51.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-51.75,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south picture spot 4": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-48.25,9.368,10.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-48.25,9.788,10.2],
+          "facing": 0,
+          "tip": 163,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-48.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-48.25,2.7,8.1],"spread":29,"reach":9,"strength":1.03,"color":"#ffecd0","bounce":0}
         },
         "south wall light 1": {
           "label": "Wall light",
@@ -8190,29 +8346,35 @@
         "auctioneer spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-60.9,9.368,18.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-60.9,9.788,18.6],
+          "facing": 78,
+          "tip": 157,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-64.1,2.2,17.9],"spread":25,"reach":12,"strength":1.26,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-64.1,2.2,17.9],"spread":25,"reach":12,"strength":1.26,"color":"#ffecd0"}
         },
         "crate spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-60.9,9.368,11.8],
+          "size": [0.15,0.34,0.15],
+          "at": [-60.9,9.788,11.8],
+          "facing": 103,
+          "tip": 159,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-63.9,1.6,12.5],"spread":27,"reach":12,"strength":1.15,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-63.9,1.6,12.5],"spread":27,"reach":12,"strength":1.15,"color":"#ffecd0"}
         },
         "stage spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-61.3,9.368,16.25],
+          "size": [0.15,0.34,0.15],
+          "at": [-61.3,9.788,16.25],
+          "facing": 90,
+          "tip": 146,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-64.9,4.4,16.25],"spread":64,"reach":13.5,"strength":1.32,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-64.9,4.4,16.25],"spread":64,"reach":13.5,"strength":1.32,"color":"#ffecd0"}
         },
         "backstage light": {
           "label": "Ceiling light",
@@ -8221,25 +8383,28 @@
           "at": [-67.7,9.8,16.25],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":12,"strength":1.2,"up":-0.02}
+          "light": {"reach":12,"strength":1.2,"aim":"down","spread":190}
         },
         "backstage floor light": {
           "label": "Floor light",
           "shape": "model",
           "size": [0.3,0.25,0.9],
           "at": [-67.8,1,16.25],
+          "roll": -13,
           "color": "#ffecd0",
           "model": "models/flood-light.json",
-          "light": {"aim":[-66.4,7.2,16.25],"spread":80,"reach":14,"strength":2,"up":0.125,"bounce":0}
+          "light": {"aim":[-66.4,7.2,16.25],"spread":80,"reach":14,"strength":2,"bounce":0.42}
         },
         "sign spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-60.7,9.368,16.25],
+          "size": [0.15,0.34,0.15],
+          "at": [-60.7,9.788,16.25],
+          "facing": 90,
+          "tip": 139,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-64.5,5.4,16.25],"spread":72,"reach":10,"strength":1.03,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-64.5,5.4,16.25],"spread":72,"reach":10,"strength":1.03,"color":"#ffecd0"}
         },
         "black curtain": {
           "label": "Curtain",
@@ -8469,11 +8634,13 @@
         "lot spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-60.9,9.368,15.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-60.9,9.788,15.6],
+          "facing": 90,
+          "tip": 150,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-65.6,1.7,15.6],"spread":34,"reach":13,"strength":1.5,"up":-0.03,"color":"#ffecd0"},
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-65.6,1.7,15.6],"spread":34,"reach":13,"strength":1.5,"color":"#ffecd0"},
           "hidden": true
         },
         "tanning bed": {
@@ -8573,11 +8740,13 @@
         "bag spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-60.9,9.368,15.2],
+          "size": [0.15,0.34,0.15],
+          "at": [-60.9,9.788,15.2],
+          "facing": 90,
+          "tip": 159,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-64,1.9,15.2],"reach":12,"up":-0.03,"color":"#ffecd0","spread":24,"strength":1.7,"bounce":0}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-64,1.9,15.2],"reach":12,"color":"#ffecd0","spread":24,"strength":1.7,"bounce":0}
         },
         "bag stand": {"label":"Stand","shape":"model","size":[0.42,0.75,0.42],"at":[-64.25,1,14.9],"facing":"east","color":"#ddd2bb","model":"models/bag-stand.json"},
         "handbag": {
@@ -8764,7 +8933,7 @@
           "at": [-59,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"up":-0.02},
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190},
           "hidden": true
         }
       },
@@ -8774,6 +8943,7 @@
       "sky": "#0b1830",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "floors": [
         {"area":[-40,0,-28,7.2],"color":"#eae1c6","art":"art/marble-floor.png","repeat":[1.44,1.44]},
         {"area":[-63.2,5,-40,6.6],"color":"#6d4a34","art":"art/parquet.png","repeat":[1.92,1.368]},
@@ -8911,7 +9081,7 @@
           "at": [-37.6,3.93,4.6],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":9,"strength":0.8,"up":-0.02}
+          "light": {"reach":9,"strength":0.8,"aim":"down","spread":190}
         },
         "east light": {
           "label": "Ceiling light",
@@ -8920,7 +9090,7 @@
           "at": [-30.4,3.93,4.6],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":9,"strength":0.8,"up":-0.02}
+          "light": {"reach":9,"strength":0.8,"aim":"down","spread":190}
         },
         "counter light 1": {
           "label": "Ceiling light",
@@ -8929,7 +9099,7 @@
           "at": [-36,3.93,2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.55,"up":-0.02}
+          "light": {"reach":7,"strength":0.55,"aim":"down","spread":190}
         },
         "counter light 2": {
           "label": "Ceiling light",
@@ -8938,43 +9108,51 @@
           "at": [-31,3.93,2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.55,"up":-0.02}
+          "light": {"reach":7,"strength":0.55,"aim":"down","spread":190}
         },
         "coats spot 1": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-35,3.568,2.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-35,3.988,2.6],
+          "facing": 0,
+          "tip": 135,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-35,1.5,0.1],"spread":80,"reach":6.5,"strength":0.9,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-35,1.5,0.1],"spread":80,"reach":6.5,"strength":0.9,"color":"#ffecd0"}
         },
         "coats spot 2": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-30.8,3.568,2.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-30.8,3.988,2.6],
+          "facing": 0,
+          "tip": 135,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-30.8,1.5,0.1],"spread":80,"reach":6.5,"strength":0.9,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-30.8,1.5,0.1],"spread":80,"reach":6.5,"strength":0.9,"color":"#ffecd0"}
         },
         "delegations spot 1": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-36,3.568,5.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-36,3.988,5.6],
+          "facing": 0,
+          "tip": 130,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-36,1,2.1],"spread":64,"reach":7,"strength":0.8,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-36,1,2.1],"spread":64,"reach":7,"strength":0.8,"color":"#ffecd0"}
         },
         "delegations spot 2": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.15,0.432,0.143],
-          "at": [-32,3.568,5.6],
+          "size": [0.15,0.34,0.15],
+          "at": [-32,3.988,5.6],
+          "facing": 0,
+          "tip": 130,
           "color": "#17161b",
-          "model": "models/track-spot.json",
-          "light": {"aim":[-32,1,2.1],"spread":64,"reach":7,"strength":0.8,"up":-0.03,"color":"#ffecd0"}
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-32,1,2.1],"spread":64,"reach":7,"strength":0.8,"color":"#ffecd0"}
         },
         "side passage light": {
           "label": "Wall light",
@@ -9024,7 +9202,7 @@
           "at": [-59,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"up":-0.02}
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
         },
         "corridor light 2": {
           "label": "Ceiling light",
@@ -9033,7 +9211,7 @@
           "at": [-51,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"up":-0.02}
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
         },
         "corridor light 3": {
           "label": "Ceiling light",
@@ -9042,7 +9220,7 @@
           "at": [-43.6,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":7,"strength":0.8,"up":-0.02}
+          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
         },
         "hallway vaults": {"label":"Vaulted ceiling","shape":"model","size":[17,3.019,4.533],"at":[-19.5,2.311,5.195],"color":"#c4bfb4","model":"models/hallway-vaults.json"},
         "hallway lantern 1": {
@@ -9052,7 +9230,7 @@
           "at": [-25.875,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway window 1": {
           "label": "Window",
@@ -9071,7 +9249,7 @@
           "at": [-21.625,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 3": {
           "label": "Lantern",
@@ -9080,7 +9258,7 @@
           "at": [-17.375,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway lantern 4": {
           "label": "Lantern",
@@ -9089,7 +9267,7 @@
           "at": [-13.125,2.9,5.195],
           "color": "#b1813f",
           "model": "models/brass-lantern.json",
-          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.58,"bounce":0.85}
+          "light": {"color":"#fff3e2","up":0.75,"reach":8,"strength":0.5,"bounce":0.85}
         },
         "hallway spot 1": {
           "label": "Spotlight",
@@ -9100,7 +9278,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-23.75,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 2": {
           "label": "Spotlight",
@@ -9111,7 +9289,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-19.5,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway spot 3": {
           "label": "Spotlight",
@@ -9122,7 +9300,7 @@
           "tip": 28,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":8,"strength":0.36,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
+          "light": {"reach":8,"strength":0.3,"color":"#fff8ef","aim":[-15.25,6.2,5.2],"spread":150,"up":-0.1,"bounce":0.4}
         },
         "hallway rug": {"label":"Rug","shape":"box","size":[9,0.02,3],"at":[-17.375,5.2],"color":"#7c3f4a","sides":{"top":"art/hallway-rug.png"}},
         "hallway spot 1 foot": {"label":"Lamp foot","shape":"model","size":[0.09,0.185,0.09],"at":[-23.75,2.86,6.86],"color":"#8a6434","model":"models/spot-foot.json","covers":false},
@@ -9172,6 +9350,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [],
       "floors": [
         {"area":[-46,-16.1,46,-4.45],"height":-0.13,"color":"#474b54","art":"art/street-road.png","repeat":[10,11.65]},
@@ -10780,7 +10959,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"up":-1,"within":[-9.6,-20,9.6,14.05]}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 2": {
           "label": "Ceiling light",
@@ -10791,7 +10970,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"up":-1,"within":[-9.6,-20,9.6,14.05]}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 3": {
           "label": "Ceiling light",
@@ -10802,7 +10981,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"up":-1,"within":[-9.6,-20,9.6,14.05]}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby ceiling light 4": {
           "label": "Ceiling light",
@@ -10813,7 +10992,7 @@
           "color": "#d6c6a8",
           "model": "models/lobby-ceiling-light.json",
           "covers": false,
-          "light": {"color":"#fff2e0","reach":19,"strength":0.36,"bounce":1,"up":-1,"within":[-9.6,-20,9.6,14.05]}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.52,"bounce":1,"within":[-9.6,-20,9.6,14.05],"aim":"down","spread":190}
         },
         "lobby niche light 1": {
           "label": "Light",
@@ -10990,7 +11169,8 @@
           "shape": "model",
           "size": [0.24,0.04,0.24],
           "at": [0.9,5.71,10.6],
-          "facing": "south",
+          "facing": 46,
+          "tip": 18,
           "color": "#d6c6a8",
           "model": "models/lobby-downlight.json",
           "covers": false,
@@ -11001,7 +11181,8 @@
           "shape": "model",
           "size": [0.24,0.04,0.24],
           "at": [3.1,5.71,10.6],
-          "facing": "south",
+          "facing": -49,
+          "tip": 19,
           "color": "#d6c6a8",
           "model": "models/lobby-downlight.json",
           "covers": false,
@@ -11012,7 +11193,8 @@
           "shape": "model",
           "size": [0.24,0.04,0.24],
           "at": [-3.4,5.71,11.2],
-          "facing": "south",
+          "facing": 0,
+          "tip": 27,
           "color": "#d6c6a8",
           "model": "models/lobby-downlight.json",
           "covers": false,
@@ -11023,7 +11205,8 @@
           "shape": "model",
           "size": [0.24,0.04,0.24],
           "at": [-6.2,5.71,11.2],
-          "facing": "south",
+          "facing": 0,
+          "tip": 27,
           "color": "#d6c6a8",
           "model": "models/lobby-downlight.json",
           "covers": false,
@@ -11070,7 +11253,7 @@
           "model": "models/lobby-desk-lamp.json",
           "facing": "south",
           "covers": false,
-          "light": {"reach":2.8,"strength":0.6,"up":0.26}
+          "light": {"reach":2.8,"strength":0.6,"aim":"down","spread":130}
         },
         "reception flowers": {
           "label": "Flowers",
@@ -11200,7 +11383,7 @@
           "color": "#ffefd2",
           "model": "models/elevator-lamp.json",
           "covers": false,
-          "light": {"reach":4.6,"strength":1,"color":"#ffecd0","bounce":0.6,"up":-0.04},
+          "light": {"reach":4.6,"strength":1,"color":"#ffecd0","bounce":0.6,"aim":"down","spread":190},
           "on": "elevator"
         },
         "elevator buttons": {
@@ -11254,7 +11437,7 @@
           "color": "#ffefd2",
           "model": "models/elevator-doorway-lamp.json",
           "covers": false,
-          "light": {"reach":2.4,"strength":0.7,"color":"#ffe4ba","bounce":0.25,"up":-0.03},
+          "light": {"reach":2.4,"strength":0.7,"color":"#ffe4ba","bounce":0.25,"aim":"down","spread":190},
           "on": "elevator"
         },
         "card reader": {
@@ -11484,11 +11667,13 @@
         "sculpture spot": {
           "label": "Spot",
           "shape": "model",
-          "size": [0.17,0.26,0.162],
-          "at": [-6,6.14,9],
-          "model": "models/lobby-ceiling-spot.json",
+          "size": [0.15,0.34,0.15],
+          "at": [-6,6.39,9],
+          "facing": 139,
+          "tip": 156,
+          "model": "models/black-track-spot.json",
           "covers": false,
-          "light": {"reach":8,"strength":0.85,"up":0,"color":"#fff0d8","aim":[-7.5,1.2,10.7],"spread":30,"bounce":0}
+          "light": {"reach":8,"strength":0.85,"color":"#fff0d8","aim":[-7.5,1.2,10.7],"spread":30,"bounce":0}
         },
         "niche vase 1": {"label":"Vase","shape":"model","size":[0.58,1.3,0.394],"at":[9.23,1.12,2.45],"facing":"west","model":"models/lobby-vase-waist.json","covers":false},
         "niche vase 2": {"label":"Vase","shape":"model","size":[0.58,1.3,0.394],"at":[-9.23,1.12,2.45],"facing":"east","model":"models/lobby-vase-waist.json","covers":false},
@@ -12356,6 +12541,7 @@
       "sky": "#0b2848",
       "ambient": "#000000",
       "soles": true,
+      "cinematic": true,
       "lights": [],
       "floors": [],
       "ceilings": [],
@@ -12482,7 +12668,7 @@
           "color": "#ffefd2",
           "model": "models/elevator-lamp.json",
           "covers": false,
-          "light": {"reach":4.6,"strength":1,"color":"#ffecd0","bounce":0.6,"up":-0.04},
+          "light": {"reach":4.6,"strength":1,"color":"#ffecd0","bounce":0.6,"aim":"down","spread":190},
           "on": "elevator"
         },
         "elevator buttons": {
