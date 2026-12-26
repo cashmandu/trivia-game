@@ -36,6 +36,7 @@ import { Hidden } from './hidden.js';
 import { Rows } from './rows.js';
 import { Still } from './still.js';
 import { masonry, stoneAt } from './masonry.js';
+import { stretched, textureAt } from './textures.js';
 import { facingOf, isShown, ontoCarrier, rollOf } from './mounts.js';
 import { swayed } from './ride.js';
 import { HIGHEST, groundedAt, rimOf, shadowOf, solesOf } from './shading.js';
@@ -419,7 +420,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art }, camera) {
+  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art, textures, laid }, camera) {
     const { view, surface, depth, slopes, hidden, rows } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
@@ -498,6 +499,7 @@ export class Renderer {
       const top = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5));
       const bottom = Math.min(surface.height - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
       if (left > right) continue;
+      const texture = textures?.[face] ? stretched(textures[face], [[ax, ay, ad, ...laid[a]], [bx, by, bd, ...laid[b]], [cx, cy, cd, ...laid[c]]], area) : null;
       const wide = right - left > NARROW;
       if (wide) rows.with(ax, ay, bx, by, cx, cy, area, left, right);
       for (let y = top; y <= bottom; y++) {
@@ -536,7 +538,7 @@ export class Renderer {
             if (paint === CLEAR) continue;
           }
           depth[index] = d;
-          surface.pixels[index] = paint;
+          surface.pixels[index] = texture ? textureAt(texture, x, y, d) : paint;
           this.glow[index] = thing.glow || glows[face] ? 1 : 0;
           this.ground[index] = 0;
           this.owner[index] = this.drawing;
