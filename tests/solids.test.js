@@ -233,6 +233,21 @@ test('tinted glass lets the room behind it through, darker from outside than fro
   assert.equal(seen([0, 0, -3], 0, '#000000', [sign]), outside, 'and a sign behind it as much as the rest');
 });
 
+test('a headlight glints on the outside of a windscreen, never on the inside, not even where it bends into the roof', () => {
+  const screen = { skin: [[[-3, 0, 0], [3, 0, 0]], [[-3, 2, 0], [3, 2, 0]], [[-3, 2.2, 2], [3, 2.2, 2]]], glass: 0.8, color: '#101010' };
+  const art = new Map([['screen', modelArt({ size: [6, 2.2, 4], parts: [screen] })]]);
+  const brightest = (z, yaw, headlight) => {
+    const things = { screen: { shape: 'model', size: [6, 2.2, 4], at: [0, 0], model: 'screen' } };
+    const stage = new Stage({ room: { ambient: '#000000', sky: '#000000', lights: [{ at: headlight, color: '#ffffff', reach: 12, strength: 7 }], things } });
+    stage.enter('room');
+    Object.assign(stage.camera, { at: [0, 0, z], yaw });
+    const { pixels } = new Renderer(64, 36).draw(stage, art);
+    return pixels.reduce((most, pixel) => Math.max(most, pixel & 255), 0);
+  };
+  assert.ok(brightest(-3, 0, [0, 0.8, -2]) > 100, 'it glints from outside');
+  for (const height of [0.6, 1.2, 1.8]) assert.equal(brightest(0.3, 180, [0, height, -4]), 0, `nothing on the inside, with the light ${height} metres up`);
+});
+
 test('a thin rod stays an unbroken line, one pixel wide, however far away it is', () => {
   const rows = (thin, at, part = { tube: [[0, 0, 0, 0.02], [0, 3, 0, 0.02]], round: 4 }) => {
     const stage = new Stage({ room: { sky: '#000000', things: { rod: { shape: 'model', size: [0.02, 3, 0.02], model: 'rod', at, glow: true } } } });

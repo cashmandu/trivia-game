@@ -30,7 +30,7 @@ export function drawGlass(renderer, panes, { room }, lamps) {
     .sort((a, b) => far(b) - far(a));
   for (const { points, seen, normals, tint, paint } of drawn) {
     const normal = [0, 1, 2].map((k) => (normals[0][k] + normals[1][k] + normals[2][k]) / 3);
-    const outside = normal[0] * (view.eye[0] - points[0][0]) + normal[1] * (view.eye[1] - points[0][1]) + normal[2] * (view.eye[2] - points[0][2]) > 0;
+    const outside = isInFront(view.eye, points, normal);
     const keep = 1 - tint * (outside ? 1 : FROM_INSIDE);
     const through = parts(paint).map((value) => keep * (0.6 + 0.4 * value));
     const middle = [0, 1, 2].map((k) => (points[0][k] + points[1][k] + points[2][k]) / 3);
@@ -92,6 +92,17 @@ export function drawGlass(renderer, panes, { room }, lamps) {
       surface.pixels[index] = pack(Math.min(255, red), Math.min(255, green), Math.min(255, blue));
     });
   }
+}
+
+/** Whether the eye is on the side of a pane that its normal points to. The normal of a bent one leans over to those of its neighbours, so the pane itself has to tell. */
+function isInFront(eye, [a, b, c], normal) {
+  const [abX, abY, abZ] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+  const [acX, acY, acZ] = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  const x = abY * acZ - abZ * acY;
+  const y = abZ * acX - abX * acZ;
+  const z = abX * acY - abY * acX;
+  const side = x * (eye[0] - a[0]) + y * (eye[1] - a[1]) + z * (eye[2] - a[2]);
+  return side * (x * normal[0] + y * normal[1] + z * normal[2]) > 0;
 }
 
 const far = ({ seen }) => seen[0][2] + seen[1][2] + seen[2][2];
