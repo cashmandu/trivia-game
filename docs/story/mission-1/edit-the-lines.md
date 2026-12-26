@@ -48,7 +48,6 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Oh my God. It smells like money in here. | **CARTER:** Oh my God. It smells like money in here. |
 | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. |
 | **CARTER:** Roger roger. | **CARTER:** Roger roger. |
 | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. |

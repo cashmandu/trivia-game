@@ -56,25 +56,23 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 ## The lobby
 
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, looking up at the globes, then right and left at the lounges, all the way to the counter.*
-
-**Carter:** Oh my God. It smells like money in here.
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, in a wide bend across the compass on the floor. The Director starts to talk as she comes through the front door, and everything up to “Obviously you, idiot.” is said on the way. She looks up at the globes, then left at two guests.*
 
 **Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist.
 
-**Carter** (on her way to the counter): Roger roger.
+*She looks over at the concierge.*
 
-*The concierge types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
+**Carter:** Roger roger.
 
 **Director:** And be careful. They’ve heard there’s a spy coming tonight.
 
-*She looks round at three guests who stand behind the lamp.*
+*Still walking, she looks round at three guests who stand behind the lamp.*
 
 **Carter:** *(whispering)* Ooh. Who?
 
 **Director:** Obviously you, idiot.
 
-*She turns back to the concierge.*
+*She turns back to the concierge and reaches the counter. He types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
 
 **Carter:** Hi! I’m here for the private party. The one upstairs.
 
