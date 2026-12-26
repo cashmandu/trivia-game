@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { toDegrees, turnBetween } from '../engine/camera.js';
-import { isShown, speedometer } from '../engine/mounts.js';
+import { isShown } from '../engine/mounts.js';
 import { Renderer, place } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
@@ -447,9 +447,10 @@ test('a needle goes up with the speed, and falls back to where it was as the van
   assert.ok(Math.abs(needle.roll + 28) < 3, 'and there again after the next drive');
 });
 
-test('a speedometer shows how fast the van really goes, and a needle that knows its dial points to that speed', () => {
-  const needle = { size: [0.1, 0.1], on: 'van', part: 'needle', at: [0.4, 1, -0.7], roll: 10, fastest: 40 };
-  const stage = new Stage({ room: { ...room, things: { ...room.things, needle } } });
+test('the needle of a speedometer points to how fast the van really goes, and that of a rev counter goes through the gears', () => {
+  const needle = { size: [0.1, 0.1], on: 'van', part: 'needle', at: [0.4, 1, -0.7] };
+  const dials = { speed: { ...needle, roll: 10, fastest: 40 }, revs: { ...needle, roll: -28, gears: [12, 26, 45] } };
+  const stage = new Stage({ room: { ...room, things: { ...room.things, ...dials } } });
   stage.enter('room');
   stage.standAt('here');
   const van = stage.thing('van');
@@ -457,16 +458,15 @@ test('a speedometer shows how fast the van really goes, and a needle that knows 
   const seen = frames(stage, { move: 'drive', thing: 'van', to: [0, 30] }, () => {
     const metres = Math.hypot(van.at[0] - before[0], van.at[2] - before[2]);
     before = [...van.at];
-    return { real: metres * 12 * 3.6, shown: speedometer(stage.thing('needle')), roll: stage.thing('needle').roll };
+    return { real: metres * 12 * 3.6, speed: 10 - stage.thing('speed').roll, revs: -28 - stage.thing('revs').roll };
   });
-  for (const { real, shown, roll } of seen.slice(1, -1)) {
-    assert.ok(Math.abs(shown - real) < 1.5, `it shows ${shown} at ${real}`);
-    assert.ok(Math.abs(roll - (10 - (Math.min(40, shown) / 40) * 270)) < 1e-9);
-  }
-  assert.ok(Math.max(...seen.map(({ shown }) => shown)) > 20);
-  assert.deepEqual([seen.at(-1).shown, seen.at(-1).roll], [0, 10], 'parked, it is at zero');
-  frames(stage, { move: 'drive', thing: 'van', to: [0, 50], rollingOut: true }, () => {});
-  assert.ok(speedometer(van) > 20, 'whoever drives on keeps their speed');
+  for (const { real, speed } of seen.slice(1, -1)) assert.ok(Math.abs(speed - (real / 40) * 270) < 10, `it points to ${(speed / 270) * 40} at ${real}`);
+  assert.ok(Math.max(...seen.map(({ speed }) => speed)) > 135);
+  assert.deepEqual([seen.at(-1).speed, seen.at(-1).revs], [0, 0], 'parked, the car stands still and the engine idles');
+  const upTo = (kmh) => seen.findIndex(({ real }) => real > kmh);
+  assert.ok(seen[upTo(10)].revs > seen[upTo(15)].revs + 15, 'the engine slows down when the car changes gear');
+  assert.ok(seen[upTo(23)].revs > seen[upTo(15)].revs + 15, 'and gathers speed again in the next one');
+  for (const [i, { revs }] of seen.entries()) assert.ok(!i || Math.abs(revs - seen[i - 1].revs) < 30, 'no needle jumps');
 });
 
 test('something already driving, or driving on, does not slow down for it', () => {

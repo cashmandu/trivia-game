@@ -461,7 +461,7 @@ function makeThing(name, def) {
     during: def.during ?? null, // the pose of whom it is with that it is only there for
     part: def.part ?? null, // what it does as a part of a vehicle
     fastest: def.fastest ?? null, // for the needle of a dial, the kilometres an hour at the far end of that dial
-    speed: 0, // metres a second, for a vehicle that drives
+    gears: def.gears ?? null, // for the needle of a rev counter, the kilometres an hour at which the car changes up out of each gear
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
     inside: def.inside ?? null, // where in it the light outside hardly gets: { outline, letsIn }
     ride: newRide(def), // how its body gives, for a car with springs, what hangs and what lies loose
