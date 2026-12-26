@@ -31,4 +31,5 @@ The **gavel in his right hand**. When he needs that hand, as when he takes the c
 
 ## Watch out for
 
+- One face: in Lot 13 he has the same head with his mouth shut as while he talks, and he talks without moving his arms ([`auctioneer_face.py`](../../workshop/archive/people/auctioneer_face.py), after `auctioneer.py`).
 - Some figures on his sheets have the jacket buttoned and no waistcoat. Don’t use those. Only when he turns half round may it look closed.
