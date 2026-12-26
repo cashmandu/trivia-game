@@ -1,6 +1,7 @@
 // Something solid that breaks: which part of it each piece is, and how the
 // pieces fly, bounce off boxes and the floor, and come to rest.
 
+import { seedOf } from './body.js';
 import { toRadians } from './camera.js';
 import { scatter } from './lens.js';
 
@@ -9,6 +10,9 @@ const BOUNCE = 0.3; // how much of its speed a piece keeps when it bounces
 const GRIP = 0.55; // how much of its speed along the ground it keeps then
 const RESTING = 0.4; // metres a second; slower than this after a bounce, it stays put
 const DRAG = 3.5; // share of its speed that water takes away each second
+const RIGHTS = 12; // how strongly water turns something flat that lies on it
+const STEADIES = 4; // share of its turning that this takes away each second, so that it rocks once or twice and lies still
+const DRIFTS = 170; // degrees a second at most that something turns to one side or the other on hitting water, until that slows it down
 const STEPS = 6; // for each frame, so that nothing flies through a table between two
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
@@ -29,6 +33,18 @@ export function turned([x, y, z], [ax, ay, az], degrees) {
   const [sin, cos] = [Math.sin(toRadians(degrees)), Math.cos(toRadians(degrees))];
   const along = (x * ax + y * ay + z * az) * (1 - cos);
   return [x * cos + (ay * z - az * y) * sin + ax * along, y * cos + (az * x - ax * z) * sin + ay * along, z * cos + (ax * y - ay * x) * sin + az * along];
+}
+
+/**
+ * How something that came loose whole, such as a plank, comes to lie on water:
+ * the line it turns round, and how far. A panel that stood upright, such as a
+ * railing, ends up on its side, and anything else the way it lay before. Each
+ * drifts round to a side of its own. Null for what doesn't do that.
+ */
+function flatOnWater({ name, floats, size: [, height, deep = 0], yaw = 0 }, count, axis) {
+  if (floats !== 'flat' || count > 1) return null;
+  const stood = deep < height / 3;
+  return { axis: stood ? [Math.cos(toRadians(yaw)), 0, -Math.sin(toRadians(yaw))] : axis, level: stood ? 90 : 0, drift: (scatter(seedOf(name), 19) - 0.5) * 2 * DRIFTS };
 }
 
 /**
@@ -64,6 +80,7 @@ export function piecesOf(thing, { count, centre, from, along, speed }) {
         axis: axis.map((value) => value / long),
         angle: 0,
         turning: (scatter(index, 18) - 0.5) * 900, // degrees a second
+        ...flatOnWater(thing, count, axis.map((value) => value / long)),
         velocity: away.map((value, i) => (value / far) * push + along[i]),
         resting: false,
         within: [], // names of what it was already inside, such as the room's vaults, which cannot stop it
@@ -79,7 +96,8 @@ export function piecesOf(thing, { count, centre, from, along, speed }) {
  */
 export function flyOn(pieces, boxes, seconds, { ground = () => 0, water = () => null } = {}) {
   const step = seconds / STEPS;
-  for (const { at, shard, floats } of pieces) {
+  for (const piece of pieces) {
+    const { at, shard, floats } = piece;
     const [floor, surface] = [ground(at), water(at)];
     for (let i = 0; i < STEPS && !shard.resting; i++) {
       const under = surface === null ? 0 : Math.min(1, Math.max(0, (surface + shard.around * 0.5 - at[1]) / shard.around));
@@ -88,6 +106,15 @@ export function flyOn(pieces, boxes, seconds, { ground = () => 0, water = () => 
         const slowed = 1 - Math.min(1, under * DRAG * step);
         for (let k = 0; k < 3; k++) shard.velocity[k] *= slowed;
         shard.turning *= slowed;
+        if (shard.level !== undefined) {
+          const off = shard.level - shard.angle;
+          shard.turning += (off - 360 * Math.round(off / 360)) * RIGHTS * under * step;
+          shard.turning *= 1 - STEADIES * under * step;
+          const aside = shard.drift * under * step;
+          piece.yaw += aside;
+          shard.axis = turned(shard.axis, [0, 1, 0], aside);
+          shard.drift *= slowed;
+        }
       }
       for (let k = 0; k < 3; k++) at[k] += shard.velocity[k] * step;
       shard.angle += shard.turning * step;

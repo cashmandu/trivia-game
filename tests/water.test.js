@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { modelArt } from '../engine/assets.js';
 import { Renderer } from '../engine/renderer.js';
+import { turned } from '../engine/shards.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
 
@@ -110,4 +111,27 @@ test('wood floats, stone sinks to the bottom, and splashes vanish into the water
   assert.ok(Math.abs(plank + 0.1) < 0.15, `the plank is at ${plank}`);
   assert.ok(stone < -1.2 && stone > -1.5, `the stone is at ${stone}`);
   assert.equal(stage.bits.length, 0);
+});
+
+/** How far from lying flat something is, in degrees: 0 for a plank on a table. */
+const upFromFlat = (stage, name) => {
+  const { axis, angle } = stage.thing(name).shard;
+  return (Math.acos(Math.min(1, Math.abs(turned([0, 1, 0], axis, angle)[1]))) * 180) / Math.PI;
+};
+
+test('a plank and a railing that break off end up flat on the water, not on end', () => {
+  const things = { beam: { shape: 'box', size: [3, 0.2, 0.2], at: [0, 1.5, 4], floats: 'flat' }, rail: { shape: 'box', size: [2, 1, 0.06], at: [1, 1.5, 5], yaw: 30, floats: 'flat' } };
+  const stage = stageWith({ shoals: {}, things });
+  for (const thing of ['beam', 'rail']) start(stage, { move: 'shatter', thing, count: 1, speed: 1 });
+  pass(stage, 8);
+  assert.ok(upFromFlat(stage, 'beam piece 1') < 5, 'the beam lies the way it lay before');
+  assert.ok(upFromFlat(stage, 'rail piece 1') > 85, 'the railing, which stood, lies on its side');
+  assert.notEqual(Math.round(stage.thing('beam piece 1').yaw), 0, 'and they drift round');
+  for (const name of ['beam', 'rail']) assert.ok(Math.abs(stage.thing(`${name} piece 1`).at[1] + 0.1) < 0.5, `the ${name} is on the water`);
+});
+
+test('the pieces of something that breaks into many float as they fell', () => {
+  const stage = stageWith({ shoals: {}, things: { plank: { ...pond.things.plank, floats: 'flat' } } });
+  start(stage, { move: 'shatter', thing: 'plank', count: 6, speed: 0 });
+  assert.equal(stage.thing('plank piece 1').shard.level, undefined);
 });
