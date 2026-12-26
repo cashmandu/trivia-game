@@ -39,6 +39,7 @@ Crimson and vermilion belong to danger and to the Curator's side. Nobody in a cr
 - A strong lamp near an open door or an arch lights the walls of the next room too. Give it `within`, the area it stays in.
 - A room starts with a few wide lamps that point at the ceiling and fill it softly. Then narrow spots pick out what matters.
 - In Lot 13 the light of a film goes over all that (`cinematic`). It deepens what the lamps do and adds none of its own, so set the lamps first, with it on. Lamps there shine as real ones do: only the way they point, from the bulb, weaker the further away, and back off what they hit. A picture lamp is brightest at the top of its painting and leaves the wall above it alone.
+- A narrow hallway with a ceiling panel every 8 metres needs a `strength` of about 1.1 for each. With 0.5 the stretches between them were almost black.
 - Bright enough to see every face. "Too gloomy" was the first complaint, and a fair one.
 
 The numbers are at the top of `engine/lighting.js` and `engine/shading.js`.

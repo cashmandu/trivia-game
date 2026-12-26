@@ -45,7 +45,7 @@ function speakersIn(scenario) {
 
 function tuned(thing, speaks) {
   const { shape = 'card', looks = {}, views, stride, art, strip } = thing;
-  if (shape !== 'card') return thing;
+  if (shape !== 'card') return thing.floats === true ? { ...thing, floats: 'flat' } : thing;
   if (!(views || looks.talk)) return speaks && (art || strip) ? { crisp: true, ...thing } : thing; // a thing, or somebody in a single picture
   const walks = stride && WALKS.some((look) => looks[look]);
   return {
