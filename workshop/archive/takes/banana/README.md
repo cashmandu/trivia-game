@@ -1,6 +1,6 @@
 # The banana in the art hallway
 
-How Lot 13's opening got its hallway, how Carter eats the banana, and how the guard tapes up another. Made on 25 December 2026. Paths that start with `/tmp/work` have to be changed first.
+How Lot 13's opening got its hallway, how Carter eats the banana, and how the guard tapes up hers. Made on 25 December 2026. Paths that start with `/tmp/work` have to be changed first.
 
 ## Carter eats it: `eating/`
 
@@ -13,9 +13,9 @@ How Lot 13's opening got its hallway, how Carter eats the banana, and how the gu
 
 - `doll.py` cuts him out of sheet C14, where he is seen from the side: head, body, and arms in pieces that bend at shoulder, elbow and wrist. The front of his jacket, which the arms hide on the sheet, is the only thing that is painted.
 - `geom.mjs` says where on his picture a place on the wall is, seen from where Carter stands. So the hands can be aimed at the real tape and the real banana.
-- `frames.py` draws the 41 pictures. He takes the hanging end of the tape from below and lifts it out of the way. Run again, it keeps his colours and the pictures of `walk.py`. `wall.json` has the end of the tape for every tenth of its way; if `tape.mjs` changes, make it again with `geom.mjs`, or his hand misses it.
-- `take.mjs` moves the models of the banana and the tape along with his hands. The banana comes out of the jacket behind his hand and stays 3 mm in front of the canvas. His left hand holds it until his right has pressed both ends of the tape down.
-- `walk.py` draws his way over to the canvas, 18 pictures half-turned to us, because he goes slantwise across the picture there. It takes head and body from the third figure of C14, who walks just like that, bends the legs with `legs.py`, puts the pictures behind the 41 in the same strip and writes the take "over to the canvas". The foot that is on the floor stays where it is while he moves on.
+- `frames.py` draws the 39 pictures. He has the banana that Carter gave him in his left hand the whole time, and holds it up in front of his chest while his right hand takes the hanging end of the tape from below and lifts it out of the way. Run again, it keeps his colours and the pictures of `walk.py`. `wall.json` has the end of the tape for every tenth of its way; if `tape.mjs` changes, make it again with `geom.mjs`, or his hand misses it.
+- `take.mjs` moves the models of the banana and the tape along with his hands. The banana is in his left hand from the first picture, turns with it, and stays 3 mm in front of the canvas at the end. His left hand holds it until his right has pressed both ends of the tape down.
+- `walk.py` draws his way over to the canvas, 18 pictures half-turned to us, because he goes slantwise across the picture there. It takes head and body from the third figure of C14, who walks just like that, bends the legs with `legs.py`, puts the pictures behind the 39 in the same strip and writes the take "over to the canvas". The foot that is on the floor stays where it is while he moves on.
 - `red2.py` makes the crimson uniform out of the green one: cloth only, so face, cap badge, buttons and skin stay the very same pixels. Two things were mended in its pictures afterwards, so don't run it over them again: his collar was see-through in the walk, as it was in the original's green `guard-walk.png`, and the jacket he stands and blinks in is now the very one he talks in.
 
 ## The rooms and scenes: `lot-13/`

@@ -1,4 +1,4 @@
-"""python3 frames.py <art folder>: the red museum guard at the wall, picture by picture: he turns to it, takes a banana out of his jacket,
+"""python3 frames.py <art folder>: the red museum guard at the wall, picture by picture: he turns to it with the banana that Carter gave him,
 holds it under the tape and presses the tape down. Writes his strip, and where his hands are, for the take."""
 import os,sys,json
 import numpy as np
@@ -99,15 +99,13 @@ plan=[]                                               # (kind, near, far, hand, 
 def add(near,far,hand='grip',dn=180,df=114,inside=False,tape=6,banana=None): plan.append(dict(kind='side',near=near,far=far,hand=hand,dn=dn,df=df,inside=inside,tape=tape,banana=banana))
 def half(tape=6): plan.append(dict(kind='quarter',tape=tape,banana='on' if tape<6 else None))
 L=lambda a,b,t:a+(b-a)*t
-half();half()
-for near,far,dn,df in ((A(1236,352),None,215,0),(A(1216,306),A(1208,292),190,166),(A(1212,268),A(1174,273),165,156)): add(near,far,dn=dn,df=df)
-IN=A(1228,243)
+half();half()                                         # he has the banana in his left hand: Carter gave it to him. banana: 0 in front of his chest, 1 against the wall
+for near,far,dn,df in ((A(1236,352),None,215,0),(A(1216,306),A(1208,292),190,166),(A(1210,262),A(1174,273),162,156)): add(near,far,dn=dn,df=df,banana=0)
+HELD,TILT=A(1209,241),146                             # held up in front of his chest, out of the way, while his right hand sees to the tape
 up=lambda s:L(114,150,s-5)                            # it hangs down: he takes its end from below and lifts it
-add(IN,pinch(6,up(6)),df=up(6),inside=True);add(IN+(2,-3),pinch(6,up(6)),df=up(6),inside=True)
-pull=[6,5.9,5.7,5.45,5.2,5.05,5]                      # the tape comes away from the wall, out of the way
-for i,s in enumerate(pull[1:]): add(IN+[(2,-3),(3,-2),(1,1),(0,2),(2,0),(0,0)][i],pinch(s,up(s)),df=up(s),inside=True,tape=s)
-carry=[A(1226,241),A(1212,233),A(1196,221),A(1182,209),A(1173,201),A(1169,198),OUT];points=[176,170,164,158,154,152,152]
-for i in range(7): add(carry[i],pinch(5),dn=points[i],inside='half' if i==0 else False,tape=5,banana=i)
+pull=[6,6,6,5.9,5.7,5.45,5.2,5.05,5]                    # the tape comes away from the wall, out of the way
+for s in pull: add(HELD,pinch(s,up(s)),dn=TILT,df=up(s),tape=s,banana=0)
+for t in (.12,.35,.6,.82,.95,1): add(L(HELD,OUT,t),pinch(5),dn=L(TILT,152,t),tape=5,banana=t)
 add(OUT,pinch(5),dn=152,tape=5,banana='on')
 press=[4.7,4.2,3.6,3.0,2.4,1.8,1.2,.7,.3,0]           # and over the banana
 for s in press: add(OUT,pinch(s,L(110,116,s/5)),dn=152,df=L(110,116,s/5),tape=s,banana='on')
@@ -143,7 +141,7 @@ if __name__=='__main__':
     art=sys.argv[1];own=np.concatenate([a[a[...,3]>0][:,:3] for a in (px.load(f'{art}/museum-guard{n}.png') for n in ('','-palm','-walk','-talk'))])
     found,times=np.unique(own,axis=0,return_counts=True);found=found[times>3];before=f'{art}/museum-guard-taping.png';walk=[]
     if os.path.exists(before): # made again: in the colours he has there, and with his way over behind it (walk.py)
-        s=px.load(before);walk=[s[:,41*SIZE[0]:]];s=s[:,:41*SIZE[0]];found=np.unique(s[s[...,3]>0][:,:3],axis=0)
+        s=px.load(before);n=18*SIZE[0];walk=[s[:,-n:]];s=s[:,:-n];found=np.unique(s[s[...,3]>0][:,:3],axis=0)
     palette=rgb2lab(found[None]/255.)[0]
     from multiprocessing import Pool
     done,index,todo={},[],[]

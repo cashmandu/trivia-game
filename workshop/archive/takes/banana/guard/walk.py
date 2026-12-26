@@ -8,6 +8,7 @@ from PIL import Image,ImageDraw
 from scipy import ndimage as ndi
 from frames import *
 import legs as lg
+STILL=39                                               # so many pictures frames.py has made
 FPS=12;WAY=1.5403                                      # metres from where he scolds her to the wall
 METRE=357;FLOOR=716;SINK=.45                           # pixels of the sheet in a metre; how much a step toward us goes down in the picture
 T0=.35;T=1.5;N=int(T*FPS)                              # to get going and to stop, and the whole way, in seconds
@@ -101,8 +102,8 @@ if __name__=='__main__':
     globals()['one']=one
     pics=list(ProcessPoolExecutor(4).map(one,ts))
     WALL=(-17.552,3.652);START=(-18.925,4.35);ways=[body_at(t)/WAY for t in ts][:-1]+[1]
-    strip=px.load(f'{art}/museum-guard-taping.png')[:,:41*SIZE[0]]
+    strip=px.load(f'{art}/museum-guard-taping.png')[:,:STILL*SIZE[0]]
     px.save(np.concatenate([strip,*pics],1),f'{art}/museum-guard-taping.png')
     json.dump({'about':'The guard goes over to the canvas, half-turned to us. Made by workshop/archive/takes/banana.','framesPerSecond':FPS,'count':N,
-        'things':{'guard':{'picture':[41+i for i in range(N)],'at':[[round(START[0]+(WALL[0]-START[0])*w,4),0,round(START[1]+(WALL[1]-START[1])*w,4)] for w in ways]}}},
+        'things':{'guard':{'picture':[STILL+i for i in range(N)],'at':[[round(START[0]+(WALL[0]-START[0])*w,4),0,round(START[1]+(WALL[1]-START[1])*w,4)] for w in ways]}}},
         open(sys.argv[2],'w'),separators=(',',':'));print(len(pics),'pictures')

@@ -297,7 +297,7 @@
         {"text":"5","at":[0,0.015,0.003],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"},
         {"text":"5","at":[-0.75,-0.74,0.006],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"}
       ],
-      "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","taping up another":"takes/taping-up-another.json", "putting one back": "takes/putting-one-back.json", "another from her purse": "takes/another-from-her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json"},
+      "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","putting one back": "takes/putting-one-back.json", "another from her purse": "takes/another-from-her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json"},
       "spots": {
         "admiring the hall": {"at":[0,3.5]},
         "in the hall": {"at":[-1.5,5]},
@@ -1307,7 +1307,7 @@
           "stride": 0.66,
           "pace": [1.3,2],
           "eyes": [[35,13,3],[40,13,4]],
-          "strip": {"art":"art/museum-guard-taping.png","frames":59,"size":[0.94,1.85]}
+          "strip": {"art":"art/museum-guard-taping.png","frames":57,"size":[0.94,1.85]}
         },
         "hand with the banana": {
           "label": "Carter's right arm",

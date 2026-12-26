@@ -245,7 +245,7 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-palm` | horrified, one hand up | look `palm` |
 | `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `museum-guard-startled` | hands up in fright | look `startled` |
-| `museum-guard-taping` | seen from the side: takes a banana out of his jacket, holds it to the wall, tapes it and lets go. 41 pictures. then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
+| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
 | `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `another from her purse` |
 
 ### Carter's legs
