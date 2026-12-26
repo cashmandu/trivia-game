@@ -225,21 +225,21 @@
           "together": [
             {
               "move": "walk",
-              "note": "one long stroll from the red carpet to the counter, looking up and around on the way",
-              "via": ["on the red carpet",[0.2,2.6]],
+              "note": "one long stroll from the red carpet to the counter, looking up and around on the way, then at the concierge, and at the guests by the lamp for \"Who?\"",
+              "via": ["on the red carpet",[0.2,2.6],[-1.8,6.3]],
               "to": "at reception",
-              "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[6,1,9.5],[-6,1.2,12]],
+              "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[-3.7,1.4,7.6],[1.95,1.4,11.6],[1.95,1.4,11.6],[5.4,1.4,10.4]],
               "look": [1.95,1.5,11.6],
-              "seconds": 15,
+              "seconds": 18,
               "heels": true
             },
             {
               "inOrder": [
-                {"pause":3.2},
+                {"pause":7},
                 {"move":"gesture","thing":"lobby guest 7"},
-                {"pause":4},
-                {"move":"notice","thing":"lobby guest 3"},
+                {"pause":6.8},
                 {"move":"notice","thing":"lobby guest 8"},
+                {"move":"notice","thing":"lobby guest 3"},
                 {"move":"gesture","thing":"lobby guest 1"}
               ]
             },
@@ -248,10 +248,12 @@
                 {"pause":0.3},
                 {"speaker":"director","line":"That was you."},
                 {"pause":1.6},
-                {"speaker":"carter","line":"Oh my God. It smells like money in here."},
-                {"pause":0.3},
                 {"speaker":"director","line":"The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist."},
-                {"speaker":"carter","line":"Roger roger."}
+                {"speaker":"carter","line":"Roger roger."},
+                {"speaker":"director","line":"And be careful. They’ve heard there’s a spy coming tonight."},
+                {"speaker":"carter","line":"(whispers) Ooh. Who?","note":"with her eyes on the guests by the lamp, the last of the sights: is it one of them?"},
+                {"pause":0.3},
+                {"speaker":"director","line":"Obviously you, idiot."}
               ]
             }
           ]
@@ -261,28 +263,7 @@
     },
     "reception": {
       "beats": [
-        {
-          "together": [
-            {"move":"pose","thing":"concierge","pose":"grip"},
-            {"sound":"audio/typing.mp3"},
-            {"inOrder":[{"pause":2.3},{"sound":"audio/typing.mp3"}]},
-            {"inOrder":[{"pause":0.3},{"speaker":"director","line":"And be careful. They’ve heard there’s a spy coming tonight."}]}
-          ]
-        },
-        {
-          "together": [
-            {"move":"look","at":[4.4,1.35,11.9],"note":"round at the guests by the lamp: is it one of them?"},
-            {"inOrder":[{"pause":0.5},{"speaker":"carter","line":"(whispers) Ooh. Who?"}]}
-          ]
-        },
-        {"pause":0.3},
-        {
-          "together": [
-            {"speaker":"director","line":"Obviously you, idiot."},
-            {"inOrder":[{"pause":1.1},{"move":"look","at":[1.95,1.5,11.6]}]}
-          ]
-        },
-        {"together":[{"sound":"audio/typing.mp3"},{"pause":0.9}]},
+        {"together":[{"move":"pose","thing":"concierge","pose":"grip"},{"sound":"audio/typing.mp3"},{"pause":0.9}]},
         {
           "together": [
             {"speaker":"carter","line":"Hi! I’m here for the private party. The one upstairs."},
