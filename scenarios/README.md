@@ -771,7 +771,7 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |
 | `within` | `[west, south, east, north]`: the light stays inside this area. For a strong lamp in a room with an open arch, which would otherwise throw a bright patch with hard edges on a wall of the next room. Through a door that swings, let it reach a door's width further, so that the open door stays lit |
 
-- Walls, shut doors and other `panel` things stop light. Doorways let it through. So does a piece of wall that is less than 25 cm wide or high, such as one left over beside a doorway: put a `panel` 1 cm behind its front, inside the wall. A wall with a skirting of its own lets a thin line of light from the room behind it onto the floor: keep that lamp `within` its own room.
+- Walls, shut doors and other `panel` things stop light. Doorways let it through. So does a piece of wall that is less than 25 cm wide or high, such as one left over beside a doorway: put a `panel` 1 cm behind its front, inside the wall. A wall with a skirting of its own lets a thin line of light from the room behind it onto the floor: keep that lamp `within` its own room. Bright specks in a corner have the same cause, because within 2 cm of a wall its other side counts as in front of it: put a second wall 2.2 cm behind the first, where nobody sees it.
 - Light moves with its lamp and goes out when the lamp is hidden.
 - Hang lamps just under the ceiling. For a room to feel lit, use a wide ceiling light and add spots on what matters.
 - Around 15 lamps can reach any one place before the game slows down. A narrow spot with `"bounce": 0` only counts where its beam falls, so there can be dozens of those.

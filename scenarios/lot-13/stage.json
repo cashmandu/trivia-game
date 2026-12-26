@@ -210,6 +210,7 @@
           "color": "#2850ae",
           "doorways": [{"along":2.780000000000001,"width":1.34,"height":4.7,"round":true}]
         },
+        {"from":[-37.1,13.617],"to":[-27.42,13.617],"height":8,"color":"#a67a14"},
         {"from":[-36.98,13.62],"to":[-27.42,13.62],"height":7,"color":"#d9a021","art":"art/sunflower-wall-1.png","repeat":[9.58,7],"glow":true},
         {"from":[-36.98,19.99],"to":[-27.42,19.99],"height":7,"color":"#d9a021","art":"art/sunflower-wall-2.png","repeat":[9.58,7],"glow":true},
         {"from":[-36.98,13.62],"to":[-36.98,19.99],"height":7,"color":"#d9a021","art":"art/sunflower-wall-2.png","repeat":[9.58,7],"glow":true},
