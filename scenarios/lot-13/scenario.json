@@ -219,9 +219,9 @@
               "to": "at reception",
               "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[6,1,9.5],[-6,1.2,12]],
               "look": [1.95,1.5,11.6],
-              "seconds": 13
+              "seconds": 13,
+              "heels": true
             },
-            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-16-steps.mp3"},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {
               "inOrder": [
                 {"pause":3.2},
@@ -1099,7 +1099,7 @@
           ]
         },
         {"pause":0.35},
-        {"together":[{"move":"reach","thing":"right arm","away":true},{"move":"walk","to":"back from the bust","look":"marble head"}]},
+        {"together":[{"move":"reach","thing":"right arm","away":true},{"move":"walk","to":"back from the bust","look":"marble head","heels":true}]},
         {"together":[{"move":"swing","thing":"marble head","degrees":4,"times":3,"seconds":1.2},{"speaker":"carter","line":"Aw, he’s falling for me."}]},
         {
           "together": [

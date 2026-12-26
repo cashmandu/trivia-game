@@ -1,0 +1,151 @@
+// Finds the fine-tuning a scene still lacks, by what turned out to matter in
+// the scenes that are done: walks nobody hears, people who talk with a still
+// mouth or never blink, things that jump, pop up or vanish in plain sight,
+// doors that open by themselves, and replies that give the answer away.
+// Plays every scene without drawing it.
+//
+//   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--game <folder>]
+//
+// What engine/finish.js fills in by itself is not on the list, and neither is
+// what angles, steps, flash and clashes find. ready.mjs runs them all. Look at
+// the second it names with film.mjs before you change anything: some of it is meant.
+
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { open, options, playEveryScene } from './game.mjs';
+
+const { words: [name], game: folder, scenes: only } = options(process.argv.slice(2));
+if (!name) throw new Error('Usage: node workshop/tools/tuning.mjs <scenario> [--scenes "one,another"]');
+const world = await open(name, folder);
+const { root, scenario, project, config: { FEED, FRAMES_PER_SECOND } } = world;
+const part = (file) => import(pathToFileURL(join(root, file)));
+const [{ place }, { isShown }, { allBeats }] = await Promise.all([part('engine/renderer.js'), part('engine/mounts.js'), part('engine/assets.js')]);
+const wanted = only?.split(',').map((scene) => scene.trim());
+
+const SILENT = 1; // metres Carter may walk without a sound; less is only a step aside
+const RINGS_ON = 0.6; // seconds from the last step in a recording to where the next one would be
+const PASSING = 6; // metres a second; faster than this nobody is on foot
+const SMALL = 0.6; // metres; things up to this size are handled, not driven or hung
+const CLOSE = 3; // metres from Carter; from further away nobody sees where a small thing goes
+const JUMP = 0.15; // metres in one picture for a thing that rests before and after
+const SWAPS = 0.3; // metres between two things of which one takes the other's place
+const REACH = 1.6; // metres from a door to somebody who could have opened it
+const JUST_BEGUN = 0.3; // seconds of a scene in which things are put in their places
+const EDGE = 6; // pixels at the edge of the picture where things may come and go
+const VERDICT = /^(yes|no|nope|right|wrong|correct|exactly)\b/i;
+
+const found = new Map(); // by scene, then by what it is
+function note(scene, what, seconds) {
+  if (!found.has(scene)) found.set(scene, new Map());
+  const list = found.get(scene);
+  if (!list.has(what)) list.set(what, seconds);
+}
+
+/** How many seconds of footsteps a recording has, by its name. */
+function footstepsIn(file) {
+  const [, running, steps] = /heels-(running-)?(\d+)-steps/.exec(file) ?? [];
+  if (steps) return steps * (running ? 0.27 : 0.5);
+  return /heels|footstep|steps/.test(file) ? 3 : 0;
+}
+
+const movesMouth = ({ looks, views }) => Boolean(looks?.talk || Object.values(views ?? {}).some((view) => view?.looks?.talk));
+
+/** Everything small and near that can be seen now, with where it is in the room. */
+function handled({ camera, things }) {
+  const view = camera.view(FEED.width, FEED.height);
+  const near = new Map();
+  for (const thing of things.values()) {
+    if (!['box', 'model'].includes(thing.shape) || thing.shard || thing.piece != null || thing.line || thing.glow || Math.max(...thing.size) > SMALL || !isShown(thing)) continue;
+    if (thing.mount && !thing.carried && isShown(thing.mount.by)) continue; // a part of something else
+    const at = place(thing, [0, thing.size[1] / 2, 0], camera);
+    if (Math.hypot(...at.map((value, k) => value - camera.eye[k])) > CLOSE) continue;
+    const spot = project(view, at);
+    if (spot && spot.x > EDGE && spot.x < FEED.width - EDGE && spot.y > EDGE && spot.y < FEED.height - EDGE) near.set(thing.name, at);
+  }
+  return near;
+}
+
+const far = (a, b) => Math.hypot(...a.map((value, k) => value - b[k]));
+const played = playEveryScene(world, {
+  only: wanted,
+  settings: (run) => {
+    Object.assign(run, { audible: 0, walking: 0, silent: 0, heading: '' });
+    return { sound: { lengthOf: () => 0, play: (file) => hear(file, run), loop() {}, stop() {}, stopAll() {} }, onMove: (move) => begin(move, run) };
+  },
+  eachFrame({ stage, player }, scene, seconds, run) {
+    if (run.scene !== scene) Object.assign(run, { scene, before: [] });
+    if (!stage.roomName) return;
+    listen(stage, player, seconds, run);
+    run.before = watch(stage, seconds, run);
+  },
+});
+
+/** Seconds since a run began. */
+function clock(run) {
+  return run.picture / FRAMES_PER_SECOND;
+}
+
+function hear(file, run) {
+  if (footstepsIn(file)) run.audible = Math.max(run.audible, clock(run) + footstepsIn(file) + RINGS_ON);
+}
+
+/** A move begins. */
+function begin({ beat, seconds }, run) {
+  if (beat.move === 'walk') Object.assign(run, { walking: clock(run) + seconds, heading: typeof beat.to === 'string' ? ` to "${beat.to}"` : '', silent: 0 });
+  const moment = run.moment();
+  if (beat.move !== 'open' || !seconds || !moment) return;
+  const { things, camera: { eye } } = run.game.stage;
+  const door = things.get(beat.thing);
+  const handle = [...things.values()].find((thing) => thing.mount?.by === door && /handle|knob/.test(thing.name));
+  if (handle && isShown(door) && far(place(handle, [0, 0, 0]), eye) < REACH) note(moment.scene, `"${door.name}" opens by itself with Carter in front of it: "through" opens it by hand`, moment.seconds);
+}
+
+/** What there is to hear: footsteps, and mouths that go along with a line. */
+function listen({ camera, things, roomName }, { show: { subtitle } }, seconds, run) {
+  const { scene, before: [last] } = run;
+  const went = last?.roomName === roomName ? Math.hypot(camera.at[0] - last.at[0], camera.at[2] - last.at[2]) : 0;
+  if (went < 0.01 || run.audible > clock(run)) run.silent = 0;
+  else if (!camera.carried && run.walking >= clock(run) && went * FRAMES_PER_SECOND < PASSING) {
+    run.silent += went;
+    if (run.silent > SILENT) note(scene, `Carter walks${run.heading} without a sound: "heels": true on the walk`, seconds);
+  }
+  const speaker = subtitle && things.get(subtitle.speaker);
+  if (!speaker || speaker.shape !== 'card' || !(speaker.art || speaker.strip) || !isShown(speaker)) return;
+  const spot = project(camera.view(FEED.width, FEED.height), speaker.at);
+  if (!spot || spot.x < 0 || spot.x > FEED.width) return;
+  if (!movesMouth(speaker)) note(scene, `${speaker.name} speaks with a still mouth: a "talk" picture is missing`, seconds);
+  if (!speaker.eyes && !speaker.blink) note(scene, `${speaker.name} never blinks: "eyes" or a "blink" picture is missing`, seconds);
+}
+
+/** Small things that go from one place to another without a way in between. Returns the last three pictures, newest first. */
+function watch(stage, seconds, { scene, before: [one, two, three] }) {
+  const things = handled(stage);
+  const shown = new Set([...stage.things.values()].filter(isShown).map((thing) => thing.name));
+  if (seconds > JUST_BEGUN && one?.roomName === stage.roomName) {
+    const [came, went] = [[...things].filter(([thing]) => !one.shown.has(thing)), [...one.things].filter(([thing]) => !shown.has(thing))];
+    const swapped = ([, at], others) => others.some(([, other]) => far(at, other) < SWAPS); // one takes the place of another
+    for (const one of came) if (!swapped(one, went)) note(scene, `${one[0]} pops up in plain sight`, seconds);
+    for (const one of went) if (!swapped(one, came)) note(scene, `${one[0]} vanishes in plain sight`, seconds);
+  }
+  for (const [thing, at] of three ? things : []) {
+    const [a, b, c] = [one, two, three].map((earlier) => earlier.things.get(thing));
+    if (a && b && c && far(a, b) > JUMP && far(at, a) < JUMP / 3 && far(b, c) < JUMP / 3) note(scene, `${thing} jumps ${Math.round(far(a, b) * 100)} cm in one picture`, seconds - 1 / FRAMES_PER_SECOND);
+  }
+  return [{ roomName: stage.roomName, at: [...stage.camera.at], things, shown }, one, two];
+}
+
+// What people say, as it is written.
+for (const [id, { question }] of Object.entries(scenario.scenes)) {
+  if (wanted && !wanted.includes(id)) continue;
+  const verdicts = (question?.options ?? []).filter(({ reply }) => VERDICT.test(reply ?? ''));
+  if (verdicts.length && verdicts.length < question.options.length) note(id, `only ${verdicts.length === 1 ? 'one reply begins' : 'some replies begin'} with a yes or a no, which can give the answer away: “${verdicts[0].reply}”`);
+}
+if (!wanted) for (const { line } of allBeats(scenario)) if (line?.includes('...')) note('what people say', `three dots instead of “…”: “${line}”`);
+
+let many = 0;
+for (const [scene, list] of found) {
+  console.log(`\n${scene}`);
+  many += list.size;
+  for (const [what, seconds] of list) console.log(`   ${seconds === undefined ? '' : `${seconds.toFixed(1)} s  `}${what}`);
+}
+console.log(`\n${many} things to look at in ${played.length} scenes of ${name}`);
