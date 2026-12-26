@@ -9769,7 +9769,6 @@
         }
       ],
       "signs": [
-        {"shows":"speed","on":"dials and screens","at":[0.41,0.272,-0.055],"facing":"north","size":[0.09,0.045],"color":"#eef2ff","plate":null,"glow":true},
         {
           "text": "MUSEU",
           "at": [-2.46,1.7,-0.318],
@@ -9945,6 +9944,7 @@
           "on": "suv",
           "with": "dials and screens",
           "part": "needle",
+          "gears": [12, 30, 50, 75, 110],
           "at": [0.275,0.821,-0.626],
           "facing": "north",
           "roll": -28,
