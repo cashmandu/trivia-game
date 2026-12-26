@@ -175,6 +175,7 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.on !== undefined && !room.things[thing.on]) errors.push(`${where} is on "${thing.on}", which is not in the room`);
       if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);
       if (thing.with !== undefined && !room.things[thing.with]) errors.push(`${where} is there with "${thing.with}", which is not in the room`);
+      if (thing.during !== undefined && !lookOf(room.things[thing.with]?.looks?.[thing.during])) errors.push(`${where} is there "during" the pose "${thing.during}", so it needs to be "with" someone who has that in "looks"`);
       if (room.things[thing.with]?.with !== undefined) errors.push(`${where} is there with "${thing.with}", which comes and goes with something itself; name that instead`);
       if (thing.part !== undefined && !VEHICLE_PARTS.includes(thing.part)) errors.push(`${where} has unknown part "${thing.part}"; use ${VEHICLE_PARTS.join(', ')}`);
       for (const key of ['part', 'upright']) if (thing[key] !== undefined && !thing.on) errors.push(`${where} has "${key}", so it needs to be "on" something`);

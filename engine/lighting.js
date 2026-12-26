@@ -36,7 +36,7 @@ export function lampsIn(stage, art) {
     }));
   const walls = room.cinematic ? wallsOf(room, solidParts) : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
   const panels = [];
-  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) panels.push(panelPart(thing));
+  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow && !thing.soft) panels.push(panelPart(thing));
   const insides = insidesOf(things);
   const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
   return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp, i) => lampFrom(lamp, stage, { walls, panels, insides }, art, i));

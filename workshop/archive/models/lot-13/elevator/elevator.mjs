@@ -29,16 +29,33 @@ const save = (name, about, size, parts) => {
 };
 mkdirSync(OUT, { recursive: true });
 
-// The cab without its lamp, walls and doors.
 const bothSides = (make) => [make(-1), make(1)];
+
+// What one sees of an elevator from outside while its doors are shut. The cab has
+// these pieces, and so has the doorway of an elevator that never opens: a change
+// here changes both, so that they keep looking the same.
+const SILL = [
+  block(BRASS, [1.5, 0.04, 0.13], [0, -0.028, -0.965]),
+  block(DEEP_BRASS, [1.1, 0.002, 0.012], [0, 0.012, -0.95], { thin: true }),
+  block(BLACK, [1.1, 0.04, 0.26], [0, -0.03, -1.16]),
+];
+const LINING = [
+  // Behind the wall outside, so that nobody looks into the shaft past the doors.
+  bothSides((s) => block(BRASS, [0.8, 2.5, 0.059], [s * 0.95, 0, -1.0075])),
+  block(BRASS, [1.1, 0.3, 0.059], [0, 2.2, -1.0075]),
+  // The lining of the doorway in the wall outside.
+  bothSides((s) => block(BRASS, [0.02, 2.2, 0.26], [s * 0.542, 0.01, -1.158])),
+  block(BRASS, [1.1, 0.02, 0.26], [0, 2.182, -1.158]),
+];
+save('elevator-doorway', 'The doorway of an elevator that never opens: sill, threshold and lining, the same as on the cab, without a cab behind them. Its doors, lamp and card reader are the same things as on the real one.', [2.8, 2.6, 2.6], [SILL, LINING]);
+
+// The cab without its lamp, walls and doors.
 save('elevator-cab', 'The elevator: floor, glass back, ceiling, handrail and the frame of its doors. Walls, doors and lamp are things of their own.', [2.8, 2.6, 2.6], [
   block(MARBLE, [1.96, 0.04, 1.8], [0, -0.028, 0]),
   // A thin brass line round the floor, and the sill the doors run in.
   bothSides((s) => block(BRASS, [0.012, 0.002, 1.5], [s * 0.8, 0.012, 0], { thin: true })),
   bothSides((s) => block(BRASS, [1.6, 0.002, 0.012], [0, 0.012, s * 0.75], { thin: true })),
-  block(BRASS, [1.5, 0.04, 0.13], [0, -0.028, -0.965]),
-  block(DEEP_BRASS, [1.1, 0.002, 0.012], [0, 0.012, -0.95], { thin: true }),
-  block(BLACK, [1.1, 0.04, 0.26], [0, -0.03, -1.16]),
+  SILL,
   // The back: a low walnut wall, and glass in a thin brass frame.
   block(WALNUT, [1.96, 0.33, 0.05], [0, 0.012, 0.875]),
   block(BLACK, [1.9, 0.09, 0.02], [0, 0.012, 0.84]),
@@ -59,12 +76,7 @@ save('elevator-cab', 'The elevator: floor, glass back, ceiling, handrail and the
   // The dark slot the doors slide into, seen from outside beside an open door.
   // Only a face, and a little back from the edge, so that from inside nothing of it shows.
   bothSides((s) => ({ skin: [0.012, 2.212].map((y) => [-1, 1].map((k) => [s * 0.562 + k * 0.013, y, -0.9235])), color: '#2b2018' })),
-  // Behind the wall outside, so that nobody looks into the shaft past the doors.
-  bothSides((s) => block(BRASS, [0.8, 2.5, 0.059], [s * 0.95, 0, -1.0075])),
-  block(BRASS, [1.1, 0.3, 0.059], [0, 2.2, -1.0075]),
-  // The lining of the doorway in the wall outside.
-  bothSides((s) => block(BRASS, [0.02, 2.2, 0.26], [s * 0.542, 0.01, -1.158])),
-  block(BRASS, [1.1, 0.02, 0.26], [0, 2.182, -1.158]),
+  LINING,
 ]);
 
 /** The front of a wall in small pieces: a big one loses its grain as soon as a corner of it is behind the eyes. */
@@ -166,8 +178,6 @@ function door(s, sides) {
 }
 save('elevator-door-left', 'The east one of the two elevator doors, with half a sun in lighter and darker brass, on both sides.', [LEAF, TALL, 0.052], door(1, [-1, 1]));
 save('elevator-door-right', 'The west one of the two elevator doors.', [LEAF, TALL, 0.052], door(-1, [-1, 1]));
-const shut = [-1, 1].flatMap((s) => door(s, [-1]).map((part) => (part.skin ? { ...part, skin: part.skin.map((r) => r.map(([x, y, z]) => [x + (s * LEAF) / 2, y, z])) } : { ...part, at: [part.at[0] + (s * LEAF) / 2, ...part.at.slice(1)] })));
-save('elevator-doors-shut', 'The doors of the other elevator, which stay shut: only their front.', [1.2, TALL, 0.052], shut);
 
 // Beside the doors, outside.
 save('elevator-card-reader', 'A card reader on the wall: black glass in a frame of brass. It is on the wall behind it.', [0.1, 0.17, 0.03], [

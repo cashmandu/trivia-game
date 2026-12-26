@@ -132,6 +132,17 @@ It takes about a second, and every part of it shows:
 
 What went wrong before: a banana that jumped 31 cm from her glove to somebody's hip in one picture, while he never lifted a hand. `tuning.mjs` finds jumps like that. Also look at the last pictures after a hand went down: whatever it held goes down with it and never stays behind at the edge of the picture.
 
+### Hands at work on a table
+
+A person is one flat picture, so somebody who stands behind a counter has their hands behind it as well, below its top. Someone who types, writes, deals cards or pours a drink there needs two pictures:
+
+1. **Themselves with both arms bent, without the forearms.** It goes in `looks`, under a pose that is free, such as `grip`.
+2. **Their forearms and hands,** a thing of its own: a `panel` with `"soft": true` and [`with` and `during`](../../scenarios/README.md#things-that-come-and-go-together), so that it comes and goes with that pose by itself. Its base is at the tips of the fingers, a finger's thickness over the keys, and `tip` leans it back to the elbows, about -75 degrees. So it lies where real forearms do, and the hands stay on the keys from wherever one looks.
+
+Only the hands move, and the forearms a little with them, in 3 or 4 pictures at 6 a second, never both down at once for long. Put what they work on 20 to 30 cm from the edge on their side. A screen may hide the hands, but not the way to them: one has to see a forearm that comes over the edge of the table and goes on to the keys. Add pictures in between (`changes`) for the hands on the way there, and look at it from above with `workshop/tools/peek.mjs`, because from the front one can't tell whether the fingers are on the keys or beside them. The concierge in Lot 13 does all of this. [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py) made his pictures out of his own sleeves and gloves, and works out where the panel goes.
+
+What went wrong before: he typed with an arm that hung down behind the counter, while his keyboard stood on top of it.
+
 ### Edges that stay whole
 
 - An edge thinner than a pixel breaks up into dashes. Slope it by 3 cm or more, or make it thicker.

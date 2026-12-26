@@ -458,6 +458,7 @@ function makeThing(name, def) {
     swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
     mount: null, // what it is a part of, and where on it
     with: null, // what it comes and goes with
+    during: def.during ?? null, // the pose of whom it is with that it is only there for
     part: def.part ?? null, // what it does as a part of a vehicle
     fastest: def.fastest ?? null, // for the needle of a dial, the kilometres an hour at the far end of that dial
     speed: 0, // metres a second, for a vehicle that drives
