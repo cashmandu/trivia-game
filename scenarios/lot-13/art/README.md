@@ -115,7 +115,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `dealer` | 0.84 x 1.82 | standing | `art` |
-| `dealer-talk` | 0.84 x 1.82 | talking, a strip of 3 | look `talk` |
+| `dealer-talk` | 0.84 x 1.82 | talking with his arms down, a strip of 3: only his mouth moves | look `talk` |
 | `dealer-blink` | 0.84 x 1.82 | standing, eyes shut | `blink` |
 | `dealer-cross` | 0.84 x 1.82 | walking sideways, a strip of 6 | look `cross` |
 | `dealer-leave` | 0.84 x 1.82 | walking away, a strip of 8 | look `leave` |
@@ -138,7 +138,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `auctioneer` | 1.01 x 1.88 | standing | `art` |
-| `auctioneer-talk` | 1.01 x 1.88 | talking, a strip of 3 | look `talk` |
+| `auctioneer-talk` | 1.01 x 1.88 | talking as he stands, a strip of 3: only his mouth moves | look `talk` |
 | `auctioneer-cross` | 1.01 x 1.88 | walking sideways | look `cross` |
 | `auctioneer-leave` | 1.01 x 1.88 | walking away, a strip of 8 | look `leave` |
 | `auctioneer-raise` | 1.01 x 1.88 | gavel up | look `raise` |
