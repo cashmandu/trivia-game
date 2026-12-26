@@ -353,7 +353,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `easel` | 0.80 x 1.90 | the Mona Lisa on an easel | `art` |
-| `mona-lisa` | 0.74 x 1.00 | the painting on its own | `art` |
 | `desk-lamp` | 0.35 x 0.55 | brass desk lamp | `art` |
 | `rollers` | 1.76 x 1.90 | canvas rollers | `art` |
 | `rollers-loose` | 1.88 x 1.95 | canvas flying off | `art`, on a thing that appears in place of the first |
@@ -369,7 +368,7 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `bell-wall` | 1.20 x 2.30 | its wall from inside | `sides` of a box |
 | `clapper` | 0.35 x 1.20 | its clapper | `art` |
 | `curtain-black` | 1.60 x 2.70 | the curtain into the auction, `curtain` in black | `art` |
-| `wooden-back` | 0.75 x 1.00 | the back of the Mona Lisa | `art` |
+| `wooden-back` | 1.19 x 0.82 | the back of the painting with the shell | `art` |
 | `ceiling-painting` | 3.70 x 3.70 | the salon's carved and painted ceiling | `bottom` of a box |
 | `plate-1`, `plate-2`, `plate-3` | 0.40 x 0.40 | plates on the salon shelf | `art` |
 | `glove-prints` | 0.80 x 0.60 | what the paper press leaves of Carter's gloves | `art` |

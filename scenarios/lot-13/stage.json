@@ -5137,7 +5137,7 @@
         "pedestal spot 3 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-39.85,3.17,25.42],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "pedestal spot 4 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.4,3.17,25.5],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "pedestal spot 5 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.45,3.17,20.95],"color":"#17161b","model":"models/spot-rod.json","covers":false},
-        "mona lisa spot": {
+        "shell painting spot": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.1,0.227,0.1],
@@ -5146,9 +5146,9 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":"mona lisa","evenly":"mona lisa","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
+          "light": {"aim":"shell painting","evenly":"shell painting","spread":34,"reach":5,"strength":0.6,"bounce":0,"color":"#ffe9cb"}
         },
-        "mona lisa spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "shell painting spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",
@@ -5262,7 +5262,7 @@
             "cross": {"art":"art/gallery-guard-cross.png","frames":6,"steps":2,"left":"art/gallery-guard-cross-left.png"},
             "leave": {"art":"art/gallery-guard-leave.png","frames":8,"steps":2},
             "palm": "art/gallery-guard-palm.png",
-            "raise": "art/gallery-guard-raise.png",
+            "raise": {"art":"art/gallery-guard-raise.png","talk":{"art":"art/gallery-guard-raise-talk.png","frames":3}},
             "surrender": "art/gallery-guard-soft.png",
             "reach": "art/gallery-guard-reach.png"
           },
@@ -5319,12 +5319,12 @@
           "eyes": [[30,11,4],[36,11,4]],
           "gestures": [{"view":"front","steps":[["art/dealer-raise.png",1.4],["art/dealer-loupe.png",0.6]]},{"view":"front","steps":[["art/dealer-glove.png",2]]}]
         },
-        "study pedestal": {"label":"Pedestal","shape":"model","size":[0.9,1,0.9],"at":[-40.5,23.2],"facing":"east","color":"#dcd8ce","model":"models/white-plinth.json","catches":true},
-        "mona lisa": {"label":"Mona Lisa","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","sides":{"front":"art/mona-lisa.png"}},
+        "study pedestal": {"label":"Pedestal","shape":"model","size":[1.3,1,0.9],"at":[-40.5,23.2],"facing":"east","color":"#dcd8ce","model":"models/white-plinth.json","catches":true},
+        "shell painting": {"label":"Painting","shape":"box","size":[1.188,0.824,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","sides":{"front":"art/shell-and-watch.png"}},
         "wooden back": {
-          "label": "Poplar back",
+          "label": "Back of the painting",
           "shape": "panel",
-          "size": [0.75,1],
+          "size": [1.188,0.824],
           "at": [-40.53,1,23.2],
           "facing": "west",
           "color": "#c79a5b",
@@ -5335,7 +5335,7 @@
           "label": "Lamp",
           "shape": "model",
           "size": [0.782,1.947,0.26],
-          "at": [-40.12,22.5],
+          "at": [-40.12,22.2],
           "facing": "east",
           "color": "#ffd58a",
           "model": "models/lamp-moon.json",
@@ -5635,12 +5635,12 @@
           "covers": false,
           "hidden": true
         },
-        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.65],"color":"#4a4c60","model":"models/iron-screw.json"},
-        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.75],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.47],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.93],"color":"#4a4c60","model":"models/iron-screw.json"},
         "press plate": {
           "label": "Paper press",
           "shape": "model",
-          "size": [0.9,0.2,0.9],
+          "size": [1.3,0.2,0.9],
           "at": [-40.5,0.7,23.2],
           "facing": "east",
           "color": "#5f6478",

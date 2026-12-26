@@ -355,45 +355,46 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? |
+| **GUARD:** Dubious. | **GUARD:** Dubious. |
 | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? |
 | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. |
-| **DEALER:** A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on? | **DEALER:** A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on? |
+| **DEALER:** A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear? | **DEALER:** A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear? |
 
-**Question:** What is the original Mona Lisa painted on?
+**Question:** What do you really hear in a seashell?
 
-### Answer A: Canvas (wrong)
+### Answer A: The sea (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Canvas. | **DIRECTOR:** Canvas. |
-| **DEALER:** Allow me to demonstrate. | **DEALER:** Allow me to demonstrate. |
+| **DIRECTOR:** The sea. | **DIRECTOR:** The sea. |
+| **DEALER:** The sea. Then you will need a sail. | **DEALER:** The sea. Then you will need a sail. |
 | **CARTER:** Okay, this is, like, super slimming. | **CARTER:** Okay, this is, like, super slimming. |
 | **CARTER:** Do I at least look expensive? | **CARTER:** Do I at least look expensive? |
 
-### Answer C: Linen paper (wrong)
+### Answer C: Your own blood (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Linen paper. | **DIRECTOR:** Linen paper. |
-| **DEALER:** Mind your sleeves. | **DEALER:** Mind your sleeves. |
+| **DIRECTOR:** Your own blood. | **DIRECTOR:** Your own blood. |
+| **DEALER:** Blood. Let us check the pressure. | **DEALER:** Blood. Let us check the pressure. |
 | **CARTER:** Ooh, what’s this do? | **CARTER:** Ooh, what’s this do? |
 | **CARTER:** I just got my nails done! | **CARTER:** I just got my nails done! |
 
-### Answer D: Copper (wrong)
+### Answer D: A snail, snoring (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Copper. | **DIRECTOR:** Copper. |
-| **DEALER:** Copper. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** Copper. That nearly put me to sleep. Permit me to return the favour. |
+| **DIRECTOR:** A snail, snoring. | **DIRECTOR:** A snail, snoring. |
+| **DEALER:** Snoring. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** Snoring. That nearly put me to sleep. Permit me to return the favour. |
 | **CARTER:** Ooh, is that, like, lavender? | **CARTER:** Ooh, is that, like, lavender? |
 | **CARTER:** Five more minutes. | **CARTER:** Five more minutes. |
 
-### Answer B: Wood (right)
+### Answer B: The room around you (right)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Wood. Poplar. | **DIRECTOR:** Wood. Poplar. |
-| **CARTER:** Poplar, obviously. And yours is, like, way too close to the lamp. | **CARTER:** Poplar, obviously. And yours is, like, way too close to the lamp. |
+| **DIRECTOR:** The room around you. | **DIRECTOR:** The room around you. |
+| **CARTER:** The room, obviously. And your painting is, like, way too close to the lamp. | **CARTER:** The room, obviously. And your painting is, like, way too close to the lamp. |
 | **DEALER:** You’re hired. | **DEALER:** You’re hired. |
 | **CARTER:** Oh my God, do I get dental? | **CARTER:** Oh my God, do I get dental? |
 

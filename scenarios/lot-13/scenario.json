@@ -15,6 +15,7 @@
     "dealer": {"name":"Dealer","color":"#eae1c6"},
     "auctioneer": {"name":"Auctioneer","color":"#e84122"},
     "guard": {"name":"Guard","color":"#9ccf8a"},
+    "gallery guard": {"name":"Guard","color":"#ff6f7d"},
     "buyer": {"name":"Buyer","color":"#fff1cc"}
   },
   "pools": {
@@ -1405,7 +1406,8 @@
         {"move":"pose","thing":"gallery guard","pose":"stand"},
         {"speaker":"carter","line":"Hi! I’m the restorer? I, like, restore stuff?"},
         {"move":"pose","thing":"gallery guard","pose":"raise","seconds":2.4},
-        {"pause":0.4},
+        {"speaker":"gallery guard","line":"Dubious."},
+        {"pause":0.3},
         {"move":"pose","thing":"gallery guard","pose":"surrender","seconds":0.7},
         {"pause":1},
         {"together":[{"move":"slide","thing":"gallery guard","to":[-36.2,24.7]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-36.4,1.5,24]}]}]},
@@ -1429,24 +1431,24 @@
         {"move":"pose","thing":"dealer","pose":"grip"},
         {"pause":0.35},
         {"move":"pose","thing":"dealer","pose":"stand"},
-        {"speaker":"dealer","line":"A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on?"}
+        {"speaker":"dealer","line":"A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear?"}
       ],
       "question": {
-        "prompt": "What is the original Mona Lisa painted on?",
+        "prompt": "What do you really hear in a seashell?",
         "correct": "B",
         "options": [
-          {"id":"A","label":"Canvas","reply":"Canvas.","next":"canvas"},
-          {"id":"B","label":"Wood","reply":"Wood. Poplar.","next":"hired"},
-          {"id":"C","label":"Linen paper","reply":"Linen paper.","next":"paper press"},
-          {"id":"D","label":"Copper","reply":"Copper.","next":"sleeping cloth"}
+          {"id":"A","label":"The sea","reply":"The sea.","next":"canvas"},
+          {"id":"B","label":"The room around you","reply":"The room around you.","next":"hired"},
+          {"id":"C","label":"Your own blood","reply":"Your own blood.","next":"paper press"},
+          {"id":"D","label":"A snail, snoring","reply":"A snail, snoring.","next":"sleeping cloth"}
         ]
       },
-      "explanation": "Leonardo painted the Mona Lisa on a poplar wood panel. Carter’s restoration career lasted eight seconds. Her longest yet."
+      "explanation": "A shell only echoes the noise around you. The waves are the room. Carter’s restoration career lasted eight seconds. Her longest yet."
     },
     "canvas": {
       "beats": [
         {"move":"pose","thing":"dealer","pose":"palm"},
-        {"speaker":"dealer","line":"Allow me to demonstrate."},
+        {"speaker":"dealer","line":"The sea. Then you will need a sail."},
         {"move":"pose","thing":"dealer","pose":"stand"},
         {"move":"look","at":[-44,1.6,23.2],"seconds":0.4},
         {"move":"appear","thing":"left roller"},
@@ -1484,14 +1486,14 @@
     },
     "paper press": {
       "beats": [
-        {"speaker":"dealer","line":"Mind your sleeves."},
-        {"move":"slide","thing":"mona lisa","to":[-40.5,-0.05,23.2],"seconds":0.8},
+        {"speaker":"dealer","line":"Blood. Let us check the pressure."},
+        {"move":"slide","thing":"shell painting","to":[-40.5,-0.05,23.2],"seconds":0.8},
         {"move":"appear","thing":"press plate"},
         {
           "together": [
             {"move":"slide","thing":"press plate","to":[-40.5,2.05,23.2],"seconds":1},
-            {"move":"slide","thing":"left press post","to":[-40.5,0,22.65],"seconds":1},
-            {"move":"slide","thing":"right press post","to":[-40.5,0,23.75],"seconds":1},
+            {"move":"slide","thing":"left press post","to":[-40.5,0,22.47],"seconds":1},
+            {"move":"slide","thing":"right press post","to":[-40.5,0,23.93],"seconds":1},
             {"speaker":"carter","line":"Ooh, what’s this do?"}
           ]
         },
@@ -1541,7 +1543,7 @@
         {"move":"pose","thing":"dealer","pose":"point"},
         {
           "together": [
-            {"speaker":"dealer","line":"Copper. That nearly put me to sleep. Permit me to return the favour."},
+            {"speaker":"dealer","line":"Snoring. That nearly put me to sleep. Permit me to return the favour."},
             {"inOrder":[{"pause":1.2},{"move":"slide","thing":"gallery guard","to":[-37.35,23.3]}]}
           ]
         },
@@ -1568,7 +1570,7 @@
     "hired": {
       "beats": [
         {"move":"pose","thing":"dealer","pose":"surrender","note":"he tugs at his glove"},
-        {"speaker":"carter","line":"Poplar, obviously. And yours is, like, way too close to the lamp."},
+        {"speaker":"carter","line":"The room, obviously. And your painting is, like, way too close to the lamp."},
         {"move":"pose","thing":"dealer","pose":"stand"},
         {
           "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43,20.35]},{"inOrder":[{"pause":1.7},{"move":"look","at":"red curtain","seconds":2.2}]}]
