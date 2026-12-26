@@ -1301,7 +1301,8 @@
               "art": "art/museum-guard-palm.png",
               "talk": {"art":"art/museum-guard-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
-            "startled": "art/museum-guard-startled.png"
+            "startled": "art/museum-guard-startled.png",
+            "reach": "art/museum-guard-hand.png"
           },
           "idle": true,
           "stride": 0.66,
