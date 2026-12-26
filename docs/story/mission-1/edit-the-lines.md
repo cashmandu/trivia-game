@@ -1,6 +1,6 @@
 # Lot 13: edit the lines
 
-From Granite, for Garret. Every spoken line of Lot 13, scene by scene, as the game says it on 26 December 2026.
+From Granite, for Garret and Cashus. Every spoken line of Lot 13, scene by scene, as the game says it on 26 December 2026.
 
 - **Left, "Original":** what the game says now. Leave it alone, so that the two can be compared.
 - **Right, "Your version":** the same words to start with, and yours to change.
@@ -22,7 +22,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 ## For the Claude who helps with this
 
-1. **Before the first edit,** compare the left column with `scenarios/lot-13/scenario.json` on the latest `main`. If a line has changed since, update both columns, except where someone has already edited the right one.
+1. **Before the first edit,** look at the open pull requests, because others edit this file too. If one changes the same line, tell your person and ask which to keep. Then compare the left column with `scenarios/lot-13/scenario.json` on the latest `main`. If a line has changed since, update both columns, except where someone has already edited the right one.
 2. **Write what your person says into the right column only.** To take a line out, empty its right side. For a new line, add a row with an empty left side.
 3. **When they are done,** the rows where the two sides differ are the changes. Put them into `scenario.json`, `scenarios/lot-13/script.md` and [the whole script](script.md). They are for Lot 13 only.
 4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.

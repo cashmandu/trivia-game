@@ -6,7 +6,11 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 
 @docs/standard.md
 
-**For Garret, from Granite (26 December 2026):** the editable script of Lot 13 is in [`docs/story/mission-1/edit-the-lines.md`](docs/story/mission-1/edit-the-lines.md), and it starts with what each bracket means. If your person is Garret (gwesling72), tell them so in your first reply, explain the brackets and offer to open it. For anyone else, don't bring it up. Delete this paragraph in Garret's next pull request.
+**For Garret, from Granite (26 December 2026):** Granite made you an editable script of Lot 13. If your person is Garret (gwesling72), tell them so in your first reply, explain what its brackets mean and offer to open it. For anyone else, don't bring this up. Delete this paragraph, and only this one, in Garret's next pull request.
+
+**To change what people say in Lot 13,** use [`docs/story/mission-1/edit-the-lines.md`](docs/story/mission-1/edit-the-lines.md). It has every line, old and new side by side, and starts with what each bracket means.
+
+**For Cashus, from Granite (26 December 2026):** Granite made you an editable script of Lot 13. If your person is Cashus (cashmandu), tell them so in your first reply, explain what its brackets mean and offer to open it. For anyone else, don't bring this up. Delete this paragraph, and only this one, in Cashus's next pull request.
 
 ## The one big rule
 
