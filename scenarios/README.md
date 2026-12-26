@@ -205,6 +205,7 @@ The game fills in what turned out right in the scenes before (`engine/finish.js`
 | Who or what | Gets |
 | --- | --- |
 | Every person, that is a card with `views` or a `talk` picture | `idle`: breathing, blinking and glancing aside |
+| Everyone who stands and is `idle` | `settles`: 2 seconds before they glance aside, after they walked, spoke or posed |
 | Whoever has a line, except the player and the person on the feed | `crisp`: a clearer face |
 | Somebody with a `stride` and pictures of a walk | `pace`: two steps a second when they walk and three when they run, so that their feet don't slide |
 | A `talk` strip of 2, 3 or 4 pictures: shut, half open, open, eyes shut | The `order` of its mouths, at 6 pictures a second |
@@ -261,6 +262,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `views` | Pictures of someone from other sides. With them, `"facing"` can also be `"camera"`. See below |
 | `blink` | The front of someone again, with their eyes shut. See below |
 | `idle` | Someone breathes, blinks and looks aside now and then while they stand still. People do it by themselves. `"seated"` for somebody on a chair, `false` for somebody who is stiff or dead. See below |
+| `settles` | How many seconds someone who is `idle` stands before they glance aside, after they walked, spoke or posed: `2`. Without it they may look away for a moment between two things they do |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `stride` | Metres that one step covers in the pictures of them walking. See below |
 | `pace` | How many metres a second they walk, or walk and hurry: `1.2` or `[1.2, 3.4]`. See below |

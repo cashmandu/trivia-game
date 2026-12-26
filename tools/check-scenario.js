@@ -221,6 +221,7 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.pace !== undefined && !([thing.pace].flat().length <= 2 && [thing.pace].flat().every((speed) => speed > 0))) errors.push(`${where} needs "pace" in metres a second, for walking, or for walking and hurrying: [1.2, 3.4]`);
       if (thing.eyes && !thing.eyes.every((eye) => eye?.length === 3)) errors.push(`${where} needs "eyes" to be a list of [x, y, how many pixels]`);
       if (![undefined, true, false, 'seated'].includes(thing.idle)) errors.push(`${where} needs "idle" to be true or "seated"`);
+      if (thing.settles !== undefined && !(thing.settles >= 0 && thing.idle === true)) errors.push(`${where} needs "settles" in seconds, and "idle": true`);
       if (thing.gestures && !thing.idle) errors.push(`${where} has "gestures", so it needs "idle": true`);
       if (thing.sides && thing.shape !== 'box') errors.push(`${where} has "sides", which only a box can have`);
       for (const [side, value] of Object.entries(thing.sides ?? {})) {

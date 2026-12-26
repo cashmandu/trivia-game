@@ -13,6 +13,7 @@ const things = (all, more) => finished({ rooms: { office: { things: all } }, ...
 test('whoever is a person starts with everything that turned out right before', () => {
   const it = things({ clerk }).clerk;
   assert.equal(it.idle, true);
+  assert.equal(it.settles, 2);
   assert.equal(it.crisp, true);
   assert.deepEqual(it.pace, [1.2, 1.8]); // two steps of 60 cm a second, or three
   assert.equal(it.looks.talk.framesPerSecond, 6);
@@ -28,6 +29,10 @@ test('what stage.json says wins', () => {
   assert.deepEqual(it.looks.talk.order, [0, 2]);
   assert.equal(it.looks.cross.steps, undefined);
   assert.equal(finished({ rooms: { office: { soles: false } } }, scenario).office.soles, false);
+});
+
+test('whoever sits or stands stiff does not wait to glance aside', () => {
+  for (const idle of ['seated', false]) assert.equal(things({ clerk: { ...clerk, idle } }).clerk.settles, undefined);
 });
 
 test('only whoever speaks gets a clearer face, and nobody sees the player or the one on the feed', () => {

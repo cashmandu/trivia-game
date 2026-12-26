@@ -2883,6 +2883,7 @@
             "quarterBack": "art/admirer-quarter-back.png"
           },
           "idle": true,
+          "settles": 2,
           "stride": 0.6,
           "pace": 1.2,
           "eyes": [[34,12,2],[39,12,4]]
@@ -4218,6 +4219,7 @@
             "back": "art/baroness-back.png"
           },
           "idle": true,
+          "settles": 2,
           "eyes": [[27,13,2],[32,13,3]],
           "gestures": [{"view":"quarter","steps":[["art/baroness-quarter-lift.png",0.35],["art/baroness-quarter-sip.png",1.2],["art/baroness-quarter-lift.png",0.35]]}]
         },
@@ -4262,6 +4264,7 @@
             "back": "art/guest-man-42-back.png"
           },
           "idle": true,
+          "settles": 2,
           "eyes": [[28,12,2],[33,12,3]],
           "gestures": [{"view":"quarter","steps":[["art/guest-man-42-quarter-watch.png",1.8]]},{"view":"quarter","steps":[["art/guest-man-42-quarter-aside.png",2]]}]
         },
@@ -5277,6 +5280,7 @@
           },
           "views": {"quarter":"art/dealer-quarter.png","side":"art/dealer-side.png","quarterBack":"art/dealer-quarter-back.png"},
           "idle": true,
+          "settles": 2,
           "stride": 0.55,
           "pace": 1.1,
           "eyes": [[30,11,4],[36,11,4]],
@@ -5340,62 +5344,6 @@
           "color": "#17161b",
           "model": "models/picture-lamp.json",
           "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"eye of spheres frame"}
-        },
-        "rising rose frame": {
-          "label": "Frame",
-          "shape": "model",
-          "size": [0.755,0.982,0.06],
-          "at": [-43.958,1.529,21.32],
-          "facing": "east",
-          "color": "#b98a3e",
-          "model": "models/frame-oval.json"
-        },
-        "rising rose": {
-          "label": "Painting",
-          "shape": "box",
-          "size": [0.619,0.844,0.0005],
-          "at": [-43.978,1.598,21.32],
-          "facing": "east",
-          "color": "#d9d3c4",
-          "sides": {"front":"art/dali-rising-rose.png","back":"art/dali-rising-rose.png"}
-        },
-        "rising rose lamp": {
-          "label": "Picture lamp",
-          "shape": "model",
-          "size": [0.32,0.105,0.235],
-          "at": [-43.875,2.491,21.32],
-          "facing": "east",
-          "color": "#17161b",
-          "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.79,21.32],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"rising rose frame"}
-        },
-        "sleeping moon frame": {
-          "label": "Frame",
-          "shape": "model",
-          "size": [1.059,0.917,0.06],
-          "at": [-43.958,1.392,25.12],
-          "facing": "east",
-          "color": "#b98a3e",
-          "model": "models/frame-hexagon.json"
-        },
-        "sleeping moon": {
-          "label": "Painting",
-          "shape": "box",
-          "size": [0.924,0.801,0.0005],
-          "at": [-43.978,1.448,25.12],
-          "facing": "east",
-          "color": "#d9d3c4",
-          "sides": {"front":"art/dali-sleeping-moon.png","back":"art/dali-sleeping-moon.png"}
-        },
-        "sleeping moon lamp": {
-          "label": "Picture lamp",
-          "shape": "model",
-          "size": [0.32,0.105,0.235],
-          "at": [-43.875,2.288,25.12],
-          "facing": "east",
-          "color": "#17161b",
-          "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.59,25.12],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"sleeping moon frame"}
         },
         "elephant lake frame": {
           "label": "Frame",
@@ -8486,6 +8434,7 @@
           "changes": [{"from":"art/auctioneer-raise.png","to":"art/auctioneer-tap.png","art":"art/auctioneer-swing.png","frames":1}],
           "views": {"quarter":{"art":"art/auctioneer-quarter.png","left":"art/auctioneer-quarter-left.png"},"quarterBack":"art/auctioneer-quarter-back.png"},
           "idle": true,
+          "settles": 2,
           "stride": 0.6,
           "pace": 1.2,
           "eyes": [[39,20,2],[45,20,2]]
@@ -8618,6 +8567,7 @@
           },
           "views": {"side":"art/buyer-stroll.png"},
           "idle": true,
+          "settles": 2,
           "stride": 0.7,
           "pace": [1.4,3.4]
         },
@@ -9332,7 +9282,8 @@
           "stride": 0.7,
           "pace": [1.4,3.4],
           "eyes": [[55,11,3],[60,11,4]],
-          "idle": true
+          "idle": true,
+          "settles": 2
         },
         "side passage light 2": {
           "label": "Wall light",
@@ -10835,6 +10786,7 @@
           "stride": 0.62,
           "pace": 1.24,
           "idle": true,
+          "settles": 2,
           "eyes": [[34,13,3],[39,13,3]]
         },
         "keys in hand": {

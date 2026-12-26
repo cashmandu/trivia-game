@@ -15,6 +15,7 @@ const STEPS = 2; // a second, for somebody who walks: what a real person takes
 const RUNNING_STEPS = 3; // and for somebody who runs
 const WALKS = ['walk', 'approach', 'cross', 'depart', 'leave']; // the looks that are strips of someone walking
 const STEPS_SHOWN = 2; // in each of those strips
+const SETTLES = 2; // seconds somebody stands before they glance aside, after they walked, spoke or posed
 const SPEAKING = 6; // pictures a second for somebody who talks
 const ITS_OWN = ['at', 'hidden', 'on', 'with']; // what something never takes over from the one it is "like"
 
@@ -49,6 +50,7 @@ function tuned(thing, speaks) {
   const walks = stride && WALKS.some((look) => looks[look]);
   return {
     idle: true,
+    ...((thing.idle ?? true) === true && { settles: SETTLES }),
     ...(speaks && { crisp: true }),
     ...(walks && { pace: [hundredths(stride * STEPS), hundredths((lookOf(looks.run)?.stride ?? stride) * RUNNING_STEPS)] }),
     ...thing,
