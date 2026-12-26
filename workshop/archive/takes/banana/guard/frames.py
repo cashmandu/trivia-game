@@ -1,6 +1,6 @@
 """python3 frames.py <art folder>: the red museum guard at the wall, picture by picture: he turns to it, takes a banana out of his jacket,
 holds it under the tape and presses the tape down. Writes his strip, and where his hands are, for the take."""
-import sys,json
+import os,sys,json
 import numpy as np
 from PIL import Image,ImageDraw,ImageFilter
 from scipy import ndimage as ndi
@@ -100,11 +100,12 @@ def add(near,far,hand='grip',dn=180,df=114,inside=False,tape=6,banana=None): pla
 def half(tape=6): plan.append(dict(kind='quarter',tape=tape,banana='on' if tape<6 else None))
 L=lambda a,b,t:a+(b-a)*t
 half();half()
-for near,far,dn,df in ((A(1236,352),None,215,0),(A(1216,306),A(1206,262),190,150),(A(1212,268),A(1176,208),165,126)): add(near,far,dn=dn,df=df)
+for near,far,dn,df in ((A(1236,352),None,215,0),(A(1216,306),A(1208,292),190,166),(A(1212,268),A(1174,273),165,156)): add(near,far,dn=dn,df=df)
 IN=A(1228,243)
-add(IN,pinch(6),inside=True);add(IN+(2,-3),pinch(6),inside=True)
+up=lambda s:L(114,150,s-5)                            # it hangs down: he takes its end from below and lifts it
+add(IN,pinch(6,up(6)),df=up(6),inside=True);add(IN+(2,-3),pinch(6,up(6)),df=up(6),inside=True)
 pull=[6,5.9,5.7,5.45,5.2,5.05,5]                      # the tape comes away from the wall, out of the way
-for i,s in enumerate(pull[1:]): add(IN+[(2,-3),(3,-2),(1,1),(0,2),(2,0),(0,0)][i],pinch(s),inside=True,tape=s)
+for i,s in enumerate(pull[1:]): add(IN+[(2,-3),(3,-2),(1,1),(0,2),(2,0),(0,0)][i],pinch(s,up(s)),df=up(s),inside=True,tape=s)
 carry=[A(1226,241),A(1212,233),A(1196,221),A(1182,209),A(1173,201),A(1169,198),OUT];points=[176,170,164,158,154,152,152]
 for i in range(7): add(carry[i],pinch(5),dn=points[i],inside='half' if i==0 else False,tape=5,banana=i)
 add(OUT,pinch(5),dn=152,tape=5,banana='on')
@@ -140,7 +141,10 @@ def make(p,palette):
     return a
 if __name__=='__main__':
     art=sys.argv[1];own=np.concatenate([a[a[...,3]>0][:,:3] for a in (px.load(f'{art}/museum-guard{n}.png') for n in ('','-palm','-walk','-talk'))])
-    found,times=np.unique(own,axis=0,return_counts=True);palette=rgb2lab(found[times>3][None]/255.)[0]
+    found,times=np.unique(own,axis=0,return_counts=True);found=found[times>3];before=f'{art}/museum-guard-taping.png';walk=[]
+    if os.path.exists(before): # made again: in the colours he has there, and with his way over behind it (walk.py)
+        s=px.load(before);walk=[s[:,41*SIZE[0]:]];s=s[:,:41*SIZE[0]];found=np.unique(s[s[...,3]>0][:,:3],axis=0)
+    palette=rgb2lab(found[None]/255.)[0]
     from multiprocessing import Pool
     done,index,todo={},[],[]
     for p in plan:
@@ -148,7 +152,7 @@ if __name__=='__main__':
         if k not in done: done[k]=len(todo);todo.append(p)
         index.append(done[k])
     with Pool(4) as pool: pics=pool.starmap(make,[(p,palette) for p in todo])
-    strip=np.concatenate(pics,1);px.save(strip,f'{art}/museum-guard-taping.png')
+    strip=np.concatenate([*pics,*walk],1);px.save(strip,f'{art}/museum-guard-taping.png')
     rows=[dict(picture=i,tape=p['tape'],banana=p['banana'],near=None if p.get('near') is None else [float(v) for v in p['near']],dn=p.get('dn')) for i,p in zip(index,plan)]
     json.dump(dict(strip=dict(art='art/museum-guard-taping.png',frames=len(pics),size=[.94,1.85]),rows=rows),open('/tmp/work/guard/strip.json','w'))
     print(len(plan),'pictures of the take,',len(pics),'different; hold from',HOLD)

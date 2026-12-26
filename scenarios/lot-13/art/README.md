@@ -211,7 +211,7 @@ Only the guests recoloured from two of the eight, a clean-shaven man with short 
 
 ### The admirer
 
-The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels, a strip of two is twice as wide. No other guest looks like him.
+The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels, only his walk sideways is 92 wide, and a strip of two is twice as wide. No other guest looks like him. Every picture of him from the front has the very same head, and he talks with the body of `admirer`: [`one_face.py`](../../../workshop/archive/people/one_face.py) makes them all.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
@@ -221,17 +221,16 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | `admirer-walk` | walking toward us, a strip of 8 | look `walk` |
 | `admirer-cross` | walking sideways, a strip of 8 | look `cross` |
 | `admirer-leave` | walking away, a strip of 8 | look `leave` |
-| `admirer-bow-half` | half way into his bow | look `grip` |
+| `admirer-bow-half` | half way into his slight bow, a hand on his chest | look `grip` |
 | `admirer-bow` | bowing | look `reach` |
-| `admirer-curious` | an inquisitive face | look `raise` |
+| `admirer-curious` | a hand on his chin | look `raise` |
 | `admirer-curious-talk` | the same, talking, a strip of 3 | `talk` of the look `raise` |
-| `admirer-scoff` | scoffing | look `palm` |
+| `admirer-scoff` | a dismissive hand | look `palm` |
 | `admirer-scoff-talk` | the same, talking, a strip of 3 | `talk` of the look `palm` |
 | `admirer-quarter` | half-turned to us | view `quarter` |
 | `admirer-quarter-left` | the same to the left, with the pocket square on his left | `left` of the view `quarter` |
 | `admirer-side` | from the side | view `side` |
 | `admirer-quarter-back` | half-turned away | view `quarterBack` |
-| `admirer-cuff` | straightening his cuff | look `point`, and a gesture, view `front` |
 
 ### The banana and its guard
 
@@ -246,8 +245,8 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-palm` | horrified, one hand up | look `palm` |
 | `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `museum-guard-startled` | hands up in fright | look `startled` |
-| `museum-guard-taping` | seen from the side: takes a banana out of his jacket, holds it to the wall, tapes it and lets go. 41 pictures. then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up another` and `over to the canvas` |
-| `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the take `eating the art` |
+| `museum-guard-taping` | seen from the side: takes a banana out of his jacket, holds it to the wall, tapes it and lets go. 41 pictures. then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
+| `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `another from her purse` |
 
 ### Carter's legs
 

@@ -13,9 +13,11 @@ Outraged on behalf of art.
 
 > “No running in the museum!”
 >
-> “Madam! That is a work of art! Do you have any idea what it’s worth?”
+> “Madam! That is a work of art! Do you have ANY idea what it’s worth?”
 >
-> “Six point two MILLION, you philistine.”
+> “Six point two MILLION. I was supposed to guard it with my fucking LIFE.” (Lot 13)
+>
+> “Six point two MILLION, you philistine.” (The original)
 
 ## What they look like
 
@@ -23,13 +25,13 @@ About 60, grey moustache, thin face. **In Lot 13 a crimson uniform**, crimson ca
 
 ## Hands and what they carry
 
-A fresh banana in the inside pocket of his jacket, and tape. He takes the banana out with his left hand and tapes with his right.
+A fresh banana in the inside pocket of his jacket, and tape. He takes the banana out with his left hand and tapes with his right. In Lot 13 he tapes up the one Carter gives him from her purse, or she tapes one up herself.
 
 ## Pictures
 
 `C14` and `C28`. In [`workshop/pictures`](../../workshop/pictures/README.md).
 
-Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 41 pictures of taping up a banana, `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. They play in the take `taping up another`. 18 more in the same strip show him half-turned to us, walking over to the canvas, for the take `over to the canvas`. [How they were made](../../workshop/archive/takes/banana).
+Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 41 pictures of taping up a banana, `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. They play in the take `taping up another`. 18 more in the same strip show him half-turned to us, walking over to the canvas, for the take `over to the canvas`. Since Carter brings the new banana, the scenes play `over to the canvas with it` and `taping up hers`, the same pictures with the banana in his hand from the start. [How they were made](../../workshop/archive/takes/banana).
 
 ## Watch out for
 

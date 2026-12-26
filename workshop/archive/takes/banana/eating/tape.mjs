@@ -31,25 +31,49 @@ export function strip(off, bend, round) {
   }
   return rows.map((s, i) => (s >= off ? stuck[i] : path[Math.min(path.length - 1, Math.round((off - s) / step))]));
 }
-// off, bend, round
-export const STATES = [[0, 0, 0.01], [0.03, 70, 0.012], [0.075, 95, 0.013], [0.12, 105, 0.015], [0.165, 112, 0.018], [0.195, 115, 0.022], [0.195, 13, 0.035]];
+const LEANS = (25 * Math.PI) / 180; // how far the tape is stuck on from upright
+const FOLD = [[0, 0], [0.01, 100], [0.02, 145], [0.045, 170], [0.08, 181], [0.2, 185]]; // metres past the fold, and which way the tape goes there
+/** The same strip once nobody holds it: folded over at what is still stuck, and its loose part hangs straight down, whichever way the stuck part leans. Both edges of every row, [across, up, towards the wall]. */
+export function hanging(off) {
+  const down = [Math.sin(LEANS), -Math.cos(LEANS)], long = Math.hypot(down[0], 1 - down[1]);
+  const over = [-down[0] / long, (1 - down[1]) / long]; // square to the fold, which halves the angle between the two parts
+  const step = 0.0005, rolled = [[0, 0]];
+  for (let gone = step / 2; gone < 0.2; gone += step) {
+    const i = FOLD.findIndex(([at]) => at > gone), [[a, from], [b, to]] = [FOLD[i - 1], FOLD[i]];
+    const way = ((from + ((to - from) * (gone - a)) / (b - a)) * Math.PI) / 180, [flat, out] = rolled.at(-1);
+    rolled.push([flat + Math.cos(way) * step, out + Math.sin(way) * step]);
+  }
+  const fold = lying(off)[0] + (WIDE / 2) * Math.abs(over[0] / over[1]); // no corner of what is stuck comes off
+  return Array.from({ length: N }, (_, i) => (LONG * i) / (N - 1)).map((s) => [-WIDE / 2, WIDE / 2].map((x) => {
+    if (s >= off) return [x, ...lying(s)];
+    const y = lying(off)[0] + off - s, past = x * over[0] + (y - fold) * over[1];
+    if (past <= 0) return [x, y, -0.0015];
+    const [flat, out] = rolled[Math.min(rolled.length - 1, Math.round(past / step))];
+    return [x + (flat - past) * over[0], y + (flat - past) * over[1], -0.0015 - out];
+  }));
+}
+// off, bend, round; the last one hangs
+export const STATES = [[0, 0, 0.01], [0.03, 70, 0.012], [0.075, 95, 0.013], [0.12, 105, 0.015], [0.165, 112, 0.018], [0.195, 115, 0.022], [0.195]];
+/** both edges of every row of a state */
+export const edges = (state) => (state.length === 1 ? hanging(...state) : strip(...state).map(([y, z]) => [[-WIDE / 2, y, z], [WIDE / 2, y, z]]));
 const r = (v) => +v.toFixed(4);
 export function model(points, about) {
-  const row = ([y, z], flip, back) => (flip ? [[WIDE / 2, r(y + MID), r(z + back)], [-WIDE / 2, r(y + MID), r(z + back)]] : [[-WIDE / 2, r(y + MID), r(z)], [WIDE / 2, r(y + MID), r(z)]]);
+  const spot = ([x, y, z], back = 0) => [r(x), r(y + MID), r(z + back)];
+  const row = ([left, right], flip, back) => (flip ? [spot(right, back), spot(left, back)] : [spot(left), spot(right)]);
   const up = [...points].reverse();
   return { about, size: BOX, parts: [
     { name: 'tape', skin: up.map((p) => row(p)), color: '#aeb2b8', shine: 0.5, speckle: ['#aeb2b8', '#b9bdc3', '#a2a6ad'], grain: [0.004, 0.03, 0.004] },
-    { name: 'sticky side', skin: up.map((p) => row(p, true, 0.0006)), color: '#a5a39c', shine: 0.1, speckle: ['#a5a39c', '#aeaca4', '#9b9a94'], grain: [0.03, 0.004, 0.004] },
+    { name: 'sticky side', skin: up.map((p) => row(p, true, 0.0006)), color: '#96989a', shine: 0.1, speckle: ['#96989a', '#9b9d9e', '#919396'], grain: [0.03, 0.004, 0.004] },
   ] };
 }
 export const NAMES = ['tape-stuck', 'tape-peeling-1', 'tape-peeling-2', 'tape-peeling-3', 'tape-peeling-4', 'tape-peeling-5', 'tape-let-go'];
 export function write(folder) {
-  STATES.forEach((state, i) => fs.writeFileSync(`${folder}/${NAMES[i]}.json`, JSON.stringify(model(strip(...state), i ? 'The tape of "tape-stuck", further off the wall. It has the same corners, so the game can blend the two.' : 'A strip of silver duct tape stuck over something round on a wall.'))));
+  STATES.forEach((state, i) => fs.writeFileSync(`${folder}/${NAMES[i]}.json`, JSON.stringify(model(edges(state), i ? 'The tape of "tape-stuck", further off the wall. It has the same corners, so the game can blend the two.' : 'A strip of silver duct tape stuck over something round on a wall.'))));
 }
-/** Where the upper end is when the tape is a mix of two states, and what the mix is as shares of the shapes after the first. */
+/** Where the middle of the upper end is, [across, up, towards the wall], when the tape is a mix of two states, and what the mix is as shares of the shapes after the first. */
 export function mix(at) {
   const i = Math.min(STATES.length - 2, Math.floor(at)), t = at - i;
-  const [a, b] = [strip(...STATES[i])[0], strip(...STATES[i + 1])[0]];
+  const [a, b] = [STATES[i], STATES[i + 1]].map((state) => { const [left, right] = edges(state)[0]; return left.map((v, k) => (v + right[k]) / 2); });
   const shares = STATES.slice(1).map((_, k) => +((k + 1 === i ? 1 - t : 0) + (k === i ? t : 0)).toFixed(3));
   return { end: a.map((v, k) => v + (b[k] - v) * t), shares };
 }
