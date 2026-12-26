@@ -2488,8 +2488,8 @@
           "floats": true,
           "roll": -5.006
         },
-        "beam 1": {"label":"Beam","shape":"model","size":[2.709,0.184,0.12],"at":[-34.2,0.496,31.63],"color":"#4a3626","model":"models/bridge-beam.json"},
-        "beam 2": {"label":"Beam","shape":"model","size":[2.709,0.184,0.12],"at":[-34.2,0.496,32.77],"color":"#4a3626","model":"models/bridge-beam.json"},
+        "beam 1": {"label":"Beam","shape":"model","size":[2.709,0.184,0.12],"at":[-34.2,0.496,31.63],"color":"#4a3626","model":"models/bridge-beam.json","floats":true},
+        "beam 2": {"label":"Beam","shape":"model","size":[2.709,0.184,0.12],"at":[-34.2,0.496,32.77],"color":"#4a3626","model":"models/bridge-beam.json","floats":true},
         "rail 1": {
           "label": "Railing",
           "shape": "model",
@@ -6290,7 +6290,7 @@
           "at": [-60.5,9.82,12.2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36,"within":[-69.5,6.72,-40,25]}
         },
         "hall ceiling light 2": {
           "label": "Ceiling light",
@@ -6299,7 +6299,7 @@
           "at": [-60.5,9.82,20.3],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36,"within":[-69.5,6.72,-40,25]}
         },
         "hall ceiling light 3": {
           "label": "Ceiling light",
@@ -6308,7 +6308,7 @@
           "at": [-53.5,9.82,12.2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36,"within":[-69.5,6.72,-40,25]}
         },
         "hall ceiling light 4": {
           "label": "Ceiling light",
@@ -6317,7 +6317,7 @@
           "at": [-53.5,9.82,20.3],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36,"within":[-69.5,6.72,-40,25]}
         },
         "hall ceiling light 5": {
           "label": "Ceiling light",
@@ -6326,7 +6326,7 @@
           "at": [-47.2,9.82,12.2],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36,"within":[-69.5,6.72,-40,25]}
         },
         "hall ceiling light 6": {
           "label": "Ceiling light",
@@ -6335,7 +6335,7 @@
           "at": [-47.2,9.82,20.3],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36}
+          "light": {"reach":14,"strength":0.66,"aim":"down","spread":190,"bounce":0.36,"within":[-69.5,6.72,-40,25]}
         },
         "way in light": {
           "label": "Ceiling light",
@@ -8884,7 +8884,7 @@
           "at": [-59,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190},
+          "light": {"reach":8.5,"strength":1.1,"aim":"down","spread":190},
           "hidden": true
         }
       },
@@ -9153,7 +9153,7 @@
           "at": [-59,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
+          "light": {"reach":8.5,"strength":1.1,"aim":"down","spread":190}
         },
         "corridor light 2": {
           "label": "Ceiling light",
@@ -9162,7 +9162,7 @@
           "at": [-51,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
+          "light": {"reach":8.5,"strength":1.1,"aim":"down","spread":190}
         },
         "corridor light 3": {
           "label": "Ceiling light",
@@ -9171,7 +9171,7 @@
           "at": [-43.6,2.93,5.8],
           "color": "#ffecd0",
           "model": "models/ceiling-panel.json",
-          "light": {"reach":8.5,"strength":0.5,"aim":"down","spread":190}
+          "light": {"reach":8.5,"strength":1.1,"aim":"down","spread":190}
         },
         "hallway vaults": {"label":"Vaulted ceiling","shape":"model","size":[17,3.019,4.533],"at":[-19.5,2.311,5.195],"color":"#c4bfb4","model":"models/hallway-vaults.json"},
         "hallway lantern 1": {

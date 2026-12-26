@@ -212,6 +212,7 @@ The game fills in what turned out right in the scenes before (`engine/finish.js`
 | A strip of a walk | `steps`: 2 |
 | Every room | `soles`: a dark patch under each foot |
 | Every room | `cinematic`: the light of a film |
+| Whatever has `floats` | `"flat"`: planks and railings that break off whole don't stand on end in the water |
 
 What you still have to measure in each new picture of a person: `stride`, `eyes`, and `blink` or a fourth picture in `talk`. `npm run ready` names whoever lacks them.
 
@@ -272,7 +273,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `like` | Another thing to take everything over from. See [What you don't have to write](#what-you-dont-have-to-write) |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
-| `floats` | Pieces of it float when they end up in water |
+| `floats` | `true` for wood and whatever else is light: pieces of it float when they end up in water. Something that breaks off whole, with `"count": 1`, then lies down flat and drifts round to a side |
 | `catches` | `true` for a table, a crate or anything else with a flat top: loose bits from a `burst` or a `shower` that come down on it stay there. A number is how high up its flat part is, in metres, when something sticks out above it. Without it they fall through to the floor. For what stays where it is |
 | `hangs` | Swings from its top instead of its middle |
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
