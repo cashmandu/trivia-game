@@ -120,4 +120,4 @@ Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup 
 - **Goal.** "The Last Lot" was about a person: identify the buyer and stop a weapons shipment. Lot 13 is about an object that nobody explains.
 - **The cloakroom ticket.** The buyer used to drop one by the side door, and Carter followed it. Now she runs after him.
 - **The director's jokes between questions.** Six were written and taken out again. She jokes rarely, and mostly while giving orders.
-- **Wrong answers to the concierge.** The new ones let Carter walk off, past him in the original and towards the elevator in Lot 13, before he shoots.
+- **Wrong answers to the concierge.** In the original she walks off past him before he shoots. Lot 13 had the same three until 26 December 2026, "Welcome in", "How are you tonight" and "Watch your step", after which she set off for the elevator and he said "Whoa, whoa. This is a private event." Now only "How are you tonight" is left of them, and she stays at the counter. They are in Git: `git show 173809d:scenarios/lot-13/scenario.json`, under `welcome in`, `watching her step`, `a private event` and `a private event after all`.

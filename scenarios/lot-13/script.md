@@ -52,11 +52,21 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Carter:** Oh my God. It smells like money in here.
 
-**Director:** The gala is upstairs, and it’s private. Get reception to let you up.
+**Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist.
 
-**Carter** (on her way to the counter): Easy. People love me.
+**Carter** (on her way to the counter): Roger roger.
 
 *The concierge types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
+
+**Director:** And be careful. They’ve heard there’s a spy coming tonight.
+
+*She looks round at three guests who stand behind the lamp.*
+
+**Carter:** *(whispering)* Ooh. Who?
+
+**Director:** Obviously you, idiot.
+
+*She turns back to the concierge.*
 
 **Carter:** Hi! I’m here for the private party. The one upstairs.
 
@@ -87,17 +97,18 @@ No timer. The room freezes. The phrase is what he just said, in the language tha
 
 The clue is his computer, which has the guest list on it, although she only sees its back.
 
-- **A. Welcome in, madam.** Director: "He said welcome in."
-  - *She sets off for the elevator.*
+- **A. Hello, madam. What is the secret password?** Director: "He asked for the secret password."
+  - Carter (carefully): "Umm… “password”?"
+  - Concierge (typing it into the guest list): "Miss Password…"
 - **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
 - **C. How are you tonight, madam?** Director: "He asked how you are tonight."
   - Carter (bubbly): "I’m great!"
-  - *She sets off for the elevator.*
-- **D. Watch your step, madam.** Director: "He told you to watch your step."
-  - *She steps very carefully over nothing, along the counter and on towards the elevator.*
-  - Carter: "Okay… thank you."
+  - Concierge (typing it into the guest list): "Miss Great…"
+- **D. How old are you, madam?** Director: "He asked how old you are."
+  - Carter: "Rude. I’m twenty-nine, I know I look younger."
+  - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
 
-*After every wrong answer the concierge raises his hand.* Concierge: "Whoa, whoa. This is a private event." *He reaches behind his hip, pulls out a Desert Eagle and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby.* Concierge: "Next, please."
+*He asked for her name, so he takes every wrong answer for it. He looks up from the list and raises his hand.* Concierge: "Wait, you’re not on the list." *He lowers his hand behind the counter to sound the alarm. A bell rings, and a red lamp flashes on the wall behind him.* Concierge: "A spy!!!" *He reaches behind his hip, pulls out a Desert Eagle and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. The alarm stops.* Concierge: "Next, please."
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, the list was on his side of the computer.
 
@@ -107,13 +118,13 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 *The concierge looks down and types, then looks up again.*
 
-**Concierge:** Of course. Top floor, Miss Vanderschnoot.
+**Concierge:** You’re on the list. Top floor, Miss Vanderschnoot.
 
 *A small machine on the counter pushes out a black key card, and he points at it.*
 
-**Concierge:** Your key for the elevator.
+**Concierge:** Your key for the elevator. If you see anyone suspicious, do let us know.
 
-*She takes the card and holds it up.*
+*While he says that, she takes the card and holds it up.*
 
 **Carter:** Ooh, it matches my gloves! Thanks. Love the jacket.
 
@@ -121,7 +132,19 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** *(whispering to the Director, looking down and away)* Okay, we’re in.
 
-*She holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around. Far off, through the front door, the valet walks to her car. The doors close.*
+*She looks back at the concierge, over her shoulder.*
+
+**Carter:** *(still whispering)* Why was he talking like that?
+
+**Director:** Every guest gets a different language tonight. They’re trying to catch spies.
+
+**Carter:** *(still whispering)* Does that really work?
+
+*She holds the card to the reader. The light turns from red to green, a bell rings and the doors open.*
+
+**Director:** Apparently not.
+
+*The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around. Far off, through the front door, the valet walks to her car. The doors close.*
 
 ## Going up
 

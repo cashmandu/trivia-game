@@ -1,11 +1,12 @@
 """The sounds of the lobby and the elevator, made with arithmetic (no recordings). Needs numpy and ffmpeg.
-python3 elevator.py <folder> [--ride 52.5] [--hum 44.2] [--doors 1.6] [--only elevator-music,elevator-hum]
---ride is the length of the scene in the elevator, --hum how long it moves, --doors how long its doors slide. All in seconds.
+python3 elevator.py <folder> [--ride 52.5] [--hum 44.2] [--doors 1.6] [--alarm 5] [--only elevator-music,elevator-hum]
+--ride is the length of the scene in the elevator, --hum how long it moves, --doors how long its doors slide,
+--alarm how long the bell behind the reception rings: from when he presses the button until Carter lies on the floor. All in seconds.
 A hum and doors last 0.4 seconds longer than that. elevator-ride-length.mjs measures the first two."""
 import argparse, os, subprocess
 import numpy as np
 A = argparse.ArgumentParser(); A.add_argument('out'); A.add_argument('--only', default='')
-for name, usual in (('ride', 52.5), ('hum', 44.2), ('doors', 1.6)): A.add_argument(f'--{name}', type=float, default=usual)
+for name, usual in (('ride', 52.5), ('hum', 44.2), ('doors', 1.6), ('alarm', 5)): A.add_argument(f'--{name}', type=float, default=usual)
 A = A.parse_args(); ONLY = [n for n in A.only.split(',') if n]; os.makedirs(A.out, exist_ok=True)
 R = 44100; rng = np.random.default_rng(13)
 
@@ -50,6 +51,14 @@ save('typing', room(x, .2, .10), -33, length=1.3)
 t = T(.6); turn = curve(.6, [(0, 0), (.03, 1), (.17, 1), (.2, .25), (.23, 1), (.44, .9), (.47, 0), (.6, 0)]); f = curve(.6, [(0, 190), (.05, 265), (.18, 275), (.2, 230), (.24, 300), (.4, 315), (.47, 270), (.6, 250)])
 p = 2 * np.pi * np.cumsum(f) / R; x = (np.sin(p) + .6 * np.sin(2 * p + 1) + .4 * np.sin(3 * p) + .25 * np.sin(5 * p + 2)) * turn * .3 + band(noise(.6), 900, 3800) * turn * (.6 + .4 * np.sin(p)) * .22
 x = put(x, tick(1300, 5200, .08, .005) * 1.1, .492); x = put(x, ring([520, 1180, 2060], [.022, .014, .008], [.6, .35, .2], .1), .493); save('key-card-machine', x, -31, length=.68)
+
+# an alarm bell: a hammer that hits a steel gong sixteen times a second, stops, and lets it ring out
+def alarm(s):
+    gong = lambda hard: ring([1180, 1187, 2090, 3260, 4710], [.16, .13, .09, .05, .025], [1, .55, .7, .45, .22], .5, .001) * hard + np.pad(tick(2500, 7000, .03, .003) * .5, (0, int(.5 * R) - int(.03 * R)))
+    x = np.zeros(int((s + .5) * R))
+    for i in range(int((s - .4) * 16)): x = put(x, gong(rng.uniform(.8, 1)), i / 16 + rng.uniform(0, .004))
+    return room(x[:int((s + .5) * R)], .5, .16, 300, 5000)
+save('alarm', alarm(A.alarm), -27, end=.15, length=A.alarm)
 
 # ---- the elevator: every note is one of the music's key, F major
 C6, F6, A5 = 1046.5, 1396.91, 880.
