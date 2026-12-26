@@ -678,9 +678,9 @@
         {"move":"pose","thing":"admirer","pose":"raise"},
         {"pause":0.5},
         {"speaker":"admirer","line":"Interesting..."},
-        {"move":"pose","thing":"admirer","pose":"point","note":"he straightens his cuff"},
-        {"pause":1},
+        {"pause":0.4},
         {"move":"pose","thing":"admirer","pose":"stand"},
+        {"pause":0.4},
         {"speaker":"admirer","line":"Anyways, I’ve recently returned from holiday in {capital.city}. Charming little place to own a villa."},
         {"move":"look","at":[-0.5,1.2,5.5]},
         {"speaker":"carter","line":"(whispers) I have no idea where that is."}

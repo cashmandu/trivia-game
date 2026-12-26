@@ -207,6 +207,8 @@ def purple_suit():
                     pose[y, here - back] = new
     save('admirer-talk', strip)
 
+    if not (folder / 'admirer-cuff.png').exists():
+        return  # Lot 13 no longer has it
     pose = read('admirer-cuff')
     part = (slice(24, 45), slice(38, 50))
     free = solid(pose[part]) & solid(standing[part]) & ~fleshy(pose[part]) & (bright(pose[part]) < 480)
