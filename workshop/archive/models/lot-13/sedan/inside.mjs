@@ -1,4 +1,4 @@
-// The inside of the sedan: quilted tan seats, a tan dashboard with a black glass panel full of screens, and a black wheel.
+// The inside of the sedan: quilted tan seats, a dashboard of tan leather with a walnut panel full of screens, and a black wheel.
 
 import { AHEAD, BEHIND, DOWN, LEFT, Model, RIGHT, UP, across, curve, mix, rad, span } from './lib.mjs';
 import { CHROME, LINING, RUBBER, TRIM } from './outside.mjs';
@@ -9,8 +9,10 @@ const PERFORATED = { color: '#a6684a', shine: 0.2 };
 const SEAM = { color: '#cb8f62' };
 const WIDTH = 0.045; // half of a seam, as a share of a diamond
 const SHADED = { color: '#73442e', shine: 0.2 }; // the leather low down
-const GLASS = { color: '#1a1b21', shine: 0.55, mirror: 0.16 };
-const OFF = { color: '#000000', glow: true }; // a screen that is off: black in any light, so it stands out from the glass round it
+const WALNUT = { wood: ['#1f110a', '#3a2013', '#5a3520', '#7c4e30', '#93613d'], shine: 0.45, mirror: 0.05 }; // round the screens
+const HIDE = { color: '#a06042', leather: {} }; // the leather of the dashboard, with a grain that one can see
+const STITCHED = { seams: [0.066], thread: '#f3cda4' }; // metres from its edge
+const OFF = { color: '#000000', glow: true }; // a screen that is off: black in any light, so it stands out from the wood round it
 const BEZEL = { color: '#565962', shine: 0.4 };
 const LACQUER = { color: '#0d0e12', shine: 0.9, mirror: 0.3 };
 const STRIPE = { color: '#857462' };
@@ -18,29 +20,29 @@ const CARPET = { color: '#663f2a' };
 const both = (style) => ({ ...style, mirrored: true });
 export const FLOOR = 0.24;
 
-// ---- The dashboard. DASH is its line from the windscreen to its edge, seen from the side: [z, y].
-const DASH = [[-1.2, 0.868], [-1.05, 0.888], [-0.88, 0.897], [-0.74, 0.892], [-0.675, 0.876], [-0.652, 0.856]];
+// ---- The dashboard. DASH is its line from its edge to the windscreen, seen from the side: [z, y].
+const DASH = [[-0.652, 0.856], [-0.675, 0.876], [-0.74, 0.892], [-0.88, 0.897], [-1.05, 0.888], [-1.2, 0.868]];
 const WIDE = 0.86;
 const DX = [-1, -0.8, -0.55, -0.27, 0, 0.27, 0.55, 0.8, 1].map((s) => s * WIDE);
 const bow = (x) => -0.05 * (x / WIDE) ** 2; // it curves away towards the doors
-const PANEL = [0.846, -0.648]; // the top edge of the black glass
+const PANEL = [0.846, -0.648]; // the top edge of the walnut
 const lowEdge = curve([[0, 0.615], [0.2, 0.62], [0.34, 0.69], [0.5, 0.712], [0.86, 0.722]]); // and its lower one, further down in the middle
 const glassZ = (y) => mix(-0.648, -0.602, (PANEL[0] - y) / 0.23);
-/** A place on the black glass. */
+/** A place on the walnut. */
 export const onGlass = (x, y, out = 0) => [x, y, glassZ(y) + bow(x) + out];
 
 const SCREENS = [[-0.165, 0.165, 0.645, 0.822], [-0.62, -0.29, 0.738, 0.818]]; // from side to side, and from their lower to their upper edge
 function dashboard(car) {
-  const row = ([z, y], k) => DX.map((x) => [x, y - 0.022 * Math.abs(x / WIDE) ** 3, z + bow(x) * (z > -1.1 ? 1 : 0) - (k ? 0 : 0.1 * (1 - (x / WIDE) ** 2))]);
-  car.skin('top of the dashboard', UP, DASH.map(row), { color: '#92573c', shine: 0.22 });
+  const row = ([z, y]) => DX.map((x) => [x, y - 0.022 * Math.abs(x / WIDE) ** 3, z + bow(x) * (z > -1.1 ? 1 : 0) - (z > -1.2 ? 0 : 0.1 * (1 - (x / WIDE) ** 2))]);
+  car.skin('top of the dashboard', UP, DASH.map(row), { ...HIDE, leather: STITCHED, shine: 0.26 });
   car.skin('dark edge by the windscreen', UP, [[-1.2, 0.874], [-1.08, 0.892]].map(row), { color: '#151416' });
   const strip = (name, y0, y1, out, style) => car.skin(name, BEHIND, [y0, y1].map((y) => DX.map((x) => onGlass(x, y - 0.022 * Math.abs(x / WIDE) ** 3, out))), style);
-  strip('edge of the dashboard', 0.862, 0.852, -0.004, LEATHER);
+  strip('edge of the dashboard', 0.862, 0.852, -0.004, { ...HIDE, shine: 0.3 });
   strip('chrome along the dashboard', 0.853, 0.843, 0.004, CHROME);
   const GX = [-0.86, -0.7, -0.5, -0.42, -0.34, -0.27, -0.2, -0.1, 0, 0.1, 0.2, 0.27, 0.34, 0.42, 0.5, 0.7, 0.86];
-  car.skin('black glass', BEHIND, [0, 0.5, 1].map((v) => GX.map((x) => onGlass(x, mix(0.844 - 0.022 * Math.abs(x / WIDE) ** 3, lowEdge(Math.abs(x)), v)))), GLASS);
-  car.skin('chrome under the glass', BEHIND, [[0, 0.004], [-0.011, 0.006]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), CHROME);
-  car.skin('front of the dashboard', BEHIND, [[-0.01, 0], [-0.07, -0.02], [-0.16, -0.09], [-0.26, -0.2]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), SHADED);
+  car.skin('walnut round the screens', BEHIND, [0, 0.5, 1].map((v) => GX.map((x) => onGlass(x, mix(0.844 - 0.022 * Math.abs(x / WIDE) ** 3, lowEdge(Math.abs(x)), v)))), WALNUT);
+  car.skin('chrome under the walnut', BEHIND, [[0, 0.004], [-0.011, 0.006]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), CHROME);
+  car.skin('front of the dashboard', BEHIND, [[-0.01, 0], [-0.07, -0.02], [-0.16, -0.09], [-0.26, -0.2]].map(([d, out]) => GX.map((x) => onGlass(x, lowEdge(Math.abs(x)) + d, out))), { ...HIDE, color: '#7a4930', shine: 0.2 });
 
   // The screens as they are when they are off, each with a thin edge round it. What they show is in screens().
   for (const [x0, x1, y0, y1] of SCREENS) {

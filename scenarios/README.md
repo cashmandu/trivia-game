@@ -482,6 +482,15 @@ Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shi
 
 For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
 
+A `skin` can be **leather** or **wood**, painted once while the game loads, so it costs next to nothing to draw. The dashboard in Lot 13's car (`models/sedan-body.json`) has both:
+
+```json
+{ "skin": […], "color": "#a06042", "leather": { "seams": [0.066], "thread": "#f3cda4" } },
+{ "skin": […], "wood": ["#1f110a", "#3a2013", "#5a3520", "#7c4e30", "#93613d"] }
+```
+
+`leather` takes the part's `color`. All its settings are optional: `grain` is the size of its pebbles in metres (0.006), and `seams` are rows of stitches in the colour `thread`, each so many metres from the skin's first row. They follow that row when it bends. `wood` is a list of its colours, from dark to light, and its grain runs along the rows. Pebbles and stitches of their real size are too small to see on this screen, so both are drawn a little larger.
+
 Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": true`. They then stay an unbroken, thin line however far away they are. Without it, anything thinner than a pixel breaks up and flickers. A gap between two surfaces, such as the one round a door, breaks up in the same way: slope the edge beside it, 2 to 3 cm wide, so that a line stays in view (`models/arched-oak-frame.json` in Lot 13).
 
 A part with `glass`, 0 clear to 1 black, is a pane you can see through. Tinted windows look dark from outside, with the street showing in them, and lighter to someone who sits behind them. Lamps shine through any tint. `stones` cuts a part out of stones, as below.
