@@ -2,7 +2,9 @@
 
 A first-person browser trivia game. The player sits at a desk and advises someone on a live feed. Three people work here, each with their own Claude, so these rules keep our work fitting together.
 
-**New here? Read [`docs/README.md`](docs/README.md) first.** It explains the whole game, says what to read for your task, and has you build something small in ten minutes. **Before you change anything, read [`docs/standard.md`](docs/standard.md)**: one page on how everything moves, how fast it has to run, and what to check, so that all our work fits.
+**New here? Read [`docs/README.md`](docs/README.md) first.** It explains the whole game, says what to read for your task, and has you build something small in ten minutes. **Before you change anything, read [`docs/standard.md`](docs/standard.md)**: how everything moves, how fast it has to run, what to check, and how to pass on what you learned, so that all our work fits. Claude Code loads that page together with this one, through this line:
+
+@docs/standard.md
 
 ## The one big rule
 
@@ -47,6 +49,9 @@ Until the two are merged into one, every change names the version it is for:
 3. Leave out art you do not have. Things without art show as labelled boxes, so the scenario is playable at once.
 4. Run `npm run check -- <name>` until nothing is left to fix. Then play it, or jump around in the previewer.
 5. Replace boxes with art and add voices, a few at a time.
+6. Run `npm run ready -- <name> --everything` until it names no fine-tuning that is missing.
+
+Leave out what the game fills in by itself: how fast people walk, how their mouths move, how they breathe. Take over people and doors that are there already with `like`. Both are at the top of "stage.json" in `scenarios/README.md`.
 
 Never write an action as prose in the JSON. If no move fits, first try combining moves. If that fails, add a move: copy a similar file in `moves/`, list it in `moves/index.js`, and give it a general name (`fall`, not `pianoDrop`).
 
@@ -90,6 +95,7 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 - Keep each task small, and each pull request to one thing. Small branches that merge within a day or two rarely conflict.
 - Stay in your person's own area. If a task needs a change in someone else's, tell your person before making it, say so in the pull request, and ask the owner to review it.
 - Changes to the scenario format, `engine/config.js` or this file affect everyone, so agree on them first. A new move with its line in `scenarios/README.md` is not such a change. Changing what an existing setting means is.
+- **Pass on what you learned.** When you have fine-tuned something that would be right in any scene, make it happen by itself in `engine/finish.js`, or let `npm run ready` find it when it is missing, or write it into the guide. Never leave it only in a chat or in your own memory, because the other two Claudes read nothing but this repository. [How](docs/standard.md#pass-on-what-you-learned).
 - Everyone's design changes are welcome as they are. Movement and speed follow `docs/standard.md`, and are redone where they don't.
 - `docs/`, `workshop/`, `tests/` and the READMEs belong to everyone. Whoever changes something updates them in the same pull request.
 - Plain JavaScript, no build step and no packages. Ask everyone before adding one.
@@ -121,9 +127,11 @@ The people here may not know Git. Run the commands for them, say what happened i
 **Finishing**
 
 1. Commit, then bring in the latest `main`: `git fetch origin`, then `git merge origin/main`.
-2. Run `npm run check` and `npm test`. Both must pass after that merge, not only before it. On a slow computer they take over 20 minutes each. These two check the same in about 5: `node workshop/tools/quick-check.mjs` and `node --test --test-skip-pattern="has no errors" tests/*.test.js`. A run that was cut off has not passed.
-3. Push and open a pull request. Say what changed, in which version, and how to see it, such as "previewer, lot-13, sunflower".
-4. Merge only when your person says to. Then start the next task from the new `main`, on a new branch.
+2. Run `npm run ready`, after that merge and not only before it. It plays every route, runs the tests and compares how people walk, talk and touch things with `main`, in about 10 minutes for each version you changed. Mend what it lists, or say in the pull request why it is meant. A run that was cut off has not passed.
+3. Film the scenes you changed and look at them.
+4. Did you fine-tune something by hand? Pass it on, as above, in the same pull request.
+5. Push and open a pull request. Say what changed, in which version, how to see it, such as "previewer, lot-13, sunflower", and what `npm run ready` said.
+6. Merge only when your person says to. Then start the next task from the new `main`, on a new branch.
 
 **If there is a conflict**
 

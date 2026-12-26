@@ -61,6 +61,9 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 
 Newer than most of the game, so older scenes don't use it yet. All of it works in any mission. To see most of it at work, play Lot 13. The tunnel, the car's mirrors in motion and `recline` were in [the part that is cut](story/mission-1/after-the-chase.md). How: [`scenarios/README.md`](../scenarios/README.md), [`moves/README.md`](../moves/README.md).
 
+- **New scenes start fine-tuned.** What a scene leaves out is filled in with what turned out right before: walking speed, mouths, breathing, clearer faces, feet on the floor. `like` takes a person or a door over from another room with everything that was measured. [What you don't have to write](../scenarios/README.md#what-you-dont-have-to-write).
+- **Doors in one line** (`through`): she walks up, opens it by the handle and walks on, without a stop. **Footsteps in time** with any walk (`heels`), and **faces to look at** (`"dealer's face"`). Lot 13's older doors and most of its walks still spell all this out by hand, which looks the same.
+- **One command for every check** (`npm run ready`), which lists only what a change made worse.
 - **Takes:** moments worked out picture by picture, for bodies and things that touch. Carter's own hands can play in them too, as when she eats the banana.
 - **A tunnel through time**, with a picture at its end, and the way in and out of it (`tunnel`, `warp`, `swallow`).
 - **Real mirrors** on cars, **puddles** and **polished floors** that reflect (`reflects`), **steam**, **stains**, things that fall and stay lying, and **paper** that sinks, turns over and lies on tables as well as on the floor.

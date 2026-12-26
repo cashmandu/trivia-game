@@ -36,6 +36,7 @@ Crimson and vermilion belong to danger and to the Curator's side. Nobody in a cr
 - Smooth falloff. No dithering, no visible steps.
 - Crisp shadows from the main spotlights, a soft dark patch under every foot and prop, and a thin line of light on the side of people that faces a lamp.
 - A lamp near the floor behind a step or a stage cuts a hard line across people in front of it. Give it `"bounce": 0`, and let a light in `lights`, higher up, be what comes back off the wall. The stage of Lot 13's auction does that.
+- A strong lamp near an open door or an arch lights the walls of the next room too. Give it `within`, the area it stays in.
 - A room starts with a few wide lamps that point at the ceiling and fill it softly. Then narrow spots pick out what matters.
 - Bright enough to see every face. "Too gloomy" was the first complaint, and a fair one.
 
