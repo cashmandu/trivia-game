@@ -542,3 +542,18 @@ test('someone who runs dips in time with quicker steps than someone who walks', 
   };
   assert.ok(Math.abs(dips(false) - 1) < 0.1 && Math.abs(dips(true) - 1.85) < 0.15, `${dips(false)} and ${dips(true)} dips a second`);
 });
+
+test('hands on a table are there while the person they belong to holds the pose, and not on the way to it', () => {
+  const clerk = { size: [1, 1.8], at: [0, 3], idle: true, art: 'clerk.png', looks: { grip: 'types.png' }, changes: [{ from: 'clerk.png', to: 'types.png', art: 'on-the-way.png', frames: 3 }] };
+  const stage = new Stage({ room: { things: { clerk, hands: { shape: 'panel', size: [0.6, 0.4], at: [0, 1.1, 2.6], tip: -70, art: 'hands.png', with: 'clerk', during: 'grip' } } } });
+  stage.enter('room');
+  const seen = [];
+  const watch = () => { stage.update(1 / 12); seen.push(isShown(stage.thing('hands'))); };
+  watch();
+  start(stage, { move: 'pose', thing: 'clerk', pose: 'grip', seconds: 0.3 })(1);
+  for (let i = 0; i < 6; i++) watch();
+  assert.deepEqual(seen, [false, false, false, false, true, true, true]);
+  start(stage, { move: 'pose', thing: 'clerk', pose: 'stand', seconds: 0.3 })(1);
+  watch();
+  assert.equal(seen.at(-1), false);
+});

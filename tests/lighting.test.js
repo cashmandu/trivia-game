@@ -60,6 +60,7 @@ test('walls stop light, doorways and open doors let it through', () => {
   assert.ok(beyond({ wall: withGap }) > 0);
   assert.equal(beyond({ wall: withGap, things: { door }, open: 0 }), 0);
   assert.ok(beyond({ wall: withGap, things: { door }, open: 1 }) > 0);
+  assert.ok(beyond({ wall: withGap, things: { door: { ...door, soft: true } }, open: 0 }) > 0, 'a picture of somebody’s arms is no door');
 });
 
 test('every wall of a room stops light, however many there are', () => {
