@@ -9823,7 +9823,7 @@
         {"text":"0","at":[-3.4,2.33,14.008],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null},
         {"text":"0","at":[-4.15,1.575,14.011],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null}
       ],
-      "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json","the shot past the counter":"takes/the-shot-past-the-counter.json"},
+      "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json"},
       "spots": {
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.56,"look":[31.1,-1.09,-8.78]},
@@ -10742,8 +10742,14 @@
               "art": "art/concierge-list-palm.png",
               "talk": {"art":"art/concierge-list-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
-            "grip": "art/concierge-list-types.png",
-            "reach": "art/concierge-list-reach.png"
+            "grip": {
+              "art": "art/concierge-list-types.png",
+              "talk": {"art":"art/concierge-list-types-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}
+            },
+            "reach": {
+              "art": "art/concierge-list-reach.png",
+              "talk": {"art":"art/concierge-list-reach-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
+            }
           },
           "changes": [
             {"from":"art/concierge-list.png","to":"art/concierge-list-types.png","art":"art/concierge-list-to-types.png","frames":3},
@@ -11248,6 +11254,27 @@
           "model": "models/lobby-bell.json",
           "facing": "south",
           "covers": false
+        },
+        "alarm": {
+          "label": "Alarm",
+          "shape": "model",
+          "size": [0.16,0.2,0.16],
+          "at": [4.15,2.3,13.44],
+          "color": "#7c1712",
+          "model": "models/lobby-alarm.json",
+          "facing": "south",
+          "covers": false
+        },
+        "alarm light": {
+          "label": "Alarm",
+          "shape": "model",
+          "size": [0.16,0.2,0.16],
+          "at": [4.15,2.3,13.44],
+          "color": "#ff4a34",
+          "model": "models/lobby-alarm-lit.json",
+          "facing": "south",
+          "covers": false,
+          "hidden": true
         },
         "key machine": {
           "label": "Key cards",

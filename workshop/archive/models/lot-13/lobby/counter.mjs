@@ -78,6 +78,19 @@ save('keycard', 'A black key card with a gold edge and a small gold emblem, 86 b
   [-1, 1].map((s) => ({ name: 'emblem', skin: [[[0, 0.0175], [0.0095 * s, 0.027]], [[-0.0095 * s, 0.027], [0, 0.0365]]].map((row) => row.map(([x, y]) => [x, y, -0.0015 * s])), ...GOLD })),
 ]);
 
+// --- The alarm on the wall beside the reception: a red lamp on a brass bracket. Lit, only its glass is another one. ---
+{
+  const GLASS = [[0.055, 0.12, 0.12], [0.13, 0.12, 0.12], [0.165, 0.1, 0.1], [0.185, 0.06, 0.06], [0.19, 0.01, 0.01]];
+  const lamp = (name, about, glass, wider) => save(name, about, [0.16, 0.2, 0.16], [
+    block('plate', [0.16, 0.2, 0.012], [0, 0, 0.074], BRASS),
+    block('bracket', [0.1, 0.02, 0.13], [0, 0.02, 0.01], BRASS),
+    { name: 'foot', loft: [[0.04, 0.14, 0.14], [0.055, 0.14, 0.14], [0.06, 0.125, 0.125]], round: 14, steps: 1, ...BLACK },
+    { name: 'glass', loft: GLASS.map(([y, w, d]) => [y, w * wider, d * wider]), round: 14, steps: 1, ...glass },
+  ]);
+  lamp('lobby-alarm', 'A red alarm lamp on a brass bracket on the wall. It is off.', { color: '#7c1712', shine: 0.7, mirror: 0.12 }, 1);
+  lamp('lobby-alarm-lit', 'The same red alarm lamp as lobby-alarm, lit.', { color: '#ff4a34', glow: true }, 1.04);
+}
+
 // --- A brass bell to call somebody. ---
 save('lobby-bell', 'A brass desk bell on a black foot.', [0.1, 0.07, 0.1], [
   { name: 'foot', loft: [[0, 0.1, 0.1], [0.01, 0.1, 0.1], [0.014, 0.09, 0.09]], round: 14, steps: 1, ...BLACK },

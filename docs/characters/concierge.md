@@ -13,7 +13,9 @@ Very polite, very calm. His first line is in one of ten languages, picked at ran
 
 > “Good evening madam, what is your name?” (in Greenlandic, Basque, Welsh, …)
 >
-> “Of course. Top floor, Miss Vanderschnoot.” (only in Lot 13)
+> “Miss Password…” (only in Lot 13: he takes every wrong answer for her name)
+>
+> “You’re on the list. Top floor, Miss Vanderschnoot.” (only in Lot 13)
 >
 > “Next, please.”
 
@@ -23,7 +25,7 @@ About 60, silver-grey hair combed back, clean-shaven. **Crimson double-breasted 
 
 ## Hands and what they carry
 
-**Lot 13:** nothing at first. While he types, both his hands are on the black keyboard behind his computer. We see one forearm come over the counter and go behind the screen, and the edge of a glove that moves. His forearms and hands are a picture of their own that lies on the keys, because he himself stands behind the counter ([how](../guides/animation.md#hands-at-work-on-a-table), made by [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py)). His computer is black, with a plain back. He nods when Carter thanks him. He hands nothing over: a small machine on the counter pushes the key card for the elevator out, and he points at it with his open hand. The gun comes from behind his hip.
+**Lot 13:** nothing at first. The button of the alarm is under his counter, on his right. While he types, both his hands are on the black keyboard behind his computer. We see one forearm come over the counter and go behind the screen, and the edge of a glove that moves. His forearms and hands are a picture of their own that lies on the keys, because he himself stands behind the counter ([how](../guides/animation.md#hands-at-work-on-a-table), made by [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py)). His computer is black, with a plain back. He nods when Carter thanks him. He hands nothing over: a small machine on the counter pushes the key card for the elevator out, and he points at it with his open hand. The gun comes from behind his hip.
 
 **The original:** the clipboard with the list in one hand, held still, its back to us. The other hand is free: it invites people in, and draws the gun.
 
@@ -33,6 +35,6 @@ About 60, silver-grey hair combed back, clean-shaven. **Crimson double-breasted 
 
 ## Watch out for
 
-- He doesn’t look at the list while he talks. In Lot 13 he looks down, types, looks up again and only then speaks. In the original he flips no pages.
+- He doesn’t look at the list while he talks. In Lot 13 he looks down, types, looks up again and only then speaks. Only the name that he types in does he say with his eyes on the keys, and he has pictures for that. In the original he flips no pages.
 - In Lot 13 the counter hides his legs, and he never comes out from behind it. The hand that points, stops people or shoots has to show above it, clear of the computer. In the original he stands in the doorway and steps aside to let her in.
 - He fires with one hand, with a flash and real recoil.
