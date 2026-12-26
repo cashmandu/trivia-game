@@ -68,6 +68,13 @@ test('what floats lies flat on the water, except in a mission that says "plain"'
   assert.equal(things({ raft: { ...raft, floats: undefined } }).raft.floats, undefined);
 });
 
+test('the person on the feed bends forward for what is out of reach, except in a mission that says "plain"', () => {
+  const arm = { shape: 'arm', hand: 'right', size: [0.25, 0.31], at: [0, 0] };
+  assert.equal(things({ arm }).arm.bows, true);
+  assert.equal(things({ arm: { ...arm, bows: false } }).arm.bows, false);
+  assert.equal(things({ arm }, { plain: true }).arm.bows, undefined);
+});
+
 test('something that is like nothing stays, for the checker to find, and so does a circle', () => {
   assert.equal(things({ a: { like: 'nobody', at: [0, 0] } }).a.like, 'nobody');
   assert.equal(things({ a: { like: 'b', at: [0, 0] }, b: { like: 'a', at: [0, 0] } }).a.like, 'b');

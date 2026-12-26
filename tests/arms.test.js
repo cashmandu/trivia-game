@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HANDS, bonesOf } from '../engine/arms.js';
+import { HANDS, bonesOf, shortOf } from '../engine/arms.js';
 import { FEED } from '../engine/config.js';
 import { Renderer } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
@@ -68,6 +68,19 @@ test('a hand that cannot reach something stops short of it', () => {
   look();
   const { wrist } = bonesOf(stage.thing('right arm'), stage.camera, renderer.view, [0, 0.1]);
   assert.ok(far(wrist, stage.camera.eye) < 0.9);
+});
+
+test('someone who "bows" bends forward for what is a little out of reach, and not for the rest', () => {
+  const short = (bows, to) => {
+    const { stage, play } = setUp({ 'right arm': { ...arm('right'), bows } });
+    play({ move: 'reach', thing: 'right arm', to, pose: 'pinch' });
+    return shortOf(stage.thing('right arm'), stage.camera);
+  };
+  const [close, further, away] = [[0.1, 1.4, 0.5], [0.1, 1.45, 0.7], [0.1, 1.45, 2]];
+  assert.ok(short(false, close) < 0.001);
+  assert.ok(short(false, further) > 0.05, 'the arm alone is too short for it');
+  assert.ok(short(true, further) < 0.005);
+  assert.ok(short(true, away) > 1, 'nobody bends that far');
 });
 
 test('a hand goes along with what it holds, and what is in it goes along with the hand', () => {

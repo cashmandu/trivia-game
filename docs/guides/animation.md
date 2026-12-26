@@ -125,12 +125,12 @@ The player sees through Carter's eyes. When she does something with her hands in
 It takes about a second, and every part of it shows:
 
 1. Whoever takes it puts out an open hand **before** the thing comes. For a person that is a pose with a flat hand at the height of the ribs.
-2. Carter's hand moves toward that hand: aim at two thirds of the line from her eye to it, so that it stays in view.
+2. Carter's hand moves toward that hand: aim at two thirds of the line from her eye to it, so that it stays in view. Her hand gets about 70 cm from her eyes. If that isn't enough, she takes a small step toward them while she holds it out.
 3. Her fingers open, and the thing goes the rest of that line by itself, in 2 to 4 pictures. It is one thing all the way. If it has to be swapped for another one, such as the one in their picture, swap it in the same frame and the same place.
 4. Her hand moves aside at once, or it hides the moment.
 5. The other hand closes, and keeps the thing in sight until it is put away.
 
-What went wrong before: a banana that jumped 31 cm from her glove to somebody's hip in one picture, while he never lifted a hand. `tuning.mjs` finds jumps like that. Also look at the last pictures after a hand went down: whatever it held goes down with it and never stays behind at the edge of the picture.
+What went wrong before: a banana that jumped 31 cm from her glove to somebody's hip in one picture, while he never lifted a hand. And car keys that hung in the air 23 cm from her fingers, because her arm was too short for where they were. `tuning.mjs` finds both. Also look at the last pictures after a hand went down: whatever it held goes down with it and never stays behind at the edge of the picture.
 
 ### Hands at work on a table
 

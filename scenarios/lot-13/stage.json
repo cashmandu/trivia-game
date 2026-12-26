@@ -11286,13 +11286,13 @@
           "facing": -20,
           "covers": false
         },
-        "key machine waiting": {"label":"Light","shape":"box","size":[0.012,0.008,0.008],"on":"key machine","at":[0.05,0.062,-0.056],"color":"#ff9a4a","glow":true,"covers":false},
+        "key machine waiting": {"label":"Light","shape":"box","size":[0.012,0.008,0.008],"on":"key machine","at":[-0.05,0.062,-0.056],"color":"#ff9a4a","glow":true,"covers":false},
         "key machine ready": {
           "label": "Light",
           "shape": "box",
           "size": [0.012,0.008,0.008],
           "on": "key machine",
-          "at": [0.05,0.062,-0.056],
+          "at": [-0.05,0.062,-0.056],
           "color": "#5cff8a",
           "glow": true,
           "covers": false,
