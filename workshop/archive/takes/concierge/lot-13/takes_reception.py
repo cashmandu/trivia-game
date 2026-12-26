@@ -4,8 +4,7 @@ import json, math, sys
 
 HE = (1.95, 11.6)                      # where he stands
 SHOTS = {                              # where she stands, from the scenes
-    'the shot at the counter': (0.6, 10),
-    'the shot past the counter': (0, 9.9),
+    'the shot at the counter': (1.75, 10.05),
 }
 ASIDE = 12                             # degrees she looks past him to her right, so that the breaking glass in the middle of the lens leaves the pistol in sight
 COUNTER = (-0.4, 4.4, 10.55, 11.3, 1.05)   # west, east, south, north, height
@@ -16,7 +15,7 @@ GRIP, MUZZLE, PORT = (0, 0.05, 0.085), (0, 0.154, -0.157), (-0.018, 0.16, 0.03) 
 STAND, PALM, LOWER, BEHIND, HIP, RISE, AIM, UP, KICK = range(9)
 FISTS = {HIP: ((27.9, 52.2), 0.05, -12), RISE: ((28.1, 44.8), 0.05, -5), AIM: ((28.4, 38.2), 0.05, 0), UP: ((29.6, 35.2), 0.05, 1), KICK: ((29.6, 31.4), 0.06, 3)}
 # A picture, and how far the pistol points down in it (less than 0 is up). Without a number it is still behind his hip.
-PLAN = {'draw': [(PALM,), (LOWER,), (LOWER,), (BEHIND,), (BEHIND,), (BEHIND,), (BEHIND,), (BEHIND,), (HIP, 42), (HIP, 24), (RISE, 8), (AIM, -1)],
+PLAN = {'draw': [(STAND,), (LOWER,), (LOWER,), (BEHIND,), (BEHIND,), (BEHIND,), (BEHIND,), (BEHIND,), (HIP, 42), (HIP, 24), (RISE, 8), (AIM, -1)],
         'shoot': [(AIM, -1), (KICK, -40), (KICK, -36), (UP, -24), (UP, -16), (UP, -9), (AIM, -4), (AIM, -1), (AIM, -1), (AIM, -1), (AIM, -1), (AIM, -1)]}
 
 r3 = lambda v: [round(x, 3) for x in v]

@@ -49,8 +49,11 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CARTER:** Oh my God. It smells like money in here. | **CARTER:** Oh my God. It smells like money in here. |
-| **DIRECTOR:** The gala is upstairs, and it’s private. Get reception to let you up. | **DIRECTOR:** The gala is upstairs, and it’s private. Get reception to let you up. |
-| **CARTER:** Easy. People love me. | **CARTER:** Easy. People love me. |
+| **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. |
+| **CARTER:** Roger roger. | **CARTER:** Roger roger. |
+| **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. |
+| **CARTER:** (whispers) [looks round at the guests] Ooh. Who? | **CARTER:** (whispers) [looks round at the guests] Ooh. Who? |
+| **DIRECTOR:** Obviously you, idiot. | **DIRECTOR:** Obviously you, idiot. |
 | **CARTER:** Hi! I’m here for the private party. The one upstairs. | **CARTER:** Hi! I’m here for the private party. The one upstairs. |
 
 ## 3. The concierge
@@ -63,11 +66,13 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 **Question:** What does “[greeting in a random language]” mean?
 
-### Answer A: Welcome in, madam. (wrong)
+### Answer A: Hello, madam. What is the secret password? (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** He said welcome in. | **DIRECTOR:** He said welcome in. |
+| **DIRECTOR:** He asked for the secret password. | **DIRECTOR:** He asked for the secret password. |
+| **CARTER:** Umm… “password”? | **CARTER:** Umm… “password”? |
+| **CONCIERGE:** [types it into the guest list] Miss Password… | **CONCIERGE:** [types it into the guest list] Miss Password… |
 
 ### Answer C: How are you tonight, madam? (wrong)
 
@@ -75,19 +80,21 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **DIRECTOR:** He asked how you are tonight. | **DIRECTOR:** He asked how you are tonight. |
 | **CARTER:** I’m great! | **CARTER:** I’m great! |
+| **CONCIERGE:** [types it into the guest list] Miss Great… | **CONCIERGE:** [types it into the guest list] Miss Great… |
 
-### Answer D: Watch your step, madam. (wrong)
+### Answer D: How old are you, madam? (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** He told you to watch your step. | **DIRECTOR:** He told you to watch your step. |
-| **CARTER:** Okay… thank you. | **CARTER:** Okay… thank you. |
+| **DIRECTOR:** He asked how old you are. | **DIRECTOR:** He asked how old you are. |
+| **CARTER:** Rude. I’m twenty-nine, I know I look younger. | **CARTER:** Rude. I’m twenty-nine, I know I look younger. |
+| **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… |
 
 ### After any wrong answer
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** Whoa, whoa. This is a private event. | **CONCIERGE:** Whoa, whoa. This is a private event. |
+| **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! | **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! |
 | **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
 
 ### Answer B: Good evening madam, what is your name? (right)
@@ -101,10 +108,14 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** Of course. Top floor, Miss Vanderschnoot. | **CONCIERGE:** Of course. Top floor, Miss Vanderschnoot. |
-| **CONCIERGE:** Your key for the elevator. | **CONCIERGE:** Your key for the elevator. |
+| **CONCIERGE:** You’re on the list. Top floor, Miss Vanderschnoot. | **CONCIERGE:** You’re on the list. Top floor, Miss Vanderschnoot. |
+| **CONCIERGE:** Your key for the elevator. If you see anyone suspicious, do let us know. | **CONCIERGE:** Your key for the elevator. If you see anyone suspicious, do let us know. |
 | **CARTER:** Ooh, it matches my gloves! Thanks. Love the jacket. | **CARTER:** Ooh, it matches my gloves! Thanks. Love the jacket. |
-| **CARTER:** (whispers) Okay, we’re in. {before she holds the key card to the reader} | **CARTER:** (whispers) Okay, we’re in. {before she holds the key card to the reader} |
+| **CARTER:** (whispers) Okay, we’re in. | **CARTER:** (whispers) Okay, we’re in. |
+| **CARTER:** (whispers) Why was he talking like that? | **CARTER:** (whispers) Why was he talking like that? |
+| **DIRECTOR:** Every guest gets a different language tonight. They’re trying to catch spies. | **DIRECTOR:** Every guest gets a different language tonight. They’re trying to catch spies. |
+| **CARTER:** (whispers) Does that really work? {then she holds the key card to the reader, and the doors open} | **CARTER:** (whispers) Does that really work? {then she holds the key card to the reader, and the doors open} |
+| **DIRECTOR:** Apparently not. | **DIRECTOR:** Apparently not. |
 
 ## 5. The elevator ride
 
