@@ -74,18 +74,21 @@ LONG = math.hypot(KEYS[0] - ELBOWS[0], ELBOWS[1] - KEYS[1])
 UP = abs(seen(on_panel(0, 0.15))[1] - seen(on_panel(0, 0.05))[1]) / 0.1 / CELL     # his pixels in a metre along the panel, at the hands
 COLUMNS, ROWS = round(WIDE * ACROSS), round(LONG * UP)
 
-def laid(piece, cell=4):
-    """A picture as she sees it, as the picture on the panel, in the game's pixels."""
-    size = (COLUMNS * cell, ROWS * cell); corner = [(0, 0), (size[0], 0), (size[0], size[1]), (0, size[1])]
-    # the elbows stay where they are, and the hands lie SIDE further along the keyboard
-    there = [seen(on_panel((x / size[0] - 0.5) * WIDE - SIDE * y / size[1], (1 - y / size[1]) * LONG)) for x, y in corner]
+CORNERS = [(0, 0), (1, 0), (1, 1), (0, 1)]     # of the panel, from the elbows down to the keys
+def at_keys(x, y):
+    """The pixel of his plate for a place on the panel. The elbows stay where they are, and the hands lie SIDE further along the keyboard."""
+    return seen(on_panel((x - 0.5) * WIDE - SIDE * y, (1 - y) * LONG))
+
+def laid(piece, cell=4, there=[at_keys(x, y) for x, y in CORNERS], rows=ROWS):
+    """A picture as she sees it, as the picture on the panel, in the game's pixels. there: the pixels of his plate for its corners."""
+    size = (COLUMNS * cell, rows * cell); corner = [(x * size[0], y * size[1]) for x, y in CORNERS]
     M = cv2.getPerspectiveTransform(np.float32(corner), np.float32(there))
     f = lambda a: cv2.warpPerspective(a, M, size, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=0)
     s = f(piece[1]); rgb = np.where(s[..., None] > 0.001, f(piece[0] * piece[1][..., None]) / np.maximum(s, 0.001)[..., None], 0)
     lab = rgb2lab(np.clip(rgb, 0, 1)).astype(np.float32)
-    small, covered = crisp(lab, (s > 0.5).astype(np.float32), (0, 0, *size), (COLUMNS, ROWS), cell)
+    small, covered = crisp(lab, (s > 0.5).astype(np.float32), (0, 0, *size), (COLUMNS, rows), cell)
     full = covered >= 0.5; some = np.array([i for i in range(len(LAB)) if i not in SKINNY]); chosen = some[settle(small, full, LAB[some])]
-    out = np.zeros((ROWS, COLUMNS, 4), np.uint8); out[full] = np.concatenate([PALETTE[chosen[full]], np.full((full.sum(), 1), 255)], 1)
+    out = np.zeros((rows, COLUMNS, 4), np.uint8); out[full] = np.concatenate([PALETTE[chosen[full]], np.full((full.sum(), 1), 255)], 1)
     return out
 
 def paletted(a):

@@ -93,7 +93,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! | **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! |
+| **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! | **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! |
 | **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
 
 ### Answer B: Good evening madam, what is your name? (right)

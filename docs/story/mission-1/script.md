@@ -114,7 +114,7 @@ The clue is his computer, which has the guest list on it, although she only sees
   - Carter: "Rude. I’m twenty-nine, I know I look younger."
   - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
 
-*He asked for her name, so he takes every wrong answer for it. He looks up from the list and raises his hand.* Concierge: "Wait, you’re not on the list." *He lowers his hand behind the counter to sound the alarm. A bell rings, and a red lamp flashes on the wall behind him.* Concierge: "A spy!!!" *He reaches behind his hip, pulls out a Desert Eagle and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. The alarm stops.* Concierge: "Next, please."
+*He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby.* Concierge: "Next, please."
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, the list was on his side of the computer.
 
@@ -126,7 +126,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Concierge:** You’re on the list. Top floor, Miss Vanderschnoot.
 
-*A small machine on the counter pushes out a black key card, and he points at it.*
+*A small machine on the counter pushes out a black key card.*
 
 **Concierge:** Your key for the elevator. If you see anyone suspicious, do let us know.
 
@@ -138,7 +138,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** *(whispering to the Director, looking down and away)* Okay, we’re in. (G)
 
-*She looks back at the concierge, over her shoulder.*
+*She looks back at the concierge, over her shoulder. He is at his computer again.*
 
 **Carter:** *(still whispering)* Why was he talking like that?
 
