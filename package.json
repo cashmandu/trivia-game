@@ -7,6 +7,7 @@
     "start": "node tools/serve.js",
     "check": "node tools/check.js",
     "test": "node --test tests/*.test.js",
+    "ready": "node workshop/tools/ready.mjs",
     "new-scenario": "node tools/new-scenario.js"
   }
 }

@@ -74,6 +74,7 @@ The menu during the game, and "Start from a checkpoint" on the start screen, lis
 | --- | --- |
 | `{ "speaker": "carter", "line": "…", "voice": "audio/x.mp3" }` | Someone speaks. `voice` is optional |
 | `{ "move": "fall", "thing": "piano", "onto": "camera" }` | Plays a move |
+| `{ "through": "west door", "to": "inside" }` | The person on the feed walks up to a door, opens it by its handle and goes through, all in one movement. See [Doors](#doors) |
 | `{ "together": [ … ] }` | Plays beats at once and waits for the slowest |
 | `{ "inOrder": [ … ] }` | A sequence inside a `together` |
 | `{ "background": [ … ], "until": [ … ] }` | People chat on in the background while something else goes on, such as a phone call. Their lines are small and dim, along the bottom of the feed. When the beats in `until` are over, they are cut off, even in the middle of a line. If they run out of things to say first, they fall silent, so write enough. Only lines, pauses, and the moves `pose` and `face` can be in the background |
@@ -135,7 +136,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle, so for somebody's face give a place: `[x, 1.5, z]` |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle. For somebody's face, write `"dealer's face"` |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `drop` | A thing is let go of or knocked off something. It falls as fast as a real one, bounces, rocks and lies still. `lean` 90 is on its front, `bounce` is 0.1 for a sack to 0.5 for a coin. What was held in a hand comes off it. See [Weight](#weight) |
 | `roll` | Something round and flat rolls away on its edge, slows down, and goes round and round on its rim until it lies flat: a hubcap, a coin, a plate |
@@ -183,7 +184,9 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `appear`, `hide` | A thing is suddenly there, or gone |
 | `act` | Several things play a rehearsed scene together, frame by frame, such as a struggle over a bag. `part` plays one stretch of it. See [Takes](#takes) |
 
-A `walk` is silent on its own. For heels, play `shared/sounds/heels-<n>-steps.mp3` `together` with it. There are cuts of 2, 5, 6, 7, 10, 12 and 16 steps, at about two steps a second, so pick one that ends as the walk does, and pick again if you change the walk. For a longer walk, play one cut after another with a `pause` between.
+A `walk` is silent on its own. With `"heels": true` the person on the feed is heard walking: the game puts recordings together that fit the walk, a step every half second, also after you change it. There are none for a `hurry` yet. Older scenes play `shared/sounds/heels-<n>-steps.mp3` beside the walk by hand, which has to be fitted again each time the walk changes, so use `heels` in anything new.
+
+To go through a door, use the beat `through`. See [Doors](#doors).
 
 Most moves take `seconds`. For `walk`, `look` and a `slide` by a person, leave it out: everyone then moves at the same pace, and `"hurry": true` doubles it. The rules for smooth movement are in [moves/README.md](../moves/README.md). Each file in `moves/` lists its settings.
 
@@ -194,6 +197,36 @@ A disaster is a few moves with different things. A piano, a chandelier and a mar
 ## stage.json
 
 Sizes and places are in metres: `[east, north]` on the floor, or `[east, up, north]`.
+
+### What you don't have to write
+
+The game fills in what turned out right in the scenes before (`engine/finish.js`). Whatever you do write wins, so leave these out unless a scene needs something else:
+
+| Who or what | Gets |
+| --- | --- |
+| Every person, that is a card with `views` or a `talk` picture | `idle`: breathing, blinking and glancing aside |
+| Everyone who stands and is `idle` | `settles`: 2 seconds before they glance aside, after they walked, spoke or posed |
+| Whoever has a line, except the player and the person on the feed | `crisp`: a clearer face |
+| Somebody with a `stride` and pictures of a walk | `pace`: two steps a second when they walk and three when they run, so that their feet don't slide |
+| A `talk` strip of 2, 3 or 4 pictures: shut, half open, open, eyes shut | The `order` of its mouths, at 6 pictures a second |
+| A strip of a walk | `steps`: 2 |
+| Every room | `soles`: a dark patch under each foot |
+| Every room | `cinematic`: the light of a film |
+
+What you still have to measure in each new picture of a person: `stride`, `eyes`, and `blink` or a fourth picture in `talk`. `npm run ready` names whoever lacks them.
+
+**Something that is there already** doesn't have to be described again. `like` takes everything over from a thing in the same room, or in another one of the mission as `"room/thing"`, together with what is on it:
+
+```json
+"doorman": { "like": "lobby/valet", "at": [3, 2] },
+"east door": { "like": "west door", "at": [4, 6] }
+```
+
+If the west door has a `west door handle`, the east door now has an `east door handle`. Its `at`, and whether it is `hidden`, `on` or `with` something, are never taken over. Anything else you write beside `like` wins. So measure a person once, and use them everywhere.
+
+`"plain": true` at the top of `stage.json` turns all of this off, except `like`. The original has it, because it was tuned by hand before.
+
+### Rooms
 
 Each room can have:
 
@@ -209,8 +242,8 @@ Each room can have:
 - **`puddles`**: rain left on a street or a drink on a floor: `[{ "at": [1.9, -7.2], "size": [1.5, 1], "turn": 25 }]`, with a `height` if the floor has one. The edge is uneven and damp, and what stands around shows in it, people left out. A thing that falls in sends out rings, and so does every drop of a `burst` that is `wet`.
 - **`litter`**: small loose things that lie about, such as leaves, paper or shavings: `[{ "area": [0, 0, 4, 3], "count": 40, "colors": ["#8a7a30"], "size": 0.05 }]`. They cost next to nothing until a `pull` or a bang moves them.
 - **`tunnel`**: in place of a sky, a tunnel to fly through. See [Tunnels and warps](#tunnels-and-warps).
-- **`soles`**: `true` puts a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. The gala does without.
-- **`cinematic`**: `true` lays the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Give it to every room of a scenario, or the light changes from one to the next; `false` leaves out a room on purpose. Lot 13 has it, and the gala does without.
+- **`soles`**: a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. Every room has it unless you say `false`.
+- **`cinematic`**: the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Every room has it unless you say `false`, which leaves out a room on purpose. The gala does without, because it is `plain`.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
 - **`things`**: everything else, props and people alike.
@@ -228,14 +261,15 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `looks` | Other pictures, for when it is doing something. See below |
 | `views` | Pictures of someone from other sides. With them, `"facing"` can also be `"camera"`. See below |
 | `blink` | The front of someone again, with their eyes shut. See below |
-| `idle` | `true` for someone who breathes, blinks and looks aside now and then while they stand still, or `"seated"` on a chair. See below |
+| `idle` | Someone breathes, blinks and looks aside now and then while they stand still. People do it by themselves. `"seated"` for somebody on a chair, `false` for somebody who is stiff or dead. See below |
 | `settles` | How many seconds someone who is `idle` stands before they glance aside, after they walked, spoke or posed: `2`. Without it they may look away for a moment between two things they do |
 | `gestures` | What someone who is `idle` does now and then. See below |
 | `stride` | Metres that one step covers in the pictures of them walking. See below |
 | `pace` | How many metres a second they walk, or walk and hurry: `1.2` or `[1.2, 3.4]`. See below |
 | `changes` | Pictures in between two others, such as someone turning round. See below |
 | `eyes` | Where their eyes are on `art`. See below |
-| `crisp` | `true` for whoever talks to the person on the feed: the smoothing leaves their pixels clearer, so that their face can be read. Give it to them in every room they are in, so that they look the same everywhere. Everybody else stays soft, and so stays in the background |
+| `crisp` | The smoothing leaves their pixels clearer, so that their face can be read. Whoever has a line gets it by themselves, in every room they are in. `false` for somebody who only calls out from afar. Everybody else stays soft, and so stays in the background |
+| `like` | Another thing to take everything over from. See [What you don't have to write](#what-you-dont-have-to-write) |
 | `label` | The name on its stand-in box. If a thing has the same name as someone in `people`, the box also shows when they talk |
 | `hidden` | Not there until the `appear` move |
 | `floats` | Pieces of it float when they end up in water |
@@ -394,7 +428,23 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 
 `art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop`, `tug`, `palm` (something small lies in the hand) and `pen` (held between finger and thumb to write or draw, or for a lipstick). An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
-The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors:
+The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors.
+
+#### Doors
+
+To walk up to a door, open it and go through, write one beat:
+
+```json
+{ "through": "west door", "to": "inside", "look": "dealer's face", "heels": true }
+```
+
+It needs a door with a `swing`, a handle that is `on` the door, and an arm in the room. The game works out the rest from where they are: where they stop, which hand goes for the handle and when, the sound, and how they walk on while the door still swings open. The hand sets off a second before the feet arrive, and nobody stands still in between. All of that was tuned by eye on the four doors of the painters, and it is the same for every door.
+
+- `via` is the way to the door, and `look` what they face once they are through. Leave out `heels` for somebody who isn't heard.
+- `by` names an arm, `handle` a handle, and `degrees` how far it is pressed down, 40 if you leave it out.
+- It is for a door that is pushed. If the door opens towards them, the checker's play-through says so: turn its `swing` round.
+
+For a door that is pulled, a lid or a car, put it together yourself:
 
 ```json
 { "move": "reach", "thing": "right arm", "to": [-0.085, 0.12, -0.13], "on": "door handle", "pose": "grip" },
@@ -404,7 +454,7 @@ The moves `reach` and `unlatch` do the rest. They are timed from films of real p
 ] }
 ```
 
-That is somebody who already stands at the door. Somebody who comes walking doesn't stop first, so all of it goes beside the walk that leads there, with `onward`:
+That is somebody who already stands at the door. Somebody who comes walking doesn't stop first, so all of it goes beside the walk that leads there, with `onward`. This is what `through` does, written out:
 
 ```json
 { "together": [

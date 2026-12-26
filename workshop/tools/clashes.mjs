@@ -3,21 +3,22 @@
 // sinking into the floor, things that jump, and falls that are too fast or too slow.
 // Plays every scene without drawing it.
 //
-//   node workshop/tools/clashes.mjs <scenario> [--scenes "hired,sold"] [--all] [--game <folder>]
+//   node workshop/tools/clashes.mjs <scenario> [--scenes "hired,sold"] [--all] [--short] [--game <folder>]
 //
 // It looks at the real shape of every model and box. Lists what is deep enough
 // to show, and with --all the rest too. Film the seconds it names and look:
-// some of it nobody can see, such as a buyer whose feet are in a ramp.
+// some of it nobody can see, such as a buyer whose feet are in a ramp. --short
+// puts everything on one line, as ready.mjs needs it.
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { open, options } from './game.mjs';
+import { open, options, playEveryScene } from './game.mjs';
 
-const { words: [name], game: folder, scenes: only, all } = options(process.argv.slice(2), ['all']);
+const { words: [name], game: folder, scenes: only, all, short } = options(process.argv.slice(2), ['all', 'short']);
 if (!name) throw new Error('Usage: node workshop/tools/clashes.mjs <scenario> [--scenes "one,another"] [--all]');
 const world = await open(name, folder);
-const { root, scenario, project, routes, autoplay, newGame, config: { FEED, FRAMES_PER_SECOND } } = world;
+const { root, project, config: { FEED, FRAMES_PER_SECOND } } = world;
 const part = (file) => import(pathToFileURL(join(root, file)));
 const [{ place }, { isShown }, { solidFrom }] = await Promise.all([part('engine/renderer.js'), part('engine/mounts.js'), part('engine/solids.js')]);
 const wanted = only?.split(',').map((scene) => scene.trim());
@@ -228,43 +229,32 @@ function farFromWall([x, y, z], { from, to, height, base = 0, doorways = [] }) {
 }
 
 /** Does it fall as things really do? */
-function weigh({ beat, seconds }, game, now) {
-  if (beat.move !== 'fall' || !game) return;
-  const { stage, player: { sceneId: scene } } = game;
+function weigh({ beat, seconds }, { stage }, { scene, seconds: now }) {
+  if (beat.move !== 'fall') return;
   const high = stage.thing(beat.thing).at[1] - (beat.onto ? stage.place(beat.onto)[1] : 0);
   const pull = (2 * high) / seconds ** 2;
   if (high > 0.3 && (pull < LIGHTEST || pull > HEAVIEST)) note(scene, `${beat.thing} falls ${high.toFixed(1)} m in ${seconds} s instead of ${Math.sqrt((2 * high) / 9.8).toFixed(2)}`, now, 1);
 }
 
-const played = new Set();
-const isEnding = ([id]) => Boolean(scenario.scenes[id].result);
-for (const [id, answers] of [...routes(scenario)].sort((a, b) => isEnding(b) - isEnding(a))) {
-  if (wanted ? !wanted.includes(id) : played.has(id)) continue; // the ways to the endings go through almost everything
-  const done = new Set(played);
-  let game = null;
-  let [reached, last, seconds, before] = [false, null, 0, null];
-  const watched = (scene) => !done.has(scene) && (!wanted || wanted.includes(scene));
-  game = newGame({ onMove: (move) => game && watched(game.player.sceneId) && weigh(move, game, seconds) });
-  const over = ({ player }) => player.phase === 'ending' || (reached && (player.sceneId !== id || Boolean(player.question)));
-  autoplay(game, answers, over, () => {
-    const { player: { sceneId: scene } } = game;
-    if (scene !== last) [last, seconds, before] = [scene, 0, null];
-    seconds += 1 / FRAMES_PER_SECOND;
-    reached ||= scene === id;
-    played.add(scene);
-    before = watched(scene) ? look(game, seconds, before) : null;
-  });
-}
+const played = playEveryScene(world, {
+  only: wanted,
+  settings: (run) => ({ onMove: (move) => run.moment() && weigh(move, run.game, run.moment()) }),
+  eachFrame(game, scene, seconds, run) {
+    const before = run.scene === scene ? run.before : null;
+    Object.assign(run, { scene, before: look(game, seconds, before) });
+  },
+});
 
 let count = 0;
 for (const [scene, list] of found) {
   const worth = [...list].filter(([what, { amount }]) => amount > (/^Carter|falls|jumps/.test(what) ? 0 : DEEP)).sort((a, b) => b[1].amount - a[1].amount);
   if (!worth.length) continue;
   count += worth.length;
-  console.log(`\n${scene}`);
+  if (!short) console.log(`\n${scene}`);
   for (const [what, { from, to, amount, worst }] of worth) {
     const deep = /^Carter|falls/.test(what) ? '' : `, ${amount < 1 ? `${(amount * 100).toFixed(0)} cm` : `${amount.toFixed(1)} m`}`;
-    console.log(`   ${from.toFixed(1)} to ${to.toFixed(1)} s  ${what}${deep}${to - from > 0.2 ? `, worst at ${worst.toFixed(1)}` : ''}`);
+    if (short) console.log(`${scene}: ${from.toFixed(1)} s, ${what}${deep}`);
+    else console.log(`   ${from.toFixed(1)} to ${to.toFixed(1)} s  ${what}${deep}${to - from > 0.2 ? `, worst at ${worst.toFixed(1)}` : ''}`);
   }
 }
-console.log(`\n${count} clashes in ${wanted ? wanted.length : played.size} scenes`);
+if (!short) console.log(`\n${count} clashes in ${played.length} scenes`);

@@ -12,13 +12,19 @@ What the game is made with. **Nothing here is part of the game**: it never loads
 
 Run them from the game's folder. All but the last two need only Node, version 20 or later, like the game.
 
+**Before a pull request, one command runs all the checks: `npm run ready`.** It lists only what your change made worse, compared with `main`.
+
 | Command | Does | Takes about |
 | --- | --- | --- |
 | `node workshop/tools/timeline.mjs gala bust` | Lists every move, line and sound of a scene with its second | 1 second |
 | `node workshop/tools/film.mjs gala bust sheet.png --from 26 --to 31` | A sheet of pictures, exactly as the game shows them | 10 seconds |
 | `node workshop/tools/film.mjs gala bust bust.mp4` | A film. Needs `ffmpeg` | 1 minute |
 | `node workshop/tools/film.mjs gala doors wait.png --waiting 3` | Also what happens while the player thinks. `--names` writes on boxes what they are | 10 seconds |
-| `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 30 seconds |
+| `npm run ready` or `node workshop/tools/ready.mjs lot-13` | All the checks below that find something, on your version and on `main`, and the tests. `--everything` lists what was there before you too, for a new mission or a review. `--speed` also compares how fast it draws | 7 minutes a mission |
+| `node workshop/tools/tuning.mjs lot-13` | Finds the fine-tuning a scene still lacks: walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, replies that give the answer away. `--scenes "arrival,bust"` for only some | 1 minute |
+| `node workshop/tools/heads.mjs lot-13 dealer heads.png` | All heads of one person side by side, to find a face or a collar that changes. `--whole` for whole figures | 1 second |
+| `node workshop/tools/peek.mjs lot-13 salon 5 out.png "-20,3,12 > -26,1,20"` | Looks at second 5 of a scene from anywhere, for a lamp that hangs in the air or a hand that may not touch | 5 seconds |
+| `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 1 minute |
 | `node workshop/tools/angles.mjs gala` | Finds people whose picture doesn't fit the way they walk. `--scenes "arrival,salon"` for only some, `--all` for every walk | 1 minute |
 | `node workshop/tools/steps.mjs gala` | Finds people whose legs go too fast for a real person, or whose feet slide. `--all` for every walk | 1 minute |
 | `node workshop/tools/clashes.mjs lot-13` | Finds things that go into each other, Carter's eyes or body going through something, people walking through walls, things that sink into the floor or jump, and falls at the wrong speed. `--scenes "hired,sold"` for only some | 1 to 2 minutes, 10 seconds for one scene |
@@ -30,7 +36,9 @@ Run them from the game's folder. All but the last two need only Node, version 20
 
 How long things take was measured on a cloud computer with four processors. Every tool explains itself in its first lines.
 
-`game.mjs` is what the others share: it runs the real game without a browser. Use it for a tool of your own.
+`game.mjs` is what the others share: it runs the real game without a browser. Use it for a tool of your own. `playEveryScene` in it plays every scene once from beginning to end.
+
+**A tool of your own that finds mistakes** prints one line for each with `--short`, the scene first, and gets its name in `TOOLS` in `ready.mjs`. Then everybody's changes are checked by it.
 
 ### Setting up the two for pictures
 
