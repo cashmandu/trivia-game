@@ -5345,62 +5345,6 @@
           "model": "models/picture-lamp.json",
           "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"eye of spheres frame"}
         },
-        "rising rose frame": {
-          "label": "Frame",
-          "shape": "model",
-          "size": [0.755,0.982,0.06],
-          "at": [-43.958,1.529,21.32],
-          "facing": "east",
-          "color": "#b98a3e",
-          "model": "models/frame-oval.json"
-        },
-        "rising rose": {
-          "label": "Painting",
-          "shape": "box",
-          "size": [0.619,0.844,0.0005],
-          "at": [-43.978,1.598,21.32],
-          "facing": "east",
-          "color": "#d9d3c4",
-          "sides": {"front":"art/dali-rising-rose.png","back":"art/dali-rising-rose.png"}
-        },
-        "rising rose lamp": {
-          "label": "Picture lamp",
-          "shape": "model",
-          "size": [0.32,0.105,0.235],
-          "at": [-43.875,2.491,21.32],
-          "facing": "east",
-          "color": "#17161b",
-          "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.79,21.32],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"rising rose frame"}
-        },
-        "sleeping moon frame": {
-          "label": "Frame",
-          "shape": "model",
-          "size": [1.059,0.917,0.06],
-          "at": [-43.958,1.392,25.12],
-          "facing": "east",
-          "color": "#b98a3e",
-          "model": "models/frame-hexagon.json"
-        },
-        "sleeping moon": {
-          "label": "Painting",
-          "shape": "box",
-          "size": [0.924,0.801,0.0005],
-          "at": [-43.978,1.448,25.12],
-          "facing": "east",
-          "color": "#d9d3c4",
-          "sides": {"front":"art/dali-sleeping-moon.png","back":"art/dali-sleeping-moon.png"}
-        },
-        "sleeping moon lamp": {
-          "label": "Picture lamp",
-          "shape": "model",
-          "size": [0.32,0.105,0.235],
-          "at": [-43.875,2.288,25.12],
-          "facing": "east",
-          "color": "#17161b",
-          "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,1.59,25.12],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"sleeping moon frame"}
-        },
         "elephant lake frame": {
           "label": "Frame",
           "shape": "model",

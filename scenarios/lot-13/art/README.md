@@ -493,8 +493,6 @@ New pictures again, not copies. Their frames are 3D models of the same shape. A 
 | Picture | Size in metres | Shape and frame | Shows | After |
 | --- | --- | --- | --- | --- |
 | `dali-eye-of-spheres` | 1.00 x 1.00 | round, `frame-round` | an eye made of balls over the sea | Galatea of the Spheres |
-| `dali-rising-rose` | 0.62 x 0.84 | oval, `frame-oval` | a rose rising like the sun | Meditative Rose |
-| `dali-sleeping-moon` | 0.92 x 0.80 | six-sided, `frame-hexagon` | the moon asleep on crutches | Sleep |
 | `dali-elephant-lake` | 2.00 x 0.62 | very long, `frame-panorama` | boats that look like elephants in the water | Swans Reflecting Elephants |
 | `dali-lady-of-flowers` | 0.80 x 1.25 | round top, `frame-arch` | a lady with flowers for a head and drawers in her chest | The Burning Giraffe |
 | `dali-butterfly-mill` | 0.90 x 0.90 | on its corner, `frame-diamond` | a windmill with butterflies for sails | Ship with Butterfly Sails |
