@@ -45,5 +45,5 @@ const keys = (list, ease = smooth) => (n) => {
 const local = (thing, p) => place({ ...thing, shape: 'model', mount: null }, p, cam);
 const YAW = 180; // facing north
 const tapeThing = { at: TAPE_AT, size: tape.BOX, roll: ROLL, yaw: YAW };
-const end = (state) => { const { end: [y, z] } = tape.mix(state); return local(tapeThing, [0, y + tape.MID, z - 0.002]); };
+const end = (state) => { const { end: [x, y, z] } = tape.mix(state); return local(tapeThing, [x, y + tape.MID, z - 0.002]); };
 export { eyes, spotOn, HOLD, px, ends, keys, smooth, lerp, end, tape, cam, view, project, X, FACE, ROLL, F, game, local, add, sub, TAPE_AT };

@@ -26,7 +26,7 @@ export function inRoom([across, up], behind = 0) {
 }
 const local = (thing, p) => place({ ...thing, shape: 'model', mount: null }, p, cam);
 const TAPE = { at: [X, 1.51 - tape.MID, FACE], size: tape.BOX, roll: ROLL, yaw: 180 };
-export const tapeEnd = (state) => { const { end: [y, z] } = tape.mix(state); return local(TAPE, [0, y + tape.MID, z - 0.002]); };
+export const tapeEnd = (state) => { const { end: [x, y, z] } = tape.mix(state); return local(TAPE, [x, y + tape.MID, z - 0.002]); };
 export const onTape = (s) => { const [y, z] = tape.lying(s); return local(TAPE, [0, y + tape.MID, z]); };
 export const BANANA = { at: [X, 1.486, FACE + 0.026], size: [0.222, 0.098, 0.045], roll: ROLL, yaw: 180 };
 export const onBanana = (p, at = BANANA.at, roll = ROLL) => local({ ...BANANA, at, roll }, p);
