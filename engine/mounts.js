@@ -23,7 +23,10 @@ export function mount(things, defs) {
 }
 
 /** Is it to be seen? It never is without what it is on or with. */
-export const isShown = (thing) => thing.visible && (!thing.mount || isShown(thing.mount.by)) && (!thing.with || isShown(thing.with));
+export const isShown = (thing) => thing.visible && (!thing.mount || isShown(thing.mount.by)) && (!thing.with || (isShown(thing.with) && (!thing.during || isIn(thing.with, thing.during))));
+
+/** Does someone hold a pose, with the pictures on the way to it behind them? Their hands on a table are only there then. */
+const isIn = ({ pose, change }, wanted) => pose === wanted && !change;
 
 const SURFACES = ['floors', 'ceilings', 'walls', 'puddles'];
 const changing = new WeakMap(); // by room: the things its walls and floors are with, and how it looks without some of them
@@ -52,12 +55,6 @@ export function roomNow(room, things) {
 
 /** Which way a thing faces, in degrees, everything it is on included. */
 export const facingOf = (thing) => (thing.mount ? thing.mount.yaw + facingOf(thing.mount.by) : thing.yaw);
-
-/** What the speedometer of a vehicle shows, for the vehicle or any part of it: kilometres an hour. */
-export function speedometer(thing) {
-  while (thing.mount) thing = thing.mount.by;
-  return thing.speed * 3.6;
-}
 
 /**
  * How far a flat picture on something is turned like a wheel. `upright` is how

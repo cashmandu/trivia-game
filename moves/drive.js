@@ -1,5 +1,5 @@
 import { toDegrees, toRadians, turnBetween } from '../engine/camera.js';
-import { facingOf, speedometer } from '../engine/mounts.js';
+import { facingOf } from '../engine/mounts.js';
 import { between, journey, smooth } from './ease.js';
 import { bendThrough } from './bend.js';
 
@@ -13,13 +13,15 @@ const TAKING_HOLD = 0.6; // seconds until the wheel has caught up with the first
 const NEEDLE = 7; // degrees the needle of a dial turns for each metre a second
 const FULL = 200; // and the furthest it goes
 const DIAL = 270; // degrees from one end of a dial to the other, for a needle that says how fast the far end is
+const REVS = 90; // degrees the needle of a rev counter climbs from where it idles until the car changes gear
+const CHANGING = 2.5; // kilometres an hour it gains or loses while it changes gear
 const INSTANT = 0.01; // part of a drive over which its speed is measured
 const WHEELBASE = 0.6; // the front wheels to the back ones, for a vehicle without wheels of its own, out of its length
 const CRUSH = 0.7; // metres it still goes once it has hit something
 
 export default {
   name: 'drive',
-  about: 'A vehicle drives to a place in smooth bends, its nose along the road. Its parts that are a "wheel" or "front wheel" roll and steer with it, a "steering wheel" turns to match, and a "needle" shows the speed.',
+  about: 'A vehicle drives to a place in smooth bends, its nose along the road. Its parts that are a "wheel" or "front wheel" roll and steer with it, a "steering wheel" turns to match, and a "needle" shows the speed or how fast the engine turns.',
   settings: {
     thing: { type: 'thing', required: true },
     via: { type: 'places', default: [], about: 'places to pass through on the way' },
@@ -57,7 +59,7 @@ export default {
       const [before, after] = [Math.max(0, t - INSTANT), Math.min(1, t + INSTANT)];
       const speed = (metres(after) - metres(before)) / Math.max((after - before) * seconds, 0.001);
       vehicle.at = bend.at(along);
-      vehicle.speed = t < 1 || settings.rollingOut ? speed : 0;
+      const shown = t < 1 || settings.rollingOut ? speed * 3.6 : 0; // kilometres an hour
       yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
       vehicle.yaw = yaw;
       const held = settings.rollingIn ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
@@ -68,7 +70,7 @@ export default {
           return;
         }
         if (part.part === 'needle') {
-          part.roll = part.rests - (part.fastest ? Math.min(1, speedometer(vehicle) / part.fastest) * DIAL : Math.min(FULL, speed * NEEDLE));
+          part.roll = part.rests - (climbOf(part, shown) ?? Math.min(FULL, speed * NEEDLE));
           return;
         }
         // A wheel on the left turns the other way round, as seen from its own side.
@@ -80,6 +82,16 @@ export default {
     };
   },
 };
+
+/** Degrees the needle of a dial has gone up from where it rests, at a speed in kilometres an hour, or null if it doesn't know its dial. */
+function climbOf({ fastest, gears }, speed) {
+  if (gears) return revsAt(speed, gears) * REVS;
+  return fastest ? Math.min(1, speed / fastest) * DIAL : null;
+}
+
+/** How fast the engine turns at a speed, from 0 when it idles to 1 when it is time for the next gear. */
+const revsAt = (speed, gears) =>
+  Math.min(1, gears.reduce((revs, top, i) => between(revs, speed / top, i && smooth(Math.max(0, Math.min(1, (speed - gears[i - 1]) / CHANGING + 0.5)))), speed / gears[0]));
 
 const partsOf = (stage, vehicle) => [...stage.things.values()].filter(({ part, mount }) => part && mount?.by === vehicle);
 

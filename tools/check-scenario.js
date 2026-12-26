@@ -112,8 +112,7 @@ function checkBasics(scenario, rooms, errors) {
     if (![undefined, true, false].includes(room.cinematic)) errors.push(`"cinematic" in room "${roomName}" needs to be true or false`);
     const other = Object.keys(rooms).find((name) => rooms[name].cinematic === true);
     if (room.cinematic === undefined && other) errors.push(`room "${roomName}" has no "cinematic", but room "${other}" does, so the light would change from one to the next; give it true, or false if that is meant to be`);
-    for (const { text, font, on, shows } of room.signs ?? []) {
-      if (shows !== undefined && (shows !== 'speed' || !on || text !== undefined)) errors.push(`a sign in room "${roomName}" has "shows", which can only be "speed", "on" a vehicle or a part of one, and without a "text"`);
+    for (const { text, font, on } of room.signs ?? []) {
       if (on && !room.things?.[on]) errors.push(`the sign "${text}" in room "${roomName}" is on "${on}", which is not in the room`);
       const missing = (font === undefined ? missingLetters : lettersMissing)(text ?? '');
       if (![undefined, 'ornate', 'either'].includes(font)) errors.push(`the sign "${text}" in room "${roomName}" has unknown font "${font}"; use "ornate", "either" or leave it out`);
@@ -175,10 +174,12 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.on !== undefined && !room.things[thing.on]) errors.push(`${where} is on "${thing.on}", which is not in the room`);
       if (thing.on !== undefined && isOnItself(room.things, thingName)) errors.push(`${where} is on something that is on it`);
       if (thing.with !== undefined && !room.things[thing.with]) errors.push(`${where} is there with "${thing.with}", which is not in the room`);
+      if (thing.during !== undefined && !lookOf(room.things[thing.with]?.looks?.[thing.during])) errors.push(`${where} is there "during" the pose "${thing.during}", so it needs to be "with" someone who has that in "looks"`);
       if (room.things[thing.with]?.with !== undefined) errors.push(`${where} is there with "${thing.with}", which comes and goes with something itself; name that instead`);
       if (thing.part !== undefined && !VEHICLE_PARTS.includes(thing.part)) errors.push(`${where} has unknown part "${thing.part}"; use ${VEHICLE_PARTS.join(', ')}`);
       for (const key of ['part', 'upright']) if (thing[key] !== undefined && !thing.on) errors.push(`${where} has "${key}", so it needs to be "on" something`);
       if (thing.fastest !== undefined && !(thing.part === 'needle' && thing.fastest > 0)) errors.push(`${where} has "fastest", so it needs to be a "needle", and that a speed in kilometres an hour`);
+      if (thing.gears !== undefined && !(thing.part === 'needle' && thing.gears.length && thing.gears.every?.((top, i) => top > (thing.gears[i - 1] ?? 0)))) errors.push(`${where} has "gears", so it needs to be a "needle", and those a list of speeds in kilometres an hour that go up`);
       if (thing.hinge !== undefined && !['left', 'back'].includes(thing.hinge)) errors.push(`${where} needs "hinge" to be "left", for a door, or "back", for a lid`);
       if (['springs', 'dangles', 'slips'].filter((key) => thing[key]).length > 1) errors.push(`${where} can only have one of "springs", "dangles" and "slips"`);
       if (thing.springs !== undefined && typeof thing.springs !== 'boolean') errors.push(`${where} needs "springs" to be true or false`);

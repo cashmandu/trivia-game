@@ -43,6 +43,7 @@ People are flat painted figures that always face the camera, in a room that is 3
 - **One picture of the body, 3 to 6 pictures of the mouth.** The outline doesn't change by a single pixel.
 - Three mouths are enough: shut, half open, open. Store each once, and list the order they show in with `order`. The order in use is shut, half, open, half, open, shut, half, open, open, half, open, shut.
 - The mouth is shut at the start, in pauses and at the end.
+- **The first picture of a talk strip is the picture they stood in, pixel by pixel.** Talk pictures from another sheet are another drawing, and five people turned into somebody else as they opened their mouths. Take only the mouth from them and set it on the standing picture ([`speaking_faces.py`](../../workshop/archive/people/speaking_faces.py)). `tuning.mjs` names everybody for whom more than 1% changes.
 - **An open mouth is small and soft.** The upper lip stays where it is and the lower lip goes down. Only about three pixels are dark, in a brown red and not black, with shades of the face round them. A wide dark bar right under the nose looks like a moustache. [`mouth.py`](../../workshop/archive/takes/concierge/lot-13/mouth.py) sets the concierge's pixel by pixel.
 - **No head bob while talking.** A `nod` comes before or after the line: the head goes down 3.5 cm in front of the collar in a quarter of a second, the eyes shut, and it comes back up slower. Nothing else moves.
 - One pose per line. It stays up for 0.8 seconds after the line, in case the person goes on.
@@ -130,6 +131,17 @@ It takes about a second, and every part of it shows:
 5. The other hand closes, and keeps the thing in sight until it is put away.
 
 What went wrong before: a banana that jumped 31 cm from her glove to somebody's hip in one picture, while he never lifted a hand. `tuning.mjs` finds jumps like that. Also look at the last pictures after a hand went down: whatever it held goes down with it and never stays behind at the edge of the picture.
+
+### Hands at work on a table
+
+A person is one flat picture, so somebody who stands behind a counter has their hands behind it as well, below its top. Someone who types, writes, deals cards or pours a drink there needs two pictures:
+
+1. **Themselves with both arms bent, without the forearms.** It goes in `looks`, under a pose that is free, such as `grip`.
+2. **Their forearms and hands,** a thing of its own: a `panel` with `"soft": true` and [`with` and `during`](../../scenarios/README.md#things-that-come-and-go-together), so that it comes and goes with that pose by itself. Its base is at the tips of the fingers, a finger's thickness over the keys, and `tip` leans it back to the elbows, about -75 degrees. So it lies where real forearms do, and the hands stay on the keys from wherever one looks.
+
+Only the hands move, and the forearms a little with them, in 3 or 4 pictures at 6 a second, never both down at once for long. Put what they work on 20 to 30 cm from the edge on their side. A screen may hide the hands, but not the way to them: one has to see a forearm that comes over the edge of the table and goes on to the keys. Add pictures in between (`changes`) for the hands on the way there, and look at it from above with `workshop/tools/peek.mjs`, because from the front one can't tell whether the fingers are on the keys or beside them. The concierge in Lot 13 does all of this. [`keys.py`](../../workshop/archive/takes/concierge/lot-13/keys.py) made his pictures out of his own sleeves and gloves, and works out where the panel goes.
+
+What went wrong before: he typed with an arm that hung down behind the counter, while his keyboard stood on top of it.
 
 ### Edges that stay whole
 

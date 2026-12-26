@@ -16,7 +16,6 @@ const WALNUT = { color: '#6d452a', shine: 0.3 };
 const SLATS = { size: [0.1, 12], joint: 0.022, colors: ['#74492c', '#6b4328', '#7b4f31', '#6f462a'], gap: '#2c190d', rough: 0, uneven: 0 }; // like the walls
 const BRASS = { color: '#c2974e', shine: 0.7, mirror: 0.3 };
 const BLACK = { color: '#232125', shine: 0.5, mirror: 0.06 };
-const SILVER = { color: '#9b9ea3', shine: 0.5, mirror: 0.08 };
 const GOLD = { color: '#e2b552', shine: 0.6, mirror: 0.15 };
 
 function save(name, about, size, parts) {
@@ -38,29 +37,30 @@ function save(name, about, size, parts) {
   ]);
 }
 
-// --- The computer, its screen to the south: a thin panel, low on its bent foot. Its back is what guests see. It is just
-// high enough to hide the hands of whoever types, and leaves their chest and face in view. ---
+// --- The computer, its screen to the south: a thin black panel, low on its bent foot. Its plain back is what guests see. It is
+// just high enough to hide the keyboard and the hands on it, and leaves the arms, chest and face of whoever types in view. ---
+const NIGHT = { color: '#26252b', shine: 0.3 }; // lighter than black, or its edges, its neck and the keys can't be told apart
+const DEEP = { color: '#17161a', shine: 0.35 };
 {
   const LOW = 0.035; // how far the panel is above the counter
   const front = (name, size, [x, y, z], style) => block(name, size, [x, y + LOW, z], style);
-  save('lobby-computer', 'A modern all-in-one computer: a thin silver panel on a low foot, a brass disc on its back, and a lit screen in front.', [0.58, 0.39, 0.2], [
-    front('panel', [0.57, 0.35, 0.016], [0, 0, 0], SILVER),
-    front('back', [0.5, 0.29, 0.014], [0, 0.03, 0.014], SILVER),
+  save('lobby-computer', 'A modern all-in-one computer: a thin black panel on a low foot, with a plain back, and a lit screen in front.', [0.58, 0.39, 0.2], [
+    front('panel', [0.57, 0.35, 0.016], [0, 0, 0], NIGHT),
+    front('back', [0.5, 0.29, 0.014], [0, 0.03, 0.014], NIGHT),
     front('bezel', [0.55, 0.32, 0.004], [0, 0.02, -0.0095], { color: '#17181c', shine: 0.5 }),
     front('screen', [0.52, 0.29, 0.004], [0, 0.035, -0.0125], { color: '#c9dcec', glow: true }),
     front('bar', [0.52, 0.04, 0.003], [0, 0.285, -0.014], { color: '#3c5a78', glow: true }),
     range(5).map((i) => front('name on the list', [0.26 + 0.05 * ((i * 3) % 4), 0.014, 0.003], [-0.06 + 0.025 * ((i * 3) % 4), 0.245 - i * 0.04, -0.014], { color: i === 2 ? '#c2974e' : '#7d93a8', glow: true })),
-    { name: 'disc', tube: [[0, LOW + 0.205, 0.02, 0.054], [0, LOW + 0.205, 0.026, 0.054]], round: 14, steps: 1, facets: true, ...BRASS },
-    block('neck', [0.13, 0.15, 0.012], [0, 0.005, 0.045], SILVER, { turn: [-6, 0, 0] }),
-    block('foot', [0.2, 0.01, 0.17], [0, 0, 0.005], SILVER),
+    block('neck', [0.13, 0.15, 0.012], [0, 0.005, 0.045], DEEP, { turn: [-6, 0, 0] }),
+    block('foot', [0.2, 0.01, 0.17], [0, 0, 0.005], DEEP),
   ]);
 }
 
-// --- A keyboard and a mouse, for whoever sits to their south. ---
-save('lobby-keyboard', 'A flat keyboard with a mouse beside it.', [0.62, 0.035, 0.14], [
-  block('board', [0.43, 0.014, 0.125], [-0.09, 0, 0], SILVER),
-  block('keys', [0.41, 0.006, 0.105], [-0.09, 0.014, 0], { color: '#e6e6e6', speckle: ['#eeeeee', '#dadadc', '#c6c7ca'], grain: [0.02, 0.05, 0.02] }),
-  { name: 'mouse', ball: [0.062, 0.05, 0.11], at: [0.24, 0.008, 0], round: 8, steps: 5, ...SILVER },
+// --- A black keyboard and a mouse, for whoever sits to their south. ---
+save('lobby-keyboard', 'A flat black keyboard with a black mouse beside it.', [0.62, 0.035, 0.14], [
+  block('board', [0.43, 0.014, 0.125], [-0.09, 0, 0], DEEP),
+  block('keys', [0.41, 0.006, 0.105], [-0.09, 0.014, 0], { color: '#3b3a42', speckle: ['#3f3e46', '#35343c', '#4a4952'], grain: [0.02, 0.05, 0.02] }),
+  { name: 'mouse', ball: [0.062, 0.05, 0.11], at: [0.24, 0.008, 0], round: 8, steps: 5, ...NIGHT },
 ]);
 
 // --- The machine that makes the key cards: a black box with a slot in its top. ---

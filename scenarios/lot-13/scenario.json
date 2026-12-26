@@ -100,7 +100,7 @@
         {
           "together": [
             {"move":"cover","with":"dark","amount":0,"seconds":1},
-            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"seconds":10.2},
+            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"seconds":10.2},
             {"move":"drive","thing":"small car","to":[40,-12],"rollingIn":true,"rollingOut":true},
             {"inOrder":[{"pause":4.4},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
@@ -427,7 +427,7 @@
     "on the list": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Agent C-… I mean, I’m Cornucopia Vanderschnoot."},
+        {"together":[{"speaker":"carter","line":"Agent C-… I mean, I’m Cornucopia Vanderschnoot."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
         {"together":[{"move":"pose","thing":"concierge","pose":"grip"},{"inOrder":[{"pause":0.2},{"sound":"audio/typing.mp3"}]}]},
         {"pause":1.4},
         {"move":"pose","thing":"concierge","pose":"stand"},

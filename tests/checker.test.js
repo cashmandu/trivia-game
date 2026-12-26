@@ -35,7 +35,7 @@ const mistakes = {
     (_, rooms) => (Object.values(rooms)[0].signs = [{ text: 'EXIT ©', font: 'ornate' }]),
     /no "©" in the sign "EXIT ©"/,
   ],
-  'a sign that shows the speed of nothing': [(_, rooms) => (Object.values(rooms)[0].signs = [{ shows: 'speed' }]), /"shows", which can only be "speed", "on" a vehicle/],
+  'gears that go down': [(_, rooms) => Object.assign(Object.values(Object.values(rooms)[0].things)[0], { part: 'needle', gears: [20, 10] }), /has "gears", so it needs to be a "needle"/],
   'a dial on something that is no needle': [(_, rooms) => (Object.values(Object.values(rooms)[0].things)[0].fastest = 60), /has "fastest", so it needs to be a "needle"/],
   'a scene nothing leads to': [({ scenes }) => (scenes.lost = { beats: [], result: 'success' }), /"lost": nothing leads here/],
   'a correct answer that is not an option': [({ scenes }) => (scenes.gate.question.correct = 'Z'), /"correct" is "Z"/],

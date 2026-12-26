@@ -238,7 +238,7 @@ Each room can have:
 - A floor, ceiling or wall can also have **`art`**, a flat picture that covers it. Add `repeat`, the `[width, height]` in metres of one copy, for stone, tiles or panelling. See [Pictures on walls and floors](#pictures-on-walls-and-floors).
 - A floor or wall can have **`stones`** instead, for paving or a wall of cut stones. See [Walls and streets of stone](#walls-and-streets-of-stone).
 - A floor, ceiling, wall or puddle that is there **`with`** a thing goes when that thing is hidden, and comes back when it appears. So can other things, and one `hide` then clears a whole street: see [Things that come and go together](#things-that-come-and-go-together).
-- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. With `"font": "either"` it is ornate from close by and in plain letters, which are clearer, from afar. The letters stand 4 cm in front of `at`. Lettering is drawn last, over steam and smoke, so keep it away from them. A sign that is `on` a thing, such as the number on a car, goes, turns and hides with it, and its `at` and `facing` are measured like those of [a part](#things-with-parts). `"shows": "speed"` instead of a `text`, on a car or a part of it, is the speed at which that car drives right now, in kilometres an hour.
+- **`signs`**: lettering on a wall, which appears once it is close enough to read. `glow` lights it from inside. With `"font": "ornate"` it is in fancy capitals that fill the sign's `size` and look right from any distance. `color` is the lower half of the letters, `light` the upper half and `shade` their edge. `"plate": null` leaves out the plate, to write on a model, such as a carved board. With `"font": "either"` it is ornate from close by and in plain letters, which are clearer, from afar. The letters stand 4 cm in front of `at`. Lettering is drawn last, over steam and smoke, so keep it away from them. A sign that is `on` a thing, such as the number on a car, goes, turns and hides with it, and its `at` and `facing` are measured like those of [a part](#things-with-parts).
 - **`water`, `shoals`**: ponds you can see into, and the fish in them. See [Water and fish](#water-and-fish).
 - **`puddles`**: rain left on a street or a drink on a floor: `[{ "at": [1.9, -7.2], "size": [1.5, 1], "turn": 25 }]`, with a `height` if the floor has one. The edge is uneven and damp, and what stands around shows in it, people left out. A thing that falls in sends out rings, and so does every drop of a `burst` that is `wet`.
 - **`litter`**: small loose things that lie about, such as leaves, paper or shavings: `[{ "area": [0, 0, 4, 3], "count": 40, "colors": ["#8a7a30"], "size": 0.05 }]`. They cost next to nothing until a `pull` or a bang moves them.
@@ -279,7 +279,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
-| `with` | Only there while another thing is. See [Things that come and go together](#things-that-come-and-go-together) |
+| `with`, `during` | Only there while another thing is, or while that person holds a pose. See [Things that come and go together](#things-that-come-and-go-together) |
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
@@ -559,7 +559,7 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 ```
 
 - `at` and `facing` of a part are measured from the middle of what it is `on`, as if that faced south. So a car's nose is at smaller norths, and east is the driver's left.
-- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"`, `"steering wheel"` or `"needle"`. A needle is that of a dial: it goes up as the car speeds up, and falls back to where its `roll` puts it as the car stops. `fastest` is the speed at the far end of its dial, in kilometres an hour. Without it the needle turns 7 degrees for each metre a second. People drive at 15 to 25 in town, so a dial that ends at 40 to 60 shows it best.
+- `part` tells `drive` what to turn: `"wheel"`, `"front wheel"`, `"steering wheel"` or `"needle"`. A needle is that of a dial: it goes up as the car speeds up, and falls back to where its `roll` puts it as the car stops. `fastest` is the speed at the far end of its dial, in kilometres an hour. Without it the needle turns 7 degrees for each metre a second. People drive at 15 to 25 in town, so a dial that ends at 40 to 60 shows it best. `gears` makes it the needle of a rev counter: the speeds at which the car changes up, such as `[12, 30, 50, 75, 110]`. It climbs from where it idles, drops with each change of gear and climbs again. A car that drives at one speed all the time has needles that stand still, so let it pull away or stop where they can be seen.
 - `covers`, `[width, depth]`, is the ground that the whole keeps in shadow. Any wide model needs it, because without it the shadow is a circle as wide as the model. `false` is for no shadow, such as for the front of a building with a doorway in it.
 - A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
 - A part can `slide` as well. The places are then measured like its `at`, so a hand that slides to a handle `on` a door goes along as the door opens.
@@ -579,6 +579,8 @@ A whole street or the city outside a window is many things, walls and floors. Le
 ```
 
 `{ "move": "hide", "thing": "museum front" }` takes the house away too, and every wall, floor and puddle with `"with": "museum front"`. Unlike a part, something `with` another thing keeps its own place and can move about, and a `hidden` of its own still counts. Do it where nobody can see it happen. It is for what would otherwise be in the way, such as a street right behind a window that looks out over the city, and it saves the time to draw what a scene is done with. What such a thing is `with` can't itself be `with` another.
+
+With `during`, it is only there while the person it is `with` holds that pose, once they have got to it: `"with": "clerk", "during": "grip"`. That is for hands at work on a table, which are a picture of their own: see [Hands at work on a table](../docs/guides/animation.md#hands-at-work-on-a-table).
 
 ### Takes
 
@@ -606,7 +608,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 
 An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
-`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
+`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. A `panel` can be `soft` too, and then it keeps no light out, as other panels do.
 
 ### Weight
 
