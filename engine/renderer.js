@@ -209,11 +209,10 @@ export class Renderer {
    * What goes over the room pixel for pixel: small lettering, labels, things
    * held up and what happens to the lens.
    */
-  drawOver(stage, art, { standIns = true } = {}) {
+  drawOver(stage, art, { standIns = true, lamps = lampsIn(stage, art) } = {}) {
     const { surface } = this;
     const { room } = stage;
     const { ids, held, inRoom } = sorted(stage);
-    const lamps = lampsIn(stage, art);
     const steady = !(stage.warp?.amount > 0); // letters cannot twist along with the room, so they are gone
     if (steady) for (const sign of signsOf(stage)) this.lettersOn(sign, room.ambient, lamps, stage);
     if (standIns && steady) this.labels(inRoom.filter((thing) => thing.shape !== 'mirror' && !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);

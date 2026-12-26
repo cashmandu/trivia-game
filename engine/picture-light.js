@@ -12,16 +12,31 @@ const BEHIND = 0.3; // metres behind the front of a painting that still get its 
 const NEARLY = 0.05; // metres in front of a painting that still count as on it: a lamp close to the wall would take them for far off
 const RELIEF = 0.4; // how much brighter something is that faces the lamp instead of the room, such as the lower edge of a frame
 const STEPS = [-1, -0.5, 0, 0.5, 1];
+const CORNERS = [[0, 0, 0], [1, 0, 0], [1, 1, 1]]; // of something: where these are tells how it hangs
 const ROUND = 16; // corners that the outline of a round frame gets
 
 /**
  * What a lamp lights evenly: the front of one or more things that hang side by
  * side, as numbers seen from the lamp. Null if they are not there. art has the
- * shapes of the things; without it they count as boxes.
+ * shapes of the things; without it they count as boxes. As long as neither the
+ * lamp nor the things move, the lamp with this number keeps the area it had.
  */
-export function areaOf(names, at, toward, half, stage, art) {
+const areasOf = new WeakMap(); // by room, for each lamp
+export function areaOf(names, at, toward, half, stage, art, number = 0) {
   const things = [names].flat().map((name) => stage.things.get(name)).filter(Boolean);
   if (!things.length || !toward) return null;
+  if (!areasOf.has(stage.room)) areasOf.set(stage.room, []);
+  const areas = areasOf.get(stage.room);
+  const asked = [...at, ...toward, half];
+  for (const thing of things) asked.push(art?.get(thing.model)?.solid, ...thing.size, ...CORNERS.flatMap((corner) => place(thing, corner, stage.camera)));
+  const last = areas[number];
+  if (last && last.asked.length === asked.length && last.asked.every((value, i) => value === asked[i])) return last.area;
+  const area = areaFor(things, at, toward, half, stage, art);
+  areas[number] = { asked, area };
+  return area;
+}
+
+function areaFor(things, at, toward, half, stage, art) {
   const [first] = things;
   const from = place(first, [0, 0, 0], stage.camera);
   const ways = [0, 1, 2].map((axis) => place(first, [0, 1, 2].map((i) => (i === axis ? 1 : 0)), stage.camera).map((value, i) => value - from[i]));

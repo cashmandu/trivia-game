@@ -85,7 +85,7 @@ export class RoomLight {
     for (let y = top; y < bottom; y += BLOCK) {
       for (let x = left; x < right; x += BLOCK) {
         const block = { left: x, top: y, right: Math.min(x + BLOCK, right), bottom: Math.min(y + BLOCK, bottom) };
-        if (this.isKnown(renderer, block)) this.again(renderer, block, shadows);
+        if (this.changed !== null && this.isKnown(renderer, block)) this.again(renderer, block, shadows);
         else if (this.locate(renderer, block)) fresh.push(block);
       }
     }
@@ -145,9 +145,10 @@ export class RoomLight {
     this.finish(renderer, left, top, right, bottom, dark, true);
   }
 
-  /** Where in the room is each pixel of a block? Gives false if no lamp can light any of them. */
+  /** Where in the room is each pixel of a block? Gives false if no lamp can light any of them. If nothing is right from last time, it notes that too. */
   locate({ surface: { width }, depth, glow, view }, block) {
-    const { places } = this;
+    const { places, known } = this;
+    const anew = this.changed === null;
     const [eyeX, eyeY, eyeZ] = view.eye;
     const [low, high] = this.boxOf(block.left, block.top, width);
     low.fill(Infinity);
@@ -155,7 +156,12 @@ export class RoomLight {
     for (let y = block.top; y < block.bottom; y++) {
       for (let x = block.left; x < block.right; x++) {
         const index = y * width + x;
-        if (depth[index] === 0 || glow[index]) continue;
+        const lit = depth[index] !== 0 && !glow[index];
+        if (anew) {
+          known[index] = lit ? 0 : 1;
+          if (!lit) this.depth[index] = NOTHING;
+        }
+        if (!lit) continue;
         const forward = 1 / depth[index];
         const aside = ((x + 0.5 - view.centerX) * forward) / view.focal;
         const above = ((view.centerY - y - 0.5) * forward) / view.focal;

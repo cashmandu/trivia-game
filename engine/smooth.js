@@ -5,6 +5,7 @@
 // the lens go on top, pixel for pixel, and stay sharp.
 
 import { Cinematic } from './cinematic.js';
+import { lampsIn } from './lighting.js';
 import { Renderer } from './renderer.js';
 
 const LOOKS = 2; // side by side in a pixel, and as many one above the other
@@ -18,14 +19,16 @@ export class SmoothRenderer {
 
   draw(stage, art, options) {
     const { fine, over } = this;
-    fine.drawRoom(stage, art);
+    const lamps = lampsIn(stage, art);
+    const plain = lamps.map((lamp) => ({ ...lamp })); // as they are before the room notes on them what they see
+    fine.drawRoom(stage, art, { lamps });
     over.view = stage.camera.view(over.surface.width, over.surface.height);
     averaged(fine, over);
     if (stage.room.cinematic) {
       this.cinematic ??= new Cinematic(over.surface.width, over.surface.height);
       this.cinematic.draw(fine, over, stage);
     }
-    return over.drawOver(stage, art, options);
+    return over.drawOver(stage, art, { ...options, lamps: plain });
   }
 }
 

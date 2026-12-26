@@ -9,7 +9,7 @@ import { color } from './surface.js';
 import { place } from './renderer.js';
 
 const [LONG, NARROW] = [0.2, 3]; // metres, and how many times longer than wide, from which a lamp is a strip and not a bulb
-const TAKES_COLOR = 0.25; // how much of the colour of a surface the light that comes off it has
+const TAKES_COLOR = 0.1; // how much of the colour of a surface the light that comes off it has
 const TO_A_VAULT = 0.25; // of its reach, for a beam that lands on nothing the room knows of, such as a vault
 const CLOSEST = { atThing: 0.9, atRoom: 0.45 }; // of the way to what a lamp is meant for: nearer than this its light hardly gets stronger. A panel that lights a room is much stronger on the wall beside it
 const WIDE = 150; // degrees; a wider lamp is there to fill the room, whatever it is aimed at
@@ -27,6 +27,7 @@ const WHOLE = 0.6; // of a room; what lights less than this only lights a patch
 /** The lamps of a room, with the light that comes back off what they shine on. art has the shapes of the lamps. */
 export function realLamps(lamps, stage, art, solidParts) {
   const surfaces = surfacesOf(stage.room, solidParts);
+  surfaces.asked = 0;
   const back = [];
   const direct = lamps.map((lamp) => {
     if (!lamp.aim) return lamp; // it shines everywhere
@@ -34,9 +35,9 @@ export function realLamps(lamps, stage, art, solidParts) {
     const { toward, far } = towardOf(lamp.aim, at, lamp.on, stage);
     const landed = landing(at, toward, lamp.reach, far, surfaces);
     if (lamp.bounce !== 0) back.push({ ...comingBack(lamp, landed), rides: Boolean(lamp.on?.mount) });
-    if (lamp.evenly) return { ...lamp, at, bounce: 0 }; // its reflector makes up for the distance
+    if (lamp.evenly) return { ...lamp, at, toward, bounce: 0 }; // its reflector makes up for the distance
     const closest = far === null ? CLOSEST.atRoom : CLOSEST.atThing;
-    return { ...lamp, at, strip, wide, closest, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
+    return { ...lamp, at, toward, strip, wide, closest, bounce: 0, near: Math.min(lamp.reach, far === null || lamp.spread >= WIDE ? Math.max(far ?? 0, landed.far) : far) };
   });
   const patches = together(back);
   const goesUp = ({ normal, whole, rides }) => normal[1] > 0.95 && whole > WHOLE && !rides;
@@ -255,6 +256,8 @@ function surfacesOf(room, solidParts) {
   if (!laidOut.has(room)) {
     const level = ({ area, height = 0, color: paint }) => ({ area, height, paint });
     laidOut.set(room, {
+      asked: 0, // how many beams have asked where they land in this picture,
+      answers: [], // and for each what it asked last time and what it got
       levels: [...(room.floors ?? []), ...(room.ceilings ?? [])].map(level),
       walls: (room.walls ?? []).flatMap((wall) => solidParts(wall).map((part) => ({ ...part, paint: wall.color }))),
     });
@@ -267,7 +270,17 @@ function surfacesOf(room, solidParts) {
  * colour and how far it is. If the room knows of nothing there, such as with a
  * curtain or a window, that is where the lamp is aimed at, `meant` metres away.
  */
-function landing([x, y, z], [dx, dy, dz], reach, meant, { levels, walls }) {
+function landing(from, way, reach, meant, surfaces) {
+  const number = surfaces.asked++;
+  const asked = [...from, ...way, reach, meant];
+  const last = surfaces.answers[number];
+  if (last && last.asked.every((value, i) => value === asked[i])) return last.answer;
+  const answer = landsOn(from, way, reach, meant, surfaces);
+  surfaces.answers[number] = { asked, answer };
+  return answer;
+}
+
+function landsOn([x, y, z], [dx, dy, dz], reach, meant, { levels, walls }) {
   let far = reach;
   let found = null;
   for (const { area: [west, south, east, north], height, paint } of levels) {

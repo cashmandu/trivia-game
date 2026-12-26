@@ -36,6 +36,12 @@ function roundsOf({ most }, width) {
   return { across, down, steps };
 }
 
+/** How much two places as far away as this belong to one surface. */
+function alike(one, other) {
+  const off = Math.abs(one - other);
+  return off < 0.04 * other ? 1 : off < 0.12 * other ? 0.15 : 0.0001;
+}
+
 export class Corners {
   /** The size of the picture on the feed. */
   constructor(width, height) {
@@ -233,17 +239,13 @@ export class Corners {
         const shines = (glow[from] === 1) + (glow[from + 1] === 1) + (glow[from + finer] === 1) + (glow[from + finer + 1] === 1);
         if (shines === 4) continue;
         const aside = x === 0 ? 0 : x & 1 ? 0.25 : 0.75;
-        let sum = 0;
-        let weight = 0;
-        for (let k = 0; k < 4; k++) {
-          const other = k === 0 ? a : k === 1 ? b : k === 2 ? c : e;
-          if (kind[other] !== TAKES) continue;
-          const off = Math.abs(forward[other] - away);
-          const share = ((k & 1 ? aside : 1 - aside) * (k & 2 ? down : 1 - down) + 0.02) * (off < 0.04 * away ? 1 : off < 0.12 * away ? 0.15 : 0.0001);
-          sum += dark[other] * share;
-          weight += share;
-        }
+        const ofA = kind[a] === TAKES ? ((1 - aside) * (1 - down) + 0.02) * alike(forward[a], away) : 0;
+        const ofB = kind[b] === TAKES ? (aside * (1 - down) + 0.02) * alike(forward[b], away) : 0;
+        const ofC = kind[c] === TAKES ? ((1 - aside) * down + 0.02) * alike(forward[c], away) : 0;
+        const ofE = kind[e] === TAKES ? (aside * down + 0.02) * alike(forward[e], away) : 0;
+        const weight = ofA + ofB + ofC + ofE;
         if (weight < 0.001) continue;
+        const sum = dark[a] * ofA + dark[b] * ofB + dark[c] * ofC + dark[e] * ofE;
         const much = (away >= BESIDE + BEGINS ? 1 : smooth((away - BESIDE) / BEGINS)) * (sum / weight) * (1 - shines / 4);
         const i = index * 3;
         colors[i] *= 1 - much * 0.94;

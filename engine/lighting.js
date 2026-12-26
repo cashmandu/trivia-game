@@ -33,10 +33,11 @@ export function lampsIn(stage, art) {
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
       on: thing,
     }));
-  const blocking = room.cinematic ? [...wallsOf(room, solidParts)] : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
-  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
+  const walls = room.cinematic ? wallsOf(room, solidParts) : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
+  const panels = [];
+  for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) panels.push(panelPart(thing));
   const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
-  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp) => lampFrom(lamp, stage, blocking, art));
+  return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp, i) => lampFrom(lamp, stage, { walls, panels }, art, i));
 }
 
 const WAYS = { down: [0, -1, 0], up: [0, 1, 0] };
@@ -54,14 +55,14 @@ export function towardOf(aim, at, on, stage) {
   return { toward: line.map((value) => value / far), far };
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, closest = 0, wide = 0, strip = null, soft = false, squarely, evenly }, stage, blocking, art) {
+function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).map((value) => value * strength), aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null, near = 0, closest = 0, wide = 0, strip = null, soft = false, squarely, evenly, toward: way = null }, stage, blocking, art, number) {
   const [x, y, z] = at;
-  const toward = aim ? towardOf(aim, at, on, stage).toward : null;
+  const toward = way ?? (aim ? towardOf(aim, at, on, stage).toward : null);
   const level = near ? (near * closest) ** 2 + (wide / 2) ** 2 : 0;
   const half = squarely ? Math.acos(squarely[1]) : (spread * Math.PI) / 360;
   const full = near ? near * near + level : 0;
   const long = strip ? Math.hypot(...strip) : 0;
-  const area = evenly ? areaOf(evenly, at, toward, half, stage, art) : null;
+  const area = evenly ? areaOf(evenly, at, toward, half, stage, art, number) : null;
   const shows = area ? area.shows : full ? showsTo(reach, full, level, Math.max(...tint) * (1 + bounce)) : reach;
   return {
     x,
@@ -90,8 +91,23 @@ function lampFrom({ at, reach, color: paint, strength = 1, tint = parts(paint).m
     inner: squarely?.[0] ?? Math.cos(half * 0.35), // full strength inside this
     outer: squarely?.[1] ?? Math.cos(half), // nothing outside this
     row: 0, // where its numbers are in a LampTable
-    walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, shows + long) && !(soft && wall.low)).map((wall) => seenBy(wall, x, y, z, soft ? Math.min(wide / 2, SOFTEST) : 0)),
+    walls: inTheWay(blocking, within, number, x, y, z, shows + long, soft, soft ? Math.min(wide / 2, SOFTEST) : 0),
   };
+}
+
+/**
+ * The walls and panels within reach of a lamp, as it has them. In a cinematic
+ * room, where the walls stay the same list, those of a lamp that has not changed
+ * since the picture before are not worked out again.
+ */
+const standing = new WeakMap(); // by the walls of a room, for each lamp
+function inTheWay({ walls, panels }, within, number, x, y, z, far, soft, broad) {
+  const near = (parts) => parts.filter((wall) => isNear(wall, x, z, far) && !(soft && wall.low)).map((wall) => seenBy(wall, x, y, z, broad));
+  if (!standing.has(walls)) standing.set(walls, []);
+  const known = standing.get(walls);
+  let last = known[number];
+  if (!last || last.x !== x || last.y !== y || last.z !== z || last.far !== far || last.soft !== soft || last.broad !== broad) last = known[number] = { x, y, z, far, soft, broad, walls: near(walls) };
+  return [...last.walls, ...near(panels), ...(within ? near(sidesOf(within)) : [])];
 }
 
 /** How far away light that fades with the square of the distance is still seen, to 0.1 m. */

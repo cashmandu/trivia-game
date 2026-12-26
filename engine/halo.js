@@ -45,10 +45,16 @@ export class Halo {
   shining({ glow, owner, surface: { width, pixels } }, shares) {
     const { w, h, a } = this.levels[0];
     a.fill(0);
+    const inFours = new Uint32Array(glow.buffer, glow.byteOffset, glow.length >> 2); // hardly anything shines, so rule out four pixels at once
     let some = false;
     for (let y = 0; y < h * 4; y++) {
       const row = (y >> 2) * w;
       for (let x = 0, index = y * width; x < w * 4; x++, index++) {
+        if ((x & 3) === 0 && inFours[index >> 2] === 0) {
+          x += 3;
+          index += 3;
+          continue;
+        }
         if (glow[index] !== 1) continue;
         const paint = pixels[index];
         const r = paint & 255;

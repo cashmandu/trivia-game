@@ -69,6 +69,23 @@ test('when the painting moves away from its lamp, the light goes with it', () =>
   assert.deepEqual(again, anew);
 });
 
+test('a lamp that is remembered from the picture before is worked out again once it or a door moves', () => {
+  const room = { walls: [{ from: [1, -5], to: [1, 5], height: 3, color: '#808080' }], floors: [{ area: [-5, -5, 5, 5], color: '#d02020' }] };
+  const things = () => ({ lamp: box([0, 2.5, 0], { aim: [3, 0, 0], spread: 60 }), door: { shape: 'panel', size: [1, 2], at: [-1, 0, 0], color: '#808080' } });
+  const stage = stageWith(things(), room);
+  const plain = (lamps) => lamps.map(({ on, ...lamp }) => lamp);
+  const before = plain(lampsIn(stage));
+  assert.deepEqual(plain(lampsIn(stage)), before);
+  for (const [name, change] of [['lamp', { at: [2, 2.5, 0] }], ['door', { open: 60 }], ['lamp', { at: [0, 2.5, 1] }]]) {
+    Object.assign(stage.thing(name), change);
+    const now = plain(lampsIn(stage));
+    const fresh = stageWith(things(), structuredClone(room));
+    for (const own of ['lamp', 'door']) Object.assign(fresh.thing(own), { at: stage.thing(own).at, open: stage.thing(own).open });
+    assert.deepEqual(now, plain(lampsIn(fresh)), `after moving the ${name}`);
+    assert.notDeepEqual(now, before);
+  }
+});
+
 test('the light of a lamp comes off the place where its beam lands, in the colour of that', () => {
   const stage = stageWith({ lamp: box([0, 3.5, 0], { aim: 'down', spread: 60, bounce: 0.5 }) }, { floors: [{ area: [-5, -5, 5, 5], color: '#d02020' }] });
   const lamps = lampsIn(stage);
