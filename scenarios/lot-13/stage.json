@@ -5117,6 +5117,11 @@
           "model": "models/black-track-spot.json",
           "light": {"aim":"drawer torso","spread":34,"reach":4,"strength":1.7,"bounce":0,"color":"#fff4e2","shadows":true}
         },
+        "pedestal spot 1 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-42.65,3.17,23.8],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 2 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-42.65,3.17,22.7],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 3 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-39.85,3.17,25.42],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 4 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.4,3.17,25.5],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "pedestal spot 5 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.45,3.17,20.95],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",
