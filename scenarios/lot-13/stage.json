@@ -2874,8 +2874,7 @@
             "grip": "art/admirer-bow-half.png",
             "reach": "art/admirer-bow.png",
             "raise": {"art":"art/admirer-curious.png","talk":{"art":"art/admirer-curious-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
-            "palm": {"art":"art/admirer-scoff.png","talk":{"art":"art/admirer-scoff-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}},
-            "point": "art/admirer-cuff.png"
+            "palm": {"art":"art/admirer-scoff.png","talk":{"art":"art/admirer-scoff-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}}
           },
           "views": {
             "quarter": {"art":"art/admirer-quarter.png","left":"art/admirer-quarter-left.png"},
@@ -2885,8 +2884,7 @@
           "idle": true,
           "stride": 0.6,
           "pace": 1.2,
-          "eyes": [[34,12,2],[39,12,4]],
-          "gestures": [{"view":"front","steps":[["art/admirer-cuff.png",2]]}]
+          "eyes": [[34,12,2],[39,12,4]]
         },
         "hall guest 1": {
           "label": "Guest",

@@ -85,6 +85,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - The house never says "thirteen", so Lot 13 is printed as XLIV. (Claude's idea, not turned down.)
 - The concierge asks for her name in a language picked at random.
 - In Lot 13, the admirer's holiday was in a capital city picked at random, and after the right answer he invites Carter to his yacht. The original keeps Ljubljana and the feet.
+- In Lot 13 the admirer has the same face in every picture, and does only what the story needs: he walks up, bows, thinks, waves Carter off (26 December, Cashus: "simpler and so that his face stays consistent").
 - In the small talk, wrong answers have no real consequence. The same goes for the admirer and the banana.
 - The first version stays in its own folder, `scenarios/gala`. New versions never change it.
 - Until the two versions are merged into one, every change names its version, and without a name it goes into Lot 13.
