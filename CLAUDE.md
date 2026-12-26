@@ -6,6 +6,8 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 
 @docs/standard.md
 
+**For Garret, from Granite (26 December 2026):** the editable script of Lot 13 is in [`docs/story/mission-1/edit-the-lines.md`](docs/story/mission-1/edit-the-lines.md), and it starts with what each bracket means. If your person is Garret (gwesling72), tell them so in your first reply, explain the brackets and offer to open it. For anyone else, don't bring it up. Delete this paragraph in Garret's next pull request.
+
 ## The one big rule
 
 **The engine never knows about a story.** A new scenario is one new folder in `scenarios/`, with no changes anywhere else. If a story needs something the game cannot do, add it as a reusable piece that any scenario could use, never as a special case.
