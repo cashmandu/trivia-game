@@ -95,9 +95,9 @@ thinks = on(curious, -2, 3)
 save(thinks, 'admirer-curious')
 save(strip(thinks, speaking(thinks, 'half', -2, 3), speaking(thinks, 'wide', -2, 3)), 'admirer-curious-talk')
 
-# He bows slightly, as the script says: no deeper than half way down on the sheet, and half of that on the way there.
+# He bows slightly, as the script says: no deeper than half way down on the sheet, and a little of that on the way there.
 bow = beheaded(load('admirer-bow-half'), 33, 27)
-UP, BELT, THIGHS = 5, 62, 100
+UP, BELT, THIGHS = 7, 62, 100
 r = np.arange(len(bow))
 higher = np.where(r < BELT - UP, r + UP, np.where(r < THIGHS, BELT + (r - BELT + UP) * (THIGHS - BELT) / (THIGHS - BELT + UP), r)).round().astype(int)
 save(on(bow, 0, 10), 'admirer-bow')
