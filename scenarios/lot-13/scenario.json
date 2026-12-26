@@ -267,7 +267,7 @@
         {
           "together": [
             {"speaker":"carter","line":"Hi! I’m here for the private party. The one upstairs."},
-            {"inOrder":[{"pause":1.1},{"move":"pose","thing":"concierge","pose":"stand"}]}
+            {"inOrder":[{"pause":1.1},{"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]}]}
           ]
         },
         {"pause":0.4}
@@ -280,7 +280,8 @@
           "inOrder": [
             {
               "together": [
-                {"move":"pose","thing":"concierge","pose":"stand"},
+                {"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},
+                {"move":"act","take":"hands at the computer","part":"rest"},
                 {"move":"look","at":[1.95,1.5,11.6]},
                 {"inOrder":[{"pause":0.2},{"speaker":"concierge","line":"{greeting.text}","voice":"{greeting.voice}"}]}
               ]
@@ -316,8 +317,8 @@
         {"move":"face","face":"worried"},
         {"together":[{"speaker":"carter","line":"Umm… “password”?"},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
         {"pause":0.2},
-        {"move":"pose","thing":"concierge","pose":"grip"},
-        {"together":[{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Password…"}]}]}
+        {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+        {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Password…"}]}]}
       ],
       "next": "not on the list"
     },
@@ -326,84 +327,74 @@
         {"move":"face","face":"calm"},
         {"together":[{"speaker":"carter","line":"I’m great!"},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
         {"pause":0.2},
-        {"move":"pose","thing":"concierge","pose":"grip"},
-        {"together":[{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Great…"}]}]}
+        {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+        {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Great…"}]}]}
       ],
       "next": "not on the list"
     },
     "twenty-nine": {
       "beats": [
         {"move":"face","face":"worried"},
-        {"together":[{"speaker":"carter","line":"Rude. I’m twenty-nine, I know I look younger."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
+        {"together":[{"speaker":"carter","line":"Rude. I’m twenty-nine, I know I look a lot younger."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
         {"pause":0.2},
-        {"move":"pose","thing":"concierge","pose":"grip"},
-        {"together":[{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Looks Twenty-Nine…"}]}]}
+        {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+        {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Looks Twenty-Nine…"}]}]}
       ],
       "next": "not on the list"
     },
     "not on the list": {
       "beats": [
-        {"pause":0.4},
-        {"move":"pose","thing":"concierge","pose":"stand"},
+        {"pause":0.3},
+        {"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]},
+        {"pause":0.25},
+        {"speaker":"concierge","line":"Wait, you’re not on the list."},
+        {
+          "note": "back to the computer, with a hand on the mouse, and up at her, twice. Only his head moves",
+          "together": [
+            {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+            {"move":"act","take":"hands at the computer","part":"to the mouse"}
+          ]
+        },
+        {"move":"act","take":"hands at the computer","part":"on the mouse"},
+        {"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},
         {"pause":0.5},
-        {"together":[{"move":"pose","thing":"concierge","pose":"palm"},{"speaker":"concierge","line":"Wait, you’re not on the list."}]},
         {
           "together": [
-            {"move":"pose","thing":"concierge","pose":"stand","seconds":0.5,"note":"his hand goes down behind the counter, to the button of the alarm"},
+            {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+            {"move":"act","take":"hands at the computer","part":"on the mouse"},
             {"move":"look","at":[2.269,1.45,11.524]}
           ]
         },
-        {"pause":0.2},
+        {"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},
+        {"pause":0.35},
         {
           "together": [
-            {"sound":"audio/alarm.mp3"},
+            {"speaker":"concierge","line":"A spy!"},
+            {"inOrder":[{"pause":0.92},{"move":"act","take":"the shot at the counter","part":"draw"}]},
             {
               "inOrder": [
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17},
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17},
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17},
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17},
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17},
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17},
-                {"together":[{"move":"appear","thing":"alarm light"},{"move":"flash","at":[4.5,2.36,13.1],"to":[3.7,2.36,13.1],"color":"#ff3020","reach":6,"seconds":0.5}]},{"move":"hide","thing":"alarm light"},{"pause":0.17}
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":0.2},
-                {"speaker":"concierge","line":"A spy!!!"},
-                {"pause":0.2},
+                {"pause":1.25},
                 {
                   "together": [
-                    {"move":"act","take":"the shot at the counter","part":"draw"},
-                    {
-                      "inOrder": [
-                        {"pause":0.8},
-                        {
-                          "together": [
-                            {"move":"face","face":"shocked"},
-                            {"move":"reach","thing":"left arm","inFront":[-0.27,-0.09,0.46],"pose":"spread","hurry":true},
-                            {"move":"reach","thing":"right arm","inFront":[0.27,-0.09,0.46],"pose":"spread","hurry":true}
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {"pause":0.6},
-                {
-                  "together": [
-                    {"move":"act","take":"the shot at the counter","part":"shoot"},
-                    {"move":"flash","at":[1.782,1.45,11.357],"color":"#ffe2a8","reach":12,"seconds":0.25},
-                    {"move":"cover","with":"blood","art":"art/lens-blood.png","amount":0.7,"seconds":0},
-                    {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},
-                    {"move":"reach","thing":"left arm","away":true,"hurry":true},
-                    {"move":"reach","thing":"right arm","away":true,"hurry":true},
-                    {"inOrder":[{"move":"tumble","to":[1.55,8.47],"turns":0,"headBack":40,"facing":88,"seconds":0.85},{"sound":"audio/body-thud.mp3"}]}
+                    {"move":"face","face":"shocked"},
+                    {"move":"reach","thing":"left arm","inFront":[-0.27,-0.09,0.46],"pose":"spread","hurry":true},
+                    {"move":"reach","thing":"right arm","inFront":[0.27,-0.09,0.46],"pose":"spread","hurry":true}
                   ]
                 }
               ]
             }
+          ]
+        },
+        {"pause":0.25},
+        {
+          "together": [
+            {"move":"act","take":"the shot at the counter","part":"shoot"},
+            {"move":"flash","at":[1.782,1.45,11.357],"color":"#ffe2a8","reach":12,"seconds":0.25},
+            {"move":"cover","with":"blood","art":"art/lens-blood.png","amount":0.7,"seconds":0},
+            {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},
+            {"move":"reach","thing":"left arm","away":true,"hurry":true},
+            {"move":"reach","thing":"right arm","away":true,"hurry":true},
+            {"inOrder":[{"move":"tumble","to":[1.55,8.47],"turns":0,"headBack":40,"facing":88,"seconds":0.85},{"sound":"audio/body-thud.mp3"}]}
           ]
         },
         {"pause":1},
@@ -417,16 +408,15 @@
       "beats": [
         {"move":"face","face":"calm"},
         {"together":[{"speaker":"carter","line":"Agent C-… I mean, I’m Cornucopia Vanderschnoot."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
-        {"together":[{"move":"pose","thing":"concierge","pose":"grip"},{"inOrder":[{"pause":0.2},{"sound":"audio/typing.mp3"}]}]},
+        {"together":[{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"inOrder":[{"pause":0.2},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]}]},
         {"pause":1.4},
-        {"move":"pose","thing":"concierge","pose":"stand"},
+        {"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]},
         {"speaker":"concierge","line":"You’re on the list. Top floor, Miss Vanderschnoot."},
         {"move":"hide","thing":"key machine waiting"},
         {"move":"appear","thing":"key machine ready"},
         {"move":"appear","thing":"keycard"},
         {
           "together": [
-            {"inOrder":[{"pause":0.9},{"move":"pose","thing":"concierge","pose":"reach"}]},
             {"speaker":"concierge","line":"Your key for the elevator."},
             {"move":"slide","thing":"keycard","to":[1.494,1.1224,10.813],"seconds":0.5},
             {"inOrder":[{"pause":0.35},{"move":"look","at":[1.52,1.16,10.82]}]},
@@ -465,7 +455,7 @@
                 {"pause":1.3},
                 {"move":"hide","thing":"key machine ready"},
                 {"move":"appear","thing":"key machine waiting"},
-                {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"move":"pose","thing":"concierge","pose":"stand"},{"move":"reach","thing":"right arm","away":true}]}
+                {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"move":"reach","thing":"right arm","away":true}]}
               ]
             },
             {"inOrder":[{"pause":2.4},{"move":"nod","thing":"concierge"}]}
@@ -484,6 +474,7 @@
           ]
         },
         {"move":"look","at":[-3.26,1.05,13.66]},
+        {"move":"pose","thing":"concierge","pose":"stand","seconds":0,"note":"from the side he is at his computer again, for when she looks back"},
         {"speaker":"carter","line":"(whispers) Okay, we’re in."},
         {
           "together": [

@@ -86,14 +86,14 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked how old you are. | **DIRECTOR:** He asked how old you are. |
-| **CARTER:** Rude. I’m twenty-nine, I know I look younger. | **CARTER:** Rude. I’m twenty-nine, I know I look younger. |
+| **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. | **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. |
 | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… |
 
 ### After any wrong answer
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! | **CONCIERGE:** Wait, you’re not on the list. [lowers his hand to sound the alarm] A spy!!! |
+| **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! | **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! |
 | **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
 
 ### Answer B: Good evening madam, what is your name? (right)

@@ -280,7 +280,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
-| `with`, `during` | Only there while another thing is, or while that person holds a pose. See [Things that come and go together](#things-that-come-and-go-together) |
+| `with`, `during` | Only there while another thing is, or while that person holds a pose, or one of several. See [Things that come and go together](#things-that-come-and-go-together) |
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
@@ -359,7 +359,7 @@ A pose can have a strip of its own with the mouth moving, in `talk`. It shows wh
 
 All are optional. `cross` and `leave` fall back to `walk`, and everything falls back to `art`. Walking comes before a pose, and a pose before talking. Make every picture of one person the same size in pixels, with their feet in the same place.
 
-**Pictures in between** take someone from one picture to another in steps, such as half-turned on the way round. Use whole pictures of them, not ones pieced together from cut-out arms, and leave them out if you have none. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise:
+**Pictures in between** take someone from one picture to another in steps, such as half-turned on the way round. Use whole pictures of them, not ones pieced together from cut-out arms, and leave them out if you have none. List them in `changes`, each with the two pictures it joins and a strip of what comes between, four frames unless `frames` says otherwise. `"keeps": true` is for a way on which only the head moves: hands that lie on a table [as a thing of their own](#things-that-come-and-go-together) stay there.
 
 ```json
 "changes": [
@@ -581,7 +581,7 @@ A whole street or the city outside a window is many things, walls and floors. Le
 
 `{ "move": "hide", "thing": "museum front" }` takes the house away too, and every wall, floor and puddle with `"with": "museum front"`. Unlike a part, something `with` another thing keeps its own place and can move about, and a `hidden` of its own still counts. Do it where nobody can see it happen. It is for what would otherwise be in the way, such as a street right behind a window that looks out over the city, and it saves the time to draw what a scene is done with. What such a thing is `with` can't itself be `with` another.
 
-With `during`, it is only there while the person it is `with` holds that pose, once they have got to it: `"with": "clerk", "during": "grip"`. That is for hands at work on a table, which are a picture of their own: see [Hands at work on a table](../docs/guides/animation.md#hands-at-work-on-a-table).
+With `during`, it is only there while the person it is `with` holds that pose, once they have got to it: `"with": "clerk", "during": "grip"`. Several poses go in a list, such as `["grip", "raise"]`, and with `"keeps": true` on the pictures in between, in the person's `changes`, it stays in sight on the way from one to the other too. That is for hands at work on a table, which are a picture of their own: see [Hands at work on a table](../docs/guides/animation.md#hands-at-work-on-a-table).
 
 ### Takes
 

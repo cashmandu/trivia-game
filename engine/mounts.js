@@ -25,8 +25,11 @@ export function mount(things, defs) {
 /** Is it to be seen? It never is without what it is on or with. */
 export const isShown = (thing) => thing.visible && (!thing.mount || isShown(thing.mount.by)) && (!thing.with || (isShown(thing.with) && (!thing.during || isIn(thing.with, thing.during))));
 
-/** Does someone hold a pose, with the pictures on the way to it behind them? Their hands on a table are only there then. */
-const isIn = ({ pose, change }, wanted) => pose === wanted && !change;
+/**
+ * Does someone hold a pose, or one of several, with the pictures on the way to it behind them? Their hands on a table are
+ * only there then. On a way that "keeps" them, such as when only a head comes up, they stay.
+ */
+const isIn = ({ pose, change }, wanted) => [wanted].flat().includes(pose) && (!change || change.keeps);
 
 const SURFACES = ['floors', 'ceilings', 'walls', 'puddles'];
 const changing = new WeakMap(); // by room: the things its walls and floors are with, and how it looks without some of them
