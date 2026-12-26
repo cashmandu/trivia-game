@@ -185,7 +185,12 @@
               {"pause":1},
               {"move":"pose","thing":"valet","pose":"reach"},
               {"pause":1.6},
-              {"move":"reach","thing":"right arm","to":[-0.358,1.43,-4.573]}
+              {
+                "together": [
+                  {"move":"reach","thing":"right arm","to":[-0.358,1.43,-4.573]},
+                  {"move":"walk","to":[-0.1,-5.16],"look":[-0.6,1.36,-4.22]}
+                ]
+              }
             ]}
           ]
         },

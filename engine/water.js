@@ -199,15 +199,22 @@ class Pool {
     const [east, north] = [x - at[0], z - at[2]];
     const far = Math.hypot(east, north) / reach;
     if (far > 1 + EDGE) return 0;
+    const frays = EDGE * Math.min(1, far * 2);
+    if ((1 - far - frays) * 2.2 > 1) return amount; // so far inside that its ragged edge makes no difference
     const ragged = clouds(x * 1.7 + this.time * 0.05, z * 1.7 - this.time * 0.04) * 0.65 + clouds(x * 4.3, z * 4.3 + this.time * 0.1) * 0.35;
     const left = 1 - far + (ragged - 0.5) * EDGE * 2 * Math.min(1, far * 2);
     return amount * Math.min(1, Math.max(0, left * 2.2));
   }
 
   frothAt(x, z) {
+    const { stirred } = this;
     let most = 0;
-    for (const { at, reach, amount } of this.stirred) {
-      const far = Math.hypot(x - at[0], z - at[1]) / reach;
+    for (let i = 0; i < stirred.length; i++) {
+      const { at, reach, amount } = stirred[i];
+      const east = x - at[0];
+      const north = z - at[1];
+      if (east > reach || east < -reach || north > reach || north < -reach) continue; // most of it is quiet
+      const far = Math.hypot(east, north) / reach;
       if (far < 1) most = Math.max(most, amount * (1 - far));
     }
     if (!most) return 0;
@@ -235,10 +242,27 @@ function ripple(x, z, time) {
 
 /** Soft blotches, 0 to 1. */
 function clouds(x, z) {
-  const [i, j] = [Math.floor(x), Math.floor(z)];
-  const [s, t] = [ease(x - i), ease(z - j)];
-  const at = (a, b) => scatter(a * 57 + b * 131, 3);
-  return (at(i, j) * (1 - s) + at(i + 1, j) * s) * (1 - t) + (at(i, j + 1) * (1 - s) + at(i + 1, j + 1) * s) * t;
+  const i = Math.floor(x);
+  const j = Math.floor(z);
+  const s = ease(x - i);
+  const t = ease(z - j);
+  const seed = i * 57 + j * 131;
+  return (scattered(seed) * (1 - s) + scattered(seed + 57) * s) * (1 - t) + (scattered(seed + 131) * (1 - s) + scattered(seed + 188) * s) * t;
+}
+
+// The corners of those blotches, which one pixel after the other asks for.
+const KEPT = 4096;
+const corners = new Float64Array(KEPT).fill(NaN);
+const cornersOf = new Float64Array(KEPT).fill(NaN);
+
+/** scatter(seed, 3), from what it was before if that is still there. */
+function scattered(seed) {
+  const place = seed & (KEPT - 1);
+  if (cornersOf[place] !== seed) {
+    cornersOf[place] = seed;
+    corners[place] = scatter(seed, 3);
+  }
+  return corners[place];
 }
 
 const ease = (t) => t * t * (3 - 2 * t);

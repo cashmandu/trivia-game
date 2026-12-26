@@ -1,8 +1,9 @@
 // Finds the fine-tuning a scene still lacks, by what turned out to matter in
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth or never blink, things that jump, pop up or vanish in plain sight,
-// doors that open by themselves, faces in the dark, people who turn into
-// another drawing as they begin to talk, and replies that give the answer away.
+// doors that open by themselves, hands that stop short of what they reach for,
+// faces in the dark, people who turn into another drawing as they begin to
+// talk, and replies that give the answer away.
 // Plays every scene and draws it only to see how lit a face is.
 //
 //   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
@@ -21,7 +22,7 @@ if (!name) throw new Error('Usage: node workshop/tools/tuning.mjs <scenario> [--
 const world = await open(name, folder);
 const { root, scenario, project, config: { FEED, FRAMES_PER_SECOND } } = world;
 const part = (file) => import(pathToFileURL(join(root, file)));
-const [{ place }, { isShown }, { allBeats }, { Stage }] = await Promise.all(['renderer', 'mounts', 'assets', 'stage'].map((file) => part(`engine/${file}.js`)));
+const [{ place }, { isShown }, { allBeats }, { Stage }, { shortOf }] = await Promise.all(['renderer', 'mounts', 'assets', 'stage', 'arms'].map((file) => part(`engine/${file}.js`)));
 const wanted = only?.split(',').map((scene) => scene.trim());
 
 const SILENT = 1; // metres Carter may walk without a sound; less is only a step aside
@@ -32,6 +33,7 @@ const CLOSE = 3; // metres from Carter; from further away nobody sees where a sm
 const JUMP = 0.15; // metres in one picture for a thing that rests before and after
 const SWAPS = 0.3; // metres between two things of which one takes the other's place
 const REACH = 1.6; // metres from a door to somebody who could have opened it
+const SHORT = 0.03; // metres between the fingers and what they are on; from this on one sees the gap
 const JUST_BEGUN = 0.3; // seconds of a scene in which things are put in their places
 const EDGE = 6; // pixels at the edge of the picture where things may come and go
 const FACE = 0.91; // of someone's height, where the middle of the face is
@@ -59,6 +61,7 @@ const art = await world.loadArt();
 const inDaylight = Object.fromEntries(Object.entries(world.rooms).map(([id, room]) => [id, { ...room, ambient: '#ffffff' }]));
 const sides = [world.rooms, inDaylight].map((rooms) => ({ stage: new Stage(rooms), painter: new world.SmoothRenderer(FEED.width, FEED.height) }));
 const lookedAt = new Set();
+const stopsShort = new Map(); // hands, each with the moment when it is furthest from what it is on
 
 /** How much of the paint of a face is to be seen in the light it is in, from 0 to 1. */
 function lightOnFace({ state, roomName }, { x, y }, half) {
@@ -103,6 +106,7 @@ const played = playEveryScene(world, {
     if (!stage.roomName) return;
     listen(stage, player, seconds, run);
     faces(stage, player, seconds, scene);
+    hands(stage, seconds, scene);
     run.before = watch(stage, seconds, run);
   },
 });
@@ -164,6 +168,19 @@ function faces(stage, { show: { subtitle } }, seconds, scene) {
   }
 }
 
+/** Hands that have got as far as they go, and yet are not where they should be. What such a hand holds hangs in the air. */
+function hands({ camera, things }, seconds, scene) {
+  for (const arm of things.values()) {
+    if (arm.shape !== 'arm' || !arm.visible || arm.piece != null || arm.reach.amount < 1 || arm.grasp.amount < 1) continue;
+    const { at, on } = arm.reach.to;
+    const short = at ? shortOf(arm, camera) : 0;
+    if (short < SHORT) continue;
+    const goal = on ? `"${on.name}"` : `[${at.map((value) => Number(value.toFixed(2))).join(', ')}]`;
+    const key = [scene, arm.name, goal].join();
+    if (short > (stopsShort.get(key)?.short ?? 0)) stopsShort.set(key, { scene, arm: arm.name, goal, short, seconds });
+  }
+}
+
 /** Small things that go from one place to another without a way in between. Returns the last three pictures, newest first. */
 function watch(stage, seconds, { scene, before: [one, two, three] }) {
   const things = handled(stage);
@@ -197,6 +214,8 @@ function changed(one, other) {
   });
   return off / figure;
 }
+
+for (const { scene, arm, goal, short: metres, seconds } of stopsShort.values()) note(scene, `the ${arm} stops ${Math.round(metres * 100)} cm short of ${goal}: let Carter go closer, or put the hand nearer`, seconds);
 
 // Whoever begins to talk stays the very same person.
 const compared = new Set();

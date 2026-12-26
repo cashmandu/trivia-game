@@ -212,6 +212,7 @@ The game fills in what turned out right in the scenes before (`engine/finish.js`
 | A strip of a walk | `steps`: 2 |
 | Every room | `soles`: a dark patch under each foot |
 | Every room | `cinematic`: the light of a film |
+| The arms of the person on the feed | `bows`: they bend forward up to 13 cm for what is a little out of reach. Without it the hand stops short, and what it holds hangs in the air beside it |
 | Whatever has `floats` | `"flat"`: planks and railings that break off whole don't stand on end in the water |
 
 What you still have to measure in each new picture of a person: `stride`, `eyes`, and `blink` or a fourth picture in `talk`. `npm run ready` names whoever lacks them.
@@ -429,7 +430,7 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 
 `art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop`, `tug`, `palm` (something small lies in the hand) and `pen` (held between finger and thumb to write or draw, or for a lipstick). An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
-The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors.
+The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors. An arm is as long as a real one: a hand gets about 70 cm from the eyes. For anything further away, let them `walk` closer in the same moment. `tuning.mjs` names every hand that stops short.
 
 #### Doors
 

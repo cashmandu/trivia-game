@@ -23,7 +23,8 @@ const FOREARM = 0.25; // metres from the elbow to the wrist
 const UPPER = 0.29; // and from the shoulder to the elbow
 const STRETCHED = 0.97; // how straight an arm gets before the body leans along
 const CUFF = 0.05; // metres of bare arm that the glove hides, which would come through it where the hand is bent far
-const LEAN = 0.12; // metres the shoulder and the body go along at most; a hand that has to go further does not get there
+const LEAN = 0.12; // metres the shoulder and the body go along at most, as long as that is enough
+const BOWS = 0.13; // and how much further someone bends forward for what is still out of reach, if the arm says "bows"
 const GOES_ALONG = 0.38; // metres from the shoulder; for anything further away it starts to go along
 const SHOULDER = [0.17, -0.25, -0.08]; // metres to the side, up and ahead of the eyes
 const RESTING = [0.21, -0.78, 0.12]; // where a hand hangs when it is not doing anything
@@ -212,8 +213,14 @@ export function bonesOf(thing, camera, view, holds, ahead = 0) {
     const stretch = Math.min(1, Math.max(0, (far - GOES_ALONG) / (longest + LEAN - GOES_ALONG)));
     const lean = LEAN * stretch * stretch * (3 - 2 * stretch);
     shoulder = add(joint, line, lean);
-    if (far - lean > longest) wrist = add(wrist, line, longest + lean - far);
-    far = Math.min(longest, far - lean);
+    far -= lean;
+    if (thing.bows && far > longest) {
+      const bow = Math.min(BOWS, far - longest);
+      shoulder = add(shoulder, line, bow);
+      far -= bow;
+    }
+    if (far > longest) wrist = add(wrist, line, longest - far); // does not get there
+    far = Math.min(longest, far);
     const along = (UPPER ** 2 - FOREARM ** 2 + far ** 2) / (2 * far);
     const aside = unit(add(pole, line, -dot(pole, line)));
     elbow = add(add(shoulder, line, along), aside, Math.sqrt(Math.max(0, UPPER ** 2 - along ** 2)));
@@ -467,9 +474,10 @@ export function grasps(arm, pose, closed) {
 }
 
 /** What an arm starts out with, on top of what every thing has. */
-export const newArm = ({ hand = 'right', limb }) => ({
+export const newArm = ({ hand = 'right', limb, bows = false }) => ({
   hand,
   limb, // the picture of its bare arm
+  bows, // whether the person bends forward for what is out of reach
   reach: { from: {}, to: {}, amount: 1, over: 0 }, // the journey its hand is on, and the metres it comes over things
   grasp: { from: 'open', to: 'open', amount: 1 }, // and what its fingers are doing
   turn: 0, // degrees the hand is bent aside at the wrist
