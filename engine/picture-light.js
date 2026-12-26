@@ -6,9 +6,8 @@
 import { smooth } from './lighting.js';
 import { place } from './renderer.js';
 
-const EDGE = 0.05; // metres in which most of the light ends, just past the frame
-const SPILL = 0.7; // and in which the rest does, on the wall that the lamp points at
-const REST = 0.4; // how much of the light that is
+const SPILL = 0.75; // metres past the frame in which its light ends, on the wall that the lamp points at
+const REST = 0.4; // how much of the light the wall beside the frame gets: with more, a bright line runs round the frame
 const BEHIND = 0.3; // metres behind the front of a painting that still get its light: the wall it hangs on
 const NEARLY = 0.05; // metres in front of a painting that still count as on it: a lamp close to the wall would take them for far off
 const RELIEF = 0.4; // how much brighter something is that faces the lamp instead of the room, such as the lower edge of a frame
@@ -40,7 +39,7 @@ export function areaOf(names, at, toward, half, stage, art) {
 
 /** How far its light goes, and how wide a cone from the lamp has all of it. */
 function boundsOf({ facing, far, across, along, outline, toward }) {
-  const [right, up] = [0, 1].map((k) => outline.map((corner) => corner[k])).map((all) => [(Math.max(...all) + Math.min(...all)) / 2, (Math.max(...all) - Math.min(...all)) / 2 + EDGE + SPILL]);
+  const [right, up] = [0, 1].map((k) => outline.map((corner) => corner[k])).map((all) => [(Math.max(...all) + Math.min(...all)) / 2, (Math.max(...all) - Math.min(...all)) / 2 + SPILL]);
   let [shows, half] = [0, 0];
   for (const i of STEPS) {
     for (const j of STEPS) {
@@ -68,10 +67,11 @@ export function onArea(area, dx, dy, dz, distance, facing, upright) {
   const past = pastSides(area.sides, -(dx * across[0] + dy * across[1] + dz * across[2]) * grows, -(dx * along[0] + dy * along[1] + dz * along[2]) * grows);
   let amount = 1;
   if (past > 0) {
-    if (past >= EDGE + SPILL) return 0;
+    if (past >= SPILL) return 0;
     const straight = -(dx * toward[0] + dy * toward[1] + dz * toward[2]) / distance;
-    const spill = EDGE + SPILL * smooth((straight - area.outer) / (area.inner - area.outer));
-    amount = (1 - REST) * (1 - smooth(past / EDGE)) + REST * (1 - smooth(past / spill));
+    const spill = SPILL * smooth((straight - area.outer) / (area.inner - area.outer));
+    if (past >= spill) return 0;
+    amount = REST * (1 - smooth(past / spill));
   }
   if (upright || amount === 0) return amount;
   const flat = down / distance; // how squarely the painting faces the lamp here
