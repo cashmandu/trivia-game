@@ -2881,7 +2881,8 @@
           "views": {
             "quarter": {"art":"art/admirer-quarter.png","left":"art/admirer-quarter-left.png"},
             "side": "art/admirer-side.png",
-            "quarterBack": "art/admirer-quarter-back.png"
+            "quarterBack": "art/admirer-quarter-back.png",
+            "back": "art/admirer-back.png"
           },
           "idle": true,
           "settles": 2,

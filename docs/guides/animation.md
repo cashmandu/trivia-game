@@ -59,6 +59,7 @@ People are flat painted figures that always face the camera, in a room that is 3
 - Eyes, then head, then shoulders, 1/6 second each.
 - Through the side views there are pictures for: front, half-turned, side, half-turned away, back. Never flip from front to back in one picture.
 - When somebody sets off, 1/12 second for each side, during the first step. `slide` says which way they are about to go, so they have turned before they really move and never glide off while still facing us.
+- Somebody who has had enough of Carter and walks off doesn't look back at her when they arrive. Give that `slide` `"stayTurned": true`, and they stay turned the way they went.
 
 ### Walking and running
 
