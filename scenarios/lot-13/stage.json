@@ -766,11 +766,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [9.3,5.08,14.4],
-          "facing": -90,
-          "tip": 153,
+          "facing": -65,
+          "tip": 152,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":1.61,"color":"#fff3df","aim":[11,1.8,14.4],"spread":76,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.0,"color":"#fff3df","aim":[11,1.5,13.6],"spread":94,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west back spot 2": {
           "label": "Spotlight",
@@ -865,22 +865,22 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [-2.21,5.08,4.22],
-          "facing": -118,
-          "tip": 171,
+          "facing": -141,
+          "tip": 174,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":2.76,"color":"#fff3df","aim":[-1.5,0,4.6],"spread":78,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.76,"color":"#fff3df","aim":[-1.9,0,4.6],"spread":78,"up":-0.1,"bounce":0,"shadows":true}
         },
         "front spot 4": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [2.29,5.08,6.41],
-          "facing": -114,
-          "tip": 177,
+          "facing": -96,
+          "tip": 171,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":2.42,"color":"#fff3df","aim":[2.5,0,6.5],"spread":74,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.42,"color":"#fff3df","aim":[3.1,0,6.5],"spread":74,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west front spot 3": {
           "label": "Spotlight",
@@ -920,11 +920,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [1.93,5.08,19.02],
-          "facing": -51,
-          "tip": 176,
+          "facing": -173,
+          "tip": 173,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":2.42,"color":"#fff3df","aim":[2.2,0,18.8],"spread":78,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":2.42,"color":"#fff3df","aim":[2.0,0,19.6],"spread":94,"up":-0.1,"bounce":0,"shadows":true}
         },
         "front spot 5": {
           "label": "Spotlight",
@@ -964,11 +964,11 @@
           "shape": "model",
           "size": [0.15,0.285,0.15],
           "at": [2.31,5.08,13.95],
-          "facing": -112,
-          "tip": 167,
+          "facing": -121,
+          "tip": 166,
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
-          "light": {"reach":13,"strength":1.6,"color":"#fff3df","aim":[3.4,0,14.4],"spread":76,"up":-0.1,"bounce":0,"shadows":true}
+          "light": {"reach":13,"strength":1.6,"color":"#fff3df","aim":[3.4,0,14.6],"spread":92,"up":-0.1,"bounce":0,"shadows":true}
         },
         "west spot 4": {
           "label": "Spotlight",
@@ -1024,6 +1024,17 @@
           "color": "#1b1a1b",
           "model": "models/spotlight.json",
           "light": {"reach":13,"strength":1.3,"color":"#fff3df","aim":[-11,1.8,8.4],"spread":66,"up":-0.1,"bounce":0,"shadows":true,"within":[-11,-1,12,25]}
+        },
+        "front spot 8": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.15,0.285,0.15],
+          "at": [1.25,5.08,3.24],
+          "facing": 169,
+          "tip": 145,
+          "color": "#1b1a1b",
+          "model": "models/spotlight.json",
+          "light": {"reach":13,"strength":1.1,"color":"#fff3df","aim":[0.82,1.72,5.54],"spread":36,"up":-0.1,"bounce":0,"shadows":true}
         },
         "front spot 7": {
           "label": "Spotlight",
