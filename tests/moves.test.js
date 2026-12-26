@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { toDegrees, turnBetween } from '../engine/camera.js';
-import { isShown } from '../engine/mounts.js';
+import { isShown, speedometer } from '../engine/mounts.js';
 import { Renderer, place } from '../engine/renderer.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
@@ -445,6 +445,28 @@ test('a needle goes up with the speed, and falls back to where it was as the van
   assert.ok(Math.abs(needle.roll + 28) < 3, `it stops at ${needle.roll}`);
   frames(stage, { move: 'drive', thing: 'van', to: [0, 30] }, () => {});
   assert.ok(Math.abs(needle.roll + 28) < 3, 'and there again after the next drive');
+});
+
+test('a speedometer shows how fast the van really goes, and a needle that knows its dial points to that speed', () => {
+  const needle = { size: [0.1, 0.1], on: 'van', part: 'needle', at: [0.4, 1, -0.7], roll: 10, fastest: 40 };
+  const stage = new Stage({ room: { ...room, things: { ...room.things, needle } } });
+  stage.enter('room');
+  stage.standAt('here');
+  const van = stage.thing('van');
+  let before = [...van.at];
+  const seen = frames(stage, { move: 'drive', thing: 'van', to: [0, 30] }, () => {
+    const metres = Math.hypot(van.at[0] - before[0], van.at[2] - before[2]);
+    before = [...van.at];
+    return { real: metres * 12 * 3.6, shown: speedometer(stage.thing('needle')), roll: stage.thing('needle').roll };
+  });
+  for (const { real, shown, roll } of seen.slice(1, -1)) {
+    assert.ok(Math.abs(shown - real) < 1.5, `it shows ${shown} at ${real}`);
+    assert.ok(Math.abs(roll - (10 - (Math.min(40, shown) / 40) * 270)) < 1e-9);
+  }
+  assert.ok(Math.max(...seen.map(({ shown }) => shown)) > 20);
+  assert.deepEqual([seen.at(-1).shown, seen.at(-1).roll], [0, 10], 'parked, it is at zero');
+  frames(stage, { move: 'drive', thing: 'van', to: [0, 50], rollingOut: true }, () => {});
+  assert.ok(speedometer(van) > 20, 'whoever drives on keeps their speed');
 });
 
 test('something already driving, or driving on, does not slow down for it', () => {

@@ -56,6 +56,12 @@ export function roomNow(room, things) {
 /** Which way a thing faces, in degrees, everything it is on included. */
 export const facingOf = (thing) => (thing.mount ? thing.mount.yaw + facingOf(thing.mount.by) : thing.yaw);
 
+/** What the speedometer of a vehicle shows, for the vehicle or any part of it: kilometres an hour. */
+export function speedometer(thing) {
+  while (thing.mount) thing = thing.mount.by;
+  return thing.speed * 3.6;
+}
+
 /**
  * How far a flat picture on something is turned like a wheel. `upright` is how
  * much it stays the right way up while that turns: a hand on a steering wheel.

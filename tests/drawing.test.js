@@ -108,6 +108,20 @@ test('a sign on a thing goes, turns and hides with it', () => {
   assert.equal(middle(), null, 'and it hides');
 });
 
+test('a sign on a car can show its speed', () => {
+  const things = { car: { shape: 'box', size: [2, 2, 1], at: [0, 6], color: '#101010' }, board: { shape: 'box', size: [1, 1, 0.1], on: 'car', at: [0, 0.5, -0.6], color: '#101010' } };
+  const drawnWith = (sign, speed) => {
+    const stage = new Stage({ room: { sky: '#000000', spots: room.spots, things, signs: [{ on: 'board', at: [0, 0.5, -0.1], facing: 'south', size: [1, 0.5], color: '#ff0000', plate: null, glow: true, ...sign }] } });
+    stage.enter('room');
+    stage.standAt('here');
+    stage.thing('car').speed = speed;
+    return [...new Renderer(FEED.width, FEED.height).draw(stage, new Map(), { standIns: false }).pixels];
+  };
+  assert.ok(drawnWith({ text: '36' }, 0).includes(color('#ff0000')));
+  assert.deepEqual(drawnWith({ shows: 'speed' }, 10), drawnWith({ text: '36' }, 0), '10 metres a second is 36 kilometres an hour');
+  assert.deepEqual(drawnWith({ shows: 'speed' }, 0), drawnWith({ text: '0' }, 0));
+});
+
 test('every pixel is solid', () => {
   const surface = new Renderer(FEED.width, FEED.height).draw(stageWith(), new Map());
   assert.ok(surface.pixels.every((paint) => paint >>> 24 === 255));
