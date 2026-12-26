@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
+import { finished } from '../engine/finish.js';
 import { withTakes } from '../engine/takes.js';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -25,5 +26,6 @@ export function readScenario(name) {
       throw new Error(`scenarios/${name}/${file} is not valid JSON: ${error.message}`);
     }
   };
-  return { scenario: read('scenario.json'), rooms: withTakes(read('stage.json').rooms ?? {}, read) };
+  const scenario = read('scenario.json');
+  return { scenario, rooms: withTakes(finished(read('stage.json'), scenario), read) };
 }

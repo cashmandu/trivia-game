@@ -44,7 +44,9 @@ Make a table of rooms, how they connect, and where each question and disaster ta
 Write `stage.json`: floors, walls, lamps, spots and things. Leave out `art` and `model`. Everything without a picture is a box with its name on it.
 
 - Give people the same name as in `people`. Then the box shows who is talking.
-- Give whoever talks to the person on the feed `"crisp": true`, in every room they are in. It keeps their face clear.
+- **Leave out whatever the game fills in by itself:** how people breathe, how fast they walk, how their mouths move, how clear their faces are. [The list](../../scenarios/README.md#what-you-dont-have-to-write).
+- **Somebody or something that is there already** is one line: `"doorman": { "like": "lobby/valet", "at": [3, 2] }`.
+- A door that Carter goes through needs a `swing`, a handle `on` it, and her arms in the room. Then `{ "through": "door", "to": "inside" }` does the rest.
 - Name spots after what happens there: `"at the button"`.
 - **Something that another mission has already:** if it must stay the same everywhere, like Carter's arms or her steps, it belongs in `shared/`. If one of the two may change it, copy it, and say in your `art/README.md` where it came from. That is how `lot-13` uses the gala's people and rooms.
 - Every room needs a lamp, or it is black.
@@ -65,7 +67,8 @@ node workshop/tools/film.mjs ice-age "the gate" gate.png
 
 Things that aren't obvious at first:
 
-- **A thing as a target means its middle.** For somebody's face, look at a place: `[x, 1.5, z]`.
+- **A thing as a target means its middle.** For somebody's face, write `"valet's face"`.
+- **Carter's walks are silent** without `"heels": true`.
 - **The names of poses are slots.** Put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt`.
 - **Films leave out the names on the boxes.** Add `--names` to see them.
 - **A film ends when the question appears.** Add `--waiting 5` to see what happens during the first five seconds of thinking.
@@ -117,7 +120,7 @@ A picture for the desk, the two side monitors, and every letter. Check that each
 
 ## The test before it is finished
 
-Work through all of it. Fix, and test again from the top of the part you changed.
+Start with `npm run ready -- <name> --everything`. It runs every check there is and says what the scenes still lack. Then work through the rest. Fix, and test again from the top of the part you changed.
 
 ### Errors
 
@@ -133,7 +136,7 @@ Work through all of it. Fix, and test again from the top of the part you changed
 ### Look
 
 - [ ] `node workshop/tools/film.mjs` for each scene, looked at as a sheet
-- [ ] `node workshop/tools/flash.mjs <name>` lists nothing you can't explain
+- [ ] `npm run ready -- <name> --everything` lists nothing you can't explain
 - [ ] The list at the end of [animation.md](animation.md#before-you-call-it-finished)
 - [ ] No box with a label left, unless it is on purpose
 

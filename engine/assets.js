@@ -3,7 +3,7 @@
 
 import { Surface, CLEAR, pack } from './surface.js';
 import { solidFrom } from './solids.js';
-import { beatType, beatsInside } from './beats.js';
+import { beatType, beatsInside, recordingsOf } from './beats.js';
 import { lookOf, otherPictures } from './looks.js';
 import { blanksIn, everyFilling } from './pools.js';
 import { itemKinds } from '../interface/desk-items/index.js';
@@ -58,6 +58,7 @@ export function soundNames(scenario) {
   for (const beat of allBeats(scenario)) {
     addVoice(beat.voice);
     if (beatType(beat) === 'sound') names.add(beat.sound);
+    for (const name of recordingsOf(beat)) names.add(name);
   }
   for (const { question } of Object.values(scenario.scenes)) {
     for (const option of question?.options ?? []) addVoice(option.voice);

@@ -7,6 +7,7 @@ One page for all three of us and our Claudes, so that everything anybody adds lo
 - **Everybody's design ideas are welcome.** A new color, room, person, joke or ending from Cashus, Garret or Granite goes in as they meant it. Nobody redesigns it for them.
 - **How it moves and how fast it runs follows this page.** Whoever builds it, builds it this way. If something comes in that doesn't fit yet, it is redone to fit: same design, our movement and speed. Whoever redoes it says so in the pull request.
 - **Leave it as good as you found it.** Before a pull request, look at the open ones and at the newest `main`, and fit in.
+- **Pass on what you learned.** Whoever fine-tunes something by hand makes sure that nobody has to do it again. [How](#pass-on-what-you-learned).
 - **Every change names its version:** Lot 13 or the original. If nobody names one, it is Lot 13. What you change in `engine/`, `moves/`, `interface/` or `shared/` reaches both, so check and film both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
 
 ## Don't break these
@@ -34,6 +35,11 @@ The whole guide is [animation.md](guides/animation.md), and the numbers are in [
 9. One move at a time turns the view. Leave out `seconds` for `walk`, `look` and `slide`.
 10. Things that are not alive are 3D models in real sizes. People are flat pictures, 150 pixels for 1.8 m.
 11. Hands really touch what they hold. Look at the picture in which they do.
+12. **Nothing changes hands in a jump.** Whoever takes something puts out a hand first, and the thing goes the whole way between the two. [How](guides/animation.md#handing-something-over).
+13. **Carter is heard walking.** `"heels": true` on every `walk` of more than a step.
+14. **Doors are opened by hand,** with the beat `through`, while she keeps walking.
+
+Most of the numbers for this are filled in by the game itself: [what you don't have to write](../scenarios/README.md#what-you-dont-have-to-write).
 
 ## Speed
 
@@ -67,15 +73,32 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | Do | How |
 | --- | --- |
 | Bring in the newest `main` | `git fetch origin`, `git merge origin/main` |
-| All routes of all missions play | `node workshop/tools/quick-check.mjs` |
-| All other tests pass | `node --test --test-skip-pattern="has no errors" tests/*.test.js` |
-| Everybody walks the way their picture shows | `node workshop/tools/angles.mjs <mission>` |
-| Legs fit how fast and how far people go | `node workshop/tools/steps.mjs <mission>` |
-| Nothing goes through anything else | `node workshop/tools/clashes.mjs <mission>`. Compare the list with the one from `main`, and film whatever is new on it |
-| Nobody twitches or flips | `node workshop/tools/flash.mjs <mission>`. Compare the list with the one from `main` |
-| It isn't slower | `node workshop/tools/speed.mjs <mission>` |
+| **Every check at once** | `npm run ready`. It finds out which missions you changed, runs everything on them and on `main`, and lists only what your change made worse. For a new mission, `npm run ready -- <mission> --everything` |
+| Everything on its list is mended, or meant | Film the second it names. What is meant gets a line in the pull request that says why |
+| It isn't slower | `npm run ready -- <mission> --speed`, with nothing else running |
 | **It looks right** | `node workshop/tools/film.mjs <mission> "<scene>" sheet.png --every 3`, and then really look at the sheet |
 | The documents still tell the truth | A new move, setting or tool gets its line in the README next to it. Change [status.md](status.md) if something is built now |
 | The others know | Say in the pull request what changed outside your area, and how to see it |
 
-The first two checks do the same as `npm run check` and `npm test`, in about 5 minutes instead of 40. A check that was cut off hasn't passed.
+`npm run ready` takes about 7 minutes for one mission and 12 for both, on a cloud computer. A check that was cut off hasn't passed. It runs these, and each can also be run alone, for one scene while you work on it:
+
+| Tool | Finds |
+| --- | --- |
+| `quick-check.mjs` | Routes that don't play. The same as `npm run check`, much faster |
+| The tests in `tests/` | What broke in the engine |
+| `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, replies that give the answer away |
+| `angles.mjs`, `steps.mjs` | People who walk one way and show another, legs that go too fast, feet that slide |
+| `flash.mjs` | People who twitch or flip |
+| `clashes.mjs` | Things that go through each other, or fall wrongly |
+
+## Pass on what you learned
+
+A new scene should start where the last one ended. Everything we have fine-tuned by hand is worth nothing to the next scene if it only stands in that one's files. So when you have found something that would be right in **any** scene, a time, a distance, a size, a way to do it, take the first of these that is possible, in the same pull request:
+
+1. **Make it happen by itself.** Add it to [`engine/finish.js`](../engine/finish.js), which fills in what a scene leaves out, or to the move or beat that does it. That is how walking speeds, mouths, clearer faces, footsteps and doors got there.
+2. **Make a tool find it when it is missing.** Usually a few lines in [`workshop/tools/tuning.mjs`](../workshop/tools/tuning.mjs).
+3. **Write it down here or in the guide it belongs to,** with the number and the reason.
+
+Never leave it only in a chat, in a Claude's own memory or in a pull request: the other two Claudes read this repository and nothing else. And when your person corrects something, ask yourself which of the three would have saved them from it.
+
+What already looks the way it should must not change by it. `"plain": true` keeps an older mission as it is.

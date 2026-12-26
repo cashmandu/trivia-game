@@ -108,6 +108,50 @@ export function playScene({ autoplay, newGame, answersTo, smoothed, config }, sc
   return n;
 }
 
+/**
+ * Plays every scene from its beginning to its end, in as few runs as it takes:
+ * first the ways to the endings, which go through most of them, and then the
+ * way to each scene they leave out. eachFrame(game, scene, seconds, run) comes
+ * after every picture of a scene that no run before showed, with the seconds
+ * since it began. `run` is an object to remember things in during that run. It
+ * has the game, the number of the picture, and moment(), for what a move or a
+ * sound happens in: { scene, seconds }, or null in a scene that nobody looks at.
+ * "only" is a list of scenes, if not all of them are wanted. settings(run) gives
+ * what each new game gets. Returns the names of the scenes it played.
+ */
+export function playEveryScene({ scenario, routes, autoplay, newGame, config }, { only, settings = () => ({}), eachFrame }) {
+  const whole = new Set();
+  const isEnding = (id) => Boolean(scenario.scenes[id].result);
+  for (const [id, answers] of [...routes(scenario)].sort(([a], [b]) => isEnding(b) - isEnding(a))) {
+    if (whole.has(id) || (only && !only.includes(id))) continue;
+    const now = new Set();
+    let [reached, last, seconds] = [false, null, 0];
+    const isWatched = (scene) => !whole.has(scene) && (!only || only.includes(scene)) && (!reached || isEnding(id) || scene === id);
+    const run = {
+      picture: 0,
+      moment() {
+        const { sceneId: scene } = run.game.player;
+        return isWatched(scene) ? { scene, seconds: scene === last ? seconds : 0 } : null;
+      },
+    };
+    const game = newGame(settings(run));
+    run.game = game;
+    const isOver = ({ player }) => player.phase === 'ending' || (reached && !isEnding(id) && (player.sceneId !== id || Boolean(player.question)));
+    autoplay(game, answers, isOver, () => {
+      const { sceneId: scene } = game.player;
+      run.picture += 1;
+      if (reached && !isEnding(id) && scene !== id) return; // only its first picture: the run is over
+      if (scene !== last) [last, seconds] = [scene, 0];
+      seconds += 1 / config.FRAMES_PER_SECOND;
+      reached ||= scene === id;
+      now.add(scene);
+      if (isWatched(scene)) eachFrame(game, scene, seconds, run);
+    });
+    for (const scene of now) whole.add(scene);
+  }
+  return only ?? [...whole];
+}
+
 /** Any PNG with 8 bits a channel or a palette, not interlaced. */
 export function readPng(file) {
   const data = readFileSync(file);
