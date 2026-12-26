@@ -11,7 +11,7 @@
 // --speed        also compares how fast pictures are drawn; let nothing else run meanwhile
 // --main         a folder with the version to compare with, if not main
 //
-// Takes about 3 minutes a mission, and 5 more for the tests, on four processors.
+// Takes about 7 minutes for one mission and 12 for both, on four processors.
 
 import { execFileSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -91,7 +91,7 @@ async function look(names) {
   console.log(bad ? `\nNot ready yet: ${bad} ${bad === 1 ? 'thing' : 'things'} to look at. Film the second it names, and mend it or say in the pull request why it is meant.` : '\n✓ Ready, as far as a computer can tell.');
   console.log(`\nWhat no tool sees: film every scene you changed, and look at it picture by picture.
    node workshop/tools/film.mjs ${names[0]} "<scene>" sheet.png
-Then go through docs/standard.md, "Before you call it finished".`);
+Then go through "Before you call it finished" at the end of docs/guides/animation.md.`);
 }
 
 /** The routes and the tests, one after the other, because each uses the whole computer. */

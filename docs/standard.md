@@ -80,7 +80,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | The documents still tell the truth | A new move, setting or tool gets its line in the README next to it. Change [status.md](status.md) if something is built now |
 | The others know | Say in the pull request what changed outside your area, and how to see it |
 
-`npm run ready` takes about 10 minutes for one mission. A check that was cut off hasn't passed. It runs these, and each can also be run alone, for one scene while you work on it:
+`npm run ready` takes about 7 minutes for one mission and 12 for both, on a cloud computer. A check that was cut off hasn't passed. It runs these, and each can also be run alone, for one scene while you work on it:
 
 | Tool | Finds |
 | --- | --- |

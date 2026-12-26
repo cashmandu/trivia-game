@@ -221,7 +221,7 @@ Found something by hand that would be right in any scene? [Pass it on](../standa
 Look at it, picture by picture. The tools are in [`workshop/tools`](../../workshop/tools).
 
 - [ ] `film.mjs` the scene. Does it read without sound?
-- [ ] `npm run ready`: nothing on its list that isn't meant. People who start or stop walking turn through a side for a single moment, and that is meant
+- [ ] `npm run ready`: nothing on its list that isn't meant
 - [ ] `heads.mjs`: every person has one face, one haircut and one collar in all of their pictures
 - [ ] Is it framed well? Does Carter stand where a film would put the camera, and is what matters near the middle, large enough and lit?
 - [ ] `pixels.py measure <strip> <how many pictures>`: outside the acting part, 0 pixels change. While talking, 7 to 14 do. Two different steps of a walk change more than 100%, and that is fine

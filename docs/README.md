@@ -130,7 +130,7 @@ node workshop/tools/timeline.mjs my-test shield
 | `node workshop/tools/quick-check.mjs <name>` | The same check, much faster. Without a name: all scenarios | 1 to 2 minutes for a whole mission |
 | `npm test` | Tests everything, all scenarios too | As long as checking all of them |
 | `node --test --test-skip-pattern="has no errors" tests/*.test.js` | All tests but the ones that play every route | About a minute |
-| `npm run ready` | **Before every pull request.** Runs every check on what you changed and on `main`, and lists only what your change made worse | About 10 minutes a mission |
+| `npm run ready` | **Before every pull request.** Runs every check on what you changed and on `main`, and lists only what your change made worse | About 7 minutes a mission |
 | `node workshop/tools/film.mjs <name> "<scene>" <file>` | Films a scene as a sheet (`.png`) or a video (`.mp4`) | Seconds |
 | `node workshop/tools/timeline.mjs <name> "<scene>"` | What happens when, second by second | Seconds |
 

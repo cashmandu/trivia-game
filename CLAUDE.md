@@ -127,7 +127,7 @@ The people here may not know Git. Run the commands for them, say what happened i
 **Finishing**
 
 1. Commit, then bring in the latest `main`: `git fetch origin`, then `git merge origin/main`.
-2. Run `npm run ready`, after that merge and not only before it. It plays every route, runs the tests and compares how people walk, talk and touch things with `main`, in about 10 minutes for each version you changed. Mend what it lists, or say in the pull request why it is meant. A run that was cut off has not passed.
+2. Run `npm run ready`, after that merge and not only before it. It plays every route, runs the tests and compares how people walk, talk and touch things with `main`, in about 7 minutes, or 12 for both versions. Mend what it lists, or say in the pull request why it is meant. A run that was cut off has not passed.
 3. Film the scenes you changed and look at them.
 4. Did you fine-tune something by hand? Pass it on, as above, in the same pull request.
 5. Push and open a pull request. Say what changed, in which version, how to see it, such as "previewer, lot-13, sunflower", and what `npm run ready` said.

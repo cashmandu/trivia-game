@@ -20,7 +20,7 @@ Run them from the game's folder. All but the last two need only Node, version 20
 | `node workshop/tools/film.mjs gala bust sheet.png --from 26 --to 31` | A sheet of pictures, exactly as the game shows them | 10 seconds |
 | `node workshop/tools/film.mjs gala bust bust.mp4` | A film. Needs `ffmpeg` | 1 minute |
 | `node workshop/tools/film.mjs gala doors wait.png --waiting 3` | Also what happens while the player thinks. `--names` writes on boxes what they are | 10 seconds |
-| `npm run ready` or `node workshop/tools/ready.mjs lot-13` | All the checks below that find something, on your version and on `main`, and the tests. `--everything` lists what was there before you too, for a new mission or a review. `--speed` also compares how fast it draws | 10 minutes a mission |
+| `npm run ready` or `node workshop/tools/ready.mjs lot-13` | All the checks below that find something, on your version and on `main`, and the tests. `--everything` lists what was there before you too, for a new mission or a review. `--speed` also compares how fast it draws | 7 minutes a mission |
 | `node workshop/tools/tuning.mjs lot-13` | Finds the fine-tuning a scene still lacks: walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, replies that give the answer away. `--scenes "arrival,bust"` for only some | 1 minute |
 | `node workshop/tools/heads.mjs lot-13 dealer heads.png` | All heads of one person side by side, to find a face or a collar that changes. `--whole` for whole figures | 1 second |
 | `node workshop/tools/peek.mjs lot-13 salon 5 out.png "-20,3,12 > -26,1,20"` | Looks at second 5 of a scene from anywhere, for a lamp that hangs in the air or a hand that may not touch | 5 seconds |
