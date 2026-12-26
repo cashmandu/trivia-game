@@ -4,17 +4,18 @@
 // doors that open by themselves, and replies that give the answer away.
 // Plays every scene without drawing it.
 //
-//   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--game <folder>]
+//   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
 //
 // What engine/finish.js fills in by itself is not on the list, and neither is
 // what angles, steps, flash and clashes find. ready.mjs runs them all. Look at
-// the second it names with film.mjs before you change anything: some of it is meant.
+// the second it names with film.mjs before you change anything: some of it is
+// meant. --short puts everything on one line, as ready.mjs needs it.
 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { open, options, playEveryScene } from './game.mjs';
 
-const { words: [name], game: folder, scenes: only } = options(process.argv.slice(2));
+const { words: [name], game: folder, scenes: only, short } = options(process.argv.slice(2), ['short']);
 if (!name) throw new Error('Usage: node workshop/tools/tuning.mjs <scenario> [--scenes "one,another"]');
 const world = await open(name, folder);
 const { root, scenario, project, config: { FEED, FRAMES_PER_SECOND } } = world;
@@ -144,8 +145,11 @@ if (!wanted) for (const { line } of allBeats(scenario)) if (line?.includes('...'
 
 let many = 0;
 for (const [scene, list] of found) {
-  console.log(`\n${scene}`);
   many += list.size;
-  for (const [what, seconds] of list) console.log(`   ${seconds === undefined ? '' : `${seconds.toFixed(1)} s  `}${what}`);
+  if (!short) console.log(`\n${scene}`);
+  for (const [what, seconds] of list) {
+    const when = seconds === undefined ? '' : `${seconds.toFixed(1)} s`;
+    console.log(short ? `${scene}: ${when && `${when}, `}${what}` : `   ${when && `${when}  `}${what}`);
+  }
 }
-console.log(`\n${many} things to look at in ${played.length} scenes of ${name}`);
+if (!short) console.log(`\n${many} things to look at in ${played.length} scenes of ${name}`);

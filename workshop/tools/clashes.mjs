@@ -3,18 +3,19 @@
 // sinking into the floor, things that jump, and falls that are too fast or too slow.
 // Plays every scene without drawing it.
 //
-//   node workshop/tools/clashes.mjs <scenario> [--scenes "hired,sold"] [--all] [--game <folder>]
+//   node workshop/tools/clashes.mjs <scenario> [--scenes "hired,sold"] [--all] [--short] [--game <folder>]
 //
 // It looks at the real shape of every model and box. Lists what is deep enough
 // to show, and with --all the rest too. Film the seconds it names and look:
-// some of it nobody can see, such as a buyer whose feet are in a ramp.
+// some of it nobody can see, such as a buyer whose feet are in a ramp. --short
+// puts everything on one line, as ready.mjs needs it.
 
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { open, options, playEveryScene } from './game.mjs';
 
-const { words: [name], game: folder, scenes: only, all } = options(process.argv.slice(2), ['all']);
+const { words: [name], game: folder, scenes: only, all, short } = options(process.argv.slice(2), ['all', 'short']);
 if (!name) throw new Error('Usage: node workshop/tools/clashes.mjs <scenario> [--scenes "one,another"] [--all]');
 const world = await open(name, folder);
 const { root, project, config: { FEED, FRAMES_PER_SECOND } } = world;
@@ -249,10 +250,11 @@ for (const [scene, list] of found) {
   const worth = [...list].filter(([what, { amount }]) => amount > (/^Carter|falls|jumps/.test(what) ? 0 : DEEP)).sort((a, b) => b[1].amount - a[1].amount);
   if (!worth.length) continue;
   count += worth.length;
-  console.log(`\n${scene}`);
+  if (!short) console.log(`\n${scene}`);
   for (const [what, { from, to, amount, worst }] of worth) {
     const deep = /^Carter|falls/.test(what) ? '' : `, ${amount < 1 ? `${(amount * 100).toFixed(0)} cm` : `${amount.toFixed(1)} m`}`;
-    console.log(`   ${from.toFixed(1)} to ${to.toFixed(1)} s  ${what}${deep}${to - from > 0.2 ? `, worst at ${worst.toFixed(1)}` : ''}`);
+    if (short) console.log(`${scene}: ${from.toFixed(1)} s, ${what}${deep}`);
+    else console.log(`   ${from.toFixed(1)} to ${to.toFixed(1)} s  ${what}${deep}${to - from > 0.2 ? `, worst at ${worst.toFixed(1)}` : ''}`);
   }
 }
-console.log(`\n${count} clashes in ${played.length} scenes`);
+if (!short) console.log(`\n${count} clashes in ${played.length} scenes`);

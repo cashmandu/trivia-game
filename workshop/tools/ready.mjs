@@ -14,7 +14,8 @@
 // Takes about 3 minutes a mission, and 5 more for the tests, on four processors.
 
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '../..');
 const SHARED = ['engine', 'moves', 'interface', 'shared']; // folders that reach every mission
 const AT_ONCE = Math.min(4, cpus().length);
+const SLOWER = 0.05; // part of the time to draw a picture that nobody can measure reliably
+const running = new Set();
 const TOOLS = {
   tuning: 'fine-tuning that is missing',
   angles: 'people who walk one way and show another',
@@ -77,7 +80,7 @@ async function look(names) {
   const jobs = [];
   for (const name of names) {
     const old = before && !everything && existsSync(join(before, 'scenarios', name, 'scenario.json')) ? before : null;
-    for (const tool of Object.keys(TOOLS)) jobs.push({ name, tool, now: run(`${tool}.mjs`, name), old: old && run(`${tool}.mjs`, name, '--game', old) });
+    for (const tool of Object.keys(TOOLS)) jobs.push({ name, tool, now: run(`${tool}.mjs`, name, '--short'), old: old && known(tool, name, old) });
   }
   for (const { name, tool, now, old } of jobs) report(name, TOOLS[tool], await now, await old);
   await play(names);
@@ -114,22 +117,65 @@ function report(name, about, now, old) {
   for (const { text } of fresh) console.log(`    ${text}`);
 }
 
-/** What a tool found, a line each with the scene it is in. Seconds and sizes don't count as a difference: they shift with every change. */
-function findings(said) {
-  const list = [];
-  let scene = '';
-  for (const line of said.split('\n')) {
-    if (!line.trim() || /^\d+ .* scenes( of .*)?(, .*)?$/.test(line)) continue;
-    if (/^\S/.test(line)) scene = line.trim();
-    else list.push(line.trim());
-    if (/^\S/.test(line) && line.includes(': ') && !/^\S.*:\s*\S+$/.test(line)) continue;
-    if (/^\s/.test(line)) list[list.length - 1] = `${scene}: ${line.trim()}`;
-  }
-  return list.map((text) => ({ text, key: text.replace(/\d+(\.\d+)?/g, '#').replace(/, worst at #/, '') }));
-}
+/** What a tool found, a line each. Seconds and sizes don't count as a difference: they shift with every change. */
+const findings = (said) => said.split('\n').filter(Boolean).map((text) => ({ text, key: text.replace(/\d+(\.\d+)?/g, '#') }));
 
 function counted(list) {
   const times = new Map();
   for (const { key } of list) times.set(key, (times.get(key) ?? 0) + 1);
   return times;
+}
+
+/** What a tool says about main. It is kept until main or the tools change, because it is the same every time. */
+async function known(tool, name, folder) {
+  const commit = attempt(() => execFileSync('git', ['rev-parse', 'HEAD'], { cwd: folder, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim());
+  const tools = createHash('sha1').update(readFileSync(join(HERE, `${tool}.mjs`))).update(readFileSync(join(HERE, 'game.mjs'))).digest('hex');
+  const kept = !main && commit && join(tmpdir(), 'ready-kept', `${commit}-${tools}-${name}-${tool}.txt`);
+  if (kept && existsSync(kept)) return readFileSync(kept, 'utf8');
+  const said = await run(`${tool}.mjs`, name, '--short', '--game', folder);
+  if (kept) {
+    mkdirSync(dirname(kept), { recursive: true });
+    writeFileSync(kept, said);
+  }
+  return said;
+}
+
+/** Runs one of the tools of this folder, a few at a time, and gives what it says. */
+async function run(tool, ...rest) {
+  while (running.size >= AT_ONCE) await Promise.race(running);
+  const job = start([process.execPath, join(HERE, tool), ...rest]);
+  running.add(job);
+  try {
+    return await job;
+  } finally {
+    running.delete(job);
+  }
+}
+
+function start([program, ...rest]) {
+  return new Promise((done) => {
+    const child = spawn(program, rest, { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
+    let [said, wrong] = ['', ''];
+    child.stdout.on('data', (data) => (said += data));
+    child.stderr.on('data', (data) => (wrong += data));
+    child.on('close', (code) => {
+      if (code && wrong) said += `\ncould not run: ${/^\w*Error: .*/m.exec(wrong)?.[0] ?? wrong.trim().split('\n')[0]}\n`;
+      done(said);
+    });
+  });
+}
+
+/** How long a picture takes to draw, on main and now, twice each in turn. */
+async function time(name) {
+  const middle = async (...rest) => Number(/(\d+) ms in the middle/.exec(await run('speed.mjs', name, ...rest))?.[1]);
+  if (!before || !existsSync(join(before, 'scenarios', name))) return console.log(`${name}: ${await middle()} ms for a picture`);
+  const times = { old: [], now: [] };
+  for (let i = 0; i < 2; i++) {
+    times.old.push(await middle('--game', before));
+    times.now.push(await middle());
+  }
+  const [old, now] = [Math.min(...times.old), Math.min(...times.now)];
+  const slower = now / old - 1 > SLOWER;
+  bad += slower;
+  console.log(`${slower ? '✗' : '✓'} ${name}: a picture takes ${now} ms to draw, and ${old} on main`);
 }

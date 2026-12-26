@@ -2,14 +2,15 @@
 // which looks like a twitch, and people who flip from front to back at once.
 // Plays every scene without drawing it.
 //
-//   node workshop/tools/flash.mjs <scenario> [--game <folder>]
+//   node workshop/tools/flash.mjs <scenario> [--short] [--game <folder>]
 //
 // Steps of a walk and blinks are left out. Whatever else is on the list, look
 // at it with film.mjs before you change anything: a fast fight may be right.
+// --short leaves out the numbers, as ready.mjs needs it.
 
 import { open, options, playEveryScene } from './game.mjs';
 
-const { words: [name], game: folder } = options(process.argv.slice(2));
+const { words: [name], game: folder, short } = options(process.argv.slice(2), ['short']);
 if (!name) throw new Error('Usage: node workshop/tools/flash.mjs <scenario>');
 const world = await open(name, folder);
 const { rooms, looks, project } = world;
@@ -77,6 +78,6 @@ const played = playEveryScene(world, {
 });
 
 for (const [what, list] of [['pictures that show for one moment', moments], ['people who flip', flips]]) {
-  console.log(`${list.size} ${what}, in ${played.length} scenes`);
-  for (const [key, times] of list) console.log(`   ${times} x  ${key}`);
+  if (!short) console.log(`${list.size} ${what}, in ${played.length} scenes`);
+  for (const [key, times] of list) console.log(short ? key : `   ${times} x  ${key}`);
 }
