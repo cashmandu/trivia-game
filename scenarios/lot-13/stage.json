@@ -5122,6 +5122,18 @@
         "pedestal spot 3 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-39.85,3.17,25.42],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "pedestal spot 4 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.4,3.17,25.5],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "pedestal spot 5 rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.45,3.17,20.95],"color":"#17161b","model":"models/spot-rod.json","covers":false},
+        "mona lisa spot": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.1,0.227,0.1],
+          "at": [-38.2,3.173,23.2],
+          "facing": 90,
+          "tip": 128,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":"mona lisa","evenly":"mona lisa","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
+        },
+        "mona lisa spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
           "label": "Picture lamp",
           "shape": "model",

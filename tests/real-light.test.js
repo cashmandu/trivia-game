@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LampTable } from '../engine/lamp-table.js';
 import { CLOTH, lampsIn, lampsReaching, lightAt, reaching } from '../engine/lighting.js';
+import { SmoothRenderer } from '../engine/smooth.js';
 import { Stage } from '../engine/stage.js';
 
 const stageWith = (things, more = {}) => {
@@ -55,6 +56,16 @@ test('that light has the shape of the frame, or goes round several', () => {
   assert.ok(lit('one', [-0.15, 2.15, 4.93]) < 0.5, 'beside its tip');
   assert.ok(lit('one', [0.7, 1.6, 4.93]) < 0.1, 'the one beside it');
   for (const x of [-0.7, 0, 0.7]) assert.ok(lit(['one', 'two'], [x, 1.6, 4.93]) > 0.99);
+});
+
+test('when the painting moves away from its lamp, the light goes with it', () => {
+  const painting = { shape: 'box', size: [1.6, 1.2, 0.04], at: [0, 1, 4.95], color: '#808080' };
+  const stage = stageWith({ painting, lamp: box([0, 3.8, 2], { aim: [0, 1.6, 4.95], evenly: 'painting', spread: 60, bounce: 0 }) });
+  const remembers = new SmoothRenderer(80, 45);
+  remembers.draw(stage, new Map());
+  stage.thing('painting').at = [0.5, 0.8, 4.95];
+  const [again, anew] = [remembers, new SmoothRenderer(80, 45)].map((renderer) => renderer.draw(stage, new Map()).pixels.slice());
+  assert.deepEqual(again, anew);
 });
 
 test('the light of a lamp comes off the place where its beam lands, in the colour of that', () => {
