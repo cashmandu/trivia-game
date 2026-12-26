@@ -103,7 +103,7 @@ The clue is his computer, which has the guest list on it, although she only sees
   - Carter (bubbly): "I’m great!"
   - Concierge (typing it into the guest list): "Miss Great…"
 - **D. How old are you, madam?** Director: "He asked how old you are."
-  - Carter: "Rude. I’m twenty-nine, I know I look younger."
+  - Carter: "Rude. I’m twenty-nine, I know I look a lot younger."
   - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
 
 *He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby.* Concierge: "Next, please."

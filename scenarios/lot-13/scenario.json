@@ -335,7 +335,7 @@
     "twenty-nine": {
       "beats": [
         {"move":"face","face":"worried"},
-        {"together":[{"speaker":"carter","line":"Rude. I’m twenty-nine, I know I look younger."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
+        {"together":[{"speaker":"carter","line":"Rude. I’m twenty-nine, I know I look a lot younger."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
         {"pause":0.2},
         {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
         {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"concierge","line":"Miss Looks Twenty-Nine…"}]}]}

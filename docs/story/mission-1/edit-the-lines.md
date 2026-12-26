@@ -86,7 +86,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked how old you are. | **DIRECTOR:** He asked how old you are. |
-| **CARTER:** Rude. I’m twenty-nine, I know I look younger. | **CARTER:** Rude. I’m twenty-nine, I know I look younger. |
+| **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. | **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. |
 | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… |
 
 ### After any wrong answer
