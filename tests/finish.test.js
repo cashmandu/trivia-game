@@ -61,6 +61,13 @@ test('something is like another thing, with all that is on it', () => {
   assert.equal(rooms.office.things['east door'].model, undefined, 'the file itself is not changed');
 });
 
+test('what floats lies flat on the water, except in a mission that says "plain"', () => {
+  const raft = { shape: 'box', size: [2, 0.2, 1], at: [0, 0], floats: true };
+  assert.equal(things({ raft }).raft.floats, 'flat');
+  assert.equal(things({ raft }, { plain: true }).raft.floats, true);
+  assert.equal(things({ raft: { ...raft, floats: undefined } }).raft.floats, undefined);
+});
+
 test('something that is like nothing stays, for the checker to find, and so does a circle', () => {
   assert.equal(things({ a: { like: 'nobody', at: [0, 0] } }).a.like, 'nobody');
   assert.equal(things({ a: { like: 'b', at: [0, 0] }, b: { like: 'a', at: [0, 0] } }).a.like, 'b');
