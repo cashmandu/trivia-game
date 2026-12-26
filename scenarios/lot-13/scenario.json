@@ -6,6 +6,7 @@
   "people": {
     "director": {"name":"Director","color":"#ffc532"},
     "carter": {"name":"Agent Carter","color":"#48f9dc","portrait":"art/carter-portrait.png"},
+    "valet": {"name":"Valet","color":"#ff9a4a"},
     "concierge": {"name":"Concierge","color":"#ff9c8a"},
     "admirer": {"name":"Guest","color":"#d3a6f2"},
     "baroness": {"name":"Baroness","color":"#ff9d8c"},
@@ -89,6 +90,7 @@
       "beats": [
         {"move":"cover","with":"dark","seconds":0},
         {"move":"slide","thing":"suv","to":[41,-8.4],"seconds":0},
+        {"move":"slide","thing":"valet","to":[0.4,0.3],"seconds":0},
         {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"appear","thing":"headlight"},
@@ -97,8 +99,9 @@
         {
           "together": [
             {"move":"cover","with":"dark","amount":0,"seconds":1},
-            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"rollingIn":true},
+            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"seconds":10.2},
             {"move":"drive","thing":"small car","to":[40,-12],"rollingIn":true,"rollingOut":true},
+            {"inOrder":[{"pause":4.4},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [
                 {"pause":0.5},
@@ -119,13 +122,20 @@
         {"move":"carry"},
         {"move":"hide","thing":"small car"},
         {"move":"look","at":[0,1.45,0]},
-        {"move":"hide","thing":"headlight"},
-        {"move":"reach","thing":"right arm","away":true},
-        {"pause":0.2},
         {
           "together": [
-            {"move":"look","at":[2.95,0.98,-6.5]},
-            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
+            {"move":"look","at":"key in the ignition"},
+            {"inOrder":[{"pause":0.3},{"move":"reach","thing":"right arm","to":[0,0.09,0.01],"on":"key in the ignition","pose":"pinch"}]}
+          ]
+        },
+        {"move":"hide","thing":"headlight"},
+        {"move":"hide","thing":"key in the ignition"},
+        {"move":"appear","thing":"keys in hand"},
+        {
+          "together": [
+            {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
+            {"inOrder":[{"pause":0.45},{"move":"look","at":[2.95,0.98,-6.5]}]},
+            {"inOrder":[{"pause":1.15},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
           ]
         },
         {
@@ -148,35 +158,91 @@
             {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
           ]
         },
-        {"pause":0.2},
+        {"move":"look","at":[-0.6,13.2,0]},
+        {"pause":0.7},
         {
           "together": [
-            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-12-steps.mp3"}]},
-            {"move":"walk","to":"in the lobby","via":[[2.6,-8.3],[0.1,-7.6],[0,-5]],"look":[0,1.9,13]}
+            {"inOrder":[{"pause":0.3},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
+            {"move":"walk","to":"by the valet","via":[[2.6,-8.3],[0.5,-7.5]],"look":[-0.72,1.4,-4.32]},
+            {"inOrder":[{"pause":2},{"speaker":"carter","line":"Hi! Good evening."}]}
           ]
-        }
+        },
+        {"speaker":"valet","line":"Buenas noches, señora."},
+        {"move":"appear","thing":"keys in hand"},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","inFront":[0.13,-0.12,0.5],"pose":"pinch"},
+            {"move":"look","at":[-0.6,1.36,-4.22]},
+            {"speaker":"carter","line":"Careful, it pulls a little to the left. Or maybe that’s me."},
+            {"inOrder":[{"pause":0.35},{"move":"nod","thing":"valet"}]},
+            {"inOrder":[
+              {"pause":1},
+              {"move":"pose","thing":"valet","pose":"reach"},
+              {"pause":1.6},
+              {"move":"reach","thing":"right arm","to":[-0.358,1.43,-4.573]}
+            ]}
+          ]
+        },
+        {"move":"hide","thing":"keys in hand"},
+        {"move":"appear","thing":"falling keys"},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","to":[-0.292,1.45,-4.527],"pose":"drop","hurry":true},
+            {"move":"fall","thing":"falling keys","onto":[-0.371,1.225,-4.374],"turns":0,"seconds":0.25}
+          ]
+        },
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","away":true},
+            {"inOrder":[
+              {"pause":0.45},
+              {"move":"hide","thing":"falling keys"},
+              {"move":"appear","thing":"valet's keys"},
+              {"move":"pose","thing":"valet","pose":"grip"}
+            ]},
+            {"inOrder":[{"pause":0.5},{"move":"look","at":[-0.72,1.45,-4.32]}]}
+          ]
+        },
+        {"speaker":"valet","line":"Gracias, señora."}
       ],
       "next": "the lobby"
     },
     "the lobby": {
       "beats": [
         {"move":"pose","thing":"concierge","pose":"grip","seconds":0},
-        {"together":[{"move":"look","at":[0,4.4,7]},{"inOrder":[{"pause":0.5},{"speaker":"carter","line":"Oh my God. It smells like money in here."}]}]},
-        {"move":"look","at":[5.8,1,6.6]},
-        {"pause":0.4},
-        {"move":"look","at":[-5.8,1,6.2]},
-        {"pause":0.3},
         {
           "together": [
-            {"speaker":"director","line":"The gala is upstairs, and it’s private. Get reception to let you up."},
-            {"inOrder":[{"pause":1},{"move":"look","at":[1.95,1.5,11.6]}]}
-          ]
-        },
-        {
-          "together": [
-            {"inOrder":[{"pause":0.25},{"sound":"shared/sounds/heels-7-steps.mp3"}]},
-            {"move":"walk","to":"at reception","look":[1.95,1.5,11.6]},
-            {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"Easy. People love me."}]}
+            {
+              "move": "walk",
+              "note": "one long stroll from the red carpet to the counter, looking up and around on the way",
+              "via": [[0.12,-4.2],[0.2,2.6]],
+              "to": "at reception",
+              "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[6,1,9.5],[-6,1.2,12]],
+              "look": [1.95,1.5,11.6],
+              "seconds": 13
+            },
+            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-16-steps.mp3"},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
+            {
+              "inOrder": [
+                {"pause":3.2},
+                {"move":"gesture","thing":"lobby guest 7"},
+                {"pause":4},
+                {"move":"notice","thing":"lobby guest 3"},
+                {"move":"notice","thing":"lobby guest 8"},
+                {"move":"gesture","thing":"lobby guest 1"}
+              ]
+            },
+            {
+              "inOrder": [
+                {"pause":0.3},
+                {"speaker":"director","line":"That was you."},
+                {"pause":2.9},
+                {"speaker":"carter","line":"Oh my God. It smells like money in here."},
+                {"pause":0.3},
+                {"speaker":"director","line":"The gala is upstairs, and it’s private. Get reception to let you up."},
+                {"speaker":"carter","line":"Easy. People love me."}
+              ]
+            }
           ]
         }
       ],
@@ -397,7 +463,8 @@
                 {"move":"appear","thing":"key machine waiting"},
                 {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"move":"pose","thing":"concierge","pose":"stand"},{"move":"reach","thing":"right arm","away":true}]}
               ]
-            }
+            },
+            {"inOrder":[{"pause":2.4},{"move":"nod","thing":"concierge"}]}
           ]
         },
         {"pause":0.3}
@@ -452,17 +519,28 @@
           ]
         },
         {"move":"look","at":[-4.15,1.4,14.052]},
-        {"move":"reach","thing":"right arm","to":[-4.15,1.4,14.062],"pose":"point"},
-        {"sound":"audio/elevator-button.mp3"},
-        {"move":"appear","thing":"elevator top button lit"},
-        {"pause":0.25},
-        {"together":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.15},{"move":"walk","to":"in the elevator","look":[-3.4,1.55,12]}]}]},
-        {"pause":0.4},
+        {"move":"hide","thing":"valet's keys"},
+        {"move":"pose","thing":"valet","pose":"stand","seconds":0},
         {
           "together": [
-            {"move":"slide","thing":"elevator door left","to":[0.3,0,-0.95],"seconds":1.6},
-            {"move":"slide","thing":"elevator door right","to":[-0.3,0,-0.95],"seconds":1.6},
-            {"sound":"audio/elevator-doors-close.mp3"}
+            {"move":"slide","thing":"valet","via":[[-0.1,-7.5]],"to":[1.4,-7.8]},
+            {
+              "inOrder": [
+                {"move":"reach","thing":"right arm","to":[-4.15,1.4,14.062],"pose":"point"},
+                {"sound":"audio/elevator-button.mp3"},
+                {"move":"appear","thing":"elevator top button lit"},
+                {"pause":0.25},
+                {"together":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.15},{"move":"walk","to":"in the elevator","look":[-3.4,1.55,12]}]}]},
+                {"pause":0.4},
+                {
+                  "together": [
+                    {"move":"slide","thing":"elevator door left","to":[0.3,0,-0.95],"seconds":1.6},
+                    {"move":"slide","thing":"elevator door right","to":[-0.3,0,-0.95],"seconds":1.6},
+                    {"sound":"audio/elevator-doors-close.mp3"}
+                  ]
+                }
+              ]
+            }
           ]
         },
         {"pause":0.4}
@@ -481,7 +559,7 @@
                 {"pause":1},
                 {
                   "together": [
-                    {"move":"slide","thing":"city","to":[0,-12.25,321],"seconds":44.2},
+                    {"move":"slide","thing":"city","to":[0,-26.25,321],"seconds":44.2},
                     {
                       "inOrder": [
                         {"pause":4.7},
@@ -559,12 +637,13 @@
             {"sound":"audio/elevator-doors-open.mp3"}
           ]
         },
-        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"admiring the hall","look":"centre sculpture"}]},
         {
           "together": [
+            {"sound":"shared/sounds/heels-10-steps.mp3"},
+            {"move":"walk","to":"admiring the hall","sights":["centre sculpture",[0,5,11]],"look":[-6.8,2.6,11],"seconds":5.6},
             {
               "inOrder": [
-                {"pause":0.2},
+                {"pause":2.6},
                 {
                   "together": [
                     {"move":"slide","thing":"elevator door left","to":[0.3,0,-0.95],"seconds":1.6},
@@ -574,13 +653,10 @@
                 },
                 {"move":"hide","thing":"elevator lamp"}
               ]
-            },
-            {"inOrder":[{"pause":0.4},{"move":"look","at":[0,4.4,9.5]}]}
+            }
           ]
         },
-        {"pause":1},
-        {"move":"look","at":[-6.8,2.6,11]},
-        {"pause":1},
+        {"pause":0.8},
         {"move":"look","at":[1.95,1.5,8.32]},
         {"pause":0.7}
       ],

@@ -1,0 +1,7 @@
+{
+  "about": "A lamp that lights up the front of the museum from a ledge.",
+  "size": [0.3,0.34,0.3],
+  "parts": [
+    {"loft":[[0,0.1,0.1],[0.06,0.24,0.24],[0.24,0.28,0.28],[0.34,0.08,0.08]],"color":"#ffd9a0","glow":true,"round":6,"steps":1}
+  ]
+}

@@ -23,12 +23,13 @@ const round = (v) => (Array.isArray(v) ? v.map(round) : typeof v === 'number' ? 
 const block = (x, y, z, w, h, d, style, more = {}) => ({ block: [w, h, d], at: [x, y, z], ...style, ...more });
 /** A strip on a wall whose front is at z = 0 and looks south: from x to x, from y to y, standing out so far. `sunk` goes into the wall. */
 const strip = (x1, x2, y1, y2, out, style, more, sunk = 0.02) => block((x1 + x2) / 2, y1, (sunk - out) / 2, x2 - x1, y2 - y1, out + sunk, style, more);
-/** An arch of a square-edged moulding in front of a wall, around half a circle, with straight sides down to `foot`. */
-function arch(x, spring, inner, outer, out, foot, style, sunk = 0.02) {
+/** An arch of moulding in front of a wall, around half a circle, with straight sides down to `foot`. Its edges are square, or sloped by
+ *  `slope` inside and out. Sloped ones show from the front as well, so they stay a line where a square one would break up into dashes. */
+function arch(x, spring, inner, outer, out, foot, style, sunk = 0.02, slope = 0) {
   const turns = range(13).map((i) => PI - (i * PI) / 12);
   const line = (r, z) => [[x - r, foot, z], ...turns.map((a) => [x + r * cos(a), spring + r * sin(a), z]), [x + r, foot, z]];
-  const [a, b, c, d] = [line(inner, sunk), line(inner, -out), line(outer, -out), line(outer, 0.02)];
-  return [a, b, c].map((low, i) => ({ skin: [low, [b, c, d][i]], facets: true, ...style }));
+  const lines = [line(inner, sunk), line(inner + slope, -out), line(outer - slope, -out), line(outer, 0.02)];
+  return lines.slice(1).map((high, i) => ({ skin: [lines[i], high], facets: true, ...style }));
 }
 /** The hollow of a niche: half a pillar of air with half a dome on top, its floor, and a line of light on it. */
 function niche(x) {
@@ -38,17 +39,23 @@ function niche(x) {
   return [
     { name: 'niche', skin: [row(RAIL, 1), row(2.4, 1), row(spring, 1)], ...HONEY },
     { name: 'niche dome', skin: dome.map((t) => across.map((a) => [x + R * cos(a) * cos(t), spring + R * sin(t), deep * sin(a) * cos(t)])), ...HONEY },
-    { name: 'niche floor', skin: [across.map((a) => [x + R * cos(a), RAIL + 0.012, 0]), row(RAIL + 0.012, 1)], ...PALE },
+    // It starts over the brass rail, or one looks out of the building between the two.
+    { name: 'niche floor', skin: [across.map((a) => [x + R * cos(a), RAIL + 0.009, -0.03]), row(RAIL + 0.012, 1)], ...PALE },
     { name: 'light line', ...block(x, RAIL + 0.012, 0.09, 1.1, 0.035, 0.05, LIGHT) },
-    ...arch(x, spring, R - 0.015, R + 0.13, 0.05, RAIL, PALE, 0.2),
+    ...arch(x, spring, R - 0.015, R + 0.13, 0.05, RAIL, PALE, 0.01, 0.035),
   ];
+}
+/** A flat pillar in front of a wall. Its sides slope, for the same reason as those of an arch, so they catch some light too. */
+function shaft(x, half, y1, y2, out, slope = 0.06) {
+  const lines = [[-half, 0.02], [slope - half, -out], [half - slope, -out], [half, 0.02]];
+  return { skin: [y1, y2].map((y) => lines.map(([dx, z]) => [x + dx, y, z])), facets: true, ...PALE };
 }
 const pilaster = (x, wide = 0.62) => [
   strip(x - wide / 2 - 0.05, x + wide / 2 + 0.05, 0, 0.3, 0.17, DARK),
-  strip(x - wide / 2, x + wide / 2, 0.3, 5.3, 0.12, PALE),
+  shaft(x, wide / 2, 0.3, 5.3, 0.12),
   strip(x - wide / 2 - 0.03, x + wide / 2 + 0.03, 5.0, 5.09, 0.15, BRASS),
   strip(x - wide / 2, x + wide / 2, 5.3, 5.55, 0.12, PALE),
-  block(x, 0.3, -0.13, 0.11, 4.72, 0.02, BRASS),
+  { skin: [[[x - 0.055, 0.3, -0.125], [x + 0.055, 0.3, -0.125]], [[x - 0.055, 5.02, -0.125], [x + 0.055, 5.02, -0.125]]], ...BRASS }, // only a front
 ];
 /** Skirting, the brass rail on the panelling and the cornice, between two places along a wall. */
 const foot = (x1, x2) => [strip(x1, x2, 0, 0.14, 0.03, DARK), strip(x1, x2, RAIL - 0.035, RAIL + 0.008, 0.045, BRASS)];
@@ -87,12 +94,15 @@ const panel = (x1, x2, high) => [
   strip(x1 - 0.06, x2 + 0.06, high, high + 0.16, 0.32, PALE), strip(x1 - 0.06, x2 + 0.06, high - 0.07, high + 0.001, 0.33, BRASS), 
   strip(x1 + 0.12, x2 - 0.12, high - 0.15, high - 0.065, 0.16, LIGHT, {}, -0.08),
 ];
+/** The brass around the doors of an elevator. Its inner edge slopes, and so does the underside of its cap: see `arch`. */
 const lift = (x) => {
-  const [half, high, wide] = [0.55, 2.2, 0.14];
+  const [half, high, wide, out, slope] = [0.55, 2.2, 0.14, 0.05, 0.035];
+  const line = (more, z) => [[x - half - more, 0, z], [x - half - more, high + more, z], [x + half + more, high + more, z], [x + half + more, 0, z]];
+  const lines = [line(0, 0.24), line(0, -0.007), line(slope, -out), line(wide, -out), line(wide, 0.02)];
+  const [end, top] = [half + wide + 0.02, high + wide];
   return [
-    ...[-1, 1].flatMap((s) => { const [a, b] = [s * half, s * (half + wide)].sort((p, q) => p - q); return [strip(x + a, x + b, 0, high + wide, 0.05, BRASS, {}, 0.24)]; }),
-    strip(x - half, x + half, high, high + wide, 0.05, BRASS, {}, 0.24),
-    strip(x - half - wide - 0.02, x + half + wide + 0.02, high + wide, high + wide + 0.05, 0.09, BRONZE),
+    ...lines.slice(1).map((outer, i) => ({ skin: [lines[i], outer], facets: true, ...BRASS })),
+    { skin: [[top, 0.045], [top + 0.03, 0.09], [top + 0.06, 0.09], [top + 0.06, -0.02]].map(([y, z]) => [[x - end, y, -z], [x + end, y, -z]]), facets: true, ...BRONZE },
   ];
 };
 save('lobby-north-wall', 'What stands out from the wall with the elevators and the reception: their brass frames, shelves of light, pilasters and a niche.', [18, 6.4, 1.2], [

@@ -1,8 +1,7 @@
 {
-  "about": "A strip of milk glass over the elevator doors, outside.",
-  "size": [0.7,0.02,0.06],
+  "about": "A strip of milk glass over the elevator doors, outside, as wide as the doorway.",
+  "size": [1.06,0.02,0.1],
   "parts": [
-    {"block":[0.68,0.012,0.04],"at":[0,0,0],"color":"#ffefd2","glow":true},
-    {"block":[0.7,0.012,0.06],"at":[0,0.008,0],"color":"#8f6a30","shine":0.35}
+    {"block":[1.06,0.018,0.1],"at":[0,0,0],"color":"#ffefd2","glow":true,"thin":true}
   ]
 }

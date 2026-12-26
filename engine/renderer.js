@@ -373,7 +373,7 @@ export class Renderer {
     if (eyes && thing.eyes) whole = withEyes(whole, thing.eyes, eyes);
     const width = whole ? widthOf(thing, whole, usual) : thing.size[0];
     const small = whole && shrunk(whole, height * perMetre);
-    const life = small && thing.shape === 'card' && lifeOf(thing, stage.time);
+    const life = small && thing.shape === 'card' && lifeOf(thing, stage.time, whole.height);
     const living = life && alive(small, mirrored, life, height);
     const paint = living ? living.paint : small ? picture(small, mirrored) : standIn(thing);
     const face = (points, side, shade = 1) => {

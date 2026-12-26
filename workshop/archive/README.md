@@ -22,6 +22,7 @@ Each script writes 3D models as JSON. What a model looks like inside is in [`sce
 | `lot-13/city/` | Make a whole city at night to look at through a window, with far fewer triangles than it seems. `views.mjs` says what stands where and is the file to change, `skyline.mjs` has the sky, roofs, towers and hills, `windows.mjs` takes the painted panes out of a window. In JavaScript, and it runs as it is: `node workshop/archive/models/lot-13/city/build.mjs` |
 | `lot-13/lobby/` | Furnish a whole room: walls with niches and pilasters (`shell-models.mjs`, measures in `shell-measures.mjs`), marble (`marble.py`, `marble_top.py`, `inlay.py`), the reception counter, computer and key machine (`counter.mjs`), sofas, armchairs, plants and rugs (`lounge.mjs`), glass globes in a spiral, a peeled sphere, vases, and the laps of people who sit (`laps.mjs`). They run as they are |
 | `lot-13/elevator/` | Make an elevator that looks the same in three rooms, and in `city/` the street and the city that sink behind its glass. They run as they are |
+| `lot-13/street/` | Make a palace, a street of old houses with lit rooms, and a night sky with the real stars: whole house fronts from a short description, and light that costs little. They run as they are, and [its README](models/lot-13/street/README.md) says what is what |
 | `lot-13/sculptures/` | Make art: the seven sculptures of the four-door room. Seams along a twisted surface, discs with round holes, ridges along a loop, stained glass. In JavaScript, and it runs as it is |
 
 ## People: `people/`
@@ -45,6 +46,7 @@ In the order they were made, so later is better.
 | `steady_clothes.py` | Gives Lot 13's guests, the Baron and the admirer the clothes and skin of their standing picture in every pose, where a shadow had come out black or a stripe pale, or the jacket's colour had got into a bow tie or a hand. It runs as it is |
 | `seated.py` | Seated pictures of guests who had only standing ones, cut at the hips like the bidders. It runs as it is |
 | `hand_with_card.py` | A small object put between Carter's finger and thumb, measured and not painted. It runs as it is |
+| `valet_keys.py` | New poses out of pictures that are there already: an arm from one picture on the body of another, and a calm mouth, all in the game's own pixels. It runs as it is |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 
@@ -54,7 +56,7 @@ A take is worked out beforehand, one picture after the other, and the game only 
 
 | Folder | What happens in it |
 | --- | --- |
-| `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first. `lot-13/` holds what is in Lot 13 now, where he stands behind the reception: `c19.py` makes his pictures, `takes_reception.py` the shot over the reception counter. `takes13.py` is the shot at the front door, from before he had a counter |
+| `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first. `lot-13/` holds what is in Lot 13 now, where he stands behind the reception: `c19.py` makes his pictures, `takes_reception.py` the shot over the reception counter. `keys.py` moves his arm while he types. `takes13.py` is the shot at the front door, from before he had a counter |
 | `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
 | `banana/` | Carter peels a banana off a wall and eats it, and a guard tapes up another. A thing between palm and fingers, tape that bends, a guard whose arms reach real things on the wall |
 

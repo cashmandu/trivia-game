@@ -28,11 +28,27 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*She climbs out, the door falls shut behind her, and she walks up the red carpet and in through the open front door.*
+*As she parks, a valet in an orange jacket comes out of the museum and waits at the end of the red carpet. She takes the key out of the ignition, climbs out, shuts the door and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. Then she walks up to him.*
+
+**Carter:** Hi! Good evening.
+
+**Valet:** Buenas noches, señora.
+
+*She holds up the car keys. He holds out his hand.*
+
+**Carter:** Careful, it pulls a little to the left. Or maybe that’s me.
+
+*She drops them into his hand, and he closes it around them.*
+
+**Valet:** Gracias, señora.
+
+**Director:** That was you.
+
+*Carter is already walking, up the red carpet and in through the open front door.*
 
 ## The lobby
 
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter stops and looks around.*
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, looking up at the globes, then right and left at the lounges, all the way to the counter.*
 
 **Carter:** Oh my God. It smells like money in here.
 
@@ -105,7 +121,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** *(whispering to the Director, looking down and away)* Okay, we’re in.
 
-*She holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around, and the doors close.*
+*She holds the card to the reader. The light turns from red to green, a bell rings and the doors open. The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around. Far off, through the front door, the valet walks to her car. The doors close.*
 
 ## Going up
 

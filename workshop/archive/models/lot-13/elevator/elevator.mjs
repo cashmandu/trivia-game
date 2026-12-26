@@ -56,6 +56,9 @@ save('elevator-cab', 'The elevator: floor, glass back, ceiling, handrail and the
   // The frame of the doorway, seen from inside.
   bothSides((s) => block(BRASS, [0.03, 2.2, 0.092], [s * 0.56, 0.012, -0.876])),
   block(BRASS, [1.15, 0.03, 0.092], [0, 2.195, -0.876]),
+  // The dark slot the doors slide into, seen from outside beside an open door.
+  // Only a face, and a little back from the edge, so that from inside nothing of it shows.
+  bothSides((s) => ({ skin: [0.012, 2.212].map((y) => [-1, 1].map((k) => [s * 0.562 + k * 0.013, y, -0.9235])), color: '#2b2018' })),
   // Behind the wall outside, so that nobody looks into the shaft past the doors.
   bothSides((s) => block(BRASS, [0.8, 2.5, 0.059], [s * 0.95, 0, -1.0075])),
   block(BRASS, [1.1, 0.3, 0.059], [0, 2.2, -1.0075]),
@@ -92,7 +95,7 @@ save('elevator-lamp', 'The ceiling lamp of the elevator: milk glass between thin
   [-0.7, -0.34, 0.34, 0.7].map((z) => block(DEEP_BRASS, [1.46, 0.02, 0.018], [0, 0, z], { thin: true })),
 ]);
 
-save('elevator-doorway-lamp', 'A strip of milk glass over the elevator doors, outside.', [0.7, 0.02, 0.06], [block({ color: '#ffefd2', glow: true }, [0.68, 0.012, 0.04], [0, 0, 0]), block(DEEP_BRASS, [0.7, 0.012, 0.06], [0, 0.008, 0])]);
+save('elevator-doorway-lamp', 'A strip of milk glass over the elevator doors, outside, as wide as the doorway.', [1.06, 0.02, 0.1], [block({ color: '#ffefd2', glow: true }, [1.06, 0.018, 0.1], [0, 0, 0], { thin: true })]);
 
 // The buttons, on a plate of brass. The front of the plate faces into the cab.
 const BUTTONS = [0, 1, 2, 3, 4, 5].map((n) => 0.09 + n * 0.066);

@@ -135,7 +135,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle, so for somebody's face give a place: `[x, 1.5, z]` |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle, so for somebody's face give a place: `[x, 1.5, z]` |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `drop` | A thing is let go of or knocked off something. It falls as fast as a real one, bounces, rocks and lies still. `lean` 90 is on its front, `bounce` is 0.1 for a sack to 0.5 for a coin. What was held in a hand comes off it. See [Weight](#weight) |
 | `roll` | Something round and flat rolls away on its edge, slows down, and goes round and round on its rim until it lies flat: a hubcap, a coin, a plate |
@@ -160,6 +160,9 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `hang` | A car with `springs` is picked up, and swings from a chain as it is moved. See [Weight](#weight) |
 | `carry` | A thing goes along with another thing or the camera. Leave out `thing` to carry the person on the feed, or `by` to let go |
 | `pose` | Someone raises a hand, points, says stop or gives up. Shows the matching picture from `looks`, or says which on their stand-in box. The names are only slots: put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt` |
+| `nod` | Someone nods, once: only their head goes down a little and comes back up. For a greeting, thanks or a yes, before or after their line and never during it. They need `eyes` |
+| `notice` | Someone looks round at the person on the feed, or at the place in `at`, for `stay` seconds: a head that turns after a loud voice. Give it to two or three people, not to everybody. Nothing waits for it |
+| `gesture` | Someone makes one of their own `gestures` now, such as a sip, instead of when they feel like it. `which` counts them from 1. Only from the side its pictures show. Nothing waits for it |
 | `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
 | `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |

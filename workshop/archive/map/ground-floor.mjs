@@ -51,7 +51,7 @@ const ground = [
   group(box([-0.4, 10.55, 4.4, 11.3], '#6b4a30', `stroke="${EDGE}" stroke-width="2" rx="3"`), box([1.84, 10.8, 2.42, 11.08], '#0b0b12', 'stroke="#fff" stroke-width="1.5"'), `<circle cx="${X(1.95)}" cy="${Y(11.75)}" r="7" fill="#8a081c" stroke="#fff" stroke-width="2"/>`, text(X(3.95), Y(11.6), 'Concierge', 14, INK), text(X(2), Y(12.35), 'Reception', 15, INK)),
   group(box([-9, 0.6, 9, 13.6], 'none', wall)),
   group(line([[44, Y(0)], [X(-1.5), Y(0)]], EDGE, 9), line([[X(1.5), Y(0)], [1870, Y(0)]], EDGE, 9)),
-  group(box([-1.5, 0, 1.5, 0.6], '#d9c7a2'), box([-1.15, -4.4, 1.15, 0], '#8a081c'), line([[X(-1.5), Y(0.6)], [X(1.5), Y(0.6)]], DOOR, 9), text(X(-3.6), Y(-0.95), 'Front door')),
+  group(box([-1.5, 0, 1.5, 0.6], '#d9c7a2'), box([-1.15, -4.4, 1.15, 0], '#8a081c'), line([[X(-1.5), Y(0.6)], [X(1.5), Y(0.6)]], DOOR, 9), text(X(-3.6), Y(-0.95), 'Front door'), `<circle cx="${X(-0.72)}" cy="${Y(-4.32)}" r="7" fill="#d5642e" stroke="#fff" stroke-width="2"/>`, text(X(-2.4), Y(-4.55), 'Valet', 14)),
   group(cab([-6.2, 14.88], Y, -1), `<path d="M${X(-6.2) - 9} ${Y(14.88) - 9}l18 18m0 -18l-18 18" stroke="#f6efdc" stroke-width="2.5"/>`, cab([-3.4, 14.88], Y, -1), text(X(-9.25), Y(14.6), 'Always shut'), text(X(-0.45), Y(14.6), 'Elevator')),
   group(text(X(3.2), Y(2.2), 'Lobby', 22, INK, bold), text(X(4.6), Y(1.35), '18 by 13 metres, 6.4 high', 15, INK)),
   group(text(X(-9), Y(-5), 'South curb', 22, '#fff', bold)),

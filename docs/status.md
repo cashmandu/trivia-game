@@ -15,7 +15,9 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. For a disaster, start at its question and answer wrong. [How it works](guides/mechanics.md#checkpoints).
 
-**Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, walks into a fancy lobby and asks at the reception to go up to the private party. With the right answer she gets a key card. In the elevator she and the Director talk about who she is and what she is here for. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
+**Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, hands her keys to a valet, walks into a fancy lobby and asks at the reception to go up to the private party. With the right answer she gets a key card. In the elevator she and the Director talk about who she is and what she is here for. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
+
+**The museum is six floors high** since 25 December 2026: a golden palace, which Carter looks up at when she gets out of the car. The elevator climbs 25 m past an old town, and one night sky with a moon, thin clouds and Barcelona's stars is over the street, behind the elevator's glass and in the windows upstairs. [How they were made](../workshop/archive/models/lot-13/street/README.md).
 
 **The sounds of that beginning** were made by code: the typing, the key card machine, the card reader, and the elevator with its bell, doors, hum and music. Nobody has listened to them yet. The music lasts exactly as long as the scene `going up`, and the hum as long as the elevator moves in it, so whoever changes the words there or records voices for them makes both again. [How](../workshop/archive/README.md#the-rest).
 
@@ -65,6 +67,6 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
 - **People** turn through their side views, run, and look back over a shoulder. The picture of a walk follows the real angle to Carter, half-turned ones included (`approach`, `depart`).
-- **Speakers with clearer faces** (`crisp`): the smoothing of the feed leaves them alone by a little over half. In Lot 13 that is the concierge, the admirer, the red guard, the Baron, the Baroness, the dealer and the auctioneer.
+- **Speakers with clearer faces** (`crisp`): the smoothing of the feed leaves them alone by a little over half. In Lot 13 that is the valet, the concierge, the admirer, the red guard, the Baron, the Baroness, the dealer and the auctioneer.
 - **Seated guests** in real chairs, seen from any side.
 - **Phrases picked at random**, as when the concierge greets Carter, and questions whose city and answers change with them.

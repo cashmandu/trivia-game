@@ -1,6 +1,6 @@
 # Lot 13's pictures
 
-This list began as a copy of the original's and still names some pictures that only the original has. The captain, the valet, the Curator, the delegations and the coatroom went out with [the end of the story](../../../docs/story/mission-1/after-the-chase.md). Made from the numbered reference images. Each one is ready to use: name it in `stage.json` or `scenario.json` as `art/<name>.png`, with the size given here so that it keeps its shape.
+This list began as a copy of the original's and still names some pictures that only the original has. The captain, the Curator, the delegations and the coatroom went out with [the end of the story](../../../docs/story/mission-1/after-the-chase.md). Made from the numbered reference images. Each one is ready to use: name it in `stage.json` or `scenario.json` as `art/<name>.png`, with the size given here so that it keeps its shape.
 
 - People stand 1.8 m tall at 150 pixels. All the pictures of one person share a size, so their feet stay put.
 - `nothing.png` is empty. Give it to the sides of a box that should not show.
@@ -80,6 +80,22 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `concierge-acts` | 0.94 x 1.80 | a strip of 9 for the takes: stands, palm, arm lowered, reaches behind his hip, pistol by the hip, on its way up, aimed, and two of the kick. **A strip must have pictures as wide as the ones above**, or he looks wider while he shoots | `strip` |
 
 He stands behind the reception counter in the lobby all the time and never walks. Both his arms, his open mouth and his lowered head come from `C19`, Cashus's picture of him at the door. Only the open palm and the arm behind his hip are the valet's, in his crimson and white. His mouth is dark red inside, without teeth: at this size teeth turn it grey, and it looks like a bar across his face. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
+
+## Valet
+
+| Picture | Size in metres | Shows | Goes in |
+| --- | --- | --- | --- |
+| `valet` | 0.91 x 1.81 | standing | `art` |
+| `valet-blink` | 0.91 x 1.81 | standing, eyes shut | `blink` |
+| `valet-greets` | 0.91 x 1.81 | talking calmly, a strip of 4 | look `talk` |
+| `valet-hand-out` | 0.91 x 1.81 | his left hand held out, palm up | look `reach` |
+| `valet-keys` | 0.91 x 1.81 | that hand closed in front of his stomach. The keys that hang out of it are a model | look `grip` |
+| `valet-keys-talk` | 0.91 x 1.81 | the same, talking, a strip of 4 | `talk` of look `grip` |
+| `valet-quarter` | 0.91 x 1.81 | half-turned to us | view `quarter` |
+| `valet-side` | 0.91 x 1.81 | from the side | view `side` |
+| `valet-quarter-back` | 0.91 x 1.81 | half-turned away | view `quarterBack` |
+
+He stands at the end of the red carpet and never walks. Shouting, running and the rest of him are in the original's art folder.
 
 ## The lobby
 

@@ -14,10 +14,12 @@ Its scenes, rooms, pictures, sounds and models are all in that commit too, in `s
 
 **What has changed since.** The museum hall, the hallway and the coatroom are upstairs now, and the street is on the ground floor, with a lobby and an elevator in between. So the ways from up there to the street, such as Carter pushing the bed out over the red carpet, need a new route before this can come back.
 
+Carter now gives her car keys to the valet when she arrives, and the valet stands at the end of the red carpet from then on. So the key that turns up on the counter later is her own, and it says that the car is waiting. The keys have a cream fob in Lot 13 now, not a red one, so that they show against the carpet and his jacket.
+
 **What went out with it**
 
 - Two questions: "Which country is Oslo in?" and "What does “¡No subas al coche!” mean?"
-- The captain, the Curator in person, the valet and the four delegations. The Curator’s hand is still in the auction, when time runs out.
+- The captain, the Curator in person, the four delegations, and the valet with his warning. He is back at the beginning, where he takes Carter’s keys. The Curator’s hand is still in the auction, when time runs out.
 - The rooms: coatroom, rooftops, pier, port gate, scrapyard and the tunnel through time. The coatroom is still there as far as one can see into it from the hallway.
 - The clue on the desk that said OSLO, the buyer’s file.
 - The end of the mission, with the report.
