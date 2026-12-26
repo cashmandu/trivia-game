@@ -9819,7 +9819,6 @@
           "shade": "#8d642c",
           "plate": null
         },
-        {"text":"MUSEU","at":[2,2.5,13.55],"facing":"south","size":[2.4,0.6],"font":"ornate","color":"#c8923a","light":"#ffe2a0","shade":"#3a2810","plate":null},
         {"text":"0","at":[-3.4,2.33,14.008],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null},
         {"text":"0","at":[-4.15,1.575,14.011],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null}
       ],
