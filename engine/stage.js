@@ -458,6 +458,7 @@ function makeThing(name, def) {
     swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
     mount: null, // what it is a part of, and where on it
     with: null, // what it comes and goes with
+    during: def.during ?? null, // the pose of whom it is with that it is only there for
     part: def.part ?? null, // what it does as a part of a vehicle
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
     inside: def.inside ?? null, // where in it the light outside hardly gets: { outline, letsIn }

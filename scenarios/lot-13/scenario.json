@@ -283,7 +283,7 @@
             {
               "together": [
                 {"speaker":"carter","line":"Um…"},
-                {"inOrder":[{"pause":0.3},{"move":"look","at":[2.15,1.28,10.93]}]}
+                {"inOrder":[{"pause":0.3},{"move":"look","at":[2.3,1.27,10.95]}]}
               ]
             },
             {"pause":0.3},
@@ -427,7 +427,7 @@
     "on the list": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Agent C-… I mean, I’m Cornucopia Vanderschnoot."},
+        {"together":[{"speaker":"carter","line":"Agent C-… I mean, I’m Cornucopia Vanderschnoot."},{"inOrder":[{"pause":0.2},{"move":"look","at":[1.95,1.5,11.6]}]}]},
         {"together":[{"move":"pose","thing":"concierge","pose":"grip"},{"inOrder":[{"pause":0.2},{"sound":"audio/typing.mp3"}]}]},
         {"pause":1.4},
         {"move":"pose","thing":"concierge","pose":"stand"},

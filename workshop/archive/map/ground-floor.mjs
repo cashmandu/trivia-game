@@ -48,7 +48,7 @@ const ground = [
     ...people.map(([e, n], i) => `<circle cx="${X(e)}" cy="${Y(n)}" r="5.5" fill="${tones[i % 5]}"/>`)),
   group(`<circle cx="${X(0)}" cy="${Y(6)}" r="55" fill="none" stroke="#b08a48" stroke-width="3" stroke-dasharray="5 5"/>`, text(X(-0.85), Y(6), 'Hanging', 13.5, INK), text(X(-0.85), Y(5.25), 'art', 13.5, INK)),
   group(box([-8.2, 10, -6.8, 11.4], '#fff', 'stroke="#8d7f66" stroke-width="3"'), `<circle cx="${X(-7.5)}" cy="${Y(10.7)}" r="9" fill="#cfc6b2"/>`),
-  group(box([-0.4, 10.55, 4.4, 11.3], '#6b4a30', `stroke="${EDGE}" stroke-width="2" rx="3"`), box([1.84, 10.8, 2.42, 11.08], '#0b0b12', 'stroke="#fff" stroke-width="1.5"'), `<circle cx="${X(1.95)}" cy="${Y(11.75)}" r="7" fill="#8a081c" stroke="#fff" stroke-width="2"/>`, text(X(3.95), Y(11.6), 'Concierge', 14, INK), text(X(2), Y(12.35), 'Reception', 15, INK)),
+  group(box([-0.4, 10.55, 4.4, 11.3], '#6b4a30', `stroke="${EDGE}" stroke-width="2" rx="3"`), box([2.07, 10.82, 2.65, 11.1], '#0b0b12', 'stroke="#fff" stroke-width="1.5"'), `<circle cx="${X(1.95)}" cy="${Y(11.75)}" r="7" fill="#8a081c" stroke="#fff" stroke-width="2"/>`, text(X(3.95), Y(11.6), 'Concierge', 14, INK), text(X(2), Y(12.35), 'Reception', 15, INK)),
   group(box([-9, 0.6, 9, 13.6], 'none', wall)),
   group(line([[44, Y(0)], [X(-1.5), Y(0)]], EDGE, 9), line([[X(1.5), Y(0)], [1870, Y(0)]], EDGE, 9)),
   group(box([-1.5, 0, 1.5, 0.6], '#d9c7a2'), box([-1.15, -4.4, 1.15, 0], '#8a081c'), line([[X(-1.5), Y(0.6)], [X(1.5), Y(0.6)]], DOOR, 9), text(X(-3.6), Y(-0.95), 'Front door'), `<circle cx="${X(-0.72)}" cy="${Y(-4.32)}" r="7" fill="#d5642e" stroke="#fff" stroke-width="2"/>`, text(X(-2.4), Y(-4.55), 'Valet', 14)),

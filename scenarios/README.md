@@ -278,7 +278,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `tip`, `roll`, `spin` | How it starts out: leaning, turned or turning |
 | `drifts` | `[degrees, seconds]`, for what hangs on a wire, such as a mobile: it slowly turns that far to and fro, about once in so many seconds. Hang one part `on` another, each with a time of its own |
 | `on` | Makes it a part of another thing, which it goes along with. See [Things with parts](#things-with-parts) |
-| `with` | Only there while another thing is. See [Things that come and go together](#things-that-come-and-go-together) |
+| `with`, `during` | Only there while another thing is, or while that person holds a pose. See [Things that come and go together](#things-that-come-and-go-together) |
 | `strip`, `shapes`, `rope`, `rim` | For things that play in a take. See [Takes](#takes) |
 | `springs`, `dangles`, `slips` | It takes being moved the way a real one does. See [Weight](#weight) |
 | `part`, `upright`, `covers` | For things with parts. See the same place |
@@ -579,6 +579,8 @@ A whole street or the city outside a window is many things, walls and floors. Le
 
 `{ "move": "hide", "thing": "museum front" }` takes the house away too, and every wall, floor and puddle with `"with": "museum front"`. Unlike a part, something `with` another thing keeps its own place and can move about, and a `hidden` of its own still counts. Do it where nobody can see it happen. It is for what would otherwise be in the way, such as a street right behind a window that looks out over the city, and it saves the time to draw what a scene is done with. What such a thing is `with` can't itself be `with` another.
 
+With `during`, it is only there while the person it is `with` holds that pose, once they have got to it: `"with": "clerk", "during": "grip"`. That is for hands at work on a table, which are a picture of their own: see [Hands at work on a table](../docs/guides/animation.md#hands-at-work-on-a-table).
+
 ### Takes
 
 Use a take when people, animals and props touch each other the whole time, as in a tug of war. Moves on their own drift apart there. A take fixes, for each of the 12 pictures a second, where everything is and what it looks like. Work it out with a script, name the file in the room, and play it with `act`:
@@ -605,7 +607,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 
 An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
-`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them.
+`"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. A `panel` can be `soft` too, and then it keeps no light out, as other panels do.
 
 ### Weight
 

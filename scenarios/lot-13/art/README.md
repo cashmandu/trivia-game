@@ -76,7 +76,10 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `concierge-list-to-palm` | 0.94 x 1.80 | the hand on its way up, a strip of 2 | `changes` |
 | `concierge-list-reach` | 0.94 x 1.80 | his free hand held out, open: pointing at the key card | look `reach` |
 | `concierge-list-to-reach` | 0.94 x 1.80 | that arm just leaving his side | `changes` |
-| `concierge-list-read` | 0.94 x 1.80 | head and eyes down, while he types | look `grip` |
+| `concierge-list-types` | 0.94 x 1.80 | typing: head and eyes down, both arms bent, without his forearms | look `grip` |
+| `concierge-list-to-types` | 0.94 x 1.80 | his hands on the way to the keys, a strip of 3 | `changes` |
+| `concierge-hands` | 0.66 x 0.42 | his forearms and hands on the keys, a strip of 4 | the thing `concierge's hands`, a panel that leans back from the keys to his elbows |
+| `concierge-list-read` | 0.94 x 1.80 | head and eyes down. Not in use | |
 | `concierge-acts` | 0.94 x 1.80 | a strip of 9 for the takes: stands, palm, arm lowered, reaches behind his hip, pistol by the hip, on its way up, aimed, and two of the kick. **A strip must have pictures as wide as the ones above**, or he looks wider while he shoots | `strip` |
 
 He stands behind the reception counter in the lobby all the time and never walks. Both his arms, his open mouth and his lowered head come from `C19`, Cashus's picture of him at the door. Only the open palm and the arm behind his hip are the valet's, in his crimson and white. His mouth is dark red inside, without teeth: at this size teeth turn it grey, and it looks like a bar across his face. In all pictures his face, legs and coat are the very same pixels; only the arm that acts differs.
