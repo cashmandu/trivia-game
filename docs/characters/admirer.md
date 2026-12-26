@@ -13,11 +13,11 @@ Polished compliments, holiday stories, and then either an indecent proposal or c
 
 > “Madam, you look absolutely ravishing tonight.”
 >
-> “A shame, the lower classes truly must educate themselves. I despise peasants.”
+> “I mistook you for a woman who could read a map.” (Lot 13)
 >
-> “Come back to my yacht. My wife is on the other one.” (Lot 13)
+> “Allow me to show you my yacht. My wife prefers the other one.” (Lot 13)
 >
-> “Wait, wait! I can pay!” (The original, where he asks for something else)
+> “Wait, wait! I can pay!”
 
 ## What they look like
 

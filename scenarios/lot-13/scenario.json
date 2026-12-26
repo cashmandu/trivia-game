@@ -276,28 +276,13 @@
             {"move":"face","face":"worried"},
             {
               "together": [
-                {
-                  "inOrder": [
-                    {"speaker":"carter","line":"Uhhh…"},
-                    {"speaker":"carter","line":"Uhhhhhhhhh…"},
-                    {"speaker":"carter","line":"Uhhhhhhhhhhhhhhhhhh…"},
-                    {"speaker":"carter","line":"Uhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh…"}
-                  ]
-                },
-                {
-                  "inOrder": [
-                    {"pause":0.6},
-                    {"move":"look","at":[2.15,1.28,10.93]},
-                    {"pause":0.5},
-                    {"move":"look","at":[1.5,1.05,10.79]},
-                    {"pause":0.3},
-                    {"move":"look","at":[0.6,3.2,13.6]},
-                    {"pause":0.4},
-                    {"move":"look","at":[1.95,1.45,11.6]}
-                  ]
-                }
+                {"speaker":"carter","line":"Um..."},
+                {"inOrder":[{"pause":0.3},{"move":"look","at":[2.15,1.28,10.93]}]}
               ]
-            }
+            },
+            {"pause":0.3},
+            {"move":"look","at":[0.8,1.2,11.88]},
+            {"speaker":"carter","line":"(whispers) What did he say? Was that Spanish?"}
           ]
         }
       ],
@@ -305,7 +290,7 @@
         "prompt": "What does “{greeting.text}” mean?",
         "correct": "B",
         "options": [
-          {"id":"A","label":"Welcome in, madam.","reply":"He said welcome in.","next":"welcome in"},
+          {"id":"A","label":"Welcome in, madam.","reply":"No. He said welcome in.","next":"welcome in"},
           {"id":"B","label":"Good evening madam, what is your name?","reply":"He asked what your name was.","next":"on the list"},
           {"id":"C","label":"How are you tonight, madam?","reply":"He asked how you are tonight.","next":"feeling great"},
           {"id":"D","label":"Watch your step, madam.","reply":"He told you to watch your step.","next":"watching her step"}
@@ -491,8 +476,15 @@
         {
           "together": [
             {"move":"walk","to":"at the card reader","via":[[0.1,9.8],[-0.95,10.4],[-2.1,12.2]],"look":[-2.8,1.3,13.6]},
-            {"inOrder":[{"pause":0.7},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
-            {"inOrder":[{"pause":2.9},{"move":"reach","thing":"right arm","inFront":[0.13,-0.15,0.42],"pose":"pen"}]}
+            {"inOrder":[{"pause":0.7},{"sound":"shared/sounds/heels-6-steps.mp3"}]}
+          ]
+        },
+        {"move":"look","at":[-3.26,1.05,13.66]},
+        {"speaker":"carter","line":"(whispers) Okay, we’re in."},
+        {
+          "together": [
+            {"move":"look","at":[-2.8,1.3,13.6]},
+            {"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","inFront":[0.13,-0.15,0.42],"pose":"pen"}]}
           ]
         },
         {"move":"reach","thing":"right arm","to":[-2.538,1.15,13.555]},
@@ -682,46 +674,46 @@
         {"move":"pose","thing":"admirer","pose":"grip"},
         {"move":"pose","thing":"admirer","pose":"stand"},
         {"speaker":"admirer","line":"Madam, you look absolutely ravishing tonight."},
-        {"speaker":"carter","line":"Wait, you think I’m beautiful? I’m, like, not even wearing that much makeup."},
+        {"speaker":"carter","line":"Me? Wow! And I’m not even wearing that much makeup."},
         {"move":"pose","thing":"admirer","pose":"raise"},
         {"pause":0.5},
-        {"speaker":"admirer","line":"Interesting."},
+        {"speaker":"admirer","line":"Interesting..."},
         {"move":"pose","thing":"admirer","pose":"point","note":"he straightens his cuff"},
         {"pause":1},
         {"move":"pose","thing":"admirer","pose":"stand"},
-        {"speaker":"admirer","line":"Anyways, I’ve recently returned from holiday in {capital.city}. It was absolutely wonderful!"},
+        {"speaker":"admirer","line":"Anyways, I’ve recently returned from holiday in {capital.city}. Charming little place to own a villa."},
         {"move":"look","at":[-0.5,1.2,5.5]},
-        {"speaker":"carter","line":"(whispers) Where is that?"}
+        {"speaker":"carter","line":"(whispers) I have no idea where that is."}
       ],
       "question": {
         "prompt": "Where is {capital.city}?",
         "correct": "D",
         "options": [
-          {"id":"A","label":"{capital.wrongA}","reply":"{capital.wrongA}.","next":"loves the first"},
-          {"id":"B","label":"{capital.wrongB}","reply":"{capital.wrongB}.","next":"loves the second"},
-          {"id":"C","label":"{capital.wrongC}","reply":"{capital.wrongC}.","next":"loves the third"},
-          {"id":"D","label":"{capital.country}","reply":"{capital.country}.","next":"loves the right one"}
+          {"id":"A","label":"{capital.wrongA}","reply":"It’s in {capital.wrongA}.","next":"loves the first"},
+          {"id":"B","label":"{capital.wrongB}","reply":"It’s in {capital.wrongB}.","next":"loves the second"},
+          {"id":"C","label":"{capital.wrongC}","reply":"It’s in {capital.wrongC}.","next":"loves the third"},
+          {"id":"D","label":"{capital.country}","reply":"It’s in {capital.country}.","next":"loves the right one"}
         ]
       },
       "explanation": "{capital.city} is the capital of {capital.country}. He would have shown you the photographs."
     },
     "loves the first": {
-      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongA}! That’s like my favorite country!"}],
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.wrongA}, right?"}],
       "next": "dismissed"
     },
     "loves the second": {
-      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongB}! That’s like my favorite country!"}],
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.wrongB}, right?"}],
       "next": "dismissed"
     },
-    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.wrongC}! That’s like my favorite country!"}],"next":"dismissed"},
-    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I LOVE {capital.country}! That’s like my favorite country!"}],"next":"charmed"},
+    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.wrongC}, right?"}],"next":"dismissed"},
+    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my god I love that city! In {capital.country}, right?"}],"next":"charmed"},
     "dismissed": {
       "beats": [
         {"move":"pose","thing":"admirer","pose":"palm"},
         {"pause":1.1},
         {
           "together": [
-            {"speaker":"admirer","line":"A shame, the lower classes truly must educate themselves. I despise peasants."},
+            {"speaker":"admirer","line":"I mistook you for a woman who could read a map."},
             {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32]}]},
             {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
           ]
@@ -732,7 +724,7 @@
     },
     "charmed": {
       "beats": [
-        {"speaker":"admirer","line":"Wow, educated and dashing. Come back to my yacht. My wife is on the other one."},
+        {"speaker":"admirer","line":"Educated and dashing! Allow me to show you my yacht. My wife prefers the other one."},
         {"pause":0.4},
         {"move":"face","face":"worried"},
         {"speaker":"carter","line":"Ew."},
@@ -740,7 +732,7 @@
           "together": [
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I have a third one!"},{"speaker":"director","line":"That was weird."}]}
+            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"},{"pause":0.6},{"speaker":"director","line":"Men."}]}
           ]
         }
       ],
@@ -752,7 +744,7 @@
           "together": [
             {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
             {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":1.2},{"speaker":"director","line":"That was weird."}]}
+            {"inOrder":[{"pause":4.5},{"speaker":"director","line":"Weird. Anyways..."}]}
           ]
         }
       ],
@@ -769,8 +761,8 @@
         {"pause":0.3},
         {"speaker":"carter","line":"Ooh. This one’s bigger."},
         {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"seeing the banana","look":"banana"}]},
-        {"pause":0.5},
-        {"speaker":"carter","line":"Ooh, snacks."}
+        {"pause":0.8},
+        {"speaker":"carter","line":"Who left a snack here?"}
       ],
       "next": "the banana"
     },
@@ -794,51 +786,109 @@
           ]
         },
         {"move":"pose","thing":"guard","pose":"palm"},
-        {"speaker":"guard","line":"Madam! That is a work of art! Do you have any idea what it’s worth?"},
+        {"speaker":"guard","line":"Madam! That is a work of art! Do you have ANY idea what it’s worth?"},
         {"move":"pose","thing":"guard","pose":"stand"},
-        {"move":"look","at":"banana tape"},
-        {"speaker":"carter","line":"(whispers) Director, how much was that banana?"}
+        {"move":"look","at":[-18.65,1.2,5.5]},
+        {"speaker":"carter","line":"(whispers) Oops, how much was that banana?"}
       ],
       "question": {
         "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
         "correct": "B",
         "options": [
-          {"id":"A","label":"$620","reply":"Six hundred and twenty dollars.","next":"a smoothie"},
+          {"id":"A","label":"$1","reply":"Less than a dollar.","next":"just a banana"},
           {"id":"B","label":"$6.2 million","reply":"Six point two million dollars.","next":"six million"},
-          {"id":"C","label":"$62,000","reply":"Sixty-two thousand dollars.","next":"a handbag"},
-          {"id":"D","label":"$620,000","reply":"Six hundred and twenty thousand dollars.","next":"tape included"}
+          {"id":"C","label":"$120,000","reply":"A hundred and twenty thousand dollars.","next":"no way"},
+          {"id":"D","label":"$5.2 million","reply":"Five point two million dollars.","next":"way too much"}
         ]
       },
       "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
     },
-    "a smoothie": {
-      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Six hundred and twenty dollars? I’ve had pricier smoothies."}],
+    "just a banana": {
+      "beats": [
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"speaker":"carter","line":"Less than a dollar? It’s just a banana."}
+      ],
       "next": "philistine"
     },
     "six million": {
-      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Six point two million dollars. Wait, WHAT?"},{"move":"face","face":"shocked"}],
+      "beats": [
+        {"speaker":"carter","line":"(whispers) I know you just made that up."},
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"speaker":"carter","line":"Six point two million dollars?"},
+        {"move":"face","face":"shocked"}
+      ],
       "next": "a woman of taste"
     },
-    "a handbag": {"beats":[{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Sixty-two thousand? So, like, a handbag."}],"next":"philistine"},
-    "tape included": {
-      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Six hundred and twenty thousand? Does that include the tape?"}],
+    "no way": {
+      "beats": [
+        {"speaker":"carter","line":"(whispers) Haha no way."},
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"speaker":"carter","line":"A hundred and twenty thousand?"}
+      ],
+      "next": "philistine"
+    },
+    "way too much": {
+      "beats": [
+        {"speaker":"carter","line":"(whispers) What the fuck."},
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"speaker":"carter","line":"Five point two million?"}
+      ],
       "next": "philistine"
     },
     "a woman of taste": {
-      "beats": [{"speaker":"guard","line":"At last, someone who understands art."},{"move":"face","face":"calm"},{"speaker":"carter","line":"It was kinda mushy."}],
+      "beats": [
+        {"speaker":"guard","line":"At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"},
+        {"move":"face","face":"calm"},
+        {"pause":0.4},
+        {"speaker":"carter","line":"Mushy. Five out of eight."},
+        {"move":"act","take":"another from her purse"},
+        {"move":"look","at":[-18.04,0.9,4.15],"note":"down into her purse, which has no picture yet"},
+        {"pause":0.4},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.12,-0.1,0.46],"turn":8},
+        {"pause":0.3},
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"together":[{"speaker":"carter","line":"Here."},{"move":"walk","to":[-17.95,4.13],"look":[-18.925,1.4,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.12,0.62],"turn":0}]},
+        {"pause":0.4},
+        {"together":[{"move":"act","take":"the guard has it"},{"move":"reach","thing":"right arm","inFront":[0.02,-0.12,0.62],"pose":"take","seconds":0}]},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","away":true},
+            {"inOrder":[{"pause":0.3},{"move":"walk","to":"back from the banana","look":[-18.925,1.5,4.35]}]}
+          ]
+        },
+        {
+          "together": [
+            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},
+            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas with it"}]}
+          ]
+        },
+        {"move":"act","take":"taping up hers"},
+        {"pause":0.4}
+      ],
       "next": "through the arch"
     },
     "philistine": {
       "beats": [
-        {"speaker":"guard","line":"Six point two MILLION, you philistine."},
+        {"speaker":"guard","line":"Six point two MILLION. I was supposed to guard it with my fucking LIFE."},
+        {"speaker":"carter","line":"Oh my god."},
+        {"move":"act","take":"another from her purse"},
+        {"move":"look","at":[-18.04,0.9,4.15],"note":"down into her purse, which has no picture yet"},
         {"pause":0.4},
-        {
-          "together": [{"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},{"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"}]}]
-        },
-        {"move":"act","take":"taping up another"},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.12,-0.1,0.46],"turn":8},
         {"pause":0.3},
+        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"at the banana","look":[-17.375,1.43,3.2]}]},
+        {"together":[{"move":"reach","thing":"hand with the banana","to":[-17.4485,1.2193,3.5114],"turn":10.3704},{"inOrder":[{"pause":0.2},{"move":"reach","thing":"left arm","to":[-17.1411,1.0446,3.5884],"pose":"pinch","turn":30.112}]}]},
+        {"move":"act","take":"putting one back"},
+        {"pause":0.2},
+        {"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]},
         {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Oh my God, there’s more?"}
+        {"speaker":"carter","line":"There’s no way anyone would notice."},
+        {"move":"walk","to":"back from the banana","look":[-18.925,1.5,4.35]},
+        {"move":"pose","thing":"guard","pose":"palm","note":"until there is a picture of him with his face in his hands"},
+        {"speaker":"guard","line":"I’ll be dragged through the streets by bulls after they kill my family."},
+        {"move":"pose","thing":"guard","pose":"stand"},
+        {"pause":0.4},
+        {"speaker":"carter","line":"The old one was mushy anyways."}
       ],
       "next": "through the arch"
     },
@@ -858,7 +908,7 @@
       "beats": [
         {"move":"face","face":"calm"},
         {"pause":0.4},
-        {"speaker":"director","line":"Stop there. My informant hasn’t called. Blend in until he does."},
+        {"speaker":"director","line":"My informant hasn’t called, slimy fuck is running late. Blend in until he does."},
         {"speaker":"carter","line":"On it."},
         {"speaker":"director","line":"No flirting. No touching the art. No telling people you’re a spy."},
         {"speaker":"carter","line":"That was ONE time."},
@@ -1573,11 +1623,12 @@
         {"speaker":"auctioneer","line":"Ten million. Fifteen."},
         {"move":"look","at":[-61.3,1.5,11.6]},
         {"speaker":"buyer","line":"Thirty million."},
-        {"together":[{"move":"look","at":[-64.6,1.95,15.45]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"(whispers) So which one is ours?"}]}]},
+        {"move":"look","at":[-61.2,1.2,15.1]},
+        {"speaker":"carter","line":"(whispers) So which one is ours?"},
         {"speaker":"director","line":"Pay grade, Carter."},
         {"desk":"deliver","item":"catalogue"},
         {"waitFor":"catalogue.closed"},
-        {"speaker":"auctioneer","line":"Write the lot number on your paddle. Bids close at the bell."},
+        {"together":[{"move":"look","at":[-64.6,1.95,15.45]},{"speaker":"auctioneer","line":"Write the lot number on your paddle. Bids close at the bell."}]},
         {"speaker":"carter","line":"Ooh, I get a paddle. Which lot do I bid on?"}
       ],
       "question": {
