@@ -58,3 +58,17 @@ test('a lamp in the car lights it, its own headlights do not, and those of anoth
   const [, other] = alone(lamp([0, 0.9, -5], { strength: 5 }));
   assert.ok(other > 0 && Math.abs(other - once) < 1e-6, 'those of another car');
 });
+
+test('light comes onto the inside of a door bit by bit as it opens', () => {
+  const things = { 'one lamp': lamp([6, 3, 0], { strength: 0.8 }), 'another lamp': lamp([-6, 3, 0], { strength: 0.8 }) };
+  const [open, shut] = [street(things), street({ ...things, van })];
+  // The edge of a door a metre long, hinged at the front of the van's side, and the way its leather faces.
+  const shares = Array.from({ length: 71 }, (_, degrees) => {
+    const [out, along] = [Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180)];
+    const spot = [[0.88 + out, 0.7, -0.5 + along], [-along, 0, out]];
+    return shut.light(...spot) / open.light(...spot);
+  });
+  assert.ok(Math.abs(shares[0] - 0.4) < 1e-6, 'shut');
+  assert.equal(shares.at(-1), 1, 'wide open');
+  assert.ok(shares.every((value, i) => !i || (value >= shares[i - 1] - 1e-9 && value - shares[i - 1] < 0.1)), `it never jumps: ${shares.map((value) => value.toFixed(2))}`);
+});
