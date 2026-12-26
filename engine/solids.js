@@ -7,6 +7,7 @@ import { toRadians } from './camera.js';
 import { middles } from './shards.js';
 import { masonry, problemsWithStones } from './masonry.js';
 import { speckled } from './speckle.js';
+import { laidFlat, problemsWithTexture, textureOf } from './textures.js';
 
 const PARTS = {
   ball: { list: false, about: '[width, height, depth]' },
@@ -16,7 +17,7 @@ const PARTS = {
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
   skin: { list: true, rows: true, about: 'at least two rows of [east, up, north] points, all rows equally long' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art'];
+export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -38,6 +39,7 @@ export function problemsWith({ parts, size } = {}) {
       && numbers.every(rows ? (row) => Array.isArray(row) && row.length >= 2 && row.length === numbers[0].length && row.every(points) : points);
     return [
       ...(part.stones ? problemsWithStones(part.stones).map(say) : []),
+      ...problemsWithTexture(part).map(say),
       ...unknown.map((key) => say(`has an unknown setting "${key}"; use ${SETTINGS.join(', ')}`)),
       ...(part.thin && kind !== 'tube' && kind !== 'block' ? [say('can only be "thin" if it is a tube or a block')] : []),
       ...(right ? [] : [say(`needs "${kind}" to be ${PARTS[kind].about}`)]),
@@ -61,6 +63,8 @@ class Mesh {
   specks = []; // one to a triangle, which of the solid's speckles it has, counted from 1, or 0
   pictured = []; // the triangles that show the thing's own picture, by number
   glasses = []; // one to a triangle, how dark the glass is, or 0 for what is no glass
+  textures = []; // one to a triangle, the leather or wood it is made of, if any
+  laid = []; // [along, away] in metres for each corner of those, once the part is laid flat
   threads = []; // what must stay a line however far away it is: { from, to, thick } and the style of its triangles
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
@@ -92,6 +96,7 @@ class Mesh {
       this.places.push(...(place ?? [0, 0, 0]));
       this.normals.push(...unit(facing[i]));
     });
+    if (style.texture) laidFlat(rows).flat().forEach((at, i) => (this.laid[first + i] = at));
     for (const face of faces) this.face(face.map((corner) => first + index(corner)), style);
   }
 
@@ -105,7 +110,7 @@ class Mesh {
     this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false }) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, texture = null }) {
     if (art) this.pictured.push(this.paints.length);
     this.corners.push(...corners);
     this.paints.push(paint);
@@ -114,6 +119,7 @@ class Mesh {
     this.glows.push(glow ? 1 : 0);
     this.specks.push(speck);
     this.glasses.push(glass);
+    this.textures.push(texture);
   }
 
   /** The middle of something thin, from end to end, so it can still be drawn where it is thinner than a pixel. */
@@ -155,6 +161,8 @@ class Mesh {
       glasses: Float32Array.from(this.glasses),
       hasGlass: this.glasses.some(Boolean),
       pictured: this.pictured,
+      textures: this.laid.length ? this.textures : null,
+      laid: this.laid,
       threads: this.threads,
       blocking: Uint32Array.from(this.corners.filter((_, i) => !this.glasses[Math.floor(i / 3)])), // the corners of what light can't pass
       foot: footOf(places),
@@ -181,11 +189,13 @@ function footOf(places) {
 export function solidFrom({ parts, size }) {
   const mesh = new Mesh();
   const speckles = [];
-  for (const part of parts) {
+  const plainFirst = parts.toSorted((a, b) => Boolean(textureOf(a)) - Boolean(textureOf(b))); // leather and wood take longer to paint, so they come after what may cover them
+  for (const part of plainFirst) {
     const { color: paint = '#c9c2b4', shine = 0, mirror = 0, glow = false, facets = false, at = [0, 0, 0], turn = [0, 0, 0] } = part;
     if (part.speckle) speckles.push(speckled({ colors: part.speckle, grain: part.grain, holes: part.holes }));
     if (part.stones) speckles.push(masonry(part.stones));
-    const style = { paint: color(paint), shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
+    const texture = textureOf(part);
+    const style = { paint: texture?.plain ?? color(paint), texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
     const move = placer(at, turn);
     const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
     make((row) => row);
@@ -356,7 +366,7 @@ export function brokenUp(solid, { index, count }) {
   return known.get(count)[index];
 }
 
-function breakUp({ places, normals, corners, paints, shines, mirrors, glows, specks, glasses, speckles, picture }, count) {
+function breakUp({ places, normals, corners, paints, shines, mirrors, glows, specks, glasses, speckles, picture, textures, laid }, count) {
   const spots = middles(count);
   const stone = picture ? averageOf(picture) : null;
   const shares = spots.map(() => []); // which triangles go to each piece: the ones nearest its middle
@@ -385,6 +395,7 @@ function breakUp({ places, normals, corners, paints, shines, mirrors, glows, spe
     const add = (corner) => {
       if (!added.has(corner)) {
         added.set(corner, mesh.places.length / 3);
+        if (laid[corner]) mesh.laid[mesh.places.length / 3] = laid[corner];
         for (let k = 0; k < 3; k++) {
           mesh.places.push(places[corner * 3 + k]);
           mesh.normals.push(normals[corner * 3 + k]);
@@ -396,7 +407,7 @@ function breakUp({ places, normals, corners, paints, shines, mirrors, glows, spe
     for (const face of faces) {
       const three = [0, 1, 2].map((k) => corners[face * 3 + k]);
       if (new Set(three.map((corner) => names[corner])).size < 3) continue; // flat as a line, as at the ends of a ball
-      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] === 1, speck: specks[face], glass: glasses[face] });
+      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] === 1, speck: specks[face], glass: glasses[face], texture: textures?.[face] });
       three.forEach((a, k) => {
         const b = three[(k + 1) % 3];
         if (!edges.delete(edge(b, a))) edges.set(edge(a, b), [a, b, paints[face]]);

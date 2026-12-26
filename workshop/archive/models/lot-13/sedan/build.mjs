@@ -90,6 +90,14 @@ door.parts = door.parts.map((part) => {
   return p;
 });
 
+// What is nearest to the driver's eyes comes first, so the game paints less that something else then covers.
+const fromEye = (part) => {
+  const at = part.at ?? [0, 0, 0];
+  const points = part.skin?.flat() ?? part.tube ?? part.loft?.map(([up, , , east = 0, north = 0]) => [at[0] + east, at[1] + up, at[2] + north]) ?? [at];
+  return points.reduce((sum, [x, y, z]) => sum + Math.hypot(x - EYE[0], y - EYE[1], z - EYE[2]), 0) / points.length;
+};
+body.parts.sort((a, b) => fromEye(a) - fromEye(b));
+
 save('sedan-body', { about: "Carter's car: a long sedan, black above and tan below, without its wheels, its steering wheel, its needles, whatever is lit and the door on the driver's side, which are things of their own. Its nose is at the front. Built after Cashus's pictures of one.", size: SIZE, parts: tidy(body.parts) });
 save('sedan-door', { about: "The door on the driver's side of the sedan. Its hinge is at the left edge.", size: [DOOR.wide, SIZE[1], 0.5], parts: tidy(door.parts) });
 save('sedan-wheel', { about: 'A wheel of the sedan, its outside at the front.', size: [WHEEL.radius * 2, WHEEL.radius * 2, 0.26], parts: tidy(wheel().parts) });
