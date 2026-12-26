@@ -3,6 +3,7 @@
 
 import { color } from './surface.js';
 import { coveredBy } from './curtains.js';
+import { insidesOf, leftInside, outsideOf } from './inside.js';
 import { isShown } from './mounts.js';
 
 export const SWING = 88; // degrees a door turns to be fully open
@@ -24,13 +25,15 @@ export function lampsIn(stage) {
       color: thing.color,
       ...thing.light,
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
+      on: thing,
     }));
   const blocking = (room.walls ?? []).filter((wall) => !wall.glow).flatMap(solidParts);
   for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow) blocking.push(panelPart(thing));
-  return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking));
+  const insides = insidesOf(things);
+  return [...(room.lights ?? []), ...fromThings, ...flashes].map((lamp) => lampFrom(lamp, stage, blocking, insides));
 }
 
-function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within }, stage, blocking) {
+function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bounce = BOUNCE, shadows = false, within, on = null }, stage, blocking, insides) {
   const [x, y, z] = at;
   let toward = null;
   if (aim) {
@@ -55,6 +58,7 @@ function lampFrom({ at, reach, color: paint, strength = 1, aim, spread = 60, bou
     view: null, // what it sees, once its shadows are worked out
     inner: Math.cos(half * 0.35), // full strength inside this
     outer: Math.cos(half), // nothing outside this
+    outside: outsideOf(insides, { at, strength, on }), // what hardly any of its light gets into, such as a car
     walls: (within ? [...blocking, ...sidesOf(within)] : blocking).filter((wall) => isNear(wall, x, z, reach)).map((wall) => seenBy(wall, x, y, z)),
   };
 }
@@ -77,12 +81,13 @@ export function reaching(lamp, x, y, z, nx, ny, nz, upright, walls = lamp.walls,
   SPOT[4] = ny;
   SPOT[5] = nz;
   reachingSpot(lamp, SPOT, upright, walls, lamp.view, round, self);
-  return SPOT[6];
+  return SPOT[6] && SPOT[6] * leftInside(lamp.outside, SPOT);
 }
 
 /**
  * The same for a spot, which is [x, y, z, nx, ny, nz, the answer, and what of
- * the lamp shows]. That last one is left as it is where nothing is in the way.
+ * the lamp shows]. It does not know of the insides of things: see leftInside().
+ * That last number is left as it is where nothing is in the way.
  * It becomes 0 in a shadow, NaN at the edge of one and -1 behind a wall. Every
  * pixel asks this of many lamps. Handing over numbers one by one would leave a
  * lot to clean up after each picture.

@@ -179,6 +179,7 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.catches !== undefined && !(thing.catches === true || (thing.catches > 0 && thing.catches <= thing.size?.[1]))) errors.push(`${where} needs "catches" to be true, or how high its flat part is, in metres`);
       if (thing.catches && !['model', 'box'].includes(thing.shape)) errors.push(`${where} "catches" loose pieces, so it needs to be a "model" or a "box"`);
       if (thing.covers && !(thing.covers.length === 2 && thing.covers.every((metres) => metres > 0))) errors.push(`${where} needs "covers" to be [width, depth] in metres, or false for no shadow`);
+      if (thing.inside !== undefined) checkInside(thing.inside, where, errors);
       if (thing.model && !['model', 'panel'].includes(thing.shape)) errors.push(`${where} has a "model", so it needs "shape": "model", or "panel" for a door`);
       if (thing.shape === 'model' && !thing.model && !thing.art && !thing.rope && !thing.cloth) errors.push(`${where} needs a "model" file, or "art" to puff up into one`);
       if (thing.views) {
@@ -254,6 +255,14 @@ function checkBlank({ pool, key, blank }, pools, problem) {
     const known = [...new Set(entries.flatMap(Object.keys))];
     problem(`the pool "${pool}" has no "${key}" for ${blank}; it has ${known.join(', ')}`);
   } else if (without.length) problem(`${blank} needs "${key}" in every entry of the pool "${pool}"; it is missing in ${without.join(', ')}`);
+}
+
+/** Is what is "inside" a thing given as the renderer needs it? */
+function checkInside({ outline, letsIn = 0 }, where, errors) {
+  const right = Array.isArray(outline) && outline.length > 1 && outline.every((row) => row?.length === 4 && row.every(Number.isFinite) && row[1] > 0 && row[2] < row[3]);
+  if (!right) errors.push(`${where} needs "inside" to have an "outline" of two or more [height, half as wide as it is there, front, back] in metres`);
+  else if (outline.some(([height], i) => i && height <= outline[i - 1][0])) errors.push(`${where} needs the "outline" of its "inside" from the bottom up`);
+  if (!(letsIn >= 0 && letsIn <= 1)) errors.push(`${where} needs "letsIn" to be from 0 for no light to 1 for all of it`);
 }
 
 function checkLooks(looks, where, errors, known = LOOKS) {
