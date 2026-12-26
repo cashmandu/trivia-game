@@ -269,3 +269,36 @@ test('only a tube or a block can be thin', () => {
   assert.deepEqual(problemsWith({ parts: [{ ball: [1, 1, 1], thin: true }] }), ['part 1 can only be "thin" if it is a tube or a block']);
   assert.deepEqual(problemsWith({ parts: [{ block: [1, 1, 1], thin: true }] }), []);
 });
+
+test('in the light of a film a model has its real slopes, however flat it is, and so do its pieces', () => {
+  // Leaning back by 20 cm over a height of 1 metre, and only 20 cm deep.
+  const slope = modelArt({ parts: [{ skin: [[[-2, 0, 0], [2, 0, 0]], [[-2, 1, 0.2], [2, 1, 0.2]]] }] });
+  const facing = (cinematic, size) => {
+    const stage = new Stage({ room: { cinematic, things: { slope: { shape: 'model', size, at: [0, 1.1, 3], model: 'slope' } } } });
+    stage.enter('room');
+    const renderer = new Renderer(160, 90);
+    renderer.draw(stage, new Map([['slope', slope]]));
+    const [x, y, z] = renderer.slopes.slice((45 * 160 + 80) * 3);
+    return (Math.atan2(y, -z) * 180) / Math.PI; // degrees up
+  };
+  const about = (degrees, wanted) => assert.ok(Math.abs(degrees - wanted) < 0.5, `${degrees} degrees`);
+  about(facing(true, [4, 1, 0.2]), 11.3);
+  about(facing(true, [4, 1, 1]), 45); // stretched
+  about(facing(undefined, [4, 1, 0.2]), 2.3); // as it always was in a room without
+  const plate = solidFrom({ parts: [{ ball: [1, 1, 0.2] }] });
+  const piece = brokenUp(plate, { index: 0, count: 3 });
+  assert.deepEqual(piece.size, plate.size);
+  assert.ok(piece.kept > 0 && piece.kept < piece.places.length / 3, 'the rest is where it broke');
+});
+
+test('in the light of a film a picture that was cut out of a sheet has no edges, which would show as loose dots', () => {
+  const nothing = { frame: () => new Surface(20, 20) };
+  const dots = (cinematic, size) => {
+    const picture = { shape: 'box', size, at: [0.8, 1.1, 3], color: '#ffffff', glow: true, sides: { front: 'cut', back: 'cut', ...(size[2] > 0.1 && { top: 'cut', bottom: 'cut' }) } };
+    const stage = new Stage({ room: { sky: '#000000', cinematic, things: { picture } } });
+    stage.enter('room');
+    return new Renderer(160, 90).draw(stage, new Map([['cut', nothing]])).pixels.filter((paint) => paint & 255).length;
+  };
+  assert.equal(dots(true, [1, 1, 0.0005]), 0);
+  assert.ok(dots(true, [1, 1, 0.2]) > 20, 'a real box keeps its sides');
+});
