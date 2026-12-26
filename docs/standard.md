@@ -89,7 +89,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, hands that stop short of what they reach for, faces in the dark, people who turn into another drawing as they begin to talk, replies that give the answer away |
 | `angles.mjs`, `steps.mjs` | People who walk one way and show another, legs that go too fast, feet that slide |
 | `flash.mjs` | People who twitch or flip |
-| `clashes.mjs` | Things that go through each other, or fall wrongly |
+| `clashes.mjs` | Things that go through each other, or fall wrongly, and parts of a car that stand still in front of its steering wheel |
 
 ## Pass on what you learned
 

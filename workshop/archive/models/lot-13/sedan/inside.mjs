@@ -77,9 +77,9 @@ function instruments(car) {
   car.skin('screen that is off', BEHIND, [LOW + 0.006, HIGH - 0.008].map((v) => [-1, 1].map((s) => onDials(s * (HALF - 0.012), v, 0.005))), OFF);
   car.skin('instrument hood', UP, [[-0.2, -0.05], [-0.06, 0.001], [0.01, 0.004]].map(([d, up]) => [-1, -0.7, 0, 0.7, 1].map((s) => [x + s * (HALF + 0.004), HIGH + 0.012 + up, z + d])), { color: '#141316', shine: 0.25 });
   for (const s of [1, -1]) car.skin('side of the instruments', [s, 0, 0], [LOW - 0.01, HIGH + 0.01].map((v) => [-0.16, 0.004].map((d) => [x + s * (HALF + 0.003), v, z + d])), { color: '#101013', shine: 0.25 });
-  const [cx, cy, cz] = [x, 0.79, -0.56];
-  car.add('steering column', { tube: [[cx, cy, cz + 0.06, 0.09], [cx, cy - 0.06, cz - 0.12, 0.12]], round: 8, steps: 1, color: '#161518', shine: 0.2 });
-  for (const side of [1, -1]) car.add('stalk', { tube: [[cx + side * 0.03, cy + 0.045, cz + 0.05, 0.016], [cx + side * 0.14, cy + 0.062, cz + 0.055, 0.02], [cx + side * 0.155, cy + 0.064, cz + 0.055, 0.02]], round: 6, steps: 1, ...CHROME });
+  // It ends inside the back of the wheel's middle, on the line the wheel turns round. Whatever is in front of that
+  // stands still while the wheel turns, and looks like a broken part of it.
+  car.add('steering column', { tube: [[x, 0.8, -0.559, 0.09], [x, 0.735, -0.703, 0.12]], round: 8, steps: 1, color: '#161518', shine: 0.2 });
 }
 
 /** What is lit on the dashboard: a model of its own, so that it can go out. Dark glass is left behind it. It gives light, so it is flat color without shading. */
