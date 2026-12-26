@@ -33,6 +33,7 @@ Baroness: `B1` to `B3`. Baron: `guest-man-42`, recoloured from `G1` and `A1`. In
 
 ## Watch out for
 
+- In Lot 13 both speak with the picture in which they stand, and only the mouth moves. The baron used to stick out an arm in the same moment ([`speaking_faces.py`](../../workshop/archive/people/speaking_faces.py)).
 - In `scenarios/gala` she is another woman, `guest-woman-23`. In Lot 13 she looks like `B1` all evening. Don’t mix the two in one mission.
 - Two of the figures on `B3` have a slit in the skirt that she has nowhere else.
 - The baron’s caption is `#6fc7bd`, hers is the one above.
