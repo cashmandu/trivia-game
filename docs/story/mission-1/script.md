@@ -72,7 +72,7 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 **Concierge** (in a language picked at random each time): Good evening madam, what is your name?
 
-**Carter:** Um... *(looking at his computer)*
+**Carter:** Um… *(looking at his computer)*
 
 **Carter:** *(whispering to the Director, looking down and away)* What did he say? Was that Spanish? (G)
 
@@ -95,7 +95,7 @@ No timer. The room freezes. The phrase is what he just said, in the language tha
 
 The clue is his computer, which has the guest list on it, although she only sees its back.
 
-- **A. Welcome in, madam.** Director: "No. He said welcome in."
+- **A. Welcome in, madam.** Director: "He said welcome in."
   - *She sets off for the elevator.*
 - **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
 - **C. How are you tonight, madam?** Director: "He asked how you are tonight."
@@ -111,7 +111,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 ## The key card
 
-**Carter:** Agent C-... I mean, I’m Cornucopia Vanderschnoot.
+**Carter:** Agent C-… I mean, I’m Cornucopia Vanderschnoot.
 
 *The concierge looks down and types, then looks up again.*
 
@@ -189,7 +189,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** Me? Wow! And I’m not even wearing that much makeup.
 
-**Guest:** *(with an inquisitive face)* Interesting... Anyways, I’ve recently returned from holiday in *(a capital city, picked at random)*. Charming little place to own a villa.
+**Guest:** *(with an inquisitive face)* Interesting… Anyways, I’ve recently returned from holiday in *(a capital city, picked at random)*. Charming little place to own a villa.
 
 **Carter:** *(whispering to the Director through her microphone, looking down and away)* I have no idea where that is.
 
@@ -210,7 +210,7 @@ No timer. The room freezes. Nobody dies here: after every answer the story goes 
 | Antananarivo | Mozambique | Mauritius | Tanzania | Madagascar |
 | Vientiane | Cambodia | Vietnam | Thailand | Laos |
 
-Whatever the Director says, Carter tells the guest: "Oh my god I love that city! In *(that country)*, right?"
+Whatever the Director says, Carter tells the guest: "Oh my God, I love that city! In *(that country)*, right?"
 
 - **A, B, C.** Director: "It’s in *(that country)*."
 - **D** (correct). Director: "It’s in *(that country)*."
@@ -219,7 +219,7 @@ Whatever the Director says, Carter tells the guest: "Oh my god I love that city!
   - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
   - Director (scoffing): "Men."
 
-After every wrong answer the guest scoffs and walks back to his group. Guest: "I mistook you for a woman who could read a map." Director: "Weird. Anyways..."
+After every wrong answer the guest scoffs and walks back to his group. Guest: "I mistook you for a woman who could read a map." Director: "Weird. Anyways…"
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
@@ -255,7 +255,7 @@ After every wrong answer the guest scoffs and walks back to his group. Guest: "I
 
 No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four-door room.
 
-- **A. $1**. Director: "Less than a dollar."
+- **A. Less than $1**. Director: "Less than a dollar."
   - Carter: "Less than a dollar? It’s just a banana."
 - **B. $6.2 million** (correct). Director: "Six point two million dollars."
   - Carter (whispering to the Director): "I know you just made that up." (out loud) "Six point two million dollars?"
@@ -267,7 +267,7 @@ No timer. The room freezes. Nobody dies here: after every answer the story goes 
 - **D. $4.2 million**. Director: "Four point two million dollars."
   - Carter (whispering to the Director): "What the fuck." (out loud) "Four point two million?"
 
-After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my god." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family." Carter: "The old one was mushy anyways."
+After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my God." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family." Carter: "The old one was mushy anyways."
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
