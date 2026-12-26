@@ -37,7 +37,7 @@ import { Rows } from './rows.js';
 import { Still } from './still.js';
 import { masonry, stoneAt } from './masonry.js';
 import { stretched, textureAt } from './textures.js';
-import { facingOf, isShown, ontoCarrier, rollOf } from './mounts.js';
+import { facingOf, isShown, ontoCarrier, rollOf, speedometer } from './mounts.js';
 import { swayed } from './ride.js';
 import { HIGHEST, groundedAt, rimOf, shadowOf, solesOf } from './shading.js';
 
@@ -919,8 +919,11 @@ function signIn({ at, facing, on, glow = false }, ambient, lamps, stage) {
   return { yaw, corner, tint: glow ? [1, 1, 1] : lightAt(corner(0, 0), ambient, lamps, [-Math.sin(yaw), 0, -Math.cos(yaw)]) };
 }
 
-/** The signs to be seen. One that is on a thing comes and goes with it. */
-const signsOf = (stage) => (stage.room.signs ?? []).filter(({ on }) => !on || isShown(stage.thing(on)));
+/** The signs to be seen. One that is on a thing comes and goes with it, and one on a car can show its speed. */
+const signsOf = (stage) =>
+  (stage.room.signs ?? [])
+    .filter(({ on }) => !on || isShown(stage.thing(on)))
+    .map((sign) => (sign.shows === 'speed' ? { ...sign, text: String(Math.round(speedometer(stage.thing(sign.on)))) } : sign));
 
 /** Which way is into a wall from its front, as [east, north]. */
 function backOf({ from, to, facing }) {

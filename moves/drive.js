@@ -1,5 +1,5 @@
 import { toDegrees, toRadians, turnBetween } from '../engine/camera.js';
-import { facingOf } from '../engine/mounts.js';
+import { facingOf, speedometer } from '../engine/mounts.js';
 import { between, journey, smooth } from './ease.js';
 import { bendThrough } from './bend.js';
 
@@ -12,6 +12,7 @@ const STEERING = 6; // degrees the steering wheel turns for each degree of the f
 const TAKING_HOLD = 0.6; // seconds until the wheel has caught up with the first bend
 const NEEDLE = 7; // degrees the needle of a dial turns for each metre a second
 const FULL = 200; // and the furthest it goes
+const DIAL = 270; // degrees from one end of a dial to the other, for a needle that says how fast the far end is
 const INSTANT = 0.01; // part of a drive over which its speed is measured
 const WHEELBASE = 0.6; // the front wheels to the back ones, for a vehicle without wheels of its own, out of its length
 const CRUSH = 0.7; // metres it still goes once it has hit something
@@ -56,6 +57,7 @@ export default {
       const [before, after] = [Math.max(0, t - INSTANT), Math.min(1, t + INSTANT)];
       const speed = (metres(after) - metres(before)) / Math.max((after - before) * seconds, 0.001);
       vehicle.at = bend.at(along);
+      vehicle.speed = t < 1 || settings.rollingOut ? speed : 0;
       yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
       vehicle.yaw = yaw;
       const held = settings.rollingIn ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
@@ -66,7 +68,7 @@ export default {
           return;
         }
         if (part.part === 'needle') {
-          part.roll = part.rests - Math.min(FULL, speed * NEEDLE);
+          part.roll = part.rests - (part.fastest ? Math.min(1, speedometer(vehicle) / part.fastest) * DIAL : Math.min(FULL, speed * NEEDLE));
           return;
         }
         // A wheel on the left turns the other way round, as seen from its own side.
