@@ -25,6 +25,13 @@ test('without faces it is always the one portrait', () => {
   for (let time = 0; time < 9; time += 1 / 12) assert.equal(faceOf(plain, { talking: time > 5, face: 'shocked', time }), 'usual.png');
 });
 
+test("Lot 13: Agent Carter's portrait is one still picture, so it has no other faces", () => {
+  const { scenario } = readScenario('lot-13');
+  const carter = scenario.people[scenario.onFeed];
+  assert.equal(carter.portrait, 'art/carter-portrait.png');
+  assert.equal(carter.faces, undefined);
+});
+
 test('a mood lasts until another room, and a checkpoint remembers it', () => {
   const stage = new Stage({ here: {}, there: {} });
   stage.enter('here');

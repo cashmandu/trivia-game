@@ -62,6 +62,14 @@ test('walls stop light, doorways and open doors let it through', () => {
   assert.ok(beyond({ wall: withGap, things: { door }, open: 1 }) > 0);
 });
 
+test('every wall of a room stops light, however many there are', () => {
+  const short = Array.from({ length: 12 }, (_, i) => ({ from: [2, i - 6], to: [2, i - 5], height: 4, color: '#808080' }));
+  for (const cinematic of [false, true]) {
+    const stage = stageWith({ things: { lamp }, walls: short, cinematic });
+    for (let z = -5.5; z < 6; z++) assert.equal(at(stage, [3, 0, z]), 0, `behind the wall at ${z}`);
+  }
+});
+
 test('light stays within its area, and is the same as ever inside it', () => {
   const within = { ...lamp, light: { ...lamp.light, within: [-2, -9, 2, 9] } };
   const [free, kept] = [stageWith({ things: { lamp } }), stageWith({ things: { lamp: within } })];
