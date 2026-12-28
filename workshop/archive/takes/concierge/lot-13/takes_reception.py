@@ -19,14 +19,14 @@ FISTS = {HIP: ((27.9, 52.2), 0.05, -12), RISE: ((28.1, 44.8), 0.05, -5), AIM: ((
 PLAN = {'draw': [(LOWER,), (BEHIND,), (BEHIND,), (HIP, 42), (RISE, 8), (AIM, -1)],
         'shoot': [(AIM, -1), (KICK, -40), (KICK, -36), (UP, -24), (UP, -16), (UP, -9), (AIM, -4), (AIM, -1), (AIM, -1), (AIM, -1), (AIM, -1), (AIM, -1)]}
 
-# His forearms, the pictures of concierge-hands-at-work.png. None is the everyday picture, in which he types.
-REST, SETS_OFF, NEARLY, MOUSE, MOVED, LEFT = range(6)
-HANDS = {'type': [None], 'rest': [REST], 'to the mouse': [SETS_OFF, NEARLY, MOUSE], 'on the mouse': [MOUSE, MOVED, MOVED, MOVED, MOUSE, MOUSE]}
-# Those lie on a longer panel than the everyday one, which ends over the mouse (looks.py prints it, keys.py the other).
-KEYS, OVER_THE_MOUSE = ([1.892, 1.079, 11.154], -77.3), ([1.876, 1.085, 11.025], -80.7)
+# His forearms on the keys, the pictures of concierge-hands-at-work.png: both, or only the left one. None is the everyday picture, in which he types.
+BOTH, LEFT = range(2)
+# His right hand on its way to the mouse is a thing of its own, the three pictures of concierge-hand-on-mouse.png. None: it is not there.
+ON = 2
+HANDS = {'type': [(None, None)], 'rest': [(BOTH, None)], 'to the mouse': [(LEFT, 0), (LEFT, 1), (LEFT, ON)], 'on the mouse': [(LEFT, ON)] * 6}
 def hands(pictures):
-    lies = [KEYS if p is None else OVER_THE_MOUSE for p in pictures]
-    return {'picture': pictures, 'at': [at for at, _ in lies], 'tip': [tip for _, tip in lies]}
+    keys, mouse = zip(*pictures)
+    return {"concierge's hands": {'picture': keys}, "concierge's hand on the mouse": {'picture': [m or 0 for m in mouse], 'shown': [int(m is not None) for m in mouse]}}
 
 r3 = lambda v: [round(x, 3) for x in v]
 plus = lambda a, b: tuple(x + y for x, y in zip(a, b))
@@ -67,14 +67,14 @@ def shot(name, eye):
           f"the pistol keeps {min(q[2] for q in tips) - north:.2f} m from the counter, the case lands at {path[-3]}, no further north than {max(q[2] for q in path)}")
     return {'framesPerSecond': 12, 'count': len(pictures), 'marks': marks_of(PLAN), 'things': {
         'concierge': {'picture': [p[0] for p in pictures]},
-        "concierge's hands": hands([LEFT]),
+        **hands([(LEFT, None)]),
         'pistol': {'at': [r3(world(b)) for b, *_ in guns], 'yaw': [round(yaw + s, 1) for *_, s in guns], 'tip': [t for _, t, _ in guns], 'shown': shown},
         'muzzle flash': {'at': [r3(world(plus(mouth, (0, -0.2, -0.04))))], 'yaw': [yaw], 'shown': [int(i == fired) for i in range(len(pictures))]},
         'empty case': {'from': fired, 'at': [path[0], *path], 'yaw': [yaw], 'roll': [0, *(i * 137 % 360 for i in range(12))], 'shown': [0] + [1] * 12}}}
 
 def at_the_computer():
     pictures = sum(HANDS.values(), [])
-    return {'framesPerSecond': 12, 'count': len(pictures), 'marks': marks_of(HANDS), 'things': {"concierge's hands": hands(pictures)}}
+    return {'framesPerSecond': 12, 'count': len(pictures), 'marks': marks_of(HANDS), 'things': hands(pictures)}
 
 for name, take in [*((name, shot(name, eye)) for name, eye in SHOTS.items()), ('hands at the computer', at_the_computer())]:
     with open(f"{sys.argv[1]}/{name.replace(' ', '-')}.json", 'w') as file: file.write(json.dumps(take, separators=(',', ':')) + '\n')

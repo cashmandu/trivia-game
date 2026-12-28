@@ -652,6 +652,8 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 
 An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
+People stay in the last picture of a take until something else shows them. A `picture` of `null` goes back to their usual pictures, and so does the next `pose`. So after a take that somebody lives through, give everyone who acted in it a `pose`, or they go on standing there with the pistol up.
+
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. A `panel` can be `soft` too, and then it keeps no light out, as other panels do.
 
 ### Weight

@@ -101,6 +101,24 @@ test('the hands of the person on the feed can play in a take', () => {
   assert.equal(hand.piece, null);
 });
 
+test('a pose takes somebody back out of a take, to their usual pictures and their usual size', () => {
+  const [stage, step] = playing({});
+  const dog = stage.thing('dog');
+  step(1);
+  assert.deepEqual([dog.piece, dog.size], [3, strip.size]);
+  moves.pose.start(stage, { thing: 'dog', pose: 'grip', seconds: 0.3 })(0);
+  assert.deepEqual([dog.piece, dog.size], [null, things.dog.size]);
+});
+
+test('a picture of null in a take shows the usual picture in its usual size', () => {
+  const pauses = { ...take, things: { dog: { picture: [0, null, 1] } } };
+  const stage = new Stage({ hall: { ...rooms.hall, takes: { pauses } } });
+  stage.enter('hall');
+  const step = moves.act.start(stage, { take: 'pauses' });
+  const seen = [0, 1, 2].map((i) => { step(i / 24); return [stage.thing('dog').piece, stage.thing('dog').size]; });
+  assert.deepEqual(seen, [[0, strip.size], [null, things.dog.size], [1, strip.size]]);
+});
+
 test('mistakes in the poses of hands are found', () => {
   const wrong = (tracks, thing = arm) => problemsWithTake({ ...peeling, things: { hand: tracks } }, { hand: thing });
   assert.deepEqual(problemsWithTake(peeling, { hand: arm }), []);

@@ -436,6 +436,7 @@ function makeThing(name, def) {
     shape: def.shape ?? 'card',
     model: def.model, // the file with the 3D shape of a "model"
     size: def.size,
+    usual: def.size, // how large it is outside takes, whose pictures may be larger
     color: def.color ?? '#7a8794',
     glow: def.glow ?? false,
     light: def.light ?? null, // for lamps: reach, and maybe color, strength, aim, spread and up

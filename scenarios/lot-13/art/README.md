@@ -79,6 +79,12 @@ Strips of someone walking, and the pictures with moving mouths and shut eyes, ar
 | `concierge-list-types` | 0.94 x 1.80 | typing: head and eyes down, both arms bent, without his forearms | look `grip` |
 | `concierge-list-to-types` | 0.94 x 1.80 | his hands on the way to the keys, a strip of 3 | `changes` |
 | `concierge-hands` | 0.66 x 0.46 | his forearms and hands on the keys, a strip of 4 | the thing `concierge's hands`, a panel that leans back from the keys to his elbows |
+| `concierge-list-looks` | 0.94 x 1.80 | looking up from his keys, on the same body, and the same with his eyes shut, a strip of 2 | look `raise` |
+| `concierge-list-looks-talk` | 0.94 x 1.80 | the same, talking, a strip of 4 | `talk` of look `raise` |
+| `concierge-list-to-looks` | 0.94 x 1.80 | his head on its way up or down: a pixel lower, eyes shut | `changes` |
+| `concierge-hands-at-work` | 0.66 x 0.46 | both forearms at rest on the keys, and only the left one, a strip of 2 | `strip` of `concierge's hands`, for the takes |
+| `concierge-hand-on-mouse` | 0.30 x 0.34 | his right arm on its way to the mouse and on it, a strip of 3 | the thing `concierge's hand on the mouse`, an upright panel just this side of the mouse |
+| `concierge-side` | 0.94 x 1.80 | from the side, head bowed to the screen, for when Carter looks back from the elevator | `side` of his `views` |
 | `concierge-list-read` | 0.94 x 1.80 | head and eyes down. Not in use | |
 | `concierge-acts` | 0.94 x 1.80 | a strip of 9 for the takes: stands, palm, arm lowered, reaches behind his hip, pistol by the hip, on its way up, aimed, and two of the kick. **A strip must have pictures as wide as the ones above**, or he looks wider while he shoots | `strip` |
 
