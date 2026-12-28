@@ -10,6 +10,7 @@ export default {
   },
   start(stage, { thing: name, pose, seconds }) {
     const thing = stage.thing(name);
+    if ((thing.piece ?? null) !== null) [thing.piece, thing.size] = [null, thing.usual]; // no longer a picture from a take
     thing.poseFrom = thing.pose;
     thing.pose = pose;
     thing.hurried = seconds; // for the pictures between the two poses

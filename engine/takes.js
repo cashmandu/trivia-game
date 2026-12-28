@@ -32,7 +32,7 @@ export function showTake(stage, { things }, picture) {
     if (tracks.at && arm) holdAt(thing, thing.at);
     if (tracks.pose) grasps(thing, ...at(tracks.pose));
     if (tracks.picture) thing.piece = at(tracks.picture);
-    if (tracks.picture && !arm) thing.size = thing.strip.size;
+    if (tracks.picture && !arm) thing.size = thing.piece === null ? thing.usual : thing.strip.size;
     if (tracks.roll && arm) thing.turn = at(tracks.roll);
     if (tracks.shape) thing.shaped = at(tracks.shape);
     if (tracks.line) thing.line = at(tracks.line);
