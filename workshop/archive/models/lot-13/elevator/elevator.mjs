@@ -62,7 +62,7 @@ save('elevator-cab', 'The elevator: floor, glass back, ceiling, handrail and the
   block(BRASS, [1.9, 0.035, 0.07], [0, 0.33, 0.87]),
   block(BRASS, [1.9, 0.045, 0.05], [0, 2.405, 0.875]),
   bothSides((s) => block(BRASS, [0.035, 2.06, 0.05], [s * 0.9325, 0.35, 0.875])),
-  { skin: [[[0.915, 0.365, 0.885], [-0.915, 0.365, 0.885]], [[0.915, 2.405, 0.885], [-0.915, 2.405, 0.885]]], color: '#e8f2f0', glass: 0.05, shine: 0.6 },
+  { skin: [[[0.915, 0.365, 0.885], [-0.915, 0.365, 0.885]], [[0.915, 2.405, 0.885], [-0.915, 2.405, 0.885]]], color: '#8a9aa2', glass: 0.25, shine: 0.6 },
   // The handrail on three sides.
   bothSides((s) => rod(PALE_BRASS, [s * 0.885, 0.92, -0.68], [s * 0.885, 0.92, 0.8], 0.036, { round: 8, thin: true })),
   rod(PALE_BRASS, [-0.9, 0.92, 0.785], [0.9, 0.92, 0.785], 0.036, { round: 8, thin: true }),

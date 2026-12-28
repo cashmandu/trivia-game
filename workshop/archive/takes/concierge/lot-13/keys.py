@@ -113,7 +113,7 @@ if __name__ == '__main__':
     # with a finger down, the whole forearm goes along a little: that is what shows beside the computer
     fore = lambda tap, slide=0: over(eased(his(SLEEVE), DOWN - tap * GOES_ALONG, part=0.15), eased(tapping(tap, slide), DOWN - tap * GOES_ALONG))
     both = lambda left, right, slide=0: over(mirrored(fore(right, slide)), fore(left, slide))
-    hands = [laid(p) for p in (both(0, 0), both(9, -5), both(-5, 9), both(3, 3, -5))]
+    hands = [laid(p) for p in (both(0, 0), both(9, -5), both(-5, 9), both(3, 3, -2))]
     for name, a in (('list-types', body), ('list-to-types', np.hstack(on_the_way)), ('hands', np.hstack(hands))):
         image = paletted(a); image.save(f'{out}/concierge-{name}.png', transparency=image.info['alpha'], optimize=True)
     print('"at":', [round(v, 3) for v in on_panel(0, 0)], '"size":', [round(WIDE, 3), round(LONG, 3)], '"facing":', round(math.degrees(to_her), 1),

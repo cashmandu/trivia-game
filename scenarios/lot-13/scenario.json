@@ -458,7 +458,7 @@
                 {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"move":"reach","thing":"right arm","away":true}]}
               ]
             },
-            {"inOrder":[{"pause":2.4},{"move":"nod","thing":"concierge"}]}
+            {"inOrder":[{"pause":2.4},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17}]}
           ]
         },
         {"pause":0.3}

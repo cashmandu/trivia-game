@@ -1,6 +1,6 @@
 // Finds the fine-tuning a scene still lacks, by what turned out to matter in
 // the scenes that are done: walks nobody hears, people who talk with a still
-// mouth or never blink, things that jump, pop up or vanish in plain sight,
+// mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for,
 // faces in the dark, people who turn into another drawing as they begin to
 // talk, and replies that give the answer away.
@@ -98,7 +98,7 @@ const far = (a, b) => Math.hypot(...a.map((value, k) => value - b[k]));
 const played = playEveryScene(world, {
   only: wanted,
   settings: (run) => {
-    Object.assign(run, { audible: 0, walking: 0, silent: 0, heading: '' });
+    Object.assign(run, { audible: 0, walking: 0, silent: 0, heading: '', acting: 0 });
     return { sound: { lengthOf: () => 0, play: (file) => hear(file, run), loop() {}, stop() {}, stopAll() {} }, onMove: (move) => begin(move, run) };
   },
   eachFrame({ stage, player }, scene, seconds, run) {
@@ -123,6 +123,7 @@ function hear(file, run) {
 /** A move begins. */
 function begin({ beat, seconds }, run) {
   if (beat.move === 'walk') Object.assign(run, { walking: clock(run) + seconds, heading: typeof beat.to === 'string' ? ` to "${beat.to}"` : '', silent: 0 });
+  if (beat.move === 'act') run.acting = clock(run) + seconds;
   const moment = run.moment();
   if (beat.move !== 'open' || !seconds || !moment) return;
   const { things, camera: { eye } } = run.game.stage;
@@ -145,6 +146,7 @@ function listen({ camera, things, roomName }, { show: { subtitle } }, seconds, r
   const spot = project(camera.view(FEED.width, FEED.height), speaker.at);
   if (!spot || spot.x < 0 || spot.x > FEED.width) return;
   if (!movesMouth(speaker)) note(scene, `${speaker.name} speaks with a still mouth: a "talk" picture is missing`, seconds);
+  if (speaker.piece != null && run.acting < clock(run)) note(scene, `${speaker.name} speaks while the last picture of a take still shows: a "pose" ends it`, seconds);
   if (!speaker.eyes && !speaker.blink) note(scene, `${speaker.name} never blinks: "eyes" or a "blink" picture is missing`, seconds);
 }
 
