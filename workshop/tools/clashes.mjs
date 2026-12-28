@@ -182,7 +182,7 @@ function look({ stage, player: { sceneId: scene } }, seconds, before) {
     if (!was || !hasMoved(was, pose)) continue;
     const far = Math.hypot(...minus(pose, was).slice(0, 3));
     const spot = project(camera.view(FEED.width, FEED.height), thing.at);
-    if (far > JUMP && !thing.mount && spot && spot.x > 0 && spot.x < FEED.width) say(`${thing.name} jumps`, far);
+    if (far > JUMP && stage.lens.dark < 1 && !thing.mount && spot && spot.x > 0 && spot.x < FEED.width) say(`${thing.name} jumps`, far);
     if (Math.hypot(thing.at[0] - eye[0], thing.at[2] - eye[2]) > FAR) continue;
     const mine = standingNow(thing);
     const points = pointsOf(mine);

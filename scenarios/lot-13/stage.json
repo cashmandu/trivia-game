@@ -337,7 +337,10 @@
         "dealer and study": {"at":[-40.5,23.7],"floor":1.45},
         "over the fireplace": {"at":[-43.7,23.2],"floor":0.7,"look":[-40.5,1.3,23.7]},
         "past the hallway door": {"at":[-27.2,5.35]},
-        "in the elevator": {"at":[0,-0.9],"look":[0,1.55,2.2]}
+        "in the elevator": {"at":[0,-0.9],"look":[0,1.55,2.2]},
+        "on the elevator": {"at":[0,-0.35]},
+        "down at the petal": {"at":[-30.45,16.8],"floor":-0.82},
+        "on their wall": {"at":[-11.75,17.1],"floor":0.55,"look":[-15,1.45,17.1]}
       },
       "water": [{"area":[-39.3,27.5,-29.9,35.5],"height":-0.12,"color":"#35c4c4","clear":3.4}],
       "shoals": {
@@ -5831,6 +5834,77 @@
           "covers": false,
           "facing": "north",
           "light": {"reach":4.5,"strength":1,"color":"#ffedd2","bounce":0.3,"aim":"down","spread":190}
+        },
+        "empty shaft": {
+          "label": "Elevator shaft",
+          "shape": "model",
+          "size": [2.3,23,2.3],
+          "at": [0,-19,-0.78],
+          "facing": 0,
+          "color": "#3f4148",
+          "covers": false,
+          "hidden": true,
+          "model": "models/empty-elevator-shaft.json"
+        },
+        "banana peel": {
+          "label": "Banana peel",
+          "shape": "model",
+          "size": [0.27,0.09,0.27],
+          "at": [-18.66,5.03],
+          "color": "#e6b71f",
+          "covers": false,
+          "hidden": true,
+          "model": "models/banana-peel.json"
+        },
+        "bull 1": {"label":"Bull","size":[1.5,1.6],"at":[-9.2,5.2],"color":"#4a3026","hidden":true},
+        "bull 2": {"label":"Bull","size":[1.5,1.6],"at":[-8,4.3],"color":"#3a2720","hidden":true},
+        "bull 3": {"label":"Bull","size":[1.5,1.6],"at":[-7.6,6.1],"color":"#5b3a2c","hidden":true},
+        "petal on the floor": {
+          "label": "Petal",
+          "shape": "model",
+          "size": [0.33,1.021,0.167],
+          "at": [-31.35,0.03,16.95],
+          "facing": "east",
+          "tip": -88,
+          "color": "#f2b515",
+          "covers": false,
+          "hidden": true,
+          "model": "models/machine-petal.json"
+        },
+        "lock of hair": {
+          "label": "Lock of hair",
+          "shape": "model",
+          "size": [0.26,0.016,0.12],
+          "at": [-31.05,1.3,16.85],
+          "facing": "east",
+          "tip": 60,
+          "color": "#f3d67c",
+          "covers": false,
+          "hidden": true,
+          "model": "models/lock-of-hair.json"
+        },
+        "clingy piranha": {
+          "label": "Piranha",
+          "shape": "model",
+          "size": [0.13,0.195,0.282],
+          "on": "left arm",
+          "at": [0.135,-0.05,0],
+          "facing": 90,
+          "color": "#3a72bd",
+          "covers": false,
+          "hidden": true,
+          "model": "shared/models/piranha.json"
+        },
+        "flying piranha": {
+          "label": "Piranha",
+          "shape": "model",
+          "size": [0.13,0.195,0.282],
+          "at": [-29.9,0.9,30.4],
+          "facing": "east",
+          "color": "#3a72bd",
+          "covers": false,
+          "hidden": true,
+          "model": "shared/models/piranha.json"
         }
       }
     },
@@ -9866,7 +9940,11 @@
         "at the elevator": {"at":[-3.4,12.75]},
         "in the elevator": {"at":[-3.4,15.1],"look":[-3.4,1.55,12]},
         "at the card reader": {"at":[-2.78,13.02]},
-        "at the buttons": {"at":[-3.76,14.58]}
+        "at the buttons": {"at":[-3.76,14.58]},
+        "behind the wheel": {"at":[3.5,-6.03],"floor":-0.56},
+        "forehead on the horn": {"at":[3.17,-5.99],"floor":-0.72},
+        "head against the roof": {"at":[3.46,-6.03],"floor":-0.4},
+        "under the glass": {"at":[-1.26,4.2]}
       },
       "things": {
         "west entrance lamp": {
@@ -12618,6 +12696,50 @@
           "covers": false,
           "glow": true,
           "light": {"up":0.17,"aim":[9.4,30,-0.1],"spread":130,"reach":12,"strength":2.4,"bounce":0}
+        },
+        "tire light": {
+          "label": "Warning light",
+          "shape": "model",
+          "size": [0.058,0.056,0.006],
+          "on": "suv",
+          "with": "dials and screens",
+          "at": [0.38,0.868,-0.62],
+          "facing": "north",
+          "color": "#ffb02e",
+          "hidden": true,
+          "model": "models/tire-light.json"
+        },
+        "airbag": {
+          "label": "Airbag",
+          "shape": "model",
+          "size": [0.62,0.62,0.36],
+          "on": "suv",
+          "at": [0.38,0.62,-0.3],
+          "facing": "north",
+          "color": "#e9e6de",
+          "hidden": true,
+          "covers": false,
+          "model": "models/airbag.json"
+        },
+        "loose globe 1": {
+          "label": "Glass globe",
+          "shape": "model",
+          "size": [0.46,0.46,0.46],
+          "on": "hanging art",
+          "at": [-1.262,2.51,-1.802],
+          "color": "#fff0cc",
+          "covers": false,
+          "model": "models/lobby-loose-globe-1.json"
+        },
+        "loose globe 2": {
+          "label": "Glass globe",
+          "shape": "model",
+          "size": [0.413,0.413,0.413],
+          "on": "hanging art",
+          "at": [0.788,2.095,1.673],
+          "color": "#ffe1a8",
+          "covers": false,
+          "model": "models/lobby-loose-globe-2.json"
         }
       }
     },

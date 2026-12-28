@@ -7,11 +7,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { allBeats, artPaths, drawnArt, isFile, modelArt, modelPaths, resolvePath, soundNames, surfacesOf } from '../engine/assets.js';
-import { autoplay, exits, routes } from '../engine/autoplay.js';
-import { beatType, beatTypes, beatsInside } from '../engine/beats.js';
+import { autoplay, exits, freeAnswers, neverWhole, routes, routeThrough, tours } from '../engine/autoplay.js';
+import { beatType, beatTypes, beatsInside, heartsIn } from '../engine/beats.js';
 import { FEED, SCREEN } from '../engine/config.js';
 import { missingLetters } from '../engine/font.js';
 import { Game } from '../engine/game.js';
+import { HEART_BEATS } from '../engine/hearts.js';
 import { lettersMissing } from '../engine/lettering.js';
 import { HANDS } from '../engine/arms.js';
 import { AIMS } from '../engine/lighting.js';
@@ -27,6 +28,7 @@ import { LARGEST_PAGE, SIDE_SIZE } from '../interface/draw.js';
 import { FACE_PICTURES } from '../interface/portrait.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 import { itemKinds } from '../interface/desk-items/index.js';
+import { fitsChoice, restartLabel } from '../interface/restart.js';
 import { fitsButton } from '../interface/start-screen.js';
 import { VEHICLE_PARTS } from '../moves/drive.js';
 import { moves } from '../moves/index.js';
@@ -37,13 +39,16 @@ import { ROOT } from './scenario-files.js';
 const SIDES = ['front', 'back', 'left', 'right', 'top', 'bottom'];
 const RESULTS = ['success', 'failure', 'unfinished'];
 const NOT_SETTINGS = ['move', 'note'];
+const MOST_HEARTS = 5; // more would not fit under the name
 
 export async function checkScenario(name, { scenario, rooms }) {
   const errors = [];
   const todo = [];
 
   checkBasics(scenario, rooms, errors);
+  if (errors.length === 0) countHearts(scenario, errors);
   if (errors.length === 0) checkScenes(scenario, rooms, errors, todo);
+  if (errors.length === 0 && scenario.hearts) checkHearts(scenario, errors);
   const art = await checkFiles(name, scenario, rooms, errors, todo);
   if (errors.length === 0) playEveryRoute(scenario, rooms, art, errors);
   if (errors.length === 0) playOtherEntries(scenario, rooms, art, errors);
@@ -317,12 +322,15 @@ function checkScenes(scenario, rooms, errors, todo) {
     };
     if (!reached.has(id)) problem('nothing leads here');
     for (const blank of blanksIn(scene)) checkBlank(blank, pools, problem);
+    if (scene.chapter && !fitsChoice(restartLabel({ id: 'checkpoint' }, scene.chapter))) problem(`the "chapter" is too long for its button: "${scene.chapter}"`);
+    if (scene.chapter) words(scene.chapter);
     if (scene.room && !rooms[scene.room]) problem(`there is no room "${scene.room}" in stage.json`);
 
     const room = rooms[inRoom.get(id)];
     if (scene.spot && room && !room.spots?.[scene.spot]) problem(`there is no spot "${scene.spot}"`);
     const context = { scenario, rooms, room, problem, words };
     for (const beat of scene.beats ?? []) checkBeat(beat, context);
+    if ((scene.beats ?? []).flatMap(beatsInside).some(hasSpared)) problem('"spared" cannot be inside another beat');
 
     const { question } = scene;
     const ways = [question, scene.result, scene.next].filter(Boolean).length;
@@ -344,6 +352,27 @@ function checkScenes(scenario, rooms, errors, todo) {
     const silent = key === 'voice' ? (pools[pool] ?? []).filter(({ voice }) => !voice).length : 0;
     if (silent) todo.push(`${silent} ${silent === 1 ? 'phrase' : 'phrases'} in the pool "${pool}" ${silent === 1 ? 'has' : 'have'} no voice yet`);
   }
+}
+
+/** Without hearts nothing may ask for them. */
+function countHearts({ hearts, scenes }, errors) {
+  const needsThem = Object.values(scenes).some(({ beats = [] }) => beats.some((beat) => hasSpared(beat) || heartsIn(beat).length));
+  if (hearts === undefined && needsThem) errors.push('a scene has a "heart" or "spared" beat, but scenario.json does not say how many "hearts" there are');
+  if (hearts !== undefined && !(Number.isInteger(hearts) && hearts >= 1 && hearts <= MOST_HEARTS)) errors.push(`"hearts" should be a whole number from 1 to ${MOST_HEARTS}`);
+}
+
+/** Do hearts break where they should, and does anybody who loses the last one see how it ends? */
+function checkHearts(scenario, errors) {
+  const { scenes, start } = scenario;
+  for (const { scene, label } of freeAnswers(scenario)) errors.push(`scene "${scene}": "${label}" is wrong but takes no heart; put { "heart": "lose" } at the moment it hurts`);
+  for (const id of neverWhole(scenario)) errors.push(`scene "${id}": nobody sees the end of it, because too few questions come before it to lose the other hearts`);
+  let id = start;
+  const seen = new Set();
+  while (scenes[id] && !scenes[id].question && !scenes[id].chapter && !seen.has(id)) {
+    seen.add(id);
+    id = scenes[id].next;
+  }
+  if (!scenes[id]?.chapter) errors.push('with "hearts", a scene before the first question needs a "chapter", where the player starts again after losing them all');
 }
 
 function checkQuestion(scene, { problem, words, ...context }) {
@@ -399,12 +428,17 @@ function checkBeat(beat, context) {
       if (!events.includes(event)) problem(`waits for "${beat.waitFor}"; a ${items[name].kind} only has ${events.join(', ')}`);
       return;
     }
+    case 'heart':
+      if (!(beat.heart in HEART_BEATS)) problem(`a heart cannot "${beat.heart}"; it can ${list(HEART_BEATS)}`);
+      return;
     case 'move':
       return checkMove(beat, context);
     case 'through':
       return checkSettings(beat, 'through', doorway, context);
   }
 }
+
+const hasSpared = (beat) => Boolean(beat.spared) || beatsInside(beat).some(hasSpared);
 
 const isBeats = (beats) => Array.isArray(beats) && beats.length > 0;
 
@@ -560,16 +594,17 @@ function imageSize(onDisk, { art, frames = 1 }) {
   return [file.readUInt32BE(16) / frames, file.readUInt32BE(20)];
 }
 
-/** With the first entry of every pool. playOtherEntries() tries the rest. */
+/** Every way to an ending, and to the scenes that are on none of those. With the first entry of every pool: playOtherEntries() tries the rest. */
 function playEveryRoute(scenario, rooms, art, errors) {
-  for (const [id, answers] of routes(scenario)) {
-    if (!scenario.scenes[id].result) continue;
+  for (const [id, answers] of tours(scenario)) {
     const movement = watchMovement((text) => errors.includes(text) || errors.push(text));
-    const game = new Game({ scenario, rooms, art, onMove: (move) => movement.starts(game, move), pick: () => 0 });
+    let there = false;
+    const onScene = ({ sceneId }) => (there ||= sceneId === id);
+    const game = new Game({ scenario, rooms, art, onMove: (move) => movement.starts(game, move), onScene, pick: () => 0 });
     let frame = 0;
     try {
       // Drawing every frame is slow; a couple a second still catches mistakes.
-      autoplay(game, answers, ({ player }) => player.phase === 'ending', () => {
+      autoplay(game, answers, ({ player }) => there && ['question', 'ending'].includes(player.phase), () => {
         movement.frame(game);
         if (frame++ % 6 === 0) game.draw();
       });
@@ -583,16 +618,16 @@ function playEveryRoute(scenario, rooms, art, errors) {
 /** Each entry after the first, on the shortest route through the first scene that needs its pool. */
 function playOtherEntries(scenario, rooms, art, errors) {
   const { scenes, pools = {} } = scenario;
-  const paths = routes(scenario);
+  const reached = [...routes(scenario).keys()];
   for (const [name, entries] of Object.entries(pools)) {
-    const scene = [...paths.keys()].find((id) => blanksIn(scenes[id]).some(({ pool }) => pool === name));
-    const [, onward] = [...routes({ scenes, start: scene })].find(([id]) => scenes[id]?.result) ?? [];
-    if (!onward) continue;
+    const scene = reached.find((id) => blanksIn(scenes[id]).some(({ pool }) => pool === name));
+    const answers = routeThrough(scenario, scene);
+    if (!answers) continue;
     for (let entry = 1; entry < entries.length; entry++) {
       const game = new Game({ scenario, rooms, art, pick: (pool) => (pool === name ? entry : 0) });
       let asked = null;
       try {
-        autoplay(game, [...paths.get(scene), ...onward], ({ player }) => player.phase === 'ending', ({ player }) => {
+        autoplay(game, answers, ({ player }) => player.phase === 'ending', ({ player }) => {
           if (player.question && player.question !== asked) game.draw();
           asked = player.question;
         });

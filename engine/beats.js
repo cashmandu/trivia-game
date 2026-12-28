@@ -4,6 +4,7 @@
 
 import { moves, withDefaults } from '../moves/index.js';
 import { doorSounds, throughDoor } from './doorway.js';
+import { HEART_BEATS } from './hearts.js';
 
 const WORDS_PER_SECOND = 2.9;
 const PAUSE_AFTER_LINE = 0.25;
@@ -109,6 +110,21 @@ export const beatTypes = {
     return () => true;
   },
 
+  // { "heart": "lose" } breaks a heart at this very moment, "win" gives one back,
+  // and "all" puts all of them at stake in the next question.
+  heart(beat, { hearts, sound }) {
+    if (hearts.change(beat.heart)) sound.play(HEART_BEATS[beat.heart]);
+    return () => true;
+  },
+
+  // { "spared": "nose to nose" } goes on in that scene if a heart will be left.
+  // For the last one this scene plays on, to its end. Not inside other beats.
+  spared(beat, { hearts, leaveFor }) {
+    if (!hearts.toSpare) return () => true;
+    leaveFor(beat.spared);
+    return () => false;
+  },
+
   // { "pause": 0.5 }
   pause: (beat) => countdown(beat.pause),
 };
@@ -123,10 +139,18 @@ export function startBeat(beat, world) {
 }
 
 /** The recordings a beat plays by itself, besides those it names. */
-export const recordingsOf = (beat) => (beatType(beat) === 'through' ? doorSounds(beat) : (moves[beat.move]?.recordings?.(beat) ?? []));
+export function recordingsOf(beat) {
+  const type = beatType(beat);
+  if (type === 'through') return doorSounds(beat);
+  if (type === 'heart') return [HEART_BEATS[beat.heart]].filter(Boolean);
+  return moves[beat.move]?.recordings?.(beat) ?? [];
+}
 
 /** The beats inside this one, if it is the kind that has any. */
 export const beatsInside = ({ together = [], inOrder = [], background = [], until = [] }) => [...together, ...inOrder, ...background, ...until];
+
+/** Everything the "heart" beats in this one do, in order. */
+export const heartsIn = (beat) => (beat.heart ? [beat.heart] : beatsInside(beat).flatMap(heartsIn));
 
 /** Does anyone speak during this beat? */
 export const hasLine = (beat) => 'line' in beat || beatsInside(beat).some(hasLine);

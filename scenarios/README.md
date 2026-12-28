@@ -24,6 +24,7 @@ Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gal
 | `desk.monitors` | `left` and `right`, each with a `title`, and `lines`, `art` or both |
 | `desk.items` | Things on the desk, each on one `side`. The kinds are `phone` and `letter`. Letters can share a side: each one delivered takes the place of the last |
 | `pools` | Phrases picked at random, optional. See [Phrases picked at random](#phrases-picked-at-random) |
+| `hearts` | How many wrong answers it takes to die, 1 to 5, optional. See [Hearts](#hearts) |
 | `start` | The first scene |
 | `scenes` | Every scene, by name |
 
@@ -60,13 +61,52 @@ They blink by themselves and talk during their own lines. The `face` move sets `
 - **`question`** asks something. The scene also needs an `explanation`.
 - **`result`** ends the run with `success`, `failure` or `unfinished`. A failure needs `explainFrom`, the scene that asked the question. A `report` is a list of lines to show at the end.
 
+A `chapter` is a name for the part of the mission that begins here, such as `"the gala"`. See [Hearts](#hearts).
+
 `room` and `spot` put the person somewhere at once. Leave both out to carry on from the scene before, exactly where things were.
 
 ### Restarting after a wrong answer
 
-After a `failure` the player chooses to restart from the checkpoint or from the beginning. You do not set checkpoints. The game goes back to the last spoken line before the question they got wrong, with the room and the desk as they were then. So end the lead-up to a question with a line that works as a way back in.
+After a `failure` the player chooses to restart from the checkpoint or from the beginning. You do not set checkpoints. The game goes back to the last spoken line before the question they got wrong, with the room and the desk as they were then, or in a mission with [hearts](#hearts) to the beginning of the chapter. So end the lead-up to a question with a line that works as a way back in.
 
 The menu during the game, and "Start from a checkpoint" on the start screen, list more checkpoints: every scene on the way through with the right answers, and the last words before each question. That list makes itself too. It shows the names of the scenes, except right after a question, so don't give an answer away in them. How: [Checkpoints](../docs/guides/mechanics.md#checkpoints).
+
+### Hearts
+
+With `"hearts": 3` a wrong answer costs one heart instead of the whole run, and only the last one kills. They stand under the name of whoever is on the feed. A mission without `hearts` plays as it always did: every disaster is the end.
+
+Every disaster then has two endings. The same scene serves for both:
+
+```json
+"bust": {
+  "beats": [
+    { "speaker": "carter", "line": "Aw, he’s falling for me." },
+    { "move": "launch", "thing": "marble head", "onto": "camera" },
+    { "spared": "nose to nose" },
+    { "together": [{ "heart": "lose" }, { "move": "shatter", "thing": "marble head" }] },
+    { "move": "cover", "with": "dark" }
+  ],
+  "result": "failure", "explainFrom": "doors"
+},
+"nose to nose": {
+  "beats": [
+    { "together": [{ "heart": "lose" }, { "move": "tumble", "turns": 0 }] },
+    { "speaker": "carter", "line": "Okay. Let’s just be friends." },
+    { "move": "rise", "to": "in front of it" }
+  ],
+  "next": "back outside"
+}
+```
+
+- **`{ "heart": "lose" }`** breaks a heart. Put it in the very picture in which it hurts, never where the player picks. One question costs one heart at most.
+- **`{ "spared": "nose to nose" }`** goes on in that scene if a heart will be left, no matter whether this one broke already or is about to. For the last heart the scene plays on, to its death. It stands by itself, not inside `together` or `inOrder`.
+- **`{ "heart": "win" }`** gives one back, if one is missing. Once or twice in a mission, as part of the story.
+- **`{ "heart": "all" }`** puts all of them at stake in the next question. Have somebody say so.
+- **The same question isn't asked again.** Whoever is spared goes on to the next one, so let somebody say the right answer in passing.
+- **Give the first scene a `chapter`, and one every three to four minutes.** Whoever loses the last heart starts again where the last one began, with all of them. The name stands on the button after "Back to", so it is short.
+- With 3 hearts nobody can die before the third question. The checker names every ending that nobody would ever see, and every wrong answer that costs nothing.
+
+The sound of a heart comes by itself. The rules are in `engine/hearts.js`, and how they look is in `interface/hearts.js`.
 
 ### Beats
 
@@ -83,6 +123,8 @@ The menu during the game, and "Start from a checkpoint" on the start screen, lis
 | `{ "waitFor": "phone.answered" }` | Also `<letter>.opened` and `<letter>.closed`. It counts if it already happened |
 | `{ "sound": "audio/x.mp3" }` | A recording in the scenario, or a shared one such as `shared/sounds/door-open.mp3` |
 | `{ "pause": 0.5 }` | Waits, in seconds |
+| `{ "heart": "lose" }` | Also `win` and `all`. See [Hearts](#hearts) |
+| `{ "spared": "nose to nose" }` | Goes on in that scene if the person on the feed has a heart left. See [Hearts](#hearts) |
 
 ### Questions
 
@@ -136,7 +178,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle. For somebody's face, write `"dealer's face"` |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle. For somebody's face, write `"dealer's face"`. A `look` with `lean` tilts the head too: 90 is on its side, 180 upside down |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `drop` | A thing is let go of or knocked off something. It falls as fast as a real one, bounces, rocks and lies still. `lean` 90 is on its front, `bounce` is 0.1 for a sack to 0.5 for a coin. What was held in a hand comes off it. See [Weight](#weight) |
 | `roll` | Something round and flat rolls away on its edge, slows down, and goes round and round on its rim until it lies flat: a hubcap, a coin, a plate |
@@ -172,6 +214,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
+| `rise` | The person on the feed gets up again after `tumble`, `keel` or `sink`: they push themselves up, look at the floor and stand. `to` is a step away at most, `look` what they face then |
 | `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
 | `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
