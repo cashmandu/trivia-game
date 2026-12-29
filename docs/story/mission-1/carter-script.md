@@ -2,8 +2,8 @@
 
 Every line of Lot 13 with the new Carter, a man from New York with a short temper. Cashus edits it line by line, and every change that is saved comes here.
 
-- **Up to the concierge** it is what the game says today, word for word.
-- **From the key card on** the lines are new. They are being built into the game. Until then, [the whole script](script.md) has what the game says there.
+- **Sections 1 to 4, up to the concierge,** are in the game, except for what Cashus changed in 1, 2 and 3 later on 29 December 2026. Those changes are being built.
+- **From the key card on** the lines are new and are being built too. Until then, [the whole script](script.md) has what the game says.
 - One city and one greeting stand here as examples. The game picks one of ten each time.
 - Every section has a number, the same as on Cashus's page.
 
@@ -29,17 +29,13 @@ Every line of Lot 13 with the new Carter, a man from New York with a short tempe
 
 **Carter:** What’s my pay grade?
 
-**Director:** Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies.
-
-**Carter:** Like school? They threw me outta school.
-
-**Director:** That’s why I’m in your ear.
+**Director:** Exactly.
 
 **Director:** Your name tonight is Cornucopia Vanderschnoot.
 
 **Director:** It’s on the guest list.
 
-**Carter:** The hell is that?
+**Carter:** Cor-ni-co-pi-a. The hell is that?
 
 ## 2. Question: What is a cornucopia?
 
@@ -93,10 +89,6 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** I ask one question, the whole CIA goes to lunch.
 
-### After any of these, as the heart goes
-
-**Carter:** You’re takin’ years off my life, you know that?
-
 ## 3. From the cornucopia to the concierge
 
 ### 3.1 Parking
@@ -109,15 +101,9 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He climbs out. The valet holds out his hand.*
 
-**Carter:** What’s my limit?
+*He tosses the keys to the valet.*
 
-**Director:** Whatever it takes. It isn’t your money.
-
-**Carter:** Now we’re talkin’.
-
-*He drops the keys into the valet’s hand.*
-
-**Carter:** One scratch, I’m comin’ to find you.
+**Carter:** Not a scratch on it or your whole family’s gonna get it.
 
 ### 3.2 The lobby
 
@@ -125,19 +111,9 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Nice place.
 
-**Director:** Try to look bored by it.
-
-**Carter:** I’m from New York. That’s just my face.
-
 ### 3.3 Reception
 
 *The concierge types without looking up.*
-
-**Director:** They’ve heard a spy’s coming.
-
-**Carter:** *(whispers)* It’s the guy with the mustache.
-
-**Director:** It’s you, Carter.
 
 *The concierge looks up and speaks in one of ten languages.*
 

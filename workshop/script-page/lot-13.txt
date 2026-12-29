@@ -8,12 +8,10 @@ Director: Lot 13. The Curator’s selling it. If you meet her, we’re in troubl
 Carter: What is it?
 Director: Above your pay grade.
 Carter: What’s my pay grade?
-Director: Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies.
-Carter: Like school? They threw me outta school.
-Director: That’s why I’m in your ear.
+Director: Exactly.
 Director: Your name tonight is Cornucopia Vanderschnoot.
 Director: It’s on the guest list.
-Carter: The hell is that?
+Carter: Cor-ni-co-pi-a. The hell is that?
 ? q1 | Cornucopia | What is a cornucopia? | He just keeps driving, whatever you answer. 15 seconds to answer.
 + right | A. A horn full of fruit and flowers |
 Carter: Like on my aunt Rosalie’s table at Thanksgiving.
@@ -39,29 +37,19 @@ Carter: Either the nun lied to me, or you did.
 @ 2 Nothing but the sound of the engine.
 Carter: Hello?
 Carter: I ask one question, the whole CIA goes to lunch.
-+ after | After any of these, as the heart goes |
-Carter: You’re takin’ years off my life, you know that?
 = s2 | From the cornucopia to the concierge | 60 | | q1
 - Parking
 @ 2.5 He turns right into the gala’s street and pulls up in front of the museum.
 Carter: Look at this. A spot. Right in front.
 Carter: Back home I’d be circlin’ till Thursday.
 @ 6 He climbs out. The valet holds out his hand.
-Carter: What’s my limit?
-Director: Whatever it takes. It isn’t your money.
-Carter: Now we’re talkin’.
-@ 1 He drops the keys into the valet’s hand.
-Carter: One scratch, I’m comin’ to find you.
+@ 1 He tosses the keys to the valet.
+Carter: Not a scratch on it or your whole family’s gonna get it.
 - The lobby
 @ 3 Marble, brass, a spiral of glass globes overhead. He looks up on his way to the reception.
 Carter: Nice place.
-Director: Try to look bored by it.
-Carter: I’m from New York. That’s just my face.
 - Reception
 @ 1 The concierge types without looking up.
-Director: They’ve heard a spy’s coming.
-Carter: (whispers) It’s the guy with the mustache.
-Director: It’s you, Carter.
 @ 1 The concierge looks up and speaks in one of ten languages.
 Concierge: Noswaith dda, syr. Beth yw’ch enw chi?
 Carter: (whispers) Was that Spanish? What he say to me?
