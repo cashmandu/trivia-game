@@ -1471,7 +1471,7 @@
         {"pause":0.3},
         {"move":"pose","thing":"gallery guard","pose":"surrender","seconds":0.7},
         {"pause":1},
-        {"together":[{"move":"slide","thing":"gallery guard","to":[-26.15,24.9]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-26.3,1.5,24.3]}]}]},
+        {"together":[{"move":"slide","thing":"gallery guard","to":[-25.7,24.7]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-26.3,1.5,24.3]}]}]},
         {"move":"pose","thing":"gallery guard","pose":"reach"},
         {
           "together": [
