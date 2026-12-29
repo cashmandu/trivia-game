@@ -78,7 +78,8 @@ function lightOnFace({ state, roomName }, { x, y }, half) {
   return full ? now / full : 1; // nothing to see: the picture is dark on purpose
 }
 
-const movesMouth = ({ looks, views }) => Boolean(looks?.talk || Object.values(views ?? {}).some((view) => view?.looks?.talk));
+/** Whether someone has a picture for talking, in general or for the pose they are in, such as with an arm up. */
+const movesMouth = ({ looks, views, pose }) => [looks, ...Object.values(views ?? {}).map((view) => view?.looks)].some((all) => all?.talk || all?.[pose]?.talk);
 
 /** Everything small and near that can be seen now, with where it is in the room. */
 function handled({ camera, things }) {
