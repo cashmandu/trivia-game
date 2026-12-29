@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { imageArt, modelArt } from '../engine/assets.js';
 import { Renderer } from '../engine/renderer.js';
-import { brokenUp, problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
+import { brokenUp, fromAfar, inItsColor, problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
 import { Stage } from '../engine/stage.js';
 import { CLEAR, Surface, color } from '../engine/surface.js';
 
@@ -301,4 +301,37 @@ test('in the light of a film a picture that was cut out of a sheet has no edges,
   };
   assert.equal(dots(true, [1, 1, 0.0005]), 0);
   assert.ok(dots(true, [1, 1, 0.2]) > 20, 'a real box keeps its sides');
+});
+
+test('a part in its "own" color takes the one of its thing, and everything else is shared', () => {
+  const solid = solidFrom({ size: [1, 2, 1], simpler: true, parts: [{ block: [1, 1, 1], color: 'own' }, { block: [1, 1, 1], at: [0, 1, 0], color: '#101010' }, { tube: [[0, 0, 0, 0.01], [0, 2, 0, 0.01]], thin: true, color: 'own' }] });
+  const red = inItsColor(solid, '#aa0000');
+  const blue = inItsColor(solid, '#0000aa');
+  const first = (some) => some.paints[solid.owned[0]];
+  assert.equal(first(red), color('#aa0000'));
+  assert.equal(first(blue), color('#0000aa'));
+  assert.ok(red.paints.includes(color('#101010')));
+  assert.equal(red.threads[0].paint, color('#aa0000'));
+  assert.equal(red.places, blue.places);
+  assert.equal(inItsColor(solid, '#aa0000'), red, 'each color is made once');
+  assert.ok(fromAfar(red, 1).paints.includes(color('#aa0000')), 'from afar as well');
+  const plain = solidFrom({ parts: [{ block: [1, 1, 1] }] });
+  assert.equal(inItsColor(plain, '#aa0000'), plain);
+});
+
+test('from afar a "simpler" model has fewer parts and points, but the same size', () => {
+  const arch = Array.from({ length: 33 }, (_, i) => [Math.cos((i / 32) * Math.PI), Math.sin((i / 32) * Math.PI)]);
+  const hood = { skin: [-1, 0, 1].map((north) => arch.map(([east, up]) => [-east, up, north])) };
+  const file = { size: [2, 1, 2], parts: [hood, { block: [0.1, 0.1, 0.1] }, { block: [0.02, 1, 0.02], thin: true }] };
+  assert.deepEqual(problemsWith({ ...file, simpler: true }), []);
+  assert.match(problemsWith({ parts: file.parts, simpler: true }).join(), /"simpler": true, and needs a "size"/);
+  const solid = solidFrom({ ...file, simpler: true });
+  assert.equal(fromAfar(solid, 0.01), solid, 'close by it is whole');
+  assert.equal(fromAfar(solidFrom(file), 9).paints.length, solid.paints.length, 'others stay as they are');
+  const sizes = [0.01, 0.05, 0.1, 0.2, 5].map((metres) => fromAfar(solid, metres).paints.length);
+  for (let i = 1; i < sizes.length; i++) assert.ok(sizes[i] <= sizes[i - 1]);
+  assert.ok(sizes.at(-1) < sizes[0] / 4);
+  assert.equal(fromAfar(solid, 0.1).threads.length, 1, 'what is thin and long stays a line');
+  const top = ({ places }) => Math.max(...places.filter((_, i) => i % 3 === 1));
+  assert.ok(Math.abs(top(fromAfar(solid, 5)) - top(solid)) < 0.32);
 });

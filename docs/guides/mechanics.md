@@ -273,6 +273,7 @@ The person must never notice that a computer is working. What has been learned:
 - **Lamps cost the most.** Around 15 may reach one place. Give narrow spots `"bounce": 0`.
 - **Work out hard things before the game, not while it runs.** Cloth, tug of war and crashes are simulated by a script once and saved as numbers.
 - **Pictures cost memory, not time.** All people of one scenario together: at most 65 MB unpacked and 3 MB of files. Store each different picture once and let `order` repeat it.
+- **What is small needs few triangles.** Mirrors draw a whole street once more, at the size of a stamp. Models of which many stand about get `"simpler": true` ([how](../../scenarios/README.md#3d-models)).
 - **Hidden things should cost nothing.** A thing nobody can see is skipped, so hide what a scene is done with.
 - Measure before and after with [`workshop/tools/speed.mjs`](../../workshop/tools/speed.mjs), on the same computer, twice each, in turn.
 

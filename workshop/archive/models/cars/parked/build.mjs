@@ -13,6 +13,6 @@ if (!folder) throw new Error('Usage: node workshop/archive/models/cars/parked/bu
 for (const name of Object.keys(ABOUT)) {
   const { about, size, parts } = modelOf(name);
   const lines = parts.map((part) => `    ${JSON.stringify(part)}`).join(',\n');
-  writeFileSync(join(folder, `models/parked-${name}.json`), `{\n  "about": ${JSON.stringify(about)},\n  "size": ${JSON.stringify(size)},\n  "parts": [\n${lines}\n  ]\n}\n`);
+  writeFileSync(join(folder, `models/parked-${name}.json`), `{\n  "about": ${JSON.stringify(about)},\n  "size": ${JSON.stringify(size)},\n  "simpler": true,\n  "parts": [\n${lines}\n  ]\n}\n`);
 }
 console.log(park(join(folder, 'stage.json')));

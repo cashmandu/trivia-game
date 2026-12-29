@@ -11,7 +11,7 @@ import { crisped, holeless, shrunk } from './shrink.js';
 import { sharpen } from './crisp.js';
 import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
-import { brokenUp, inItsColor, puffedUp, solidFrom, withPicture } from './solids.js';
+import { brokenUp, fromAfar, inItsColor, puffedUp, solidFrom, withPicture } from './solids.js';
 import { hanging } from './curtains.js';
 import { clothAlong } from './cloth.js';
 import { turned } from './shards.js';
@@ -144,7 +144,7 @@ export class Renderer {
       else if (solid) {
         // By now more is in front of it than walls. Working out all its corners takes longer than looking once more.
         if (solid.paints.length > BIG && thing.held === null && this.isOutOfSight(thing)) return;
-        this.model(thing, solid, stage.camera);
+        this.model(thing, solid.fewer ? fromAfar(solid, this.pixelAt(thing)) : solid, stage.camera);
       } else this.thing(thing, { ...artFor(thing, art, eye, stage.time), usual: art.get(thing.art) }, stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     };
     // First what stands still, to keep for the next picture. Then what moves.
@@ -426,6 +426,12 @@ export class Renderer {
     }
     this.used += count;
     return this.store.subarray(this.used - count, this.used).fill(0);
+  }
+
+  /** How many metres of a thing are in a pixel, where it is nearest. */
+  pixelAt({ at: [east, floor, north], size: [width, , deep] }) {
+    const { view } = this;
+    return Math.max(view.near, toView(view, [east, floor, north])[2] - Math.max(width, deep) / 2) / view.focal;
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */

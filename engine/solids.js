@@ -20,15 +20,18 @@ const PARTS = {
 export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
 
 const OWN = 'own'; // as the color of a part: the one its thing has in stage.json
+const AFAR = [0.04, 0.08, 0.16, 0.32]; // metres in a pixel, from which on a "simpler" model leaves out all parts that are narrower
+const STRAIGHT = 0.3; // of a pixel, how far its sheets may then be off
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
 export const kindOf = (part) => partKinds.find((kind) => part[kind]);
 
 /** What is wrong with a model file, as a list of sentences. */
-export function problemsWith({ parts, size } = {}) {
+export function problemsWith({ parts, size, simpler } = {}) {
   if (!Array.isArray(parts) || !parts.length) return ['needs a list of "parts"'];
   if (size && !(size.length === 3 && size.every((metres) => metres > 0))) return ['needs "size" to be [width, height, depth]'];
+  if (simpler !== undefined && !(simpler === true && size)) return ['can only have "simpler": true, and needs a "size" for it'];
   return parts.flatMap((part, i) => {
     const kind = kindOf(part);
     const say = (text) => `part ${i + 1} ${text}`;
@@ -189,9 +192,10 @@ function footOf(places) {
 /**
  * Turn a model file into a solid. With a "size" its parts stay where they are in
  * a box that big, standing on the middle of its floor. Without one, the box is
- * as big as the parts.
+ * as big as the parts. One that is "simpler" from afar brings copies along that
+ * have fewer parts.
  */
-export function solidFrom({ parts, size }) {
+export function solidFrom({ parts, size, simpler = false }) {
   const mesh = new Mesh();
   const speckles = [];
   const plainFirst = parts.toSorted((a, b) => Boolean(textureOf(a)) - Boolean(textureOf(b))); // leather and wood take longer to paint, so they come after what may cover them
@@ -211,8 +215,64 @@ export function solidFrom({ parts, size }) {
     }
     if (part.mirrored) make((row) => row.map(([east, up, north]) => [-east, up, north]).reverse());
   }
-  return { ...mesh.finished({ within: size }), speckles };
+  return { ...mesh.finished({ within: size }), speckles, ...(simpler && { fewer: withFewerParts(parts, size) }) };
 }
+
+/** For each distance in AFAR a solid of only the parts that are wide enough to see from there. */
+function withFewerParts(parts, size) {
+  const widths = parts.map((part) => widthOf(part, size));
+  return AFAR.map((metres) => {
+    const kept = parts.filter((_, i) => widths[i] >= metres);
+    return { metres, solid: solidFrom({ parts: (kept.length ? kept : parts).map((part) => straightened(part, metres * STRAIGHT)), size }) };
+  });
+}
+
+/** A part with fewer points: a sheet without the rows and columns that its neighbours show just as well, give or take so many metres, and a ball with fewer sides. */
+function straightened(part, off) {
+  if (part.skin) {
+    const rows = needed(part.skin, off).map((i) => part.skin[i]);
+    const columns = needed(rows[0].map((_, j) => rows.map((row) => row[j])), off);
+    return { ...part, skin: rows.map((row) => columns.map((j) => row[j])) };
+  }
+  if (part.ball) {
+    const { round = 14, steps = 9 } = part;
+    const sides = Math.ceil(Math.PI / Math.acos(Math.max(0, 1 - (2 * off) / Math.max(...part.ball))));
+    return { ...part, round: Math.min(round, Math.max(6, sides)), steps: Math.min(steps, Math.max(3, Math.ceil(sides / 2))) };
+  }
+  return part;
+}
+
+/** Which of some lines of points are needed, by number: every one between two of them lies between those two as well, give or take `off`. */
+function needed(lines, off) {
+  const kept = [0];
+  for (let i = 2; i < lines.length; i++) {
+    const from = lines[kept.at(-1)];
+    const between = lines.slice(kept.at(-1) + 1, i);
+    if (!between.every((line) => line.every((point, k) => awayFrom(point, from[k], lines[i][k]) <= off))) kept.push(i - 1);
+  }
+  return [...kept, lines.length - 1];
+}
+
+/** How far a point is from the straight line between two others. */
+function awayFrom(point, from, to) {
+  const way = to.map((value, k) => value - from[k]);
+  const long = way.reduce((sum, value) => sum + value * value, 0);
+  const share = long && Math.min(1, Math.max(0, way.reduce((sum, value, k) => sum + value * (point[k] - from[k]), 0) / long));
+  return Math.hypot(...way.map((value, k) => from[k] + share * value - point[k]));
+}
+
+/** The second longest of a part's three sides, in metres. Something thin stays a line as long as it is a few pixels long. */
+function widthOf(part, size) {
+  const { places } = solidFrom({ parts: [{ ...part, mirrored: false }], size });
+  const sides = size.map((metres, k) => {
+    const along = places.filter((_, i) => i % 3 === k);
+    return (Math.max(...along) - Math.min(...along)) * metres;
+  }).sort((a, b) => a - b);
+  return part.thin ? sides[2] / 4 : sides[1];
+}
+
+/** The solid to draw where a pixel is so many metres wide. */
+export const fromAfar = (solid, metres) => solid.fewer?.findLast((copy) => metres >= copy.metres)?.solid ?? solid;
 
 /** The middle of a tube from end to end: [east, up, north, thickness, twist]. */
 const alongTube = ({ tube, steps = 4, closed = false }) => curve(tube.map((point) => [...point, 0].slice(0, 5)), steps, closed);
@@ -237,7 +297,8 @@ export function inItsColor(solid, own) {
     const paints = solid.paints.slice();
     for (const face of solid.owned) paints[face] = color(own);
     const threads = solid.threads.map((thread) => (thread.own ? { ...thread, paint: color(own) } : thread));
-    copies.set(own, { ...solid, paints, threads });
+    const fewer = solid.fewer?.map((copy) => ({ ...copy, solid: inItsColor(copy.solid, own) }));
+    copies.set(own, { ...solid, paints, threads, fewer });
   }
   return copies.get(own);
 }

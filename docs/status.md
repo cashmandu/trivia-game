@@ -25,6 +25,8 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **The street in front of the museum is a city street** since 25 December 2026: asphalt with markings, drains and a crosswalk, curbs, and granite sidewalks. It runs on into the city at both ends, and Carter drives in through the east one. There are shops, side streets, trees, traffic, a lit bell tower and hills far off, and the stone bridge still crosses it. The narrow street across from the elevator has the same asphalt. Everything on the road stands 13 cm lower than the sidewalk (`height` -0.13), Carter too, until she steps onto the red carpet. [How it was made](../workshop/archive/models/lot-13/street/README.md#the-street-and-the-city-beyond).
 
+**The cars parked along it are different in every game** since 29 December 2026: 13 kinds, from a Barcelona taxi and a camper van with a surfboard to three scooters in one space, in many colors, with a gap here and there. They stay the same after a restart from a checkpoint. A new kind is one short piece in [`cars.mjs`](../workshop/archive/models/cars/parked/cars.mjs) and a line in `street.mjs` next to it.
+
 **The sounds of that beginning** were made by code: the typing, the key card machine, the card reader, and the elevator with its bell, doors, hum and music. Nobody has listened to them yet. The music lasts exactly as long as the scene `going up`, and the hum as long as the elevator moves in it, so whoever changes the words there or records voices for them makes both again. [How](../workshop/archive/README.md#the-rest).
 
 **Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
@@ -73,6 +75,7 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **A tunnel through time**, with a picture at its end, and the way in and out of it (`tunnel`, `warp`, `swallow`).
 - **Real mirrors** on cars, **puddles** and **polished floors** that reflect (`reflects`), **steam**, **stains**, things that fall and stay lying, and **paper** that sinks, turns over and lies on tables as well as on the floor.
 - **Pushing things on wheels**, round corners and down ramps, by somebody else or by Carter with both hands (`push`), and **lying back** (`recline`).
+- **Things that are different in every game** (`mixes`), such as parked cars, and models that get `simpler` from afar.
 - **Things that come and go together** (`with`): one `hide` clears a whole street, its walls and floors included. A lamp can stay `within` an area, and `stones` can be `even`, as the windows of a house. In Lot 13 all three make the city outside the windows.
 - **Leather and wood** on models (`leather`, `wood`), with a grain and rows of stitches, painted once while the game loads. In Lot 13 the dashboard of Carter's car has both.
 - **Numbers and names on things** that move with them (`signs` with `on`), and lettering that is ornate up close and clear from afar.
