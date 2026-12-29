@@ -33,7 +33,7 @@ The whole guide is [animation.md](guides/animation.md), and the numbers are in [
 7. **The picture of a walk fits the angle they walk at, as Carter sees it.** Someone who comes straight at her shows the front. `angles.mjs` finds every walk that doesn't fit. If there is no picture for an angle, let them walk another way, or have one made.
 8. Everything starts and stops gently, except impacts. On an impact, sound, flash, pieces and shake of whatever was hit come in the same picture.
 9. One move at a time turns the view. Leave out `seconds` for `walk`, `look` and `slide`. Carter's weight, her breath and every bang [show in the view by themselves](../moves/README.md#what-her-body-does-to-the-view).
-10. Things that are not alive are 3D models in real sizes. People are flat pictures, 150 pixels for 1.8 m.
+10. Things that are not alive are 3D models in real sizes. People are flat pictures, 150 pixels for 1.8 m. **What Carter only holds is a flat picture too,** drawn with her hand round it, and 3D only while it lies, stands or falls in the room. [How](guides/animation.md#what-carter-holds). `tuning.mjs` finds what is still 3D in her hands.
 11. Hands really touch what they hold. Look at the picture in which they do. Hands at work on a table, such as on a keyboard, are [a picture of their own](guides/animation.md#hands-at-work-on-a-table).
 12. **Nothing changes hands in a jump.** Whoever takes something puts out a hand first, and the thing goes the whole way between the two. [How](guides/animation.md#handing-something-over).
 13. **Carter is heard walking.** `"heels": true` on every `walk` of more than a step.
@@ -86,7 +86,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | --- | --- |
 | `quick-check.mjs` | Routes that don't play. The same as `npm run check`, much faster |
 | The tests in `tests/` | What broke in the engine |
-| `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, hands that stop short of what they reach for, faces in the dark, people who turn into another drawing as they begin to talk, replies that give the answer away |
+| `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, hands that stop short of what they reach for, faces in the dark, people who turn into another drawing as they begin to talk, replies that give the answer away, 3D things in Carter's hands |
 | `angles.mjs`, `steps.mjs` | People who walk one way and show another, legs that go too fast, feet that slide |
 | `flash.mjs` | People who twitch or flip |
 | `clashes.mjs` | Things that go through each other, or fall wrongly, and parts of a car that stand still in front of its steering wheel |

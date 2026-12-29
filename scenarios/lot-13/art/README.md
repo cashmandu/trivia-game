@@ -117,6 +117,7 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 | `lobby-inlay` | 4.60 x 4.60 | a star in a ring, inlaid in the middle of the floor | `art` of a floor |
 | `lobby-rug-round` | 4.70 x 4.70 | the round rug of the lounge on the right | `art` of a floor |
 | `lobby-rug-square` | 3.40 x 3.62 | the rectangular rug of the lounge on the left | `art` of a floor |
+| `keys-in-hand` | 0.12 x 0.09 | her car keys, flat, with the cream fob of the 3D ones | `art` of `keys in hand`, a card that `hangs` from the right arm |
 | `carter-right-keycard` | 0.25 x 0.31 | Carter's right glove with the key card between finger and thumb, as big as her other hands | look `pen` of the right arm |
 
 ## Dealer
@@ -257,7 +258,9 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-startled` | hands up in fright | look `startled` |
 | `museum-guard-hand` | holds out his left hand for the banana | look `reach` |
 | `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
-| `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `another from her purse` |
+| `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 16, taller than her other hands. In the last two it is whole, but cut off where the front of her purse hides it | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `her purse` |
+| `carter-left-purse` | **A stand-in.** Her left glove with her own purse, a strip of 8: shut, the clasp gives, four with the flap going up, the last of them open, and two with the front bulging | `strip` of the arm `hand with the purse`, for the take `her purse` |
+| `carter-left-purse-inside` | What is behind a hand in that purse: the lining, the back, the strap and the flap that is up. The same 8 | `inside` of that `strip` |
 
 ## Bidders
 

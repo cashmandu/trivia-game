@@ -683,7 +683,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
 
-An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
+An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures may be taller than the other hands, with the extra height at the top, and wider, with the wrist still in the middle. `holds` on the strip is the spot between the fingers. For something that the other hand goes into, such as a purse, add `inside` to the strip: a second image of the same size and with as many pictures, with what is behind that hand. A hand held up about 5 cm further away than this one is then between the two. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
 People stay in the last picture of a take until something else shows them. A `picture` of `null` goes back to their usual pictures, and so does the next `pose`. So after a take that somebody lives through, give everyone who acted in it a `pose`, or they go on standing there with the pistol up.
 
@@ -696,7 +696,7 @@ Three keys give a thing some weight. Nothing else has to be said: how it leans, 
 | Key | What it does |
 | --- | --- |
 | `"springs": true` | The body leans on its springs, back as it sets off, forward as it brakes and outward in bends, and rocks when something hits it. For cars, carts and prams. Its `wheel` and `front wheel` parts stay on the road |
-| `"dangles": true` | It hangs from the middle of its top and swings when that moves: keys, a lantern, a coat hanger, a case held by its handle. A number instead, 0 to 1, is how soon it hangs still: 0.07 is `true`, and 0.3 to 0.4 is for what a hand holds. A hand with the pose `grip` holds it back, so it swings less than half as far. It hangs straight down, even from a shelf that tips over |
+| `"dangles": true` | It hangs from the middle of its top and swings when that moves: keys, a lantern, a coat hanger, a case held by its handle. A number instead, 0 to 1, is how soon it hangs still: 0.07 is `true`, and 0.3 to 0.4 is for what a hand holds. A hand with the pose `grip` holds it back, so it swings less than half as far. It hangs straight down, even from a shelf that tips over. It needs a `model` or a `box`, or a flat picture with `"hangs": true`, which swings to the sides only |
 | `"slips": [0.1, 0.2]` | It lies loose on what it is `on`, and slides up to so many metres to the sides and to the front and back when that brakes or turns hard |
 
 A `drive` with `crashes`, an `open` with `hits` and anything that lands with a bang shake what `springs` or `dangles` close by. To let go of something that dangles, `drop` it. When a crane picks up a car with springs, `hang` it: then it swings from `chain` metres of chain until `hang` with a `chain` of 0 lets it go.

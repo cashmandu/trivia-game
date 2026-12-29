@@ -430,7 +430,7 @@
         {"text":"5","at":[0,0.015,0.003],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"},
         {"text":"5","at":[-0.75,-0.74,0.006],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"}
       ],
-      "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","putting one back": "takes/putting-one-back.json", "another from her purse": "takes/another-from-her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json"},
+      "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","putting one back": "takes/putting-one-back.json", "her purse": "takes/her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json"},
       "spots": {
         "admiring the hall": {"at":[0,3.5]},
         "in the hall": {"at":[-1.5,5]},
@@ -1467,7 +1467,19 @@
           "hidden": true,
           "art": "shared/art/carter-right-open.png",
           "limb": "shared/art/carter-arm-right.png",
-          "strip": {"art":"art/carter-right-banana.png","frames":14,"size":[0.252,0.365],"holds":[-0.013,0.079]}
+          "strip": {"art":"art/carter-right-banana.png","frames":16,"size":[0.252,0.365],"holds":[-0.013,0.079]}
+        },
+        "hand with the purse": {
+          "label": "Carter's left arm",
+          "shape": "arm",
+          "hand": "left",
+          "size": [0.252,0.313],
+          "at": [0,0],
+          "color": "#17181a",
+          "hidden": true,
+          "art": "shared/art/carter-left-open.png",
+          "limb": "shared/art/carter-arm-left.png",
+          "strip": {"art":"art/carter-left-purse.png","inside":"art/carter-left-purse-inside.png","frames":8,"size":[0.3913,0.4348],"holds":[-0.009,0.072]}
         },
         "gallery vaults": {"label":"Vaulted ceiling","shape":"model","size":[16.4,7.48,26],"at":[-19.2,0,20.2],"color":"#d2cec4","model":"models/gallery-vaults.json"},
         "spot tracks": {"label":"Tracks","shape":"model","size":[10.27,0.93,25.1],"at":[-19.2,5.5,20.2],"color":"#1b1a1b","model":"models/spot-tracks.json","covers":false},
@@ -8370,22 +8382,18 @@
             "spread": {"art":"shared/art/carter-right-spread.png","frames":6,"holds":[-0.004,0.083]}
           }
         },
-        "paddle": {
-          "label": "Carter's paddle",
-          "shape": "model",
-          "size": [0.18,0.31,0.024],
-          "on": "right arm",
-          "at": [-0.004,-0.045,0.012],
-          "facing": "south",
-          "tip": -25,
-          "color": "#efe0c2",
-          "model": "models/auction-paddle.json",
-          "hidden": true
+        "hand with the paddle": {
+          "label": "Carter's right arm",
+          "shape": "arm",
+          "hand": "right",
+          "size": [0.252,0.313],
+          "at": [0,0],
+          "color": "#17181a",
+          "hidden": true,
+          "art": "shared/art/carter-right-open.png",
+          "limb": "shared/art/carter-arm-right.png",
+          "strip": {"art":"art/carter-right-paddle.png","frames":4,"size":[0.339,0.435],"holds":[-0.013,0.079]}
         },
-        "paddle 44": {"label":"44 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-44.json","hidden":true},
-        "paddle 46": {"label":"46 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-46.json","hidden":true},
-        "paddle 54": {"label":"54 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-54.json","hidden":true},
-        "paddle 64": {"label":"64 on her paddle","shape":"model","size":[0.18,0.31,0.024],"on":"paddle","at":[0,0,0],"color":"#1d2a63","model":"models/paddle-64.json","hidden":true},
         "auctioneer": {
           "label": "Auctioneer",
           "crisp": true,
@@ -8861,7 +8869,7 @@
           "hidden": true
         }
       },
-      "takes": {"the clock flies":"takes/the-clock-flies.json","dog steals the handbag":"takes/dog-steals-the-handbag.json"}
+      "takes": {"the number on her paddle":"takes/the-number-on-her-paddle.json","the clock flies":"takes/the-clock-flies.json","dog steals the handbag":"takes/dog-steals-the-handbag.json"}
     },
     "cloakroom": {
       "sky": "#0b1830",
@@ -10921,13 +10929,14 @@
         },
         "keys in hand": {
           "label": "Car keys",
-          "shape": "model",
-          "size": [0.11,0.0925,0.0116],
+          "shape": "card",
+          "size": [0.118,0.0857],
           "on": "right arm",
-          "at": [-0.005,-0.065,-0.06],
-          "facing": "south",
+          "at": [-0.005,-0.062,-0.06],
+          "hangs": true,
+          "dangles": 0.35,
           "color": "#bb7b44",
-          "model": "models/car-keys.json",
+          "art": "art/keys-in-hand.png",
           "hidden": true
         },
         "falling keys": {
@@ -10938,6 +10947,7 @@
           "facing": 325,
           "color": "#bb7b44",
           "model": "models/car-keys.json",
+          "soft": true,
           "hidden": true
         },
         "valet's keys": {
@@ -10948,6 +10958,7 @@
           "facing": 325,
           "color": "#bb7b44",
           "model": "models/car-keys.json",
+          "soft": true,
           "covers": false,
           "hidden": true
         },
