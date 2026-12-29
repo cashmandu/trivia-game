@@ -223,7 +223,7 @@ Patterns worth copying:
 2. Copy a similar file in `moves/` and give it a general name: `fall`, not `pianoDrop`.
 3. List it in `moves/index.js`. It then works in every scenario, the checker and the previewer.
 4. If it changes a number that things don't have yet, add the number in `makeThing` in `engine/stage.js`. The painters get it by themselves. Then let `engine/renderer.js` show it. For something that people do, that is `lifeOf` and `alive` in `engine/idle.js`, and `isAtEase` there has to know about it, or they glance aside in the middle.
-5. Speeds and times go into `moves/pace.js`, and into the table in `moves/README.md`.
+5. Speeds and times go into `moves/pace.js`, those of a head into `moves/head.js`, and all of them into the table in `moves/README.md`.
 6. Describe it in `scenarios/README.md`, and show it in the `_moves` scenario.
 7. Write a test. `tests/moves.test.js` has helpers that play a move and look at every frame.
 

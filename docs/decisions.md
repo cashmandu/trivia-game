@@ -31,7 +31,8 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | **Everything else is a 3D model** | Flat cut-outs of furniture and statues, which seemed to turn on the spot |
 | Lot 13's four-door room has seven sculptures of its own: clay mended in gold, one ring caught at thirteen moments, a column that comes apart, an impossible balance, discs with holes, a loop with a drop, and a mobile of stained glass. The original keeps the first ones | Two more versions of each, and the plain ones |
 | Light comes only from lamps one can see, falls off softly, and the picture is bright | Dithered light (dot patterns), and gloom |
-| Steady camera, 84 degrees wide, eyes at 1.6 m | 76 degrees felt narrow. No shake, no zoom |
+| Camera 84 degrees wide, eyes at 1.6 m | 76 degrees felt narrow. No zoom |
+| In Lot 13 Carter's view moves like a real person's (Cashus, 29 December 2026): a head that turns about twice as fast, weight as she stops, the forces in a car, jolts, breath, leaning as she runs, and eyes that need a moment in bright light. The original stays as it is | A steady camera, with a bob as she walks and nothing else. Blur in fast turns and a constant slight shake, which make people dizzy |
 | A slight bob of 2.5 cm while walking (Granite) | At first there was none. Cashus chose to keep Granite's |
 | Rooms follow photos of real places that Cashus chose | Invented rooms |
 | Lot 13's four-door room keeps its arches and has the look of its Dalí room: smooth off-white walls and vaults, oak boards, black spots on two tracks, three for every door, and one big chandelier of crossed black bars in the middle. The original keeps the bright one | White arches with gold lanterns. For a few hours, pale stone with a polished stone floor. A black ceiling, in which the bars disappear. Rings, rods, squares or a starburst instead of the bars, and seven smaller ones instead of one |

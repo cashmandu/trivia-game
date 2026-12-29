@@ -65,7 +65,7 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 - Art has one solid colour per pixel, with no blur, smoothing or see-through pixels. Draw with `Surface`, never with canvas shapes.
 - Only the feed is smoothed, on purpose, so thin lines do not flicker. It is drawn at 640 x 360 and each pixel gets the average of four (`engine/smooth.js`). Small lettering, hands held up and what is on the lens go on top, unsmoothed.
 - The picture updates 12 times a second. Timers count real seconds.
-- The camera is steady, apart from a slight bob that `walk` adds by itself: no shake, zoom or lens changes. Eyes are 1.6 m up with an 84 degree view.
+- The camera moves only as Carter's body would move it, and the game adds that by itself: a slight bob when she walks, and in Lot 13 her weight, breath and jolts too. A scene never adds shake, zoom or lens changes. Eyes are 1.6 m up with an 84 degree view.
 - Sizes and positions are in metres, so things keep their size and place from scene to scene.
 - Draw art at about the size it appears when closest to the camera.
 - Never show the face or body of the person on the feed, reflections included. Hands are fine.

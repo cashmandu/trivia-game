@@ -8,6 +8,7 @@ import { facingDegrees, place } from './renderer.js';
 import { clearLens, scatter } from './lens.js';
 import { SWING } from './lighting.js';
 import { FIRST, liven } from './idle.js';
+import { elsewhere, feel, jolt, lands } from './lifelike.js';
 import { isSomeone, speak, startle } from './body.js';
 import { changeOf, wayOf } from './looks.js';
 import { facingOf, isShown, mount, roomNow } from './mounts.js';
@@ -117,6 +118,7 @@ export class Stage {
     this.warp = null;
     this.pull = null;
     this.camera.carried = null;
+    this.camera.felt = elsewhere(this.camera.felt);
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
     this.face = 'calm';
@@ -130,6 +132,7 @@ export class Stage {
     const spot = this.room.spots?.[spotName];
     if (!spot) throw new Error(`There is no spot called "${spotName}" in ${this.roomName}`);
     this.camera.carried = null;
+    this.camera.felt = elsewhere(this.camera.felt);
     this.camera.at = [spot.at[0], spot.floor ?? 0, spot.at[1]];
     this.camera.lean = 0;
     if (spot.look) Object.assign(this.camera, this.camera.anglesTo(this.place(spot.look)));
@@ -255,10 +258,21 @@ export class Stage {
     if (this.rings.length > MOST_RINGS) this.rings.splice(this.rings.indexOf(this.rings.reduce((a, b) => (b.power < a.power ? b : a))), 1);
   }
 
-  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1, and rocks how much of it a car feels. */
-  startle(at, power, rocks = 1) {
+  /** Something bangs, breaks or goes off at a point, and people near it flinch. power is 0 to 1, rocks how much of it a car feels, and jolts how much the person on the feed does. */
+  startle(at, power, { rocks = 1, jolts = rocks } = {}) {
     startle(this, at, power);
     shake(this, at, power * rocks);
+    jolt(this, at, power * jolts);
+  }
+
+  /** Something hits hard at a point, and only the person on the feed notices. */
+  jolt(at, power) {
+    jolt(this, at, power);
+  }
+
+  /** The person on the feed has fallen down, and hits the ground. */
+  hitGround() {
+    lands(this);
   }
 
   /** Something, or "camera", goes wherever `by` goes. No `by` lets it go. */
@@ -301,6 +315,7 @@ export class Stage {
     };
     fit();
     bring(this.camera); // it may ride on one of those
+    feel(this);
     moveHands(this, place); // they reach for what has just been put in its place
     done.clear();
     for (const thing of this.things.values()) bring(thing); // and what is in them goes along

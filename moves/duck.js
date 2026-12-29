@@ -1,6 +1,6 @@
 import { toDegrees, turnBetween } from '../engine/camera.js';
 import { between, smooth } from './ease.js';
-import { turnTime } from './pace.js';
+import { headIn } from './head.js';
 
 const THROUGH = 1.7; // seconds to climb through at the usual pace
 const TURNED_ENOUGH = 0.6; // how far they have turned to the opening when they start to go through it
@@ -22,6 +22,7 @@ export default {
     const { camera } = stage;
     const { from, to, ahead, turn, aside, seconds, first, leave, arrive, last } = plan(stage, settings);
     const rises = to[1] > from.at[1];
+    const head = headIn(stage.room);
     return (t) => {
       const now = t * seconds;
       const through = part(now, leave, arrive);
@@ -30,7 +31,7 @@ export default {
       const raised = smooth(rises ? part(through, 1 - SITTING, 1) : part(through, 0, SITTING));
       const low = Math.sin(Math.PI * through) ** 2;
       camera.at = [between(from.at[0], to[0], moved), between(from.at[1], to[1], raised) - settings.down * low, between(from.at[2], to[2], moved)];
-      const [turned, over] = [smooth(part(now, 0, first)), smooth(part(now, last, seconds))];
+      const [turned, over] = [head.amount(part(now, 0, first), Math.abs(turn)), head.amount(part(now, last, seconds), Math.abs(aside.yaw))];
       camera.yaw = from.yaw + turn * turned + aside.yaw * over;
       camera.pitch = between(from.pitch, 0, turned) + aside.pitch * over - FEET * low;
     };
@@ -45,7 +46,8 @@ function plan(stage, { to: target, look, hurry }) {
   const to = [x, stage.room.spots?.[target]?.floor ?? 0, z];
   const ahead = toDegrees(Math.atan2(to[0] - from.at[0], to[2] - from.at[2]));
   const turn = turnBetween(0, ahead - from.yaw, 1);
-  const first = Math.max(turnTime(Math.hypot(turn, from.pitch), hurry), 0.01);
+  const head = headIn(stage.room);
+  const first = Math.max(head.seconds(Math.hypot(turn, from.pitch), hurry), 0.01);
   const leave = first * TURNED_ENOUGH;
   const arrive = leave + THROUGH / (hurry ? 2 : 1);
   const aside = { yaw: 0, pitch: 0 };
@@ -55,7 +57,7 @@ function plan(stage, { to: target, look, hurry }) {
     camera.at = from.at;
     Object.assign(aside, { yaw: turnBetween(0, yaw - ahead, 1), pitch });
   }
-  const turning = look ? turnTime(Math.hypot(aside.yaw, aside.pitch), hurry) : 0;
+  const turning = look ? head.seconds(Math.hypot(aside.yaw, aside.pitch), hurry) : 0;
   const last = Math.max(first, between(leave, arrive, 0.55));
   return { from, to, ahead, turn, aside, first, leave, arrive, last, seconds: Math.max(arrive, first, last + turning) };
 }

@@ -19,7 +19,7 @@ export default {
   },
   start(stage, { at, seconds, ...pieces }) {
     stage.burst({ at: stage.place(at), ...pieces });
-    stage.startle(stage.place(at), 0.7);
+    stage.startle(stage.place(at), 0.7, { jolts: 0 }); // what flies about is light. Whatever burst it gives the jolt
     return () => {};
   },
 };
