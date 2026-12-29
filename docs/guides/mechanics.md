@@ -277,6 +277,7 @@ The person must never notice that a computer is working. What has been learned:
 - **Work out hard things before the game, not while it runs.** Cloth, tug of war and crashes are simulated by a script once and saved as numbers.
 - **Pictures cost memory, not time.** All people of one scenario together: at most 65 MB unpacked and 3 MB of files. Store each different picture once and let `order` repeat it.
 - **Hidden things should cost nothing.** A thing nobody can see is skipped, so hide what a scene is done with.
+- **What covers the whole view is worked out for every pixel,** such as the plastic bag. So leave out the rows that shut eyes hide (`openRows` in `engine/lens.js`), keep what stays the same from one picture to the next, and use the same lists of numbers again. For every pixel, `Math.hypot` and `Math.pow` are slow: multiply, and take one `Math.sqrt`. That made the bag twice as fast without changing one pixel.
 - Measure before and after with [`workshop/tools/speed.mjs`](../../workshop/tools/speed.mjs), on the same computer, twice each, in turn.
 
 ## What the checker catches
