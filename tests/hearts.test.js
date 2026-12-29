@@ -157,6 +157,17 @@ test('the routes lose enough hearts to see every disaster to its end, wherever t
   assert.deepEqual(neverWhole(story(3)), ['gate B', 'hall B']);
 });
 
+test('where too few questions come before a disaster for that, somebody begins with fewer hearts', () => {
+  const ways = routes(story(3));
+  assert.deepEqual(ways.get('hall B'), [{ left: 2 }, 'B', 'B']);
+  assert.deepEqual(ways.get('gate B'), [{ left: 1 }, 'B']);
+  assert.deepEqual(ways.get('tower B'), ['A', 'A', 'B']); // all of them are at stake there anyway
+  const game = gameWith(story(3));
+  autoplay(game, ways.get('hall B'), atEnding);
+  assert.equal(game.player.sceneId, 'hall B');
+  assert.equal(left(game), 0);
+});
+
 test('the tours show every scene and end where nothing more is to come', () => {
   const scenario = story(2);
   const shown = new Set();
@@ -177,11 +188,12 @@ test('the checker finds a wrong answer that costs nothing, a disaster nobody can
     const scenario = story(2);
     scenario.scenes['gate B'] = { beats: [say('Oh no.'), { heart: 'lose' }], next: 'up at the gate' }; // nobody dies this early
     change(scenario);
-    return (await checkScenario('_template', { scenario, rooms })).errors.join('\n');
+    const { errors, todo } = await checkScenario('_template', { scenario, rooms });
+    return [...errors, ...todo.filter((text) => /hearts/.test(text))].join('\n');
   };
   assert.equal(await problems(() => {}), '');
   assert.match(await problems(({ scenes }) => scenes['hall B'].beats.splice(1, 1)), /scene "hall": "B" is wrong but takes no heart/);
-  assert.match(await problems((scenario) => (scenario.hearts = 3)), /scene "hall B": nobody sees the end of it/);
+  assert.match(await problems((scenario) => (scenario.hearts = 3)), /too few questions come before "hall B" to lose the other hearts/);
   assert.match(await problems(({ scenes }) => delete scenes.gate.chapter), /needs a "chapter"/);
   assert.match(await problems((scenario) => delete scenario.hearts), /does not say how many "hearts"/);
   assert.match(await problems((scenario) => (scenario.hearts = 9)), /whole number from 1 to 5/);

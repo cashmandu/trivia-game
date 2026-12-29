@@ -106,7 +106,7 @@ const played = playEveryScene(world, {
   only: wanted,
   settings: (run) => {
     Object.assign(run, { audible: 0, walking: 0, silent: 0, heading: '', acting: 0 });
-    return { sound: { lengthOf: () => 0, play: (file) => hear(file, run), loop() {}, stop() {}, stopAll() {} }, onMove: (move) => begin(move, run) };
+    return { sound: { lengthOf: () => 0, play: (file) => hear(file, run), loop() {}, stop() {}, fade() {}, stopAll() {} }, onMove: (move) => begin(move, run) };
   },
   eachFrame({ stage, player }, scene, seconds, run) {
     if (run.scene !== scene) Object.assign(run, { scene, before: [] });
