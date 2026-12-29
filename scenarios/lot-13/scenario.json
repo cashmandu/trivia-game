@@ -89,7 +89,7 @@
       "spot": "at the wheel",
       "beats": [
         {"move":"cover","with":"dark","seconds":0},
-        {"move":"slide","thing":"suv","to":[41,-0.13,-8.4],"seconds":0},
+        {"move":"slide","thing":"suv","to":[141,-0.13,-8.4],"seconds":0},
         {"move":"slide","thing":"valet","to":[0.4,0.3],"seconds":0},
         {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
@@ -99,9 +99,9 @@
         {"move":"carry","by":"suv"},
         {
           "together": [
-            {"move":"cover","with":"dark","amount":0,"seconds":1},
-            {"move":"drive","thing":"suv","via":[[34.5,-8.6],[27,-8.85],[21.1,-8.52],[15.2,-7.27],[9.3,-5.99]],"to":[3.4,-5.65],"facing":90,"seconds":10.2},
-            {"move":"drive","thing":"small car","to":[40,-12],"rollingIn":true,"rollingOut":true},
+            {"move":"cover","with":"dark","amount":0,"seconds":0.4},
+            {"move":"drive","thing":"suv","via":[[60,-8.45],[40,-8.5],[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":65},
+            {"move":"drive","thing":"small car","to":[72,-12],"rollingIn":true,"rollingOut":true},
             {"inOrder":[{"pause":4.4},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [

@@ -33,8 +33,9 @@ Good to know:
 
 - **`old-town.mjs` puts the old paving across from the elevator back.** Run `asphalt.py` after it.
 - **The road is 13 cm lower than the sidewalk** (`DROP`), so whatever is on it needs that height: cars in `stage.json`, the spots `at the wheel`, `beside the car` and `by the valet`, and the car and the valet in `scenario.json`. Those spots and the moves were changed by hand. The spot `on the red carpet` brings Carter back up.
-- **The city beyond has its light painted on** (`glow`), because nobody gets there. It has no lamps and takes no time worth measuring.
-- **Far houses are three or four shapes each.** Their windows are `stones` with a wide `joint`. The first houses at the west end have real windows and balconies, because Carter looks at them through the bridge. The east end only shows in the mirrors of her car.
+- **The city beyond has its light painted on** (`glow`), because nobody gets out there. It takes no time worth measuring.
+- **Far houses are three or four shapes each.** Their windows are `stones` with a wide `joint`. The first houses at the west end have real windows and balconies, because Carter looks at them through the bridge.
+- **Carter drives in from the east end.** So its first 112 metres (`DRIVEN`) have sides that look away from the museum too, windows and balconies on every house, green lights, and nobody in her lane. Its lamps are real ones (`east lamp 1` and on): they shine on her car and the first old houses, nothing else, because the rest is painted. Behind that it only shows in her mirrors.
 - **Markings are small pictures with holes that repeat.** They stay sharper than paint in the picture of the road, and all of them together are 30 KB.
 
 Two more streets, an everyday one and an old one with patches, were mockups for Cashus to choose from.
