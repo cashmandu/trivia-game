@@ -45,6 +45,7 @@ const CHEST = 0.012; // metres that the head goes along with that, out of breath
 const BREATHS = [0.25, 0.42]; // a second, and more after running
 const [TIRES, RECOVERS] = [3.5, 9]; // seconds of running until they are out of breath, and until most of that has gone
 const [IN, OUT] = [0.4, 0.9]; // part of a breath at which the lungs are full, and at which they are empty again
+const GETS_UP = 0.2; // metres; higher than this over where they lay they breathe again
 export const FINE = 0.16; // degrees that the picture can be moved by without drawing it again: half a pixel, see smooth.js
 
 const AGAIN = 0.4; // metres they have to go before the light around them is looked at again
@@ -78,7 +79,7 @@ const newFeeling = () => ({
   bangs: 0,
   effort: 0, // 0 to 1, how much out of breath they are
   breath: 0, // 0 to 1, how far through one they are
-  still: false, // knocked down, and not breathing
+  lies: null, // metres up that their eyes are since they were knocked down. They hold their breath until they get up
   light: { at: null, there: null, seen: null, used: null }, // where it was measured, how bright it was, how bright it seems and what the eyes are used to
 });
 
@@ -104,6 +105,7 @@ export function feel(stage) {
   const speed = felt.went ? Math.hypot(felt.went[0], felt.went[2]) : 0;
   if (riding && drivesOnRoad(camera)) overBumps(felt, speed, seconds);
   give(felt, gains, seconds, riding ? 0 : between(WALKS, RUNS, speed), riding);
+  if (felt.lies !== null && camera.eye[1] > felt.lies + GETS_UP) felt.lies = null;
   const breath = breathe(felt, riding ? 0 : speed, seconds);
   if (!riding) lookAround(stage, felt);
   adjust(felt.light, seconds);
@@ -179,7 +181,7 @@ export function jolt(stage, at, power) {
 /** They hit the ground themselves, and lie there. */
 export function lands(stage) {
   jolt(stage, stage.camera.eye, 1);
-  if (stage.camera.felt) stage.camera.felt.still = true;
+  if (stage.camera.felt) stage.camera.felt.lies = stage.camera.eye[1];
 }
 
 /** Are they in something with springs that is on the road? */
@@ -203,7 +205,7 @@ function overBumps(felt, speed, seconds) {
 
 /** How far up their breath takes the view now, from -0.5 to 0.5. */
 function breathe(felt, speed, seconds) {
-  if (felt.still) return 0;
+  if (felt.lies !== null) return 0;
   const runs = between(WALKS, RUNS, speed);
   felt.effort += runs ? (1 - felt.effort) * runs * nearer(seconds, TIRES) : -felt.effort * nearer(seconds, RECOVERS);
   if (felt.effort < 0.01) felt.effort = 0;

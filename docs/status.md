@@ -1,19 +1,21 @@
 # What is built, planned and missing
 
-As of 25 December 2026. **Change this page in the same pull request that changes what it says.** When it disagrees with the game, the game is right.
+As of 29 December 2026. **Change this page in the same pull request that changes what it says.** When it disagrees with the game, the game is right.
 
 ## The first mission exists twice
 
 | Version | Where | Goal | State |
 | --- | --- | --- | --- |
-| **"Lot 13"**, the newest story | `scenarios/lot-13`<br>http://localhost:8080/?scenario=lot-13 | Win a tanning bed that is a time machine, which nobody says | **Playable up to the chase** after the auction, 7 questions. The rest is cut for now, and [kept](story/mission-1/after-the-chase.md) |
+| **"Lot 13"**, the newest story | `scenarios/lot-13`<br>http://localhost:8080/?scenario=lot-13 | Win a tanning bed that is a time machine, which nobody says | **Playable up to the chase** after the auction, 9 questions and 3 hearts. The rest is cut for now, and [kept](story/mission-1/after-the-chase.md) |
 | "The Last Lot", the first story | `scenarios/gala`<br>http://localhost:8080/?scenario=gala | Find the buyer and stop a weapons shipment | **Playable** from start to end, 9 questions |
 
-Run `npm start`, open http://localhost:8080 and choose one. The addresses in the table go straight to it. The winning answers are B, D, B, A, C, B, D in Lot 13, and B, D, A, C, B, D, B, A, C in the original.
+Run `npm start`, open http://localhost:8080 and choose one. The addresses in the table go straight to it. The winning answers are C, A, B, D, B, A, C, B, D in Lot 13, and B, D, A, C, B, D, B, A, C in the original.
 
 The game opens on a start screen with a button for each folder in `scenarios/`. Reload the page to come back to it.
 
 **To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. For a disaster, start at its question and answer wrong. [How it works](guides/mechanics.md#checkpoints).
+
+**Lot 13 has three hearts** since 29 December 2026. A wrong answer costs one, and only the last one kills Carter, so every disaster has two endings. Two easy questions are new, one in the car and one in the lobby. The admirer, the banana and the couple can kill her now. Without hearts the player goes back to the car, the gala or the salon. [The rules and why](decisions.md#three-hearts-in-lot-13), [how to build it](../scenarios/README.md#hearts). Any mission can have hearts, and one without them plays as it always did, the original too.
 
 **Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, hands her keys to a valet, walks into a fancy lobby and asks at the reception to go up to the private party. With the right answer she gets a key card. In the elevator she and the Director talk about who she is and what she is here for. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
 
@@ -43,7 +45,9 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 | --- | --- | --- |
 | Voices for everybody. Nothing has voices yet, the new beginning of Lot 13 included | Not decided who | Subtitles, with mouths that move for as long as the line takes |
 | A sound for gunshots, and for a few other things. `npm run check` lists them as "to do" | Shared sounds: Granite | Silence |
-| Somebody who listens to the sounds of Lot 13's new beginning | Not decided who | The sounds as the code made them |
+| Somebody who listens to the sounds of Lot 13's new beginning, and to those of the hearts and the new endings | Not decided who | The sounds as the code made them |
+| A picture of a bull running at us, for the banana's last heart in Lot 13 | Cashus makes the picture | Three boxes that say "bull" |
+| Four more questions for the longest waits in Lot 13 | Cashus says when | The longest wait, from the concierge to the admirer, is a little over two minutes |
 | How Lot 13 goes on after the chase | Cashus | The picture goes black, and one can start again |
 | Pictures for the six paintings in Lot 13's art hallway | Cashus makes the pictures | Frames with a number on them |
 | The buyer running left. [The exact words for it](../workshop/pictures/still-wanted.md) | Cashus makes the picture | In the original the case changes hands |
@@ -61,6 +65,7 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 
 Newer than most of the game, so older scenes don't use it yet. All of it works in any mission. To see most of it at work, play Lot 13. The tunnel, the car's mirrors in motion and `recline` were in [the part that is cut](story/mission-1/after-the-chase.md). How: [`scenarios/README.md`](../scenarios/README.md), [`moves/README.md`](../moves/README.md).
 
+- **Hearts** (`hearts`, `heart`, `spared`, `chapter`): a number of lives, a second ending for every disaster in the same scene, and parts of the mission to go back to. The checker finds endings that nobody would ever see. Also new with them: **getting up again** (`rise`), and a head that leans to the side (`lean` in `look`).
 - **New scenes start fine-tuned.** What a scene leaves out is filled in with what turned out right before: walking speed, mouths, breathing, clearer faces, feet on the floor. `like` takes a person or a door over from another room with everything that was measured. [What you don't have to write](../scenarios/README.md#what-you-dont-have-to-write).
 - **Doors in one line** (`through`): she walks up, opens it by the handle and walks on, without a stop. **Footsteps in time** with any walk (`heels`), and **faces to look at** (`"dealer's face"`). Lot 13's older doors and most of its walks still spell all this out by hand, which looks the same.
 - **One command for every check** (`npm run ready`), which lists only what a change made worse.

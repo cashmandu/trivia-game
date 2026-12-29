@@ -73,6 +73,7 @@
       }
     }
   },
+  "hearts": 3,
   "start": "briefing",
   "scenes": {
     "briefing": {
@@ -85,6 +86,7 @@
       "next": "the curb"
     },
     "the curb": {
+      "chapter": "the car",
       "room": "lobby",
       "spot": "at the wheel",
       "beats": [
@@ -120,6 +122,115 @@
             }
           ]
         },
+        {"together":[{"move":"appear","thing":"tire light"},{"sound":"audio/elevator-button.mp3"},{"inOrder":[{"pause":0.5},{"move":"look","at":"tire light"}]}]}
+      ],
+      "next": "the warning light"
+    },
+    "the warning light": {
+      "beats": [
+        {"speaker":"carter","line":"Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark."}
+      ],
+      "question": {
+        "prompt": "What does that light mean?",
+        "correct": "C",
+        "options": [
+          {"id":"A","label":"Good luck","reply":"It means good luck.","next":"good luck"},
+          {"id":"B","label":"The heated seat is on","reply":"That’s your heated seat.","next":"heated seat"},
+          {"id":"C","label":"Low tire pressure","reply":"Your tire pressure is low.","next":"a tired car"},
+          {"id":"D","label":"The brakes are hot","reply":"Your brakes are hot.","next":"hot brakes"}
+        ]
+      },
+      "explanation": "It’s a tire, cut through the middle. It has never once been a horseshoe."
+    },
+    "good luck": {
+      "beats": [
+        {"together":[{"speaker":"carter","line":"Aw. Thanks, car."},{"inOrder":[{"pause":0.3},{"move":"look","at":[1.2,1.1,-6]}]}]},
+        {"pause":0.3},
+        {
+          "note": "the front of the car drops, and her forehead with it",
+          "together": [
+            {"sound":"audio/tire-bursts.mp3"},
+            {"move":"face","face":"shocked"},
+            {"move":"sink","thing":"suv","metres":0.05,"seconds":0.15},
+            {"move":"walk","to":"forehead on the horn","look":"steering wheel","hurry":true}
+          ]
+        },
+        {"together":[{"sound":"audio/car-horn.mp3"},{"heart":"lose"}]},
+        {"pause":0.6},
+        {"together":[{"move":"walk","to":"behind the wheel","look":[1.2,1.1,-6]},{"inOrder":[{"pause":0.4},{"move":"face","face":"worried"}]}]},
+        {"speaker":"director","line":"That was low tire pressure, Carter. Now it’s no tire pressure."},
+        {"speaker":"carter","line":"So, not lucky."}
+      ],
+      "next": "out of the car"
+    },
+    "heated seat": {
+      "beats": [
+        {"together":[{"speaker":"carter","line":"Ooh. I love a warm seat."},{"inOrder":[{"pause":0.3},{"move":"look","at":[1.2,1.1,-6]}]}]},
+        {
+          "together": [
+            {"move":"steam","from":[3.35,0.35,-5.9],"speed":0.5,"count":16,"size":0.05,"wide":0.12,"seconds":1.4},
+            {"inOrder":[{"pause":0.7},{"move":"face","face":"worried"},{"speaker":"carter","line":"Hot. Hot hot HOT!"}]}
+          ]
+        },
+        {
+          "note": "up she jumps, and there is the roof",
+          "together": [
+            {"move":"face","face":"shocked"},
+            {"move":"walk","to":"head against the roof","look":[1.2,1.2,-6],"hurry":true}
+          ]
+        },
+        {"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]},
+        {"pause":0.15},
+        {"move":"walk","to":"behind the wheel","look":[1.2,1.1,-6]},
+        {
+          "together": [
+            {"speaker":"director","line":"It’s for low tire pressure, Carter. Your seat was on eleven."},
+            {"inOrder":[{"pause":1},{"move":"face","face":"worried"}]}
+          ]
+        }
+      ],
+      "next": "out of the car"
+    },
+    "hot brakes": {
+      "beats": [
+        {"together":[{"speaker":"carter","line":"I should, like, check them."},{"inOrder":[{"pause":0.3},{"move":"look","at":[1.2,1.1,-6]}]}]},
+        {
+          "note": "she stamps on the pedal, and the car takes it for an accident",
+          "together": [
+            {"move":"appear","thing":"airbag"},
+            {"sound":"audio/airbag.mp3"},
+            {"heart":"lose"},
+            {"move":"face","face":"shocked"},
+            {"move":"reach","thing":"left arm","away":true,"hurry":true},
+            {"move":"reach","thing":"right arm","away":true,"hurry":true},
+            {"move":"swell","thing":"airbag","from":0.1,"times":1.15,"seconds":0.17},
+            {"sound":"audio/body-thud.mp3"}
+          ]
+        },
+        {"pause":0.7},
+        {"speaker":"carter","line":"Mmf."},
+        {
+          "together": [
+            {"move":"swell","thing":"airbag","times":0.2,"seconds":1.8},
+            {"move":"steam","from":"airbag","speed":0.4,"count":14,"size":0.06,"wide":0.2,"seconds":1.5}
+          ]
+        },
+        {"move":"hide","thing":"airbag"},
+        {"move":"face","face":"worried"},
+        {"speaker":"director","line":"The brakes are fine, Carter. It’s low tire pressure."},
+        {"speaker":"carter","line":"Okay, but it has, like, a pillow."}
+      ],
+      "next": "out of the car"
+    },
+    "a tired car": {
+      "beats": [
+        {"together":[{"speaker":"carter","line":"Aw. It’s tired."},{"inOrder":[{"pause":0.3},{"move":"look","at":[1.2,1.1,-6]}]}]}
+      ],
+      "next": "out of the car"
+    },
+    "out of the car": {
+      "beats": [
+        {"move":"face","face":"calm"},
         {"move":"carry"},
         {"move":"hide","thing":"small car"},
         {"move":"look","at":[0,1.45,0]},
@@ -223,32 +334,153 @@
         {"move":"pose","thing":"concierge","pose":"grip","seconds":0},
         {
           "together": [
-            {
-              "move": "walk",
-              "note": "one long stroll from the red carpet to the counter, looking up and around on the way, then at the concierge, and at the guests by the lamp for \"Who?\"",
-              "via": ["on the red carpet",[0.2,2.6],[-1.8,6.3]],
-              "to": "at reception",
-              "sights": [[0,1.6,0],[1,1.6,13],[0,5.6,10],[-3.7,1.4,7.6],[1.95,1.4,11.6],[1.95,1.4,11.6],[5.4,1.4,10.4]],
-              "look": [1.95,1.5,11.6],
-              "seconds": 18,
-              "heels": true
-            },
-            {
-              "inOrder": [
-                {"pause":7},
-                {"move":"gesture","thing":"lobby guest 7"},
-                {"pause":6.8},
-                {"move":"notice","thing":"lobby guest 8"},
-                {"move":"notice","thing":"lobby guest 3"},
-                {"move":"gesture","thing":"lobby guest 1"}
-              ]
-            },
+            {"move":"walk","note":"one stroll from the red carpet to under the glass, looking up and around on the way","via":["on the red carpet",[0.2,2.2]],"to":"under the glass","sights":[[0,1.6,0],[1,1.6,13],[0,5.6,10]],"look":[-3.7,1.5,9],"seconds":10,"heels":true},
+            {"inOrder":[{"pause":7},{"move":"gesture","thing":"lobby guest 7"}]},
             {
               "inOrder": [
                 {"pause":0.3},
                 {"speaker":"director","line":"That was you."},
-                {"pause":1.6},
-                {"speaker":"director","line":"The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist."},
+                {"pause":2.4},
+                {"speaker":"director","line":"The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.”"}
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "her cover name"
+    },
+    "her cover name": {
+      "beats": [
+        {"speaker":"carter","line":"Cute. What’s a cornucopia?"}
+      ],
+      "question": {
+        "prompt": "What is a cornucopia?",
+        "correct": "A",
+        "options": [
+          {"id":"A","label":"A horn full of fruit and flowers","reply":"It’s a horn full of fruit and flowers.","next":"a snack"},
+          {"id":"B","label":"A ballroom dance","reply":"It’s a ballroom dance.","next":"one turn"},
+          {"id":"C","label":"A skin rash","reply":"It’s a skin rash.","next":"a rash"},
+          {"id":"D","label":"A small trumpet","reply":"It’s a small trumpet.","next":"a high note"}
+        ]
+      },
+      "explanation": "The horn of plenty: fruit, flowers, all of it falling out. The Greeks say a goat started it."
+    },
+    "a snack": {
+      "beats": [
+        {"speaker":"carter","line":"So I’m, like, a snack."}
+      ],
+      "next": "to the counter"
+    },
+    "one turn": {
+      "beats": [
+        {"speaker":"carter","line":"Ooh, I can totally do that one."},
+        {
+          "note": "once round, as in a waltz, on a floor that has just been polished",
+          "together": [
+            {"move":"walk","via":[[-0.95,5.1],[0,5.35],[0.75,4.7],[0.7,3.85],[-0.1,3.4]],"to":[-0.95,3.75],"heels":true,"seconds":3.7},
+            {"inOrder":[{"pause":2},{"speaker":"carter","line":"And turn, and turn, and…"}]}
+          ]
+        },
+        {
+          "together": [
+            {"move":"face","face":"shocked"},
+            {"move":"keel","to":[-1.7,4.6],"look":[-0.6,0.9,6.6],"slip":-0.5,"seconds":1.3},
+            {"inOrder":[{"pause":1.2},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"pause":0.6},
+        {"speaker":"carter","line":"I need, like, a partner."},
+        {"together":[{"move":"rise","to":"under the glass","look":[1.95,1.4,11.6]},{"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]}]},
+        {"speaker":"director","line":"It’s a horn full of fruit, Carter."}
+      ],
+      "next": "to the counter"
+    },
+    "a rash": {
+      "beats": [
+        {"speaker":"carter","line":"Ew. Do I have it?"},
+        {"together":[{"move":"reach","thing":"left arm","inFront":[-0.02,-0.09,0.42],"pose":"spread"},{"move":"look","at":[-3.2,0.9,7.4]}]},
+        {"pause":0.5},
+        {"move":"face","face":"shocked"},
+        {"speaker":"carter","line":"Oh my God. I’m turning into LEATHER."},
+        {
+          "together": [
+            {"move":"reach","thing":"left arm","away":true},
+            {"move":"keel","to":[-0.2,4.7],"look":[-0.9,1.2,7.2],"slip":0.25},
+            {"inOrder":[{"pause":1.8},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"pause":0.7},
+        {"speaker":"director","line":"Those are gloves, Carter. And it’s a horn full of fruit."},
+        {"together":[{"move":"rise","to":"under the glass","look":[1.95,1.4,11.6]},{"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]}]}
+      ],
+      "next": "to the counter"
+    },
+    "a high note": {
+      "beats": [
+        {"speaker":"carter","line":"Like, toot toot?"},
+        {"pause":0.3},
+        {
+          "together": [
+            {"speaker":"carter","line":"Toot toot TOOOOOT!"},
+            {
+              "inOrder": [
+                {"pause":0.7},
+                {
+                  "together": [
+                    {"sound":"audio/glass-rings.mp3"},
+                    {"move":"swing","thing":"loose globe 1","degrees":7,"times":3,"seconds":1.5},
+                    {"move":"look","at":"loose globe 1"}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"pause":0.2},
+        {"speaker":"carter","line":"Ooh, it’s clapping."},
+        {
+          "together": [
+            {"move":"drop","thing":"loose globe 1","to":[-1.26,1.75,4.24]},
+            {"move":"face","face":"shocked"},
+            {
+              "inOrder": [
+                {"pause":0.86},
+                {
+                  "together": [
+                    {"heart":"lose"},
+                    {"sound":"audio/glass-breaks.mp3"},
+                    {"move":"hide","thing":"loose globe 1"},
+                    {"move":"burst","at":[-1.26,1.8,4.3],"color":"#ffe9b8","size":0.05,"count":90,"speed":2.6,"bounces":0.35,"seconds":0.1},
+                    {"move":"tumble","to":[-1.2,3.3],"turns":0,"facing":62,"seconds":0.8}
+                  ]
+                },
+                {"sound":"audio/body-thud.mp3"}
+              ]
+            }
+          ]
+        },
+        {"pause":0.6},
+        {"speaker":"carter","line":"Was I flat?"},
+        {"together":[{"move":"rise","to":"under the glass","look":[1.95,1.4,11.6]},{"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]}]},
+        {"speaker":"director","line":"It’s a horn full of fruit, Carter."}
+      ],
+      "next": "to the counter"
+    },
+    "to the counter": {
+      "beats": [
+        {
+          "together": [
+            {
+              "inOrder": [
+                {"pause":0.3},
+                {"move":"walk","note":"the rest of the way, with her eyes on the concierge and then on the guests by the lamp for \"Who?\"","to":"at reception","sights":[[1.95,1.4,11.6],[1.95,1.4,11.6],[5.4,1.4,10.4]],"look":[1.95,1.5,11.6],"seconds":9.6,"heels":true}
+              ]
+            },
+            {"inOrder":[{"pause":6},{"move":"notice","thing":"lobby guest 8"},{"move":"notice","thing":"lobby guest 3"},{"move":"gesture","thing":"lobby guest 1"}]},
+            {
+              "inOrder": [
+                {"speaker":"director","line":"Talk to the receptionist."},
+                {"move":"face","face":"calm"},
                 {"speaker":"carter","line":"Roger roger."},
                 {"speaker":"director","line":"And be careful. They’ve heard there’s a spy coming tonight."},
                 {"speaker":"carter","line":"(whispers) Ooh. Who?","note":"with her eyes on the guests by the lamp, the last of the sights: is it one of them?"},
@@ -386,6 +618,7 @@
           ]
         },
         {"pause":0.25},
+        {"spared":"with a V"},
         {
           "together": [
             {"move":"act","take":"the shot at the counter","part":"shoot"},
@@ -397,12 +630,81 @@
             {"inOrder":[{"move":"tumble","to":[1.55,8.47],"turns":0,"headBack":40,"facing":88,"seconds":0.85},{"sound":"audio/body-thud.mp3"}]}
           ]
         },
+        {"heart":"lose"},
         {"pause":1},
         {"speaker":"concierge","line":"Next, please."},
         {"move":"cover","with":"dark","seconds":0.6}
       ],
       "result": "failure",
       "explainFrom": "the guest list"
+    },
+    "with a V": {
+      "beats": [
+        {
+          "note": "she stumbles back from the pistol until she is under the glass",
+          "together": [
+            {"move":"walk","to":[1.4,8.75],"look":[1.95,1.5,11.6],"hurry":true},
+            {"sound":"shared/sounds/heels-2-steps.mp3"}
+          ]
+        },
+        {
+          "together": [
+            {"move":"act","take":"the shot at the counter","part":"shoot"},
+            {"move":"flash","at":[1.782,1.45,11.357],"color":"#ffe2a8","reach":12,"seconds":0.25},
+            {"move":"reach","thing":"left arm","away":true,"hurry":true},
+            {"move":"reach","thing":"right arm","away":true,"hurry":true},
+            {"inOrder":[{"move":"tumble","to":[0.79,7.5],"turns":0,"facing":84,"seconds":0.85},{"sound":"audio/body-thud.mp3"}]}
+          ]
+        },
+        {
+          "together": [
+            {"move":"hide","thing":"pistol"},
+            {"move":"hide","thing":"muzzle flash"},
+            {"move":"hide","thing":"empty case"},
+            {"move":"pose","thing":"concierge","pose":"raise","seconds":0},
+            {"move":"act","take":"hands at the computer","part":"rest"}
+          ]
+        },
+        {"pause":0.5},
+        {"move":"face","face":"worried"},
+        {
+          "together": [
+            {"sound":"audio/glass-rings.mp3"},
+            {"move":"swing","thing":"loose globe 2","degrees":7,"times":3,"seconds":1.5},
+            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"He missed."}]}
+          ]
+        },
+        {
+          "together": [
+            {"move":"drop","thing":"loose globe 2","to":[0.79,0.52,7.6]},
+            {
+              "inOrder": [
+                {"pause":0.98},
+                {
+                  "together": [
+                    {"heart":"lose"},
+                    {"move":"face","face":"shocked"},
+                    {"sound":"audio/glass-breaks.mp3"},
+                    {"move":"hide","thing":"loose globe 2"},
+                    {"move":"burst","at":[0.79,0.6,7.62],"color":"#ffd68a","size":0.05,"count":90,"speed":2.4,"bounces":0.35,"seconds":0.1}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"pause":0.8},
+        {"speaker":"concierge","line":"Ah. Vanderschnoot, with a V. My apologies, madam."},
+        {"together":[{"move":"rise","to":[1,8.1],"look":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.8},{"move":"face","face":"worried"}]}]},
+        {
+          "together": [
+            {"move":"walk","to":"at reception","look":[1.95,1.5,11.6],"heels":true},
+            {"inOrder":[{"pause":0.3},{"speaker":"carter","line":"It happens, like, all the time."}]},
+            {"inOrder":[{"pause":1},{"move":"face","face":"calm"}]}
+          ]
+        }
+      ],
+      "next": "the key card"
     },
     "on the list": {
       "beats": [
@@ -411,7 +713,12 @@
         {"together":[{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"inOrder":[{"pause":0.2},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]}]},
         {"pause":1.4},
         {"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]},
-        {"speaker":"concierge","line":"You’re on the list. Top floor, Miss Vanderschnoot."},
+        {"speaker":"concierge","line":"You’re on the list. Top floor, Miss Vanderschnoot."}
+      ],
+      "next": "the key card"
+    },
+    "the key card": {
+      "beats": [
         {"move":"hide","thing":"key machine waiting"},
         {"move":"appear","thing":"key machine ready"},
         {"move":"appear","thing":"keycard"},
@@ -636,6 +943,9 @@
       "next": "arrival"
     },
     "arrival": {
+      "chapter": "the gala",
+      "room": "museum",
+      "spot": "in the elevator",
       "beats": [
         {"together":[{"pause":0.4},{"sound":"audio/elevator-bell.mp3"}]},
         {
@@ -668,9 +978,7 @@
         {"move":"look","at":[1.95,1.5,8.32]},
         {"pause":0.7}
       ],
-      "next": "the admirer",
-      "room": "museum",
-      "spot": "in the elevator"
+      "next": "the admirer"
     },
     "the admirer": {
       "beats": [
@@ -721,14 +1029,35 @@
         {"pause":1.1},
         {
           "together": [
-            {"speaker":"admirer","line":"I mistook you for a woman who could read a map."},
+            {"inOrder":[{"speaker":"admirer","line":"I mistook you for a woman who could read a map."},{"heart":"lose"}]},
             {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32],"stayTurned":true}]},
             {"inOrder":[{"pause":2.6},{"move":"pose","thing":"admirer","pose":"stand"}]},
             {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
           ]
-        }
+        },
+        {"spared":"on to the doors"},
+        {"move":"face","face":"worried"},
+        {"speaker":"carter","line":"Oh my God. I could, like, die."},
+        {
+          "note": "she backs away to the elevator with her eyes on him, so she can’t see that it isn’t there",
+          "together": [
+            {"move":"walk","to":[0,1.55],"heels":true,"look":[1.95,1.5,8.32]},
+            {"inOrder":[{"pause":0.5},{"sound":"audio/elevator-bell.mp3"},{"pause":0.3},{"sound":"audio/elevator-doors-open.mp3"}]},
+            {"move":"slide","thing":"elevator","to":[0,60,-0.68],"seconds":0},
+            {"move":"appear","thing":"empty shaft"}
+          ]
+        },
+        {"pause":0.3},
+        {"speaker":"carter","line":"Lobby, please."},
+        {"move":"walk","to":"on the elevator","heels":true,"look":[1,1.5,8.32]},
+        {"move":"face","face":"shocked"},
+        {"together":[{"move":"sink","metres":17,"seconds":1.87},{"move":"look","at":[0,30,0.6],"hurry":true}]},
+        {"together":[{"sound":"audio/body-thud.mp3"},{"move":"cover","with":"dark","seconds":0.1}]},
+        {"pause":0.5},
+        {"speaker":"director","line":"That was quick."}
       ],
-      "next": "on to the doors"
+      "result": "failure",
+      "explainFrom": "the admirer"
     },
     "charmed": {
       "beats": [
@@ -895,9 +1224,54 @@
         {"move":"walk","to":"back from the banana","look":[-18.925,1.5,4.35]},
         {"move":"pose","thing":"guard","pose":"palm","note":"until there is a picture of him with his face in his hands"},
         {"speaker":"guard","line":"I’ll be dragged through the streets by bulls after they kill my family."},
+        {"spared":"mushy"},
+        {"move":"pose","thing":"guard","pose":"stand"},
+        {"pause":0.2},
+        {"sound":"audio/hooves.mp3"},
+        {"speaker":"guard","line":"They’re early."},
+        {"together":[{"move":"appear","thing":"bull 1"},{"move":"appear","thing":"bull 2"},{"move":"appear","thing":"bull 3"},{"move":"look","at":[-9,1,5.2]}]},
+        {
+          "together": [
+            {"sound":"audio/hooves.mp3"},
+            {"move":"charge","thing":"bull 1","seconds":1.7},
+            {"move":"charge","thing":"bull 2","seconds":1.95},
+            {"move":"charge","thing":"bull 3","seconds":2.1},
+            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"Aw, cows!"}]}
+          ]
+        },
+        {
+          "together": [
+            {"sound":"audio/body-thud.mp3"},
+            {"heart":"lose"},
+            {"move":"face","face":"shocked"},
+            {"move":"tumble","turns":0,"facing":40,"seconds":0.5},
+            {"move":"cover","with":"dark","seconds":0.45}
+          ]
+        },
+        {"pause":0.6}
+      ],
+      "result": "failure",
+      "explainFrom": "the banana"
+    },
+    "mushy": {
+      "beats": [
         {"move":"pose","thing":"guard","pose":"stand"},
         {"pause":0.4},
-        {"speaker":"carter","line":"The old one was mushy anyways."}
+        {"speaker":"carter","line":"The old one was mushy anyways."},
+        {"move":"appear","thing":"banana peel"},
+        {"note":"out she walks, over what is left of the first one","move":"walk","to":[-18.4,4.95],"heels":true,"look":[-21.4,1.5,5.6]},
+        {
+          "together": [
+            {"move":"face","face":"shocked"},
+            {"move":"tumble","to":[-19.3,5.3],"turns":0,"facing":62,"seconds":0.8},
+            {"inOrder":[{"pause":0.65},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"pause":0.6},
+        {"together":[{"move":"rise","to":[-19.5,5.4],"look":"banana peel"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
+        {"speaker":"carter","line":"Ow. Who left THAT there?"},
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"speaker":"guard","line":"Madam. That was YOU."}
       ],
       "next": "through the arch"
     },
@@ -987,9 +1361,38 @@
         {"move":"pose","thing":"baron","pose":"grip"},
         {"move":"pose","thing":"baron","pose":"stand"},
         {"speaker":"baron","line":"Or just thick, darling."},
-        {"pause":0.6}
+        {"heart":"lose"},
+        {"pause":0.6},
+        {"spared":"the informant calls"},
+        {"speaker":"baroness","line":"We’ll take her."},
+        {"together":[{"speaker":"carter","line":"Take me where?"},{"inOrder":[{"pause":0.5},{"move":"cover","with":"dark","seconds":0.7}]}]},
+        {"pause":0.5}
       ],
-      "next": "the informant calls"
+      "next": "all four ways"
+    },
+    "all four ways": {
+      "spot": "on their wall",
+      "beats": [
+        {
+          "together": [
+            {"move":"slide","thing":"baron","via":[[-14.2,18.15]],"to":[-13.55,17.8],"stayTurned":true,"seconds":0},
+            {"move":"slide","thing":"baroness","via":[[-14.2,16.1]],"to":[-13.6,16.5],"stayTurned":true,"seconds":0}
+          ]
+        },
+        {"move":"cover","with":"dark","amount":0,"seconds":0.6},
+        {"pause":0.5},
+        {"speaker":"baron","line":"Hm."},
+        {"together":[{"move":"look","at":[-13.6,1.45,17.1],"lean":90},{"sound":"audio/body-thud.mp3"}]},
+        {"speaker":"baroness","line":"No."},
+        {"move":"look","at":[-13.6,1.45,17.1],"lean":180},
+        {"speaker":"baron","line":"No."},
+        {"together":[{"move":"look","at":[-13.6,1.45,17.1],"lean":270},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"I’m, like, super dizzy."}]}]},
+        {"pause":0.3},
+        {"speaker":"baroness","line":"It’s no help."},
+        {"move":"cover","with":"dark","seconds":0.6}
+      ],
+      "result": "failure",
+      "explainFrom": "the couple"
     },
     "the informant calls": {
       "beats": [
@@ -1063,7 +1466,7 @@
         "options": [
           {"id":"A","label":"Pablo Picasso","reply":"Picasso. First door.","next":"bust"},
           {"id":"B","label":"Vincent van Gogh","reply":"Van Gogh. Second door.","next":"sunflower"},
-          {"id":"C","label":"Salvador Dalí","reply":"Dalí. Third door.","next":"salon"},
+          {"id":"C","label":"Salvador Dalí","reply":"Dalí. Third door.","next":"the third door"},
           {"id":"D","label":"Claude Monet","reply":"Monet. Last door.","next":"lilies"}
         ]
       },
@@ -1117,8 +1520,10 @@
             {"inOrder":[{"move":"look","at":"marble head","hurry":true,"seconds":0.67},{"move":"look","at":"marble head","hurry":true,"seconds":0.41}]}
           ]
         },
+        {"spared":"nose to nose"},
         {
           "together": [
+            {"heart":"lose"},
             {"sound":"audio/body-thud.mp3"},
             {"move":"shatter","thing":"marble head","from":"camera","count":60,"speed":3,"seconds":2},
             {"move":"burst","at":"marble head","color":"#eae1c6","art":"art/debris-marble.png","frames":3,"size":0.07,"count":50,"speed":3},
@@ -1131,6 +1536,25 @@
       ],
       "result": "failure",
       "explainFrom": "doors"
+    },
+    "nose to nose": {
+      "beats": [
+        {
+          "note": "it knocks her down and lands in front of her, the right way up",
+          "together": [
+            {"sound":"audio/body-thud.mp3"},
+            {"heart":"lose"},
+            {"move":"face","face":"shocked"},
+            {"move":"tumble","to":[-29.9,10.45],"turns":0,"facing":24,"seconds":0.7},
+            {"move":"drop","thing":"marble head","to":[-31.35,0,10.45],"lean":-50,"bounce":0.15}
+          ]
+        },
+        {"pause":0.8},
+        {"speaker":"carter","line":"Okay. Let’s just be friends."},
+        {"together":[{"move":"rise","to":[-29.3,10.4],"look":[-31.35,0.95,10.45]},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
+        {"move":"walk","to":[-25.45,12],"heels":true,"via":["outside picasso"],"look":[-25.45,1.6,20]}
+      ],
+      "next": "third door, Carter"
     },
     "sunflower": {
       "beats": [
@@ -1195,28 +1619,18 @@
             {"move":"appear","thing":"petal wheel"}
           ]
         },
+        {"spared":"bangs"},
         {"move":"spin","thing":"petal wheel","speed":480,"seconds":0.5},
         {"move":"spin","thing":"petal wheel","speed":1600,"seconds":0.6},
         {
           "together": [
             {"move":"ricochet","thing":"petal wheel","over":[-34.5,0,16.8],"to":[-30.338,0.97,16.8],"seconds":0.84},
             {"move":"look","at":[-33.2,1,16.8],"seconds":0.6},
+            {"inOrder":[{"pause":0.7},{"heart":"lose"}]},
             {
               "inOrder": [
                 {"pause":0.42},
-                {
-                  "move": "burst",
-                  "at": [-34.6,0.03,16.8],
-                  "color": "#ffdf9a",
-                  "size": 0.035,
-                  "count": 45,
-                  "speed": 3.4,
-                  "seconds": 0.1,
-                  "form": "ball",
-                  "lasts": 0.45,
-                  "bounces": 0.4,
-                  "streaks": 0.035
-                }
+                {"move":"burst","at":[-34.6,0.03,16.8],"color":"#ffdf9a","size":0.035,"count":45,"speed":3.4,"seconds":0.1,"form":"ball","lasts":0.45,"bounces":0.4,"streaks":0.035}
               ]
             },
             {
@@ -1248,6 +1662,48 @@
       ],
       "result": "failure",
       "explainFrom": "doors"
+    },
+    "bangs": {
+      "beats": [
+        {
+          "together": [
+            {"move":"appear","thing":"petal on the floor"},
+            {"move":"spin","thing":"petal wheel","speed":480,"seconds":1.2},
+            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"Ooh, you dropped one."}]}
+          ]
+        },
+        {
+          "note": "down for the petal, just as the wheel comes over",
+          "together": [
+            {"move":"walk","to":"down at the petal","look":"petal on the floor","seconds":1.3},
+            {
+              "inOrder": [
+                {"move":"spin","thing":"petal wheel","speed":1600,"seconds":0.75},
+                {"move":"ricochet","thing":"petal wheel","over":[-34.2,0,16.8],"to":[-28.75,1.3,16.8],"seconds":0.95},
+                {"together":[{"sound":"audio/body-thud.mp3"},{"move":"shatter","thing":"petal wheel","count":16,"speed":3}]}
+              ]
+            },
+            {
+              "inOrder": [
+                {"pause":1.58},
+                {
+                  "together": [
+                    {"heart":"lose"},
+                    {"move":"face","face":"shocked"},
+                    {"move":"appear","thing":"lock of hair"},
+                    {"move":"flutter","thing":"lock of hair","to":[-31.25,0.04,16.62],"swing":0.12}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"pause":0.7},
+        {"together":[{"move":"rise","to":"stand here","look":[-35,1.5,16.8]},{"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]}]},
+        {"speaker":"carter","line":"Did I just get bangs?"},
+        {"move":"walk","to":[-25.45,18.6],"heels":true,"via":["outside van gogh"],"look":[-25.45,1.6,23]}
+      ],
+      "next": "third door, Carter"
     },
     "lilies": {
       "beats": [
@@ -1352,9 +1808,11 @@
             }
           ]
         },
+        {"spared":"clingy"},
         {
           "together": [
             {"inOrder":[{"move":"look","at":[-34.5,-0.6,28],"seconds":1},{"move":"look","at":[-34.4,-0.76,30.2],"seconds":0.8}]},
+            {"inOrder":[{"pause":0.9},{"heart":"lose"}]},
             {"inOrder":[{"pause":0.5},{"move":"spill","at":[-34.3,-0.3,31.7],"metres":2.4,"seconds":6}]},
             {
               "inOrder": [
@@ -1379,7 +1837,70 @@
       "result": "failure",
       "explainFrom": "doors"
     },
-    "salon": {
+    "clingy": {
+      "beats": [
+        {
+          "together": [
+            {"inOrder":[{"move":"look","at":[-34.4,-0.5,30.5],"hurry":true},{"pause":0.1},{"move":"look","at":[-30.3,0.6,30.6],"hurry":true}]},
+            {"inOrder":[{"pause":0.7},{"heart":"lose"},{"pause":0.2},{"speaker":"carter","line":"Not my blowout!"}]},
+            {"move":"burst","at":[-34.3,-0.05,31.2],"color":"#dff2f0","size":0.04,"count":70,"speed":2.8,"seconds":0.8,"form":"drop","streaks":0.04}
+          ]
+        },
+        {
+          "note": "she has never swum faster",
+          "together": [
+            {"sound":"audio/splashing-steps.mp3"},
+            {"move":"walk","to":[-31.75,30.9],"look":[-24.4,0.3,27],"hurry":true},
+            {"move":"swarm","shoal":"piranhas","around":[-34.5,-0.12,30.7]}
+          ]
+        },
+        {"together":[{"move":"rise","to":[-29.2,30.4],"look":[-21,1.4,29.3]},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
+        {"move":"look","at":[-33,0.7,31]},
+        {
+          "together": [
+            {"move":"appear","thing":"clingy piranha"},
+            {"move":"swing","thing":"clingy piranha","degrees":16,"times":9,"seconds":4.6},
+            {"move":"reach","thing":"left arm","inFront":[-0.1,-0.09,0.44],"pose":"spread"},
+            {"inOrder":[{"pause":1.4},{"speaker":"carter","line":"It’s not going to work out."}]}
+          ]
+        },
+        {
+          "note": "and back it goes",
+          "together": [
+            {"move":"reach","thing":"left arm","away":true,"hurry":true},
+            {
+              "inOrder": [
+                {"pause":0.35},
+                {"move":"appear","thing":"flying piranha"},
+                {"move":"throw","thing":"flying piranha","at":[-33.4,-0.1,31.1],"arc":0.9,"turns":1.5,"seconds":0.9},
+                {
+                  "together": [
+                    {"move":"hide","thing":"flying piranha"},
+                    {"move":"burst","at":[-33.4,-0.05,31.1],"color":"#dff2f0","size":0.045,"count":60,"speed":2.6,"seconds":0.1,"form":"drop","streaks":0.04}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"pause":0.5},
+        {"move":"walk","to":[-25.45,28.4],"heels":true,"via":["inside monet","outside monet"],"look":[-25.45,1.6,24]}
+      ],
+      "next": "third door, Carter"
+    },
+    "third door, Carter": {
+      "beats": [
+        {"move":"face","face":"calm"},
+        {
+          "together": [
+            {"through":"dali door","via":[[-25.25,23.35]],"to":"in front of the guard","look":[-36.5,1.55,23.2],"heels":true},
+            {"inOrder":[{"pause":0.4},{"speaker":"director","line":"Third door, Carter. The melting ones."}]}
+          ]
+        }
+      ],
+      "next": "salon"
+    },
+    "the third door": {
       "beats": [
         {
           "together": [
@@ -1399,7 +1920,13 @@
               ]
             }
           ]
-        },
+        }
+      ],
+      "next": "salon"
+    },
+    "salon": {
+      "chapter": "the salon",
+      "beats": [
         {"move":"pose","thing":"gallery guard","pose":"palm"},
         {"pause":1.2},
         {"move":"pose","thing":"gallery guard","pose":"stand"},
@@ -1477,10 +2004,35 @@
         {"move":"appear","thing":"wooden back"},
         {"move":"cover","with":"dark","amount":0.35,"seconds":0.6},
         {"speaker":"carter","line":"Do I at least look expensive?"},
-        {"move":"cover","with":"dark","seconds":0.5}
+        {"spared":"too heavy"},
+        {"together":[{"heart":"lose"},{"move":"cover","with":"dark","seconds":0.5}]}
       ],
       "result": "failure",
       "explainFrom": "salon"
+    },
+    "too heavy": {
+      "beats": [
+        {"together":[{"move":"look","at":[-40.5,1.3,23.7],"lean":17,"hurry":true},{"sound":"audio/body-thud.mp3"}]},
+        {"move":"face","face":"shocked"},
+        {"pause":0.5},
+        {
+          "note": "the nail gives way",
+          "together": [
+            {"move":"tumble","to":[-42.6,23.1],"turns":0,"facing":20,"seconds":0.85},
+            {"inOrder":[{"pause":0.75},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"move":"cover","with":"dark","amount":0,"seconds":0.3},
+        {"speaker":"dealer","line":"Too heavy. Poplar would have held."},
+        {"together":[{"move":"rise","to":[-42.4,22.6],"look":"dealer's face"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
+        {
+          "together": [
+            {"speaker":"carter","line":"I’m, like, a hundred and ten pounds."},
+            {"move":"walk","to":"in the salon","heels":true,"via":[[-41.7,21.75],[-39.7,21.9]],"look":"dealer's face"}
+          ]
+        }
+      ],
+      "next": "to the sale"
     },
     "paper press": {
       "beats": [
@@ -1516,6 +2068,7 @@
         {"move":"fall","thing":"press plate","onto":[-40.5,1,23.2],"seconds":0.25},
         {
           "together": [
+            {"heart":"lose"},
             {"move":"reach","thing":"left arm","away":true,"hurry":true},
             {"move":"reach","thing":"right arm","away":true,"hurry":true},
             {"move":"burst","at":[-40.02,1.1,23.2],"color":"#fff6e4","form":"strip","flutters":1.1,"size":0.15,"count":270,"speed":10},
@@ -1531,10 +2084,19 @@
           ]
         },
         {"pause":1.4},
+        {"spared":"paper tears"},
         {"move":"cover","with":"dark","seconds":0.5}
       ],
       "result": "failure",
       "explainFrom": "salon"
+    },
+    "paper tears": {
+      "beats": [
+        {"move":"walk","to":"in the salon","heels":true,"look":"dealer's face"},
+        {"speaker":"dealer","line":"Paper tears, madam. Poplar does not."},
+        {"speaker":"carter","line":"So does my manicurist."}
+      ],
+      "next": "to the sale"
     },
     "sleeping cloth": {
       "beats": [
@@ -1554,10 +2116,14 @@
         {"move":"cover","with":"dark","amount":0.75,"seconds":1.1},
         {"move":"hold","thing":"hand with cloth","amount":0,"seconds":0.3},
         {
-          "together": [{"move":"keel","to":[-39.2,22.5],"look":[-37.5,0.95,23.25],"slip":-0.3,"seconds":1.9},{"inOrder":[{"pause":1.8},{"sound":"audio/body-thud.mp3"}]}]
+          "together": [
+            {"move":"keel","to":[-39.2,22.5],"look":[-37.5,0.95,23.25],"slip":-0.3,"seconds":1.9},
+            {"inOrder":[{"pause":1.8},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
         },
         {"move":"cover","with":"dark","amount":0.35,"seconds":0.7},
         {"move":"pose","thing":"gallery guard","pose":"raise","seconds":2},
+        {"spared":"the last one"},
         {"move":"cover","with":"dark","seconds":1},
         {"pause":0.4},
         {"speaker":"carter","line":"Five more minutes."}
@@ -1565,11 +2131,28 @@
       "result": "failure",
       "explainFrom": "salon"
     },
+    "the last one": {
+      "beats": [
+        {"move":"cover","with":"dark","seconds":0.8},
+        {"pause":0.4},
+        {"together":[{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0}]},
+        {"speaker":"carter","line":"Five more minutes."},
+        {"move":"cover","with":"dark","amount":0,"seconds":0.7},
+        {"together":[{"move":"rise","to":"in the salon","look":"dealer's face"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
+        {"speaker":"dealer","line":"Poplar. The last one never woke up."}
+      ],
+      "next": "to the sale"
+    },
     "hired": {
       "beats": [
         {"move":"pose","thing":"dealer","pose":"surrender","note":"he tugs at his glove"},
         {"speaker":"carter","line":"Poplar, obviously. And yours is, like, way too close to the lamp."},
-        {"move":"pose","thing":"dealer","pose":"stand"},
+        {"move":"pose","thing":"dealer","pose":"stand"}
+      ],
+      "next": "to the sale"
+    },
+    "to the sale": {
+      "beats": [
         {
           "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43,20.35]},{"inOrder":[{"pause":1.7},{"move":"look","at":"red curtain","seconds":2.2}]}]
         },
@@ -1579,7 +2162,13 @@
           "together": [
             {"sound":"shared/sounds/heels-6-steps.mp3"},
             {"move":"walk","via":[[-39.85,21.5],"at the curtain"],"to":"behind the curtain","look":[-42.4,1.6,18.5]},
-            {"speaker":"carter","line":"Oh my God, do I get dental?"}
+            {
+              "inOrder": [
+                {"move":"face","face":"calm"},
+                {"speaker":"carter","line":"Oh my God, do I get dental?"},
+                {"together":[{"speaker":"dealer","line":"Naturally."},{"heart":"win"}]}
+              ]
+            }
           ]
         }
       ],
@@ -1638,16 +2227,13 @@
         {"desk":"deliver","item":"catalogue"},
         {"waitFor":"catalogue.closed"},
         {"together":[{"move":"look","at":[-64.6,1.95,15.45]},{"speaker":"auctioneer","line":"Write the lot number on your paddle. Bids close at the bell."}]},
+        {"together":[{"speaker":"director","line":"Carter. This is the one that counts."},{"heart":"all"}]},
         {"speaker":"carter","line":"Ooh, I get a paddle. Which lot do I bid on?"}
       ],
       "question": {
         "prompt": "Which lot is XLIV?",
         "correct": "D",
-        "timer": {
-          "seconds": 10,
-          "waiting": [{"move":"pose","thing":"auctioneer","pose":"palm"},{"pause":3},{"move":"pose","thing":"auctioneer","pose":"stand"},{"pause":3}],
-          "next": "going, gone"
-        },
+        "timer": {"seconds":10,"waiting":[{"move":"pose","thing":"auctioneer","pose":"palm"},{"pause":3},{"move":"pose","thing":"auctioneer","pose":"stand"},{"pause":3}],"next":"going, gone"},
         "options": [
           {"id":"A","label":"Lot 46","reply":"Forty-six.","next":"piano"},
           {"id":"B","label":"Lot 54","reply":"Fifty-four.","next":"think quick"},
@@ -1705,7 +2291,7 @@
             }
           ]
         },
-        {"move":"cover","with":"dark","seconds":0.1},
+        {"together":[{"heart":"lose"},{"move":"cover","with":"dark","seconds":0.1}]},
         {"move":"shatter","thing":"piano","from":[-65.25,2,16.25],"count":40,"speed":5,"seconds":0},
         {"move":"hide","thing":"left arm"},
         {"move":"hide","thing":"right arm"},
@@ -1818,33 +2404,16 @@
         {"move":"hide","thing":"right arm"},
         {
           "together": [
-            {"move":"flash","at":"camera","color":"#ffffff","reach":14,"seconds":0.6},
-            {"move":"cover","with":"fire","seconds":0.15},
+            {"heart":"lose"},
             {
-              "move": "burst",
-              "at": "clock in the air",
-              "color": "#ffc532",
-              "count": 120,
-              "speed": 7,
-              "seconds": 0.8,
-              "form": "ball",
-              "lasts": 0.45,
-              "bounces": 0.4,
-              "streaks": 0.035
-            },
-            {
-              "move": "burst",
-              "at": "clock in the air",
-              "color": "#e84122",
-              "count": 100,
-              "speed": 6,
-              "seconds": 0.8,
-              "form": "ball",
-              "lasts": 0.45,
-              "bounces": 0.4,
-              "streaks": 0.035
-            },
-            {"move":"shatter","thing":"clock in the air","count":12,"speed":6,"seconds":0.8}
+              "together": [
+                {"move":"flash","at":"camera","color":"#ffffff","reach":14,"seconds":0.6},
+                {"move":"cover","with":"fire","seconds":0.15},
+                {"move":"burst","at":"clock in the air","color":"#ffc532","count":120,"speed":7,"seconds":0.8,"form":"ball","lasts":0.45,"bounces":0.4,"streaks":0.035},
+                {"move":"burst","at":"clock in the air","color":"#e84122","count":100,"speed":6,"seconds":0.8,"form":"ball","lasts":0.45,"bounces":0.4,"streaks":0.035},
+                {"move":"shatter","thing":"clock in the air","count":12,"speed":6,"seconds":0.8}
+              ]
+            }
           ]
         },
         {"move":"cover","with":"dark","seconds":0.3},
@@ -1905,7 +2474,12 @@
         {"move":"hide","thing":"crocodile charging"},
         {"move":"appear","thing":"crocodile leaping"},
         {"move":"throw","thing":"crocodile leaping","arc":0.25,"turns":0,"seconds":0.35},
-        {"together":[{"move":"cover","with":"blood","art":"art/lens-blood.png","seconds":0.15},{"move":"cover","with":"dark","seconds":0.3}]},
+        {
+          "together": [
+            {"heart":"lose"},
+            {"together":[{"move":"cover","with":"blood","art":"art/lens-blood.png","seconds":0.15},{"move":"cover","with":"dark","seconds":0.3}]}
+          ]
+        },
         {"speaker":"carter","line":"Okay, not a bag."}
       ],
       "result": "failure",
@@ -1919,7 +2493,7 @@
         {"pause":0.8},
         {"move":"hold","thing":"curator hand","pose":"grip","seconds":0.4},
         {"speaker":"carter","line":"Ooh, nice ring. You single?"},
-        {"move":"cover","with":"dark","seconds":0.4},
+        {"together":[{"heart":"lose"},{"move":"cover","with":"dark","seconds":0.4}]},
         {"pause":2.2}
       ],
       "result": "failure",

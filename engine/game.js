@@ -34,6 +34,7 @@ export class Game {
     this.time += seconds;
     if (!['black', 'ending'].includes(this.player.phase)) this.desk.update(seconds);
     this.player.update(seconds);
+    this.player.hearts.update(seconds);
     this.stage.settle();
   }
 
@@ -69,7 +70,7 @@ export class Game {
   restart(choice) {
     const { player } = this;
     if (!player.ending.canRetry || choice === 'beginning') player.start();
-    else if (choice === 'checkpoint') player.startFromCheckpoint();
+    else if (choice === 'checkpoint') player.tryAgain();
   }
 
   /** Go to a checkpoint that another game of this scenario has been to. See checkpoints.js. */

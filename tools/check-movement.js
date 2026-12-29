@@ -6,7 +6,7 @@ import { FRAMES_PER_SECOND } from '../engine/config.js';
 import { headIn } from '../moves/head.js';
 
 const KNOCKED = ['tumble', 'keel']; // these may be as sudden as they like
-const TURNS_VIEW = ['walk', 'look', 'duck', ...KNOCKED];
+const TURNS_VIEW = ['walk', 'look', 'duck', 'rise', ...KNOCKED];
 const TRAVELS = ['slide', 'charge', 'circle', 'drive', 'drop', 'fall', 'flutter', 'launch', 'push', 'ricochet', 'roll', 'swallow', 'throw', 'tilt'];
 const WEIGHT = ['drop', 'topple']; // the usual time is what a real one takes, and a shorter one is no mistake
 const LEEWAY = 0.1; // seconds quicker than usual that nobody notices

@@ -1,5 +1,6 @@
 // Makes the artwork that hangs in the middle of the lobby: blown-glass globes on thin rods, winding
-// down in one spiral from a dark round plate at the ceiling. To change it, edit the numbers and run
+// down in one spiral from a dark round plate at the ceiling. Two of the globes come off their rods in
+// the story, so each of those is a model of its own. To change it, edit the numbers and run
 //
 //   node hanging-art.mjs <folder for the model>
 
@@ -13,6 +14,7 @@ const START = 215; // degrees: where the outer end of the spiral is, close to th
 const OUTER = { out: 2.2, up: 2.74, wide: 0.46 }; // metres from the middle, above the lowest globe, and across
 const INNER = { out: 0.42, up: 0.12, wide: 0.22 };
 const GAP = 1.36; // from one globe to the next, in globes
+const LOOSE = [0, 10]; // the globes that come off, counted from the outer end
 const PLATE = { color: '#33261c', shine: 0.4 };
 const BRASS = { color: '#b98a3c', shine: 0.6 };
 // The glass from below to above. The light sits low in each globe, and thick glass is darker at its rim.
@@ -64,11 +66,21 @@ const circle = (radius, up) => range(33).map((i) => [sin((i / 32) * TAU) * radiu
 const parts = [
   { name: 'plate', skin: [circle(2.42, SIZE[1] - 0.08), circle(0.001, SIZE[1] - 0.08)], ...PLATE }, // only its underside: the rest is in the ceiling
   { name: 'edge', tube: circle(2.42, SIZE[1] - 0.07).slice(1).map((point) => [...point, 0.14]), round: 4, steps: 1, closed: true, ...BRASS },
-  ...spiral.flatMap(({ at: [x, y, z], wide, glass }) => [
-    ...globe([x, y, z], wide, glass),
+  ...spiral.flatMap(({ at: [x, y, z], wide, glass }, i) => [
+    ...(LOOSE.includes(i) ? [] : globe([x, y, z], wide, glass)),
     { name: 'rod', tube: [[x, y + wide / 2 - 0.02, z, 0.008], [x, SIZE[1] - 0.09, z, 0.008]], round: 3, steps: 1, thin: true, ...BRASS, shine: 0.2 },
   ]),
-].map((part) => Object.fromEntries(Object.entries(part).map(([key, value]) => [key, round(value)])));
+];
 const file = join(OUT, 'lobby-hanging-art.json');
-writeFileSync(file, `{\n  "about": "Blown-glass globes on thin brass rods, winding down in one spiral from a dark round plate at the ceiling.",\n  "size": ${JSON.stringify(SIZE)},\n  "parts": [\n${parts.map((part) => `    ${JSON.stringify(part)}`).join(',\n')}\n  ]\n}\n`);
+write(file, 'Blown-glass globes on thin brass rods, winding down in one spiral from a dark round plate at the ceiling.', SIZE, parts);
 console.log(file, spiral.length, 'globes', parts.length, 'parts');
+LOOSE.forEach((i, n) => {
+  const { at: [x, y, z], wide, glass } = spiral[i];
+  write(join(OUT, `lobby-loose-globe-${n + 1}.json`), 'One of the glass globes of the artwork in the lobby.', [wide, wide, wide], globe([0, wide / 2, 0], wide, glass));
+  console.log(`   the loose globe ${n + 1}: ${round(wide)} m across, "on" the artwork "at"`, round([x, y - wide / 2, z]));
+});
+
+function write(file, about, size, parts) {
+  const rounded = parts.map((part) => Object.fromEntries(Object.entries(part).map(([key, value]) => [key, round(value)])));
+  writeFileSync(file, `{\n  "about": ${JSON.stringify(about)},\n  "size": ${JSON.stringify(round(size))},\n  "parts": [\n${rounded.map((part) => `    ${JSON.stringify(part)}`).join(',\n')}\n  ]\n}\n`);
+}

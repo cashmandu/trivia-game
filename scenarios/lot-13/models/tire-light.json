@@ -1,0 +1,13 @@
+{
+  "about": "The light in a car that means low tire pressure: a horseshoe with an exclamation mark.",
+  "size": [0.058,0.056,0.006],
+  "parts": [
+    {"name":"tire","tube":[[-0.017,0.054,0,0.0055],[-0.026,0.036,0,0.0055],[-0.022,0.018,0,0.0055],[-0.014,0.009,0,0.0055],[0.014,0.009,0,0.0055],[0.022,0.018,0,0.0055],[0.026,0.036,0,0.0055],[0.017,0.054,0,0.0055]],"round":4,"steps":1,"color":"#ffb02e","glow":true},
+    {"name":"tread","block":[0.005,0.006,0.005],"at":[-0.014,0,0],"color":"#ffb02e","glow":true},
+    {"name":"tread","block":[0.005,0.006,0.005],"at":[-0.0047,0,0],"color":"#ffb02e","glow":true},
+    {"name":"tread","block":[0.005,0.006,0.005],"at":[0.0047,0,0],"color":"#ffb02e","glow":true},
+    {"name":"tread","block":[0.005,0.006,0.005],"at":[0.014,0,0],"color":"#ffb02e","glow":true},
+    {"name":"stroke","block":[0.006,0.021,0.005],"at":[0,0.028,0],"color":"#ffb02e","glow":true},
+    {"name":"dot","block":[0.006,0.006,0.005],"at":[0,0.0175,0],"color":"#ffb02e","glow":true}
+  ]
+}

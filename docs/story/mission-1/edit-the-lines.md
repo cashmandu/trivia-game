@@ -1,6 +1,6 @@
 # Lot 13: edit the lines
 
-From Granite, for Garret and Cashus. Every spoken line of Lot 13, scene by scene, as the game says it on 26 December 2026.
+From Granite, for Garret and Cashus. Every spoken line of Lot 13, scene by scene, as the game says it on 29 December 2026.
 
 - **Left, "Original":** what the game says now. Leave it alone, so that the two can be compared.
 - **Right, "Your version":** the same words to start with, and yours to change.
@@ -20,12 +20,14 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **(normal)** | From here on she talks out loud again. | (whispers) Haha no way. (normal) A hundred and twenty thousand? |
 | **(right)** and **(wrong)**, in the headings | Which answer is correct. | Answer B: $6.2 million (right) |
 
+**Nearly every wrong answer has two endings** since 29 December 2026, because Carter has three hearts: [the rules](../../decisions.md#three-hearts-in-lot-13). "With a heart to spare" is what happens while she has one left: she gets away with it, and the story goes on. "Her last heart" is how she dies. What stands above the two is said in both.
+
 ## For the Claude who helps with this
 
 1. **Before the first edit,** look at the open pull requests, because others edit this file too. If one changes the same line, tell your person and ask which to keep. Then compare the left column with `scenarios/lot-13/scenario.json` on the latest `main`. If a line has changed since, update both columns, except where someone has already edited the right one.
 2. **Write what your person says into the right column only.** To take a line out, empty its right side. For a new line, add a row with an empty left side.
 3. **When they are done,** the rows where the two sides differ are the changes. Put them into `scenario.json`, `scenarios/lot-13/script.md` and [the whole script](script.md). They are for Lot 13 only.
-4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
+4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. Two more are there twice, once for each ending: "Not my blowout!" in "lilies" and "clingy", and "Five more minutes." in "sleeping cloth" and "the last one". Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
 5. **Show your person the scenes before anything is merged.** In the same pull request, copy the right column to the left, so that the next edit starts from what the game says.
 
 ## 1. Outside the museum
@@ -38,17 +40,106 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DIRECTOR:** That’s above your pay grade. | **DIRECTOR:** That’s above your pay grade. |
 | **CARTER:** What’s my pay grade? | **CARTER:** What’s my pay grade? |
 | **DIRECTOR:** Exactly. | **DIRECTOR:** Exactly. |
+| **CARTER:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark. | **CARTER:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark. |
+
+**Question:** What does that light mean?
+
+### Answer A: Good luck (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** It means good luck. | **DIRECTOR:** It means good luck. |
+| **CARTER:** Aw. Thanks, car. [a tire bursts, and her forehead lands on the horn] | **CARTER:** Aw. Thanks, car. [a tire bursts, and her forehead lands on the horn] |
+| **DIRECTOR:** That was low tire pressure, Carter. Now it’s no tire pressure. | **DIRECTOR:** That was low tire pressure, Carter. Now it’s no tire pressure. |
+| **CARTER:** So, not lucky. | **CARTER:** So, not lucky. |
+
+### Answer B: The heated seat is on (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** That’s your heated seat. | **DIRECTOR:** That’s your heated seat. |
+| **CARTER:** Ooh. I love a warm seat. | **CARTER:** Ooh. I love a warm seat. |
+| **CARTER:** Hot. Hot hot HOT! [jumps up and hits her head on the roof] | **CARTER:** Hot. Hot hot HOT! [jumps up and hits her head on the roof] |
+| **DIRECTOR:** It’s for low tire pressure, Carter. Your seat was on eleven. | **DIRECTOR:** It’s for low tire pressure, Carter. Your seat was on eleven. |
+
+### Answer D: The brakes are hot (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** Your brakes are hot. | **DIRECTOR:** Your brakes are hot. |
+| **CARTER:** I should, like, check them. [stamps on the pedal, and the airbag hits her in the face] | **CARTER:** I should, like, check them. [stamps on the pedal, and the airbag hits her in the face] |
+| **CARTER:** Mmf. | **CARTER:** Mmf. |
+| **DIRECTOR:** The brakes are fine, Carter. It’s low tire pressure. | **DIRECTOR:** The brakes are fine, Carter. It’s low tire pressure. |
+| **CARTER:** Okay, but it has, like, a pillow. | **CARTER:** Okay, but it has, like, a pillow. |
+
+### Answer C: Low tire pressure (right)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** Your tire pressure is low. | **DIRECTOR:** Your tire pressure is low. |
+| **CARTER:** Aw. It’s tired. | **CARTER:** Aw. It’s tired. |
+
+### The valet, after any answer
+
+| Original | Your version |
+| --- | --- |
 | **CARTER:** Hi! Good evening. | **CARTER:** Hi! Good evening. |
 | **VALET:** Buenas noches, señora. | **VALET:** Buenas noches, señora. |
 | **CARTER:** Careful, it pulls a little to the left. Or maybe that’s me. | **CARTER:** Careful, it pulls a little to the left. Or maybe that’s me. |
 | **VALET:** Gracias, señora. | **VALET:** Gracias, señora. |
-| **DIRECTOR:** That was you. | **DIRECTOR:** That was you. |
 
 ## 2. The lobby and the reception
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist. |
+| **DIRECTOR:** That was you. | **DIRECTOR:** That was you. |
+| **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” |
+| **CARTER:** Cute. What’s a cornucopia? | **CARTER:** Cute. What’s a cornucopia? |
+
+**Question:** What is a cornucopia?
+
+### Answer B: A ballroom dance (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** It’s a ballroom dance. | **DIRECTOR:** It’s a ballroom dance. |
+| **CARTER:** Ooh, I can totally do that one. [waltzes once round on the polished floor] | **CARTER:** Ooh, I can totally do that one. [waltzes once round on the polished floor] |
+| **CARTER:** And turn, and turn, and… [slips and falls] | **CARTER:** And turn, and turn, and… [slips and falls] |
+| **CARTER:** I need, like, a partner. | **CARTER:** I need, like, a partner. |
+| **DIRECTOR:** It’s a horn full of fruit, Carter. | **DIRECTOR:** It’s a horn full of fruit, Carter. |
+
+### Answer C: A skin rash (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** It’s a skin rash. | **DIRECTOR:** It’s a skin rash. |
+| **CARTER:** Ew. Do I have it? | **CARTER:** Ew. Do I have it? |
+| **CARTER:** [looks at her glove] Oh my God. I’m turning into LEATHER. [faints] | **CARTER:** [looks at her glove] Oh my God. I’m turning into LEATHER. [faints] |
+| **DIRECTOR:** Those are gloves, Carter. And it’s a horn full of fruit. | **DIRECTOR:** Those are gloves, Carter. And it’s a horn full of fruit. |
+
+### Answer D: A small trumpet (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** It’s a small trumpet. | **DIRECTOR:** It’s a small trumpet. |
+| **CARTER:** Like, toot toot? | **CARTER:** Like, toot toot? |
+| **CARTER:** Toot toot TOOOOOT! [one of the glass globes over her starts to ring and swing] | **CARTER:** Toot toot TOOOOOT! [one of the glass globes over her starts to ring and swing] |
+| **CARTER:** Ooh, it’s clapping. [it drops on her] | **CARTER:** Ooh, it’s clapping. [it drops on her] |
+| **CARTER:** Was I flat? | **CARTER:** Was I flat? |
+| **DIRECTOR:** It’s a horn full of fruit, Carter. | **DIRECTOR:** It’s a horn full of fruit, Carter. |
+
+### Answer A: A horn full of fruit and flowers (right)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** It’s a horn full of fruit and flowers. | **DIRECTOR:** It’s a horn full of fruit and flowers. |
+| **CARTER:** So I’m, like, a snack. | **CARTER:** So I’m, like, a snack. |
+
+### On to the counter, after any answer
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** Talk to the receptionist. | **DIRECTOR:** Talk to the receptionist. |
 | **CARTER:** Roger roger. | **CARTER:** Roger roger. |
 | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. |
 | **CARTER:** (whispers) [looks round at the guests] Ooh. Who? | **CARTER:** (whispers) [looks round at the guests] Ooh. Who? |
@@ -94,6 +185,19 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! | **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! |
+
+**With a heart to spare:** he misses, and she gets the key card after all.
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** He missed. [one of the glass globes drops on her] | **CARTER:** He missed. [one of the glass globes drops on her] |
+| **CONCIERGE:** Ah. Vanderschnoot, with a V. My apologies, madam. | **CONCIERGE:** Ah. Vanderschnoot, with a V. My apologies, madam. |
+| **CARTER:** It happens, like, all the time. | **CARTER:** It happens, like, all the time. |
+
+**Her last heart:** he doesn’t miss.
+
+| Original | Your version |
+| --- | --- |
 | **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
 
 ### Answer B: Good evening madam, what is your name? (right)
@@ -159,7 +263,20 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DIRECTOR:** It’s in [country]. | **DIRECTOR:** It’s in [country]. |
 | **CARTER:** Oh my God, I love that city! In [country], right? | **CARTER:** Oh my God, I love that city! In [country], right? |
 | **GUEST:** {sighs} I mistook you for a woman who could read a map. | **GUEST:** {sighs} I mistook you for a woman who could read a map. |
+
+**With a heart to spare:**
+
+| Original | Your version |
+| --- | --- |
 | **DIRECTOR:** Weird. Anyways… {continues on to next line} | **DIRECTOR:** Weird. Anyways… {continues on to next line} |
+
+**Her last heart:** the elevator doors open behind her, but the elevator isn’t there.
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** Oh my God. I could, like, die. [backs away to the elevator with her eyes on him] | **CARTER:** Oh my God. I could, like, die. [backs away to the elevator with her eyes on him] |
+| **CARTER:** Lobby, please. [falls down the empty shaft] | **CARTER:** Lobby, please. [falls down the empty shaft] |
+| **DIRECTOR:** That was quick. | **DIRECTOR:** That was quick. |
 
 ### The right answer
 
@@ -214,7 +331,21 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Oh my God. | **CARTER:** Oh my God. |
 | **CARTER:** [takes a banana out of her purse and tapes it to the wall] There’s no way anyone would notice. | **CARTER:** [takes a banana out of her purse and tapes it to the wall] There’s no way anyone would notice. |
 | **GUARD:** [puts his face in his hands] I’ll be dragged through the streets by bulls after they kill my family. | **GUARD:** [puts his face in his hands] I’ll be dragged through the streets by bulls after they kill my family. |
-| **CARTER:** The old one was mushy anyways. | **CARTER:** The old one was mushy anyways. |
+
+**With a heart to spare:**
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** The old one was mushy anyways. [slips on the peel of the first banana] | **CARTER:** The old one was mushy anyways. [slips on the peel of the first banana] |
+| **CARTER:** Ow. Who left THAT there? | **CARTER:** Ow. Who left THAT there? |
+| **GUARD:** Madam. That was YOU. | **GUARD:** Madam. That was YOU. |
+
+**Her last heart:** three bulls charge down the hallway.
+
+| Original | Your version |
+| --- | --- |
+| **GUARD:** They’re early. | **GUARD:** They’re early. |
+| **CARTER:** Aw, cows! | **CARTER:** Aw, cows! |
 
 ### Answer B: $6.2 million (right)
 
@@ -268,6 +399,20 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **BARONESS:** She must be very rich. | **BARONESS:** She must be very rich. |
 | **BARON:** Or just thick, darling. | **BARON:** Or just thick, darling. |
+
+**With a heart to spare:** they go on with the small talk below.
+
+**Her last heart:** they hang her on the wall and turn her all four ways, like the Pollock.
+
+| Original | Your version |
+| --- | --- |
+| **BARONESS:** We’ll take her. | **BARONESS:** We’ll take her. |
+| **CARTER:** Take me where? | **CARTER:** Take me where? |
+| **BARON:** Hm. | **BARON:** Hm. |
+| **BARONESS:** No. | **BARONESS:** No. |
+| **BARON:** No. | **BARON:** No. |
+| **CARTER:** I’m, like, super dizzy. | **CARTER:** I’m, like, super dizzy. |
+| **BARONESS:** It’s no help. | **BARONESS:** It’s no help. |
 
 ### Answer A: $70.5 million (right)
 
@@ -327,6 +472,12 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** I think it’s interactive. | **CARTER:** I think it’s interactive. |
 | **CARTER:** Aw, he’s falling for me. | **CARTER:** Aw, he’s falling for me. |
 
+**With a heart to spare:** the head knocks her down and lands in front of her, nose to nose. On her last heart nobody says anything.
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** Okay. Let’s just be friends. | **CARTER:** Okay. Let’s just be friends. |
+
 ### Answer B: Vincent van Gogh (wrong)
 
 | Original | Your version |
@@ -334,6 +485,13 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DIRECTOR:** Van Gogh. Second door. | **DIRECTOR:** Van Gogh. Second door. |
 | **CARTER:** Oh my God, you got me flowers? | **CARTER:** Oh my God, you got me flowers? |
 | **CARTER:** Loves me. Loves me not. Loves… | **CARTER:** Loves me. Loves me not. Loves… |
+
+**With a heart to spare:** a petal falls off, and she bends down for it just as the blade flies over her. On her last heart nobody says anything.
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** Ooh, you dropped one. | **CARTER:** Ooh, you dropped one. |
+| **CARTER:** Did I just get bangs? | **CARTER:** Did I just get bangs? |
 
 ### Answer D: Claude Monet (wrong)
 
@@ -343,6 +501,18 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Whoaaa, those are real fish! | **CARTER:** Whoaaa, those are real fish! |
 | **CARTER:** Are those piranhas? | **CARTER:** Are those piranhas? |
 | **CARTER:** Not my blowout! | **CARTER:** Not my blowout! |
+
+**With a heart to spare:** she swims out, and one piranha still hangs on her glove.
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** It’s not going to work out. [throws it back] | **CARTER:** It’s not going to work out. [throws it back] |
+
+### After any wrong answer, with a heart to spare
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** Third door, Carter. The melting ones. | **DIRECTOR:** Third door, Carter. The melting ones. |
 
 ### Answer C: Salvador Dalí (right)
 
@@ -370,6 +540,13 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Okay, this is, like, super slimming. | **CARTER:** Okay, this is, like, super slimming. |
 | **CARTER:** Do I at least look expensive? | **CARTER:** Do I at least look expensive? |
 
+**With a heart to spare:** the nail gives way.
+
+| Original | Your version |
+| --- | --- |
+| **DEALER:** Too heavy. Poplar would have held. | **DEALER:** Too heavy. Poplar would have held. |
+| **CARTER:** I’m, like, a hundred and ten pounds. | **CARTER:** I’m, like, a hundred and ten pounds. |
+
 ### Answer C: Linen paper (wrong)
 
 | Original | Your version |
@@ -378,6 +555,13 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DEALER:** Mind your sleeves. | **DEALER:** Mind your sleeves. |
 | **CARTER:** Ooh, what’s this do? | **CARTER:** Ooh, what’s this do? |
 | **CARTER:** I just got my nails done! | **CARTER:** I just got my nails done! |
+
+**With a heart to spare:**
+
+| Original | Your version |
+| --- | --- |
+| **DEALER:** Paper tears, madam. Poplar does not. | **DEALER:** Paper tears, madam. Poplar does not. |
+| **CARTER:** So does my manicurist. | **CARTER:** So does my manicurist. |
 
 ### Answer D: Copper (wrong)
 
@@ -388,14 +572,26 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Ooh, is that, like, lavender? | **CARTER:** Ooh, is that, like, lavender? |
 | **CARTER:** Five more minutes. | **CARTER:** Five more minutes. |
 
+**With a heart to spare:** she wakes up on the floor.
+
+| Original | Your version |
+| --- | --- |
+| **DEALER:** Poplar. The last one never woke up. | **DEALER:** Poplar. The last one never woke up. |
+
 ### Answer B: Wood (right)
 
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** Wood. Poplar. | **DIRECTOR:** Wood. Poplar. |
 | **CARTER:** Poplar, obviously. And yours is, like, way too close to the lamp. | **CARTER:** Poplar, obviously. And yours is, like, way too close to the lamp. |
+
+### Hired, after the right answer or with a heart to spare
+
+| Original | Your version |
+| --- | --- |
 | **DEALER:** You’re hired. | **DEALER:** You’re hired. |
 | **CARTER:** Oh my God, do I get dental? | **CARTER:** Oh my God, do I get dental? |
+| **DEALER:** Naturally. [one heart comes back, if one is missing] | **DEALER:** Naturally. [one heart comes back, if one is missing] |
 
 ## 11. The handbag sale
 
@@ -427,6 +623,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** (whispers) So which one is ours? | **CARTER:** (whispers) So which one is ours? |
 | **DIRECTOR:** Pay grade, Carter. | **DIRECTOR:** Pay grade, Carter. |
 | **AUCTIONEER:** Write the lot number on your paddle. Bids close at the bell. | **AUCTIONEER:** Write the lot number on your paddle. Bids close at the bell. |
+| **DIRECTOR:** Carter. This is the one that counts. [from here on, all her hearts are at stake] | **DIRECTOR:** Carter. This is the one that counts. [from here on, all her hearts are at stake] |
 | **CARTER:** Ooh, I get a paddle. Which lot do I bid on? | **CARTER:** Ooh, I get a paddle. Which lot do I bid on? |
 
 **Question:** Which lot is XLIV?

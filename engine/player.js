@@ -2,6 +2,7 @@
 // answer and handles endings. It knows nothing about any particular story.
 
 import { hasLine, sequence, startBeat } from './beats.js';
+import { Hearts } from './hearts.js';
 import { Pools } from './pools.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
@@ -23,6 +24,7 @@ export class Player {
     this.onMove = onMove;
     this.onScene = onScene;
     this.pools = new Pools(scenario.pools, pick);
+    this.hearts = new Hearts(scenario.hearts);
     this.start();
   }
 
@@ -31,23 +33,35 @@ export class Player {
     this.stage.reset();
     this.desk.reset();
     this.pools.reset();
+    this.hearts.reset();
     this.clear();
     this.checkpoint = null;
+    this.chapter = null; // the last scene with a "chapter": its name, and how everything stood as it began
     this.goTo(this.scenario.start);
   }
 
   /** Go back to the last words before the latest question, or to any other snapshot() of this scenario. */
   startFromCheckpoint(checkpoint = this.checkpoint) {
-    const { sceneId, beat, stage, desk, picked } = checkpoint;
+    const { sceneId, beat, stage, desk, picked, hearts, chapter } = checkpoint;
     this.checkpoint = checkpoint;
     this.clear();
     this.stage.restore(stage);
     this.desk.restore(desk);
     this.pools.restore(picked);
+    this.hearts.restore(hearts);
+    this.chapter = chapter;
     this.playBeats(sceneId, beat);
     // As it goes on by itself, so that nobody can tell:
-    this.step(0);
+    this.play(0);
     this.stage.settle();
+  }
+
+  /** Go back to the beginning of the chapter with all hearts, or without chapters to the last question. */
+  tryAgain() {
+    const { chapter, hearts } = this;
+    if (!hearts.count || !chapter) return this.startFromCheckpoint();
+    hearts.reset();
+    this.startFromCheckpoint({ ...chapter.start, hearts: hearts.snapshot(), chapter });
   }
 
   clear() {
@@ -57,16 +71,19 @@ export class Player {
     this.timeLeft = null;
     this.ending = null;
     this.lastWords = null; // where a checkpoint would go if a question came next
+    this.spared = null; // the scene to go on in, once a "spared" beat has said so
   }
 
   /** Everything needed to carry on from a beat of the current scene. */
   snapshot(beat) {
-    return { sceneId: this.sceneId, beat, stage: this.stage.snapshot(), desk: this.desk.snapshot(), picked: this.pools.snapshot() };
+    const { sceneId, stage, desk, pools, hearts, chapter } = this;
+    return { sceneId, beat, stage: stage.snapshot(), desk: desk.snapshot(), picked: pools.snapshot(), hearts: hearts.snapshot(), chapter };
   }
 
   get world() {
-    const { stage, desk, sound, show, onMove, pools } = this;
-    return { stage, desk, sound, show, onMove, people: this.scenario.people, fill: (words) => pools.fill(words) };
+    const { stage, desk, sound, show, onMove, pools, hearts } = this;
+    const leaveFor = (sceneId) => (this.spared = sceneId);
+    return { stage, desk, sound, show, onMove, hearts, leaveFor, people: this.scenario.people, fill: (words) => pools.fill(words) };
   }
 
   goTo(sceneId) {
@@ -75,6 +92,7 @@ export class Player {
     if (scene.room) this.stage.enter(scene.room);
     if (scene.spot) this.stage.standAt(scene.spot);
     this.playBeats(sceneId);
+    if (scene.chapter) this.chapter = { name: scene.chapter, start: this.snapshot(0) };
     this.onScene(this);
   }
 
@@ -91,12 +109,22 @@ export class Player {
     });
   }
 
+  /** Go on with the beats of this scene, or of the one that a "spared" beat leads to. Returns true when they are over. */
+  play(seconds) {
+    const over = this.step(seconds);
+    if (!this.spared) return over;
+    const sceneId = this.spared;
+    this.spared = null;
+    this.goTo(sceneId);
+    return this.play(0);
+  }
+
   /** Move the story on by a slice of time. Called once per drawn frame. */
   update(seconds) {
     if (this.phase === 'question') return this.updateQuestion(seconds);
     if (this.phase === 'ending') return;
     this.stage.update(seconds);
-    if (!this.step(seconds)) return;
+    if (!this.play(seconds)) return;
 
     if (this.phase === 'reply') this.moveOn(this.destination);
     else if (this.phase === 'black') this.phase = 'ending';
@@ -108,13 +136,14 @@ export class Player {
   /** Go to a scene, with what it sets up at once already there in its first picture. */
   moveOn(sceneId) {
     this.goTo(sceneId);
-    this.step(0);
+    this.play(0);
   }
 
   ask(question) {
     // With nothing said since the last question, go back to the question itself.
     this.checkpoint = this.lastWords ?? this.snapshot(this.scene.beats?.length ?? 0);
     this.lastWords = null;
+    this.hearts.ask();
     this.phase = 'question';
     this.question = this.pools.fill(question);
     this.timeLeft = question.timer ? question.timer.seconds : null;
@@ -156,6 +185,7 @@ export class Player {
     this.ending = {
       result,
       canRetry: result === 'failure' && this.checkpoint !== null,
+      chapter: this.hearts.count && this.chapter ? this.chapter.name : null, // where trying again goes back to
       lines: this.pools.fill(this.scene.report ?? []),
       ...(asked && {
         prompt: asked.prompt,
