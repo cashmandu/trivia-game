@@ -27,7 +27,7 @@ Run them from the game's folder. All but the last two need only Node, version 20
 | `node workshop/tools/flash.mjs gala` | Finds people who twitch or flip | 1 minute |
 | `node workshop/tools/angles.mjs gala` | Finds people whose picture doesn't fit the way they walk. `--scenes "arrival,salon"` for only some, `--all` for every walk | 1 minute |
 | `node workshop/tools/steps.mjs gala` | Finds people whose legs go too fast for a real person, or whose feet slide. `--all` for every walk | 1 minute |
-| `node workshop/tools/clashes.mjs lot-13` | Finds things that go into each other, Carter's eyes or body going through something, people walking through walls, things that sink into the floor or jump, and falls at the wrong speed. `--scenes "hired,sold"` for only some | 1 to 2 minutes, 10 seconds for one scene |
+| `node workshop/tools/clashes.mjs lot-13` | Finds things that go into each other, Carter's eyes or body going through something, people walking through walls, things that sink into the floor or jump, falls at the wrong speed, and parts of a car that stand still in front of its turning steering wheel. `--scenes "hired,sold"` for only some | 1 to 2 minutes, 10 seconds for one scene |
 | `node workshop/tools/speed.mjs gala` | How long pictures take to draw, and how much is loaded | 1 to 3 minutes |
 | `node workshop/tools/same.mjs gala --than <folder>` | Whether every scene still looks exactly as it does in another version of the game, for a change to the engine that should not show. `--without cinematic` leaves a room setting out first | 1 minute |
 | `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster. Several names, or none for all scenarios | 1 minute a mission |
