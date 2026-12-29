@@ -55,6 +55,7 @@
       "phone": {
         "kind": "phone",
         "side": "left",
+        "aside": 12,
         "looks": {"resting":"art/phone.png","ringing":{"art":"art/phone-ringing.png","frames":2,"framesPerSecond":8},"answered":"art/phone-off.png"}
       },
       "catalogue": {

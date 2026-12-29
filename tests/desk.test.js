@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { SCREEN } from '../engine/config.js';
+import { fileURLToPath } from 'node:url';
+import { FEED, SCREEN } from '../engine/config.js';
 import { Desk } from '../interface/desk.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 import { itemArea, roomFor } from '../interface/draw.js';
@@ -8,6 +9,7 @@ import multipleChoice from '../interface/question-types/multiple-choice.js';
 import { silence } from '../engine/sound.js';
 import { checkScenario } from '../tools/check-scenario.js';
 import { readScenario } from '../tools/scenario-files.js';
+import { readPng } from '../workshop/tools/game.mjs';
 
 const letter = { kind: 'letter', side: 'right', text: 'Hello' };
 const out = (desk) => desk.items.filter((item) => desk.isOut(item)).map(({ name }) => name);
@@ -171,4 +173,29 @@ test('the picture of a phone off the hook reaches the edge of the screen, for it
   assert.equal(bottom('answered', { looks }), SCREEN.height);
   assert.equal(bottom('resting', { looks }), bottom('ringing', { looks }));
   assert.equal(bottom('answered', {}), bottom('resting', {}), 'without a picture it stays where it stands');
+});
+
+test('"aside" moves a thing nearer to its side of the screen, and the question gets the room', async () => {
+  const phone = (side, more) => itemArea({ state: 'resting', def: { kind: 'phone', side, ...more } });
+  assert.equal(phone('left', { aside: 12 }).x, phone('left').x - 12);
+  assert.equal(phone('right', { aside: 12 }).x, phone('right').x + 12);
+  const room = (more) => roomFor(new Desk({ items: { phone: { kind: 'phone', side: 'left', ...more } } }, silence));
+  assert.equal(room({ aside: 12 }).from, room().from - 12);
+});
+
+test('the phone on the desk of Lot 13 stands beside the picture, not in front of its corner', () => {
+  const { phone } = readScenario('lot-13').scenario.desk.items;
+  for (const [state, look] of Object.entries(phone.looks)) {
+    const { art, frames = 1 } = typeof look === 'string' ? { art: look } : look;
+    const { width, height, rgba } = readPng(fileURLToPath(new URL(`../scenarios/lot-13/${art}`, import.meta.url)));
+    const area = itemArea({ state, def: phone });
+    let covered = 0;
+    for (let row = 0; row < height; row++) {
+      for (let column = 0; column < width; column++) {
+        const [x, y] = [area.x + (column % (width / frames)), area.y + area.height - height + row];
+        if (rgba[(row * width + column) * 4 + 3] >= 128 && x >= FEED.x && y < FEED.y + FEED.height) covered++;
+      }
+    }
+    assert.equal(covered, 0, state);
+  }
 });
