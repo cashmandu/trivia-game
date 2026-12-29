@@ -40,10 +40,14 @@ export class Player {
     this.goTo(this.scenario.start);
   }
 
-  /** Go back to the last words before the latest question, or to any other snapshot() of this scenario. */
+  /**
+   * Go back to the last words before the latest question, or to any other
+   * snapshot() of this scenario. One can say where to go "back" to after an
+   * ending, if that is not the snapshot itself.
+   */
   startFromCheckpoint(checkpoint = this.checkpoint) {
     const { sceneId, beat, stage, desk, picked, hearts, chapter } = checkpoint;
-    this.checkpoint = checkpoint;
+    this.checkpoint = checkpoint.back ?? checkpoint;
     this.clear();
     this.stage.restore(stage);
     this.desk.restore(desk);

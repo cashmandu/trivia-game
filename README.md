@@ -10,7 +10,7 @@ You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to ins
 npm start
 ```
 
-Then open http://localhost:8080 and choose a mission. Click to answer, or press A to D. Space picks up the phone and opens letters. Escape, or the Menu button in the corner, pauses and lists the checkpoints: every scene and question, to start again from.
+Then open http://localhost:8080 and choose a mission. Click to answer, or press A to D. Space picks up the phone and opens letters. Escape, or the Menu button in the corner, pauses and lists the checkpoints: every scene and question, to start again from. "Deaths" up there lists every wrong answer, and the hearts say with how many to start.
 
 | Command | What it does |
 | --- | --- |

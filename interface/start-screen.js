@@ -5,7 +5,7 @@
 import { FEED, SCREEN } from '../engine/config.js';
 import { checkpointsOf } from '../engine/checkpoints.js';
 import { textWidth } from '../engine/font.js';
-import { CheckpointMenu } from './checkpoint-menu.js';
+import { CheckpointMenu, menuFor } from './checkpoint-menu.js';
 import { drawRoom } from './draw.js';
 import { inside } from './question-types/multiple-choice.js';
 import { themeFor } from './theme.js';
@@ -53,6 +53,7 @@ export class StartScreen {
     this.buttons = buttonsFor(missions);
     this.chosen = this.buttons[0];
     this.menu = null; // the checkpoints of the chosen mission, once they are asked for
+    this.settings = {}; // what was picked at the top of that
     this.loading = false;
   }
 
@@ -69,7 +70,7 @@ export class StartScreen {
     return Boolean(button);
   }
 
-  /** What to start, as { mission } or { mission, checkpoint }, once the player has picked that. */
+  /** What to start, as { mission } or { mission, checkpoint, hearts }, once the player has picked that. */
   click(point) {
     if (this.menu) return this.leaveMenu(this.menu.click(point));
     return this.pick(this.buttons.find((area) => inside(point, area)));
@@ -90,8 +91,9 @@ export class StartScreen {
     if (!button.lists) return this.start();
     const { scenario } = this.mission;
     this.menu = new CheckpointMenu({
-      title: `${scenario.title}: start from any checkpoint`,
-      checkpoints: checkpointsOf(scenario),
+      ...menuFor(scenario),
+      title: scenario.title,
+      settings: this.settings,
       leave: 'Back',
       leaving: 'Back to the missions',
     });
@@ -101,12 +103,12 @@ export class StartScreen {
   leaveMenu(picked) {
     if (!picked) return undefined;
     this.menu = null;
-    return picked.checkpoint && this.start(picked.checkpoint.id);
+    return picked.checkpoint && this.start(picked.checkpoint.id, picked.hearts);
   }
 
-  start(checkpoint) {
+  start(checkpoint, hearts) {
     this.loading = true;
-    return { mission: this.mission, checkpoint };
+    return { mission: this.mission, checkpoint, hearts };
   }
 
   draw(surface) {

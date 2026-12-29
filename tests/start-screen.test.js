@@ -36,7 +36,7 @@ test('a click starts the mission it is on, and nothing between two', () => {
   assert.equal(screen.click({ x: second.x, y: second.y - 1 }), undefined);
   assert.equal(screen.point(null), false);
   assert.equal(screen.point(middle(first)), true);
-  assert.deepEqual(screen.click(middle(second)), { mission: two[1], checkpoint: undefined });
+  assert.deepEqual(screen.click(middle(second)), { mission: two[1], checkpoint: undefined, hearts: undefined });
 });
 
 test('a mission starts from the checkpoint that was picked from its list', () => {
@@ -44,7 +44,7 @@ test('a mission starts from the checkpoint that was picked from its list', () =>
   const screen = new StartScreen(two);
   assert.equal(screen.click(middle(screen.buttons[3])), undefined);
   const door = screen.menu.buttons.find(({ label }) => label === 'Door');
-  assert.deepEqual(screen.click(middle(door)), { mission: two[1], checkpoint: 'scene door' });
+  assert.deepEqual(screen.click(middle(door)), { mission: two[1], checkpoint: 'scene door', hearts: 0 });
 });
 
 test('the start screen works from the keyboard', () => {
@@ -61,7 +61,7 @@ test('the start screen works from the keyboard', () => {
   screen.key('Enter');
   assert.equal(screen.mission, two[1]);
   screen.key('ArrowDown');
-  assert.deepEqual(screen.key('Enter'), { mission: two[1], checkpoint: 'scene hall' });
+  assert.deepEqual(screen.key('Enter'), { mission: two[1], checkpoint: 'scene hall', hearts: 0 });
 });
 
 test('the start screen shows which button is chosen, the checkpoints, and that it loads', () => {
