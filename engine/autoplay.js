@@ -23,7 +23,7 @@ function waysAtTheEnd({ question, next }) {
 }
 
 /** Where a scene leads for somebody who has so many hearts as it begins, how many they have by then, and whether that is before its end. */
-function waysOutOf(scene, before) {
+export function waysOutOf(scene, before) {
   const hearts = before.copy();
   for (const beat of scene.beats ?? []) {
     if (beat.spared && hearts.toSpare) return { ways: [{ next: beat.spared }], hearts, early: true };
@@ -92,23 +92,29 @@ export function neverWhole(scenario) {
   return [...found.keys()].filter((id) => !whole.has(id));
 }
 
+/**
+ * What comes of going to a scene with so many hearts, up to the next question:
+ * whether they die, and the fewest hearts they have on the way.
+ */
+export function comesOf({ scenes }, id, hearts) {
+  let fewest = hearts.left;
+  for (const seen = new Set(); scenes[id] && !seen.has(id); ) {
+    seen.add(id);
+    const { question, result } = scenes[id];
+    if (question) break;
+    const after = waysOutOf(scenes[id], hearts);
+    fewest = Math.min(fewest, after.hearts.left);
+    if (result && !after.early) return { dies: result === 'failure', fewest };
+    hearts = after.hearts;
+    id = after.ways[0]?.next;
+  }
+  return { dies: false, fewest };
+}
+
 /** The wrong answers that cost nobody a heart before the next question, as { scene, label }. */
 export function freeAnswers(scenario) {
   const { scenes } = scenario;
-  const costs = (id) => {
-    let hearts = new Hearts(scenario.hearts);
-    for (const seen = new Set(); scenes[id] && !seen.has(id); ) {
-      seen.add(id);
-      const { question, result } = scenes[id];
-      if (question) return false;
-      const after = waysOutOf(scenes[id], hearts);
-      if (after.hearts.left < hearts.left) return true;
-      if (result && !after.early) return false;
-      hearts = after.hearts;
-      id = after.ways[0]?.next;
-    }
-    return false;
-  };
+  const costs = (id) => comesOf(scenario, id, new Hearts(scenario.hearts)).fewest < scenario.hearts;
   return Object.entries(scenes).flatMap(([scene, { question }]) =>
     question ? waysAtTheEnd({ question }).filter(({ answer, next }) => answer !== question.correct && !costs(next)).map(({ label }) => ({ scene, label })) : [],
   );

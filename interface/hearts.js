@@ -8,7 +8,7 @@ import { FEED } from '../engine/config.js';
 const HEART = ['.hh.hh.', 'hlhhhhh', 'hhhhhhd', '.hhhhd.', '..hhd..', '...d...'];
 const SWOLLEN = ['.hhh.hhh.', 'hllhhhhhh', 'hlhhhhhhh', 'hhhhhhhhd', '.hhhhhhd.', '..hhhhd..', '...hhd...', '....d....'];
 const CRACK = [3, 4, 3, 2, 3, 4]; // how far along each row it breaks
-const APART = 10; // pixels from one heart to the next
+export const APART = 10; // pixels from one heart to the next
 const PLATE = { height: 12, left: 3 };
 
 const STRUCK = 0.17; // seconds a heart is white, as it is hit
@@ -40,7 +40,7 @@ export function drawHearts(surface, x, y, { hearts, hurried, time, colors }) {
     const at = [x + PLATE.left + i * APART, y + 3];
     const change = changes.findLast(({ heart }) => heart === i);
     if (change?.won) fill(surface, at, change.seconds / FILLING);
-    else if (i < left) whole(surface, at, swollen);
+    else if (i < left) drawHeart(surface, at, swollen);
     else {
       outline(surface, at);
       if (change) falling.push([at, change.seconds]);
@@ -52,7 +52,8 @@ export function drawHearts(surface, x, y, { hearts, hurried, time, colors }) {
 const everyPixel = (picture, act) => picture.forEach((row, j) => [...row].forEach((letter, i) => letter !== '.' && act(i, j, letter)));
 const isEdge = (i, j) => [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]].some(([a, b]) => (HEART[b]?.[a] ?? '.') === '.');
 
-function whole(surface, [x, y], swollen) {
+/** One whole heart. */
+export function drawHeart(surface, [x, y], swollen) {
   const aside = swollen ? 1 : 0;
   everyPixel(swollen ? SWOLLEN : HEART, (i, j, letter) => surface.rect(x + i - aside, y + j - aside, 1, 1, COLORS[letter]));
 }

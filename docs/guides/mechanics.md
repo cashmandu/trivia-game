@@ -96,7 +96,8 @@ The menu lists every scene of the right way through, and the last words before e
 - **Everything is where it would be.** A second game without sound or picture plays the mission up to there, with the right answers, and keeps a copy of how everything stands at each checkpoint. A test plays on from each of them and compares.
 - Getting to the end of a long mission takes a few seconds, once after loading. It is only worked on while the list or the menu is open, so it never slows the running game down.
 - **The menu gives no answers away.** The scene right after a question is called "Right answer". All others show their names, so don't give an answer away in one.
-- What a wrong answer leads to isn't in the list. Start at the question and answer wrong, or use the previewer, which has every scene.
+- **"Deaths" at the top turns to every wrong answer.** A click starts the disaster at once, just as if the player had answered wrong there. It is red where the person on the feed dies, and the line at the bottom says which answer it is. This page makes itself too (`mistakesOf`). It names scenes and not answers, but whoever looks through it can work out what is right.
+- **The hearts next to that say with how many to start:** all of them or one. Scenes start with all and deaths with one, until somebody picks. So the same button shows both endings of a disaster, one with one heart and the other with three. A disaster with no death yet says so: with one heart, the story goes on there with none left.
 
 ## The desk
 

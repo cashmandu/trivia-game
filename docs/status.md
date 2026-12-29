@@ -13,7 +13,7 @@ Run `npm start`, open http://localhost:8080 and choose one. The addresses in the
 
 The game opens on a start screen with a button for each folder in `scenarios/`. Reload the page to come back to it.
 
-**To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. For a disaster, start at its question and answer wrong. [How it works](guides/mechanics.md#checkpoints).
+**To see one scene, nobody has to play up to it.** "Start from a checkpoint" is under each mission on the start screen, and Escape or the Menu button lists the same checkpoints during play: every scene of the right way through, and the last words before each question. "Deaths" at the top of that menu starts any disaster at once, and the hearts next to it say whether to start with three or with one. [How it works](guides/mechanics.md#checkpoints).
 
 **Lot 13 has three hearts** since 29 December 2026. A wrong answer costs one, and only the last one kills Carter, so every disaster has two endings. Two easy questions are new, one in the car and one in the lobby. The admirer, the banana and the couple can kill her now. Without hearts the player goes back to the car, the gala or the salon. [The rules and why](decisions.md#three-hearts-in-lot-13), [how to build it](../scenarios/README.md#hearts). Any mission can have hearts, and one without them plays as it always did, the original too.
 

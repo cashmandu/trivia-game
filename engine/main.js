@@ -5,7 +5,7 @@ import { Screen } from './screen.js';
 import { Surface } from './surface.js';
 import { createGame, glimpse, listScenarios, loadScenario } from './load.js';
 import { Checkpoints } from './checkpoints.js';
-import { CheckpointMenu, drawMenuOpener, opensMenu } from '../interface/checkpoint-menu.js';
+import { CheckpointMenu, drawMenuOpener, menuFor, opensMenu } from '../interface/checkpoint-menu.js';
 import { StartScreen } from '../interface/start-screen.js';
 
 const LONGEST_CATCH_UP = 0.25; // seconds; stops a jump after the tab slept
@@ -23,9 +23,9 @@ async function open() {
   words.textContent = '';
   // With only one there is nothing to wait for, so it loads while its button is there.
   if (missions.length === 1) load(missions[0]);
-  const { mission, checkpoint, audio } = await choose(missions);
+  const { mission, ...start } = await choose(missions);
   document.title = mission.scenario.title;
-  await play(await load(mission), audio, checkpoint);
+  await play(await load(mission), start);
 }
 
 let early = null; // the mission that is loading, or has loaded, before the player starts it
@@ -60,7 +60,7 @@ function choose(missions) {
       if (!picked) return;
       listening.abort();
       canvas.style.cursor = 'default';
-      done({ ...picked, audio: new AudioContext() });
+      done({ ...picked, settings: start.settings, audio: new AudioContext() });
     };
     on(canvas, 'pointermove', (event) => {
       canvas.style.cursor = start.point(screen.point(event)) ? 'pointer' : 'default';
@@ -76,19 +76,21 @@ function choose(missions) {
   });
 }
 
-/** Play from the beginning, or from the checkpoint with this id. */
-async function play(loaded, audio, from) {
+/** Play from the beginning, or from the checkpoint with this id and with so many hearts. settings are those of the menu. */
+async function play(loaded, { audio, checkpoint, hearts, settings }) {
   const { game, sound } = createGame(loaded);
   await sound.unlock(audio);
   const { checkpoints } = loaded;
   let menu = null; // while it is open the game stands still
-  let going = from; // the id of the checkpoint to go to, once it is known how everything stands there
+  let going = checkpoint; // the id of the checkpoint to go to, once it is known how everything stands there
+  let left = hearts; // and with how many hearts
 
   const openMenu = (note) => {
     sound.pause();
     menu ??= new CheckpointMenu({
-      title: `Paused. ${loaded.scenario.title}: start again from any checkpoint`,
-      checkpoints: checkpoints.list,
+      ...menuFor(loaded.scenario),
+      title: `Paused. ${loaded.scenario.title}`,
+      settings,
       leave: 'Carry on',
       leaving: 'Go on where you were',
       here: checkpoints.before(game.player),
@@ -104,17 +106,20 @@ async function play(loaded, audio, from) {
   const answer = (picked) => {
     if (picked?.leave) return carryOn();
     going = picked?.checkpoint.id;
+    left = picked?.hearts;
     showMenu();
   };
   const go = () => {
-    const there = checkpoints.reached.get(going);
-    if (there) {
-      game.startFrom(there);
-      carryOn();
-    } else if (checkpoints.failed) {
+    try {
+      const there = checkpoints.at(going);
+      if (there) {
+        game.startFrom(there, left);
+        carryOn();
+      } else if (menu) showMenu('One moment');
+    } catch (error) {
       going = null;
-      openMenu(`The game cannot get there: ${checkpoints.failed.message}`);
-    } else if (menu) showMenu('One moment');
+      openMenu(`The game cannot get there: ${error.message}`);
+    }
   };
 
   const { canvas } = screen;
