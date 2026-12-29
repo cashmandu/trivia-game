@@ -444,7 +444,7 @@
         "at the arch": {"at":[-21.4,5.6]},
         "in the four-door room": {"at":[-21.625,8.9]},
         "by the couple": {"at":[-12.9,14.9]},
-        "loop": {"at":[-11.75,20]},
+        "loop": {"at":[-12.35,20]},
         "inside picasso": {"at":[-33.4,5.2]},
         "inside van gogh": {"at":[15.9,5.2]},
         "inside monet": {"at":[-32,30.2]},
@@ -456,10 +456,9 @@
         "dealer and study": {"at":[-40.5,23.7],"floor":1.45},
         "over the fireplace": {"at":[-43.7,23.2],"floor":0.7,"look":[-40.5,1.3,23.7]},
         "in the elevator": {"at":[0,-0.9],"look":[0,1.55,2.2]},
-        "on the elevator": {"at":[0,-0.35]},
-        "on their wall": {"at":[-11.75,17.1],"floor":0.55,"look":[-15,1.45,17.1]},
         "at the klimt hallway": {"at":[-21.2,17.9],"look":[-35.2,1.6,16.8]},
-        "at the dali doors": {"at":[-24.1,23.2]}
+        "at the dali doors": {"at":[-24.1,23.2]},
+        "in their frame": {"at":[-11.65,17.1],"floor":0.42,"look":[-15,1.45,17.1]}
       },
       "water": [{"area":[-42.8,27.5,-33.4,35.5],"height":-0.12,"color":"#35c4c4","clear":3.4}],
       "shoals": {
@@ -5228,17 +5227,6 @@
           "facing": "north",
           "light": {"reach":4.5,"strength":1,"color":"#ffedd2","bounce":0.3,"aim":"down","spread":190}
         },
-        "empty shaft": {
-          "label": "Elevator shaft",
-          "shape": "model",
-          "size": [2.3,23,2.3],
-          "at": [0,-19,-0.78],
-          "facing": 0,
-          "color": "#3f4148",
-          "covers": false,
-          "hidden": true,
-          "model": "models/empty-elevator-shaft.json"
-        },
         "banana peel": {
           "label": "Banana peel",
           "shape": "model",
@@ -5248,21 +5236,6 @@
           "covers": false,
           "hidden": true,
           "model": "models/banana-peel.json"
-        },
-        "bull 1": {"label":"Bull","size":[1.5,1.6],"at":[-9.2,5.2],"color":"#4a3026","hidden":true},
-        "bull 2": {"label":"Bull","size":[1.5,1.6],"at":[-8,4.3],"color":"#3a2720","hidden":true},
-        "bull 3": {"label":"Bull","size":[1.5,1.6],"at":[-7.6,6.1],"color":"#5b3a2c","hidden":true},
-        "clingy piranha": {
-          "label": "Piranha",
-          "shape": "model",
-          "size": [0.13,0.195,0.282],
-          "on": "left arm",
-          "at": [0.135,-0.05,0],
-          "facing": 90,
-          "color": "#3a72bd",
-          "covers": false,
-          "hidden": true,
-          "model": "shared/models/piranha.json"
         },
         "picasso hallway light": {
           "label": "Lamp",
@@ -5787,7 +5760,18 @@
           "color": "#fff0d2",
           "model": "models/sign-bar.json",
           "light": {"color":"#ffe9c4","reach":3,"strength":0.9,"aim":[11,6,5.2],"spread":170,"bounce":0,"up":0.06}
-        }
+        },
+        "floor globe stand": {"label":"Globe on casters","shape":"model","size":[1.06,0.95,1.06],"at":[2.45,4.5],"color":"#5b3420","model":"models/floor-globe-stand.json"},
+        "floor globe": {"label":"Globe","shape":"model","size":[0.83,0.83,0.83],"at":[2.45,0.505,4.5],"color":"#7f97a8","model":"models/floor-globe.json","facing":"west"},
+        "rope post 5": {"like":"rope post 1","at":[-20.35,4.25]},
+        "rope post 6": {"like":"rope post 1","at":[-21.55,4.25]},
+        "rope post 7": {"like":"rope post 1","at":[-22.75,4.25]},
+        "velvet rope 4": {"like":"velvet rope 1","at":[-20.95,0.44,4.25],"facing":"north"},
+        "velvet rope 5": {"like":"velvet rope 1","at":[-22.15,0.44,4.25],"facing":"north"},
+        "turning frame wheel": {"label":"Brass wheel","shape":"model","size":[2.7,2.62,1],"at":[-12,17.1],"color":"#b98a45","model":"models/turning-frame-wheel.json","facing":"west"},
+        "turning frame": {"label":"Turning picture frame","shape":"model","size":[2.6,2.6,0.93],"at":[-11.895,17.1],"color":"#b8893f","model":"models/turning-frame.json","facing":"west"},
+        "turning frame switch": {"label":"Brass switch","shape":"model","size":[0.3,1.17,0.3],"at":[-12.35,15.45],"color":"#b98a45","model":"models/turning-frame-switch.json","facing":"west"},
+        "her head in the frame": {"label":"Her place in the frame","size":[0.1,0.1],"at":[-11.65,0,17.1],"hidden":true}
       }
     },
     "auction": {

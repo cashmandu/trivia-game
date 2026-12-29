@@ -204,21 +204,21 @@ The clue is his computer, which has the guest list on it, although one only sees
 
 *While he says that, she takes the card and holds it up.*
 
-**Carter:** Ooh, it matches my gloves! Thanks. Love the jacket.
+**Carter:** Ooh, it matches my gloves! Thanks. *(as she turns to go)* Love the jacket.
 
 *She walks around the counter to the elevator beside it.*
 
-**Carter:** *(whispering to the Director, looking down and away)* Okay, we’re in. (G)
-
-*She looks back at the concierge, over her shoulder. He is at his computer again.*
+**Carter:** *(whispering to the Director on the way)* Okay, we’re in.
 
 **Carter:** *(still whispering)* Why was he talking like that?
+
+*She holds the card to the reader while the Director answers. The light turns from red to green.*
 
 **Director:** Every guest gets a different language tonight. They’re trying to catch spies.
 
 **Carter:** *(still whispering)* Does that really work?
 
-*She holds the card to the reader. The light turns from red to green, a bell rings and the doors open.*
+*A bell rings and the doors open.*
 
 **Director:** Apparently not.
 
@@ -272,11 +272,11 @@ The clue is his computer, which has the guest list on it, although one only sees
 
 ## Arrival
 
-*A bell rings and the doors open. She steps out into the museum hall upstairs, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time.*
+*A bell rings and the doors open. She steps out into the museum hall upstairs, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time, and comes over while she looks around. Next to where he stops is a globe as high as a table, on casters.*
 
 ## Question ½: the admirer
 
-*The guest walks straight up to Carter and bows slightly.*
+*The guest bows slightly as she turns to him.*
 
 **Guest:** Madam, you look absolutely ravishing tonight.
 
@@ -312,14 +312,12 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I love that city
   - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
   - Director (scoffing), right after him: "Men."
 
-After every wrong answer the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." *That costs her a heart.*
-
-- **With a heart to spare:** Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
-- **Her last heart:** Carter: "Oh my God. I could, like, die."
-  - She backs away to the elevator with her eyes on him. The bell rings and the doors open behind her, but the elevator isn’t there.
-  - Carter: "Lobby, please."
-  - She takes one more step back and falls down the shaft, all the way to the ground floor.
-  - Director: "That was quick."
+- **After a wrong answer, with a heart to spare:** the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." *That costs her a heart.*
+  - Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
+- **After a wrong answer, with her last heart:** Guest, beside the globe: "Darling, show me."
+  - She spins it to find the country she just named, and takes hold of it to stop it. Marble doesn't stop.
+  - The stand tips, and the globe climbs over the rim on her side, rolls after her and stops on top of her, in front of the elevator.
+  - The bell rings. Elevator: "Going down."
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs.
 
@@ -333,11 +331,7 @@ After every wrong answer the guest scoffs, walks back to his group and stays tur
 
 **Carter:** Mm. Very… framed.
 
-*Then at one on the left, just as briefly.*
-
-**Carter:** Ooh. This one’s bigger.
-
-*She turns back to the hallway. In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
+*She walks on. In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
 
 **Carter:** *(laughing)* Who left a snack here? (G)
 
@@ -345,7 +339,7 @@ After every wrong answer the guest scoffs, walks back to his group and stays tur
 
 ## Question ⅔: the banana
 
-*She walks up to it. One hand takes hold of the banana, the other peels the tape down, and it comes off the canvas. She peels it, and takes one large bite. The guard hurries over, horrified, with his palm up.*
+*She walks up to it. One hand takes hold of the banana, the other rips the tape down, and it comes off the canvas. She peels it with two quick pulls, and takes one large bite. The guard hurries over, horrified, with his palm up.*
 
 **Guard:** Madam! That is a work of art! Do you have ANY idea what it’s worth? (G)
 
@@ -361,7 +355,7 @@ No timer. The room freezes. With a heart left, the story goes on to the four-doo
   - Carter (whispering to the Director): "I know you just made that up." (out loud) "Six point two million dollars?"
   - Guard: "At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"
   - Carter: "Mushy. Five out of eight. Here."
-  - *She takes a banana out of her purse and gives it to the guard, who tapes it to the canvas.*
+  - *She takes a banana out of her purse and gives it to the guard. He is still taping it to the canvas when she walks on.*
 - **C. $120,000**. Director: "A hundred and twenty thousand dollars."
   - Carter (whispering to the Director): "Haha no way." (out loud) "A hundred and twenty thousand?"
 - **D. $4.2 million**. Director: "Four point two million dollars."
@@ -373,10 +367,9 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
   - She walks off and slips on the peel of the first banana. *She loses a heart.*
   - Carter, on her back: "Ow. Who left THAT there?"
   - Guard: "Madam. That was YOU."
-- **Her last heart:** Hooves come closer. Guard, taking his hand down: "They’re early."
-  - Three bulls charge down the hallway. *Until there is a picture of a bull, they are boxes with a label.*
-  - Carter: "Aw, cows!"
-  - They run her over.
+- **Her last heart:** Carter: "The old one was mushy anyways."
+  - She walks off, slips on the peel and grabs the brass post of the velvet rope to steady herself. For a moment it holds. Then it comes along.
+  - From the floor she watches the post turn over in the air, once, and come down on her with its heavy foot first.
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too.
 
@@ -384,7 +377,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
 
 ## Blending in
 
-*Behind the arch is the four-door room, a big white gallery. She stops just inside.*
+*Behind the arch is the four-door room, a big white gallery. She looks around just inside, while the Director talks.*
 
 **Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
 
@@ -394,7 +387,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
 
 **Carter:** That was *one* time.
 
-*She walks up to a baron and a baroness, who are in the middle of bragging.*
+*While they talk she walks up to a baron and a baroness, who are in the middle of bragging. On the wall beside them a big gold picture frame hangs in a wheel, without a picture.*
 
 **Baroness:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
 
@@ -423,16 +416,11 @@ No timer. The room freezes. With a heart left, the story goes on whatever the an
 After every wrong answer:
 
 - Baroness: "She must be very rich."
-- Baron, after a sip: "Or just thick, darling." *That costs her a heart.*
-- **With a heart to spare:** the couple chat on, and the phone rings.
-- **Her last heart:** Baroness: "We’ll take her."
-  - Carter: "Take me where?"
-  - It goes dark for a moment. Then she hangs on a wall, and the Baron and the Baroness stand in front of her and look at her, as they did with the Pollock.
-  - Baron: "Hm." They turn her by a quarter.
-  - Baroness: "No." Another quarter, and she is upside down.
-  - Baron: "No." And another.
-  - Carter: "I’m, like, super dizzy."
-  - Baroness: "It’s no help."
+- **With a heart to spare:** Baron, after a sip: "Or just thick, darling." *That costs her a heart.* The couple chat on, and the phone rings.
+- **Her last heart:** Baroness: "You have to see what half a million gets you. Stand there."
+  - Carter steps up into the empty gold frame, which is the front of a box of red velvet, and looks out of it like a portrait. Its clamps close, and the frame turns with her by a quarter.
+  - Baron, his head on one side: "Hm." Another quarter, and she is upside down.
+  - Baron: "No. Still no help." The frame turns on.
 
 **Punchline:** Seventy and a half million, frames included. The frames have more depth.
 

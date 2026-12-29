@@ -187,7 +187,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `swarm` | A shoal of fish closes in on something and circles it. With `bite` they dart in one after another. See [Water and fish](#water-and-fish) |
 | `spill` | Something spreads through water as a cloud, such as blood |
 | `swell` | A thing grows or shrinks about its middle, and its light with it: a balloon, a flame, a lamp coming on. `"hits": true` for an airbag, which knocks her head back |
-| `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning. With `"falls": true`, a `topple` goes the way something tall really does: hardly at first, then all at once, with a small bounce |
+| `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning. With `"degrees"` a `spin` turns just so far and stands still again, in step with a `look` of the same `seconds`. With `"falls": true`, a `topple` goes the way something tall really does: hardly at first, then all at once, with a small bounce |
 | `steam` | Steam or smoke shoots out, slows down, swells, rises, and rolls along a floor or ceiling |
 | `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
 | `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat. With `"evenly": true` it neither starts nor stops, for what is already drifting. A part does it on what it belongs to: a car window going down into its door |

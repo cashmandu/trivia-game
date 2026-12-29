@@ -32,9 +32,9 @@ Seven questions, and three hearts. A wrong answer costs Carter a heart, and she 
 | --- | --- | --- | --- | --- | --- | --- |
 | −1 | In the car, on the way | What is a cornucopia? | A. A horn full of fruit and flowers | 15 seconds | Only talk: Carter finds out and gives the Director a piece of his mind | Can't happen yet |
 | 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening sir, what is your name? | 15 seconds | Only talk: he puts Carter down, very politely | He takes Carter for a spy and shoots. For now only from the "Deaths" list, because just one question comes before it |
-| ½ | Museum hall, upstairs | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | The admirer despises her | She backs away into the elevator, which isn't there |
-| ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | The guard corrects her, and she slips on the peel | The bulls he was talking about |
-| ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | The couple take her for rich, or thick | They hang her on the wall and turn her all four ways |
+| ½ | Museum hall, upstairs | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | The admirer despises her | He has her show him the country on a marble globe, and it falls on her |
+| ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | The guard corrects her, and she slips on the peel | She pulls the rope over as she slips, and its brass post lands on her |
+| ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | The couple take her for rich, or thick | They try her in a turning picture frame, all four ways |
 | 2 | Conservation salon | What gave Dalí the idea for melting watches? | B. Camembert cheese | None | Too heavy for the nail, out of the press without her nails, or awake again | Rolled in canvas, shredded in a paper press, or put to sleep |
 | 3 | Auction | Which lot is XLIV? | D. Lot 44 | 10 seconds | There is none: this one takes all her hearts | A piano, a clock with explosives, a crocodile, or the Curator's hand |
 

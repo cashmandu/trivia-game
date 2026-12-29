@@ -121,7 +121,7 @@ Cashus's idea of 28 December 2026: questions at a more even rate, and "each wron
 - **One heart comes back** when the dealer hires her, after the melting watches.
 - **The last question takes all of them at once,** and the Director says so before it.
 - **Without hearts she starts that part again,** with all three: the car, the gala or the salon. That is up to four minutes back.
-- **The admirer, the banana and the couple cost a heart too.** So each of them can kill her now: an empty elevator shaft, three bulls, and a place on the wall between a Rothko and a Pollock.
+- **The admirer, the banana and the couple cost a heart too.** So each of them can kill her now: a marble globe, the brass post of a velvet rope, and a picture frame that turns. (On the first day it was an empty elevator shaft, three bulls and a place on the wall. Cashus chose the new three on 29 December 2026, and the old ones are [kept](story/mission-1/saved-for-later.md#changed-since-the-first-version).)
 - **One easy question comes before the concierge** (since the New York script; before that there were two, so that he could still kill her). With three hearts nobody can die before the third question. So his two deaths only show from the "Deaths" list of the start screen, with one heart. The first question comes after 42 seconds.
 - **Not chosen:** four hearts, which would let about four in ten finish on the first try. With three it is about one in four. Both are guesses.
 - **Claude chose** the two questions, all the new words and what happens to her in the new endings. They are easy to change.

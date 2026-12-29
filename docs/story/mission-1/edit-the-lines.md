@@ -296,13 +296,12 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **DIRECTOR:** Weird. Anyways… {continues on to next line} | **DIRECTOR:** Weird. Anyways… {continues on to next line} |
 
-**Her last heart:** the elevator doors open behind her, but the elevator isn’t there.
+**Her last heart:** he doesn’t say that, but has her show him the country on a big marble globe, which falls on her.
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Oh my God. I could, like, die. [backs away to the elevator with her eyes on him] | **CARTER:** Oh my God. I could, like, die. [backs away to the elevator with her eyes on him] |
-| **CARTER:** Lobby, please. [falls down the empty shaft] | **CARTER:** Lobby, please. [falls down the empty shaft] |
-| **DIRECTOR:** That was quick. | **DIRECTOR:** That was quick. |
+| **GUEST:** Darling, show me. [rolls a big globe up to her, she spins it, and it falls on her] | **GUEST:** Darling, show me. [rolls a big globe up to her, she spins it, and it falls on her] |
+| **ELEVATOR:** Going down. | **ELEVATOR:** Going down. |
 
 ### The right answer
 
@@ -321,7 +320,6 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **DIRECTOR:** Go look at some art, Carter, before somebody asks what you’re doing here. | **DIRECTOR:** Go look at some art, Carter, before somebody asks what you’re doing here. |
 | **CARTER:** Mm. Very… framed. | **CARTER:** Mm. Very… framed. |
-| **CARTER:** Ooh. This one’s bigger. | **CARTER:** Ooh. This one’s bigger. |
 | **CARTER:** {laughs} Who left a snack here? | **CARTER:** {laughs} Who left a snack here? |
 | **GUARD:** Madam! That is a work of art! Do you have ANY idea what it’s worth? | **GUARD:** Madam! That is a work of art! Do you have ANY idea what it’s worth? |
 | **CARTER:** (whispers) Oops, how much was that banana? | **CARTER:** (whispers) Oops, how much was that banana? |
@@ -366,12 +364,11 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Ow. Who left THAT there? | **CARTER:** Ow. Who left THAT there? |
 | **GUARD:** Madam. That was YOU. | **GUARD:** Madam. That was YOU. |
 
-**Her last heart:** three bulls charge down the hallway.
+**Her last heart:** she grabs the brass post of the velvet rope as she slips, and it comes down on her.
 
 | Original | Your version |
 | --- | --- |
-| **GUARD:** They’re early. | **GUARD:** They’re early. |
-| **CARTER:** Aw, cows! | **CARTER:** Aw, cows! |
+| **CARTER:** The old one was mushy anyways. [slips on the peel, holds on to a post of the rope, and it comes along] | **CARTER:** The old one was mushy anyways. [slips on the peel, holds on to a post of the rope, and it comes along] |
 
 ### Answer B: $6.2 million (right)
 
@@ -424,21 +421,20 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **BARONESS:** She must be very rich. | **BARONESS:** She must be very rich. |
-| **BARON:** Or just thick, darling. | **BARON:** Or just thick, darling. |
 
 **With a heart to spare:** they go on with the small talk below.
 
-**Her last heart:** they hang her on the wall and turn her all four ways, like the Pollock.
+| Original | Your version |
+| --- | --- |
+| **BARON:** Or just thick, darling. | **BARON:** Or just thick, darling. |
+
+**Her last heart:** they try her in a picture frame that turns, all four ways, like the Pollock.
 
 | Original | Your version |
 | --- | --- |
-| **BARONESS:** We’ll take her. | **BARONESS:** We’ll take her. |
-| **CARTER:** Take me where? | **CARTER:** Take me where? |
-| **BARON:** Hm. | **BARON:** Hm. |
-| **BARONESS:** No. | **BARONESS:** No. |
-| **BARON:** No. | **BARON:** No. |
-| **CARTER:** I’m, like, super dizzy. | **CARTER:** I’m, like, super dizzy. |
-| **BARONESS:** It’s no help. | **BARONESS:** It’s no help. |
+| **BARONESS:** You have to see what half a million gets you. Stand there. [Carter steps into the frame] | **BARONESS:** You have to see what half a million gets you. Stand there. [Carter steps into the frame] |
+| **BARON:** Hm. [the frame turns her on her side] | **BARON:** Hm. [the frame turns her on her side] |
+| **BARON:** No. Still no help. [upside down] | **BARON:** No. Still no help. [upside down] |
 
 ### Answer A: $70.5 million (right)
 

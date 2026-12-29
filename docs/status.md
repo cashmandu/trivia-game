@@ -52,7 +52,6 @@ Look at the [open pull requests](https://github.com/cashmandu/trivia-game/pulls)
 | Voices for everybody. Nothing has voices yet, the new beginning of Lot 13 included | Not decided who | Subtitles, with mouths that move for as long as the line takes |
 | A sound for gunshots, and for a few other things. `npm run check` lists them as "to do" | Shared sounds: Granite | Silence |
 | Somebody who listens to the sounds of Lot 13's new beginning, and to those of the hearts and the new endings | Not decided who | The sounds as the code made them |
-| A picture of a bull running at us, for the banana's last heart in Lot 13 | Cashus makes the picture | Three boxes that say "bull" |
 | Four more questions for the longest waits in Lot 13 | Cashus says when | The longest wait, from the concierge to the admirer, is a little over two minutes |
 | How Lot 13 goes on after the chase | Cashus | The picture goes black, and one can start again |
 | Pictures for the six paintings in Lot 13's art hallway | Cashus makes the pictures | Frames with a number on them |
