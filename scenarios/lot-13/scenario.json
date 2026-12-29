@@ -57,13 +57,6 @@
         "side": "left",
         "looks": {"resting":"art/phone.png","ringing":{"art":"art/phone-ringing.png","frames":2,"framesPerSecond":8},"answered":"art/phone-off.png"}
       },
-      "invitation": {
-        "kind": "letter",
-        "side": "right",
-        "art": "art/invitation-picture.png",
-        "looks": {"sealed":"art/letter.png","read":"art/letter-read.png","open":"art/card.png"},
-        "text": "It waits behind the artist’s door.\nOne of four. Come alone."
-      },
       "catalogue": {
         "kind": "letter",
         "side": "right",
@@ -1478,10 +1471,9 @@
             {"waitFor":"phone.answered"},
             {"pause":0.3},
             {"speaker":"director","line":"You’re late."},
-            {"speaker":"informant","line":"I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go."},
+            {"speaker":"informant","line":"I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go."},
             {"desk":"hangUp","item":"phone"},
-            {"pause":0.6},
-            {"desk":"deliver","item":"invitation"}
+            {"pause":0.6}
           ]
         },
         {"move":"pose","thing":"baroness","pose":"stand","seconds":0},
@@ -1498,482 +1490,22 @@
         {"speaker":"director","line":"No, the doors."},
         {"pause":1},
         {"speaker":"director","line":"Carter. Doors."},
-        {"move":"look","at":"doors"},
-        {"waitFor":"invitation.closed"}
-      ],
-      "next": "doors"
-    },
-    "doors": {
-      "beats": [
-        {"speaker":"carter","line":"Okay, so many doors. Which room do I take, babe?"}
-      ],
-      "question": {
-        "prompt": "Who painted the melting clocks?",
-        "correct": "C",
-        "options": [
-          {"id":"A","label":"Pablo Picasso","reply":"Picasso. First door.","next":"bust"},
-          {"id":"B","label":"Vincent van Gogh","reply":"Van Gogh. Second door.","next":"sunflower"},
-          {"id":"C","label":"Salvador Dalí","reply":"Dalí. Third door.","next":"the third door"},
-          {"id":"D","label":"Claude Monet","reply":"Monet. Last door.","next":"lilies"}
-        ]
-      },
-      "explanation": "Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes."
-    },
-    "bust": {
-      "beats": [
-        {
-          "together": [
-            {"inOrder":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"pause":5},{"sound":"shared/sounds/heels-5-steps.mp3"}]},
-            {"move":"walk","to":"outside picasso","look":[-27,1.22,10.8]},
-            {
-              "inOrder": [
-                {"pause":6.9},
-                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"picasso door handle","pose":"grip","onward":true},
-                {
-                  "together": [
-                    {"sound":"shared/sounds/door-open.mp3"},
-                    {"move":"unlatch","thing":"picasso door","by":"right arm","handle":"picasso door handle","degrees":40,"onward":true},
-                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside picasso","look":"marble head"}]}]}
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"speaker":"carter","line":"Oh my God, both his eyes are on me."},
-        {"move":"look","at":"large painting"},
-        {"pause":0.3},
-        {"move":"look","at":"tall vase"},
-        {"pause":0.3},
-        {"move":"look","at":"red button"},
+        {"note":"a glance down the hallway beside it","move":"walk","to":"at the klimt hallway","look":[-35.2,1.6,16.8],"heels":true},
         {"pause":0.5},
-        {"speaker":"carter","line":"I think it’s interactive."},
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"at the button","look":[-32.77,1.15,10.57],"lookOver":1}]},
-        {"move":"reach","thing":"right arm","to":[-32.68,1.14,10.4],"pose":"point"},
-        {"pause":0.25},
-        {
-          "together": [
-            {"move":"reach","thing":"right arm","to":[-32.755,1.14,10.4]},
-            {"inOrder":[{"pause":0.1},{"move":"slide","thing":"red button","to":[-32.81,1.085,10.4],"seconds":0.1}]}
-          ]
-        },
-        {"pause":0.35},
-        {"together":[{"move":"reach","thing":"right arm","away":true},{"move":"walk","to":"back from the bust","look":"marble head","heels":true}]},
-        {"together":[{"move":"swing","thing":"marble head","degrees":4,"times":3,"seconds":1.2},{"speaker":"carter","line":"Aw, he’s falling for me."}]},
-        {
-          "together": [
-            {"move":"slide","thing":"spring","to":[-33.35,1.36,10.4],"seconds":0.2},
-            {"move":"launch","thing":"marble head","onto":"camera","lean":50,"seconds":1.08},
-            {"inOrder":[{"move":"look","at":"marble head","hurry":true,"seconds":0.67},{"move":"look","at":"marble head","hurry":true,"seconds":0.41}]}
-          ]
-        },
-        {"spared":"nose to nose"},
-        {
-          "together": [
-            {"heart":"lose"},
-            {"sound":"audio/body-thud.mp3"},
-            {"move":"shatter","thing":"marble head","from":"camera","count":60,"speed":3,"seconds":2},
-            {"move":"burst","at":"marble head","color":"#eae1c6","art":"art/debris-marble.png","frames":3,"size":0.07,"count":50,"speed":3},
-            {"move":"cover","with":"cracks","art":"art/lens-cracks.png","amount":0.55,"seconds":0.1},
-            {"move":"cover","with":"blood","art":"art/lens-blood.png","amount":0.6,"seconds":0.5},
-            {"move":"tumble","to":[-29.7,10.45],"turns":0,"facing":8,"seconds":0.8}
-          ]
-        },
-        {"move":"cover","with":"dark","seconds":0.5}
+        {"move":"look","at":"gallery guard's face"}
       ],
-      "result": "failure",
-      "explainFrom": "doors"
+      "next": "the dali doors"
     },
-    "nose to nose": {
-      "beats": [
-        {
-          "note": "it knocks her down and lands in front of her, the right way up",
-          "together": [
-            {"sound":"audio/body-thud.mp3"},
-            {"heart":"lose"},
-            {"move":"face","face":"shocked"},
-            {"move":"tumble","to":[-29.9,10.45],"turns":0,"facing":24,"seconds":0.7},
-            {"move":"drop","thing":"marble head","to":[-31.35,0,10.45],"lean":-50,"bounce":0.15}
-          ]
-        },
-        {"pause":0.8},
-        {"speaker":"carter","line":"Okay. Let’s just be friends."},
-        {"together":[{"move":"rise","to":[-29.3,10.4],"look":[-31.35,0.95,10.45]},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
-        {"move":"walk","to":[-25.45,12],"heels":true,"via":["outside picasso"],"look":[-25.45,1.6,20]}
-      ],
-      "next": "third door, Carter"
-    },
-    "sunflower": {
-      "beats": [
-        {
-          "together": [
-            {"inOrder":[{"sound":"shared/sounds/heels-7-steps.mp3"},{"pause":3.5},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
-            {"move":"walk","to":"outside van gogh","look":[-27,1.22,17.2]},
-            {
-              "inOrder": [
-                {"pause":5.9},
-                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"van gogh door handle","pose":"grip","onward":true},
-                {
-                  "together": [
-                    {"sound":"shared/sounds/door-open.mp3"},
-                    {"move":"unlatch","thing":"van gogh door","by":"right arm","handle":"van gogh door handle","degrees":40,"onward":true},
-                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside van gogh","look":"machine face"}]}]}
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"move":"look","at":[-30.03,0.67,15.8]},
-        {"pause":1.1},
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"stand here","look":"machine face","lookOver":1}]},
-        {"speaker":"carter","line":"Oh my God, you got me flowers?"},
-        {
-          "together": [
-            {"speaker":"carter","line":"Loves me. Loves me not. Loves…"},
-            {"move":"spin","thing":"machine face","speed":420,"seconds":2},
-            {"move":"swing","thing":"left leaf","degrees":16,"times":3,"seconds":2},
-            {"move":"swing","thing":"right leaf","degrees":-16,"times":3,"seconds":2},
-            {"inOrder":[{"pause":0.2},{"move":"slide","thing":"petal 1","to":[-35.06,2.48,16.8],"seconds":0.18}]},
-            {"inOrder":[{"pause":0.36},{"move":"slide","thing":"petal 2","to":[-35.06,2.359,16.35],"seconds":0.18}]},
-            {"inOrder":[{"pause":0.52},{"move":"slide","thing":"petal 3","to":[-35.06,2.03,16.021],"seconds":0.18}]},
-            {"inOrder":[{"pause":0.68},{"move":"slide","thing":"petal 4","to":[-35.06,1.581,15.901],"seconds":0.18}]},
-            {"inOrder":[{"pause":0.84},{"move":"slide","thing":"petal 5","to":[-35.06,1.131,16.021],"seconds":0.18}]},
-            {"inOrder":[{"pause":1},{"move":"slide","thing":"petal 6","to":[-35.06,0.802,16.35],"seconds":0.18}]},
-            {"inOrder":[{"pause":1.16},{"move":"slide","thing":"petal 7","to":[-35.06,0.681,16.8],"seconds":0.18}]},
-            {"inOrder":[{"pause":1.32},{"move":"slide","thing":"petal 8","to":[-35.06,0.802,17.25],"seconds":0.18}]},
-            {"inOrder":[{"pause":1.48},{"move":"slide","thing":"petal 9","to":[-35.06,1.131,17.579],"seconds":0.18}]},
-            {"inOrder":[{"pause":1.64},{"move":"slide","thing":"petal 10","to":[-35.06,1.581,17.7],"seconds":0.18}]},
-            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"petal 11","to":[-35.06,2.03,17.579],"seconds":0.18}]},
-            {"inOrder":[{"pause":1.96},{"move":"slide","thing":"petal 12","to":[-35.06,2.359,17.25],"seconds":0.18}]}
-          ]
-        },
-        {"pause":0.25},
-        {
-          "together": [
-            {"move":"hide","thing":"petal 1"},
-            {"move":"hide","thing":"petal 2"},
-            {"move":"hide","thing":"petal 3"},
-            {"move":"hide","thing":"petal 4"},
-            {"move":"hide","thing":"petal 5"},
-            {"move":"hide","thing":"petal 6"},
-            {"move":"hide","thing":"petal 7"},
-            {"move":"hide","thing":"petal 8"},
-            {"move":"hide","thing":"petal 9"},
-            {"move":"hide","thing":"petal 10"},
-            {"move":"hide","thing":"petal 11"},
-            {"move":"hide","thing":"petal 12"},
-            {"move":"appear","thing":"petal wheel"}
-          ]
-        },
-        {"spared":"bangs"},
-        {"move":"spin","thing":"petal wheel","speed":480,"seconds":0.5},
-        {"move":"spin","thing":"petal wheel","speed":1600,"seconds":0.6},
-        {
-          "together": [
-            {"move":"ricochet","thing":"petal wheel","over":[-34.5,0,16.8],"to":[-30.338,0.97,16.8],"seconds":0.84},
-            {"move":"look","at":[-33.2,1,16.8]},
-            {"inOrder":[{"pause":0.7},{"heart":"lose"}]},
-            {
-              "inOrder": [
-                {"pause":0.42},
-                {"move":"burst","at":[-34.6,0.03,16.8],"color":"#ffdf9a","size":0.035,"count":45,"speed":3.4,"seconds":0.1,"form":"ball","lasts":0.45,"bounces":0.4,"streaks":0.035}
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":0.68},
-                {"together":[{"sound":"audio/body-thud.mp3"},{"move":"cover","with":"blood","art":"art/lens-blood.png","amount":0.45,"seconds":0.4}]}
-              ]
-            },
-            {"inOrder":[{"pause":0.85},{"move":"hide","thing":"petal wheel"}]},
-            {
-              "inOrder": [
-                {"pause":0.7},
-                {"move":"appear","thing":"severed legs"},
-                {"move":"burst","at":[-30.2,1.02,16.8],"color":"#a3121a","size":0.05,"count":120,"speed":2.6,"seconds":0.1,"form":"drop","streaks":0.04},
-                {"move":"keel","to":[-29.05,18.05],"look":[-30.2,0.68,16.75],"slip":0.65,"seconds":2.2}
-              ]
-            }
-          ]
-        },
-        {"sound":"audio/body-thud.mp3"},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":18,"speed":2.2,"seconds":0.3,"form":"drop","streaks":0.04},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":12,"speed":1.9,"seconds":0.35,"form":"drop","streaks":0.04},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":16,"speed":2.1,"seconds":0.3,"form":"drop","streaks":0.04},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":12,"speed":1.8,"seconds":0.4,"form":"drop","streaks":0.04},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":12,"speed":1.7,"seconds":0.45,"form":"drop","streaks":0.04},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":8,"speed":1.4,"seconds":0.5,"form":"drop","streaks":0.04},
-        {"move":"burst","at":[-30.2,1.06,16.8],"color":"#a3121a","size":0.034,"count":5,"speed":1,"seconds":0.8,"form":"drop","streaks":0.04},
-        {"move":"cover","with":"dark","seconds":0.6}
-      ],
-      "result": "failure",
-      "explainFrom": "doors"
-    },
-    "bangs": {
-      "beats": [
-        {
-          "together": [
-            {"move":"appear","thing":"petal on the floor"},
-            {"move":"spin","thing":"petal wheel","speed":480,"seconds":1.2},
-            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"Ooh, you dropped one."}]}
-          ]
-        },
-        {
-          "note": "down for the petal, just as the wheel comes over",
-          "together": [
-            {"move":"walk","to":"down at the petal","look":"petal on the floor","seconds":1.3},
-            {
-              "inOrder": [
-                {"move":"spin","thing":"petal wheel","speed":1600,"seconds":0.75},
-                {"move":"ricochet","thing":"petal wheel","over":[-34.2,0,16.8],"to":[-28.75,1.3,16.8],"seconds":0.95},
-                {"together":[{"sound":"audio/body-thud.mp3"},{"move":"shatter","thing":"petal wheel","count":16,"speed":3}]}
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":1.58},
-                {
-                  "together": [
-                    {"heart":"lose"},
-                    {"move":"face","face":"shocked"},
-                    {"move":"appear","thing":"lock of hair"},
-                    {"move":"flutter","thing":"lock of hair","to":[-31.25,0.04,16.62],"swing":0.12}
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"pause":0.7},
-        {"together":[{"move":"rise","to":"stand here","look":[-35,1.5,16.8]},{"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]}]},
-        {"speaker":"carter","line":"Did I just get bangs?"},
-        {"move":"walk","to":[-25.45,18.6],"heels":true,"via":["outside van gogh"],"look":[-25.45,1.6,23]}
-      ],
-      "next": "third door, Carter"
-    },
-    "lilies": {
-      "beats": [
-        {
-          "together": [
-            {"inOrder":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"pause":5},{"sound":"shared/sounds/heels-5-steps.mp3"}]},
-            {"move":"walk","to":"outside monet","look":[-27,1.22,30]},
-            {
-              "inOrder": [
-                {"pause":7.05},
-                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"monet door handle","pose":"grip","onward":true},
-                {
-                  "together": [
-                    {"sound":"shared/sounds/door-open.mp3"},
-                    {"move":"unlatch","thing":"monet door","by":"right arm","handle":"monet door handle","degrees":40,"onward":true},
-                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"inside monet","look":"pale wisteria"}]}]}
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"pause":0.4},
-        {"move":"swarm","shoal":"piranhas","around":[-34.5,-0.12,30.7]},
-        {
-          "together": [
-            {"inOrder":[{"sound":"shared/sounds/heels-7-steps.mp3"},{"pause":3.5},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
-            {"move":"walk","via":["foot of the bridge","up the bridge"],"to":"on the bridge","look":"pond"}
-          ]
-        },
-        {"speaker":"carter","line":"Whoaaa, those are real fish!"},
-        {"move":"look","at":[-34.4,-0.12,31]},
-        {"move":"face","face":"worried"},
-        {"speaker":"carter","line":"Are those piranhas?"},
-        {"pause":0.5},
-        {
-          "together": [
-            {"move":"sink","thing":"plank 1","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 2","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 3","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 4","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 5","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 6","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 7","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 8","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 9","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 10","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 11","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 12","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"plank 13","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"beam 1","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"beam 2","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"rail 1","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"rail 2","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"rail 3","metres":0.09,"seconds":0.12},
-            {"move":"sink","thing":"rail 4","metres":0.09,"seconds":0.12},
-            {"move":"sink","metres":0.09,"seconds":0.12},
-            {
-              "move": "burst",
-              "at": [-34.2,0.6,31.6],
-              "color": "#7a5a3c",
-              "art": "art/debris-splinters.png",
-              "frames": 6,
-              "size": 0.12,
-              "count": 16,
-              "speed": 1.6,
-              "seconds": 0.1
-            }
-          ]
-        },
-        {"pause":0.55},
-        {
-          "together": [
-            {"sound":"audio/body-thud.mp3"},
-            {"move":"shatter","thing":"plank 1","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 2","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 3","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 4","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 5","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 6","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 7","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 8","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 9","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 10","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 11","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 12","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"plank 13","from":[-34.2,0.9,32.2],"count":1,"speed":2.2},
-            {"move":"shatter","thing":"beam 1","from":[-34.2,0.9,32.2],"count":1,"speed":1.6},
-            {"move":"shatter","thing":"beam 2","from":[-34.2,0.9,32.2],"count":1,"speed":1.6},
-            {"move":"shatter","thing":"rail 1","from":[-34.2,0.9,32.2],"count":1,"speed":1.6},
-            {"move":"shatter","thing":"rail 2","from":[-34.2,0.9,32.2],"count":1,"speed":1.6},
-            {"move":"shatter","thing":"rail 3","from":[-34.2,0.9,32.2],"count":1,"speed":1.6},
-            {"move":"shatter","thing":"rail 4","from":[-34.2,0.9,32.2],"count":1,"speed":1.6},
-            {"move":"face","face":"shocked"},
-            {"move":"sink","metres":2.9,"seconds":0.76},
-            {
-              "inOrder": [
-                {"pause":0.55},
-                {"move":"burst","at":[-34.2,-0.05,31.6],"color":"#dff2f0","size":0.05,"count":90,"speed":3.4,"seconds":0.1,"form":"drop","streaks":0.04},
-                {"move":"swarm","shoal":"piranhas","around":"camera","bite":true}
-              ]
-            }
-          ]
-        },
-        {"spared":"clingy"},
-        {
-          "together": [
-            {"inOrder":[{"move":"look","at":[-34.5,-0.6,28],"seconds":1},{"move":"look","at":[-34.4,-0.76,30.2],"seconds":0.8}]},
-            {"inOrder":[{"pause":0.9},{"heart":"lose"}]},
-            {"inOrder":[{"pause":0.5},{"move":"spill","at":[-34.3,-0.3,31.7],"metres":2.4,"seconds":6}]},
-            {
-              "inOrder": [
-                {"pause":0.9},
-                {"together":[{"move":"sink","metres":-0.92,"seconds":0.8},{"inOrder":[{"pause":0.6},{"speaker":"carter","line":"Not my blowout!"}]}]},
-                {"move":"burst","at":[-34.3,-0.05,31.2],"color":"#a3121a","size":0.022,"count":70,"speed":2.8,"seconds":0.5,"form":"drop","streaks":0.04},
-                {
-                  "together": [
-                    {"move":"burst","at":[-34,-0.05,31.1],"color":"#a3121a","size":0.022,"count":60,"speed":2.4,"seconds":0.5,"form":"drop","streaks":0.04},
-                    {"move":"cover","with":"blood","art":"art/lens-blood.png","amount":0.5,"seconds":0.5}
-                  ]
-                },
-                {"move":"burst","at":[-34.4,-0.05,31.2],"color":"#a3121a","size":0.022,"count":60,"speed":2.6,"seconds":0.6,"form":"drop","streaks":0.04},
-                {"move":"sink","metres":0.85,"seconds":1.5}
-              ]
-            }
-          ]
-        },
-        {"pause":0.6},
-        {"move":"cover","with":"dark","seconds":0.7}
-      ],
-      "result": "failure",
-      "explainFrom": "doors"
-    },
-    "clingy": {
-      "beats": [
-        {
-          "together": [
-            {"inOrder":[{"move":"look","at":[-34.4,-0.5,30.5],"hurry":true},{"pause":0.1},{"move":"look","at":[-30.3,0.6,30.6],"hurry":true}]},
-            {"inOrder":[{"pause":0.7},{"heart":"lose"},{"pause":0.2},{"speaker":"carter","line":"Not my blowout!"}]},
-            {"move":"burst","at":[-34.3,-0.05,31.2],"color":"#dff2f0","size":0.04,"count":70,"speed":2.8,"seconds":0.8,"form":"drop","streaks":0.04}
-          ]
-        },
-        {
-          "note": "she has never swum faster",
-          "together": [
-            {"sound":"audio/splashing-steps.mp3"},
-            {"move":"walk","to":[-31.75,30.9],"look":[-24.4,0.3,27],"hurry":true},
-            {"move":"swarm","shoal":"piranhas","around":[-34.5,-0.12,30.7]}
-          ]
-        },
-        {"together":[{"move":"rise","to":[-29.2,30.4],"look":[-21,1.4,29.3]},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
-        {"move":"look","at":[-33,0.7,31]},
-        {
-          "together": [
-            {"move":"appear","thing":"clingy piranha"},
-            {"move":"swing","thing":"clingy piranha","degrees":16,"times":9,"seconds":4.6},
-            {"move":"reach","thing":"left arm","inFront":[-0.1,-0.09,0.44],"pose":"spread"},
-            {"inOrder":[{"pause":1.4},{"speaker":"carter","line":"It’s not going to work out."}]}
-          ]
-        },
-        {
-          "note": "and back it goes",
-          "together": [
-            {"move":"reach","thing":"left arm","away":true,"hurry":true},
-            {
-              "inOrder": [
-                {"pause":0.35},
-                {"move":"appear","thing":"flying piranha"},
-                {"move":"throw","thing":"flying piranha","at":[-33.4,-0.1,31.1],"arc":0.9,"turns":1.5,"seconds":0.9},
-                {
-                  "together": [
-                    {"move":"hide","thing":"flying piranha"},
-                    {"move":"burst","at":[-33.4,-0.05,31.1],"color":"#dff2f0","size":0.045,"count":60,"speed":2.6,"seconds":0.1,"form":"drop","streaks":0.04}
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {"pause":0.5},
-        {"move":"walk","to":[-25.45,28.4],"heels":true,"via":["inside monet","outside monet"],"look":[-25.45,1.6,24]}
-      ],
-      "next": "third door, Carter"
-    },
-    "third door, Carter": {
+    "the dali doors": {
       "beats": [
         {"move":"face","face":"calm"},
+        {"speaker":"carter","line":"This has to be it. It’s, like, the only door with a security detail."},
         {
           "together": [
-            {"through":"dali door","via":[[-25.25,23.35]],"to":"in front of the guard","look":[-36.5,1.55,23.2],"heels":true},
-            {"inOrder":[{"pause":0.4},{"speaker":"director","line":"Third door, Carter. The melting ones."}]}
+            {"move":"walk","to":"at the dali doors","look":"gallery guard's face","heels":true,"sights":["gallery guard's face"]},
+            {"inOrder":[{"pause":0.6},{"speaker":"director","line":"It’s the only door, Carter."}]}
           ]
-        }
-      ],
-      "next": "salon"
-    },
-    "the third door": {
-      "beats": [
-        {
-          "together": [
-            {"inOrder":[{"sound":"shared/sounds/heels-7-steps.mp3"},{"pause":3.5},{"sound":"shared/sounds/heels-6-steps.mp3"}]},
-            {"move":"walk","to":"outside dali","look":[-27,1.22,23.6]},
-            {
-              "inOrder": [
-                {"pause":5.95},
-                {"move":"reach","thing":"right arm","to":[-0.085,0.12,-0.13],"on":"dali door handle","pose":"grip","onward":true},
-                {
-                  "together": [
-                    {"sound":"shared/sounds/door-open.mp3"},
-                    {"move":"unlatch","thing":"dali door","by":"right arm","handle":"dali door handle","degrees":40,"onward":true},
-                    {"inOrder":[{"pause":0.4},{"together":[{"sound":"shared/sounds/heels-10-steps.mp3"},{"move":"walk","to":"in front of the guard","look":[-36.5,1.55,23.2]}]}]}
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "next": "salon"
-    },
-    "salon": {
-      "chapter": "the salon",
-      "beats": [
+        },
         {"move":"pose","thing":"gallery guard","pose":"palm"},
         {"pause":1.2},
         {"move":"pose","thing":"gallery guard","pose":"stand"},
@@ -1983,11 +1515,27 @@
         {"pause":0.3},
         {"move":"pose","thing":"gallery guard","pose":"surrender","seconds":0.7},
         {"pause":1},
-        {"together":[{"move":"slide","thing":"gallery guard","to":[-36.2,24.7]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-36.4,1.5,24]}]}]},
+        {"together":[{"move":"slide","thing":"gallery guard","to":[-25.7,24.7]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-26.3,1.5,24.3]}]}]},
         {"move":"pose","thing":"gallery guard","pose":"reach"},
-        {"pause":0.6},
-        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"in the salon","look":"dealer and study"}]},
-        {"move":"pose","thing":"gallery guard","pose":"stand"},
+        {
+          "together": [
+            {"sound":"shared/sounds/door-open.mp3"},
+            {"move":"open","thing":"dali left door","seconds":1.8},
+            {"move":"open","thing":"dali right door","seconds":1.8},
+            {"inOrder":[{"pause":0.2},{"move":"look","at":[-32.1,2.2,25.05]}]}
+          ]
+        },
+        {"move":"walk","to":"in the salon","look":"dealer and study","heels":true,"sights":[[-32.1,2.4,25.05]]},
+        {
+          "note": "he comes in after her",
+          "together": [{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-36.2,24.7],"seconds":0}]
+        }
+      ],
+      "next": "salon"
+    },
+    "salon": {
+      "chapter": "the salon",
+      "beats": [
         {"move":"look","at":[-38.9,1.5,20.1]},
         {
           "together": [

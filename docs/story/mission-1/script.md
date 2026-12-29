@@ -333,7 +333,7 @@ After every wrong answer the guest scoffs, walks back to his group and stays tur
 
 ## A little art
 
-*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there. The Director goes on talking while she walks.*
+*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and behind a velvet rope at its far end it opens into the white Picasso room. In the wall opposite, far behind her, is the way to the Van Goghs. A guard in a red uniform stands there. The Director goes on talking while she walks.*
 
 **Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
 
@@ -392,7 +392,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
 
 ## Blending in
 
-*Behind the door is the four-door room. She stops just inside.*
+*Behind the arch is the four-door room, a big white gallery. She stops just inside.*
 
 **Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
 
@@ -469,9 +469,9 @@ After every wrong answer:
 
 **Director:** You’re late.
 
-**Informant:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go.
+**Informant:** I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go.
 
-*The line goes dead. A sealed invitation arrives on the Director’s desk. Inside is a picture of a melting clock over a branch, and the words “It waits behind the artist’s door. One of four. Come alone.”*
+*The line goes dead.*
 
 **Director:** Carter, look at the doors.
 
@@ -487,48 +487,17 @@ After every wrong answer:
 
 **Director:** Carter. Doors.
 
-*Only now does she turn to the four named doors.*
+*Only now does she turn to the long white wall. Three arches of the same size are in it, with a painter's name over each. The left one, KLIMT, and the right one, MONET, are open hallways. She walks up to the left one and glances down it: two portraits in a small white room. Then she turns to the one in the middle, DALÍ. It has a pair of plain wooden doors, and a guard stands in front of them.*
 
-*Wait: invitation read and closed.*
+## The Dalí doors
 
-## Question 1: the four doors
+*There is no question here, and no way to go wrong.*
 
-**Carter:** Okay, so many doors. Which room do I take, babe?
+**Carter:** This has to be it. It’s, like, the only door with a security detail.
 
-### Who painted the melting clocks?
+**Director:** It’s the only door, Carter.
 
-No timer. The room freezes.
-
-- **A. Pablo Picasso**. Director: "Picasso. First door."
-  - A marble cubist head stands on a pedestal. Carter: "Oh my God, both his eyes are on me."
-  - She looks round at the painting, the vase and a red button. Carter: "I think it’s interactive."
-  - She presses the button and steps back. The head wobbles. Carter: "Aw, he’s falling for me."
-  - A spring under the head launches it straight at Carter.
-  - **With a heart to spare:** It knocks her down and lands on the floor in front of her, the right way up and nose to nose. *She loses a heart.* Carter: "Okay. Let’s just be friends."
-  - **Her last heart:** It shatters on her and knocks her flat.
-- **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
-  - The walls glow with sunflowers. A brass STAND HERE sign points to a circle of light in front of a giant mechanical sunflower, so Carter stands there: "Oh my God, you got me flowers?"
-  - It spins and folds out its petals one by one. Carter: "Loves me. Loves me not. Loves…"
-  - The petals are a saw blade, and one of them falls off.
-  - **With a heart to spare:** Carter: "Ooh, you dropped one." She bends down for the petal just as the blade flies over her, and a lock of blonde hair sinks to the floor. *She loses a heart.* Carter: "Did I just get bangs?"
-  - **Her last heart:** The blade drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
-- **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
-- **D. Claude Monet**. Director: "Monet. Last door."
-  - Carter walks onto a wooden bridge over a dark pond, under the wisteria. Carter: "Whoaaa, those are real fish!"
-  - She looks closer. Carter: "Are those piranhas?"
-  - The bridge drops a little, holds, then breaks apart under her, and the piranhas swarm.
-  - **With a heart to spare:** Carter, up to her neck in the pond: "Not my blowout!" *She loses a heart.* She has never swum faster. On the shore, one piranha still hangs on her glove. Carter: "It’s not going to work out." She throws it back.
-  - **Her last heart:** Carter, coming up for a moment as the water turns red: "Not my blowout!" They pull her back under.
-
-After any of the three, if she is still alive, she walks back into the four-door room. Director: "Third door, Carter. The melting ones." The question isn’t asked again.
-
-**Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
-
-## Question 2: the salon
-
-*Carter walks through the third door into a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
-
-*A guard stands in the doorway to the next room. He holds up a hand.*
+*She walks up to the guard. He holds up a hand.*
 
 **Carter:** Hi! I’m the restorer? I, like, restore stuff?
 
@@ -536,9 +505,13 @@ After any of the three, if she is still alive, she walks back into the four-door
 
 **Guard:** Dubious.
 
-*Then his face softens. He steps aside and shows her in with a sweep of his arm.*
+*Then his face softens. He steps aside and shows her in with a sweep of his arm, and the doors swing open.*
 
-*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a wide painting of a melting watch draped over a seashell on a beach, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
+*Behind them is a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls. She walks through it to the next room.*
+
+## Question 2: the salon
+
+*This is the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a wide painting of a melting watch draped over a seashell on a beach, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
 
 *Carter looks round the room. The first thing she sees is a green torso with drawers in it.*
 
