@@ -358,43 +358,43 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **GUARD:** Dubious. | **GUARD:** Dubious. |
 | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? |
 | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. |
-| **DEALER:** A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear? | **DEALER:** A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear? |
+| **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? | **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? |
 
-**Question:** What do you really hear in a seashell?
+**Question:** What gave Dalí the idea for melting watches?
 
-### Answer A: The sea (wrong)
+### Answer A: A wet bedsheet (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** The sea. | **DIRECTOR:** The sea. |
-| **DEALER:** The sea. Then you will need a sail. | **DEALER:** The sea. Then you will need a sail. |
+| **DIRECTOR:** A wet bedsheet. | **DIRECTOR:** A wet bedsheet. |
+| **DEALER:** A bedsheet. Let us tuck you in. | **DEALER:** A bedsheet. Let us tuck you in. |
 | **CARTER:** Okay, this is, like, super slimming. | **CARTER:** Okay, this is, like, super slimming. |
 | **CARTER:** Do I at least look expensive? | **CARTER:** Do I at least look expensive? |
 
-### Answer C: Your own blood (wrong)
+### Answer C: A trouser press (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Your own blood. | **DIRECTOR:** Your own blood. |
-| **DEALER:** Blood. Let us check the pressure. | **DEALER:** Blood. Let us check the pressure. |
+| **DIRECTOR:** A trouser press. | **DIRECTOR:** A trouser press. |
+| **DEALER:** A press. Mind your sleeves. | **DEALER:** A press. Mind your sleeves. |
 | **CARTER:** Ooh, what’s this do? | **CARTER:** Ooh, what’s this do? |
 | **CARTER:** I just got my nails done! | **CARTER:** I just got my nails done! |
 
-### Answer D: A snail, snoring (wrong)
+### Answer D: A long nap (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** A snail, snoring. | **DIRECTOR:** A snail, snoring. |
-| **DEALER:** Snoring. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** Snoring. That nearly put me to sleep. Permit me to return the favour. |
+| **DIRECTOR:** A long nap. | **DIRECTOR:** A long nap. |
+| **DEALER:** A nap. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** A nap. That nearly put me to sleep. Permit me to return the favour. |
 | **CARTER:** Ooh, is that, like, lavender? | **CARTER:** Ooh, is that, like, lavender? |
 | **CARTER:** Five more minutes. | **CARTER:** Five more minutes. |
 
-### Answer B: The room around you (right)
+### Answer B: Camembert cheese (right)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** The room around you. | **DIRECTOR:** The room around you. |
-| **CARTER:** The room, obviously. And your painting is, like, way too close to the lamp. | **CARTER:** The room, obviously. And your painting is, like, way too close to the lamp. |
+| **DIRECTOR:** Camembert cheese. | **DIRECTOR:** Camembert cheese. |
+| **CARTER:** Camembert, obviously. And your painting is, like, way too close to the lamp. | **CARTER:** Camembert, obviously. And your painting is, like, way too close to the lamp. |
 | **DEALER:** You’re hired. | **DEALER:** You’re hired. |
 | **CARTER:** Oh my God, do I get dental? | **CARTER:** Oh my God, do I get dental? |
 

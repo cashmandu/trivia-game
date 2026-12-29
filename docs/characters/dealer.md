@@ -11,7 +11,7 @@ Deals in paintings of doubtful origin and hires restorers without asking twice. 
 
 Soft, precise, a little weary. He tests people with one question and has no use for a second one.
 
-> “A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear?”
+> “A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches?”
 >
 > “You’re hired.”
 

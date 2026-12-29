@@ -431,35 +431,35 @@ No timer. The room freezes.
 
 *The dealer raises his brass loupe.*
 
-**Dealer:** A restorer, are you? Then tell me. Hold this shell to your ear. What do you hear?
+**Dealer:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches?
 
-### What do you really hear in a seashell?
+### What gave Dalí the idea for melting watches?
 
 No timer. The room freezes.
 
-- **A. The sea**. Director: "The sea."
-  - Dealer: "The sea. Then you will need a sail."
+- **A. A wet bedsheet**. Director: "A wet bedsheet."
+  - Dealer: "A bedsheet. Let us tuck you in."
   - The wall panels open and two rollers come out. They circle Carter, winding her in primed canvas until the view goes dark.
   - Carter, being wrapped: "Okay, this is, like, super slimming."
   - Carter, hung over the fireplace: "Do I at least look expensive?"
-- **B. The room around you** (correct). Director: "The room around you."
-- **C. Your own blood**. Director: "Your own blood."
-  - Dealer: "Blood. Let us check the pressure."
+- **B. Camembert cheese** (correct). Director: "Camembert cheese."
+- **C. A trouser press**. Director: "A trouser press."
+  - Dealer: "A press. Mind your sleeves."
   - The painting sinks into its pedestal, which turns into a paper press.
   - Carter, reaching in: "Ooh, what’s this do?"
   - The press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
   - Carter: "I just got my nails done!"
-- **D. A snail, snoring**. Director: "A snail, snoring."
-  - Dealer: "Snoring. That nearly put me to sleep. Permit me to return the favour."
+- **D. A long nap**. Director: "A long nap."
+  - Dealer: "A nap. That nearly put me to sleep. Permit me to return the favour."
   - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
   - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
   - Carter, in the dark: "Five more minutes."
 
-**Punchline:** A shell only echoes the noise around you. The waves are the room. Carter’s restoration career lasted eight seconds. Her longest yet.
+**Punchline:** Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. Her longest yet.
 
 ## Hired
 
-**Carter:** The room, obviously. And your painting is, like, way too close to the lamp.
+**Carter:** Camembert, obviously. And your painting is, like, way too close to the lamp.
 
 *The dealer lowers the loupe, leaves the lamp where it is and parts the red curtain.*
 

@@ -35,7 +35,7 @@ Seven questions. A wrong answer kills Carter, except at the three marked "nobody
 | ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | Nobody dies. The guard corrects her |
 | ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | Nobody dies. The couple take her for rich, or thick |
 | 1 | Four-door room | Who painted the melting clocks? | C. Salvador Dalí | None | A marble head, a sunflower saw blade, or piranhas |
-| 2 | Conservation salon | What do you really hear in a seashell? | B. The room around you | None | Rolled in canvas, shredded in a paper press, or put to sleep |
+| 2 | Conservation salon | What gave Dalí the idea for melting watches? | B. Camembert cheese | None | Rolled in canvas, shredded in a paper press, or put to sleep |
 | 3 | Auction | Which lot is XLIV? | D. Lot 44 | 10 seconds | A piano, a clock with explosives, a crocodile, or the Curator's hand |
 
 ## Clues on the player's desk
