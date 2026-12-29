@@ -293,6 +293,7 @@ Each room can have:
 - **`cinematic`**: the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Every room has it unless you say `false`, which leaves out a room on purpose. The gala does without, because it is `plain`.
 - **`lifelike`**: the view belongs to somebody with a body. It sinks as they stop, tips when a car brakes, jolts when something bangs, breathes, and is dazzled for a moment when they come from the dark into the light. [All of it](../moves/README.md#what-her-body-does-to-the-view) follows from what happens, so there is nothing else to set. Every room has it unless you say `false`. The gala does without, because it is `plain`.
 - **`spots`**: named places to stand. `look` sets which way to face.
+- **`mixes`**: things that are different in every game, such as the cars parked along a street. See [Things that are different in every game](#things-that-are-different-in-every-game).
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
 - **`things`**: everything else, props and people alike.
 
@@ -594,6 +595,35 @@ Give cords, rods, chains and window bars, as a `tube` or a `block`, `"thin": tru
 A part with `glass`, 0 clear to 1 black, is a pane you can see through. Tinted windows look dark from outside, with the street showing in them, and lighter to someone who sits behind them. Lamps shine through any tint. `stones` cuts a part out of stones, as below.
 
 A part with `"art": true` shows the thing's own `art`, seen from the front and as wide and as high as the thing, so a carved or round-topped door can have the grain of a real one. Draw it at 80 pixels to a metre. Without a picture the part keeps its `color`. From behind it is mirrored.
+
+A model that stands about in numbers, or that is seen from far away and close by, can have `"simpler": true` beside its `size`. Wherever a pixel is wider than 4, 8, 16 or 32 cm, the game then leaves out its parts that are narrower than that, and the points that make no difference from there. It does this once, while the game loads. The parked cars in Lot 13 have thousands of triangles close by and a few hundred in a mirror, and look the same. It isn't worth it for a model that is mostly seen from close by or behind other things: house fronts took as long as before.
+
+### Things that are different in every game
+
+Say what they can be in the room's `mixes`, and name the mix in every thing that belongs to it. Such a thing only needs a place, a direction and a `shape`:
+
+```json
+"mixes": {
+  "parked cars": {
+    "off": [0.22, 0.07, 1.2],
+    "kinds": [
+      { "model": "models/parked-taxi.json", "size": [2.2, 1.7, 4.62], "covers": [1.65, 4.32] },
+      { "model": "models/parked-hatchback.json", "size": [2.18, 1.49, 4.05], "colors": ["#a3281f", "#d9d6cc", "#2f5d8c"] },
+      { "gone": true }
+    ]
+  }
+},
+"things": {
+  "parked car 1": { "label": "Car", "shape": "model", "mix": "parked cars", "at": [149.4, -0.13, -5.6], "facing": "west" }
+}
+```
+
+- They are dealt like cards: no kind comes again before all have been, and none comes twice in a row. A kind that should be there more often is in the list twice.
+- A kind can have any setting of a thing. `colors` is a list to pick from, and the last three colours don't come again if there are others. `"gone": true` is an empty place.
+- In a model, `"color": "own"` gives a part the colour that the thing has in `stage.json`, so one file does for every colour. It works for any thing, in a mix or not.
+- `off` is how far they may stand from their place: metres along, metres aside, and degrees. Leave enough room between two places for the longest kind and twice that.
+- Every new game deals again. A restart from a checkpoint brings back what was there.
+- The checker and all tools always get the same mix, the first of everything. To see others, pass `new Game({ …, pick })` a function that throws dice.
 
 ### Things with parts
 

@@ -74,11 +74,16 @@ export function drawLens(surface, lens, pictureOf = () => undefined, murk = () =
     }
   }
   if (lens.dark > 0) {
-    // Closes in from the edges like an eye shutting.
-    const open = Math.round((height / 2) * (1 - lens.dark));
-    surface.rect(0, 0, width, height / 2 - open, '#000000');
-    surface.rect(0, height / 2 + open, width, height, '#000000');
+    const [top, bottom] = openRows(lens, height);
+    surface.rect(0, 0, width, top, '#000000');
+    surface.rect(0, bottom, width, height, '#000000');
   }
+}
+
+/** The first row that the dark leaves open and the one after the last. It closes in from the edges like an eye shutting. */
+export function openRows({ dark }, height) {
+  const open = Math.round((height / 2) * (1 - dark));
+  return [height / 2 - open, height / 2 + open];
 }
 
 // How each picture comes into view: how far along a pixel is, 0 first, 1 last.

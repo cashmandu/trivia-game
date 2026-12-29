@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED } from '../engine/config.js';
 import { drawBag } from '../engine/bag.js';
-import { clearLens } from '../engine/lens.js';
+import { clearLens, openRows } from '../engine/lens.js';
 import { Stage } from '../engine/stage.js';
 import { Surface, color } from '../engine/surface.js';
 import { moves, withDefaults } from '../moves/index.js';
@@ -66,4 +66,25 @@ test('both fists hold its edge on the way down, and are gone once it is down', (
   assert.ok(skins(half, FEED.width - 100, FEED.width) > 500);
   assert.equal(skins(half, 120, FEED.width - 120), 0);
   assert.equal(skins(drawn({ share: 1, since: 0 }, 0, hand), 0, FEED.width), 0);
+});
+
+test('what shut eyes hide is left out, and the rest is the same as without', () => {
+  const room = () => {
+    const surface = feed();
+    for (let i = 0; i < surface.pixels.length; i++) surface.pixels[i] = color(`#${(((i * 7919) % 0xffffff) | 0x101010).toString(16).padStart(6, '0')}`);
+    return surface;
+  };
+  assert.deepEqual(openRows({ dark: 0 }, FEED.height), [0, FEED.height]);
+  for (const bag of [{ share: 0.5, since: null }, { share: 1, since: 0 }]) {
+    for (const dark of [0.3, 0.8, 1]) {
+      const [top, bottom] = openRows({ dark }, FEED.height);
+      const [before, whole, part] = [room(), room(), room()];
+      drawBag(whole, bag, 1);
+      drawBag(part, bag, 1, undefined, [top, bottom]);
+      const [from, to] = [top * FEED.width, bottom * FEED.width];
+      assert.deepEqual(part.pixels.subarray(from, to), whole.pixels.subarray(from, to));
+      assert.deepEqual(part.pixels.subarray(0, from), before.pixels.subarray(0, from));
+      assert.deepEqual(part.pixels.subarray(to), before.pixels.subarray(to));
+    }
+  }
 });

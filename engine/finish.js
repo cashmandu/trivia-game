@@ -30,10 +30,16 @@ const MOUTHS = {
 
 /** The rooms of a stage.json, with everything filled in. */
 export function finished({ rooms = {}, plain = false }, scenario) {
-  const alike = mapped(rooms, (room, name) => (room.things ? { ...room, things: withLikes(room.things, name, rooms) } : room));
+  const alike = mapped(rooms, (room, name) => (room.things ? { ...room, things: mapped(withLikes(room.things, name, rooms), (thing) => ofMix(thing, room)) } : room));
   if (plain) return alike;
   const speakers = speakersIn(scenario);
   return mapped(alike, (room) => ({ ...ROOM, ...room, ...(room.things && { things: mapped(room.things, (thing, name) => tuned(thing, speakers.has(name))) }) }));
+}
+
+/** Something in a mix is one of its kinds until the game deals, so that whoever checks the room finds all it needs. */
+function ofMix(thing, { mixes }) {
+  const { colors, ...kind } = mixes?.[thing.mix]?.kinds?.find(({ gone }) => !gone) ?? {};
+  return { ...kind, ...thing };
 }
 
 /** Whoever says something in a scene, apart from the player and the person on the feed, whom nobody sees. */
