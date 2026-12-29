@@ -5,7 +5,7 @@
 
 import { turnBetween } from '../engine/camera.js';
 import { FRAMES_PER_SECOND } from '../engine/config.js';
-import { headIn } from '../moves/head.js';
+import { FASTEST_TURN, SHARPEST_CHANGE } from '../moves/pace.js';
 
 const KNOCKED = ['tumble', 'keel']; // these may be as sudden as they like
 const TURNS_VIEW = ['walk', 'look', 'duck', 'rise', ...KNOCKED];
@@ -63,9 +63,8 @@ export function watchMovement(problem) {
     const inMove = turning?.scene === player.sceneId && stage.time <= turning.until + 2 / FRAMES_PER_SECOND;
     if (passed > 0 && inMove && !turning.told && !KNOCKED.includes(turning.beat.move)) {
       const { hurry } = turning.beat;
-      const { fastest, sharpest, hurry: faster } = headIn(stage.room);
-      const tooFast = now.speed > fastest * (hurry ? faster : 1);
-      const jerks = Math.abs(now.speed - before.speed) > sharpest * (hurry ? faster ** 2 : 1);
+      const tooFast = now.speed > FASTEST_TURN * (hurry ? 2 : 1);
+      const jerks = Math.abs(now.speed - before.speed) > SHARPEST_CHANGE * (hurry ? 4 : 1);
       if (tooFast || jerks) problem(`scene "${player.sceneId}": ${turning.what} ${tooFast ? 'turns the view too fast at one point' : 'jerks the view'}; look at something further away or that moves less, or walk a gentler bend`);
     }
     before = now;
