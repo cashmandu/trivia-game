@@ -61,7 +61,7 @@ A scenario is a set of named scenes. A scene plays its `beats` in order and then
 ### Questions
 
 - **No timer:** the room freezes completely until the player answers.
-- **Timer:** starts after the last word, with a number and a bar. The room goes on, and the `waiting` beats repeat so that people look impatient. They go on while the answer is spoken, so a clock that is part of the room, such as two doors that swing shut, never stops for the reply. Use `open` with `evenly`, and `seconds` long enough that it isn't over before the answer. When time is up, it goes to a scene of its own, which counts as a wrong answer.
+- **Timer:** starts after the last word, with a number and a bar. The room goes on, and the `waiting` beats repeat so that people look impatient. When time is up, it goes to a scene of its own, which counts as a wrong answer.
 - **After an answer** the player's character says the `reply`. It is delivered in exactly the same way whether it is right or wrong.
 - **Each option goes to a different scene.** The checker insists on it, because every wrong answer has a disaster of its own.
 - Multiple choice, two to four options, is the only kind so far. A new kind is a new file in `interface/question-types/` with the same functions as `multiple-choice.js`: `resolve`, `correctAnswer`, `allAnswers`, `problems`, `layout`, `draw`, `click` and `key`.
@@ -153,7 +153,6 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | A display that counts | one thin thing for each number, all in the same place, with its `sign`, then `hide` one and `appear` the next | Plain letters stay sharp on something held still. Lot 13's timer on the clock does it ("think quick"). Run it `together` with what is said, so that the end waits for both |
 | People who stand firmly on the floor | the room's `soles` | A dark patch under each foot |
 | The light of a film: shade in corners, lamps that glow, beams, cool dark places | the room's `cinematic` | In every room of Lot 13. `engine/cinematic.js` lays it over the smooth picture, under the lettering, in about 5 ms. A room that is too dark needs a lamp, not this. `engine/real-light.js` turns each lamp into what it shines at and what comes back off that; both are ordinary lamps, so shadows, doors and memory work with them. Here models also get their light by their real shape, so mouldings, vases and folds look round (`turnSlopes` in `engine/renderer.js`), and a `box` thinner than 2 mm, such as a picture that was cut out, has no edges. In a `plain` mission both stay as they were |
-| A room that goes dark, lamp by lamp | `hide` each lamp, and `appear` for a glimpse | A room whose `ambient` is `#000000` is truly black once its last lamp is gone, so what must not be seen needs no hiding. Put a bright and a dark model of each lamp in the same place, and let the light belong to the bright one. Half a second for each glimpse, and never more than two changes a second, because faster flashes can bring on seizures. Lot 13's "adults only" does it |
 | A polished floor that shows the room | `reflects` on the floor | In the four-door room of Lot 13. Soft, and only what is in the picture shows in it |
 | Mirrors, puddles, steam, sparks, tunnels, a time warp | `"shape": "mirror"`, `puddles`, `steam`, `burst` with `streaks`, `tunnel`, `warp`, `fly` | |
 | A curtain that is pulled, a thing that swells or is swallowed | `gathers` with `pull`, `swell`, `swallow` | |
@@ -177,7 +176,6 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `over her head` | Put to sleep | Somebody behind her pulls a plastic `bag` over her head; `cover` dark comes and goes like eyelids; `keel` |
 | `think quick` | A bomb | `throw` at the camera and `carry` in the hands; `flash`, `burst`, `cover` fire; on her back under a swinging chandelier |
 | `crocodile` | A crocodile | The crate's lid rattles (`swing`) and opens; a low `throw`, a `slide` up the aisle, a `throw` at the camera |
-| `adults only` (Lot 13) | Something in the dark | An ordinary room, seen whole for a moment. Lamps go out one by one towards her; three glimpses, each nearer: across the room, halfway, nose to nose. A line in a voice she trusts, then the last lamp |
 | `claim ticket` | Hung up among coats | She is `carry`ed by an invisible hook that `slide`s along; coats are carried by the same hook |
 | `slingshot` | Shot through the skylight | The rope is held in front of the lens and stretches as she walks; then she is carried by something that is thrown up. The next scene starts on the roof |
 | `the pier` | Boarded up in a crate | Planks `appear` one by one, the lamp goes out, two eyes open |

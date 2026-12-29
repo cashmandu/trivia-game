@@ -124,7 +124,6 @@ export class Player {
     if (this.phase === 'question') return this.updateQuestion(seconds);
     if (this.phase === 'ending') return;
     this.stage.update(seconds);
-    if (this.phase === 'reply') this.wait(seconds); // whatever went on around the question goes on around the answer
     if (!this.play(seconds)) return;
 
     if (this.phase === 'reply') this.moveOn(this.destination);
@@ -149,26 +148,21 @@ export class Player {
     this.question = this.pools.fill(question);
     this.timeLeft = question.timer ? question.timer.seconds : null;
     this.waiting = null;
-    this.whileWaiting = question.timer?.waiting;
   }
 
   updateQuestion(seconds) {
     const { timer } = this.question;
     if (!timer) return; // untimed questions freeze the room
     this.stage.update(seconds);
-    this.wait(seconds);
+    if (timer.waiting?.length) {
+      this.waiting ??= sequence(timer.waiting, this.world);
+      if (this.waiting(seconds)) this.waiting = null; // loop
+    }
     this.timeLeft = Math.max(0, this.timeLeft - seconds);
     if (this.timeLeft < 1e-6) {
       this.question = null;
       this.goTo(timer.next);
     }
-  }
-
-  /** What goes on while a timer runs, over and over. */
-  wait(seconds) {
-    if (!this.whileWaiting?.length) return;
-    this.waiting ??= sequence(this.whileWaiting, this.world);
-    if (this.waiting(seconds)) this.waiting = null;
   }
 
   /** The player committed. Only the first answer counts. */

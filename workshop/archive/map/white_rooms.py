@@ -1,7 +1,7 @@
 # Redraws the changed rooms on Lot 13's floor plan from stage.json.
 import json, re, subprocess
 R = '/home/user/trivia-game/'; F = R + 'scenarios/lot-13/map/map.svg'
-s = subprocess.check_output(['git', '-C', R, 'show', 'HEAD:scenarios/lot-13/map/map.svg']).decode()
+s = subprocess.check_output(['git', '-C', R, 'show', '27fe4a1:scenarios/lot-13/map/map.svg']).decode()
 m = json.load(open(R + 'scenarios/lot-13/stage.json'))['rooms']['museum']; T = m['things']
 X = lambda x: round(1562 + 22 * x, 1); Y = lambda z: round(770 - 22 * z, 1)
 INK, EDGE, WHITE, OAK = '#1a1512', '#1b2b45', '#f1efe9', '#b98a63'
@@ -35,41 +35,37 @@ for n in ('Picasso', 'Van Gogh', 'Dalí', 'Monet'): drop(r'<g>\n<text [^>]*>' + 
 rooms = {'picasso': [(-31.5, 2.02), (-31.5, 8.38), (-39.4, 8.38), (-41.06, 6), (-41.06, 3.7), (-37, 2.02)],
          'van gogh': [(14.5, 3.77), (14.5, 6.63), (16.25, 8.38), (22.31, 8.38), (24.06, 6.63), (24.06, 3.77), (22.31, 2.02), (16.25, 2.02)]}
 base = [poly(rooms['picasso'], WHITE, wall), poly(rooms['van gogh'], WHITE, wall),
-        rect((-37, 13.6, -27, 26.4), WHITE, wall), rect((-36.9, 8.75, -27.44, 13.25), '#d9d4c8', wall),
+        rect((-37, 20, -27, 26.4), WHITE, wall), rect((-35.2, 14.2, -30.92, 19.4), WHITE, wall),
         rect((-44.48, 26.84, -30.92, 36.38), WHITE, wall + ' rx="20"'),
         rect((-42.8, 27.5, -33.4, 35.5), '#7cc0b0', f' stroke="#cfccc4" stroke-width="4"'),
-        rect((-31.5, 4, -28, 6.4), WHITE, wall), rect((11, 4, 14.5, 6.4), WHITE, wall), rect((-30.92, 27.2, -27, 29.6), WHITE, wall)]
+        rect((-31.5, 4, -28, 6.4), WHITE, wall), rect((11, 4, 14.5, 6.4), WHITE, wall), rect((-30.92, 28.4, -27, 30.8), WHITE, wall), rect((-30.92, 15.6, -27, 18), WHITE, wall)]
 gap = lambda x0, z0, x1, z1: f'<polyline points="{X(x0)},{Y(z0)} {X(x1)},{Y(z1)}" fill="none" stroke="#f6efdc" stroke-width="9"/>'
-gaps = [gap(-27, 10.4, -27, 12.8), gap(-27, 18.8, -27, 21.2), gap(-27, 27.2, -27, 29.6), gap(-30.92, 27.2, -30.92, 29.6), gap(-31.5, 4, -31.5, 6.4), gap(-28, 4, -28, 6.4), gap(11, 4, 11, 6.4), gap(14.5, 4, 14.5, 6.4)]
+gaps = [gap(-27, 15.6, -27, 18), gap(-30.92, 15.6, -30.92, 18), gap(-27, 22, -27, 24.4), gap(-27, 28.4, -27, 30.8), gap(-30.92, 28.4, -30.92, 30.8), gap(-31.5, 4, -31.5, 6.4), gap(-28, 4, -28, 6.4), gap(11, 4, 11, 6.4), gap(14.5, 4, 14.5, 6.4)]
 four = [box(f'gallery bench {k}', '#59523a', EDGE) for k in (1, 2, 3)] + [box('long glass case', '#cfe0d4', '#2f6a58', 3)]
 for w in ('first', 'second', 'third', 'fourth', 'fifth'):
     four.append(box(w + ' plinth', '#fff', w=3)); x, z = T[w + ' plinth']['at']; four.append(f'<circle cx="{X(x)}" cy="{Y(z)}" r="8.4" fill="{T[w + " sculpture"]["color"]}"/>')
 C = ['#0b2848', '#c23a20', '#0b0b12', '#8a081c', '#07505b']
 for k, n in enumerate(n for n in T if n.startswith('four-door guest')): x, z = T[n]['at']; four.append(f'<circle cx="{X(x)}" cy="{Y(z)}" r="5.5" fill="{C[k % 5]}"/>')
-x, z = T['bronze loop']['at']; four += [f'<circle cx="{X(x)}" cy="{Y(z)}" r="15" fill="none" stroke="#bb7b44" stroke-width="7"/>', text(x, z - 1.75, 'Bronze loop')]
-x, _, z = T['big chandelier']['at']; four += [f'<circle cx="{X(x)}" cy="{Y(z)}" r="84" fill="none" stroke="#d8a13c" stroke-width="3" stroke-dasharray="3 7"/>', text(x, z + 1.4, 'Chandelier')]
-x, z = T['door guard']['at']; four += [f'<circle cx="{X(x)}" cy="{Y(z)}" r="7" fill="#8a081c" stroke="#fff" stroke-width="2"/>', text(x + .6, z - .2, 'Guard', anchor='start')]
-four += [text(-26.7, 11.35, 'ADULT', 13, bold=True, anchor='start'), text(-26.7, 21.05, 'BABY', 13, bold=True, anchor='start')]
+x, z = T['bronze loop']['at']; four += [f'<circle cx="{X(x)}" cy="{Y(z)}" r="15" fill="none" stroke="#bb7b44" stroke-width="7"/>', text(x + 2.4, z - .2, 'Bronze loop')]
+x, _, z = T['big chandelier']['at']; four += [f'<circle cx="{X(x)}" cy="{Y(z)}" r="84" fill="none" stroke="#d8a13c" stroke-width="3" stroke-dasharray="3 7"/>', text(x, z + 2.4, 'Chandelier')]
+x, z = T['gallery guard']['at']; four += [f'<circle cx="{X(x)}" cy="{Y(z)}" r="7" fill="#8a081c" stroke="#fff" stroke-width="2"/>', text(x + .5, z + .5, 'Guard', anchor='start')]
 # in the painters' rooms
 four += [box('picasso platform', '#fff'), box('bust stand', '#cfc6b2'), text(-34.6, 4.95, 'Picasso', 18, bold=True), text(-35.2, 2.75, 'Marble head', 13)]
 four += [f'<circle cx="{X(19.58)}" cy="{Y(5.2)}" r="22" fill="#ffc532" stroke="#a06d18" stroke-width="3"/>', text(19.3, 6.75, 'Van Gogh', 18, bold=True), text(19.3, 3.15, 'Golden sunflower', 13)]
 four += [rect((-41.9, 31.5, -33.5, 32.9), '#7a5a3c'), text(-37.7, 34, 'Monet', 18, bold=True), text(-37.7, 29.6, 'Pond')]
 for x, z in ((-41, 28.6), (-34.8, 28.4), (-41.4, 34.5), (-35, 34.6)): four.append(f'<circle cx="{X(x)}" cy="{Y(z)}" r="8" fill="#5fa05f"/>')
 for n in ('elephant', 'rhino', 'dancer', 'egg'): four.append(box(n + ' plinth', '#fff', w=3))
-four += [box('gallery bench', '#59523a', EDGE), text(-32, 17.1, 'Dalí', 18, bold=True), text(-32.4, 21.1, 'Elephant', 13)]
-four += [box('reading bench', '#59523a', EDGE), box('coat stand', '#4c4a4e', EDGE), box('water cooler', '#cfe0d4', EDGE), text(-30.6, 10.0, 'Reading room', 16, bold=True)]
+four += [box('gallery bench', '#59523a', EDGE), text(-29.4, 21.1, 'Dalí', 18, bold=True), text(-32.1, 23.75, 'Elephant', 13)]
+four += [box('klimt bench', '#59523a', EDGE), text(-33.1, 18.3, 'Klimt', 18, bold=True)]
 cut('@FOUR@', '\n'.join(four))
 cut('<g>\n<rect x="572" y="165" width="176" height="154" fill="#e3d3b4"/>\n</g>', '<g>\n' + '\n'.join(base) + '\n</g>\n<g>\n<rect x="572" y="165" width="176" height="154" fill="#e3d3b4"/>\n</g>')
 # doorways go on top of the outlines
 cut('<g>\n<polyline points="1320,673.2 1320,602.8"', '<g>\n' + '\n'.join(gaps) + '\n</g>\n<g>\n<polyline points="1320,673.2 1320,602.8"')
 # her way
-q = [(-11.75, 20), (-16.5, 18.6), (-18.4, 16.3)]; r = [(-18.4, 16.3), (-24.4, 19.3), (-27, 20), (-31, 22.5), (-34.6, 23.2), (-38.2, 24)]
 P = lambda a: ' '.join(f'{X(x)},{Y(z)}' for x, z in a)
-n = s.count('1278.2,424.6 1293.6,312.4"'); assert n == 2; s = s.replace('1278.2,424.6 1293.6,312.4"', '1278.2,424.6 1293.6,330 ' + P(q) + '"')
-n = s.count('points="1293.6,312.4 1003.2,242 721.6,242"'); assert n == 2; s = s.replace('points="1293.6,312.4 1003.2,242 721.6,242"', 'points="' + P(r[:-1]) + ' 721.6,242"')
-s = s.replace('cx="1293.6" cy="312.4"', f'cx="{X(-18.4)}" cy="{Y(16.3)}"').replace('<text x="1293.6" y="320.76"', f'<text x="{X(-18.4)}" y="{round(Y(16.3)+8.36,1)}"')
-def mark(x, z, t): return f'<g>\n<circle cx="{X(x)}" cy="{Y(z)}" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>\n<text x="{X(x)}" y="{round(Y(z)+5.3,1)}" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">{t}</text>\n</g>\n'
-i = s.index('<g>\n<circle cx="708.4" cy="290.4"'); s = s[:i] + mark(-32.6, 11.35, '1B') + mark(-20.1, 17.2, '1T') + s[i:]
+a = '1278.2,424.6 1293.6,312.4"'; assert s.count(a) == 2; s = s.replace(a, '1278.2,424.6 1293.6,330 ' + P([(-11.75, 20), (-21.2, 17.9)]) + '"')
+a = 'points="1293.6,312.4 1003.2,242 721.6,242"'; assert s.count(a) == 2; s = s.replace(a, 'points="' + P([(-21.2, 17.9), (-24.1, 23.2), (-38.2, 23.2)]) + '"')
+s, k = re.subn(r'<circle cx="1293.6" cy="312.4"[^>]*/>\n?<text x="1293.6" y="320.76"[^>]*>1</text>\n?', '', s); assert k == 1, k   # no question at the doors any more
 # the buyer
 cut('407.0,627.0 712.8,629.2 761.2,673.2', '407.0,627.0 610,627'); cut('<circle cx="761.2" cy="673.2" r="6" fill="#fff"/>', '<circle cx="610" cy="627" r="6" fill="#fff"/>')
 cut('<text x="814" y="712" font-size="14"', '<text x="535" y="661" font-size="14"')

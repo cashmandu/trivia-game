@@ -93,37 +93,6 @@ test('people chat on in the background until something else is over', () => {
   assert.deepEqual(heard[1], ['chat.mp3', 'stop']);
 });
 
-test('people who chat again and again never fall silent', () => {
-  for (const again of [true, false]) {
-    const files = readScenario('_moves');
-    files.scenario.scenes.act.beats = [{ background: [{ speaker: 'runner', line: 'Hello.' }], until: [{ pause: 6 }], again }, { pause: 1 }];
-    const game = new Game(files);
-    game.player.goTo('act');
-    run(game, 5.5);
-    assert.equal(game.player.show.behind?.line, again ? 'Hello.' : undefined);
-  }
-});
-
-test('what goes on while a timer runs goes on during the reply, and then it is over', () => {
-  const files = readScenario('_template');
-  const { gate, inside } = files.scenario.scenes;
-  gate.question.timer.waiting = [{ move: 'open', thing: 'portcullis', amount: 0.5, evenly: true, seconds: 20 }];
-  gate.question.options[1].reply = 'Eight. I counted them twice, and then once more.';
-  inside.beats.unshift({ pause: 2 });
-  const game = new Game(files);
-  autoplay(game, [], atQuestion);
-  const door = game.stage.thing('portcullis');
-  run(game, 2);
-  assert.ok(Math.abs(door.open - 0.05) < 1e-6);
-  game.player.answer('B');
-  run(game, 1);
-  assert.ok(Math.abs(door.open - 0.075) < 1e-6, 'no jump, no stop');
-  autoplay(game, [], ({ player }) => player.phase !== 'reply');
-  const { open } = game.stage.thing('portcullis');
-  run(game, 1);
-  assert.equal(game.stage.thing('portcullis').open, open);
-});
-
 test('going again starts from the briefing with a clean room and desk', () => {
   const game = template();
   autoplay(game, ['A'], atEnding);

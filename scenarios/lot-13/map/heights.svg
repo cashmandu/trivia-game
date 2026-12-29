@@ -21,14 +21,10 @@
 <rect x="458.08" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
 <text x="498.46" y="108.2" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">7.3 m</text>
 <text x="498.46" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Four-door room</text>
-<text x="498.46" y="346" font-size="14" fill="#ff9a80" text-anchor="middle">Chandelier, lamp</text>
-<path d="M510 116.2V165" stroke="#4a3428" stroke-width="2"/>
-<path d="M462 170L540 186M470 190L534 162M480 160L520 196" stroke="#e8401f" stroke-width="5" stroke-linecap="round"/>
-<rect x="541" y="181" width="5" height="12" fill="#e8401f"/>
-<rect x="558.85" y="203.3" width="100.77" height="102.7" fill="#e3d3b4"/>
+<rect x="558.85" y="160.4" width="100.77" height="145.6" fill="#e3d3b4"/>
 <rect x="568.85" y="260.5" width="12" height="45.5" fill="#0b0b12" rx="5"/>
-<text x="609.23" y="195.3" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">3.95 m</text>
-<text x="609.23" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Reading room</text>
+<text x="609.23" y="152.4" font-size="16" fill="#fff" text-anchor="middle" font-weight="600">5.6 m</text>
+<text x="609.23" y="326" font-size="14" fill="#f6efdc" text-anchor="middle">Klimt</text>
 <rect x="669.62" y="113.6" width="100.77" height="192.4" fill="#e3d3b4"/>
 <rect x="705.71" y="269.6" width="28.6" height="36.4" fill="#aa9885"/>
 <rect x="706.61" y="228" width="26.8" height="41.6" fill="#cfc6b2" rx="4"/>

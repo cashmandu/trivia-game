@@ -57,12 +57,6 @@
         "side": "left",
         "looks": {"resting":"art/phone.png","ringing":{"art":"art/phone-ringing.png","frames":2,"framesPerSecond":8},"answered":"art/phone-off.png"}
       },
-      "invitation": {
-        "kind": "letter",
-        "side": "right",
-        "looks": {"sealed":"art/letter.png","read":"art/letter-read.png","open":"art/card.png"},
-        "text": "Take the door with more bones.\nCome alone."
-      },
       "catalogue": {
         "kind": "letter",
         "side": "right",
@@ -1279,14 +1273,6 @@
     },
     "through the arch": {
       "beats": [
-        {
-          "together": [
-            {"move":"open","thing":"adult left door","amount":1,"seconds":0},
-            {"move":"open","thing":"adult right door","amount":1,"seconds":0},
-            {"move":"open","thing":"baby left door","amount":1,"seconds":0},
-            {"move":"open","thing":"baby right door","amount":1,"seconds":0}
-          ]
-        },
         {"move":"face","face":"calm"},
         {
           "together": [
@@ -1405,254 +1391,77 @@
       "explainFrom": "the couple"
     },
     "the informant calls": {
-      "chapter": "the phone call",
       "beats": [
         {
           "background": [
-            {"speaker":"carter","line":"I have a poster of a cat."},
-            {"speaker":"baroness","line":"Framed?"},
-            {"speaker":"carter","line":"Taped."},
-            {"speaker":"baron","line":"Daring. Nine million."},
+            {"speaker":"carter","line":"So, like, which one’s the Rothko?"},
+            {"speaker":"baron","line":"The quiet one."},
+            {"speaker":"baroness","line":"It goes beautifully with the butler."},
             {"pause":1.2},
-            {"speaker":"baroness","line":"Our son’s self-made. We gave him a small country."},
-            {"speaker":"baron","line":"He made it smaller."},
+            {"speaker":"carter","line":"And where’s the Pollock?"},
+            {"speaker":"baron","line":"Back in its vault in Geneva."},
+            {"speaker":"baroness","line":"Someone might LOOK at it."},
             {"move":"pose","thing":"baroness","pose":"grip"},
             {"move":"pose","thing":"baroness","pose":"raise"},
             {"pause":1.2},
             {"move":"pose","thing":"baroness","pose":"grip"},
             {"move":"pose","thing":"baroness","pose":"stand"},
-            {"pause":1}
+            {"speaker":"carter","line":"I have a poster of a cat."},
+            {"speaker":"baroness","line":"Framed?"},
+            {"speaker":"carter","line":"It’s, like, taped up."},
+            {"speaker":"baron","line":"Taped? How daring. Nine million."},
+            {"pause":1.2},
+            {"speaker":"baroness","line":"We lost a zero this year, you know."},
+            {"speaker":"carter","line":"Oh no. Was it a dog?"},
+            {"speaker":"baron","line":"It was a dark time. We flew with people."},
+            {"pause":0.8},
+            {"speaker":"baroness","line":"Our son is entirely self-made. We gave him one small country."},
+            {"speaker":"carter","line":"And?"},
+            {"speaker":"baron","line":"He made it smaller."},
+            {"pause":1.2},
+            {"move":"pose","thing":"baroness","pose":"stand"}
           ],
-          "again": true,
           "until": [
-            {"pause":1.5},
+            {"pause":4},
             {"desk":"ring","item":"phone"},
             {"waitFor":"phone.answered"},
             {"pause":0.3},
             {"speaker":"director","line":"You’re late."},
-            {"speaker":"informant","line":"Couldn’t find parking. Two doors. Check your invitation. They close on the bell."},
+            {"speaker":"informant","line":"I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go."},
             {"desk":"hangUp","item":"phone"},
-            {"pause":0.5},
-            {"desk":"deliver","item":"invitation"}
+            {"pause":0.6}
           ]
         },
         {"move":"pose","thing":"baroness","pose":"stand","seconds":0},
         {"move":"pose","thing":"baron","pose":"stand","seconds":0},
+        {"speaker":"director","line":"Carter, look at the doors."},
         {
           "together": [
-            {"inOrder":[{"pause":0.3},{"speaker":"director","line":"Carter. Doors."}]},
-            {"move":"walk","to":"loop","look":"fourth sculpture","heels":true,"note":"at the balanced pebbles, not at the doors"}
+            {"sound":"shared/sounds/heels-6-steps.mp3"},
+            {"move":"walk","to":"loop","look":"fourth sculpture","note":"at the balanced pebbles, not at the doors"},
+            {"inOrder":[{"speaker":"carter","line":"Gotta go! Love your money!"},{"speaker":"baron","line":"Charming girl. Obviously a spy."}]}
           ]
         },
+        {"pause":0.8},
+        {"speaker":"director","line":"No, the doors."},
+        {"pause":1},
+        {"speaker":"director","line":"Carter. Doors."},
+        {"note":"a glance down the hallway beside it","move":"walk","to":"at the klimt hallway","look":[-35.2,1.6,16.8],"heels":true},
         {"pause":0.5},
-        {"speaker":"director","line":"Those are rocks, Carter."},
-        {"move":"look","at":[-27,1.8,17.5]},
-        {
-          "together": [
-            {"move":"walk","to":"at the two doors","look":[-27,1.75,15.9],"heels":true,"via":[[-16.5,18.6]]},
-            {
-              "inOrder": [{"pause":0.5},{"speaker":"carter","line":"This has to be it. It’s got, like, a security detail."},{"speaker":"director","line":"It’s got two doors, Carter."}]
-            }
-          ]
-        },
-        {"waitFor":"invitation.closed"}
+        {"move":"look","at":"gallery guard's face"}
       ],
-      "next": "two doors"
+      "next": "the dali doors"
     },
-    "two doors": {
-      "beats": [{"speaker":"carter","line":"Which room do I take, babe?"}],
-      "question": {
-        "prompt": "Who has more bones?",
-        "correct": "A",
-        "timer": {
-          "seconds": 5,
-          "waiting": [
-            {
-              "together": [
-                {"sound":"audio/gallery-bell.mp3"},
-                {"move":"open","thing":"adult left door","amount":0.2,"evenly":true,"seconds":10},
-                {"move":"open","thing":"adult right door","amount":0.2,"evenly":true,"seconds":10},
-                {"move":"open","thing":"baby left door","amount":0.2,"evenly":true,"seconds":10},
-                {"move":"open","thing":"baby right door","amount":0.2,"evenly":true,"seconds":10}
-              ]
-            }
-          ],
-          "next": "the bell"
-        },
-        "options": [{"id":"A","label":"A baby","reply":"Baby.","next":"aw, babe"},{"id":"B","label":"An adult","reply":"Adult.","next":"adults only"}]
-      },
-      "explanation": "A baby has more bones. Many fuse as we grow. In this case, more was better."
-    },
-    "aw, babe": {
+    "the dali doors": {
       "beats": [
+        {"move":"face","face":"calm"},
+        {"speaker":"carter","line":"This has to be it. It’s, like, the only door with a security detail."},
         {
           "together": [
-            {"speaker":"carter","line":"Aw. Babe."},
-            {"move":"walk","to":[-29,20.6],"look":[-32.4,2.4,20],"via":[[-24.4,19.3],[-27,20]],"hurry":true},
-            {"inOrder":[{"pause":0.15},{"sound":"audio/heels-running-9-steps.mp3"}]},
-            {"move":"open","thing":"adult left door","amount":0.42,"evenly":true,"seconds":2.4},
-            {"move":"open","thing":"adult right door","amount":0.42,"evenly":true,"seconds":2.4},
-            {"move":"open","thing":"baby left door","amount":0.42,"evenly":true,"seconds":2.4},
-            {"move":"open","thing":"baby right door","amount":0.42,"evenly":true,"seconds":2.4}
+            {"move":"walk","to":"at the dali doors","look":"gallery guard's face","heels":true,"sights":["gallery guard's face"]},
+            {"inOrder":[{"pause":0.6},{"speaker":"director","line":"It’s the only door, Carter."}]}
           ]
         },
-        {
-          "together": [
-            {"sound":"audio/door-latch.mp3"},
-            {"move":"shut","thing":"adult left door","seconds":0.5,"rocks":0},
-            {"move":"shut","thing":"adult right door","seconds":0.5,"rocks":0},
-            {"move":"shut","thing":"baby left door","seconds":0.5,"rocks":0},
-            {"move":"shut","thing":"baby right door","seconds":0.5,"rocks":0}
-          ]
-        },
-        {"move":"walk","to":"in front of the guard","look":"gallery guard's face","heels":true,"via":[[-31,22.5]]}
-      ],
-      "next": "salon"
-    },
-    "adults only": {
-      "beats": [
-        {
-          "together": [
-            {"speaker":"carter","line":"Ooh. Adults only."},
-            {"move":"walk","to":[-30.6,11],"look":[-36.9,1.6,11],"via":[[-24.6,13.2],[-27,11.6]],"hurry":true},
-            {"inOrder":[{"pause":0.2},{"sound":"audio/heels-running-10-steps.mp3"}]},
-            {"move":"open","thing":"adult left door","amount":0.42,"evenly":true,"seconds":2.6},
-            {"move":"open","thing":"adult right door","amount":0.42,"evenly":true,"seconds":2.6},
-            {"move":"open","thing":"baby left door","amount":0.42,"evenly":true,"seconds":2.6},
-            {"move":"open","thing":"baby right door","amount":0.42,"evenly":true,"seconds":2.6}
-          ]
-        },
-        {
-          "together": [
-            {"sound":"audio/door-latch.mp3"},
-            {"move":"shut","thing":"adult left door","seconds":0.5,"rocks":0},
-            {"move":"shut","thing":"adult right door","seconds":0.5,"rocks":0},
-            {"move":"shut","thing":"baby left door","seconds":0.5,"rocks":0},
-            {"move":"shut","thing":"baby right door","seconds":0.5,"rocks":0}
-          ]
-        },
-        {"pause":0.7},
-        {
-          "together": [
-            {"sound":"audio/lamp-out.mp3"},
-            {"inOrder":[{"move":"hide","thing":"opal lamp 5"},{"pause":0.3},{"move":"appear","thing":"opal lamp 5"},{"pause":0.3},{"move":"hide","thing":"opal lamp 5"}]}
-          ]
-        },
-        {"together":[{"sound":"audio/dark-room.mp3"},{"move":"face","face":"worried"}]},
-        {"pause":0.7},
-        {"together":[{"sound":"audio/lamp-out.mp3"},{"inOrder":[{"pause":0.5},{"move":"hide","thing":"opal lamp 4"}]}]},
-        {"pause":0.5},
-        {"together":[{"sound":"audio/lamp-out.mp3"},{"inOrder":[{"pause":0.5},{"move":"hide","thing":"opal lamp 3"}]}]},
-        {"heart":"all"},
-        {"pause":0.45},
-        {"together":[{"sound":"audio/lamp-out.mp3"},{"inOrder":[{"pause":0.5},{"move":"hide","thing":"opal lamp 2"}]}]},
-        {"pause":0.4},
-        {"together":[{"sound":"audio/lamp-out.mp3"},{"inOrder":[{"pause":0.5},{"move":"hide","thing":"opal lamp 1"}]}]},
-        {"pause":1.3},
-        {"note":"across the room","together":[{"move":"appear","thing":"opal lamp 5"},{"move":"appear","thing":"the figure"}]},
-        {"pause":0.6},
-        {"together":[{"move":"hide","thing":"opal lamp 5"},{"move":"hide","thing":"the figure"}]},
-        {"move":"face","face":"shocked"},
-        {"move":"slide","thing":"the figure","to":[-33.4,11],"seconds":0},
-        {"pause":1.4},
-        {"note":"halfway","together":[{"move":"appear","thing":"opal lamp 3"},{"move":"appear","thing":"the figure"}]},
-        {"pause":0.6},
-        {"together":[{"move":"hide","thing":"opal lamp 3"},{"move":"hide","thing":"the figure"}]},
-        {"pause":1.6},
-        {"note":"nose to nose","together":[{"move":"appear","thing":"opal lamp 2"},{"move":"appear","thing":"the face"}]},
-        {"pause":0.5},
-        {"speaker":"director","line":"That’s why I’m in your ear."},
-        {"together":[{"sound":"audio/the-face.mp3"},{"heart":"lose"},{"move":"slide","thing":"the face","to":[-30.95,0.95,11],"seconds":0.2}]},
-        {"move":"hide","thing":"opal lamp 2"},
-        {"move":"cover","with":"dark","seconds":0.1},
-        {"pause":0.9}
-      ],
-      "result": "failure",
-      "explainFrom": "two doors"
-    },
-    "the bell": {
-      "beats": [
-        {
-          "together": [
-            {"sound":"audio/doors-slam.mp3"},
-            {"move":"face","face":"shocked"},
-            {"move":"shut","thing":"adult left door","seconds":0.35},
-            {"move":"shut","thing":"adult right door","seconds":0.35},
-            {"move":"shut","thing":"baby left door","seconds":0.35},
-            {"move":"shut","thing":"baby right door","seconds":0.35}
-          ]
-        },
-        {
-          "together": [
-            {"move":"swing","thing":"spot tracks","degrees":1.2,"times":4,"seconds":1.1},
-            {"move":"swing","thing":"big chandelier","degrees":3,"times":3,"seconds":1.4},
-            {"move":"swing","thing":"loose lamp","degrees":24,"times":3,"seconds":1.4},
-            {"inOrder":[{"pause":0.25},{"move":"look","at":[-19.1,4.6,16.9]}]}
-          ]
-        },
-        {"spared":"one lamp"},
-        {"note":"the whole of it","move":"fall","thing":"big chandelier","onto":"camera","seconds":0.75},
-        {
-          "together": [
-            {"heart":"lose"},
-            {"sound":"audio/glass-breaks.mp3"},
-            {"sound":"audio/body-thud.mp3"},
-            {"move":"cover","with":"cracks","art":"art/lens-cracks.png","amount":0.7,"seconds":0.1},
-            {"move":"cover","with":"dark","seconds":0.35}
-          ]
-        }
-      ],
-      "result": "failure",
-      "explainFrom": "two doors"
-    },
-    "one lamp": {
-      "beats": [
-        {"together":[{"move":"slide","thing":"gallery guard","to":[-28.75,20.1],"seconds":0},{"move":"fall","thing":"loose lamp","onto":[-18.63,1.68,16.38],"seconds":0.75}]},
-        {
-          "together": [
-            {"heart":"lose"},
-            {"sound":"audio/body-thud.mp3"},
-            {"inOrder":[{"move":"tumble","to":[-18.2,16.1],"turns":0,"facing":20,"seconds":0.8},{"move":"look","at":[-27,1.3,19.6]}]},
-            {"move":"drop","thing":"loose lamp","to":[-19.7,0,16.7],"lean":80}
-          ]
-        },
-        {"pause":0.4},
-        {
-          "note": "he wants to know what that was",
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"pose","thing":"gallery guard","pose":"reach"},
-            {"move":"open","thing":"baby left door","amount":1,"seconds":0.9},
-            {"move":"open","thing":"baby right door","amount":1,"seconds":0.9}
-          ]
-        },
-        {
-          "together": [
-            {"speaker":"director","line":"It was the baby, Carter. Go."},
-            {
-              "inOrder": [
-                {"pause":0.2},
-                {"move":"pose","thing":"gallery guard","pose":"stand"},
-                {"pause":0.3},
-                {"move":"slide","thing":"gallery guard","via":[[-30.6,21.9],[-32.6,22.9]],"to":[-36.5,23.2]}
-              ]
-            },
-            {
-              "inOrder": [
-                {"pause":0.7},
-                {"move":"rise","to":[-18.4,16.3],"look":[-27,1.7,20]},
-                {"move":"face","face":"worried"},
-                {"move":"walk","to":"in front of the guard","look":[-36.5,1.55,23.2],"heels":true,"via":[[-24.4,19.3],[-27,20],[-31,22.5]]}
-              ]
-            }
-          ]
-        }
-      ],
-      "next": "salon"
-    },
-    "salon": {
-      "chapter": "the salon",
-      "beats": [
         {"move":"pose","thing":"gallery guard","pose":"palm"},
         {"pause":1.2},
         {"move":"pose","thing":"gallery guard","pose":"stand"},
@@ -1662,11 +1471,27 @@
         {"pause":0.3},
         {"move":"pose","thing":"gallery guard","pose":"surrender","seconds":0.7},
         {"pause":1},
-        {"together":[{"move":"slide","thing":"gallery guard","to":[-36.2,24.7]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-36.4,1.5,24]}]}]},
+        {"together":[{"move":"slide","thing":"gallery guard","to":[-26.15,24.9]},{"inOrder":[{"pause":0.2},{"move":"look","at":[-26.3,1.5,24.3]}]}]},
         {"move":"pose","thing":"gallery guard","pose":"reach"},
-        {"pause":0.6},
-        {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"in the salon","look":"dealer and study"}]},
-        {"move":"pose","thing":"gallery guard","pose":"stand"},
+        {
+          "together": [
+            {"sound":"shared/sounds/door-open.mp3"},
+            {"move":"open","thing":"dali left door","seconds":1.8},
+            {"move":"open","thing":"dali right door","seconds":1.8},
+            {"inOrder":[{"pause":0.2},{"move":"look","at":[-32.1,2.2,25.05]}]}
+          ]
+        },
+        {"move":"walk","to":"in the salon","look":"dealer and study","heels":true,"sights":[[-32.1,2.4,25.05]]},
+        {
+          "note": "he comes in after her",
+          "together": [{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-36.2,24.7],"seconds":0}]
+        }
+      ],
+      "next": "salon"
+    },
+    "salon": {
+      "chapter": "the salon",
+      "beats": [
         {"move":"look","at":[-38.9,1.5,20.1]},
         {
           "together": [

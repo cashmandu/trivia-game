@@ -426,11 +426,21 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
+| **CARTER:** So, like, which one’s the Rothko? | **CARTER:** So, like, which one’s the Rothko? |
+| **BARON:** The quiet one. | **BARON:** The quiet one. |
+| **BARONESS:** It goes beautifully with the butler. | **BARONESS:** It goes beautifully with the butler. |
+| **CARTER:** And where’s the Pollock? | **CARTER:** And where’s the Pollock? |
+| **BARON:** Back in its vault in Geneva. | **BARON:** Back in its vault in Geneva. |
+| **BARONESS:** Someone might LOOK at it. | **BARONESS:** Someone might LOOK at it. |
 | **CARTER:** I have a poster of a cat. | **CARTER:** I have a poster of a cat. |
 | **BARONESS:** Framed? | **BARONESS:** Framed? |
-| **CARTER:** Taped. | **CARTER:** Taped. |
-| **BARON:** Daring. Nine million. | **BARON:** Daring. Nine million. |
-| **BARONESS:** Our son’s self-made. We gave him a small country. | **BARONESS:** Our son’s self-made. We gave him a small country. |
+| **CARTER:** It’s, like, taped up. | **CARTER:** It’s, like, taped up. |
+| **BARON:** Taped? How daring. Nine million. | **BARON:** Taped? How daring. Nine million. |
+| **BARONESS:** We lost a zero this year, you know. | **BARONESS:** We lost a zero this year, you know. |
+| **CARTER:** Oh no. Was it a dog? | **CARTER:** Oh no. Was it a dog? |
+| **BARON:** It was a dark time. We flew with people. | **BARON:** It was a dark time. We flew with people. |
+| **BARONESS:** Our son is entirely self-made. We gave him one small country. | **BARONESS:** Our son is entirely self-made. We gave him one small country. |
+| **CARTER:** And? | **CARTER:** And? |
 | **BARON:** He made it smaller. | **BARON:** He made it smaller. |
 
 ### The phone call, and on to the doors
@@ -438,53 +448,28 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** You’re late. | **DIRECTOR:** You’re late. |
-| **INFORMANT:** Couldn’t find parking. Two doors. Check your invitation. They close on the bell. | **INFORMANT:** Couldn’t find parking. Two doors. Check your invitation. They close on the bell. |
+| **INFORMANT:** I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go. | **INFORMANT:** I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go. |
+| **DIRECTOR:** Carter, look at the doors. | **DIRECTOR:** Carter, look at the doors. |
+| **CARTER:** Gotta go! Love your money! | **CARTER:** Gotta go! Love your money! |
+| **BARON:** Charming girl. Obviously a spy. | **BARON:** Charming girl. Obviously a spy. |
+| **DIRECTOR:** No, the doors. | **DIRECTOR:** No, the doors. |
 | **DIRECTOR:** Carter. Doors. | **DIRECTOR:** Carter. Doors. |
-| **DIRECTOR:** Those are rocks, Carter. | **DIRECTOR:** Those are rocks, Carter. |
-| **CARTER:** This has to be it. It’s got, like, a security detail. | **CARTER:** This has to be it. It’s got, like, a security detail. |
-| **DIRECTOR:** It’s got two doors, Carter. | **DIRECTOR:** It’s got two doors, Carter. |
 
-On the invitation: “Take the door with more bones. Come alone.”
+## 9. The Dalí doors
 
-## 9. Two doors
+There is no question here.
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Which room do I take, babe? | **CARTER:** Which room do I take, babe? |
-
-**Question:** Who has more bones? 5 seconds, and the doors close while the bell rings.
-
-### Answer A: A baby (right)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Baby. | **DIRECTOR:** Baby. |
-| **CARTER:** Aw. Babe. | **CARTER:** Aw. Babe. |
-
-### Answer B: An adult (wrong)
-
-This one takes all her hearts. The last line comes from the face in the dark, with the Director’s voice.
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Adult. | **DIRECTOR:** Adult. |
-| **CARTER:** Ooh. Adults only. | **CARTER:** Ooh. Adults only. |
-| **DIRECTOR:** That’s why I’m in your ear. | **DIRECTOR:** That’s why I’m in your ear. |
-
-### Time runs out
-
-**With a heart to spare:** a lamp falls on her, and the salon’s guard opens the BABY doors. On her last heart the chandelier falls, and nobody says anything.
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** It was the baby, Carter. Go. | **DIRECTOR:** It was the baby, Carter. Go. |
+| **CARTER:** This has to be it. It’s, like, the only door with a security detail. | **CARTER:** This has to be it. It’s, like, the only door with a security detail. |
+| **DIRECTOR:** It’s the only door, Carter. | **DIRECTOR:** It’s the only door, Carter. |
+| **CARTER:** Hi! I’m the restorer? I, like, restore stuff? | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? |
+| **GUARD:** Dubious. | **GUARD:** Dubious. |
 
 ## 10. The dealer’s room
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Hi! I’m the restorer? I, like, restore stuff? | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? |
-| **GUARD:** Dubious. | **GUARD:** Dubious. |
 | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? |
 | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. |
 | **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? | **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? |

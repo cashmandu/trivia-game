@@ -117,7 +117,7 @@ The sound of a heart comes by itself. The rules are in `engine/hearts.js`, and h
 | `{ "through": "west door", "to": "inside" }` | The person on the feed walks up to a door, opens it by its handle and goes through, all in one movement. See [Doors](#doors) |
 | `{ "together": [ … ] }` | Plays beats at once and waits for the slowest |
 | `{ "inOrder": [ … ] }` | A sequence inside a `together` |
-| `{ "background": [ … ], "until": [ … ] }` | People chat on in the background while something else goes on, such as a phone call. Their lines are small and dim, along the bottom of the feed. When the beats in `until` are over, they are cut off, even in the middle of a line. If they run out of things to say first, they fall silent, so write enough, or add `"again": true` to have them start over. Only lines, pauses, and the moves `pose` and `face` can be in the background |
+| `{ "background": [ … ], "until": [ … ] }` | People chat on in the background while something else goes on, such as a phone call. Their lines are small and dim, along the bottom of the feed. When the beats in `until` are over, they are cut off, even in the middle of a line. If they run out of things to say first, they fall silent, so write enough. Only lines, pauses, and the moves `pose` and `face` can be in the background |
 | `{ "text": ["…", "…"] }` | Fades in lines on black, one every 2.2 seconds or every `secondsPerLine` |
 | `{ "desk": "ring", "item": "phone" }` | A phone can `ring` or `hangUp`. A letter can `deliver` |
 | `{ "waitFor": "phone.answered" }` | Also `<letter>.opened` and `<letter>.closed`. It counts if it already happened |
@@ -141,7 +141,7 @@ The sound of a heart comes by itself. The rules are in `engine/hearts.js`, and h
 }
 ```
 
-Use two to four options, each with its own `next`. An option can have a `voice` for its reply. Leave out `timer` and the room freezes until the player answers. The `waiting` beats repeat while the timer runs, and go on during the reply, so that a door that is closing or a bell doesn't stop as soon as somebody picks. The next scene takes over from wherever they are.
+Use two to four options, each with its own `next`. An option can have a `voice` for its reply. Leave out `timer` and the room freezes until the player answers. The `waiting` beats repeat while the timer runs.
 
 Short labels stand two by two. If one is longer than about 20 letters, all of them stand below each other over the full width, with room for about 45.
 
@@ -215,7 +215,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
 | `rise` | The person on the feed gets up again after `tumble`, `keel` or `sink`: they push themselves up, look at the floor and stand. `to` is a step away at most, `look` what they face then |
-| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, `hits` for a door with something in its way, and `evenly` for a door that closes or opens by itself, at one speed. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
+| `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
 | `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over. `"form": "shard"` is breaking glass, whose splinters spin and flash |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
 | `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |

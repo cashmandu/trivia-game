@@ -29,7 +29,7 @@
           "stones": {"size":[1.7,0.17],"joint":0.006,"colors":["#a87b4b","#b58859","#9b6f42","#bd9262","#a27447"],"gap":"#5f4125","rough":0.12,"uneven":0.35}
         },
         {
-          "area": [-37,13.6,-27,26.4],
+          "area": [-37,20,-27,26.4],
           "color": "#a87b4b",
           "shine": 0.22,
           "stones": {"size":[1.7,0.17],"joint":0.006,"colors":["#a87b4b","#b58859","#9b6f42","#bd9262","#a27447"],"gap":"#5f4125","rough":0.12,"uneven":0.35}
@@ -79,13 +79,19 @@
           "stones": {"size":[1.7,0.17],"joint":0.006,"colors":["#a87b4b","#b58859","#9b6f42","#bd9262","#a27447"],"gap":"#5f4125","rough":0.12,"uneven":0.35}
         },
         {
-          "area": [-30.92,27.2,-27,29.6],
+          "area": [-30.92,28.4,-27,30.8],
           "color": "#a87b4b",
           "shine": 0.22,
           "stones": {"size":[1.7,0.17],"joint":0.006,"colors":["#a87b4b","#b58859","#9b6f42","#bd9262","#a27447"],"gap":"#5f4125","rough":0.12,"uneven":0.35}
         },
         {
-          "area": [-36.9,8.75,-27,13.25],
+          "area": [-30.92,15.6,-27,18],
+          "color": "#a87b4b",
+          "shine": 0.22,
+          "stones": {"size":[1.7,0.17],"joint":0.006,"colors":["#a87b4b","#b58859","#9b6f42","#bd9262","#a27447"],"gap":"#5f4125","rough":0.12,"uneven":0.35}
+        },
+        {
+          "area": [-35.2,14.2,-30.92,19.4],
           "color": "#a87b4b",
           "shine": 0.22,
           "stones": {"size":[1.7,0.17],"joint":0.006,"colors":["#a87b4b","#b58859","#9b6f42","#bd9262","#a27447"],"gap":"#5f4125","rough":0.12,"uneven":0.35}
@@ -94,14 +100,15 @@
       "ceilings": [
         {"area":[-41.06,2.02,-31.5,8.38],"height":7.4,"color":"#121116"},
         {"area":[14.5,2.02,24.06,8.38],"height":7,"color":"#121116"},
-        {"area":[-37,13.6,-27,26.4],"height":6,"color":"#121116"},
+        {"area":[-37,20,-27,26.4],"height":6,"color":"#121116"},
         {"area":[-44.48,26.84,-30.92,36.38],"height":5.6,"color":"#121116"},
         {"area":[-45,19.55,-37,26.7],"height":3.4,"color":"#cbc7bd"},
         {"area":[-45,18.5,-41,19.55],"height":3.4,"color":"#aa9885","art":"art/plaster.png","repeat":[8,2.8]},
         {"area":[-31.5,4,-28.25,6.4],"height":3.7,"color":"#d2cec4"},
         {"area":[11.25,4,14.5,6.4],"height":3.7,"color":"#d2cec4"},
-        {"area":[-30.92,27.2,-27.42,29.6],"height":3.7,"color":"#d2cec4"},
-        {"area":[-36.9,8.75,-27,13.25],"height":3.95,"color":"#c9c2b2"}
+        {"area":[-30.92,28.4,-27.42,30.8],"height":3.7,"color":"#d2cec4"},
+        {"area":[-30.92,15.6,-27.42,18],"height":3.7,"color":"#d2cec4"},
+        {"area":[-35.2,14.2,-30.92,19.4],"height":5.6,"color":"#121116"}
       ],
       "walls": [
         {"from":[-11,0.6],"to":[11,0.6],"height":0.3,"color":"#4c4a48","doorways":[{"along":11,"width":1.1,"height":0.3}],"thick":0.25,"facing":"north"},
@@ -168,7 +175,7 @@
           "height": 6.97,
           "base": 0.53,
           "color": "#dedad1",
-          "doorways": [{"along":21.19,"width":2.6,"height":4.3,"round":true}],
+          "doorways": [{"along":22.39,"width":2.6,"height":4.3,"round":true}],
           "thick": 0.1,
           "facing": "west"
         },
@@ -190,7 +197,7 @@
           "to": [-27,32.8],
           "height": 7.5,
           "color": "#dedad1",
-          "doorways": [{"along":4.4,"width":2.4,"height":3.7,"round":true},{"along":12.8,"width":2.4,"height":3.7,"round":true},{"along":21.2,"width":2.4,"height":3.7,"round":true}],
+          "doorways": [{"along":9.6,"width":2.4,"height":3.7,"round":true},{"along":16,"width":2.4,"height":3.7,"round":true},{"along":22.4,"width":2.4,"height":3.7,"round":true}],
           "thick": 0.4,
           "facing": "east"
         },
@@ -199,9 +206,9 @@
           "to": [-26.985,32.8],
           "height": 0.12,
           "color": "#b9b4aa",
-          "doorways": [{"along":4.4,"width":2.4,"height":0.12},{"along":12.8,"width":2.4,"height":0.12},{"along":21.2,"width":2.4,"height":0.12}]
+          "doorways": [{"along":9.6,"width":2.4,"height":0.12},{"along":16,"width":2.4,"height":0.12},{"along":22.4,"width":2.4,"height":0.12}]
         },
-        {"from":[-27.415,13.6],"to":[-27.415,26.4],"height":0.12,"color":"#b9b4aa","doorways":[{"along":6.4,"width":2.4,"height":0.12}]},
+        {"from":[-27.415,20],"to":[-27.415,26.4],"height":0.12,"color":"#b9b4aa","doorways":[{"along":3.2,"width":2.4,"height":0.12}]},
         {"from":[-37.3,13.6],"to":[-37.3,19.7],"height":2,"base":-2,"color":"#815f46","art":"art/stone-base.png","repeat":[2.8,2],"thick":0.15,"facing":"west"},
         {"from":[-37.3,13.6],"to":[-37.3,19.7],"height":0.8,"color":"#815f46","art":"art/walnut-low.png","repeat":[2.94,0.8],"thick":0.15,"facing":"west"},
         {
@@ -246,13 +253,22 @@
           "doorways": [{"along":3.5,"width":2.4,"height":2.88}]
         },
         {"from":[-37.3,19.7],"to":[-37.3,26.7],"thick":0.15,"facing":"west","height":0.2,"base":3.2,"color":"#d2d0ca"},
-        {"from":[-37,13.6],"to":[-37,26.4],"thick":0.15,"facing":"east","height":0.12,"color":"#b9b4aa","doorways":[{"along":9.6,"width":2.4,"height":0.12}]},
-        {"from":[-37,13.6],"to":[-37,26.4],"thick":0.15,"facing":"east","height":4.28,"base":0.12,"color":"#dedad1","doorways":[{"along":9.6,"width":2.4,"height":2.88}]},
-        {"from":[-37,13.6],"to":[-37,26.4],"thick":0.15,"facing":"east","height":1.6,"base":4.4,"color":"#121116"},
-        {"from":[-37,13.6],"to":[-27,13.6],"height":2,"base":-2,"color":"#815f46","art":"art/stone-base.png","repeat":[2.8,2]},
-        {"from":[-37,13.6],"to":[-27,13.6],"height":0.12,"color":"#b9b4aa"},
-        {"from":[-37,13.6],"to":[-27,13.6],"height":4.28,"base":0.12,"color":"#dedad1"},
-        {"from":[-37,13.6],"to":[-27,13.6],"height":1.6,"base":4.4,"color":"#121116"},
+        {"from":[-37,20],"to":[-37,26.4],"thick":0.15,"facing":"east","height":0.12,"color":"#b9b4aa","doorways":[{"along":3.2,"width":2.4,"height":0.12}]},
+        {
+          "from": [-37,20],
+          "to": [-37,26.4],
+          "thick": 0.15,
+          "facing": "east",
+          "height": 4.28,
+          "base": 0.12,
+          "color": "#dedad1",
+          "doorways": [{"along":3.2,"width":2.4,"height":2.88}]
+        },
+        {"from":[-37,20],"to":[-37,26.4],"thick":0.15,"facing":"east","height":1.6,"base":4.4,"color":"#121116"},
+        {"from":[-37,20],"to":[-27,20],"height":2,"base":-2,"color":"#815f46","art":"art/stone-base.png","repeat":[2.8,2]},
+        {"from":[-37,20],"to":[-27,20],"height":0.12,"color":"#b9b4aa"},
+        {"from":[-37,20],"to":[-27,20],"height":4.28,"base":0.12,"color":"#dedad1"},
+        {"from":[-37,20],"to":[-27,20],"height":1.6,"base":4.4,"color":"#121116"},
         {"from":[-37,26.4],"to":[-27,26.4],"height":2,"base":-2,"color":"#815f46","art":"art/stone-base.png","repeat":[2.8,2]},
         {"from":[-37,26.4],"to":[-27,26.4],"height":0.12,"color":"#b9b4aa"},
         {"from":[-37,26.4],"to":[-27,26.4],"height":4.28,"base":0.12,"color":"#dedad1"},
@@ -299,8 +315,10 @@
         {"from":[-31.5,6.4],"to":[-28.25,6.4],"height":3.7,"color":"#dedad1"},
         {"from":[11.25,4],"to":[14.5,4],"height":3.7,"color":"#dedad1"},
         {"from":[11.25,6.4],"to":[14.5,6.4],"height":3.7,"color":"#dedad1"},
-        {"from":[-30.92,27.2],"to":[-27.42,27.2],"height":3.7,"color":"#dedad1"},
-        {"from":[-30.92,29.6],"to":[-27.42,29.6],"height":3.7,"color":"#dedad1"},
+        {"from":[-30.92,28.4],"to":[-27.42,28.4],"height":3.7,"color":"#dedad1"},
+        {"from":[-30.92,30.8],"to":[-27.42,30.8],"height":3.7,"color":"#dedad1"},
+        {"from":[-30.92,15.6],"to":[-27.42,15.6],"height":3.7,"color":"#dedad1"},
+        {"from":[-30.92,18],"to":[-27.42,18],"height":3.7,"color":"#dedad1"},
         {"from":[14.5,3.77],"to":[14.5,6.63],"height":0.12,"color":"#b9b4aa","doorways":[{"along":1.43,"width":2.4,"height":0.12}]},
         {"from":[14.5,3.77],"to":[14.5,6.63],"height":4.28,"color":"#dedad1","base":0.12,"doorways":[{"along":1.43,"width":2.4,"height":3.58,"round":true}]},
         {"from":[14.5,3.77],"to":[14.5,6.63],"height":2.6,"color":"#121116","base":4.4},
@@ -343,8 +361,8 @@
         {"from":[-39.4,8.38],"to":[-31.5,8.38],"height":0.12,"color":"#b9b4aa"},
         {"from":[-39.4,8.38],"to":[-31.5,8.38],"height":4.28,"color":"#dedad1","base":0.12},
         {"from":[-39.4,8.38],"to":[-31.5,8.38],"height":3.6,"color":"#121116","base":4.4},
-        {"from":[-30.92,26.84],"to":[-30.92,34.48],"height":0.12,"color":"#b9b4aa","doorways":[{"along":1.56,"width":2.4,"height":0.12}]},
-        {"from":[-30.92,26.84],"to":[-30.92,34.48],"height":4.28,"color":"#dedad1","base":0.12,"doorways":[{"along":1.56,"width":2.4,"height":3.58,"round":true}]},
+        {"from":[-30.92,26.84],"to":[-30.92,34.48],"height":0.12,"color":"#b9b4aa","doorways":[{"along":2.76,"width":2.4,"height":0.12}]},
+        {"from":[-30.92,26.84],"to":[-30.92,34.48],"height":4.28,"color":"#dedad1","base":0.12,"doorways":[{"along":2.76,"width":2.4,"height":3.58,"round":true}]},
         {"from":[-30.92,26.84],"to":[-30.92,34.48],"height":1.2,"color":"#121116","base":4.4},
         {"from":[-30.92,34.48],"to":[-31.065,35.207],"height":0.12,"color":"#b9b4aa"},
         {"from":[-30.92,34.48],"to":[-31.065,35.207],"height":4.28,"color":"#dedad1","base":0.12},
@@ -395,31 +413,22 @@
         {"from":[-42.8,35.5],"to":[-33.4,35.5],"height":1.5,"base":-1.5,"color":"#b9d6cf"},
         {"from":[-42.8,27.5],"to":[-42.8,35.5],"height":1.5,"base":-1.5,"color":"#b9d6cf"},
         {"from":[-33.4,27.5],"to":[-33.4,35.5],"height":1.5,"base":-1.5,"color":"#b9d6cf"},
-        {"from":[-27.44,8.75],"to":[-27.44,13.25],"height":0.14,"color":"#7d6a50","doorways":[{"along":2.85,"width":2.4,"height":0.14}]},
-        {"from":[-27.44,8.75],"to":[-27.44,13.25],"height":3.81,"color":"#c6c0b0","base":0.14,"doorways":[{"along":2.85,"width":2.4,"height":3.56,"round":true}]},
-        {"from":[-36.9,8.75],"to":[-36.9,13.25],"height":0.14,"color":"#7d6a50"},
-        {"from":[-36.9,8.75],"to":[-36.9,13.25],"height":3.81,"color":"#c6c0b0","base":0.14},
-        {"from":[-36.9,8.75],"to":[-27.44,8.75],"height":0.14,"color":"#7d6a50"},
-        {"from":[-36.9,8.75],"to":[-27.44,8.75],"height":3.81,"color":"#c6c0b0","base":0.14},
-        {"from":[-36.9,13.25],"to":[-27.44,13.25],"height":0.14,"color":"#7d6a50"},
-        {"from":[-36.9,13.25],"to":[-27.44,13.25],"height":3.81,"color":"#c6c0b0","base":0.14}
+        {"from":[-30.92,14.2],"to":[-30.92,19.4],"height":0.12,"color":"#b9b4aa","doorways":[{"along":2.6,"width":2.4,"height":0.12}]},
+        {"from":[-30.92,14.2],"to":[-30.92,19.4],"height":4.28,"color":"#dedad1","base":0.12,"doorways":[{"along":2.6,"width":2.4,"height":3.58,"round":true}]},
+        {"from":[-30.92,14.2],"to":[-30.92,19.4],"height":1.2,"color":"#121116","base":4.4},
+        {"from":[-30.92,19.4],"to":[-35.2,19.4],"height":0.12,"color":"#b9b4aa"},
+        {"from":[-30.92,19.4],"to":[-35.2,19.4],"height":4.28,"color":"#dedad1","base":0.12},
+        {"from":[-30.92,19.4],"to":[-35.2,19.4],"height":1.2,"color":"#121116","base":4.4},
+        {"from":[-35.2,19.4],"to":[-35.2,14.2],"height":0.12,"color":"#b9b4aa"},
+        {"from":[-35.2,19.4],"to":[-35.2,14.2],"height":4.28,"color":"#dedad1","base":0.12},
+        {"from":[-35.2,19.4],"to":[-35.2,14.2],"height":1.2,"color":"#121116","base":4.4},
+        {"from":[-35.2,14.2],"to":[-30.92,14.2],"height":0.12,"color":"#b9b4aa"},
+        {"from":[-35.2,14.2],"to":[-30.92,14.2],"height":4.28,"color":"#dedad1","base":0.12},
+        {"from":[-35.2,14.2],"to":[-30.92,14.2],"height":1.2,"color":"#121116","base":4.4}
       ],
       "signs": [
         {"text":"5","at":[0,0.015,0.003],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"},
-        {"text":"5","at":[-0.75,-0.74,0.006],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"},
-        {
-          "text": "ADULT",
-          "at": [0,0.27,-0.02],
-          "facing": "south",
-          "size": [1.44,0.4],
-          "font": "ornate",
-          "color": "#e2b65c",
-          "light": "#fff0c4",
-          "shade": "#120e0c",
-          "plate": null,
-          "on": "adult board"
-        },
-        {"text":"BABY","at":[0,0.27,-0.02],"facing":"south","size":[1.2,0.4],"font":"ornate","color":"#e2b65c","light":"#fff0c4","shade":"#120e0c","plate":null,"on":"baby board"}
+        {"text":"5","at":[-0.75,-0.74,0.006],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"}
       ],
       "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","putting one back": "takes/putting-one-back.json", "another from her purse": "takes/another-from-her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json"},
       "spots": {
@@ -438,9 +447,8 @@
         "loop": {"at":[-11.75,20]},
         "inside picasso": {"at":[-33.4,5.2]},
         "inside van gogh": {"at":[15.9,5.2]},
-        "inside monet": {"at":[-32,29]},
+        "inside monet": {"at":[-32,30.2]},
         "on the bridge": {"at":[-37.7,32.2],"floor":0.74},
-        "in front of the guard": {"at":[-34.6,23.2]},
         "in the salon": {"at":[-38.2,23.2]},
         "close to the study": {"at":[-39.3,23.2]},
         "at the curtain": {"at":[-42.4,20.7]},
@@ -450,7 +458,8 @@
         "in the elevator": {"at":[0,-0.9],"look":[0,1.55,2.2]},
         "on the elevator": {"at":[0,-0.35]},
         "on their wall": {"at":[-11.75,17.1],"floor":0.55,"look":[-15,1.45,17.1]},
-        "at the two doors": {"at":[-18.4,16.3],"look":[-27,1.75,15.9]}
+        "at the klimt hallway": {"at":[-21.2,17.9],"look":[-35.2,1.6,16.8]},
+        "at the dali doors": {"at":[-24.1,23.2]}
       },
       "water": [{"area":[-42.8,27.5,-33.4,35.5],"height":-0.12,"color":"#35c4c4","clear":3.4}],
       "shoals": {
@@ -1499,12 +1508,12 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-14.1,5.4,9.8],
-          "facing": 85.643,
-          "tip": 109.36,
+          "at": [-14.1,5.4,14.6],
+          "facing": 101,
+          "tip": 117,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":13,"color":"#fff4e2","aim":[-24.6,1.7,9],"up":-0.32,"bounce":0,"strength":0.85,"spread":28,"shadows":true}
+          "light": {"reach":13,"color":"#fff4e2","aim":[-21.6,1.5,16],"up":-0.32,"bounce":0,"strength":0.85,"spread":28,"shadows":true}
         },
         "sculpture spot 2": {
           "label": "Spotlight",
@@ -1554,12 +1563,12 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-14.1,5.4,24.2],
-          "facing": 117.848,
-          "tip": 122.373,
+          "at": [-14.1,5.4,20.4],
+          "facing": 86,
+          "tip": 123,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":11,"color":"#fff4e2","aim":[-19.4,1.6,27],"up":-0.32,"bounce":0,"strength":1.1,"spread":34,"shadows":true}
+          "light": {"reach":11,"color":"#fff4e2","aim":[-20,1.6,20],"up":-0.32,"bounce":0,"strength":1.1,"spread":34,"shadows":true}
         },
         "sculpture spot 7": {
           "label": "Spotlight",
@@ -1605,20 +1614,20 @@
           "model": "models/black-track-spot.json",
           "light": {"reach":11,"color":"#fff4e2","aim":[-14,1.5,17],"up":-0.32,"bounce":0,"strength":0.8,"spread":34}
         },
-        "gallery bench 1": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.3,14.15],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "gallery bench 2": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.3,17.45],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "gallery bench 3": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.3,22.4],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
-        "long glass case": {"label":"Glass case","shape":"model","size":[2.2,1.08,0.8],"at":[-26.2,25.4],"facing":"east","color":"#dcd8ce","model":"models/long-glass-case.json"},
+        "gallery bench 1": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,13.6],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "gallery bench 2": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,20],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "gallery bench 3": {"label":"Bench","shape":"model","size":[1.9,0.47,0.56],"at":[-26.02,26.4],"facing":"east","color":"#59523a","model":"models/olive-bench.json"},
+        "long glass case": {"label":"Glass case","shape":"model","size":[2.2,1.08,0.8],"at":[-24.3,25.8],"facing":"east","color":"#dcd8ce","model":"models/long-glass-case.json"},
         "case spot": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,25.4],
-          "facing": 90,
-          "tip": 157.557,
+          "at": [-24.3,5.4,26.8],
+          "facing": 0,
+          "tip": 167,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-26.2,0.8,25.4],"up":-0.32,"bounce":0,"strength":0.765,"spread":44,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-24.3,0.8,25.7],"up":-0.32,"bounce":0,"strength":0.765,"spread":44,"shadows":true}
         },
         "north window 1": {
           "label": "Window",
@@ -1654,11 +1663,11 @@
           "label": "Window",
           "shape": "model",
           "size": [3.4,4.79,0.4],
-          "at": [-11.46,0.13,28.4],
+          "at": [-11.46,0.13,29.6],
           "facing": "west",
           "color": "#263564",
           "model": "models/arched-window.json",
-          "light": {"color":"#8fa9e0","up":3.2,"aim":[-17.5,0,28],"reach":15,"strength":0.1,"spread":96,"bounce":0.35}
+          "light": {"color":"#8fa9e0","up":3.2,"aim":[-17.5,0,29.2],"reach":15,"strength":0.1,"spread":96,"bounce":0.35}
         },
         "picasso platform": {"label":"Platform","shape":"model","size":[2.6,0.2,3.4],"at":[-37.68,0,5.2],"color":"#d3d1cc","model":"models/white-block.json"},
         "picasso panel": {"label":"Panel","shape":"model","size":[0.3,4.4,3.4],"at":[-38.83,0.2,5.2],"color":"#d3d1cc","model":"models/white-block.json"},
@@ -1759,12 +1768,12 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-29.6,5.37,18.1],
+          "at": [-29.6,5.37,24.5],
           "facing": 8,
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-30.200000000000003,1.8,13.6],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
+          "light": {"aim":[-30.200000000000003,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 3": {
           "label": "Spotlight",
@@ -1781,12 +1790,12 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-34.4,5.37,18.1],
+          "at": [-34.4,5.37,24.5],
           "facing": 8,
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-35,1.8,13.6],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
+          "light": {"aim":[-35,1.8,20],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
         },
         "exhibit spot 5": {
           "label": "Spotlight",
@@ -1803,56 +1812,56 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-33.6,5.37,15.8],
+          "at": [-33.6,5.37,22.2],
           "facing": 71,
           "tip": 131,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-37,2.2,14.6],"spread":58,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true}
+          "light": {"aim":[-37,2.2,21],"spread":58,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 7": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-29.9,5.37,18.55],
+          "at": [-29.9,5.37,23.6],
           "facing": 123,
           "tip": 140,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-32.4,2.2,20],"spread":52,"reach":8,"strength":1.5,"bounce":0,"color":"#fff4e2","shadows":true}
+          "light": {"aim":[-32.1,2.2,25.05],"spread":52,"reach":8,"strength":1.5,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 8": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-34.6,5.37,18.75],
+          "at": [-34.6,5.37,23.8],
           "facing": -117,
           "tip": 137,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-32.4,2.4,20],"spread":46,"reach":8,"strength":0.8,"bounce":0,"color":"#fff4e2","shadows":true}
+          "light": {"aim":[-32.1,2.4,25.05],"spread":46,"reach":8,"strength":0.8,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 9": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-30.6,5.37,16.2],
+          "at": [-30.6,5.37,22.6],
           "facing": 51,
           "tip": 146,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-32.6,1.6,14.6],"spread":36,"reach":8,"strength":1.4,"bounce":0,"color":"#fff4e2","shadows":true}
+          "light": {"aim":[-32.6,1.6,21],"spread":36,"reach":8,"strength":1.4,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 10": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-33.9,5.37,16.5],
+          "at": [-33.9,5.37,22.9],
           "facing": 43,
           "tip": 145,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-35.7,1.6,14.6],"spread":44,"reach":8,"strength":1.4,"bounce":0,"color":"#fff4e2","shadows":true}
+          "light": {"aim":[-35.7,1.6,21],"spread":44,"reach":8,"strength":1.4,"bounce":0,"color":"#fff4e2","shadows":true}
         },
         "exhibit spot 11": {
           "label": "Spotlight",
@@ -1869,23 +1878,23 @@
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-29.4,5.37,16.2],
+          "at": [-29.4,5.37,22.6],
           "facing": 13,
           "tip": 144,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-30,1.7,13.6],"spread":54,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":["castle on stilts frame","golden procession frame"]}
+          "light": {"aim":[-30,1.7,20],"spread":54,"reach":8,"strength":0.7,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":["castle on stilts frame","golden procession frame"]}
         },
         "exhibit spot 13": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.15,0.34,0.15],
-          "at": [-34.2,5.37,16.2],
+          "at": [-34.2,5.37,22.6],
           "facing": 0,
           "tip": 143,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":[-34.2,1.9,13.6],"spread":44,"reach":8,"strength":0.6,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":"cliff of drawers frame"}
+          "light": {"aim":[-34.2,1.9,20],"spread":44,"reach":8,"strength":0.6,"bounce":0,"color":"#fff4e2","shadows":true,"evenly":"cliff of drawers frame"}
         },
         "exhibit spot 14": {
           "label": "Spotlight",
@@ -2308,12 +2317,12 @@
         "north-west sculpture": {"label":"Glass splash","shape":"model","size":[1.64,1.9,1.04],"at":[-6.2,0.9,19.6],"facing":-15,"color":"#8fc3d6","model":"models/glass-splash.json"},
         "north-east plinth": {"label":"Plinth","shape":"model","size":[2.2,0.3,1.7],"at":[6.2,19.6],"color":"#2b2a2c","model":"models/plinth.json"},
         "north-east sculpture": {"label":"Red steel","shape":"model","size":[2.21,2.1,1.55],"at":[6.2,0.3,19.6],"facing":25,"color":"#b8291b","model":"models/red-steel.json"},
-        "first plinth": {"label":"Plinth","shape":"model","size":[0.9,0.9,0.9],"at":[-24.6,9],"color":"#dcd8ce","model":"models/white-plinth.json"},
+        "first plinth": {"label":"Plinth","shape":"model","size":[0.9,0.9,0.9],"at":[-21.6,16],"color":"#dcd8ce","model":"models/white-plinth.json"},
         "first sculpture": {
           "label": "Twisted clay",
           "shape": "model",
           "size": [0.667,1.712,0.557],
-          "at": [-24.6,0.9,9],
+          "at": [-21.6,0.9,16],
           "facing": 6,
           "color": "#a4523a",
           "model": "models/twisted-clay.json"
@@ -2352,7 +2361,7 @@
           "model": "models/mobile-top.json",
           "drifts": [24,26]
         },
-        "bronze loop": {"label":"Bronze loop","shape":"model","size":[1.401,2.937,0.882],"at":[-19.4,27],"facing":"east","color":"#bb7b44","model":"models/bronze-loop.json"},
+        "bronze loop": {"label":"Bronze loop","shape":"model","size":[1.401,2.937,0.882],"at":[-20,20],"facing":"east","color":"#bb7b44","model":"models/bronze-loop.json"},
         "admirer": {
           "label": "Guest",
           "crisp": true,
@@ -4030,7 +4039,7 @@
         "four-door guest 25": {
           "label": "Guest",
           "size": [0.72,1.81],
-          "at": [-23.76,30.85],
+          "at": [-23.66,10.35],
           "color": "#447d6a",
           "art": "art/guest-woman-31.png",
           "facing": 125,
@@ -4054,7 +4063,7 @@
         "four-door guest 26": {
           "label": "Guest",
           "size": [0.7,1.73],
-          "at": [-24.19,31.89],
+          "at": [-24.09,11.39],
           "color": "#2a2828",
           "art": "art/guest-woman-35.png",
           "facing": 16,
@@ -4070,7 +4079,7 @@
         "four-door guest 27": {
           "label": "Guest",
           "size": [0.75,1.87],
-          "at": [-24.87,31],
+          "at": [-24.77,10.5],
           "color": "#dac3a7",
           "art": "art/guest-man-35.png",
           "facing": 237,
@@ -4133,28 +4142,28 @@
           "model": "models/white-spotlight.json",
           "light": {"reach":12,"strength":0.9,"color":"#fff6e6","aim":[-23.95,0.6,5.2],"spread":36,"up":-0.1,"bounce":0}
         },
-        "elephant plinth": {"label":"Plinth","shape":"model","size":[2.05,0.14,1.15],"at":[-32.4,20],"facing":-38,"color":"#dcd8ce","model":"models/white-plinth.json"},
+        "elephant plinth": {"label":"Plinth","shape":"model","size":[2.05,0.14,1.15],"at":[-32.1,25.05],"facing":-38,"color":"#dcd8ce","model":"models/white-plinth.json"},
         "stilt elephant": {
           "label": "Elephant on stilts",
           "shape": "model",
           "size": [2.704,3.885,0.872],
-          "at": [-32.4,0.14,20],
+          "at": [-32.1,0.14,25.05],
           "facing": -38,
           "color": "#2f2b2c",
           "model": "models/stilt-elephant.json"
         },
-        "rhino plinth": {"label":"Plinth","shape":"model","size":[0.75,0.95,1.25],"at":[-32.6,14.6],"facing":"south","color":"#dcd8ce","model":"models/white-plinth.json"},
+        "rhino plinth": {"label":"Plinth","shape":"model","size":[0.75,0.95,1.25],"at":[-32.6,21],"facing":"south","color":"#dcd8ce","model":"models/white-plinth.json"},
         "stilt rhino": {
           "label": "Rhinoceros on stilts",
           "shape": "model",
           "size": [1.597,1.97,0.465],
-          "at": [-32.6,0.95,14.6],
+          "at": [-32.6,0.95,21],
           "facing": -112,
           "color": "#35504a",
           "model": "models/stilt-rhino.json"
         },
-        "dancer plinth": {"label":"Plinth","shape":"model","size":[1.75,0.38,0.95],"at":[-35.7,14.6],"facing":"south","color":"#dcd8ce","model":"models/white-plinth.json"},
-        "rope dancer": {"label":"Rope dancer","shape":"model","size":[1.744,2.851,0.86],"at":[-35.7,0.38,14.6],"facing":-62,"color":"#9a6a3a","model":"models/rope-dancer.json"},
+        "dancer plinth": {"label":"Plinth","shape":"model","size":[1.75,0.38,0.95],"at":[-35.7,21],"facing":"south","color":"#dcd8ce","model":"models/white-plinth.json"},
+        "rope dancer": {"label":"Rope dancer","shape":"model","size":[1.744,2.851,0.86],"at":[-35.7,0.38,21],"facing":-62,"color":"#9a6a3a","model":"models/rope-dancer.json"},
         "egg plinth": {"label":"Plinth","shape":"model","size":[0.6,0.95,0.6],"at":[-33.75,25.95],"facing":"south","color":"#dcd8ce","model":"models/white-plinth.json"},
         "egg on crutches": {
           "label": "Egg on crutches",
@@ -4170,7 +4179,7 @@
           "label": "Frame",
           "shape": "model",
           "size": [1.11,1.33,0.07],
-          "at": [-29.3,1.085,13.647],
+          "at": [-29.3,1.085,20.047],
           "facing": "north",
           "color": "#5e2f1f",
           "model": "models/frame-red-wood.json"
@@ -4179,7 +4188,7 @@
           "label": "Painting",
           "shape": "box",
           "size": [0.704,0.924,0.02],
-          "at": [-29.3,1.288,13.626],
+          "at": [-29.3,1.288,20.026],
           "facing": "north",
           "color": "#d9d3c4",
           "sides": {"front":"art/dali-castle-on-stilts.png"}
@@ -4188,7 +4197,7 @@
           "label": "Frame",
           "shape": "model",
           "size": [1.22,1.14,0.09],
-          "at": [-30.75,1.18,13.657],
+          "at": [-30.75,1.18,20.057],
           "facing": "north",
           "color": "#5e2f1f",
           "model": "models/frame-black-gold.json"
@@ -4197,20 +4206,20 @@
           "label": "Painting",
           "shape": "box",
           "size": [1.004,0.924,0.02],
-          "at": [-30.75,1.288,13.626],
+          "at": [-30.75,1.288,20.026],
           "facing": "north",
           "color": "#d9d3c4",
           "sides": {"front":"art/dali-golden-procession.png"}
         },
-        "castle card": {"label":"Card","shape":"model","size":[0.16,0.11,0.012],"at":[-28.5,1.3,13.612],"facing":"north","color":"#f4f1ea","model":"models/wall-label.json"},
-        "procession card": {"label":"Card","shape":"model","size":[0.16,0.11,0.012],"at":[-31.62,1.3,13.612],"facing":"north","color":"#f4f1ea","model":"models/wall-label.json"},
-        "cliff of drawers frame": {"label":"Frame","shape":"model","size":[1.76,1.36,0.1],"at":[-36.938,1.27,17],"facing":"east","color":"#5e2f1f","model":"models/frame-gold.json"},
+        "castle card": {"label":"Card","shape":"model","size":[0.16,0.11,0.012],"at":[-28.5,1.3,20.012],"facing":"north","color":"#f4f1ea","model":"models/wall-label.json"},
+        "procession card": {"label":"Card","shape":"model","size":[0.16,0.11,0.012],"at":[-31.62,1.3,20.012],"facing":"north","color":"#f4f1ea","model":"models/wall-label.json"},
+        "cliff of drawers frame": {"label":"Frame","shape":"model","size":[1.76,1.36,0.1],"at":[-34.15,1.27,20.062],"facing":"north","color":"#5e2f1f","model":"models/frame-gold.json"},
         "cliff of drawers": {
           "label": "Painting",
           "shape": "box",
           "size": [1.504,1.104,0.02],
-          "at": [-36.974,1.398,17],
-          "facing": "east",
+          "at": [-34.15,1.398,20.026],
+          "facing": "north",
           "color": "#d9d3c4",
           "sides": {"front":"art/dali-cliff-of-drawers.png"}
         },
@@ -4632,7 +4641,7 @@
         "gallery guard": {
           "label": "Guard",
           "size": [1.133,1.88],
-          "at": [-36.5,23.2],
+          "at": [-26.1,23.2],
           "color": "#33333c",
           "facing": "camera",
           "art": "art/gallery-guard.png",
@@ -5263,14 +5272,24 @@
           "label": "Lamp",
           "shape": "model",
           "size": [0.12,0.05,1.2],
-          "at": [-29.2,3.62,28.4],
+          "at": [-29.2,3.62,29.6],
           "facing": "east",
           "color": "#eef1f0",
           "model": "models/light-strip.json",
-          "light": {"color":"#eef1f0","reach":7,"strength":0.85,"up":-0.08,"spread":170,"aim":[-29.2,0,28.4],"bounce":0.6}
+          "light": {"color":"#eef1f0","reach":7,"strength":0.85,"up":-0.08,"spread":170,"aim":[-29.2,0,29.6],"bounce":0.6}
+        },
+        "klimt hallway light": {
+          "label": "Lamp",
+          "shape": "model",
+          "size": [0.12,0.05,1.2],
+          "at": [-29.2,3.62,16.8],
+          "facing": "east",
+          "color": "#fff1da",
+          "model": "models/light-strip.json",
+          "light": {"color":"#fff1da","reach":7,"strength":0.85,"up":-0.08,"spread":170,"aim":[-29.2,0,16.8],"bounce":0.6}
         },
         "sunflower statue": {"label":"Golden sunflowers","shape":"model","size":[3,3.6,1.8],"at":[19.58,5.2],"facing":"west","color":"#c9962c","model":"models/sunflower-statue.json"},
-        "van-gogh-wheat-field frame": {"label":"Frame","shape":"model","size":[1.927,1.553,0.11],"at":[24,0.944,5.2],"facing":"west","color":"#a9803a","model":"models/frame-slim-gold.json"},
+        "van-gogh-wheat-field frame": {"label":"Frame","shape":"model","size":[1.964,1.589,0.11],"at":[24,0.926,5.2],"facing":"west","color":"#a9803a","model":"models/frame-slim-gold.json"},
         "van-gogh-wheat-field": {
           "label": "Wheat Field with Cypresses",
           "shape": "box",
@@ -5282,17 +5301,17 @@
         },
         "van-gogh-irises frame": {"label":"Frame","shape":"model","size":[1.626,1.325,0.11],"at":[17.6,1.057,8.32],"facing":"south","color":"#a9803a","model":"models/frame-slim-gold.json"},
         "van-gogh-irises": {"label":"Irises","shape":"box","size":[1.446,1.145,0.02],"at":[17.6,1.147,8.33],"facing":"south","color":"#8a8578","sides":{"front":"art/van-gogh-irises.png"}},
-        "van-gogh-cypresses frame": {"label":"Frame","shape":"model","size":[1.325,1.638,0.11],"at":[20.9,0.901,8.32],"facing":"south","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
+        "van-gogh-cypresses frame": {"label":"Frame","shape":"model","size":[1.325,1.639,0.11],"at":[20.9,0.9,8.32],"facing":"south","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
         "van-gogh-cypresses": {"label":"Cypresses","shape":"box","size":[1.145,1.458,0.02],"at":[20.9,0.991,8.33],"facing":"south","color":"#8a8578","sides":{"front":"art/van-gogh-cypresses.png"}},
         "van-gogh-berceuse frame": {"label":"Frame","shape":"model","size":[1.325,1.626,0.11],"at":[17.6,0.907,2.08],"facing":"north","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
         "van-gogh-berceuse": {"label":"La Berceuse","shape":"box","size":[1.145,1.446,0.02],"at":[17.6,0.997,2.07],"facing":"north","color":"#8a8578","sides":{"front":"art/van-gogh-berceuse.png"}},
-        "van-gogh-sunflowers frame": {"label":"Frame","shape":"model","size":[1.626,1.192,0.11],"at":[20.9,1.124,2.08],"facing":"north","color":"#a9803a","model":"models/frame-slim-gold.json"},
+        "van-gogh-sunflowers frame": {"label":"Frame","shape":"model","size":[1.626,1.171,0.11],"at":[20.9,1.134,2.08],"facing":"north","color":"#a9803a","model":"models/frame-slim-gold.json"},
         "van-gogh-sunflowers": {"label":"Sunflowers","shape":"box","size":[1.446,1.012,0.02],"at":[20.9,1.214,2.07],"facing":"north","color":"#8a8578","sides":{"front":"art/van-gogh-sunflowers.png"}},
-        "van-gogh-arlesienne frame": {"label":"Frame","shape":"model","size":[1.325,1.638,0.11],"at":[23.143,0.901,7.463],"facing":45,"color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
+        "van-gogh-arlesienne frame": {"label":"Frame","shape":"model","size":[1.325,1.639,0.11],"at":[23.143,0.9,7.463],"facing":45,"color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
         "van-gogh-arlesienne": {"label":"L’Arlésienne","shape":"box","size":[1.145,1.458,0.02],"at":[23.15,0.991,7.47],"facing":45,"color":"#8a8578","sides":{"front":"art/van-gogh-arlesienne.png"}},
         "van-gogh-roses frame": {"label":"Frame","shape":"model","size":[1.325,1.626,0.11],"at":[23.143,0.907,2.937],"facing":135,"color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
         "van-gogh-roses": {"label":"Roses","shape":"box","size":[1.145,1.446,0.02],"at":[23.15,0.997,2.93],"facing":135,"color":"#8a8578","sides":{"front":"art/van-gogh-roses.png"}},
-        "van-gogh-self-portrait frame": {"label":"Frame","shape":"model","size":[1.18,1.469,0.11],"at":[12.75,0.985,6.34],"facing":"south","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
+        "van-gogh-self-portrait frame": {"label":"Frame","shape":"model","size":[1.157,1.449,0.11],"at":[12.75,0.995,6.34],"facing":"south","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
         "van-gogh-self-portrait": {
           "label": "Self-Portrait with a Straw Hat",
           "shape": "box",
@@ -5302,7 +5321,7 @@
           "color": "#8a8578",
           "sides": {"front":"art/van-gogh-self-portrait.png"}
         },
-        "van-gogh-first-steps frame": {"label":"Frame","shape":"model","size":[1.626,1.313,0.11],"at":[12.75,1.063,4.06],"facing":"north","color":"#a9803a","model":"models/frame-slim-gold.json"},
+        "van-gogh-first-steps frame": {"label":"Frame","shape":"model","size":[1.626,1.311,0.11],"at":[12.75,1.064,4.06],"facing":"north","color":"#a9803a","model":"models/frame-slim-gold.json"},
         "van-gogh-first-steps": {
           "label": "First Steps",
           "shape": "box",
@@ -5312,7 +5331,7 @@
           "color": "#8a8578",
           "sides": {"front":"art/van-gogh-first-steps.png"}
         },
-        "van-gogh-shoes frame": {"label":"Frame","shape":"model","size":[1.385,1.18,0.11],"at":[15.417,1.13,7.463],"facing":315,"color":"#a9803a","model":"models/frame-slim-gold.json"},
+        "van-gogh-shoes frame": {"label":"Frame","shape":"model","size":[1.355,1.157,0.11],"at":[15.417,1.141,7.463],"facing":315,"color":"#a9803a","model":"models/frame-slim-gold.json"},
         "van-gogh-shoes": {"label":"Shoes","shape":"box","size":[1.205,1,0.02],"at":[15.41,1.22,7.47],"facing":315,"color":"#8a8578","sides":{"front":"art/van-gogh-shoes.png"}},
         "van gogh spot 1": {
           "label": "Spotlight",
@@ -5371,21 +5390,21 @@
         },
         "picasso track 1": {"label":"Track","shape":"model","size":[9,0.75,0.06],"at":[-36.2,6.37,2.74],"facing":"south","color":"#26252c","model":"models/ceiling-track.json"},
         "picasso track 2": {"label":"Track","shape":"model","size":[9,0.75,0.06],"at":[-36.2,6.37,7.66],"facing":"south","color":"#26252c","model":"models/ceiling-track.json"},
-        "cubist cat frame": {"label":"Frame","shape":"model","size":[1.698,1.192,0.11],"at":[-33,1.124,2.08],"facing":"north","color":"#1d1b1c","model":"models/frame-slim-black.json"},
+        "cubist cat frame": {"label":"Frame","shape":"model","size":[1.713,1.178,0.11],"at":[-33,1.131,2.08],"facing":"north","color":"#1d1b1c","model":"models/frame-slim-black.json"},
         "cubist cat": {"label":"Cat","shape":"box","size":[1.518,1.012,0.02],"at":[-33,1.214,2.07],"facing":"north","color":"#8a8578","sides":{"front":"art/cubist-cat.png"}},
-        "cubist sleeper frame": {"label":"Frame","shape":"model","size":[2.108,1.144,0.11],"at":[-35.3,1.148,8.32],"facing":"south","color":"#1d1b1c","model":"models/frame-slim-black.json"},
+        "cubist sleeper frame": {"label":"Frame","shape":"model","size":[2.176,1.122,0.11],"at":[-35.3,1.159,8.32],"facing":"south","color":"#1d1b1c","model":"models/frame-slim-black.json"},
         "cubist sleeper": {"label":"Sleeper","shape":"box","size":[1.928,0.964,0.02],"at":[-35.3,1.238,8.33],"facing":"south","color":"#8a8578","sides":{"front":"art/cubist-sleeper.png"}},
-        "cubist rooster frame": {"label":"Frame","shape":"model","size":[1.493,1.349,0.11],"at":[-32.75,1.046,8.32],"facing":"south","color":"#1d1b1c","model":"models/frame-slim-black.json"},
+        "cubist rooster frame": {"label":"Frame","shape":"model","size":[1.482,1.36,0.11],"at":[-32.75,1.04,8.32],"facing":"south","color":"#1d1b1c","model":"models/frame-slim-black.json"},
         "cubist rooster": {"label":"Rooster","shape":"box","size":[1.313,1.169,0.02],"at":[-32.75,1.136,8.33],"facing":"south","color":"#8a8578","sides":{"front":"art/cubist-rooster.png"}},
-        "cubist trumpet frame": {"label":"Frame","shape":"model","size":[0.987,1.903,0.11],"at":[-38.073,0.769,2.529],"facing":202.479,"color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
+        "cubist trumpet frame": {"label":"Frame","shape":"model","size":[0.939,1.93,0.11],"at":[-38.073,0.756,2.529],"facing":202.479,"color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
         "cubist trumpet": {"label":"Trumpet","shape":"box","size":[0.807,1.723,0.02],"at":[-38.077,0.859,2.52],"facing":202.479,"color":"#8a8578","sides":{"front":"art/cubist-trumpet.png"}},
-        "cubist green hat frame": {"label":"Frame","shape":"model","size":[1.192,1.602,0.11],"at":[-39.819,0.919,3.251],"facing":202.479,"color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
+        "cubist green hat frame": {"label":"Frame","shape":"model","size":[1.178,1.592,0.11],"at":[-39.819,0.924,3.251],"facing":202.479,"color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
         "cubist green hat": {"label":"Green hat","shape":"box","size":[1.012,1.422,0.02],"at":[-39.823,1.009,3.242],"facing":202.479,"color":"#8a8578","sides":{"front":"art/cubist-green-hat.png"}},
-        "cubist guitar frame": {"label":"Frame","shape":"model","size":[1.445,1.445,0.11],"at":[-40.181,0.997,7.156],"facing":304.895,"color":"#1d1b1c","model":"models/frame-slim-black.json"},
+        "cubist guitar frame": {"label":"Frame","shape":"model","size":[1.428,1.472,0.11],"at":[-40.181,0.983,7.156],"facing":304.895,"color":"#1d1b1c","model":"models/frame-slim-black.json"},
         "cubist guitar": {"label":"Guitar","shape":"box","size":[1.265,1.265,0.02],"at":[-40.189,1.087,7.161],"facing":304.895,"color":"#8a8578","sides":{"front":"art/cubist-guitar.png"}},
-        "cubist sailor frame": {"label":"Frame","shape":"model","size":[1.288,1.698,0.11],"at":[-29.7,0.871,6.34],"facing":"south","color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
+        "cubist sailor frame": {"label":"Frame","shape":"model","size":[1.29,1.7,0.11],"at":[-29.7,0.87,6.34],"facing":"south","color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
         "cubist sailor": {"label":"Sailor","shape":"box","size":[1.108,1.518,0.02],"at":[-29.7,0.961,6.35],"facing":"south","color":"#8a8578","sides":{"front":"art/cubist-sailor.png"}},
-        "cubist two faces frame": {"label":"Frame","shape":"model","size":[1.397,1.746,0.11],"at":[-29.7,0.847,4.06],"facing":"north","color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
+        "cubist two faces frame": {"label":"Frame","shape":"model","size":[1.416,1.754,0.11],"at":[-29.7,0.843,4.06],"facing":"north","color":"#1d1b1c","model":"models/frame-slim-black-tall.json"},
         "cubist two faces": {"label":"Two faces","shape":"box","size":[1.217,1.566,0.02],"at":[-29.7,0.937,4.05],"facing":"north","color":"#8a8578","sides":{"front":"art/cubist-two-faces.png"}},
         "picasso spot 1": {
           "label": "Spotlight",
@@ -5457,21 +5476,21 @@
         "north pond edge": {"label":"Pond edge","shape":"model","size":[9.7,0.1,0.3],"at":[-38.1,35.5],"color":"#e4e2dd","model":"models/white-block.json"},
         "west pond edge": {"label":"Pond edge","shape":"model","size":[0.3,0.1,8.3],"at":[-42.8,31.5],"color":"#e4e2dd","model":"models/white-block.json"},
         "east pond edge": {"label":"Pond edge","shape":"model","size":[0.3,0.1,8.3],"at":[-33.4,31.5],"color":"#e4e2dd","model":"models/white-block.json"},
-        "monet-bridge frame": {"label":"Frame","shape":"model","size":[1.481,1.819,0.11],"at":[-29.2,0.81,29.54],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale-tall.json"},
+        "monet-bridge frame": {"label":"Frame","shape":"model","size":[1.496,1.818,0.11],"at":[-29.2,0.811,30.74],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale-tall.json"},
         "monet-bridge": {
           "label": "Bridge over a Pond of Water Lilies",
           "shape": "box",
           "size": [1.301,1.639,0.02],
-          "at": [-29.2,0.9,29.55],
+          "at": [-29.2,0.9,30.75],
           "facing": "south",
           "color": "#8a8578",
           "sides": {"front":"art/monet-bridge.png"}
         },
-        "monet-rouen frame": {"label":"Frame","shape":"model","size":[1.276,1.855,0.11],"at":[-29.2,0.792,27.26],"facing":"north","color":"#b9ad98","model":"models/frame-slim-pale-tall.json"},
-        "monet-rouen": {"label":"Rouen Cathedral","shape":"box","size":[1.096,1.675,0.02],"at":[-29.2,0.882,27.25],"facing":"north","color":"#8a8578","sides":{"front":"art/monet-rouen.png"}},
-        "monet-water-lilies frame": {"label":"Frame","shape":"model","size":[2.782,1.469,0.11],"at":[-44.42,0.985,31.6],"facing":"east","color":"#b9ad98","model":"models/frame-slim-pale-wide.json"},
+        "monet-rouen frame": {"label":"Frame","shape":"model","size":[1.26,1.858,0.11],"at":[-29.2,0.791,28.46],"facing":"north","color":"#b9ad98","model":"models/frame-slim-pale-tall.json"},
+        "monet-rouen": {"label":"Rouen Cathedral","shape":"box","size":[1.096,1.675,0.02],"at":[-29.2,0.882,28.45],"facing":"north","color":"#8a8578","sides":{"front":"art/monet-rouen.png"}},
+        "monet-water-lilies frame": {"label":"Frame","shape":"model","size":[2.782,1.467,0.11],"at":[-44.42,0.986,31.6],"facing":"east","color":"#b9ad98","model":"models/frame-slim-pale-wide.json"},
         "monet-water-lilies": {"label":"Water Lilies","shape":"box","size":[2.602,1.289,0.02],"at":[-44.43,1.075,31.6],"facing":"east","color":"#8a8578","sides":{"front":"art/monet-water-lilies.png"}},
-        "monet-garden frame": {"label":"Frame","shape":"model","size":[1.734,1.349,0.11],"at":[-35.2,1.045,26.9],"facing":"north","color":"#b9ad98","model":"models/frame-slim-pale.json"},
+        "monet-garden frame": {"label":"Frame","shape":"model","size":[1.74,1.355,0.11],"at":[-35.2,1.042,26.9],"facing":"north","color":"#b9ad98","model":"models/frame-slim-pale.json"},
         "monet-garden": {
           "label": "Garden at Sainte-Adresse",
           "shape": "box",
@@ -5481,7 +5500,7 @@
           "color": "#8a8578",
           "sides": {"front":"art/monet-garden.png"}
         },
-        "monet-sunflowers frame": {"label":"Frame","shape":"model","size":[1.228,1.481,0.11],"at":[-38.3,0.98,26.9],"facing":"north","color":"#b9ad98","model":"models/frame-slim-pale-tall.json"},
+        "monet-sunflowers frame": {"label":"Frame","shape":"model","size":[1.205,1.443,0.11],"at":[-38.3,0.999,26.9],"facing":"north","color":"#b9ad98","model":"models/frame-slim-pale-tall.json"},
         "monet-sunflowers": {
           "label": "Bouquet of Sunflowers",
           "shape": "box",
@@ -5491,7 +5510,7 @@
           "color": "#8a8578",
           "sides": {"front":"art/monet-sunflowers.png"}
         },
-        "monet-parliament frame": {"label":"Frame","shape":"model","size":[1.529,1.373,0.11],"at":[-34.4,1.033,36.32],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale.json"},
+        "monet-parliament frame": {"label":"Frame","shape":"model","size":[1.511,1.383,0.11],"at":[-34.4,1.028,36.32],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale.json"},
         "monet-parliament": {
           "label": "The Houses of Parliament",
           "shape": "box",
@@ -5501,7 +5520,7 @@
           "color": "#8a8578",
           "sides": {"front":"art/monet-parliament.png"}
         },
-        "monet-grenouillere frame": {"label":"Frame","shape":"model","size":[1.734,1.337,0.11],"at":[-37.7,1.051,36.32],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale.json"},
+        "monet-grenouillere frame": {"label":"Frame","shape":"model","size":[1.74,1.341,0.11],"at":[-37.7,1.049,36.32],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale.json"},
         "monet-grenouillere": {
           "label": "La Grenouillère",
           "shape": "box",
@@ -5511,8 +5530,8 @@
           "color": "#8a8578",
           "sides": {"front":"art/monet-grenouillere.png"}
         },
-        "monet-haystacks frame": {"label":"Frame","shape":"model","size":[1.626,1.192,0.11],"at":[-41,1.124,36.32],"facing":"south","color":"#b9ad98","model":"models/frame-slim-pale.json"},
-        "monet-haystacks": {"label":"Haystacks","shape":"box","size":[1.446,1.012,0.02],"at":[-41,1.214,36.33],"facing":"south","color":"#8a8578","sides":{"front":"art/monet-haystacks.png"}},
+        "monet-haystacks frame": {"label":"Frame","shape":"model","size":[1.62,1.173,0.11],"at":[-26.94,1.133,10.4],"facing":"east","color":"#b9ad98","model":"models/frame-slim-pale.json"},
+        "monet-haystacks": {"label":"Haystacks","shape":"box","size":[1.446,1.012,0.02],"at":[-26.95,1.214,10.4],"facing":"east","color":"#8a8578","sides":{"front":"art/monet-haystacks.png"}},
         "monet spot 1": {
           "label": "Spotlight",
           "shape": "model",
@@ -5557,218 +5576,150 @@
           "model": "models/black-track-spot.json",
           "light": {"aim":[-36.8,1.6,26.8],"spread":130,"reach":10,"strength":0.75,"bounce":0.3,"color":"#fff4e2"}
         },
-        "ceiling track 3": {"label":"Track","shape":"model","size":[9,0.75,0.06],"at":[-32,5.2,15.5],"facing":"south","color":"#26252c","model":"models/ceiling-track.json"},
-        "ceiling track 4": {"label":"Track","shape":"model","size":[9,0.75,0.06],"at":[-32,5.2,18.1],"facing":"south","color":"#26252c","model":"models/ceiling-track.json"},
-        "ceiling track 5": {"label":"Track","shape":"model","size":[9,0.75,0.06],"at":[-32,5.2,20],"facing":"south","color":"#26252c","model":"models/ceiling-track.json"},
-        "exhibit spot 20": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.15,0.34,0.15],
-          "at": [-29.6,5.37,20],
-          "facing": 172,
-          "tip": 128,
-          "color": "#17161b",
-          "model": "models/black-track-spot.json",
-          "light": {"aim":[-30,1.8,14],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
-        },
-        "exhibit spot 21": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.15,0.34,0.15],
-          "at": [-34.4,5.37,20],
-          "facing": 172,
-          "tip": 128,
-          "color": "#17161b",
-          "model": "models/black-track-spot.json",
-          "light": {"aim":[-35,1.8,14],"spread":104,"reach":10,"strength":0.62,"bounce":0.4,"color":"#fff4e2"}
-        },
-        "opal lamp 1": {
-          "label": "Lamp",
-          "shape": "model",
-          "size": [0.56,0.2,0.56],
-          "at": [-28.9,3.75,11],
-          "color": "#fff1d8",
-          "model": "models/opal-lamp.json",
-          "light": {"color":"#fff0d8","reach":7,"strength":0.42,"aim":"down","spread":172,"bounce":0.5,"within":[-37,8.75,-27.1,13.25]}
-        },
-        "opal lamp 1 off": {"label":"Lamp","shape":"model","size":[0.55,0.197,0.55],"at":[-28.9,3.753,11],"color":"#8c8980","model":"models/opal-lamp-off.json"},
-        "opal lamp 2": {
-          "label": "Lamp",
-          "shape": "model",
-          "size": [0.56,0.2,0.56],
-          "at": [-30.65,3.75,11],
-          "color": "#fff1d8",
-          "model": "models/opal-lamp.json",
-          "light": {"color":"#fff0d8","reach":7,"strength":0.42,"aim":"down","spread":172,"bounce":0.5,"within":[-37,8.75,-27.1,13.25]}
-        },
-        "opal lamp 2 off": {"label":"Lamp","shape":"model","size":[0.55,0.197,0.55],"at":[-30.65,3.753,11],"color":"#8c8980","model":"models/opal-lamp-off.json"},
-        "opal lamp 3": {
-          "label": "Lamp",
-          "shape": "model",
-          "size": [0.56,0.2,0.56],
-          "at": [-32.4,3.75,11],
-          "color": "#fff1d8",
-          "model": "models/opal-lamp.json",
-          "light": {"color":"#fff0d8","reach":7,"strength":0.42,"aim":"down","spread":172,"bounce":0.5,"within":[-37,8.75,-27.1,13.25]}
-        },
-        "opal lamp 3 off": {"label":"Lamp","shape":"model","size":[0.55,0.197,0.55],"at":[-32.4,3.753,11],"color":"#8c8980","model":"models/opal-lamp-off.json"},
-        "opal lamp 4": {
-          "label": "Lamp",
-          "shape": "model",
-          "size": [0.56,0.2,0.56],
-          "at": [-34.15,3.75,11],
-          "color": "#fff1d8",
-          "model": "models/opal-lamp.json",
-          "light": {"color":"#fff0d8","reach":7,"strength":0.42,"aim":"down","spread":172,"bounce":0.5,"within":[-37,8.75,-27.1,13.25]}
-        },
-        "opal lamp 4 off": {"label":"Lamp","shape":"model","size":[0.55,0.197,0.55],"at":[-34.15,3.753,11],"color":"#8c8980","model":"models/opal-lamp-off.json"},
-        "opal lamp 5": {
-          "label": "Lamp",
-          "shape": "model",
-          "size": [0.56,0.2,0.56],
-          "at": [-35.9,3.75,11],
-          "color": "#fff1d8",
-          "model": "models/opal-lamp.json",
-          "light": {"color":"#fff0d8","reach":7,"strength":0.42,"aim":"down","spread":172,"bounce":0.5,"within":[-37,8.75,-27.1,13.25]}
-        },
-        "opal lamp 5 off": {"label":"Lamp","shape":"model","size":[0.55,0.197,0.55],"at":[-35.9,3.753,11],"color":"#8c8980","model":"models/opal-lamp-off.json"},
-        "reading bench": {"label":"Bench","shape":"model","size":[1.6,0.43,0.5],"at":[-32.4,12.85],"facing":"south","color":"#26242a","model":"models/gallery-bench.json"},
-        "coat stand": {"label":"Coat stand","shape":"model","size":[0.6,2.1,0.6],"at":[-36.35,9.3],"facing":210,"color":"#4c4a4e","model":"models/coat-stand.json"},
-        "water cooler": {"label":"Water cooler","shape":"model","size":[0.4,1.44,0.44],"at":[-30,9],"facing":"north","color":"#cfcdc6","model":"models/water-cooler.json"},
-        "klimt-serena frame": {"label":"Frame","shape":"model","size":[1.035,2.132,0.11],"at":[-33.9,0.654,8.81],"facing":"north","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
+        "klimt-serena frame": {"label":"Frame","shape":"model","size":[0.989,2.195,0.11],"at":[-35.14,0.623,17.6],"facing":"east","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
         "klimt-serena": {
           "label": "Serena Pulitzer Lederer",
           "shape": "box",
           "size": [0.855,1.952,0.02],
-          "at": [-33.9,0.744,8.8],
-          "facing": "north",
+          "at": [-35.15,0.744,17.6],
+          "facing": "east",
           "color": "#8a8578",
           "sides": {"front":"art/klimt-serena.png"}
         },
-        "klimt-mada frame": {"label":"Frame","shape":"model","size":[1.276,1.674,0.11],"at":[-34.9,0.883,13.19],"facing":"south","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
-        "klimt-mada": {"label":"Mäda Primavesi","shape":"box","size":[1.096,1.494,0.02],"at":[-34.9,0.973,13.2],"facing":"south","color":"#8a8578","sides":{"front":"art/klimt-mada.png"}},
-        "the figure": {"label":"The figure","size":[0.95,3.5],"at":[-36.2,11.2],"color":"#5d5f66","hidden":true,"idle":false},
-        "the face": {"label":"The face","size":[1,1.35],"at":[-31.6,0.95,11],"color":"#5d5f66","hidden":true,"idle":false},
-        "left arch spot 1": {
+        "klimt-mada frame": {"label":"Frame","shape":"model","size":[1.268,1.68,0.11],"at":[-35.14,0.88,16.1],"facing":"east","color":"#a9803a","model":"models/frame-slim-gold-tall.json"},
+        "klimt-mada": {"label":"Mäda Primavesi","shape":"box","size":[1.096,1.494,0.02],"at":[-35.15,0.973,16.1],"facing":"east","color":"#8a8578","sides":{"front":"art/klimt-mada.png"}},
+        "klimt bench": {"label":"Bench","shape":"model","size":[1.6,0.43,0.5],"at":[-32.9,16.8],"facing":"east","color":"#26242a","model":"models/gallery-bench.json"},
+        "klimt spot 1": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.15,0.34,0.15],
+          "at": [-32.6,5.12,16.8],
+          "facing": 90,
+          "tip": 141.081,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-35.2,1.9,16.8],"spread":100,"reach":9,"strength":0.95,"bounce":0.3,"color":"#fff4e2"}
+        },
+        "klimt spot 2": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.15,0.34,0.15],
+          "at": [-33.4,5.12,16.8],
+          "facing": 270,
+          "tip": 171.119,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-32.6,0,16.8],"spread":165,"reach":9,"strength":0.85,"bounce":0.3,"color":"#fff4e2"}
+        },
+        "klimt arch spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,10.6],
+          "at": [-24.3,5.4,15.8],
           "facing": 105,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,9.85],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,15.05],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "left arch spot 2": {
+        "klimt arch spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,11.6],
+          "at": [-24.3,5.4,16.8],
           "facing": 90,
           "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,3.9,11.6],"up":-0.32,"bounce":0,"strength":1.1,"spread":95,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,3.9,16.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":101,"shadows":true}
         },
-        "left arch spot 3": {
+        "klimt arch spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,12.6],
+          "at": [-24.3,5.4,17.8],
           "facing": 75,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,13.35],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,18.55],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "middle arch spot 1": {
+        "dali arch spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,19],
+          "at": [-24.3,5.4,22.2],
           "facing": 105,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,18.25],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,21.45],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "middle arch spot 2": {
+        "dali arch spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,20],
+          "at": [-24.3,5.4,23.2],
           "facing": 90,
           "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,3.9,20],"up":-0.32,"bounce":0,"strength":1.1,"spread":85,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,3.9,23.2],"up":-0.32,"bounce":0,"strength":1.1,"spread":85,"shadows":true}
         },
-        "middle arch spot 3": {
+        "dali arch spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,21],
+          "at": [-24.3,5.4,24.2],
           "facing": 75,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,21.75],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,24.95],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "right arch spot 1": {
+        "monet arch spot 1": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,27.4],
+          "at": [-24.3,5.4,28.6],
           "facing": 105,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,26.65],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,27.85],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "right arch spot 2": {
+        "monet arch spot 2": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,28.4],
+          "at": [-24.3,5.4,29.6],
           "facing": 90,
           "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,3.9,28.4],"up":-0.32,"bounce":0,"strength":1.1,"spread":92,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,3.9,29.6],"up":-0.32,"bounce":0,"strength":1.1,"spread":92,"shadows":true}
         },
-        "right arch spot 3": {
+        "monet arch spot 3": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,29.4],
+          "at": [-24.3,5.4,30.6],
           "facing": 75,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,30.15],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,31.35],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
         },
-        "wall spot 1": {
+        "first bay spot": {
           "label": "Spotlight",
           "shape": "model",
           "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,15],
-          "facing": 105,
-          "tip": 144,
-          "color": "#1b1a1b",
-          "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-26.6,1.6,15.8],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
-        },
-        "wall spot 2": {
-          "label": "Spotlight",
-          "shape": "model",
-          "size": [0.17,0.384,0.17],
-          "at": [-24.3,5.4,16.6],
+          "at": [-24.3,5.4,10.4],
           "facing": 90,
           "tip": 124,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-26.6,1.6,15.8],"up":-0.32,"bounce":0,"strength":1.1,"spread":101,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.9,10.4],"up":-0.32,"bounce":0,"strength":1.1,"spread":95,"shadows":true}
         },
         "hallway end spot": {
           "label": "Spotlight",
@@ -5781,18 +5732,14 @@
           "model": "models/white-spotlight.json",
           "light": {"reach":12,"strength":1.9,"color":"#fff6e6","aim":[-28,3,5.2],"spread":84,"up":-0.1,"bounce":0}
         },
-        "adult arch": {"label":"Adult arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,11.6],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
-        "adult left door": {"label":"Door","shape":"panel","size":[1.2,3.7,0.24],"at":[-27.14,11],"facing":"east","swing":86,"open":1,"color":"#70472b","model":"models/arch-door-leaf.json"},
-        "adult right door": {"label":"Door","shape":"panel","size":[1.2,3.7,0.24],"at":[-27.14,12.2],"facing":"west","swing":-86,"open":1,"color":"#70472b","model":"models/arch-door-leaf.json"},
-        "adult board": {"label":"Adult board","shape":"model","size":[1.62,1,0.1],"at":[-26.95,2.58,11.6],"facing":"east","color":"#221d1b","model":"models/door-board.json","covers":false},
-        "klimt sign": {"label":"Klimt sign","shape":"model","size":[1.752,0.459,0.2],"at":[-26.93,4,11.6],"facing":"east","color":"#191819","model":"models/sign-klimt.json"},
-        "baby arch": {"label":"Baby arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,20],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
-        "baby left door": {"label":"Door","shape":"panel","size":[1.2,3.7,0.24],"at":[-27.14,19.4],"facing":"east","swing":86,"open":1,"color":"#70472b","model":"models/arch-door-leaf.json"},
-        "baby right door": {"label":"Door","shape":"panel","size":[1.2,3.7,0.24],"at":[-27.14,20.6],"facing":"west","swing":-86,"open":1,"color":"#70472b","model":"models/arch-door-leaf.json"},
-        "baby board": {"label":"Baby board","shape":"model","size":[1.62,1,0.1],"at":[-26.95,2.58,20],"facing":"east","color":"#221d1b","model":"models/door-board.json","covers":false},
-        "dali sign": {"label":"Dali sign","shape":"model","size":[1.39,0.459,0.2],"at":[-26.93,4,20],"facing":"east","color":"#191819","model":"models/sign-dali.json"},
-        "monet hallway arch": {"label":"Monet hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,28.4],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
-        "monet sign": {"label":"Monet sign","shape":"model","size":[2.071,0.459,0.2],"at":[-26.93,4,28.4],"facing":"east","color":"#191819","model":"models/sign-monet.json"},
+        "klimt hallway arch": {"label":"Klimt hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,16.8],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
+        "monet hallway arch": {"label":"Monet hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,29.6],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
+        "dali arch": {"label":"Dali arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,23.2],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
+        "klimt sign": {"label":"Klimt sign","shape":"model","size":[1.752,0.459,0.2],"at":[-26.93,4,16.8],"facing":"east","color":"#191819","model":"models/sign-klimt.json"},
+        "dali sign": {"label":"Dali sign","shape":"model","size":[1.39,0.459,0.2],"at":[-26.93,4,23.2],"facing":"east","color":"#191819","model":"models/sign-dali.json"},
+        "monet sign": {"label":"Monet sign","shape":"model","size":[2.071,0.459,0.2],"at":[-26.93,4,29.6],"facing":"east","color":"#191819","model":"models/sign-monet.json"},
+        "dali left door": {"label":"Door","shape":"panel","size":[1.2,3.7,0.24],"at":[-27.14,22.6],"facing":"east","swing":86,"color":"#70472b","model":"models/arch-door-leaf.json"},
+        "dali right door": {"label":"Door","shape":"panel","size":[1.2,3.7,0.24],"at":[-27.14,23.8],"facing":"west","swing":-86,"color":"#70472b","model":"models/arch-door-leaf.json"},
         "picasso hallway arch": {
           "label": "Picasso hallway arch",
           "shape": "model",
@@ -5824,9 +5771,7 @@
           "color": "#fff0d2",
           "model": "models/sign-bar.json",
           "light": {"color":"#ffe9c4","reach":3,"strength":0.9,"aim":[11,6,5.2],"spread":170,"bounce":0,"up":0.06}
-        },
-        "door guard": {"like":"guard","at":[-25.95,15.8]},
-        "loose lamp": {"label":"Loose lamp","shape":"model","size":[0.2,0.45,0.2],"at":[-18.9,4.35,16.7],"color":"#1c1b20","model":"models/black-track-spot.json"}
+        }
       }
     },
     "auction": {

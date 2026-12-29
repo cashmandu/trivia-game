@@ -68,8 +68,7 @@ node workshop/tools/film.mjs ice-age "the gate" gate.png
 Things that aren't obvious at first:
 
 - **A thing as a target means its middle.** For somebody's face, write `"valet's face"`.
-- **Carter's walks are silent** without `"heels": true`. A `hurry` has no footsteps of its own yet: play one of Lot 13's `heels-running-9-steps`, `-10-steps` or `-12-steps` beside it. Each step takes 0.27 seconds.
-- **Answers that are places,** such as two doors, must be the same in everything but their name: the same model, the same distance from her, and nobody nearer to one of them.
+- **Carter's walks are silent** without `"heels": true`. A `hurry` has no footsteps of its own yet: play Lot 13's `heels-running-12-steps` beside it. Each step takes 0.27 seconds.
 - **The names of poses are slots.** Put any picture into one that is free. To turn somebody round, use a picture from behind. To lean them over, use `tilt`.
 - **Films leave out the names on the boxes.** Add `--names` to see them.
 - **A film ends when the question appears.** Add `--waiting 5` to see what happens during the first five seconds of thinking.

@@ -66,19 +66,14 @@ export const beatTypes = {
 
   // { "background": [ ...beats ], "until": [ ...beats ] } lets people chat on
   // quietly while something else goes on, and cuts them off when that is over.
-  // With "again" they start over when they have said it all.
   background(beat, world) {
     const { stage, sound, show } = world;
-    const start = () => sequence(beat.background, { ...world, behind: true });
-    let chat = start();
+    const chat = sequence(beat.background, { ...world, behind: true });
     const main = sequence(beat.until, world);
     let chatting = true;
     return (seconds) => {
       const over = main(seconds);
-      if (!over && chatting && chat(seconds)) {
-        chatting = Boolean(beat.again);
-        chat = start();
-      }
+      if (!over && chatting) chatting = !chat(seconds);
       if (over && show.behind) {
         stage.talk(show.behind.speaker, false);
         if (show.behind.voice) sound.stop(show.behind.voice);

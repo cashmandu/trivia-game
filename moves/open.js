@@ -21,13 +21,12 @@ export default {
     falls: { type: 'flag', about: 'true for a heavy lid that goes past the top: from there it falls open by itself, and bounces a little' },
     springs: { type: 'flag', about: 'true for something with a spring in it, that flies open and quivers' },
     hits: { type: 'flag', about: 'true if something is in its way: it goes faster and faster and stops dead' },
-    evenly: { type: 'flag', about: 'true for a door that closes or opens by itself: it neither starts nor stops gently' },
     seconds: { type: 'seconds', default: 0.8, about: 'until it is open; anything it does after that takes a little longer' },
   },
-  start(stage, { thing: name, amount, falls, springs, hits, evenly, seconds }) {
+  start(stage, { thing: name, amount, falls, springs, hits, seconds }) {
     const thing = stage.thing(name);
     const from = thing.open;
-    const way = falls ? falling(thing, from, amount, seconds) : springs ? sprung : hits ? gravity : evenly ? (t) => t : smooth;
+    const way = falls ? falling(thing, from, amount, seconds) : springs ? sprung : hits ? gravity : smooth;
     return (t) => {
       thing.open = between(from, amount, way(t));
       if (hits && t >= 1) stage.startle(thing.at, 0.3);

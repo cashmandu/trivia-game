@@ -1,4 +1,4 @@
-# The shapes of the new wall: the arches, their doors and boards, frames, the statue and the reading room.
+# The shapes of the new wall: the arches, their doors and signs, frames and the statue.
 import math
 WAL, DARK, GOLD, BRASS, BLACK = '#70472b', '#4e2f1c', '#c39a4c', '#b98a45', '#191819'
 def rnd(o): return [rnd(x) for x in o] if isinstance(o, (list, tuple)) else round(o, 4)
@@ -29,8 +29,9 @@ def leaf():
         xs = [cut[i] + (cut[i + 1] - cut[i]) * (k / n) ** (1.6 if i == 0 else 1) - w / 2 for k in range(n + 1)]
         for s in (-1, 1):
             q = xs if s < 0 else xs[::-1]
-            P.append({'name': 'front' if s < 0 else 'back', 'skin': rnd([[[x, 0, s * t] for x in q], [[x, 1.25, s * t] for x in q], [[x, SPRING, s * t] for x in q], [[x, top(x), s * t] for x in q]]),
-                      'color': tones[i], 'shine': .3, 'speckle': [tones[i], '#7f5434', '#633e25'], 'grain': [.03, 1.6, .03]})
+            P.append({'name': 'front' if s < 0 else 'back', 'skin': rnd([[[x, 0, s * t] for x in q], [[x, SPRING, s * t] for x in q], [[x, top(x), s * t] for x in q]]),
+                      'color': tones[i], 'shine': .3, 'speckle': [tones[i], '#77502f', '#6a4228'], 'grain': [.03, 5, .03]})
+    P.append(block([.05, 3.66, .012], [w / 2, .02, -(t + .006)], WAL, shine=.3))   # covers the gap between the two
     xs = [-w / 2 + w * (k / 10) ** 1.6 for k in range(11)]
     P.append({'name': 'edge', 'skin': rnd([[[w / 2, 0, -t], [w / 2, 0, t]], [[w / 2, top(w / 2), -t], [w / 2, top(w / 2), t]]]), 'color': DARK})
     P.append({'name': 'edge', 'skin': rnd([[[x, top(x), -t] for x in xs], [[x, top(x), t] for x in xs]]), 'color': DARK})
@@ -41,14 +42,6 @@ def leaf():
         P.append(tube([[x, 1.0, s * (t + .07), .034], [x, 1.62, s * (t + .07), .034]], BRASS, 8))
         for y in (1.05, 1.57): P.append(tube([[x, y, s * t, .026], [x, y, s * (t + .07), .026]], BRASS, 6))
     return {'about': 'One of a pair of plain walnut doors that fill a round-topped opening 2.4 m wide and 3.7 m high, the same from both sides. Hinges on the left.', 'size': [1.2, 3.7, .24], 'parts': P}, [1.2, 3.7, .24]
-
-def board():
-    P = [block([1.6, .54, .035], [0, 0, 0], '#221d1b', shine=.2)]
-    for s in (-1, 1):
-        a, b, z = .77, .025, s * .02
-        P.append(tube([[-a, b, z, .022], [a, b, z, .022], [a, 0.515, z, .022], [-a, 0.515, z, .022], [-a, b, z, .022]], BRASS, 4))
-    for x in (-.55, .55): P.append(tube([[x, .54, 0, .022], [x, 1.0, 0, .022]], '#2b2726', 4, thin=True))
-    return {'about': 'A black board with a brass line, on two chains, for the name of a door. Hangs in a round-topped opening.', 'size': [1.62, 1.0, .1], 'parts': P}, [1.62, 1.0, .1]
 
 arc = lambda cx, cy, rx, ry, a, b, n=10: [[cx + rx * math.cos(math.radians(a + (b - a) * k / n)), cy + ry * math.sin(math.radians(a + (b - a) * k / n))] for k in range(n + 1)]
 GLYPH = {
@@ -109,30 +102,7 @@ def statue():
     leafy(.03, 1.2, .1, .75, 1); leafy(-.03, 1.0, .1, .8, -1); leafy(.0, 1.6, .15, .6, 1)
     return {'about': 'Three sunflowers as one sculpture: gilded petals and stems of green bronze on a round white base. The front faces south.', 'size': [3.0, 3.6, 1.8], 'parts': P}, [3.0, 3.6, 1.8]
 
-def opal(lit_):
-    k = {'glow': True} if lit_ else {}
-    s = 1 if lit_ else .985
-    return {'about': 'A round lamp of milk glass under a ceiling' + ('.' if lit_ else ', off.'), 'size': [.56, .2, .56], 'parts': [loft([[.0, .12 * s, .12 * s], [.02, .3 * s, .3 * s], [.06, .44 * s, .44 * s], [.12, .5 * s, .5 * s], [.15, .5 * s, .5 * s]], [0, 0, 0], '#fff1d8' if lit_ else '#8c8980', round=18, shine=.3, **k),
-            loft([[.15, .54, .54], [.2, .54, .54]], [0, 0, 0], BRASS, round=18, shine=.6, mirror=.2)]}, [.56, .2, .56]
-
-def coat_stand():
-    P = [loft([[0, .44, .44], [.03, .44, .44], [.05, .1, .1]], [0, 0, 0], '#3a2516', round=14, shine=.4), tube([[0, .03, 0, .045], [0, 1.9, 0, .045]], '#4a2f1c', 8, mirror=0, shine=.4), ball([.08, .08, .08], [0, 1.93, 0], '#4a2f1c', mirror=0)]
-    for a in (20, 110, 200, 290):
-        x, z = math.cos(math.radians(a)), math.sin(math.radians(a))
-        P.append(tube([[0, 1.72, 0, .024], [.16 * x, 1.7, .16 * z, .022], [.2 * x, 1.8, .2 * z, .02]], '#4a2f1c', 5, mirror=0, shine=.4))
-    G = '#4c4a4e'
-    P.append(loft([[.52, .5, .3], [.9, .46, .28], [1.25, .44, .26], [1.5, .48, .25], [1.62, .4, .2], [1.7, .16, .12]], [-.02, 0, -.1], G, round=16, folds=[7, .03]))
-    for s in (-1, 1): P.append(tube([[s * .2, 1.56, -.1, .13], [s * .27, 1.2, -.12, .12], [s * .26, .86, -.14, .11]], G, 8, shine=0, mirror=0))
-    P.append(loft([[1.92, .36, .36], [1.935, .36, .36], [1.94, .22, .24], [2.04, .2, .22], [2.05, .1, .1]], [0, 0, 0], '#2c2a2d', round=16))
-    return {'about': 'A wooden coat stand with a grey coat and a hat.', 'size': [.6, 2.1, .6], 'parts': P}, [.6, 2.1, .6]
-
-def cooler():
-    P = [block([.34, .98, .34], [0, 0, 0], '#cfcdc6', shine=.25), block([.24, .2, .02], [0, .62, -.175], '#8e8c86'), block([.03, .05, .05], [-.05, .74, -.2], '#3f6fae'), block([.03, .05, .05], [.05, .74, -.2], '#b2453c'),
-         loft([[.98, .12, .12], [1.04, .13, .13], [1.09, .27, .27], [1.38, .27, .27], [1.41, .2, .2]], [0, 0, 0], '#8db7cf', round=14, shine=.7, mirror=.2)]
-    return {'about': 'A water cooler with a blue bottle.', 'size': [.4, 1.44, .44], 'parts': P}, [.4, 1.44, .44]
-
-MODELS = {'hallway-arch': arch, 'arch-door-leaf': leaf, 'door-board': board, 'sign-bar': bar, 'sunflower-statue': statue, 'opal-lamp': lambda: opal(True), 'opal-lamp-off': lambda: opal(False),
-  'coat-stand': coat_stand, 'water-cooler': cooler,
+MODELS = {'hallway-arch': arch, 'arch-door-leaf': leaf, 'sign-bar': bar, 'sunflower-statue': statue, 
   'frame-slim-gold': lambda: frame(1.45, 1.145, '#a9803a', '#dcb866', 'gilded'), 'frame-slim-gold-tall': lambda: frame(1.145, 1.446, '#a9803a', '#dcb866', 'gilded'),
   'frame-slim-pale': lambda: frame(1.5, 1.13, '#b9ad98', '#e6dfd0', 'pale oak'), 'frame-slim-pale-tall': lambda: frame(1.2, 1.65, '#b9ad98', '#e6dfd0', 'pale oak'), 'frame-slim-pale-wide': lambda: frame(2.6, 1.3, '#b9ad98', '#e6dfd0', 'pale oak'),
   'frame-slim-black': lambda: frame(1.4, 1.1, '#1d1b1c', '#4a4644', 'black'), 'frame-slim-black-tall': lambda: frame(1.1, 1.5, '#1d1b1c', '#4a4644', 'black'),

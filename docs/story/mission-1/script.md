@@ -13,7 +13,7 @@ This is the first mission in reading order, in its newest version: the one in wh
 - The two questions to warm up, the endings with a heart to spare and what kills her at the admirer, the banana and the couple are new since 28 December 2026, with the [hearts](../../decisions.md#three-hearts-in-lot-13). Claude chose the words, and they are easy to change too.
 - The valet, the lobby, the key card and the talk in the elevator are new since 25 December 2026. Claude chose the new words, and they are easy to change.
 
-**Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala, the phone call or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
+**Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
 After her last heart the punchline and the right answer are shown. Until then the punchline isn’t, so somebody says the right answer in passing.
 
 **What the player is never told in this mission:** what the tanning bed really does, or why the Director looks at the handbag for a moment too long. There are only hints, and each has a harmless explanation.
@@ -446,66 +446,58 @@ After every wrong answer:
 
 ## The informant calls
 
-*The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, and start over when they have said it all, so how much of this is heard depends on how soon the Director picks up.*
+*The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, so how much of this is heard depends on how soon the Director picks up.*
 
+- Carter: "So, like, which one’s the Rothko?"
+- Baron: "The quiet one."
+- Baroness: "It goes beautifully with the butler."
+- Carter: "And where’s the Pollock?"
+- Baron: "Back in its vault in Geneva."
+- Baroness: "Someone might LOOK at it."
 - Carter: "I have a poster of a cat."
 - Baroness: "Framed?"
-- Carter: "Taped."
-- Baron: "Daring. Nine million."
-- Baroness: "Our son’s self-made. We gave him a small country."
+- Carter: "It’s, like, taped up."
+- Baron: "Taped? How daring. Nine million."
+- Baroness: "We lost a zero this year, you know."
+- Carter: "Oh no. Was it a dog?"
+- Baron: "It was a dark time. We flew with people."
+- Baroness: "Our son is entirely self-made. We gave him one small country."
+- Carter: "And?"
 - Baron: "He made it smaller."
 
 *Wait: phone answered.*
 
 **Director:** You’re late.
 
-**Informant:** Couldn’t find parking. Two doors. Check your invitation. They close on the bell.
+**Informant:** I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go.
 
-*The line goes dead. A sealed invitation arrives on the Director’s desk: “Take the door with more bones. Come alone.”*
+*The line goes dead.*
 
-**Director:** Carter. Doors.
+**Director:** Carter, look at the doors.
+
+**Carter:** Gotta go! Love your money!
+
+**Baron** *(as she leaves)*: Charming girl. Obviously a spy.
 
 *Carter crosses the room, stops, and gazes at a sculpture of balanced pebbles.*
 
-**Director:** Those are rocks, Carter.
+**Director:** No, the doors.
 
-*Only now does she turn to the long white wall. Three arches of the same size are in it. The one on the right is open and leads to a room with Monets and a pond. The other two have the same pair of plain wooden doors, standing open, and a board hangs in each: ADULT on the left, under the name Klimt, and BABY in the middle, under the name Dalí. A guard stands exactly between the two, so he gives nothing away.*
+*Carter keeps looking at the pebbles.*
 
-**Carter:** This has to be it. It’s got, like, a security detail.
+**Director:** Carter. Doors.
 
-**Director:** It’s got two doors, Carter.
+*Only now does she turn to the long white wall. Three arches of the same size are in it, with a painter's name over each. The left one, KLIMT, and the right one, MONET, are open hallways. She walks up to the left one and glances down it: two portraits in a small white room. Then she turns to the one in the middle, DALÍ. It has a pair of plain wooden doors, and a guard stands in front of them.*
 
-*Wait: invitation read and closed.*
+## The Dalí doors
 
-## Question 1: two doors
+*There is no question here, and no way to go wrong.*
 
-**Carter:** Which room do I take, babe?
+**Carter:** This has to be it. It’s, like, the only door with a security detail.
 
-### Who has more bones?
+**Director:** It’s the only door, Carter.
 
-5 seconds. A bell rings, and all four doors swing slowly shut. They go on closing while the Director answers.
-
-- **A. A baby** (correct). Director: "Baby."
-  - Carter: "Aw. Babe." She slips through as the doors close behind her, into the white Dalí gallery.
-- **B. An adult**. Director: "Adult."
-  - Carter: "Ooh. Adults only." She slips through as the doors close behind her. It is an ordinary reading room: a bench, a water cooler, a coat stand with a grey coat and a hat, and five round lamps in a row. The latch clicks.
-  - The lamp at the far end flickers and goes out. Then the next one, and the next, towards her. By the last one the coat stand has long been out of sight.
-  - One lamp comes on for a moment, at the far end. Someone very tall and thin in a grey suit stands under it with their back to her. Dark. The lamp in the middle comes on, and they are halfway. Dark.
-  - The lamp over her comes on, and the face is right in front of hers. It speaks with the Director’s voice: "That’s why I’m in your ear."
-  - It comes closer. Dark. **This takes all her hearts,** however many she has left.
-- **Time runs out:** The doors slam. The whole wall shakes, and so does everything that hangs from the ceiling. Carter looks up.
-  - **With a heart to spare:** One lamp comes loose and knocks her down. *She loses a heart.* The BABY doors open again, and the salon’s guard looks out to see what that was. Director: "It was the baby, Carter. Go." She gets up and follows him in.
-  - **Her last heart:** The whole chandelier comes down on her.
-
-After her last heart the Director starts again at the phone call, with all three.
-
-**Punchline:** A baby has more bones. Many fuse as we grow. In this case, more was better.
-
-## Question 2: the salon
-
-*Carter is in a wide white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
-
-*A guard stands in the doorway to the next room. He holds up a hand.*
+*She walks up to the guard. He holds up a hand.*
 
 **Carter:** Hi! I’m the restorer? I, like, restore stuff?
 
@@ -513,9 +505,13 @@ After her last heart the Director starts again at the phone call, with all three
 
 **Guard:** Dubious.
 
-*Then his face softens. He steps aside and shows her in with a sweep of his arm.*
+*Then his face softens. He steps aside and shows her in with a sweep of his arm, and the doors swing open.*
 
-*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a wide painting of a melting watch draped over a seashell on a beach, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
+*Behind them is a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls. She walks through it to the next room.*
+
+## Question 2: the salon
+
+*This is the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a wide painting of a melting watch draped over a seashell on a beach, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
 
 *Carter looks round the room. The first thing she sees is a green torso with drawers in it.*
 
