@@ -38,7 +38,7 @@ export function finished({ rooms = {}, plain = false }, scenario) {
 
 /** Something in a mix is one of its kinds until the game deals, so that whoever checks the room finds all it needs. */
 function ofMix(thing, { mixes }) {
-  const { colors, ...kind } = mixes?.[thing.mix]?.kinds?.find(({ gone }) => !gone) ?? {};
+  const { colors, cards, ...kind } = mixes?.[thing.mix]?.kinds?.find(({ gone }) => !gone) ?? {};
   return { ...kind, ...thing };
 }
 

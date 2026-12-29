@@ -9,13 +9,21 @@ The agent whose eyes we see through. Cheerful, fearless, a little airheaded, and
 
 ## How they talk
 
+**In Lot 13, from the drive to the concierge’s question,** Carter is a New Yorker with a temper, since 29 December 2026: drops the g (“circlin’ till Thursday”), answers a question with a question, brings up aunt Rosalie, and is furious with the Director after every wrong answer and polite to nobody. The concierge calls Carter “sir”. That part of the script is Cashus’s own. A new portrait and a voice are still wanted for it, so for now Granite’s blonde Carter says these lines. His hands are there already.
+
+> “Blinker! It’s the stick next to the wheel!”
+>
+> “Dumbass. How am I supposed to trust you?”
+>
+> “I’m from New York. That’s just my face.”
+
+**Everywhere else,** which is the original and the rest of Lot 13:
+
 Slightly airheaded, **not blatantly stupid**. She is sure of herself, friendly to everyone, and misses the point by a little. "Like" once in a line, not three times. "Oh my God", "Ooh", "babe". She jokes the most of everyone, without knowing it. Before a disaster she says something sunny about the thing that is about to kill her.
 
 > “Oh my God, both his eyes are on me.”
 >
 > “Camembert, obviously. And your painting is, like, way too close to the lamp.”
->
-> “Hi! I’m here for the private party. The one upstairs.”
 >
 > “I didn’t know cars could fly.”
 
@@ -26,6 +34,8 @@ Blonde. Black long-sleeved turtleneck of matte knit. Long shiny black gloves wit
 **Her face and body are never on the feed**, not in a mirror or a puddle either. Her face is only in the small portrait in the corner, one still picture that doesn’t talk or blink. Granite made it.
 
 ## Hands and what they carry
+
+**In Lot 13 the hands are a man’s, and bare,** since 29 December 2026: broad, olive, short nails, a white shirt cuff and the black sleeve of a dinner jacket. No gloves, no bracelet. Cashus asked for that. They are Cashus’s own pictures of the gloves, [turned into skin](../../workshop/archive/people/bare-hands/README.md), until [pictures of his hands](../../workshop/pictures/still-wanted.md#c36-to-c41-carter-as-the-new-yorker) are here. What stands below about gloves and the bracelet is the original’s Carter.
 
 Both hands are hers to use. The right one does most things: handles, buttons, keys. A hand with something in it stays closed. What she only holds is drawn flat, with her hand round it: [how](../guides/animation.md#what-carter-holds).
 

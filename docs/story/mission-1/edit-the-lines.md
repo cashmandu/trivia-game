@@ -20,6 +20,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **(normal)** | From here on she talks out loud again. | (whispers) Haha no way. (normal) A hundred and twenty thousand? |
 | **(right)** and **(wrong)**, in the headings | Which answer is correct. | Answer B: $6.2 million (right) |
 
+**In the New York version,** from the drive to the concierge’s question, Carter is a man with a temper, because Cashus rewrote that part on 29 December 2026. From the key card on the lines are still the old ones, and Cashus is working on them.
+
 **Nearly every wrong answer has two endings** since 29 December 2026, because Carter has three hearts: [the rules](../../decisions.md#three-hearts-in-lot-13). "With a heart to spare" is what happens while she has one left: she gets away with it, and the story goes on. "Her last heart" is how she dies. What stands above the two is said in both.
 
 ## For the Claude who helps with this
@@ -30,188 +32,212 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. One more is there twice, once for each ending: "Five more minutes." in "sleeping cloth" and "the last one". Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
 5. **Show your person the scenes before anything is merged.** In the same pull request, copy the right column to the left, so that the next edit starts from what the game says.
 
-## 1. Outside the museum
+## 1. The drive
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** So what am I picking up? | **CARTER:** So what am I picking up? |
-| **DIRECTOR:** Lot 13. | **DIRECTOR:** Lot 13. |
-| **CARTER:** Ooh. What is it? | **CARTER:** Ooh. What is it? |
-| **DIRECTOR:** That’s above your pay grade. | **DIRECTOR:** That’s above your pay grade. |
-| **CARTER:** What’s my pay grade? | **CARTER:** What’s my pay grade? |
-| **DIRECTOR:** Exactly. | **DIRECTOR:** Exactly. |
-| **CARTER:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark. | **CARTER:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark. |
-
-**Question:** What does that light mean?
-
-### Answer A: Good luck (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** It means good luck. | **DIRECTOR:** It means good luck. |
-| **CARTER:** Aw. Thanks, car. [a tire bursts, and her forehead lands on the horn] | **CARTER:** Aw. Thanks, car. [a tire bursts, and her forehead lands on the horn] |
-| **DIRECTOR:** That was low tire pressure, Carter. Now it’s no tire pressure. | **DIRECTOR:** That was low tire pressure, Carter. Now it’s no tire pressure. |
-| **CARTER:** So, not lucky. | **CARTER:** So, not lucky. |
-
-### Answer B: The heated seat is on (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** That’s your heated seat. | **DIRECTOR:** That’s your heated seat. |
-| **CARTER:** Ooh. I love a warm seat. | **CARTER:** Ooh. I love a warm seat. |
-| **CARTER:** Hot. Hot hot HOT! [jumps up and hits her head on the roof] | **CARTER:** Hot. Hot hot HOT! [jumps up and hits her head on the roof] |
-| **DIRECTOR:** It’s for low tire pressure, Carter. Your seat was on eleven. | **DIRECTOR:** It’s for low tire pressure, Carter. Your seat was on eleven. |
-
-### Answer D: The brakes are hot (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Your brakes are hot. | **DIRECTOR:** Your brakes are hot. |
-| **CARTER:** I should, like, check them. [stamps on the pedal, and the airbag hits her in the face] | **CARTER:** I should, like, check them. [stamps on the pedal, and the airbag hits her in the face] |
-| **CARTER:** Mmf. | **CARTER:** Mmf. |
-| **DIRECTOR:** The brakes are fine, Carter. It’s low tire pressure. | **DIRECTOR:** The brakes are fine, Carter. It’s low tire pressure. |
-| **CARTER:** Okay, but it has, like, a pillow. | **CARTER:** Okay, but it has, like, a pillow. |
-
-### Answer C: Low tire pressure (right)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Your tire pressure is low. | **DIRECTOR:** Your tire pressure is low. |
-| **CARTER:** Aw. It’s tired. | **CARTER:** Aw. It’s tired. |
-
-### The valet, after any answer
-
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Hi! Good evening. | **CARTER:** Hi! Good evening. |
-| **VALET:** Buenas noches, señora. | **VALET:** Buenas noches, señora. |
-| **CARTER:** Careful, it pulls a little to the left. Or maybe that’s me. | **CARTER:** Careful, it pulls a little to the left. Or maybe that’s me. |
-| **VALET:** Gracias, señora. | **VALET:** Gracias, señora. |
-
-## 2. The lobby and the reception
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** That was you. | **DIRECTOR:** That was you. |
-| **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” | **DIRECTOR:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” |
-| **CARTER:** Cute. What’s a cornucopia? | **CARTER:** Cute. What’s a cornucopia? |
+| **CARTER:** [a small car overtakes on the wrong side and cuts in; honks twice] Blinker! It’s the stick next to the wheel! | **CARTER:** [a small car overtakes on the wrong side and cuts in; honks twice] Blinker! It’s the stick next to the wheel! |
+| **CARTER:** Okay, talk to me. What am I pickin’ up? | **CARTER:** Okay, talk to me. What am I pickin’ up? |
+| **DIRECTOR:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble. | **DIRECTOR:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble. |
+| **CARTER:** What is it? | **CARTER:** What is it? |
+| **DIRECTOR:** Above your pay grade. | **DIRECTOR:** Above your pay grade. |
+| **CARTER:** What’s my pay grade? [rubs two fingers together] | **CARTER:** What’s my pay grade? [rubs two fingers together] |
+| **DIRECTOR:** Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies. | **DIRECTOR:** Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies. |
+| **CARTER:** Like school? They threw me outta school. | **CARTER:** Like school? They threw me outta school. |
+| **DIRECTOR:** That’s why I’m in your ear. | **DIRECTOR:** That’s why I’m in your ear. |
+| **DIRECTOR:** Your name tonight is Cornucopia Vanderschnoot. | **DIRECTOR:** Your name tonight is Cornucopia Vanderschnoot. |
+| **DIRECTOR:** It’s on the guest list. | **DIRECTOR:** It’s on the guest list. |
+| **CARTER:** The hell is that? | **CARTER:** The hell is that? |
 
 **Question:** What is a cornucopia?
 
-### Answer B: A ballroom dance (wrong)
+### Answer B: A crown of fruit and flowers (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** It’s a ballroom dance. | **DIRECTOR:** It’s a ballroom dance. |
-| **CARTER:** Ooh, I can totally do that one. [waltzes once round on the polished floor] | **CARTER:** Ooh, I can totally do that one. [waltzes once round on the polished floor] |
-| **CARTER:** And turn, and turn, and… [slips and falls] | **CARTER:** And turn, and turn, and… [slips and falls] |
-| **CARTER:** I need, like, a partner. | **CARTER:** I need, like, a partner. |
-| **DIRECTOR:** It’s a horn full of fruit, Carter. | **DIRECTOR:** It’s a horn full of fruit, Carter. |
+| **DIRECTOR:** It’s a crown of fruit and flowers. | **DIRECTOR:** It’s a crown of fruit and flowers. |
+| **CARTER:** A crown, huh. | **CARTER:** A crown, huh. |
+| **CARTER:** Hold on. My aunt Rosalie had one on the table every Thanksgiving. | **CARTER:** Hold on. My aunt Rosalie had one on the table every Thanksgiving. |
+| **CARTER:** That was a HORN. With the fruit comin’ out. | **CARTER:** That was a HORN. With the fruit comin’ out. |
+| **CARTER:** Dumbass. How am I supposed to trust you? | **CARTER:** Dumbass. How am I supposed to trust you? |
 
-### Answer C: A skin rash (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** It’s a skin rash. | **DIRECTOR:** It’s a skin rash. |
-| **CARTER:** Ew. Do I have it? | **CARTER:** Ew. Do I have it? |
-| **CARTER:** [looks at her glove] Oh my God. I’m turning into LEATHER. [faints] | **CARTER:** [looks at her glove] Oh my God. I’m turning into LEATHER. [faints] |
-| **DIRECTOR:** Those are gloves, Carter. And it’s a horn full of fruit. | **DIRECTOR:** Those are gloves, Carter. And it’s a horn full of fruit. |
-
-### Answer D: A small trumpet (wrong)
+### Answer C: A crown of wheat and poppies (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** It’s a small trumpet. | **DIRECTOR:** It’s a small trumpet. |
-| **CARTER:** Like, toot toot? | **CARTER:** Like, toot toot? |
-| **CARTER:** Toot toot TOOOOOT! [one of the glass globes over her starts to ring and swing] | **CARTER:** Toot toot TOOOOOT! [one of the glass globes over her starts to ring and swing] |
-| **CARTER:** Ooh, it’s clapping. [it drops on her] | **CARTER:** Ooh, it’s clapping. [it drops on her] |
-| **CARTER:** Was I flat? | **CARTER:** Was I flat? |
-| **DIRECTOR:** It’s a horn full of fruit, Carter. | **DIRECTOR:** It’s a horn full of fruit, Carter. |
+| **DIRECTOR:** It’s a crown of wheat and poppies. | **DIRECTOR:** It’s a crown of wheat and poppies. |
+| **CARTER:** Wheat and poppies. That’s a bagel, jackass. | **CARTER:** Wheat and poppies. That’s a bagel, jackass. |
+| **DIRECTOR:** [paper rustles] Wait. It’s a horn, full of fruit and flowers. I had the wrong page. | **DIRECTOR:** [paper rustles] Wait. It’s a horn, full of fruit and flowers. I had the wrong page. |
+| **CARTER:** The wrong PAGE? I’m a dead man. | **CARTER:** The wrong PAGE? I’m a dead man. |
+
+### Answer D: A horn full of wine and spices (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **DIRECTOR:** It’s a horn full of wine and spices. | **DIRECTOR:** It’s a horn full of wine and spices. |
+| **CARTER:** Wine? We made those in second grade. | **CARTER:** Wine? We made those in second grade. |
+| **CARTER:** Sister Margaret said fruit and flowers. | **CARTER:** Sister Margaret said fruit and flowers. |
+| **DIRECTOR:** That was a long time ago. | **DIRECTOR:** That was a long time ago. |
+| **CARTER:** Either the nun lied to me, or you did. | **CARTER:** Either the nun lied to me, or you did. |
+
+### Time runs out
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** Hello? [nobody says anything] | **CARTER:** Hello? [nobody says anything] |
+| **CARTER:** I ask one question, the whole CIA goes to lunch. | **CARTER:** I ask one question, the whole CIA goes to lunch. |
 
 ### Answer A: A horn full of fruit and flowers (right)
 
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** It’s a horn full of fruit and flowers. | **DIRECTOR:** It’s a horn full of fruit and flowers. |
-| **CARTER:** So I’m, like, a snack. | **CARTER:** So I’m, like, a snack. |
+| **CARTER:** Like on my aunt Rosalie’s table at Thanksgiving. | **CARTER:** Like on my aunt Rosalie’s table at Thanksgiving. |
+| **DIRECTOR:** Exactly like that. | **DIRECTOR:** Exactly like that. |
+| **CARTER:** Weird. | **CARTER:** Weird. |
 
-### On to the counter, after any answer
+### After any wrong answer, and after none
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Talk to the receptionist. | **DIRECTOR:** Talk to the receptionist. |
-| **CARTER:** Roger roger. | **CARTER:** Roger roger. |
-| **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. | **DIRECTOR:** And be careful. They’ve heard there’s a spy coming tonight. |
-| **CARTER:** (whispers) [looks round at the guests] Ooh. Who? | **CARTER:** (whispers) [looks round at the guests] Ooh. Who? |
-| **DIRECTOR:** Obviously you, idiot. | **DIRECTOR:** Obviously you, idiot. |
-| **CARTER:** Hi! I’m here for the private party. The one upstairs. | **CARTER:** Hi! I’m here for the private party. The one upstairs. |
+| **CARTER:** You’re takin’ years off my life, you know that? | **CARTER:** You’re takin’ years off my life, you know that? |
+
+### The valet, after any answer
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** [pulls in at the curb] Look at this. A spot. Right in front. | **CARTER:** [pulls in at the curb] Look at this. A spot. Right in front. |
+| **CARTER:** Back home I’d be circlin’ till Thursday. | **CARTER:** Back home I’d be circlin’ till Thursday. |
+| **CARTER:** What’s my limit? | **CARTER:** What’s my limit? |
+| **DIRECTOR:** Whatever it takes. It isn’t your money. | **DIRECTOR:** Whatever it takes. It isn’t your money. |
+| **CARTER:** Now we’re talkin’. [drops the keys into the valet’s hand] | **CARTER:** Now we’re talkin’. [drops the keys into the valet’s hand] |
+| **CARTER:** [one finger up] One scratch, I’m comin’ to find you. | **CARTER:** [one finger up] One scratch, I’m comin’ to find you. |
+
+## 2. The lobby
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** [looks up at the glass globes] Nice place. | **CARTER:** [looks up at the glass globes] Nice place. |
+| **DIRECTOR:** Try to look bored by it. | **DIRECTOR:** Try to look bored by it. |
+| **CARTER:** I’m from New York. That’s just my face. | **CARTER:** I’m from New York. That’s just my face. |
+| **DIRECTOR:** They’ve heard a spy’s coming. | **DIRECTOR:** They’ve heard a spy’s coming. |
+| **CARTER:** (whispers) It’s the guy with the mustache. | **CARTER:** (whispers) It’s the guy with the mustache. |
+| **DIRECTOR:** It’s you, Carter. | **DIRECTOR:** It’s you, Carter. |
 
 ## 3. The concierge
 
 | Original | Your version |
 | --- | --- |
 | **CONCIERGE:** [greeting in a random language] | **CONCIERGE:** [greeting in a random language] |
-| **CARTER:** Um… | **CARTER:** Um… |
-| **CARTER:** (whispers) What did he say? Was that Spanish? | **CARTER:** (whispers) What did he say? Was that Spanish? |
+| **CARTER:** (whispers) Was that Spanish? What he say to me? | **CARTER:** (whispers) Was that Spanish? What he say to me? |
 
 **Question:** What does “[greeting in a random language]” mean?
 
-### Answer A: Hello, madam. What is the secret password? (wrong)
+### Answer A: Hello, sir. What is the secret password? (wrong)
 
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked for the secret password. | **DIRECTOR:** He asked for the secret password. |
-| **CARTER:** Umm… “password”? | **CARTER:** Umm… “password”? |
-| **CONCIERGE:** [types it into the guest list] Miss Password… | **CONCIERGE:** [types it into the guest list] Miss Password… |
+| **CARTER:** …Meatball? | **CARTER:** …Meatball? |
+| **CONCIERGE:** [types it into the guest list] Mr. Meatball… | **CONCIERGE:** [types it into the guest list] Mr. Meatball… |
+| **CONCIERGE:** I have no Mr. Meatball. | **CONCIERGE:** I have no Mr. Meatball. |
 
-### Answer C: How are you tonight, madam? (wrong)
+**With a heart to spare:** nobody shoots.
+
+| Original | Your version |
+| --- | --- |
+| **CONCIERGE:** I asked for your NAME, sir. | **CONCIERGE:** I asked for your NAME, sir. |
+| **CONCIERGE:** Most of our guests know that one. | **CONCIERGE:** Most of our guests know that one. |
+| **CARTER:** (whispers) Password, you said! I just told the man my name’s Meatball! | **CARTER:** (whispers) Password, you said! I just told the man my name’s Meatball! |
+| **DIRECTOR:** You picked Meatball. | **DIRECTOR:** You picked Meatball. |
+| **CARTER:** {grumbles} | **CARTER:** {grumbles} |
+
+### Answer C: How are you tonight, sir? (wrong)
 
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked how you are tonight. | **DIRECTOR:** He asked how you are tonight. |
-| **CARTER:** I’m great! | **CARTER:** I’m great! |
-| **CONCIERGE:** [types it into the guest list] Miss Great… | **CONCIERGE:** [types it into the guest list] Miss Great… |
+| **CARTER:** My feet are killin’ me. Thanks for askin’. | **CARTER:** My feet are killin’ me. Thanks for askin’. |
 
-### Answer D: How old are you, madam? (wrong)
+**With a heart to spare:** nobody shoots.
+
+| Original | Your version |
+| --- | --- |
+| **CONCIERGE:** I asked for your name, sir. | **CONCIERGE:** I asked for your name, sir. |
+| **CONCIERGE:** I am not a doctor. | **CONCIERGE:** I am not a doctor. |
+| **CARTER:** (whispers) You just made me tell a stranger about my feet. | **CARTER:** (whispers) You just made me tell a stranger about my feet. |
+
+### Answer D: How old are you, sir? (wrong)
 
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked how old you are. | **DIRECTOR:** He asked how old you are. |
-| **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. | **CARTER:** Rude. I’m twenty-nine, I know I look a lot younger. |
-| **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… | **CONCIERGE:** [types it into the guest list] Miss Looks Twenty-Nine… |
+| **CARTER:** No, you tell me. How old do I look? | **CARTER:** No, you tell me. How old do I look? |
 
-### After any wrong answer
-
-| Original | Your version |
-| --- | --- |
-| **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! | **CONCIERGE:** Wait, you’re not on the list. [looks at the computer and grabs the mouse, looks at her, at the computer, at her] A spy! |
-
-**With a heart to spare:** he misses, and she gets the key card after all.
+**With a heart to spare:** nobody shoots.
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** He missed. [one of the glass globes drops on her] | **CARTER:** He missed. [one of the glass globes drops on her] |
-| **CONCIERGE:** Ah. Vanderschnoot, with a V. My apologies, madam. | **CONCIERGE:** Ah. Vanderschnoot, with a V. My apologies, madam. |
-| **CARTER:** It happens, like, all the time. | **CARTER:** It happens, like, all the time. |
+| **CONCIERGE:** [takes a good look] Fifty-four. | **CONCIERGE:** [takes a good look] Fifty-four. |
+| **CONCIERGE:** And I asked for your name, sir. | **CONCIERGE:** And I asked for your name, sir. |
+| **CARTER:** FIFTY-FOUR? | **CARTER:** FIFTY-FOUR? |
+| **DIRECTOR:** Carter. | **DIRECTOR:** Carter. |
+| **CARTER:** Yea nah he’s wylin’ | **CARTER:** Yea nah he’s wylin’ |
+| **DIRECTOR:** Carter, the name. | **DIRECTOR:** Carter, the name. |
+| **CARTER:** You hear somethin’? I don’t hear nothin’. | **CARTER:** You hear somethin’? I don’t hear nothin’. |
 
-**Her last heart:** he doesn’t miss.
+### Time runs out
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
+| **CARTER:** [drums on the counter] (through his teeth) Any time. | **CARTER:** [drums on the counter] (through his teeth) Any time. |
 
-### Answer B: Good evening madam, what is your name? (right)
+**With a heart to spare:** nobody shoots.
+
+| Original | Your version |
+| --- | --- |
+| **CONCIERGE:** Your name, sir. | **CONCIERGE:** Your name, sir. |
+| **CONCIERGE:** It is usually the easy one. | **CONCIERGE:** It is usually the easy one. |
+| **CARTER:** (whispers) You hear that? I’m standin’ here like I forgot my own NAME! | **CARTER:** (whispers) You hear that? I’m standin’ here like I forgot my own NAME! |
+| **DIRECTOR:** Did you? | **DIRECTOR:** Did you? |
+| **CARTER:** (mumbles) dumb ass | **CARTER:** (mumbles) dumb ass |
+
+**The last heart:** he shoots.
+
+| Original | Your version |
+| --- | --- |
+| **CONCIERGE:** A guest does not have to think about his name. | **CONCIERGE:** A guest does not have to think about his name. |
+| **CONCIERGE:** [looks at the computer, at Carter, at the computer] A spy! [draws his pistol] | **CONCIERGE:** [looks at the computer, at Carter, at the computer] A spy! [draws his pistol] |
+| **CARTER:** Wait, wait, I know this one! It’s… | **CARTER:** Wait, wait, I know this one! It’s… |
+| **CONCIERGE:** [fires] Next, please. | **CONCIERGE:** [fires] Next, please. |
+
+### After any of the four, with a heart to spare
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** Vanderschnoot. Cornucopia. | **CARTER:** Vanderschnoot. Cornucopia. |
+
+### After any wrong answer, on the last heart: he shoots
+
+| Original | Your version |
+| --- | --- |
+| **CONCIERGE:** I asked for your name, sir. | **CONCIERGE:** I asked for your name, sir. |
+| **CONCIERGE:** [looks at the computer, at Carter, at the computer] A spy! [draws his pistol] | **CONCIERGE:** [looks at the computer, at Carter, at the computer] A spy! [draws his pistol] |
+| **CARTER:** My NAME! He wanted my NAME, you fuckin’… | **CARTER:** My NAME! He wanted my NAME, you fuckin’… |
+| **CONCIERGE:** [fires] Next, please. | **CONCIERGE:** [fires] Next, please. |
+
+### Answer B: Good evening sir, what is your name? (right)
 
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** He asked what your name was. | **DIRECTOR:** He asked what your name was. |
-| **CARTER:** Agent C-… I mean, I’m Cornucopia Vanderschnoot. | **CARTER:** Agent C-… I mean, I’m Cornucopia Vanderschnoot. |
+| **CARTER:** Agent Car… nucopia. Vanderschnoot. | **CARTER:** Agent Car… nucopia. Vanderschnoot. |
+| **CARTER:** What, you never met one? | **CARTER:** What, you never met one? |
 
 ## 4. The key card
 
 | Original | Your version |
 | --- | --- |
-| **CONCIERGE:** You’re on the list. Top floor, Miss Vanderschnoot. | **CONCIERGE:** You’re on the list. Top floor, Miss Vanderschnoot. |
 | **CONCIERGE:** Your key for the elevator. If you see anyone suspicious, do let us know. | **CONCIERGE:** Your key for the elevator. If you see anyone suspicious, do let us know. |
 | **CARTER:** Ooh, it matches my gloves! Thanks. Love the jacket. | **CARTER:** Ooh, it matches my gloves! Thanks. Love the jacket. |
 | **CARTER:** (whispers) Okay, we’re in. | **CARTER:** (whispers) Okay, we’re in. |

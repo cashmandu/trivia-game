@@ -10,6 +10,9 @@ export const TIMEOUT = Symbol('let the timer run out');
 export const LONGEST_RUN = 900; // seconds of story before we call it stuck
 const FRAME = 1 / FRAMES_PER_SECOND;
 
+/** Stands before the answers of somebody who doesn't begin with all hearts, as the page "Deaths" of the start screen allows. */
+const beginWith = (left) => ({ left });
+
 /** Every scene a scene can lead to, with the answer that leads there, and last the ones for whoever has a heart to spare. */
 export function exits(scene) {
   const spared = (scene.beats ?? []).filter((beat) => beat.spared).map((beat) => ({ next: beat.spared, label: 'spared' }));
@@ -35,15 +38,23 @@ export function waysOutOf(scene, before) {
 
 /**
  * Every scene that can be reached, with the answers and the scenes that lead
- * there, and which of them anybody can see to the end. With `through`, also the
- * answers to the first ending that has that scene on the way.
+ * there, and which of them somebody who begins with all hearts can see to the
+ * end. With `through`, also the answers to the first ending that has that
+ * scene on the way. Whatever is still missing then is looked for with fewer and
+ * fewer hearts to begin with.
  */
 function explore(scenario, through) {
-  const found = new Map();
-  const whole = new Set();
-  const seen = new Set();
-  let onward;
-  const queue = [{ id: scenario.start, answers: [], before: [], hearts: new Hearts(scenario.hearts) }];
+  const all = { found: new Map(), whole: new Set(), seen: new Set() };
+  follow(scenario, through, all, []);
+  const whole = new Set(all.whole);
+  for (let left = scenario.hearts - 1; left > 0 && all.whole.size < all.found.size; left--) follow(scenario, through, all, [beginWith(left)]);
+  return { ...all, whole };
+}
+
+/** Follow every way from the start, and remember in `all` what is new. */
+function follow(scenario, through, all, start) {
+  const { found, whole, seen } = all;
+  const queue = [{ id: scenario.start, answers: start, before: [], hearts: Object.assign(new Hearts(scenario.hearts), ...start) }];
   while (queue.length) {
     const { id, answers, before, hearts } = queue.shift();
     const passed = id === through || before.includes(through);
@@ -54,18 +65,18 @@ function explore(scenario, through) {
     const after = scene ? waysOutOf(scene, hearts) : { ways: [] };
     if (!found.has(id) || (!after.early && !whole.has(id))) found.set(id, { answers, before });
     if (!after.early) whole.add(id);
-    if (scene?.result && passed && !after.early) onward ??= answers;
+    if (scene?.result && passed && !after.early) all.onward ??= answers;
     for (const { answer, next } of after.ways) {
       queue.push({ id: next, answers: answer === undefined ? answers : [...answers, answer], before: [...before, id], hearts: after.hearts });
     }
   }
-  return { found, whole, onward };
 }
 
 /**
  * The answers that lead from the start to each scene that can be reached. If
  * a scene goes on elsewhere for whoever has a heart to spare, they lose enough
- * hearts on the way for all of it to play, as long as there is any way to.
+ * hearts on the way for all of it to play. Where too few questions come before
+ * it for that, they begin with fewer.
  */
 export const routes = (scenario) => new Map([...explore(scenario).found].map(([id, { answers }]) => [id, answers]));
 
@@ -86,7 +97,7 @@ export function tours(scenario) {
 /** The answers that lead through this scene to an ending, if any do. */
 export const routeThrough = (scenario, scene) => explore(scenario, scene).onward;
 
-/** The scenes that nobody ever sees to the end, because there are too few questions before them to lose that many hearts. */
+/** The scenes that nobody who begins with all hearts sees to the end, because there are too few questions before them to lose that many. */
 export function neverWhole(scenario) {
   const { found, whole } = explore(scenario);
   return [...found.keys()].filter((id) => !whole.has(id));
@@ -126,6 +137,7 @@ export function freeAnswers(scenario) {
  */
 export function playItself(game, answers) {
   const left = [...answers];
+  if (left[0]?.left) game.player.hearts.left = left.shift().left;
   return () => {
     const { player, desk } = game;
     if (!player.question) game.lastAsked = null; // the same one can come round again

@@ -3,9 +3,10 @@
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for,
 // faces in the dark, people who turn into another drawing as they begin to
-// talk, 3D things where Carter only holds something, and replies that give the
-// answer away.
-// Plays every scene and draws it only to see how lit a face is.
+// talk, towers that shrink at once at the end of an endless street, 3D things
+// where Carter only holds something, and replies that give the answer away.
+// Plays every scene and draws it only to see how lit a face is and what shows
+// at the end of an endless street.
 //
 //   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
 //
@@ -46,6 +47,8 @@ const MARGIN = 0.08; // metres around a thing that count as being behind it
 const HOUSE = 4; // metres; what is bigger, such as the front of a house or a car, has openings that one looks through
 const COVERED = 1; // seconds that somebody may speak from behind a thing; less is walking past it
 const SAME_DRAWING = 0.01; // of a figure; if more changes as they begin to talk, it is another drawing
+const SHRINKS = 2.5; // pixels in height that nobody notices something far away to lose at once
+const SPECK = 8; // pixels of something far away; whoever sees fewer doesn't see it change
 const VERDICT = /^(yes|no|nope|right|wrong|correct|exactly)\b/i;
 
 const found = new Map(); // by scene, then by what it is
@@ -106,7 +109,7 @@ const played = playEveryScene(world, {
   only: wanted,
   settings: (run) => {
     Object.assign(run, { audible: 0, walking: 0, silent: 0, heading: '', acting: 0 });
-    return { sound: { lengthOf: () => 0, play: (file) => hear(file, run), loop() {}, stop() {}, stopAll() {} }, onMove: (move) => begin(move, run) };
+    return { sound: { lengthOf: () => 0, play: (file) => hear(file, run), loop() {}, stop() {}, fade() {}, stopAll() {} }, onMove: (move) => begin(move, run) };
   },
   eachFrame({ stage, player }, scene, seconds, run) {
     if (run.scene !== scene) Object.assign(run, { scene, before: [] });
@@ -115,6 +118,7 @@ const played = playEveryScene(world, {
     faces(stage, player, seconds, scene);
     hidden(stage, player, seconds, scene);
     hands(stage, seconds, scene);
+    horizon(stage, seconds, scene, run);
     run.before = watch(stage, seconds, run);
   },
 });
@@ -254,6 +258,38 @@ function watch(stage, seconds, { scene, before: [one, two, three] }) {
 function broke(stage, name) {
   const at = place(stage.things.get(name), [0, 0, 0]);
   return stage.bits.filter((bit) => !bit.landed && far(bit.at, at) < 2 * SWAPS).length >= PIECES;
+}
+
+/** Past the end of an endless street, what is large has to keep its distance, or it is suddenly smaller whenever the car is put back. What houses hide may do so. */
+function horizon(stage, seconds, scene, run) {
+  const { vista, room: { endless }, camera, things } = stage;
+  const kept = vista?.kept ?? 0;
+  const wasPutBack = endless && kept > (run.kept ?? 0) + endless.every / 2;
+  run.kept = kept;
+  if (!wasPutBack) return;
+  const [end, start] = vista.onward ? [endless.to, endless.from] : [endless.from, endless.to];
+  const length = far(end, start);
+  const { focal } = camera.view(FEED.width, FEED.height);
+  const shrinks = [];
+  for (const thing of things.values()) {
+    if (thing.beyond || thing.mount || thing.carried || !['box', 'model'].includes(thing.shape) || !isShown(thing)) continue;
+    const past = end.reduce((sum, value, i) => sum + ((thing.at[i * 2] - value) * (value - start[i])) / length, vista.ahead); // metres from the car as it is put back
+    if (past <= vista.ahead) continue;
+    const loses = thing.size[1] * focal * (1 / past - 1 / (past + endless.every));
+    if (loses > SHRINKS) shrinks.push([thing.name, loses]);
+  }
+  const pixels = shrinks.length ? inThePicture(stage) : null;
+  for (const [thing, loses] of shrinks) if (pixels(thing) >= SPECK) note(scene, `"${thing}" is ${Math.round(loses)} pixels smaller at once whenever the car is put back on the endless street: "beyond": true`, seconds);
+}
+
+/** How many pixels of a thing are to be seen, by its name. */
+function inThePicture({ state, roomName }) {
+  const [{ stage, painter }] = sides;
+  stage.receive(structuredClone({ state, roomName }));
+  painter.draw(stage, art, { standIns: false });
+  const pixels = new Map();
+  for (const id of painter.over.owner) pixels.set(id, (pixels.get(id) ?? 0) + 1);
+  return (thing) => pixels.get(painter.fine.ids.get(stage.things.get(thing))) ?? 0;
 }
 
 /** Everyone's still pictures that have one with a moving mouth, side by side with its first picture. */

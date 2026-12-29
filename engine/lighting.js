@@ -3,6 +3,7 @@
 
 import { color } from './surface.js';
 import { coveredBy } from './curtains.js';
+import { dawning, keptBy } from './endless.js';
 import { insidesOf, leftInside, outsideOf } from './inside.js';
 import { isShown } from './mounts.js';
 import { areaOf, onArea } from './picture-light.js';
@@ -34,11 +35,13 @@ export function lampsIn(stage, art) {
       at: [thing.at[0], thing.at[1] + (thing.light.up ?? thing.size[1] / 2), thing.at[2]],
       on: thing,
     }));
+  const dawns = dawning(stage);
+  if (dawns) for (const lamp of fromThings) lamp.strength = (lamp.strength ?? 1) * dawns(lamp.on);
   const walls = room.cinematic ? wallsOf(room, solidParts) : (room.walls ?? []).filter((wall) => !wall.glow).flatMap((wall) => solidParts(wall));
   const panels = [];
   for (const thing of things.values()) if (thing.shape === 'panel' && isShown(thing) && !thing.glow && !thing.soft) panels.push(panelPart(thing));
   const insides = insidesOf(things);
-  const lamps = [...(room.lights ?? []), ...fromThings, ...flashes];
+  const lamps = [...(room.lights ?? []), ...(dawns ? fromThings.filter(({ strength }) => strength > 0) : fromThings), ...flashes];
   return (room.cinematic ? realLamps(lamps, stage, art, solidParts) : lamps).map((lamp, i) => lampFrom(lamp, stage, { walls, panels, insides }, art, i));
 }
 
@@ -52,7 +55,8 @@ export function towardOf(aim, at, on, stage) {
     const yaw = ((on?.yaw ?? 0) * Math.PI) / 180;
     return { toward: [-Math.sin(yaw), 0, -Math.cos(yaw)], far: null };
   }
-  const line = stage.place(aim).map((value, i) => value - at[i]);
+  const along = on?.beyond && Array.isArray(aim) ? keptBy(stage) : null; // a lamp that comes along goes on lighting the same thing
+  const line = stage.place(aim).map((value, i) => value + (along?.[i] ?? 0) - at[i]);
   const far = Math.hypot(...line) || 1;
   return { toward: line.map((value) => value / far), far };
 }

@@ -19,7 +19,7 @@ const plain = ({ move, seconds, art, color, ...rest }) => Object.entries(rest).m
 
 let line = null;
 const last = playScene(world, scene, {
-  sound: { lengthOf: () => 0, play: (file) => there && add(`sound     ${file}`), loop() {}, stop() {}, stopAll() {} },
+  sound: { lengthOf: () => 0, play: (file) => there && add(`sound     ${file}`), loop() {}, stop() {}, fade() {}, stopAll() {} },
   onMove({ beat, seconds }) {
     there = true;
     add(`${beat.move.padEnd(9)} ${plain(beat)}`, seconds);

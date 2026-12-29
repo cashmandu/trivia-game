@@ -10,7 +10,7 @@ The rules for all movement, in every scenario. The moves in this folder follow t
 4. **A head turns as one movement.** A small turn takes half a second, a quarter turn 1.3 and a half turn 2.2. It never goes faster than 160 degrees a second.
 5. **People look where they walk.** They never look more than 45 degrees to the side while walking. The rest of a big turn happens standing still, before setting off or after stopping.
 6. **Corners are round.** Put the places on the way in `via` and use one `walk` or `slide`. Two in a row stop in between.
-7. **Cars bend, too.** Use one `drive` with `via`, never a `slide`. If the steering wheel turns more than an eighth of a turn, the bend is too sharp: start it earlier. Whatever is pushed on wheels needs a `push`.
+7. **Cars bend, too.** Use one `drive` with `via`, never a `slide`. If the steering wheel turns more than an eighth of a turn, the bend is too sharp: start it earlier. A real corner needs `bends`, the speed in it, such as 24: then it slows down before the corner, pushes everybody aside no more than they can bear, and speeds up behind it (`tempo.js`). Whatever is pushed on wheels needs a `push`.
 8. **One move at a time turns the view.** The same goes for the place of a thing. A `look` waits until the `walk` is over.
 9. **Sudden things stay sudden.** Drops, throws, crashes, slams and gunshots speed up until they hit, and stop dead. Use `fall`, `drop`, `throw`, `launch`, `ricochet`, `roll`, `charge`, `topple`, `shut`, `tumble` and `keel` for these, a `drive` that `crashes` or an `open` that `hits`, never a quick `slide` or `look`. Whoever gets up again after a fall does it with `rise`, which takes its time.
 10. **The view moves as a body would move it.** The view goes 2.5 centimetres up and down, lowest as every other footstep lands, once a second, in time with the heels recordings. Someone who runs dips a little deeper, almost twice as often. `walk` does this by itself. In a `lifelike` room [her body adds a little more](#what-her-body-does-to-the-view), also by itself. No scene adds any bob, shake or zoom of its own.
@@ -28,6 +28,7 @@ They are in `pace.js`, and for cars in `drive.js` and `duck.js`, so changing one
 | Walking | 2.4 metres a second, plus 0.6 seconds to get going and stop | Twice as fast |
 | Turning | 0.35 seconds, plus 1 second for every 100 degrees | Twice as fast |
 | A hand reaching for something | 0.3 seconds, plus 1 second for every 1.5 metres; quickest after a third of the time. For somebody who comes walking (`onward`) 1 second for every 3 metres | Twice as fast |
+| A hand held up that goes with the words | 3.5 cm down in a `hurry`, in 0.16 seconds, and back up in 0.32 | |
 | A hand opening a door | The handle is down after 0.4 seconds and the door gives just before; then 0.35 seconds, plus 1 second for every 75 degrees. For somebody who comes walking (`onward`) 1.3 times as fast | Twice as fast |
 | Fastest turn at any moment | 160 degrees a second | 320 |
 | Driving | 7 metres a second, 3.5 seconds to get going or stop. With `speed`, that many kilometres an hour, and it gains or loses 3.5 metres a second each second | Twice as fast |

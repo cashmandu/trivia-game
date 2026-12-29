@@ -22,8 +22,11 @@ const COLORS = {
 const GAP_AFTER = 'crossover'; // somebody has just left
 
 // Along the street in metres from EAST. Nobody parks on a crossing, at a corner or in front of the museum.
-const NORTH = [103.4, 97.8, 92.2, 86.6, 81, 75.4, 52.8, 47.2, 41.6, 36, 30.4, 6.7, 1, -4.6, -61.2];
-const SOUTH = [103.1, 97.5, 91.9, 86.3, 80.7, 75.1, 52.9, 47.3, 41.7, 36.1, 30.5, 6.6, 1, -4.6, -10.2, -15.8, -36.5, -60];
+// From EAST on there are blocks, all with their cars in the same places: see PITCH in lot-13/street/beyond.py.
+const BLOCKS = [0, 48, 96, 144, 192];
+const along = (places) => BLOCKS.flatMap((block) => places.map((u) => block + u));
+const NORTH = [...along([8.2, 13.8, 19.4, 25, 30.6]), -4.6, -61.2];
+const SOUTH = [...along([8.5, 14.1, 19.7, 25.3, 30.9]), -4.6, -10.2, -15.8, -36.5, -60];
 const [NORTH_Z, SOUTH_Z] = [-5.6, -14.95];
 
 const short = (value) => JSON.stringify(value);
@@ -37,7 +40,7 @@ export function park(file) {
   });
   const mixes = `      "mixes": {\n        "parked cars": {\n          "off": [0.22,0.07,1.2],\n          "kinds": [\n${kinds.map((kind) => `            ${short(kind)}`).join(',\n')}\n          ]\n        }\n      },\n`;
   const places = [...NORTH.map((u) => [u, NORTH_Z, 'west']), ...SOUTH.map((u) => [u, SOUTH_Z, 'east'])].sort(([a], [b]) => b - a);
-  const things = places.map(([u, z, facing], i) => `        "parked car ${i + 1}": ${short({ label: 'Car', shape: 'model', mix: 'parked cars', at: [Math.round((EAST + u) * 100) / 100, -0.13, z], facing })},\n`).join('');
+  const things = places.map(([u, z, facing], i) => `        "parked car ${i + 1}": ${short({ label: 'Car', shape: 'model', mix: 'parked cars', at: [Math.round((EAST + u) * 100) / 100, -0.13, z], facing, ...(u > 0 && { passes: true }) })},\n`).join('');
 
   let text = readFileSync(file, 'utf8');
   const start = text.indexOf('\n    "lobby": {');

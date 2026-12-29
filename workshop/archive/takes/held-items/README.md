@@ -2,6 +2,8 @@
 
 Made on 29 December 2026 for Lot 13. They run as they are, with Pillow and numpy, and `paddle.py` with scipy too. The rule behind it is in [animation.md](../../../../docs/guides/animation.md#what-carter-holds).
 
+**Lot 13's hands are bare now.** The gloved pictures that `paddle.py` and `banana.py` made are in [`people/bare-hands/gloved/`](../../people/bare-hands/README.md), and what is in the game is made from them.
+
 | File | What it makes |
 | --- | --- |
 | `paddle.py` | Her right glove with the auction paddle, once for each number, from picture 13. The strokes of the numbers are in `numbers.json`, from the 3D numbers that were there before. It uses the layers of `../banana/eating` |

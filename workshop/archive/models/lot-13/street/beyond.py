@@ -1,7 +1,7 @@
-"""The city that the museum's street runs on into, at both ends. python3 asphalt.py calls it.
+"""The city that the museum's street runs on into at its west end, and what can be seen of the city further off. python3 asphalt.py calls it.
 
-Nobody gets out there, so its light is painted on. Seen from the museum, the street ends in hills.
-Carter drives in from the east end, so the first DRIVEN metres of it have a side that looks away from the museum, too.
+Nobody gets out there, so its light is painted on. Seen from the museum, the street ends in hills. At its east end it crosses the avenue
+that Carter comes from, which avenue.py makes.
 u is how many metres something is beyond the old houses, side 1 is the north side of the street and -1 the south side, and out is how far something stands out from the front."""
 import math, random
 import numpy as np
@@ -13,7 +13,7 @@ mix = lambda a, b, t: text(hexa(a) * (1 - t) + hexa(b) * t)
 WARM, NIGHT, HAZE = np.array([1.0, 0.79, 0.5]), np.array([0.17, 0.18, 0.25]), '#2a3260'
 EDGE, SOUTH = 46, -19.5                    # where the old houses end, and where the fronts of the south side are
 CURBS, DROP = {1: -4.45, -1: -16.1}, 0.13  # as in asphalt.py
-SIDE_STREETS, END, DRIVEN = ((14, 23), (60, 68)), 340, 112
+SIDE_STREETS, END = ((14, 23), (60, 68)), 340
 BLOCKS = ((0, 14), (23, 60), (68, 112), (134, END)); SQUARE = (112, 134)
 WALLS = ['#cda56a', '#b9745a', '#d9c69c', '#a89f90', '#c48a5c', '#d3b27c', '#b98f76', '#c9b7a0', '#a9a27e']
 AWNINGS = ['#a8322e', '#2f6a55', '#d9c9a0', '#345a86', '#b8642c']
@@ -27,6 +27,7 @@ class City:
         """way: 1 for the east end, -1 for the west one. fine: how many metres of houses are close enough to see their balconies.
         driven: how many metres are seen from both sides, because a car comes through."""
         self.way, self.r, self.fine, self.driven, self.parts, self.lamps, self.to, self.last = way, random.Random(seed), fine, driven, {}, [], 'near', ''
+        self.crossings, self.dashes = (*SIDE_STREETS, SQUARE), 5
 
     # --- light and colour
     def x(self, u): return self.way * (EDGE + u)
@@ -175,27 +176,40 @@ class City:
                     paint = r.choice(PAINTS)
                     if u + off > self.driven: self.car(u + off, z, paint, faces)  # nearer ones are things of their own, no two alike
         ahead, coming = (-8.45, -11.95) if self.way < 0 else (-11.95, -8.45); self.to = 'near'
-        if self.driven: self.car(43, ahead, '#c9c4b8', False, True)  # in the other lane: this end's own is kept free for whoever drives in
-        else: self.car(30, coming, '#3b3f46', True, True)
+        self.car(30, coming, '#3b3f46', True, True)
         if self.way < 0: self.car(9.2, ahead, '#d8c02c', False, True); self.car(3, ahead + 0.1, '#2f343c', False, True)  # they wait at the light
         self.traffic_light(13.2, CURBS[1] + 0.5); self.traffic_light(23.6, CURBS[-1] - 0.5)
-        if self.driven:  # green for whoever drives in
-            for a, b in SIDE_STREETS: self.to = 'near' if b < 60 else 'far'; self.traffic_light(b + 4.9, CURBS[1] + 0.5, '#3a1412', '#3dff8a', True)
-            self.to = 'near'
-        x, w, z = self.x(27.5), -self.way, front_of(1, 0.95)  # the green cross of a chemist, as in every Spanish street, and a tall sign
-        for a, b in ((0.16, 0.5), (0.5, 0.16)): self.quad([(x, 3.9 - b, z - a), (x, 3.9 - b, z + a), (x, 3.9 + b, z + a), (x, 3.9 + b, z - a)], (w, 0, 0), '#3dff8a', False)
-        self.cheek(47, 5, 9.4, -1, 0.4, 1.1, '#e2553f', False)
-        if self.driven:
-            for a, b in ((0.16, 0.5), (0.5, 0.16)): self.quad([(x, 3.9 - b, z - a), (x, 3.9 - b, z + a), (x, 3.9 + b, z + a), (x, 3.9 + b, z - a)], (-w, 0, 0), '#3dff8a', False)
-            self.cheek(47, 5, 9.4, -1, 0.4, 1.1, '#e2553f', False, True)
+        self.chemist(27.5); self.sign(47)
         self.to = 'far'
-        if not self.driven: self.car(78, coming, '#c9c4b8', True, True)
+        self.car(78, coming, '#c9c4b8', True, True)
         self.car(88, ahead, '#8e2f2a', False, True); self.car(150, coming, '#3b3f46', True, True)
         for block, (a, b) in enumerate(BLOCKS[:3]):
             self.to = 'near' if block < 2 else 'far'
             for u in range(a, b, 6): [self.quad([(self.x(u), -DROP, z), (self.x(min(b, u + 6)), -DROP, z), (self.x(min(b, u + 6)), 0, z), (self.x(u), 0, z)], (0, 0, -side), '#8f8b82') for side, z in CURBS.items()]
             for side, z in CURBS.items():  # and where a sidewalk ends at a side street
-                if b <= self.driven: self.quad([(self.x(b), -DROP, z), (self.x(b), -DROP, front_of(side)), (self.x(b), 0, front_of(side)), (self.x(b), 0, z)], (self.way, 0, 0), '#8f8b82')
+                if b <= self.driven: self.end_of_walk(b, side, z)
+    def end_of_walk(self, u, side, z): self.quad([(self.x(u), -DROP, z), (self.x(u), -DROP, front_of(side)), (self.x(u), 0, front_of(side)), (self.x(u), 0, z)], (self.way, 0, 0), '#8f8b82')
+    def chemist(self, u):
+        """The green cross of a chemist, as in every Spanish street."""
+        x, z = self.x(u), front_of(1, 0.95)
+        for w in (-self.way, self.way) if self.driven else (-self.way,):
+            for a, b in ((0.16, 0.5), (0.5, 0.16)): self.quad([(x, 3.9 - b, z - a), (x, 3.9 - b, z + a), (x, 3.9 + b, z + a), (x, 3.9 + b, z - a)], (w, 0, 0), '#3dff8a', False)
+    def sign(self, u, color='#e2553f'):
+        for away in (False, True) if self.driven else (False,): self.cheek(u, 5, 9.4, -1, 0.4, 1.1, color, False, away)
+
+    # --- the city further off
+    def behind(self, metres):
+        """Houses along a street that nobody gets to, both sides of it, from 0 on."""
+        r = self.r; self.to = 'far'; self.crossings = ()
+        self.lamps = [(self.x(u), 4.3, CURBS[side] + side * 0.7, 1.25) for u in range(6, metres, 36) for side in (1, -1)]
+        for x, _, z, _ in self.lamps: self.post(x, 1 if z > SOUTH / 2 else -1)
+        for side in (1, -1):
+            u, beside = 0, 1e9
+            while u < metres - 0.1:
+                wide = r.uniform(13, 22); wide = metres - u if metres - u - wide < 12 else wide; top, out = self.house(u, u + wide, side, beside, False)
+                if u == 0: self.corner(u, side, top, self.last, out)
+                u, beside = u + wide, top
+            for u in range(12, 90, 14): self.tree(u + 3 * side, side)
     def tower(self):
         """A bell tower over the roofs, lit from below."""
         self.to = 'horizon'; x, z = self.x(96), 13; gold = lambda k: text(hexa('#e0b268') * k)
@@ -215,13 +229,13 @@ class City:
         for x, y, z, strength in self.lamps: d = (X - x) ** 2 + (Z - z) ** 2 + y ** 2; near += np.where(d < 900, strength * (0.35 + 0.65 * y / np.sqrt(d)) / (1 + d / 20), 0)
         a = np.ones((h, w, 3)) * hexa(base)
         if kind == 'road':
-            v = CURBS[1] - Z; marks = (np.abs(v - 5.76) < 0.07) & ((U % 5) < 2)
+            v = CURBS[1] - Z; marks = (np.abs(v - 5.76) < 0.07) & ((U % self.dashes) < 2)
             for edge in (2.28, 9.37): marks |= np.abs(v - edge) < 0.06
-            for a0, a1 in (*SIDE_STREETS, SQUARE):
+            for a0, a1 in self.crossings:
                 marks &= ~((U > a0 - 1) & (U < a1 + 1))
                 for m in (a0 - 4.4, a1 + 0.8): crossing = (U > m) & (U < m + 3.6); marks = (marks & ~crossing) | (crossing & ((v % 1.0) < 0.5))
             a[marks] = hexa('#d6d2c6')
-        if kind == 'walk' and u0 < 60: a *= np.where((U % 1.8 < 0.2) | (Z % 1.2 < 0.13), 0.86, 1)[..., None]
+        if kind == 'walk' and (u0 < 60 or self.driven): a *= np.where((U % 1.8 < 0.2) | (Z % 1.2 < 0.13), 0.86, 1)[..., None]
         a = a * (NIGHT * 1.25 * np.array([1.0, 0.92, 0.74]) + WARM * np.minimum(1.15, near)[..., None]) * (np.ones(w) if self.driven else 0.55 + 0.45 * np.clip(us / 16, 0, 1))[None, :, None]; far = (1 - np.exp(-np.maximum(0, us - self.driven) / 330))[None, :, None]; a = a * (1 - far) + hexa(HAZE) * far
         x = sorted((self.x(u0), self.x(u1))); return {'area': tidy_area(x[0], z0, x[1], z1), **({} if kind == 'walk' else {'height': -DROP}), 'color': base, 'art': save_art(name, a[:, ::-1] if self.way < 0 else a, 20), 'glow': True}
 
@@ -229,20 +243,30 @@ class City:
 tidy_area = lambda *numbers: [int(n) if n == int(n) else round(n, 3) for n in numbers]
 
 
-def build(road, sidewalk):
-    """The models, and what goes into stage.json: things and floors."""
-    things, floors = {}, []
-    for way, end, seed, fine, driven in ((-1, 'west', 5, 60, 0), (1, 'east', 11, DRIVEN, DRIVEN)):  # behind DRIVEN the east end only ever shows in the mirrors of the car
-        city = City(way, seed, fine, driven); city.build(); city.hills()
-        if way < 0: city.tower()
-        for name, parts in city.parts.items():
-            points = np.array([p for part in parts for row in part.get('skin', []) for p in row] + [part['at'] for part in parts if 'at' in part]); low, high = points.min(0), points.max(0)
-            middle = np.array([round((low[0] + high[0]) / 2, 2), -0.2, round((low[2] + high[2]) / 2, 2)]); size = [2 * (high[0] - middle[0]) + 4, high[1] + 18, 2 * (high[2] - middle[2]) + 4]; move = lambda p: (np.array(p) - middle).tolist()
-            save_model(f'street-{end}-{name}', f'The city at the {end} end of the museum\'s street.', size, [{**part, 'skin': [[move(p) for p in row] for row in part['skin']]} if 'skin' in part else {**part, 'at': move(part['at'])} for part in parts])
-            things[f'{end} end of the street, {name}'] = {'label': 'City', 'shape': 'model', 'size': [round(float(s), 3) for s in size], 'at': [float(m) for m in middle], 'color': '#c2a472', 'model': f'models/street-{end}-{name}.json', 'covers': False, 'glow': True}
-        for i, (x, y, z, _) in enumerate(lamp for lamp in city.lamps if abs(lamp[0]) < EDGE + driven and CURBS[-1] - 1 < lamp[2] < CURBS[1] + 1):  # real ones, that light nothing but the car and the first of the old houses
-            things[f'{end} lamp {i + 1}'] = {'label': 'Street lamp', 'shape': 'box', 'size': [0.01, 0.01, 0.01], 'at': [x, y, round(z, 2)], 'color': '#ffdca8', 'glow': True, 'covers': False, 'light': {'reach': 18, 'strength': 1.05, 'up': 0.1}}
-        floors.append(city.ground(0, END, CURBS[-1], CURBS[1], 'road', f'street-{end}-road', road))
-        for i, (a, b) in enumerate(((0, 14), (23, 60), (68, 112), (112, END))): floors += [city.ground(a, b, CURBS[1], 0.3, 'walk', f'street-{end}-north-{i + 1}', sidewalk), city.ground(a, b, SOUTH - 0.3, CURBS[-1], 'walk', f'street-{end}-south-{i + 1}', sidewalk)]
-        for i, (a, b) in enumerate(SIDE_STREETS): floors += [city.ground(a, b, CURBS[1], 27, 'side', f'street-{end}-side-north-{i + 1}', road), city.ground(a, b, -46, CURBS[-1], 'side', f'street-{end}-side-south-{i + 1}', road)]
+def saved(parts, name, about, size=None, middle=None):
+    """Writes a model of the city and says where it stands. middle and size are worked out if left out."""
+    points = np.array([p for part in parts for row in part.get('skin', []) for p in row] + [part['at'] for part in parts if 'at' in part]); low, high = points.min(0), points.max(0)
+    if middle is None: middle = [round((low[0] + high[0]) / 2, 2), -0.2, round((low[2] + high[2]) / 2, 2)]
+    middle = np.array(middle); move = lambda p: (np.array(p) - middle).tolist()
+    size = size or [2 * (high[0] - middle[0]) + 4, high[1] + 18, 2 * (high[2] - middle[2]) + 4]
+    save_model(name, about, size, [{**part, 'skin': [[move(p) for p in row] for row in part['skin']]} if 'skin' in part else {**part, 'at': move(part['at'])} for part in parts])
+    return {'label': 'City', 'shape': 'model', 'size': [round(float(s), 3) for s in size], 'at': [float(m) for m in middle], 'color': '#c2a472', 'model': f'models/{name}.json', 'covers': False, 'glow': True}
+def real_lamps(end, lamps):
+    """Real ones, that light nothing but the car and the first of the old houses."""
+    return {f'{end} lamp {i + 1}': {'label': 'Street lamp', 'shape': 'box', 'size': [0.01, 0.01, 0.01], 'at': [x, y, round(z, 2)], 'color': '#ffdca8', 'glow': True, 'covers': False, 'light': {'reach': 18, 'strength': 1.05, 'up': 0.1}} for i, (x, y, z, _) in enumerate(lamps)}
+
+
+def west(road, sidewalk):
+    city = City(-1, 5, 60); city.build(); city.hills(); city.tower()
+    things = {f'west end of the street, {name}': saved(parts, f'street-west-{name}', 'The city at the west end of the museum\'s street.') for name, parts in city.parts.items()}
+    things.update(real_lamps('west', [lamp for lamp in city.lamps if abs(lamp[0]) < EDGE and CURBS[-1] - 1 < lamp[2] < CURBS[1] + 1]))
+    floors = [city.ground(0, END, CURBS[-1], CURBS[1], 'road', 'street-west-road', road)]
+    for i, (a, b) in enumerate(((0, 14), (23, 60), (68, 112), (112, END))): floors += [city.ground(a, b, CURBS[1], 0.3, 'walk', f'street-west-north-{i + 1}', sidewalk), city.ground(a, b, SOUTH - 0.3, CURBS[-1], 'walk', f'street-west-south-{i + 1}', sidewalk)]
+    for i, (a, b) in enumerate(SIDE_STREETS): floors += [city.ground(a, b, CURBS[1], 27, 'side', f'street-west-side-north-{i + 1}', road), city.ground(a, b, -46, CURBS[-1], 'side', f'street-west-side-south-{i + 1}', road)]
     return things, floors
+
+
+def save_far():
+    """The houses and the hills at the end of a long street. They start at the thing's own place and go on to the right."""
+    city = City(1, 11, 0); city.x = lambda u: u; city.behind(160); city.hills()
+    return saved(city.parts['far'], 'street-far', 'The city at the end of a long street.', [324, 40, 76], [0, -0.2, SOUTH / 2]), saved(city.parts['horizon'], 'street-far-horizon', 'The hills at the end of a long street.', [5, 100, 844], [620, -0.2, 0])

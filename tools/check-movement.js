@@ -12,6 +12,7 @@ const TURNS_VIEW = ['walk', 'look', 'duck', 'rise', ...KNOCKED];
 const TRAVELS = ['slide', 'charge', 'circle', 'drive', 'drop', 'fall', 'flutter', 'launch', 'push', 'ricochet', 'roll', 'swallow', 'throw', 'tilt'];
 const WEIGHT = ['drop', 'topple']; // the usual time is what a real one takes, and a shorter one is no mistake
 const LEEWAY = 0.1; // seconds quicker than usual that nobody notices
+const AN_ARM_AWAY = 3; // seconds, more than a hand ever needs: whatever takes longer is out of reach
 
 /** Things only a person or an animal has; crates and curtains may glide at any speed. */
 const isSomeone = ({ looks, views, idle }) => Boolean(looks.walk || looks.cross || looks.leave || views || idle);
@@ -37,6 +38,7 @@ export function watchMovement(problem) {
       busy.set(moved, { what, beat, scene: player.sceneId, until: stage.time + seconds });
     }
 
+    if (beat.move === 'reach' && !beat.seconds && seconds > AN_ARM_AWAY) say(`${what} would take ${seconds.toFixed(1)} seconds, because the hand is that far from where it goes; stand closer first, or bring it "away" before they go on`);
     if (seconds === 0 || usual === undefined || seconds >= usual - LEEWAY) return;
     if (beat.move === 'slide' && !isSomeone(stage.thing(beat.thing))) return;
     if (WEIGHT.includes(beat.move)) return;

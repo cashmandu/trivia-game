@@ -4,7 +4,7 @@ Everything that was written or built for the first mission and is not in its [ne
 
 ## Questions to write in later
 
-Cashus wants to keep every question of the first version. All but four are still in Lot 13. Two went out with [the end of the story](after-the-chase.md) and are there with every line and disaster: **"Which country is Oslo in?"** and **"What does “¡No subas al coche!” mean?"** Both are still played in the original. The other two come first here. After them is one that was built and never got into the game.
+Cashus wants to keep every question of the first version. All but four are still in Lot 13. Two went out with [the end of the story](after-the-chase.md) and are there with every line and disaster: **"Which country is Oslo in?"** and **"What does “¡No subas al coche!” mean?"** Both are still played in the original. The other two come here, with one that Lot 13 had for a day and one that was built and never got into the game.
 
 ### Who painted the melting clocks?
 
@@ -48,6 +48,153 @@ After any of the three, if she is still alive, she walks back into the room with
 **Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
 
 The endings with a heart to spare were only in Lot 13. Its scenes, rooms and models stay in Git: `git show 27fe4a1:scenarios/lot-13/scenario.json`, under `the third door`, `bust`, `nose to nose`, `sunflower`, `bangs`, `lilies`, `clingy`, `third door, Carter` and `doors`, with everything they need in `stage.json`, `models/` and `art/` of the same commit.
+
+### What does that light mean?
+
+*The first question of Lot 13 until 29 December 2026, together with everything else up to the key card as it was before Carter became a New Yorker. Cashus’s new script asks what a cornucopia is on the way there, and nobody has an accident any more who only loses a heart. The lamp fits any scene in a car.*
+
+*Night. Carter is driving already, fast, down a city street with lit shops and parked cars. She races past a small car coming the other way, into the golden Gothic street of the museum, brakes hard and parks the long black and tan sedan at the south curb.*
+
+**Carter:** So what am I picking up?
+
+**Director:** Lot 13.
+
+**Carter:** Ooh. What is it?
+
+**Director:** That’s above your pay grade.
+
+**Carter:** What’s my pay grade?
+
+**Director:** Exactly.
+
+*She parks. A little orange lamp comes on in the dashboard, and she looks down at it.*
+
+**Carter:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark.
+
+No timer. The room freezes. The clue is the lamp itself, which stays lit on the dashboard. Nobody can die here, because she has three hearts. After every answer she gets out of the car.
+
+- **A. Good luck**. Director: "It means good luck."
+  - Carter: "Aw. Thanks, car."
+  - A tire bursts, the front of the car drops, and her forehead lands on the horn. *She loses a heart.*
+  - Director: "That was low tire pressure, Carter. Now it’s no tire pressure."
+  - Carter: "So, not lucky."
+- **B. The heated seat is on**. Director: "That’s your heated seat."
+  - Carter: "Ooh. I love a warm seat." Steam rises around her. "Hot. Hot hot HOT!"
+  - She jumps up and hits her head on the roof. *She loses a heart.*
+  - Director: "It’s for low tire pressure, Carter. Your seat was on eleven."
+- **C. Low tire pressure** (correct). Director: "Your tire pressure is low."
+  - Carter: "Aw. It’s tired."
+- **D. The brakes are hot**. Director: "Your brakes are hot."
+  - Carter: "I should, like, check them."
+  - She stamps on the pedal, the car takes it for an accident, and the airbag hits her in the face. *She loses a heart.*
+  - Carter: "Mmf."
+  - Director: "The brakes are fine, Carter. It’s low tire pressure."
+  - Carter: "Okay, but it has, like, a pillow."
+
+**Punchline:** It’s a tire, cut through the middle. It has never once been a horseshoe. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+**To build it again,** this and all of the rest: `git show d55ce1b:scenarios/lot-13/scenario.json`, from `the curb` to `with a V`. The lamp, the airbag and all else they need are still in `stage.json`.
+
+### The first way through the lobby
+
+**The valet.** *A valet in an orange jacket has come out of the museum and waits at the end of the red carpet. Carter takes the key out of the ignition, climbs out, shuts the door and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. Then she walks up to him.*
+
+**Carter:** Hi! Good evening.
+
+**Valet:** Buenas noches, señora.
+
+*She holds up the car keys. He holds out his hand.*
+
+**Carter:** Careful, it pulls a little to the left. Or maybe that’s me.
+
+*She drops them into his hand, and he closes it around them.*
+
+**Valet:** Gracias, señora.
+
+*Carter is already walking, up the red carpet and in through the open front door.*
+
+**The lobby.** *The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in, towards the compass in the middle of the floor. The Director starts to talk as she comes through the front door.*
+
+**Director:** That was you.
+
+*She looks up at the globes.*
+
+**Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.”
+
+*She stops on the compass, under the globes.*
+
+**Carter:** Cute. What’s a cornucopia?
+
+**What is a cornucopia?** No timer. The room freezes. Nobody can die here either. After every answer she walks on to the counter.
+
+- **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
+  - Carter: "So I’m, like, a snack."
+- **B. A ballroom dance**. Director: "It’s a ballroom dance."
+  - Carter: "Ooh, I can totally do that one."
+  - She waltzes once round the compass, on a floor that has just been polished: "And turn, and turn, and…" Her feet slip away and she lands on her back. *She loses a heart.*
+  - Carter: "I need, like, a partner."
+  - Director: "It’s a horn full of fruit, Carter."
+- **C. A skin rash**. Director: "It’s a skin rash."
+  - Carter: "Ew. Do I have it?"
+  - She holds up her hand in its black glove: "Oh my God. I’m turning into LEATHER." She faints. *She loses a heart.*
+  - Director: "Those are gloves, Carter. And it’s a horn full of fruit."
+- **D. A small trumpet**. Director: "It’s a small trumpet."
+  - Carter: "Like, toot toot?" Then, louder: "Toot toot TOOOOOT!"
+  - One of the glass globes over her starts to ring and swing. Carter: "Ooh, it’s clapping."
+  - It drops on her. *She loses a heart.*
+  - Carter: "Was I flat?"
+  - Director: "It’s a horn full of fruit, Carter."
+
+**Punchline:** The horn of plenty: fruit, flowers, all of it falling out. The Greeks say a goat started it. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+**To the counter.** *She walks on, with her eyes on the concierge.*
+
+**Director:** Talk to the receptionist.
+
+**Carter:** Roger roger.
+
+**Director:** And be careful. They’ve heard there’s a spy coming tonight.
+
+*Still walking, she looks round at three guests who stand behind the lamp.*
+
+**Carter:** *(whispering)* Ooh. Who?
+
+**Director:** Obviously you, idiot.
+
+*She turns back to the concierge and reaches the counter. He types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys. Everything up to “Obviously you, idiot.” is said before she gets there.*
+
+**Carter:** Hi! I’m here for the private party. The one upstairs.
+
+*He looks up.*
+
+**Concierge** (in a language picked at random each time): Good evening madam, what is your name?
+
+**Carter:** Um… *(looking at his computer)*
+
+**Carter:** *(whispering to the Director, looking down and away)* What did he say? Was that Spanish?
+
+**What does the greeting mean?** The same question as now, with “madam” and other things to say:
+
+- **A. Hello, madam. What is the secret password?** Director: "He asked for the secret password."
+  - Carter (carefully): "Umm… “password”?"
+  - Concierge (typing it into the guest list): "Miss Password…"
+- **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
+- **C. How are you tonight, madam?** Director: "He asked how you are tonight."
+  - Carter (bubbly): "I’m great!"
+  - Concierge (typing it into the guest list): "Miss Great…"
+- **D. How old are you, madam?** Director: "He asked how old you are."
+  - Carter: "Rude. I’m twenty-nine, I know I look a lot younger."
+  - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
+
+*He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up.*
+
+- **With a heart to spare:** She stumbles back until she stands under the glass globes. He fires and misses, and she goes over backwards.
+  - Carter: "He missed."
+  - One of the globes, which he did hit, drops on her. *She loses a heart.*
+  - Concierge, at his computer again: "Ah. Vanderschnoot, with a V. My apologies, madam."
+  - Carter, back on her feet: "It happens, like, all the time."
+  - He gives her the key card, as after the right answer.
+- **Her last heart:** He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. Concierge: "Next, please."
 
 ### Who has more bones?
 

@@ -12,7 +12,7 @@ import { facingOf } from './mounts.js';
 import { shrunk } from './shrink.js';
 
 /** What a hand can be doing. Each is a look of an arm; "open" is its everyday picture. */
-export const HANDS = ['open', 'spread', 'point', 'grip', 'hold', 'pinch', 'take', 'press', 'steer', 'cup', 'drop', 'tug', 'palm', 'pen'];
+export const HANDS = ['open', 'spread', 'point', 'grip', 'hold', 'pinch', 'take', 'press', 'steer', 'cup', 'drop', 'tug', 'palm', 'pen', 'drum'];
 
 // Every picture of a hand has its wrist in the same place, and so has every picture of an arm.
 const WRIST = 94 / 144; // of the way down a picture of a hand

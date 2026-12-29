@@ -10,6 +10,7 @@ once it is up and the strap, is in the second. The game draws them 9 cm apart ("
 between.
 
   python3 purse.py <game folder> <front.png> <inside.png>
+  python3 purse.py <game folder> <front.png> <inside.png> scenarios/lot-13/art/hands     with the bare hands of Lot 13
 """
 import sys
 
@@ -17,6 +18,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 game, front_file, inside_file = sys.argv[1:4]
+hands = sys.argv[4] if len(sys.argv) > 4 else 'shared/art'
+LONGER, WIDER = (1, 1) if hands == 'shared/art' else (1.06, 1.13)  # a man's hand, from the wrist
 WIDE, TALL = 180, 200  # pixels of one picture, 460 to a metre; the wrist is in the middle
 MORE = TALL - 144  # rows above those of the other hands
 S = 6  # drawn so many times as large
@@ -35,7 +38,7 @@ TONES = 0.05  # light goes in steps of this, so that every pixel has a clean col
 FRAMES = [(1, 0, 0), (0.8, 0, 0), (0.45, 0.15, 0), (0.12, 0.45, 0), (-0.5, 0.8, 0), (-0.95, 1, 0), (-0.95, 1, 4), (-0.95, 1, -4)]
 
 side = (WIDE - 116) // 2
-hand = Image.open(f'{game}/shared/art/carter-left-cup.png').convert('RGBA')
+hand = Image.open(f'{game}/{hands}/carter-left-cup.png').convert('RGBA')
 hand = hand.crop((hand.width - 116, 0, hand.width, 144))
 place = lambda points: [((x + side) * S, (y + MORE) * S) for x, y in points]
 down, over = np.mgrid[0:TALL * S, 0:WIDE * S] / S
@@ -147,7 +150,7 @@ def rings(sheet):
 
 fronts, insides = [], []
 thumb = Image.new('L', (116, 144), 0)
-ImageDraw.Draw(thumb).polygon([(24, 38), (38, 38), (38, 57), (46, 72), (52, 92), (24, 92)], fill=255)
+ImageDraw.Draw(thumb).polygon([(58 + (x - 58) * WIDER, min(94 + (y - 94) * LONGER, 92 if WIDER == 1 else 87)) for x, y in [(24, 38), (38, 38), (38, 57), (46, 72), (52, 92), (24, 92)]], fill=255)
 fingers = Image.new('L', (116, 144), 0)  # they are behind the purse
 ImageDraw.Draw(fingers).rectangle((0, 0, 116, 70), fill=255)
 nothing = Image.new('L', hand.size)

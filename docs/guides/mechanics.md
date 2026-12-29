@@ -84,7 +84,7 @@ A mission can say `"hearts": 3`. Then a wrong answer costs one heart, and only t
 | Where to start again | At the last scene with a `chapter`, with all hearts | `Player.tryAgain` |
 | How they look | A heart goes white in the picture of the blow, cracks, and its halves fall off the feed. The last one beats, faster while a timer runs. One that comes back fills up from the bottom | `interface/hearts.js` |
 | The sound | `shared/sounds/heart-breaks.mp3` and `heart-comes-back.mp3`, by themselves | |
-| Checking | The checker loses enough hearts on the way to play every ending. It names wrong answers that cost nothing, and endings nobody would ever see | `engine/autoplay.js` |
+| Checking | The checker loses enough hearts on the way to play every ending. Where too few questions come before one of them, it begins with fewer. It names those, and wrong answers that cost nothing | `engine/autoplay.js` |
 
 How to write them: [Hearts](../../scenarios/README.md#hearts).
 

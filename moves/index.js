@@ -10,6 +10,7 @@ import carry from './carry.js';
 import charge from './charge.js';
 import circle from './circle.js';
 import cover from './cover.js';
+import cruise from './cruise.js';
 import drive from './drive.js';
 import drop from './drop.js';
 import duck from './duck.js';
@@ -58,7 +59,7 @@ import warp from './warp.js';
 import recline from './recline.js';
 
 const all = [
-  act, appear, bag, bundle, burst, carry, charge, circle, cover, drive, drop, duck, face, fall, flash, flutter, fly, gesture, give, hang, hide, hold, keel,
+  act, appear, bag, bundle, burst, carry, charge, circle, cover, cruise, drive, drop, duck, face, fall, flash, flutter, fly, gesture, give, hang, hide, hold, keel,
   launch, look, nod, notice, open, pose, pull, push, reach, ricochet, rise, roll, shatter, shower, shut, sink, slide, spill, spin, steam, swallow,
   swarm, swell, swing, throwMove, tilt, topple, tumble, unlatch, walk, warp, recline,
 ];

@@ -47,6 +47,9 @@ const isPerson = ({ shape, views, looks }) => shape === 'card' && Boolean(views 
 const solids = new Map();
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] });
 
+/** Whether there is a floor under a place. Where a model is the ground, such as a street that goes on and on, nobody knows how high it is. */
+const hasFloor = ({ floors = [] }, [x, , z]) => floors.some(({ area: [x1, z1, x2, z2] }) => x >= x1 && x <= x2 && z >= z1 && z <= z2);
+
 /** The triangles of a thing, or null if it is flat or soft. */
 function solidOf(thing) {
   if (thing.shape === 'box') return CUBE;
@@ -107,7 +110,7 @@ function nearest(point, { solid: { places, corners, paints }, onto, size }, with
 /** Is a point in there? Looking out of a closed solid, one goes out through its sides once more often than in, whichever way one looks. An open sheet laid on a solid, such as the land on a globe, counts one way only, so it has to be so both ways. */
 function isIn(point, { solid, onto }) {
   const at = onto(point);
-  return leaves(solid, at, 0, 1, 2) && leaves(solid, at, 2, 0, 1);
+  return leaves(solid, at, 0, 1, 2) && leaves(solid, at, 2, 0, 1) && leaves(solid, at, 1, 2, 0); // up as well, or a street between two rows of houses would be a solid
 }
 
 /** Does a line from a point along side k go out of a solid more often than in, or the other way round, both forwards and backwards? The heart of this tool, so written to be fast. */
@@ -201,7 +204,7 @@ function look({ stage, player: { sceneId: scene } }, seconds, before) {
     if (!was || !hasMoved(was, pose)) continue;
     const far = Math.hypot(...minus(pose, was).slice(0, 3));
     const spot = project(camera.view(FEED.width, FEED.height), thing.at);
-    if (far > JUMP && stage.lens.dark < 1 && !thing.mount && spot && spot.x > 0 && spot.x < FEED.width) say(`${thing.name} jumps`, far);
+    if (far > JUMP && stage.lens.dark < 1 && !thing.mount && !thing.passes && !thing.beyond && spot && spot.x > 0 && spot.x < FEED.width) say(`${thing.name} jumps`, far);
     if (Math.hypot(thing.at[0] - eye[0], thing.at[2] - eye[2]) > FAR) continue;
     const mine = standingNow(thing);
     if (thing.part === 'steering wheel') say(`something of ${thing.mount.by.name} stands still in front of ${thing.name}`, sticksOut(mine, standingNow(thing.mount.by)));
@@ -214,7 +217,7 @@ function look({ stage, player: { sceneId: scene } }, seconds, before) {
       if (inside.length) say(`${thing.name} is in ${other.name}`, Math.max(...inside.map((point) => nearest(point, theirs))));
     }
     if (isPerson(thing)) for (const wall of room.walls ?? []) say(`${thing.name} walks through a wall`, SHOULDER - farFromWall([thing.at[0], thing.at[1] + 1, thing.at[2]], wall));
-    else if (pose[1] <= was[1]) say(`${thing.name} sinks into the floor`, stage.groundUnder(thing.at) - Math.min(...points.map((point) => point[1])));
+    else if (pose[1] <= was[1] && far < JUMP && hasFloor(room, thing.at)) say(`${thing.name} sinks into the floor`, stage.groundUnder(thing.at) - Math.min(...points.map((point) => point[1])));
   }
 
   // Carter: the eyes always, and on foot the body too, all the way from the last picture to this one.
