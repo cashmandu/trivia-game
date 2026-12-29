@@ -338,11 +338,11 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Ow. Who left THAT there? | **CARTER:** Ow. Who left THAT there? |
 | **GUARD:** Madam. That was YOU. | **GUARD:** Madam. That was YOU. |
 
-**Her last heart:** she grabs the velvet rope as she slips, and its brass post comes down on her.
+**Her last heart:** she grabs the brass post of the velvet rope as she slips, and it comes down on her.
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** The old one was mushy anyways. [slips on the peel and pulls the rope and its post over] | **CARTER:** The old one was mushy anyways. [slips on the peel and pulls the rope and its post over] |
+| **CARTER:** The old one was mushy anyways. [slips on the peel, holds on to a post of the rope, and it comes along] | **CARTER:** The old one was mushy anyways. [slips on the peel, holds on to a post of the rope, and it comes along] |
 
 ### Answer B: $6.2 million (right)
 

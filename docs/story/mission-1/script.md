@@ -323,8 +323,8 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I love that city
 - **After a wrong answer, with a heart to spare:** the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." *That costs her a heart.*
   - Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
 - **After a wrong answer, with her last heart:** Guest, beside the globe: "Darling, show me."
-  - She spins it, twice, to find the country she just named. The second time her glove catches under the brass ring.
-  - The stand tips, and the marble globe drops out of it, rolls after her and stops on top of her, in front of the elevator.
+  - She spins it to find the country she just named, and takes hold of it to stop it. Marble doesn't stop.
+  - The stand tips, and the globe climbs over the rim on her side, rolls after her and stops on top of her, in front of the elevator.
   - The bell rings. Elevator: "Going down."
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs.
@@ -376,7 +376,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
   - Carter, on her back: "Ow. Who left THAT there?"
   - Guard: "Madam. That was YOU."
 - **Her last heart:** Carter: "The old one was mushy anyways."
-  - She walks off, slips on the same peel and grabs the velvet rope to steady herself. The brass post it hangs on comes along.
+  - She walks off, slips on the peel and grabs the brass post of the velvet rope to steady herself. For a moment it holds. Then it comes along.
   - From the floor she watches the post turn over in the air, once, and come down on her with its heavy foot first.
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too.
@@ -426,7 +426,7 @@ After every wrong answer:
 - Baroness: "She must be very rich."
 - **With a heart to spare:** Baron, after a sip: "Or just thick, darling." *That costs her a heart.* The couple chat on, and the phone rings.
 - **Her last heart:** Baroness: "You have to see what half a million gets you. Stand there."
-  - Carter steps up into the empty gold frame. Its clamps close, and the frame turns with her by a quarter.
+  - Carter steps up into the empty gold frame, which is the front of a box of red velvet, and looks out of it like a portrait. Its clamps close, and the frame turns with her by a quarter.
   - Baron, his head on one side: "Hm." Another quarter, and she is upside down.
   - Baron: "No. Still no help." The frame turns on.
 

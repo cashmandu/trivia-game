@@ -444,7 +444,7 @@
         "at the arch": {"at":[-21.4,5.6]},
         "in the four-door room": {"at":[-21.625,8.9]},
         "by the couple": {"at":[-12.9,14.9]},
-        "loop": {"at":[-11.75,20]},
+        "loop": {"at":[-12.35,20]},
         "inside picasso": {"at":[-33.4,5.2]},
         "inside van gogh": {"at":[15.9,5.2]},
         "inside monet": {"at":[-32,30.2]},
@@ -458,7 +458,7 @@
         "in the elevator": {"at":[0,-0.9],"look":[0,1.55,2.2]},
         "at the klimt hallway": {"at":[-21.2,17.9],"look":[-35.2,1.6,16.8]},
         "at the dali doors": {"at":[-24.1,23.2]},
-        "in their frame": {"at":[-11.75,17.1],"floor":0.42,"look":[-15,1.45,17.1]}
+        "in their frame": {"at":[-11.65,17.1],"floor":0.42,"look":[-15,1.45,17.1]}
       },
       "water": [{"area":[-42.8,27.5,-33.4,35.5],"height":-0.12,"color":"#35c4c4","clear":3.4}],
       "shoals": {
@@ -5764,10 +5764,10 @@
         "rope post 7": {"like":"rope post 1","at":[-22.75,4.25]},
         "velvet rope 4": {"like":"velvet rope 1","at":[-20.95,0.44,4.25],"facing":"north"},
         "velvet rope 5": {"like":"velvet rope 1","at":[-22.15,0.44,4.25],"facing":"north"},
-        "turning frame wheel": {"label":"Brass wheel","shape":"model","size":[2.7,2.62,0.72],"at":[-11.66,17.1],"color":"#b98a45","model":"models/turning-frame-wheel.json","facing":"west"},
-        "turning frame": {"label":"Turning picture frame","shape":"model","size":[2.6,2.6,0.2],"at":[-11.66,17.1],"color":"#b8893f","model":"models/turning-frame.json","facing":"west"},
+        "turning frame wheel": {"label":"Brass wheel","shape":"model","size":[2.7,2.62,1],"at":[-12,17.1],"color":"#b98a45","model":"models/turning-frame-wheel.json","facing":"west"},
+        "turning frame": {"label":"Turning picture frame","shape":"model","size":[2.6,2.6,0.93],"at":[-11.895,17.1],"color":"#b8893f","model":"models/turning-frame.json","facing":"west"},
         "turning frame switch": {"label":"Brass switch","shape":"model","size":[0.3,1.17,0.3],"at":[-12.35,15.45],"color":"#b98a45","model":"models/turning-frame-switch.json","facing":"west"},
-        "her head in the frame": {"label":"Her place in the frame","size":[0.1,0.1],"at":[-11.75,0,17.1],"hidden":true}
+        "her head in the frame": {"label":"Her place in the frame","size":[0.1,0.1],"at":[-11.65,0,17.1],"hidden":true}
       }
     },
     "auction": {

@@ -162,6 +162,16 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 
 **First combine what there is.** Almost every disaster so far is a handful of these moves with different things.
 
+### What is round her
+
+A frame, a hood, a cage or a window that she looks out of only shows when it is far enough in front of her eyes, because the view is 84 degrees wide and 54 high:
+
+- **Its sides:** more than 1.1 times as far in front of her as they are to the side of her. An opening 94 cm wide, 47 cm to each side, needs 55 cm or more. At 65 cm the frame takes up a tenth of the picture on the left and on the right.
+- **Its top and bottom:** twice as far in front of her as they are above and below.
+- If it is nearer, or if she stands in the middle of it, nothing of it is in view, and what happens to her looks as if it happened to the room.
+- Give it a back and sides behind her, so that something holds her, and leave 15 cm or more between her eyes and the back.
+- The model's `size` holds all of it, back included, with its middle in the middle. Then the checks know that she is inside, and that people can see her through the opening.
+
 ## How the disasters are built
 
 Recipes from the gala, to copy for other stories. Scene names are those in `scenarios/gala/scenario.json`. To watch one, run `npm start` and open the previewer at `/tools/preview.html?scenario=gala`.
@@ -189,9 +199,9 @@ Lot 13 has the same disasters, some of them built anew, and these scenes of its 
 | --- | --- | --- |
 | `to the elevator`, `going up`, `arrival` | An elevator ride from one floor to another | The same elevator stands in three rooms: `lobby`, `elevator` for the ride, and `museum`. All its pieces are `on` one thing called `elevator`, so only the place of that one differs. The doors `slide` shut, and the room changes while she looks at them. For that to stay unseen, the elevator, its lamps and her place in it are exactly the same in all three, and so is the street behind the glass in the first two. The elevator never moves: everything outside is `on` or stands with one thing called `city`, which `slide`s 25 m down, as far as the museum's top floor is over the street. The number over the doors is one thing for each floor. When the words of the ride change, make that `slide` and the pauses between the floors fit them, and [make the music and the hum again](../../workshop/archive/README.md#the-rest) |
 | `hot brakes` | An airbag | `swell` from a tenth with `hits`, in two pictures, and the lamp in the car's roof comes on. Then `swell` down slowly, with `steam` |
-| `show me` | A marble globe falls on her | Stand and globe are two things that `slide` together. The globe `spin`s under her hand, then the stand `topple`s while the globe `launch`es `onto` a spot in front of her, and `charge`s from there |
-| `philistine` | A brass post comes down on her | `launch` with `lean` -180, for one turn in the air. If it starts while she is still falling, give it a place with `onto`: the lens is somewhere else by the time it lands. She `look`s up after it as soon as she lies |
-| `all four ways` | The room turns round her | She stands in a frame that `spin`s, and a `look` at one and the same place gets another 90 degrees of `lean` each time |
+| `show me` | A marble globe falls on her | Stand and globe are two things that `slide` together. The globe `spin`s under her hand, the way the hand goes: with less than 0 its near side goes down. Then the stand `topple`s while the globe, which never stopped turning, `launch`es `onto` a spot in front of her, and `charge`s from there. How far it turns while it rolls is how far it goes, divided by half its width, times 57 degrees. The world map in it is made by `workshop/archive/models/lot-13/globe-and-frame.py` |
+| `philistine` | A brass post comes down on her | First she takes hold of it, in view: `sink` a little, `look` at it and `reach` `on` it with `hurry`, all at once, then it holds for a moment, and only then the `tumble`. Without that nobody sees why it flies. `launch` with `lean` -180, for one turn in the air. If it starts while she is still falling, give it a place with `onto`: the lens is somewhere else by the time it lands. She `look`s up after it as soon as she lies |
+| `all four ways` | The room turns round her | She stands in a box with a frame round its front, which `spin`s by 90 `degrees`, and a `look` of the same length gets another 90 degrees of `lean` each time. The frame then stays still in her view, and the room turns behind it. It only shows because it is 65 cm in front of her eyes: [what is round her](#what-is-round-her) |
 | `the handbag` | A dog and a lady fight over a bag | One take in four parts, played with `act`. [How takes are made](animation.md#takes-when-bodies-and-things-touch) |
 | `the banana`, `a woman of taste`, `philistine` | A banana is peeled off a wall and eaten, and a fresh one is taped up | Two takes. In the first, both of Carter's arms play, with a `pose` for each picture, and an arm with a `strip` of its own holds the banana while it is peeled and bitten. The tape is a model with `shapes` from flat to peeled off. In the second, the guard's `strip` plays in the plane of the wall, and the banana and the tape are models that go from his hand to the canvas. When Carter tapes one up herself, `putting one back` is the start of the first take, backwards. The fresh one comes out of her purse: `her purse` is a take that has only pictures, in parts for the flap that opens, the front that bulges, the banana that comes out and the flap that shuts, and the scene moves both hands with `reach` meanwhile |
 | `sold`, `gone with the bed` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |

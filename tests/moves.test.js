@@ -398,6 +398,22 @@ test('something shattered leaves pieces that bounce, land on what is there and l
   assert.ok(pieces.some(({ at }) => at[1] > 1.5));
 });
 
+test('a spin by some degrees stops there by itself, and stays in step with a look that leans as far', () => {
+  const stage = stageWith();
+  const car = stage.thing('car');
+  car.roll = 10;
+  car.spin = 40;
+  const spin = start(stage, { move: 'spin', thing: 'car', degrees: 90, seconds: 1.4 });
+  const look = start(stage, { move: 'look', at: [0, 1.6, 8], lean: 90, seconds: 1.4 });
+  for (const t of [0.1, 0.35, 0.5, 0.8, 1]) {
+    spin(t);
+    look(t);
+    assert.ok(Math.abs(car.roll - 10 - stage.camera.lean) < 1e-9);
+  }
+  assert.equal(car.roll, 100);
+  assert.equal(car.spin, 0);
+});
+
 test('something tilting turns about its own middle, which stays put or drifts to a place', () => {
   const stage = stageWith();
   const vase = stage.thing('vase');
