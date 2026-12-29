@@ -419,19 +419,19 @@
                       {"move":"hide","thing":"dials and screens"}
                     ]},
                     {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
-                    {"inOrder":[{"pause":0.35},{"move":"look","at":[2.95,0.98,-6.5]}]},
-                    {"inOrder":[{"pause":1.05},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
+                    {"inOrder":[{"pause":0.35},{"move":"look","at":[2.95,0.8,-6.45]}]},
+                    {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
+                  ]
+                },
+                {
+                  "together": [
+                    {"sound":"shared/sounds/door-open.mp3"},
+                    {"move":"unlatch","thing":"driver door","by":"left arm","handle":"inside handle","lean":0.75},
+                    {"inOrder":[{"pause":1.15},{"move":"duck","to":"beside the car"}]}
                   ]
                 }
               ]
             }
-          ]
-        },
-        {
-          "together": [
-            {"sound":"shared/sounds/door-open.mp3"},
-            {"move":"unlatch","thing":"driver door","by":"left arm","handle":"inside handle","lean":0.75},
-            {"inOrder":[{"pause":1.15},{"move":"duck","to":"beside the car"}]}
           ]
         },
         {
@@ -677,7 +677,7 @@
         {"speaker":"concierge","line":"I asked for your name, sir."},
         {"together":[{"heart":"lose"},{"move":"face","face":"worried"},{"speaker":"concierge","line":"I am not a doctor."}]},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You just made me tell a stranger about my feet."}]}]}
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You just made me tell a stranger about my feet."}]},{"inOrder":[{"pause":1.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]}
       ],
       "next": "his real name"
     },
@@ -722,7 +722,7 @@
         {"speaker":"concierge","line":"Your name, sir."},
         {"together":[{"heart":"lose"},{"move":"face","face":"shocked"},{"speaker":"concierge","line":"It is usually the easy one."}]},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You hear that? I’m standin’ here like I forgot my own NAME!"}]}]},
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":1.8},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46],"pose":"pinch","turn":-10},{"move":"reach","thing":"right arm","inFront":[0.21,-0.145,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46]},{"move":"reach","thing":"right arm","inFront":[0.21,-0.145,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You hear that? I’m standin’ here like I forgot my own NAME!"}]}]},
         {"speaker":"director","line":"Did you?"},
         {"speaker":"carter","line":"(mumbles) dumb ass"}
       ],
