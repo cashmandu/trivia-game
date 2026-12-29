@@ -104,6 +104,16 @@ The player sees through Carter's eyes. When she does something with her hands in
 - **Nobody stops in front of a door.** The hand goes for the handle during the last steps, lands on it about 0.3 seconds before the feet stop, and the door gives as they arrive. Put the `reach` and the `unlatch` beside the walk, both with `"onward": true`. The numbers are in `scenarios/README.md`, under Hands and arms.
 - Closed hands show in front of what they hold, so nothing pokes through the fingers.
 
+### What Carter holds
+
+**What she only holds is a flat picture, with her hand drawn round it.** What lies, stands or falls in the room is a 3D model. So her keys are a picture on her fingers and turn into a model as they drop into the valet's hand, and her key card does it the other way round. A model stays right for what she takes over as it is, such as a clock that is thrown to her, and for what holds on to her.
+
+- **A hand of its own for a thing that is always held the same way:** an `arm` with a `strip`, such as `hand with the paddle` or `hand with the banana` in Lot 13. A take with one picture for each state says which of them shows. Then `reach` with it, without a `pose`, because a `pose` goes back to the usual hands.
+- **Something small that hangs from her fingers** is a card `on` the arm, with `"hangs": true` and `"dangles"`. It swings to the sides only, as it always faces us.
+- **Going from flat to 3D**, or back, is a `hide` and an `appear` between two beats. Give both the same size, place and colours, and the model `"soft": true`, because lamps light a flat picture from every side. Otherwise it turns gray in that moment.
+- **Something that a hand goes into,** such as her purse, has two pictures: the front in `art` and what is behind the hand in `inside`. The game draws them 9 cm apart, so a hand held about 5 cm further away than the purse is between them. In the pose `take` the fingers point away from her and the wrist is 5 cm nearer than they are, so there it takes 10 cm. Otherwise her sleeve lies on the front of the purse.
+- **Whatever is longer than the purse is deep** would come through its bottom. Give it pictures that are cut off where the front hides them, and the whole one once it is far enough out ([banana.py](../../workshop/archive/takes/held-items/banana.py)).
+
 ## Things
 
 | It should | Do this |
