@@ -63,7 +63,9 @@ function startOver(stage, vehicle, heads) {
     } else if (rootOf(thing) === vehicle) put(thing, step(back));
   }
   const { camera } = stage;
-  if (camera.carried && rootOf(camera) === vehicle) put(camera, step(back));
+  if (!camera.carried || rootOf(camera) !== vehicle) return;
+  put(camera, step(back));
+  for (const thing of stage.things.values()) if (thing.shape === 'arm') put(thing, step(back)); // or the next reach would have a whole block to go
 }
 
 /** Put something somewhere else, together with all it remembers about where it was, so that it doesn't notice. */

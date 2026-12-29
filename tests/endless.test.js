@@ -12,7 +12,7 @@ const EVERY = 20;
 const room = {
   ambient: '#404040',
   endless: { from: [0, 0], to: [0, 120], every: EVERY },
-  spots: { here: { at: [0, -50] }, inside: { at: [0, 30], on: 'van', look: [0, 1, 40] } },
+  spots: { here: { at: [0, -50] }, inside: { at: [2, 10], look: [2, 1.6, 40] } },
   things: {
     van: { shape: 'box', size: [2, 2, 4], at: [2, 10], facing: 'north' },
     'steering wheel': { shape: 'box', size: [0.4, 0.4, 0.1], on: 'van', part: 'steering wheel', at: [0.4, 1, -0.6] },
@@ -21,8 +21,8 @@ const room = {
     tower: { shape: 'box', size: [4, 30, 4], at: [-30, 200] },
   },
 };
-const driving = (more) => {
-  const stage = new Stage({ room: structuredClone(room) });
+const driving = (more, things) => {
+  const stage = new Stage({ room: structuredClone({ ...room, things: { ...room.things, ...things } }) });
   stage.enter('room');
   stage.standAt('here');
   const move = moves.cruise;
@@ -101,6 +101,26 @@ test('the wheels of whoever cruises roll, and the steering wheel is never quite 
   assert.notEqual(stage.thing('front wheel').roll, before);
   assert.ok(new Set(steering).size > 60);
   assert.ok(Math.max(...steering.map(Math.abs)) < 2, 'but only a little');
+});
+
+test('the hands of whoever drives go along with the street, so that a gesture takes no longer when it starts over', () => {
+  const hand = { shape: 'arm', hand: 'right', size: [0.25, 0.31], at: [0, 0], color: '#c08040', hidden: true };
+  const stage = driving({}, { 'right arm': hand });
+  const reach = (beat) => {
+    const settings = withDefaults(moves.reach, { thing: 'right arm', ...beat });
+    const seconds = moves.reach.pace(stage, settings);
+    moves.reach.start(stage, { ...settings, seconds })(1);
+    stage.settle();
+    return seconds;
+  };
+  stage.standAt('inside');
+  stage.camera.carried = { by: stage.thing('van'), at: [...stage.thing('van').at], yaw: stage.thing('van').yaw };
+  const longest = Math.max(...Array.from({ length: 12 * 5 }, () => {
+    reach({ to: [0.17, 0.2, 0], on: 'steering wheel' });
+    stage.update(1 / 12);
+    return reach({ inFront: [0.2, -0.1, 0.45] });
+  }));
+  assert.ok(longest < 3, `it took ${longest} seconds`);
 });
 
 test('the same drive comes out the same after a snapshot', () => {
