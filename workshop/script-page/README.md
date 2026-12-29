@@ -5,6 +5,7 @@ Cashus goes through a script on a private page in Claude: every line has its len
 | File | Is |
 | --- | --- |
 | `lot-13.txt` | The script, one line of the mission on each line. **Change this one and nothing else** |
+| `lot-13-times.json` | How long each line and action takes in the game, measured. `script_page.py times` writes it |
 | `lot-13.md` | What stands at the top of the page on GitHub |
 | `page.html` | How the private page looks and works |
 | `script_page.py` | Makes both pages, and puts marks into the script. It explains itself, and how `lot-13.txt` is written, in its first lines |
@@ -16,4 +17,6 @@ Cashus goes through a script on a private page in Claude: every line has its len
 3. Write those in `lot-13.txt`. A note says what is wanted. Without one, write a better line in the same voice. Look at the lines around a removed one too, because an answer may have lost its question.
 4. `… build lot-13 page.html`, and put that page in place of the old one, at the same address. Then delete the marks that are done, or the same words would be marked again.
 5. `… text lot-13 docs/story/mission-1/carter-script.md`, then a pull request with only these files. **Cashus wants the script merged after every change, without being asked** (29 December 2026). That goes for the script, not for the game.
-6. Put the same changes into the game. `… game lot-13` lists every line that the two don't have in common.
+6. Put the same changes into the game, always. Cashus: "When I make changes to the script, put them into the game" (29 December 2026). `… game lot-13` lists every line that the two don't have in common.
+7. **What was taken out takes its seconds with it.** Cashus: "redo timing so that every eliminated action or line of dialogue does shorten the timing". A walk, a ride or a pause that was as long as the talk over it gets shorter too. `node workshop/tools/quiet.mjs lot-13 --save times.json` shows every stretch in which nobody talks any more.
+8. `… times lot-13 times.json` puts the new lengths on the page. It also names every line that the game doesn't say where the script has it. Then steps 4 and 5 again.
