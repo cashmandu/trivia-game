@@ -104,7 +104,7 @@ Every disaster then has two endings. The same scene serves for both:
 - **`{ "heart": "all" }`** puts all of them at stake in the next question. Have somebody say so.
 - **The same question isn't asked again.** Whoever is spared goes on to the next one, so let somebody say the right answer in passing.
 - **Give the first scene a `chapter`, and one every three to four minutes.** Whoever loses the last heart starts again where the last one began, with all of them. The name stands on the button after "Back to", so it is short.
-- With 3 hearts nobody can die before the third question. The checker names every ending that nobody would ever see, and every wrong answer that costs nothing.
+- With 3 hearts nobody can die before the third question. The checker names every ending that only somebody who begins with fewer hearts sees, from the "Deaths" list of the start screen, and every wrong answer that costs nothing.
 
 The sound of a heart comes by itself. The rules are in `engine/hearts.js`, and how they look is in `interface/hearts.js`.
 
@@ -121,7 +121,7 @@ The sound of a heart comes by itself. The rules are in `engine/hearts.js`, and h
 | `{ "text": ["…", "…"] }` | Fades in lines on black, one every 2.2 seconds or every `secondsPerLine` |
 | `{ "desk": "ring", "item": "phone" }` | A phone can `ring` or `hangUp`. A letter can `deliver` |
 | `{ "waitFor": "phone.answered" }` | Also `<letter>.opened` and `<letter>.closed`. It counts if it already happened |
-| `{ "sound": "audio/x.mp3" }` | A recording in the scenario, or a shared one such as `shared/sounds/door-open.mp3` |
+| `{ "sound": "audio/x.mp3" }` | A recording in the scenario, or a shared one such as `shared/sounds/door-open.mp3`. With `"loops": true` it goes on and on, also while the player thinks and after a restart, until the same one with `"loops": false` lets it die away. Make a loop as a `.wav`, because an `.mp3` has a gap at its end |
 | `{ "pause": 0.5 }` | Waits, in seconds |
 | `{ "heart": "lose" }` | Also `win` and `all`. See [Hearts](#hearts) |
 | `{ "spared": "nose to nose" }` | Goes on in that scene if the person on the feed has a heart left. See [Hearts](#hearts) |
@@ -196,7 +196,8 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `charge` | A thing rushes along the ground and stops right at its target |
 | `circle` | A thing goes round a place, closing in if asked |
 | `bundle` | Somebody is wound up in cloth: a roller goes round and round them, the `cloth` comes off it and closes in until it is tight. See [Cloth](#cloth) |
-| `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. With `"crashes": true` something stops it all at once at the end. Without `seconds` it goes 7 metres a second, or as fast as `speed` says, in kilometres an hour: 65 is fast for a town. Then it brakes harder, too, over 47 metres from 65. Leave the city it comes through long enough for that, and whatever repeats beside the road at least 3 metres apart, or it seems to run backwards. See [Things with parts](#things-with-parts) |
+| `drive` | A car drives to a place in smooth bends, past the places in `via`. Its wheels roll and steer, and its steering wheel turns to match. `facing` is how it stands in the end, `rollingIn` starts it already driving and `rollingOut` lets it drive on. With `"crashes": true` something stops it all at once at the end. Without `seconds` it goes 7 metres a second, or as fast as `speed` says, in kilometres an hour: 65 is fast for a town. Then it brakes harder, too, over 47 metres from 65. Leave the city it comes through long enough for that, and whatever repeats beside the road at least 3 metres apart, or it seems to run backwards. `engine` is a recording that loops while it drives and dies away as it brakes, and `brakes` the one of it coming to a stop. See [Things with parts](#things-with-parts) |
+| `cruise` | A car keeps driving straight on, at a steady `speed` in kilometres an hour, while people talk or the player thinks. The next `drive`, with `"rollingIn": true`, takes over from wherever it is then. With `ahead`, in metres, it never gets to the end of [an endless street](#a-street-that-never-ends). `engine` as in `drive` |
 | `push` | Someone, or the person on the feed if you leave out `by`, pushes something on wheels, such as a trolley or a bed. `via` and `to` are where its front end goes, and the rest trails after it round the corners. Give the top and the foot of a ramp with their heights, such as `[4, 1, 2]` and `[8, 0, 2]`: it tips there and rolls down faster. `rollingIn` and `rollingOut` as for `drive` |
 | `duck` | The person on the feed climbs out of something low, or into it, such as a car: they turn to the opening, go through with their head down and stand up or sit down. Then they turn to `look` |
 | `recline` | The person on the feed, sitting, lies back until their head is at rest, or sits up again: a bed, a sofa, the grass. Use `duck` first to sit down there |
@@ -292,6 +293,7 @@ Each room can have:
 - **`soles`**: a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. Every room has it unless you say `false`.
 - **`cinematic`**: the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Every room has it unless you say `false`, which leaves out a room on purpose. The gala does without, because it is `plain`.
 - **`lifelike`**: the view belongs to somebody with a body. It sinks as they stop, tips when a car brakes, jolts when something bangs, breathes, and is dazzled for a moment when they come from the dark into the light. [All of it](../moves/README.md#what-her-body-does-to-the-view) follows from what happens, so there is nothing else to set. Every room has it unless you say `false`. The gala does without, because it is `plain`.
+- **`endless`**: a street that goes on for as long as somebody drives. See [A street that never ends](#a-street-that-never-ends).
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`mixes`**: things that are different in every game, such as the cars parked along a street. See [Things that are different in every game](#things-that-are-different-in-every-game).
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
@@ -475,7 +477,7 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 }
 ```
 
-`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop`, `tug`, `palm` (something small lies in the hand) and `pen` (held between finger and thumb to write or draw, or for a lipstick). An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
+`art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop`, `tug`, `palm` (something small lies in the hand), `pen` (held between finger and thumb to write or draw, or for a lipstick) and `drum` (four fingers that drum on a table one after the other, for someone who waits). An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`.
 
 The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors. An arm is as long as a real one: a hand gets about 70 cm from the eyes. For anything further away, let them `walk` closer in the same moment. `tuning.mjs` names every hand that stops short.
 
@@ -645,6 +647,24 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 - To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
 
 The gala's black SUV and Lot 13's sedan have all of these.
+
+### A street that never ends
+
+A talk in a moving car lasts as long as its lines, and a question as long as the player thinks. So part of a street can be endless. Build it of equal blocks, at least two, and say in the room where they are:
+
+```json
+"endless": { "from": [46, -10], "to": [286, -10], "every": 48 }
+```
+
+- `every` is how long one block is. Everything that stands there gets `"passes": true`: houses, parked cars, and cars that come the other way. Only that goes along when somebody starts over, so whatever is far away, such as hills and the sky, stays as it is.
+- `{ "move": "cruise", "thing": "suv", "speed": 65, "ahead": 96 }` drives along it. Whenever less than 96 metres are left in front of the car, it is put back a block, with all that passes. Nobody can see that. `ahead` has to be further than anyone can see something of the end of the street.
+- **The blocks may be different.** They change places with each other, and the first one comes again only after the last.
+- Lamps that shine on the car stand in the same places in every block, or the light in the car changes. So they need no `passes`.
+- Cars that come the other way `cruise` as well, without `ahead`. Give all of them on one lane the same speed, or they meet after a while.
+- Whatever another car does near them, such as overtake, has to be over before the first time they start over, because a `drive` goes to a fixed place. Print where everything is with the tools, or watch it.
+- **Then `drive` on** to where the street ends, with `"rollingIn": true`. Up to one block of the way is a matter of luck, so leave the talk 3 seconds of room.
+
+Lot 13 begins on one. `workshop/tools/clashes.mjs` knows about it.
 
 ### Things that come and go together
 

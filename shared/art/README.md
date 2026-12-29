@@ -20,7 +20,8 @@ Cut from Cashus's pictures of her hands and straightened. `grip` and `hold` clos
 | `…-pinch` | thumb and finger | tickets, keys, anything small |
 | `…-take` | reaching for something | fruit, a box |
 | `…-hold` | a fist round something upright, seen from the side of the palm; what it holds sticks out at the top | a paddle, a banana, a glass |
-| `…-drop` | letting go | |
+| `…-drop` | letting go | an open hand while talking |
+| `carter-right-drum` | four fingers drumming one after the other, from the little one to the index finger | waiting at a counter |
 
 Copy these into a room and leave out the looks you do not use:
 
@@ -56,6 +57,7 @@ Copy these into a room and leave out the looks you do not use:
     "cup": {"art": "shared/art/carter-right-cup.png", "frames": 6, "holds": [0.005, 0.074]},
     "drop": {"art": "shared/art/carter-right-drop.png", "frames": 6, "holds": [-0.042, 0.115]},
     "tug": {"art": "shared/art/carter-right-tug.png", "frames": 6, "holds": [-0.038, 0.125]},
+    "drum": {"art": "shared/art/carter-right-drum.png", "frames": 6, "holds": [-0.008, 0.09]},
     "spread": {"art": "shared/art/carter-right-spread.png", "frames": 6, "holds": [-0.004, 0.083]}
   }
 }

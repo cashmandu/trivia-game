@@ -103,6 +103,8 @@ The player sees through Carter's eyes. When she does something with her hands in
 - **A door by hand (`unlatch`):** the hand comes over the handle and presses, the handle is down after 0.4 seconds, the door gives just before, the hand pushes it along for a bit, lets go, and the door swings on alone. These times come from film of real people opening doors.
 - **Nobody stops in front of a door.** The hand goes for the handle during the last steps, lands on it about 0.3 seconds before the feet stop, and the door gives as they arrive. Put the `reach` and the `unlatch` beside the walk, both with `"onward": true`. The numbers are in `scenarios/README.md`, under Hands and arms.
 - Closed hands show in front of what they hold, so nothing pokes through the fingers.
+- **Whoever talks with their hands** holds one up, `inFront` of them at about `[0.2, -0.12, 0.46]`, and beats time with it on the words that matter: 3.5 cm down with `"hurry": true`, back up without, once or twice, and then the hand goes back to where it was. Two beats fit a line of eight words. `drop` is an open hand that says "look at this", `pinch` makes a point, `point` warns. `cup` and `spread` held up like that look like "stop". In a car the left hand stays on the wheel.
+- **Somebody who waits** drums on the table: `drum` for 0.5 seconds, then `press` with 0 seconds, as often as needed. The hand rests 10 cm above the top of the table, or it sinks in.
 
 ### What Carter holds
 
