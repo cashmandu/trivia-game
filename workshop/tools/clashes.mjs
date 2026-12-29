@@ -25,6 +25,7 @@ const [{ place }, { isShown }, { solidFrom }] = await Promise.all([part('engine/
 const wanted = only?.split(',').map((scene) => scene.trim());
 
 const DEEP = all ? 0.02 : 0.08; // metres one thing may be in another before it shows
+const TILTED = 5; // degrees; whoever leans further than that isn't on foot, but falls or is turned over
 const LENS = 0.08; // metres from Carter's eyes; anything nearer is cut open by the picture
 const EYES = 1.6; // metres they are up on foot
 const BELOW = [0.45, 0.8, 1.15].map((down) => [down, 0.12, 'Carter walks']); // metres below the eyes, and the room it needs
@@ -103,15 +104,16 @@ function nearest(point, { solid: { places, corners, paints }, onto, size }, with
   return least;
 }
 
-/** Is a point in there? Looking out of a closed solid, one goes out through its sides once more often than in, whichever way one looks. */
+/** Is a point in there? Looking out of a closed solid, one goes out through its sides once more often than in, whichever way one looks. An open sheet laid on a solid, such as the land on a globe, counts one way only, so it has to be so both ways. */
 function isIn(point, { solid, onto }) {
   const at = onto(point);
-  return leaves(solid, at, 0, 1, 2) !== 0 && leaves(solid, at, 2, 0, 1) !== 0;
+  return leaves(solid, at, 0, 1, 2) && leaves(solid, at, 2, 0, 1);
 }
 
-/** How much more often a line from a point along side k goes out of a solid than in. The heart of this tool, so written to be fast. */
+/** Does a line from a point along side k go out of a solid more often than in, or the other way round, both forwards and backwards? The heart of this tool, so written to be fast. */
 function leaves({ places, corners, paints }, at, k, i, j) {
-  let out = 0;
+  let forwards = 0;
+  let backwards = 0;
   const [x, y, z] = [at[i], at[j], at[k]];
   for (let face = 0, n = 0; face < paints.length; face++, n += 3) {
     const a = corners[n] * 3;
@@ -128,9 +130,10 @@ function leaves({ places, corners, paints }, at, k, i, j) {
     const wb = cx * ay - ax * cy;
     const wc = ax * by - bx * ay;
     if (!((wa > 0 && wb > 0 && wc > 0) || (wa < 0 && wb < 0 && wc < 0))) continue;
-    if ((places[a + k] * wa + places[b + k] * wb + places[c + k] * wc) / (wa + wb + wc) > z) out += wa > 0 ? 1 : -1;
+    if ((places[a + k] * wa + places[b + k] * wb + places[c + k] * wc) / (wa + wb + wc) > z) forwards += wa > 0 ? 1 : -1;
+    else backwards += wa > 0 ? 1 : -1;
   }
-  return out;
+  return forwards !== 0 && backwards !== 0;
 }
 
 const inBox = ([x, y, z], more = 0) => Math.abs(x) < 0.5 + more && y > -more && y < 1 + more && Math.abs(z) < 0.5 + more;
@@ -217,7 +220,7 @@ function look({ stage, player: { sceneId: scene } }, seconds, before) {
   // Carter: the eyes always, and on foot the body too, all the way from the last picture to this one.
   const from = before?.eye ?? eye;
   const far = Math.hypot(...minus(eye, from));
-  const walks = far > 0.05 && far < JUMP && Math.abs(eye[1] - stage.groundUnder(eye) - EYES) < 0.15;
+  const walks = far > 0.05 && far < JUMP && Math.abs(eye[1] - stage.groundUnder(eye) - EYES) < 0.15 && Math.abs(camera.lean) < TILTED;
   const steps = walks ? Math.ceil(far / LENS) : 1;
   for (let step = 1; step <= steps; step++) {
     const at = eye.map((value, k) => value + (from[k] - value) * (1 - step / steps));

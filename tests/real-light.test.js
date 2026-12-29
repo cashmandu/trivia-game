@@ -182,7 +182,7 @@ test('Lot 13: where the man in the purple suit stops to talk, his face is as wel
   const { scenario, rooms } = readScenario('lot-13');
   const stage = new Stage(rooms);
   stage.enter('museum');
-  const steps = JSON.stringify(scenario.scenes['the admirer'].beats).match(/"thing":"admirer","to":\[[^\]]+\]/g).map((step) => JSON.parse(`{${step}}`));
+  const steps = JSON.stringify(scenario.scenes.arrival.beats).match(/"thing":"admirer","to":\[[^\]]+\]/g).map((step) => JSON.parse(`{${step}}`));
   const [x, z] = steps.at(-1).to;
   const lamps = lampsIn(stage);
   const [hands, chest, face] = [0.9, 1.35, 1.75].map((y) => Math.max(...lightAt([x, y, z], rooms.museum.ambient, lamps, [0, 0, -1])));
