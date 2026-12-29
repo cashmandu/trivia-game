@@ -7,6 +7,7 @@ What the game is made with. **Nothing here is part of the game**: it never loads
 | `tools/` | Filming, timing, speed, twitch and checking tools, and the tools that turn a picture into the game's pixels |
 | `pictures/` | The original pictures of everybody and everything, and the words they were made with |
 | `archive/` | The scripts that made what is in the game today, to read and learn from |
+| `handoffs/` | Unfinished work that one of us passes to another, with a brief. Deleted once it is finished |
 
 ## The tools
 
