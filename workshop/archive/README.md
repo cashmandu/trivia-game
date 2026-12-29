@@ -16,6 +16,7 @@ Each script writes 3D models as JSON. What a model looks like inside is in [`sce
 | `gala/sunflower.py`, `gala/fish.py` | Make round and pointed shapes |
 | `gala/banana.py`, `gala/signs.py`, `gala/doorsigns.py` | Make small things and lettering |
 | `cars/suv.py`, `cars/street3d.py` | Make a car with real windows, and house fronts |
+| `cars/parked/` | Make many different cars from their measures: `body.mjs` builds one from the outline of its side, its windows, lights and wheels, `cars.mjs` and `scooters.mjs` say what each looks like, and `street.mjs` says in which colors they come and where they stand. In JavaScript, and it runs as it is: `node workshop/archive/models/cars/parked/build.mjs scenarios/lot-13` |
 | `other/sculptures.py`, `other/mirrors.py`, `other/levers.py` | Make statues, car mirrors and door levers |
 | `lot-13/` | Make the cases, the compact, the wardrobe that builds itself, the sauna, the toy bricks and the courtyard |
 | `lot-13/chandelier.mjs` | Make a lamp of crossed bars with strips of light that stay whole lines from far away. In JavaScript, and it runs as it is |

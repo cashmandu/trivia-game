@@ -11,6 +11,7 @@ import { FIRST, liven } from './idle.js';
 import { elsewhere, feel, jolt, lands } from './lifelike.js';
 import { isSomeone, speak, startle } from './body.js';
 import { changeOf, wayOf } from './looks.js';
+import { asDealt, deal } from './mixes.js';
 import { facingOf, isShown, mount, roomNow } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { enterTunnel, flyThrough, tunnelOf } from './tunnel.js';
@@ -40,9 +41,10 @@ export function ownerOf(place, things) {
 }
 
 export class Stage {
-  /** rooms: the "rooms" part of a scenario's stage.json. */
-  constructor(rooms) {
+  /** rooms: the "rooms" part of a scenario's stage.json. pick(name, entries) decides what is in a mix instead of chance. */
+  constructor(rooms, pick) {
     this.rooms = rooms;
+    this.pick = pick;
     this.reset();
   }
 
@@ -60,6 +62,7 @@ export class Stage {
     this.flight = null; // through which tunnel, how far and how fast
     this.pull = null; // where everything loose is being dragged to, and how hard
     this.things = new Map();
+    this.dealt = {}; // by room, what the things in a mix are in this game
     this.room = {};
     this.roomName = null;
     this.nextGesture = 0; // when a guest may next make a gesture
@@ -86,8 +89,8 @@ export class Stage {
 
   /** All that changes as the story goes on, not copied. */
   get state() {
-    const { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, nextGesture, gestureCount, linesSaid } = this;
-    return { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, nextGesture, gestureCount, linesSaid };
+    const { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, dealt, nextGesture, gestureCount, linesSaid } = this;
+    return { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, dealt, nextGesture, gestureCount, linesSaid };
   }
 
   restore(snapshot) {
@@ -122,7 +125,8 @@ export class Stage {
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
     this.face = 'calm';
-    this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, def.gathers ? { ...def, swing: 0 } : def)]));
+    const hand = (this.dealt[name] ??= deal(room, this.pick));
+    this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, asDealt(def.gathers ? { ...def, swing: 0 } : def, room, hand[key]))]));
     mount(this.things, room.things ?? {});
     this.settle();
   }

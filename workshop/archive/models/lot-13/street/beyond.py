@@ -171,7 +171,9 @@ class City:
         for u in (3, 8.6, 25, 30.4, 36.2, 47, 53, 70, 76, 82, 92, 98, 104):
             self.to = 'near' if u < 60 else 'far'
             for off, z, faces in ((0, CURBS[1] - 1.2, self.way > 0), (1.4, CURBS[-1] + 1.2, self.way < 0)):
-                if r.random() < 0.85: self.car(u + off, z, r.choice(PAINTS), faces)
+                if r.random() < 0.85:
+                    paint = r.choice(PAINTS)
+                    if u + off > self.driven: self.car(u + off, z, paint, faces)  # nearer ones are things of their own, no two alike
         ahead, coming = (-8.45, -11.95) if self.way < 0 else (-11.95, -8.45); self.to = 'near'
         if self.driven: self.car(43, ahead, '#c9c4b8', False, True)  # in the other lane: this end's own is kept free for whoever drives in
         else: self.car(30, coming, '#3b3f46', True, True)
