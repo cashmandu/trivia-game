@@ -73,10 +73,10 @@ export class Game {
     else if (choice === 'checkpoint') player.tryAgain();
   }
 
-  /** Go to a checkpoint that another game of this scenario has been to. See checkpoints.js. */
-  startFrom(checkpoint) {
+  /** Go to a checkpoint that another game of this scenario has been to, with so many hearts left, if it has any. See checkpoints.js. */
+  startFrom(checkpoint, left = checkpoint.hearts.left) {
     this.painters?.clear();
-    this.player.startFromCheckpoint(checkpoint);
+    this.player.startFromCheckpoint({ ...checkpoint, hearts: { ...checkpoint.hearts, left: Math.min(left, checkpoint.hearts.left) } });
   }
 
   click(point) {
