@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { watchMovement } from '../tools/check-movement.js';
 import { checkScenario } from '../tools/check-scenario.js';
 import { readScenario, scenarioNames } from '../tools/scenario-files.js';
 
@@ -197,4 +198,17 @@ test('the checker catches a pose of another height, but lets it be wider', async
 
 test('somebody\'s face is a place to look at', async () => {
   assert.equal(await errorsAfter(({ scenes }) => (scenes.portcullis.beats[1].at = "knight's face")), '');
+});
+
+test('a view that is not a number any more is found, and the move that did it is named', () => {
+  const problems = [];
+  const watch = watchMovement((text) => problems.push(text));
+  const camera = { yaw: 0, pitch: 0, lean: 0, eye: [0, 1.6, 0] };
+  const game = { stage: { time: 0, camera, room: {} }, player: { sceneId: 'gate' } };
+  watch.starts(game, { beat: { move: 'look', at: 'road' }, seconds: 1, usual: 1 });
+  watch.frame(game);
+  assert.deepEqual(problems, []);
+  camera.yaw = NaN;
+  watch.frame(game);
+  assert.match(problems.join(), /scene "gate": the view is not a number.*the look at "road"/);
 });
