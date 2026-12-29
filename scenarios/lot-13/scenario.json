@@ -1628,7 +1628,7 @@
         {
           "together": [
             {"move":"ricochet","thing":"petal wheel","over":[-34.5,0,16.8],"to":[-30.338,0.97,16.8],"seconds":0.84},
-            {"move":"look","at":[-33.2,1,16.8],"seconds":0.6},
+            {"move":"look","at":[-33.2,1,16.8]},
             {"inOrder":[{"pause":0.7},{"heart":"lose"}]},
             {
               "inOrder": [
