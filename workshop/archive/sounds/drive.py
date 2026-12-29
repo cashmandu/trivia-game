@@ -1,9 +1,11 @@
 """The sounds of Lot 13's drive and reception, made with arithmetic (no recordings). python3 drive.py <folder>
 
 car-engine.wav   a fast car from the inside, loops without a seam (a .wav, because an .mp3 has a gap at its end)
-car-brakes.mp3   the same car coming to a stop, 5.4 s, for "brakes" of the move drive: it stands after 5.16 s
+car-slows.mp3    the same car slows down for a corner, goes round it and speeds up a little, for "brakes" of the drive before the corner
+car-pulls-up.mp3 and then it rolls to its place and stops: it stands after 5.35 s
+blinker.mp3      the ticking of the light that says where it is going, 8 times, one every 0.66 s
 car-passes.mp3   a small car shoots past the open window
-paper-rustles.mp3, ear-taps.mp3, fingers-drum.mp3
+paper-rustles.mp3, fingers-drum.mp3
 """
 import subprocess
 import sys
@@ -74,19 +76,41 @@ loop = (0.42 * engine + 0.75 * road * swell)
 loop = unit(loop) * LOUD
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(LOW), '-ac', '1', '-i', '-', '-c:a', 'pcm_s16le', f'{OUT}/car-engine.wav'], input=loop.astype('<f4').tobytes(), check=True)
 
-# --- braking: speed falls evenly to nothing in 5.16 s, and the gears go down with it
-S, STOP = 6.0, 5.16
-speed = curve(S, [(0, 1), (STOP, 0), (S, 0)])
-revs = curve(S, [(0, 1), (1.3, 0.72), (1.45, 1.0), (2.7, 0.66), (2.85, 0.95), (4.1, 0.52), (STOP, 0.42), (S, 0.4)])
-engine = unit(fired(np.cumsum(CRUISE * revs) / R))
-road = unit(band(noise(S), 45, 190)) + 0.22 * unit(band(noise(S), 300, 1500))
-x = 0.42 * engine * curve(S, [(0, 1), (STOP, 0.45), (S, 0.35)]) + 0.75 * road * speed**0.8  # as loud as the loop at first
+# --- slowing down, round the corner, and on. The speeds are those of the drives in the scene, in kilometres an hour
+
+
+def driven(S, speeds, revs):
+    """The car at changing speeds. Louder the faster, and as loud as the loop at 65."""
+    speed = curve(S, speeds) / 65
+    engine = unit(fired(np.cumsum(CRUISE * curve(S, revs)) / R))
+    road = unit(band(noise(S), 45, 190)) + 0.22 * unit(band(noise(S), 300, 1500))
+    return 0.42 * engine * (0.45 + 0.55 * speed) + 0.75 * road * speed**0.8
+
+
+S = 6.3
+x = driven(S, [(0, 65), (0.5, 57), (1, 51), (1.5, 44), (2.3, 38), (3.3, 35), (3.8, 29), (4.3, 25), (4.8, 25), (5.3, 28), (S, 33)],
+           [(0, 1), (0.9, 0.78), (1.05, 1.02), (2.2, 0.74), (2.35, 0.95), (3.3, 0.88), (4.3, 0.62), (4.8, 0.62), (5.3, 0.74), (S, 0.88)])
+save('car-slows', x * LOUD / np.sqrt(0.42**2 + 0.75**2 * 1.05), None)
+
+S, STOP = 6.2, 5.35
+x = driven(S, [(0, 34), (0.5, 36), (2.4, 35), (2.9, 30), (3.5, 22), (4.2, 14), (4.9, 5), (STOP, 0), (S, 0)],
+           [(0, 0.89), (0.5, 0.95), (2.4, 0.92), (3.1, 0.68), (3.25, 0.9), (4.2, 0.55), (STOP, 0.42), (S, 0.4)])
 t = times(S)
-squeal = np.sin(2 * np.pi * np.cumsum(1180 + 40 * np.sin(2 * np.pi * 9 * t) + 25 * band(noise(S), 2, 14)) / R) + 0.5 * np.sin(2 * np.pi * np.cumsum(1775 + 50 * np.sin(2 * np.pi * 9 * t)) / R)
-x += 1.3 * squeal * curve(S, [(0, 0), (3.5, 0), (3.75, 0.5), (4.6, 0.3), (5.0, 0.75), (5.12, 0.1), (5.2, 0), (S, 0)])
-x += 1.6 * band(noise(S), 700, 2600) * curve(S, [(0, 0), (3.4, 0), (4.4, 0.35), (5.05, 0.5), (5.2, 0), (S, 0)])
+squeal = np.sin(2 * np.pi * np.cumsum(1180 + 40 * np.sin(2 * np.pi * 9 * t) + 25 * band(noise(S), 2, 14)) / R)
+x += 0.5 * squeal * curve(S, [(0, 0), (4.7, 0), (5.1, 0.55), (5.28, 0.1), (5.38, 0), (S, 0)])
 nod = np.sin(2 * np.pi * 62 * times(0.3)) * np.exp(-times(0.3) / 0.06)  # the body of the car settles
-save('car-brakes', put(x, 3 * nod, STOP) * LOUD / np.sqrt(0.42**2 + 0.75**2 * 1.05), None)
+save('car-pulls-up', put(x, 1.6 * nod, STOP) * LOUD / np.sqrt(0.42**2 + 0.75**2 * 1.05), None)
+
+
+# --- the blinker: a relay behind the dashboard, on and off
+def relay(pitch, loud, s=0.05):
+    return loud * (np.sin(2 * np.pi * pitch * times(s)) * np.exp(-times(s) / 0.006) + 0.35 * band(noise(s), 1800, 6000) * np.exp(-times(s) / 0.0025))
+
+
+x = np.zeros(int(R * 5.4))
+for i in range(8):
+    x = put(put(x, relay(1150, 1.0), 0.66 * i), relay(880, 0.8), 0.66 * i + 0.33)
+save('blinker', x, 0.09)
 
 # --- a small car shoots past on the left: higher as it comes, lower as it goes
 S = 2.4
@@ -111,13 +135,7 @@ def knock(low, high, s=0.12):
     return np.sin(2 * np.pi * low * times(s)) * np.exp(-times(s) / 0.018) + 0.5 * band(noise(s), high * 0.6, high * 1.6) * np.exp(-times(s) / 0.006)
 
 
-# --- a finger on an earpiece, twice, with the little thump that is in the ear itself
-x = np.zeros(int(R * 0.62))
-for at in (0.02, 0.35):
-    x = put(x, knock(150, 1700, 0.16), at)
-save('ear-taps', x, 0.4)
-
-# --- four gloved fingers on marble, little finger first, twice
+# --- four fingers on marble, little finger first, twice
 x = np.zeros(int(R * 1.1))
 for start in (0.0, 0.5):
     for i, loud in enumerate((0.55, 0.7, 0.85, 1.0)):

@@ -2,6 +2,7 @@ import { toDegrees, toRadians, turnBetween } from '../engine/camera.js';
 import { facingOf } from '../engine/mounts.js';
 import { between, journey, smooth } from './ease.js';
 import { bendThrough } from './bend.js';
+import { tempo } from './tempo.js';
 
 export const VEHICLE_PARTS = ['wheel', 'front wheel', 'steering wheel', 'needle'];
 
@@ -32,13 +33,17 @@ export default {
     rollingOut: { type: 'flag', about: 'true if it drives on at the end, out of sight' },
     crashes: { type: 'flag', about: 'true if something stops it at the end, all at once: a wall, a gate, a street that gets too narrow' },
     engine: { type: 'recording', about: 'a recording that loops while it is driving; it dies away as the vehicle brakes' },
-    brakes: { type: 'recording', about: 'the recording of it coming to a stop; it begins as it brakes' },
+    brakes: { type: 'recording', about: 'the recording of it coming to a stop, or slowing down for a bend; it begins as it brakes' },
     speed: { type: 'number', about: 'how fast it goes, in kilometres an hour, for a car that is not at the usual 25; it brakes harder then, too' },
+    bends: { type: 'number', about: 'how fast it goes in the tightest bend on the way, in kilometres an hour: it slows down before that and speeds up behind it. Leave it out for one speed all the way' },
+    onward: { type: 'number', about: 'with "rollingOut", how fast it still goes at the end, in kilometres an hour, for a bend that comes next. The next "drive" with "bends" or "onward" goes on from there' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual speed in town, or the one in "speed"' },
   },
   pace: (stage, settings) => {
-    const { length } = route(stage, settings);
+    const road = route(stage, settings);
+    if (varies(settings)) return tempoOf(stage, road, settings).seconds / (settings.hurry ? 2 : 1);
+    const { length } = road;
     const { top, braking } = goingAt(settings);
     const ramps = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
     const full = (ramps * top ** 2) / braking / 2; // metres it takes to get up to speed and to stop
@@ -49,8 +54,12 @@ export default {
   sounds(stage, settings) {
     const { engine, brakes, seconds, hurry } = settings;
     const { top, braking } = goingAt(settings);
-    const stops = !settings.rollingOut && !settings.crashes;
-    const from = stops ? Math.max(0, seconds - top / braking / (hurry ? 2 : 1)) : seconds;
+    const stops = (!settings.rollingOut && !settings.crashes) || (brakes && varies(settings));
+    const slows = () => {
+      const pace = tempoOf(stage, route(stage, settings), settings);
+      return (seconds * pace.slows) / pace.seconds;
+    };
+    const from = !stops ? seconds : varies(settings) ? slows() : Math.max(0, seconds - top / braking / (hurry ? 2 : 1));
     return [...(engine ? [[0, engine, true]] : []), ...(engine && stops ? [[from, engine, false]] : []), ...(brakes ? [[from, brakes]] : [])];
   },
   start(stage, settings) {
@@ -60,7 +69,6 @@ export default {
     const { top, braking } = goingAt(settings);
     const parts = partsOf(stage, vehicle);
     const cruised = Boolean(vehicle.cruises); // it goes on from there
-    vehicle.cruises = null;
     const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
     const ramp = ends ? Math.min(LONGEST_RAMP / ends, top / braking / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
     const stopping = settings.crashes ? Math.min(0.5, (2 * CRUSH) / bend.length) : settings.rollingOut ? 0 : ramp;
@@ -71,7 +79,10 @@ export default {
       part.rests ??= part.roll;
       if (cruised) part.spin = 0;
     });
-    const metres = (t) => journey(t, settings.rollingIn ? 0 : ramp, stopping) * bend.length;
+    const pace = varies(settings) ? tempoOf(stage, bend, settings) : null;
+    const metres = (t) => (pace ? pace.metres(t * pace.seconds) : journey(t, settings.rollingIn ? 0 : ramp, stopping) * bend.length);
+    vehicle.cruises = null;
+    vehicle.going = null;
     let { yaw } = vehicle;
     return (t) => {
       const along = metres(t);
@@ -95,6 +106,7 @@ export default {
         part.roll = from[i].roll + sideOf(part) * toDegrees(along / (part.size[1] / 2));
         if (part.part === 'front wheel') part.mount.yaw = between(from[i].yaw, straight[i] + steer, held);
       });
+      if (settings.rollingOut && t >= 1) vehicle.going = speed;
       if (settings.crashes && t >= 1) stage.startle(noseOf(vehicle), 1);
     };
   },
@@ -102,6 +114,16 @@ export default {
 
 /** How fast it goes once it is up to speed, in metres a second, and how much of that it gains or loses each second. */
 const goingAt = ({ speed }) => (speed ? { top: speed / 3.6, braking: FIRMLY } : { top: SPEED, braking: BRAKING });
+
+/** Whether it changes its speed on the way, apart from setting off and stopping. */
+const varies = ({ bends, onward }) => Boolean(bends || onward);
+
+/** The same for a road along which it slows down for the bends. If it is driving already, it goes on at the speed it has. */
+function tempoOf(stage, road, settings) {
+  const { top, braking } = goingAt(settings);
+  const { cruises, going } = stage.thing(settings.thing);
+  return tempo(road, { top, braking, bends: settings.bends ? settings.bends / 3.6 : top, from: settings.rollingIn ? cruises?.speed ?? going ?? top : 0, to: !settings.rollingOut && !settings.crashes ? 0 : settings.onward ? settings.onward / 3.6 : top });
+}
 
 /** How far the needle of a dial is turned at a speed in kilometres an hour. speed: the same in metres a second, for a needle that doesn't know its dial. */
 export function needleAt(part, shown, speed = shown / 3.6) {

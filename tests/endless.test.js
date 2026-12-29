@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { autoplay } from '../engine/autoplay.js';
 import { problemsWithEndless } from '../engine/endless.js';
 import { Game } from '../engine/game.js';
+import { lampsIn } from '../engine/lighting.js';
+import { Renderer } from '../engine/renderer.js';
 import { silence } from '../engine/sound.js';
 import { Stage } from '../engine/stage.js';
 import { moves, withDefaults } from '../moves/index.js';
@@ -59,6 +61,94 @@ test('what passes goes back along with them, so nothing that can be seen has cha
   }
   assert.equal(new Set(houses(stage).map((at) => Math.round(at))).size, 6, 'no two houses ever stand in the same place');
   assert.equal(north(stage, 'tower'), 200, 'and what does not pass stays where it is');
+});
+
+test('what stands beyond the end keeps its distance, until somebody drives on for good', () => {
+  const stage = driving({}, { tower: { shape: 'box', size: [4, 30, 4], at: [-30, 200], beyond: true } });
+  const far = () => north(stage, 'tower') - north(stage, 'van');
+  let was = far();
+  for (let i = 0; i < 12 * 20; i++) {
+    stage.update(1 / 12);
+    const now = far();
+    // It comes nearer once, down to where they are put back for the first time.
+    assert.ok(now >= 60 + 80 - 1e-6 && now <= was + 1e-6, `it was ${was} and is ${now} metres away`);
+    was = now;
+  }
+  assert.ok(Math.abs(was - 140) < 1e-6);
+
+  const drive = withDefaults(moves.drive, { thing: 'van', to: [2, 115], rollingIn: true, speed: 72 });
+  const seconds = moves.drive.pace(stage, drive);
+  const step = moves.drive.start(stage, { ...drive, seconds });
+  for (let t = 0; t < seconds; t += 1 / 12) {
+    step(Math.min(1, t / seconds));
+    stage.update(1 / 12);
+    assert.ok(far() <= was + 1e-6, 'and it never moves away');
+    was = far();
+  }
+  assert.ok(Math.abs(north(stage, 'tower') - 200) < 1e-6, 'in the end it stands where it belongs');
+  assert.equal(stage.vista, null);
+});
+
+test('no house shows past the end for the eye, so none is suddenly there when somebody is put back', () => {
+  const stage = driving();
+  stage.standAt('inside');
+  stage.camera.carried = { by: stage.thing('van'), at: [...stage.thing('van').at], yaw: stage.thing('van').yaw };
+  stage.thing('van').visible = false;
+  const renderer = new Renderer(320, 180);
+  const names = [...stage.things.keys()];
+  const showing = () => {
+    renderer.draw(stage, new Map());
+    return new Set([...new Set(renderer.owner)].filter(Boolean).map((id) => names[id - 1]));
+  };
+  let was = null;
+  let further = 0;
+  while (north(stage, 'van') < 41) stage.update(1 / 12); // so far there is more than enough of the street ahead
+  for (let i = 0; i < 12 * 6; i++) {
+    const from = north(stage, 'van');
+    stage.update(1 / 12);
+    stage.settle();
+    const seen = showing();
+    const putBack = north(stage, 'van') < from;
+    for (const name of names.filter((one) => one.startsWith('house'))) {
+      const starts = north(stage, name) - 4 - north(stage, 'van');
+      if (starts > 60 + 20 / 12) {
+        assert.ok(!seen.has(name), `${name} shows, ${starts} metres away`);
+        further += 1;
+      }
+      if (was && putBack && seen.has(name)) assert.ok(was.has(name), `${name} is suddenly there`);
+    }
+    was = seen;
+  }
+  assert.ok(further > 5, 'there were some past the end');
+});
+
+test('lamps past the end wait until the street gets there, and those beyond it go on lighting the same thing', () => {
+  const light = { reach: 20, strength: 1 };
+  const lamp = (at, more) => ({ shape: 'box', size: [0.1, 0.1, 0.1], color: '#ffffff', at, light, ...more });
+  const stage = driving({}, {
+    ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`lamp ${i}`, lamp([5, 4, 10 + i * EVERY])])),
+    floodlight: lamp([-20, 4, 190], { beyond: true, light: { ...light, aim: [-30, 15, 200] } }),
+  });
+  const [first] = lampsIn(stage, new Map()).filter(({ on }) => on.name === 'floodlight');
+  const levels = new Set();
+  let was = null;
+  while (north(stage, 'van') < 41) stage.update(1 / 12);
+  for (let i = 0; i < 12 * 10; i++) {
+    stage.update(1 / 12);
+    const lamps = new Map(lampsIn(stage, new Map()).map((one) => [one.on.name, one]));
+    lamps.get('floodlight').toward.forEach((value, k) => assert.ok(Math.abs(value - first.toward[k]) < 1e-9));
+    // By how far away they are, as the blocks look the same: how bright the street is there.
+    const bright = [0, 1, 2, 3, 4, 5].map((n) => [10 + n * EVERY - north(stage, 'van'), lamps.get(`lamp ${n}`)?.tint[0] ?? 0]);
+    for (const [away, level] of bright) {
+      if (away > 62) assert.equal(level, 0);
+      if (away < 60 - 16) assert.ok(level > 0.99, `${away} metres away it gives ${level}`);
+      levels.add(level.toFixed(2));
+      const before = was?.find(([there]) => Math.abs(there - 20 / 12 - away) < 1e-6);
+      if (before) assert.ok(Math.abs(before[1] - level) < 0.25, 'none lights up at once');
+    }
+    was = bright;
+  }
+  assert.ok(levels.size > 5);
 });
 
 test('the houses do not repeat with every block: another one comes each time', () => {
@@ -142,6 +232,8 @@ test('the checker knows what an endless part needs', () => {
   assert.match(problems({ from: [0, 0], every: 5 }), /needs "from" and "to"/);
   assert.match(problems({ ...room.endless, often: 3 }), /unknown setting "often"/);
   assert.match(problems(room.endless, { shed: { at: [0, -5], passes: true } }), /"shed" passes, but stands outside/);
+  assert.match(problems(undefined, { tower: { at: [0, 200], beyond: true } }), /"tower" is "beyond", but the room has no "endless"/);
+  assert.match(problems(room.endless, { shed: { at: [0, 5], passes: true, beyond: true } }), /"shed" is "beyond", but passes too/);
 });
 
 const say = (line) => ({ speaker: 'pip', line });

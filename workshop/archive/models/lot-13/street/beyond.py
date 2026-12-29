@@ -1,9 +1,7 @@
-"""The city that the museum's street runs on into, at both ends. python3 asphalt.py calls it.
+"""The city that the museum's street runs on into at its west end, and what can be seen of the city further off. python3 asphalt.py calls it.
 
-Nobody gets out there, so its light is painted on. Seen from the museum, the street ends in hills.
-Carter drives in from the east end, and as long as the talk takes. So its first metres are BLOCKS_IN_A_ROW blocks that are all
-PITCH metres long, with everything that repeats in the same places: the car can be put back a block and nobody notices.
-"endless" in the room says so to the game, and every time the blocks move along with the car, so that the houses don't repeat.
+Nobody gets out there, so its light is painted on. Seen from the museum, the street ends in hills. At its east end it crosses the avenue
+that Carter comes from, which avenue.py makes.
 u is how many metres something is beyond the old houses, side 1 is the north side of the street and -1 the south side, and out is how far something stands out from the front."""
 import math, random
 import numpy as np
@@ -17,9 +15,6 @@ EDGE, SOUTH = 46, -19.5                    # where the old houses end, and where
 CURBS, DROP = {1: -4.45, -1: -16.1}, 0.13  # as in asphalt.py
 SIDE_STREETS, END = ((14, 23), (60, 68)), 340
 BLOCKS = ((0, 14), (23, 60), (68, 112), (134, END)); SQUARE = (112, 134)
-PITCH, HOUSES, BLOCKS_IN_A_ROW, KINDS = 48, 40, 5, 'abcd'  # metres of a block, and of the houses in it; the rest is a side street
-DRIVEN = PITCH * BLOCKS_IN_A_ROW; BEYOND = DRIVEN + 160  # how far the street goes on behind those, for the mirrors and for whoever looks that way from the museum
-POSTS = ((6.5, 1), (30.5, 1), (13.5, -1), (37.5, -1))  # the lamps of a block, one every 24 m on each side
 WALLS = ['#cda56a', '#b9745a', '#d9c69c', '#a89f90', '#c48a5c', '#d3b27c', '#b98f76', '#c9b7a0', '#a9a27e']
 AWNINGS = ['#a8322e', '#2f6a55', '#d9c9a0', '#345a86', '#b8642c']
 PAINTS = ['#8e2f2a', '#c9c4b8', '#2f4c6e', '#3b3f46', '#6f8a86', '#b89a5a', '#e4e0d6']
@@ -202,37 +197,19 @@ class City:
     def sign(self, u, color='#e2553f'):
         for away in (False, True) if self.driven else (False,): self.cheek(u, 5, 9.4, -1, 0.4, 1.1, color, False, away)
 
-    # --- the end that Carter drives in from
-    def block(self, kind):
-        """One block of the street that she drives along, with the side street behind it."""
-        r = self.r; self.crossings, self.dashes = ((HOUSES - PITCH, 0), (HOUSES, PITCH)), 4.8
-        self.lamps = [(self.x(u + k * PITCH), 4.3, CURBS[side] + side * 0.7, 1.7) for k in (-1, 0, 1) for u, side in POSTS] + [(self.x((HOUSES + PITCH) / 2 + k * PITCH), 4.5, z, 0.9) for k in (-1, 0) for z in (9, -28)]
-        for u, side in POSTS: self.post(u, side)
-        for side in (1, -1):
-            u, beside, row = 0, 1e9, []
-            while u < HOUSES - 0.1:
-                wide = r.uniform(8.5, 13); wide = HOUSES - u if HOUSES - u - wide < 7 else wide; top, out = self.house(u, u + wide, side, beside, True)
-                if u == 0: self.corner(u, side, top, self.last, out)
-                u, beside = u + wide, top; row.append((u, top, out, self.last))
-            self.backs(row, side); z = CURBS[side]
-            for u in ((10.6, 16.6, 22.2, 34) if side > 0 else (5.6, 17, 22.6, 29.6)): self.tree(u + r.uniform(-0.4, 0.4), side)
-            for u in range(0, HOUSES, 5): self.quad([(self.x(u), -DROP, z), (self.x(u + 5), -DROP, z), (self.x(u + 5), 0, z), (self.x(u), 0, z)], (0, 0, -side), '#8f8b82')
-            self.end_of_walk(HOUSES, side, z)
-        self.traffic_light(HOUSES - 0.8, CURBS[-1] - 0.5); self.traffic_light(4.9, CURBS[1] + 0.5, '#3a1412', '#3dff8a', True)  # green for whoever drives in
-        if kind == 'a': self.chemist(26)
-        if kind == 'c': self.sign(21)
-    def behind(self):
-        """What lies behind those blocks."""
+    # --- the city further off
+    def behind(self, metres):
+        """Houses along a street that nobody gets to, both sides of it, from 0 on."""
         r = self.r; self.to = 'far'; self.crossings = ()
-        self.lamps = [(self.x(u), 4.3, CURBS[side] + side * 0.7, 1.25) for u in range(DRIVEN + 6, BEYOND, 36) for side in (1, -1)]
-        for x, _, z, _ in self.lamps: self.post(x - EDGE, 1 if z > SOUTH / 2 else -1)
+        self.lamps = [(self.x(u), 4.3, CURBS[side] + side * 0.7, 1.25) for u in range(6, metres, 36) for side in (1, -1)]
+        for x, _, z, _ in self.lamps: self.post(x, 1 if z > SOUTH / 2 else -1)
         for side in (1, -1):
-            u, beside = DRIVEN, 1e9
-            while u < BEYOND - 0.1:
-                wide = r.uniform(13, 22); wide = BEYOND - u if BEYOND - u - wide < 12 else wide; top, out = self.house(u, u + wide, side, beside, False)
-                if u == DRIVEN: self.corner(u, side, top, self.last, out)
+            u, beside = 0, 1e9
+            while u < metres - 0.1:
+                wide = r.uniform(13, 22); wide = metres - u if metres - u - wide < 12 else wide; top, out = self.house(u, u + wide, side, beside, False)
+                if u == 0: self.corner(u, side, top, self.last, out)
                 u, beside = u + wide, top
-            for u in range(DRIVEN + 12, DRIVEN + 90, 14): self.tree(u + 3 * side, side)
+            for u in range(12, 90, 14): self.tree(u + 3 * side, side)
     def tower(self):
         """A bell tower over the roofs, lit from below."""
         self.to = 'horizon'; x, z = self.x(96), 13; gold = lambda k: text(hexa('#e0b268') * k)
@@ -289,27 +266,7 @@ def west(road, sidewalk):
     return things, floors
 
 
-def east(road, sidewalk):
-    """The blocks that Carter drives along, and what is behind them."""
-    things, floors, starts = {}, [], [EDGE + k * PITCH for k in range(BLOCKS_IN_A_ROW)]
-    for i, kind in enumerate(KINDS):
-        city = City(1, 40 + i, 1e9, 1e9); city.block(kind)
-        one = saved(city.parts['near'], f'street-block-{kind}', 'A block of the street that Carter drives in from. All of them are equally long.', [PITCH + 6, 48, 80], [EDGE + PITCH / 2, -0.2, -9.75])
-        for k, start in enumerate(starts):
-            if 'abcdb'[k] == kind:  # no two alike beside each other, the last and the first included
-                things[f'city block {k + 1}'] = {**one, 'at': [start + PITCH / 2, *one['at'][1:]], 'passes': True}
-    things = dict(sorted(things.items())); things.update(real_lamps('east', [(start + u, 4.3, CURBS[side] + side * 0.7, 0) for start in starts for u, side in POSTS]))
-    ground = lambda *how: city.ground(*how)
-    floors.append({**ground(0, PITCH, CURBS[-1], CURBS[1], 'road', 'street-block-road', road), 'area': tidy_area(EDGE, CURBS[-1], EDGE + DRIVEN, CURBS[1]), 'repeat': [PITCH, round(CURBS[1] - CURBS[-1], 2)]})
-    for a, b, z0, z1, kind, name, color in ((0, HOUSES, CURBS[1], 0.3, 'walk', 'north', sidewalk), (0, HOUSES, SOUTH - 0.3, CURBS[-1], 'walk', 'south', sidewalk), (HOUSES, PITCH, CURBS[1], 27, 'side', 'side-north', road), (HOUSES, PITCH, -46, CURBS[-1], 'side', 'side-south', road)):
-        one = ground(a, b, z0, z1, kind, f'street-block-{name}', color); floors += [{**one, 'area': tidy_area(start + a, z0, start + b, z1)} for start in starts]
-    city = City(1, 11, 0, DRIVEN); city.behind(); city.hills()
-    for name, parts in city.parts.items(): things[f'east end of the street, {name}'] = saved(parts, f'street-east-{name}', 'The city at the east end of the museum\'s street.')
-    floors += [city.ground(DRIVEN, BEYOND, CURBS[-1], CURBS[1], 'road', 'street-east-road', road), city.ground(DRIVEN, BEYOND, CURBS[1], 0.3, 'walk', 'street-east-north', sidewalk), city.ground(DRIVEN, BEYOND, SOUTH - 0.3, CURBS[-1], 'walk', 'street-east-south', sidewalk)]
-    return things, floors
-
-
-def build(road, sidewalk):
-    """The models, and what goes into stage.json: things and floors."""
-    (things, floors), (more, ground) = west(road, sidewalk), east(road, sidewalk)
-    return {**things, **more}, floors + ground
+def save_far():
+    """The houses and the hills at the end of a long street. They start at the thing's own place and go on to the right."""
+    city = City(1, 11, 0); city.x = lambda u: u; city.behind(160); city.hills()
+    return saved(city.parts['far'], 'street-far', 'The city at the end of a long street.', [324, 40, 76], [0, -0.2, SOUTH / 2]), saved(city.parts['horizon'], 'street-far-horizon', 'The hills at the end of a long street.', [5, 100, 844], [620, -0.2, 0])

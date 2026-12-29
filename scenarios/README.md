@@ -656,8 +656,10 @@ A talk in a moving car lasts as long as its lines, and a question as long as the
 "endless": { "from": [46, -10], "to": [286, -10], "every": 48 }
 ```
 
-- `every` is how long one block is. Everything that stands there gets `"passes": true`: houses, parked cars, and cars that come the other way. Only that goes along when somebody starts over, so whatever is far away, such as hills and the sky, stays as it is.
-- `{ "move": "cruise", "thing": "suv", "speed": 65, "ahead": 96 }` drives along it. Whenever less than 96 metres are left in front of the car, it is put back a block, with all that passes. Nobody can see that. `ahead` has to be further than anyone can see something of the end of the street.
+- `every` is how long one block is. Everything that stands there gets `"passes": true`: houses, parked cars, and cars that come the other way. Only that goes along when somebody starts over.
+- `{ "move": "cruise", "thing": "suv", "speed": 65, "ahead": 96 }` drives along it. Whenever less than 96 metres are left in front of the car, it is put back a block, with all that passes. Nobody can see that, as long as what stands beyond the blocks says so.
+- **`"beyond": true`** belongs to all that stands past the end of the blocks and can be seen from there: the houses the street goes on with, their lamps, a tower, a bridge, the hills and the sky. It stays as far away as it is, and comes nearer only once the car has left for good. Without it a tower shrinks at once whenever the car is put back. People and small things there can go without. `workshop/tools/tuning.mjs` names what lacks it.
+- Of the blocks, only what is nearer than the last of those 96 metres shows, so new houses come in sight bit by bit, and not a whole row of them at once. The game does that by itself, and lets the lamps there come up as slowly.
 - **The blocks may be different.** They change places with each other, and the first one comes again only after the last.
 - Lamps that shine on the car stand in the same places in every block, or the light in the car changes. So they need no `passes`.
 - Cars that come the other way `cruise` as well, without `ahead`. Give all of them on one lane the same speed, or they meet after a while.

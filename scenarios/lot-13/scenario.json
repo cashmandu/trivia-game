@@ -86,34 +86,38 @@
       "spot": "at the wheel",
       "beats": [
         {"move":"cover","with":"dark","seconds":0},
-        {"move":"slide","thing":"suv","to":[274,-0.13,-8.4],"seconds":0},
+        {"move":"slide","thing":"suv","via":[[54.4,-0.13,298]],"to":[54.4,-0.13,288],"stayTurned":true,"seconds":0},
         {"move":"slide","thing":"valet","to":[0.4,0.3],"seconds":0},
         {"move":"reach","thing":"left arm","to":[-0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer","seconds":0},
         {"move":"appear","thing":"headlight"},
         {"move":"appear","thing":"dials and screens"},
         {"move":"appear","thing":"small car"},
-        {"move":"appear","thing":"taxi coming the other way"},
-        {"move":"appear","thing":"van coming the other way"},
+        {"move":"appear","thing":"traffic 1"},
+        {"move":"appear","thing":"traffic 2"},
+        {"move":"appear","thing":"traffic 3"},
+        {"move":"appear","thing":"traffic 4"},
         {"move":"carry","by":"suv"},
         {"move":"look","at":"road ahead","seconds":0},
         {"move":"face","face":"calm"},
         {"move":"cruise","thing":"suv","speed":65,"ahead":96,"engine":"audio/car-engine.wav"},
-        {"move":"cruise","thing":"taxi coming the other way","speed":37},
-        {"move":"cruise","thing":"van coming the other way","speed":37},
+        {"move":"cruise","thing":"traffic 1","speed":37},
+        {"move":"cruise","thing":"traffic 2","speed":37},
+        {"move":"cruise","thing":"traffic 3","speed":37},
+        {"move":"cruise","thing":"traffic 4","speed":37},
         {
           "note": "a small car shoots past on the wrong side of the road, cuts in right in front of the hood and turns off, all of it without a blinker",
           "together": [
             {"move":"cover","with":"dark","amount":0,"seconds":0.4},
             {
               "inOrder": [
-                {"move":"drive","thing":"small car","via":[[247,-11.9]],"to":[230,-8.7],"rollingIn":true,"rollingOut":true,"speed":100},
-                {"move":"drive","thing":"small car","to":[196,-8.4],"rollingIn":true,"rollingOut":true,"speed":92},
-                {"move":"drive","thing":"small car","to":[172,-8.4],"rollingIn":true,"rollingOut":true,"speed":86},
-                {"move":"drive","thing":"small car","to":[162,-8.45],"rollingIn":true,"rollingOut":true,"speed":72},
-                {"move":"drive","thing":"small car","to":[154,-8.5],"rollingIn":true,"rollingOut":true,"speed":57},
-                {"move":"drive","thing":"small car","to":[147.5,-8.5],"rollingIn":true,"rollingOut":true,"speed":45},
-                {"move":"drive","thing":"small car","via":[[141.8,-6.75]],"to":[139.9,-2.4],"facing":180,"rollingIn":true,"rollingOut":true,"speed":40},
+                {"move":"drive","thing":"small car","via":[[57.9,261]],"to":[54.7,244],"rollingIn":true,"rollingOut":true,"speed":100},
+                {"move":"drive","thing":"small car","to":[54.4,210],"rollingIn":true,"rollingOut":true,"speed":92},
+                {"move":"drive","thing":"small car","to":[54.4,184],"rollingIn":true,"rollingOut":true,"speed":86},
+                {"move":"drive","thing":"small car","to":[54.45,170],"rollingIn":true,"rollingOut":true,"speed":72},
+                {"move":"drive","thing":"small car","to":[54.5,161],"rollingIn":true,"rollingOut":true,"speed":57},
+                {"move":"drive","thing":"small car","to":[54.5,153.6],"rollingIn":true,"rollingOut":true,"speed":45},
+                {"move":"drive","thing":"small car","via":[[52.75,147.4]],"to":[48.4,145.5],"facing":90,"rollingIn":true,"rollingOut":true,"speed":40},
                 {"move":"cruise","thing":"small car","speed":40}
               ]
             },
@@ -135,23 +139,7 @@
         },
         {"pause":0.4},
         {"move":"face","face":"calm"},
-        {
-          "together": [
-            {"speaker":"carter","line":"Okay, talk to me. What am I pickin’ up?"},
-            {
-              "inOrder": [
-                {"pause":0.9},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46],"pose":"drop","turn":0},
-                {"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},
-                {"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},
-                {"pause":0.35},
-                {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
-              ]
-            }
-          ]
-        },
+        {"speaker":"carter","line":"Okay, talk to me. What am I pickin’ up?"},
         {"move":"hide","thing":"small car"},
         {
           "note": "a look in the mirror, for the Curator",
@@ -162,63 +150,20 @@
         },
         {"speaker":"carter","line":"What is it?"},
         {"speaker":"director","line":"Above your pay grade."},
-        {
-          "note": "with two fingers rubbing: money",
-          "together": [
-            {"speaker":"carter","line":"What’s my pay grade?"},
-            {
-              "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46],"pose":"pinch","turn":-10},
-                {"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.145, 0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46]},
-                {"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.145, 0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46]},
-                {"pause":0.35},
-                {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
-              ]
-            }
-          ]
-        }
+        {"speaker":"carter","line":"What’s my pay grade?"}
       ],
       "next": "his cover name"
     },
     "his cover name": {
       "beats": [
         {"speaker":"director","line":"Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies."},
-        {
-          "together": [
-            {"speaker":"carter","line":"Like school? They threw me outta school."},
-            {
-              "inOrder": [
-                {"pause":0.9},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46],"pose":"drop","turn":0},
-                {"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.27, -0.1, 0.46]},
-                {"pause":0.35},
-                {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
-              ]
-            }
-          ]
-        },
+        {"speaker":"carter","line":"Like school? They threw me outta school."},
         {"speaker":"director","line":"That’s why I’m in your ear."},
         {"pause":0.4},
         {"speaker":"director","line":"Your name tonight is Cornucopia Vanderschnoot."},
         {"pause":0.5},
         {"speaker":"director","line":"It’s on the guest list."},
-        {
-          "together": [
-            {"speaker":"carter","line":"The hell is that?"},
-            {
-              "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46],"pose":"drop","turn":0},
-                {"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},
-                {"pause":0.2},
-                {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
-              ]
-            }
-          ]
-        }
+        {"speaker":"carter","line":"The hell is that?"}
       ],
       "question": {
         "prompt": "What is a cornucopia?",
@@ -236,13 +181,34 @@
     "like at Thanksgiving": {
       "beats": [
         {
+          "note": "along the avenue, slower for the corner, and right into the museum’s street, this time with the blinker on",
           "together": [
             {
               "inOrder": [
-                {"move":"drive","thing":"suv","via":[[60,-8.45],[40,-8.5],[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":65,"engine":"audio/car-engine.wav","brakes":"audio/car-brakes.mp3"}
+                {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
+                {
+                  "together": [
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                  ]
+                }
               ]
             },
-            {"inOrder":[{"pause":4.5},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [
                 {"move":"face","face":"calm"},
@@ -260,26 +226,47 @@
     "a crown, huh": {
       "beats": [
         {
+          "note": "along the avenue, slower for the corner, and right into the museum’s street, this time with the blinker on",
           "together": [
             {
               "inOrder": [
-                {"pause":8},
-                {"move":"drive","thing":"suv","via":[[60,-8.45],[40,-8.5],[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":65,"engine":"audio/car-engine.wav","brakes":"audio/car-brakes.mp3"}
+                {"pause":8.1},
+                {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
+                {
+                  "together": [
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                  ]
+                }
               ]
             },
-            {"inOrder":[{"pause":12.5},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [
                 {"move":"face","face":"calm"},
                 {"speaker":"carter","line":"A crown, huh."},
                 {"pause":2.2},
                 {"speaker":"carter","line":"Hold on. My aunt Rosalie had one on the table every Thanksgiving."},
-                {"together":[{"speaker":"carter","line":"That was a HORN. With the fruit comin’ out."},{"inOrder":[{"pause":0.3},{"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46],"pose":"pinch","turn":-10},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.145, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46]},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.145, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]},
+                {"speaker":"carter","line":"That was a HORN. With the fruit comin’ out."},
                 {"move":"face","face":"angry"},
-                {"together":[{"speaker":"carter","line":"Dumbass. How am I supposed to trust you?"},{"inOrder":[{"pause":0.7},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]},
+                {"speaker":"carter","line":"Dumbass. How am I supposed to trust you?"},
                 {"heart":"lose"},
                 {"move":"face","face":"worried"},
-                {"together":[{"speaker":"carter","line":"You’re takin’ years off my life, you know that?"},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18000000000000002, -0.165, 0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]}
+                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
               ]
             }
           ]
@@ -290,26 +277,47 @@
     "a bagel": {
       "beats": [
         {
+          "note": "along the avenue, slower for the corner, and right into the museum’s street, this time with the blinker on",
           "together": [
             {
               "inOrder": [
-                {"pause":5},
-                {"move":"drive","thing":"suv","via":[[60,-8.45],[40,-8.5],[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":65,"engine":"audio/car-engine.wav","brakes":"audio/car-brakes.mp3"}
+                {"pause":5.5},
+                {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
+                {
+                  "together": [
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                  ]
+                }
               ]
             },
-            {"inOrder":[{"pause":9.5},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [
                 {"move":"face","face":"calm"},
-                {"together":[{"speaker":"carter","line":"Wheat and poppies. That’s a bagel, jackass."},{"inOrder":[{"pause":0.9},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]},
+                {"speaker":"carter","line":"Wheat and poppies. That’s a bagel, jackass."},
                 {"sound":"audio/paper-rustles.mp3"},
                 {"pause":1.3},
                 {"speaker":"director","line":"Wait. It’s a horn, full of fruit and flowers. I had the wrong page."},
                 {"move":"face","face":"angry"},
-                {"together":[{"speaker":"carter","line":"The wrong PAGE? I’m a dead man."},{"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.155, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.12, 0.46]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]},
+                {"speaker":"carter","line":"The wrong PAGE? I’m a dead man."},
                 {"heart":"lose"},
                 {"move":"face","face":"worried"},
-                {"together":[{"speaker":"carter","line":"You’re takin’ years off my life, you know that?"},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18000000000000002, -0.165, 0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]}
+                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
               ]
             }
           ]
@@ -320,14 +328,35 @@
     "second grade": {
       "beats": [
         {
+          "note": "along the avenue, slower for the corner, and right into the museum’s street, this time with the blinker on",
           "together": [
             {
               "inOrder": [
-                {"pause":4},
-                {"move":"drive","thing":"suv","via":[[60,-8.45],[40,-8.5],[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":65,"engine":"audio/car-engine.wav","brakes":"audio/car-brakes.mp3"}
+                {"pause":4.4},
+                {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
+                {
+                  "together": [
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                  ]
+                }
               ]
             },
-            {"inOrder":[{"pause":8.5},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [
                 {"move":"face","face":"calm"},
@@ -335,10 +364,10 @@
                 {"speaker":"carter","line":"Sister Margaret said fruit and flowers."},
                 {"speaker":"director","line":"That was a long time ago."},
                 {"move":"face","face":"angry"},
-                {"together":[{"speaker":"carter","line":"Either the nun lied to me, or you did."},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46],"pose":"pinch","turn":-10},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.145, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46]},{"move":"reach","thing":"right arm","inFront":[0.21000000000000002, -0.145, 0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2, -0.11, 0.46]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]},
+                {"speaker":"carter","line":"Either the nun lied to me, or you did."},
                 {"heart":"lose"},
                 {"move":"face","face":"worried"},
-                {"together":[{"speaker":"carter","line":"You’re takin’ years off my life, you know that?"},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18000000000000002, -0.165, 0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]}
+                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
               ]
             }
           ]
@@ -349,25 +378,45 @@
     "out to lunch": {
       "beats": [
         {
+          "note": "along the avenue, slower for the corner, and right into the museum’s street, this time with the blinker on",
           "together": [
             {
               "inOrder": [
                 {"pause":1.5},
-                {"move":"drive","thing":"suv","via":[[60,-8.45],[40,-8.5],[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":65,"engine":"audio/car-engine.wav","brakes":"audio/car-brakes.mp3"}
+                {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
+                {
+                  "together": [
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                  ]
+                }
               ]
             },
-            {"inOrder":[{"pause":6},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
             {
               "inOrder": [
                 {"pause":1.4},
                 {"speaker":"carter","line":"Hello?"},
-                {"move":"reach","thing":"right arm","inFront":[0.27,-0.03,0.27],"pose":"pinch","turn":38},
-                {"together":[{"sound":"audio/ear-taps.mp3"},{"inOrder":[{"move":"reach","thing":"right arm","inFront":[0.295,-0.025,0.26],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.27,-0.03,0.27],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.295,-0.025,0.26],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.27,-0.03,0.27],"hurry":true}]}]},
+                {"pause":1.3},
                 {"move":"face","face":"angry"},
-                {"together":[{"speaker":"carter","line":"I ask one question, the whole CIA goes to lunch."},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]},
+                {"speaker":"carter","line":"I ask one question, the whole CIA goes to lunch."},
                 {"heart":"lose"},
                 {"move":"face","face":"worried"},
-                {"together":[{"speaker":"carter","line":"You’re takin’ years off my life, you know that?"},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18000000000000002, -0.165, 0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17, -0.13, 0.44]},{"pause":0.35},{"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}]}]}
+                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
               ]
             }
           ]
@@ -377,26 +426,24 @@
     },
     "a spot": {
       "beats": [
-        {"move":"face","face":"calm"},
-        {"move":"carry"},
-        {"move":"hide","thing":"taxi coming the other way"},
-        {"move":"hide","thing":"van coming the other way"},
         {
-          "note": "his hand shows what luck this is",
+          "note": "round the corner is the museum's street: slowly past the bridge light and in to the curb; the valet steps up",
           "together": [
-            {"move":"look","at":[-1.1,1.35,0]},
-            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"Look at this. A spot. Right in front."}]},
-            {
-              "inOrder": [
-                {"pause":0.35},
-                {"move":"reach","thing":"right arm","inFront":[0.2,-0.13,0.46],"pose":"drop"},
-                {"move":"reach","thing":"right arm","inFront":[0.21,-0.165,0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2,-0.13,0.46]},
-                {"pause":0.5}
-              ]
-            }
+            {"move":"face","face":"calm"},
+            {"move":"drive","thing":"suv","via":[[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":36,"bends":28},
+            {"sound":"audio/car-pulls-up.mp3"},
+            {"inOrder":[{"pause":0.5},{"speaker":"carter","line":"Look at this. A spot. Right in front."}]},
+            {"inOrder":[{"pause":0.9},{"move":"look","at":"toward the museum"},{"pause":1.2},{"move":"look","at":"road ahead"}]},
+            {"inOrder":[{"pause":1.7},{"move":"slide","thing":"valet","to":[-0.72,-4.32]}]},
+            {"inOrder":[{"move":"appear","thing":"taxi coming the other way"},{"move":"cruise","thing":"taxi coming the other way","speed":37}]}
           ]
         },
+        {"move":"carry"},
+        {"move":"hide","thing":"taxi coming the other way"},
+        {"move":"hide","thing":"traffic 1"},
+        {"move":"hide","thing":"traffic 2"},
+        {"move":"hide","thing":"traffic 3"},
+        {"move":"hide","thing":"traffic 4"},
         {
           "together": [
             {"speaker":"carter","line":"Back home I’d be circlin’ till Thursday."},
