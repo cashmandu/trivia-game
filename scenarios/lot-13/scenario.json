@@ -16,7 +16,8 @@
     "auctioneer": {"name":"Auctioneer","color":"#e84122"},
     "guard": {"name":"Guard","color":"#9ccf8a"},
     "gallery guard": {"name":"Guard","color":"#ff6f7d"},
-    "buyer": {"name":"Buyer","color":"#fff1cc"}
+    "buyer": {"name":"Buyer","color":"#fff1cc"},
+    "elevator": {"name":"Elevator","color":"#a9c9f2"}
   },
   "pools": {
     "greeting": [
