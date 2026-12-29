@@ -5080,7 +5080,7 @@
           "at": [-37.68,3.02,20.08],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":7,"strength":0.4,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":7,"strength":0.75,"up":0.07,"color":"#ffe9cb"}
         },
         "north-east bulb": {
           "label": "Light bulb",
@@ -5089,7 +5089,7 @@
           "at": [-37.68,3.02,26.32],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":7,"strength":0.7,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":7,"strength":0.85,"up":0.07,"color":"#ffe9cb"}
         },
         "pedestal spot 1": {
           "label": "Spotlight",
@@ -5160,7 +5160,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":"shell painting's place","evenly":"shell painting's place","spread":34,"reach":5,"strength":0.6,"bounce":0,"color":"#ffe9cb"}
+          "light": {"aim":"shell painting's place","evenly":"shell painting's place","spread":34,"reach":5,"strength":0.95,"bounce":0,"color":"#ffe9cb"}
         },
         "shell painting spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
@@ -5291,15 +5291,6 @@
           "eyes": [[44,15,1],[49,15,1]],
           "changes": [{"from":"art/gallery-guard.png","to":"art/gallery-guard-raise.png","art":"art/gallery-guard-to-raise.png","frames":14},{"from":"art/gallery-guard-raise.png","to":"art/gallery-guard-soft.png","art":"art/gallery-guard-raise-to-soft.png"}]
         },
-        "hand with cloth": {
-          "label": "Hand with a cloth",
-          "shape": "model",
-          "size": [0.681,0.57,0.233],
-          "at": [-38.2,0,23.2],
-          "color": "#d8d3c6",
-          "model": "models/hand-with-cloth.json",
-          "hidden": true
-        },
         "dealer": {
           "label": "Dealer",
           "crisp": true,
@@ -5350,7 +5341,7 @@
           "label": "Lamp",
           "shape": "model",
           "size": [0.782,1.947,0.26],
-          "at": [-40.12,22.2],
+          "at": [-41.1,22.17],
           "facing": "east",
           "color": "#ffd58a",
           "model": "models/lamp-moon.json",

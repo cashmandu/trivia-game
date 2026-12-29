@@ -10,7 +10,7 @@ export default {
     speed: { type: 'number', default: 4, about: 'metres per second' },
     size: { type: 'number', default: 0.08, about: 'size of a typical piece, in metres' },
     lasts: { type: 'number', about: 'seconds until a typical piece is gone, such as a spark that goes out; leave out for pieces that stay' },
-    form: { type: 'choice', choices: ['chip', 'leaf', 'ball', 'drop', 'strip'], about: 'what each piece looks like without art: a square chip, a leaf that turns over as it flies, something round, a drop that leaves a stain where it lands, or a strip as from a paper shredder, whose size is its length. A chip if left out' },
+    form: { type: 'choice', choices: ['chip', 'leaf', 'ball', 'drop', 'strip', 'shard'], about: 'what each piece looks like without art: a square chip, a shard of glass that spins and flashes, a leaf that turns over as it flies, something round, a drop that leaves a stain where it lands, or a strip as from a paper shredder, whose size is its length. A chip if left out' },
     flutters: { type: 'number', about: 'for paper, leaves and feathers: how fast they sink once the air has stopped them, in metres a second, such as 1. They fly less far, so give them more speed. Leave out for what falls with its weight' },
     wet: { type: 'flag', about: 'true for drops, which are gone where they land' },
     bounces: { type: 'number', about: 'how much of its speed a piece keeps when it hits the ground, 0 to 1; sparks and gravel do' },

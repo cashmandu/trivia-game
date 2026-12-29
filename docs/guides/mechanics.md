@@ -137,11 +137,13 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Getting in or out of a car, sitting down, lying back | `duck`, `recline` | `duck` to sit down first, then `recline` |
 | Something falls, is thrown, is launched | `fall`, `throw`, `launch`, `drop` | Aim at `"camera"` to hit the lens |
 | Something breaks | `shatter`, `burst`, `shower` | Pieces bounce, land and lie there. In water some float. Loose bits lie on the floor, and on things that have `catches` |
+| Glass | `burst` with `"form": "shard"` and `bounces` 0.35, in the picture in which the whole thing is hidden | Splinters spin, flash as they turn, and stay on the floor. 120 of 4 to 5 cm are a lamp the size of a head |
 | Paper, leaves, feathers | `burst` and `shower` with `flutters`, `flutter` for one sheet | The air stops them at once, and they sink about a metre a second, turning over |
 | Something tips, swings, spins, rolls | `topple`, `swing`, `spin`, `tilt`, `ricochet`, `roll` | |
 | The person on the feed is knocked over | `tumble`, `keel`, `sink` | |
 | They get up again | `rise` | A line fits well before it, while they lie there |
 | The lens gets dark, wet, bloody, cracked or burnt | `cover` | |
+| A plastic bag goes over their head | `bag` | They look out through it, and it crinkles with every breath |
 | A shot, lightning, headlights | `flash` | |
 | Something is held up to the lens | `hold` | For somebody else's hand or a map. Carter's own hands use `reach` |
 | Going along with something | `carry`, `hang` | A thing by a thing, or the camera by a car, a hook, a crate |
@@ -171,7 +173,7 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `lilies` | The bridge breaks and piranhas come | Planks `sink` a little and hold; then each one `shatter`s; `sink` for the camera; `swarm` with `bite`; `spill` colours the water; up once for a line, and down again |
 | `canvas` | She is rolled in canvas | Two rollers come out of the wall and go round her twice. `bundle` lets a length of cloth come off each, which closes in on her while it gets dark. The next scene starts on another spot, high up on the wall |
 | `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper strips that stay lying on the press, which `catches` them; the flat print of her gloves `flutter`s down onto it, and she steps closer to see |
-| `sleeping cloth` | Put to sleep | Somebody else's hand is `hold`ed over the lens; `cover` dark comes and goes like eyelids; `keel` |
+| `over her head` | Put to sleep | Somebody behind her pulls a plastic `bag` over her head; `cover` dark comes and goes like eyelids; `keel` |
 | `think quick` | A bomb | `throw` at the camera and `carry` in the hands; `flash`, `burst`, `cover` fire; on her back under a swinging chandelier |
 | `crocodile` | A crocodile | The crate's lid rattles (`swing`) and opens; a low `throw`, a `slide` up the aisle, a `throw` at the camera |
 | `claim ticket` | Hung up among coats | She is `carry`ed by an invisible hook that `slide`s along; coats are carried by the same hook |
@@ -185,6 +187,7 @@ Lot 13 has the same disasters, some of them built anew, and these scenes of its 
 | Scene | What happens | Recipe |
 | --- | --- | --- |
 | `to the elevator`, `going up`, `arrival` | An elevator ride from one floor to another | The same elevator stands in three rooms: `lobby`, `elevator` for the ride, and `museum`. All its pieces are `on` one thing called `elevator`, so only the place of that one differs. The doors `slide` shut, and the room changes while she looks at them. For that to stay unseen, the elevator, its lamps and her place in it are exactly the same in all three, and so is the street behind the glass in the first two. The elevator never moves: everything outside is `on` or stands with one thing called `city`, which `slide`s 25 m down, as far as the museum's top floor is over the street. The number over the doors is one thing for each floor. When the words of the ride change, make that `slide` and the pauses between the floors fit them, and [make the music and the hum again](../../workshop/archive/README.md#the-rest) |
+| `hot brakes` | An airbag | `swell` from a tenth with `hits`, in two pictures, and the lamp in the car's roof comes on. Then `swell` down slowly, with `steam` |
 | `the handbag` | A dog and a lady fight over a bag | One take in four parts, played with `act`. [How takes are made](animation.md#takes-when-bodies-and-things-touch) |
 | `the banana`, `a woman of taste`, `philistine` | A banana is peeled off a wall and eaten, and a fresh one is taped up | Two takes. In the first, both of Carter's arms play, with a `pose` for each picture, and an arm with a `strip` of its own holds the banana while it is peeled and bitten. The tape is a model with `shapes` from flat to peeled off. In the second, the guard's `strip` plays in the plane of the wall, and the banana and the tape are models that go from his hand to the canvas. When Carter tapes one up herself, `putting one back` is the start of the first take, backwards. The fresh one comes out of her purse: `her purse` is a take that has only pictures, in parts for the flap that opens, the front that bulges, the banana that comes out and the flap that shuts, and the scene moves both hands with `reach` meanwhile |
 | `sold`, `gone with the bed` | The buyer steals the bed | He `slide`s onto the stage with a `leap`, then `push` `by` him, with heights in `via` for the ramp and `rollingOut` at the end. The next room picks the bed up with `rollingIn` |

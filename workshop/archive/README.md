@@ -32,6 +32,7 @@ In the order they were made, so later is better.
 
 | Folder | What it is good for |
 | --- | --- |
+| `guard_fist.py` | Turn a black glove into a bare hand with another cuff and sleeve |
 | `batch-1/` | The first 53 pictures. `px.py` is where the way of making pixels comes from, `looks.py` recolours guests, `rooms.py` flattens walls and floors, `cream_joint.py` makes two wall pictures meet without a seam |
 | `batch-2/` | `wardrobe.py`: eight people in many outfits, and who wears what |
 | `batch-3/` | `puppet.py`, `walks.py`: steps built from a standing picture |
