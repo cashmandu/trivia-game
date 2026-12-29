@@ -53,6 +53,18 @@ test('a look that lasts longer is not a slower one: the eyes stay on whatever it
   for (const i of [8, 20, 36]) assert.ok(Math.abs(ways[i] - target(i / 12)) < 0.5, `picture ${i}: ${ways[i]}`);
 });
 
+test('a look at what they look at already lets the eyes follow it from the start', () => {
+  for (const seconds of [0.1, 0.41, 2]) {
+    const stage = stageIn({ lifelike: true }, { ball: { size: [0.2, 0.2], at: [0, 5] } });
+    Object.assign(stage.camera, stage.camera.anglesTo(stage.place('ball')));
+    const ways = yaws(stage, { move: 'look', at: 'ball', seconds }, (time) => {
+      stage.thing('ball').at = [time, 1.5, 5];
+    });
+    assert.ok(ways.every(Number.isFinite), `${seconds} seconds: ${ways}`);
+    if (seconds > 0.3) assert.ok(Math.abs(ways.at(-1) - (Math.atan2((ways.length - 1) / 12, 5) * 180) / Math.PI) < 0.5, `${seconds} seconds: ${ways}`);
+  }
+});
+
 test('on a winding way they turn into the bends without swinging back and forth', () => {
   const swings = (room) => {
     const ways = yaws(stageIn(room), { move: 'walk', to: [0.3, 9], via: [[0.8, 2], [0, 4], [0.8, 6]] });
