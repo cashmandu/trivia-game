@@ -5742,7 +5742,7 @@
           "tip": 126,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":12,"strength":1.9,"color":"#fff6e6","aim":[-28,2.4,5.2],"spread":100,"up":-0.1,"bounce":0.5}
+          "light": {"reach":12,"strength":1.9,"color":"#fff6e6","aim":[-28,2.4,5.2],"spread":100,"up":-0.1,"bounce":0}
         },
         "klimt hallway arch": {"label":"Klimt hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,16.8],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
         "monet hallway arch": {"label":"Monet hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,29.6],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
