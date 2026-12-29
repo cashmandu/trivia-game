@@ -30,6 +30,7 @@ export default {
       camera.yaw = turnBetween(yaw, end.yaw, tipped);
       camera.pitch = between(pitch, end.pitch, tipped);
       camera.lean = between(lean, slip < 0 ? -90 : 90, tipped);
+      if (t >= 1) stage.hitGround();
     };
   },
 };

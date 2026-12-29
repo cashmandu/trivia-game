@@ -5,10 +5,12 @@
 // the lens go on top, pixel for pixel, and stay sharp.
 
 import { Cinematic } from './cinematic.js';
+import { FINE, dazzled } from './lifelike.js';
 import { lampsIn } from './lighting.js';
 import { Renderer } from './renderer.js';
 
 const LOOKS = 2; // side by side in a pixel, and as many one above the other
+const EIGHTHS = 8; // steps in which the picture goes up and down with a breath, for each of those looks
 
 export class SmoothRenderer {
   constructor(width, height) {
@@ -23,17 +25,23 @@ export class SmoothRenderer {
     const plain = lamps.map((lamp) => ({ ...lamp })); // as they are before the room notes on them what they see
     fine.drawRoom(stage, art, { lamps });
     over.view = stage.camera.view(over.surface.width, over.surface.height);
-    averaged(fine, over);
+    const { shift = 0, glare = 1 } = stage.camera.felt ?? {};
+    averaged(fine, over, Math.round((-shift / FINE) * EIGHTHS));
     if (stage.room.cinematic) {
       this.cinematic ??= new Cinematic(over.surface.width, over.surface.height);
       this.cinematic.draw(fine, over, stage);
     }
-    return over.drawOver(stage, art, { ...options, lamps: plain });
+    const picture = over.drawOver(stage, art, { ...options, lamps: plain });
+    dazzled(picture, glare);
+    return picture;
   }
 }
 
-/** Fill a picture with the averages of one twice its size. What a pixel shows, and how far away, goes by the nearest of the four. */
-function averaged(from, to) {
+/**
+ * Fill a picture with the averages of one twice its size. What a pixel shows, and how far away, goes by the nearest of the four.
+ * lower: how many eighths of a row of the large picture further down each pixel looks, up to one row either way.
+ */
+function averaged(from, to, lower = 0) {
   const { width, height, pixels } = to.surface;
   const { pixels: fine, width: wide } = from.surface;
   const { depth, owner } = from;
@@ -51,6 +59,26 @@ function averaged(from, to) {
       if (depth[d] > depth[nearest]) nearest = d;
       to.depth[index] = depth[nearest];
       to.owner[index] = owner[nearest];
+    }
+  }
+  if (lower) moved(from.surface, to.surface, lower);
+}
+
+/** The same colours for a picture that has gone up by a part of a row of the large one, or down. Three rows of that show in each pixel then. */
+function moved({ width: wide, height: high, pixels: fine }, { width, height, pixels }, lower) {
+  const up = lower < 0 ? 1 : 0; // whether the row above is one of the three, or the one below
+  const third = up ? EIGHTHS + lower : lower; // how much of the last of them shows, and of the first the rest
+  const first = EIGHTHS - third;
+  for (let y = 0; y < height; y++) {
+    const top = Math.max(0, y * LOOKS - up) * wide;
+    const middle = (y * LOOKS + 1 - up) * wide;
+    const last = Math.min(high - 1, y * LOOKS + 2 - up) * wide;
+    for (let x = 0; x < width; x++) {
+      const i = x * LOOKS;
+      const [a, b, c, d, e, f] = [fine[top + i], fine[top + i + 1], fine[middle + i], fine[middle + i + 1], fine[last + i], fine[last + i + 1]];
+      const redBlue = ((a & 0xff00ff) + (b & 0xff00ff)) * first + ((c & 0xff00ff) + (d & 0xff00ff)) * EIGHTHS + ((e & 0xff00ff) + (f & 0xff00ff)) * third + 0x100010;
+      const green = ((a & 0xff00) + (b & 0xff00)) * first + ((c & 0xff00) + (d & 0xff00)) * EIGHTHS + ((e & 0xff00) + (f & 0xff00)) * third + 0x1000;
+      pixels[y * width + x] = (0xff000000 | ((redBlue >>> 5) & 0xff00ff) | ((green >>> 5) & 0xff00)) >>> 0;
     }
   }
 }

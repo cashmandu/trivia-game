@@ -28,6 +28,7 @@ const failure = (explainFrom) => ({ beats: [{ move: 'cover', with: 'dark' }], re
 test('the checkpoint is the last line before the question, with the room and desk as they were', () => {
   const game = template();
   autoplay(game, [], ({ player }) => player.show.subtitle?.line === 'Password. Be quick.');
+  game.update(1 / 12); // the player breathes, so the same moment has to be compared
   const [before, happened] = [picture(game), [...game.desk.happened]];
   autoplay(game, ['A'], atEnding);
   game.key('1');

@@ -4,6 +4,7 @@
 import { CAMERA } from './config.js';
 
 const NEAR = 0.05;
+const NOTHING = { at: [0, 0, 0], pitch: 0, lean: 0 };
 
 export const toRadians = (degrees) => (degrees * Math.PI) / 180;
 export const toDegrees = (radians) => (radians * 180) / Math.PI;
@@ -17,23 +18,26 @@ export class Camera {
     this.pitch = 0; // degrees, up is positive
     this.lean = 0; // degrees the head hangs to the right; 90 is lying on that side
     this.carried = null; // what the person is riding on
+    this.felt = null; // what their body adds to the view by itself, in a room that is lifelike
   }
 
   get eye() {
     return [this.at[0], this.at[1] + this.eyeHeight, this.at[2]];
   }
 
-  /** Where the picture is taken from, and what the body goes along with: the eyes with the bob of a walk. */
+  /** Where the picture is taken from, and what the body goes along with: the eyes with the bob of a walk, and with what their weight does. */
   get viewpoint() {
     const [x, y, z] = this.eye;
-    return [x, y + this.bob, z];
+    const [east, up, north] = (this.felt ?? NOTHING).at;
+    return [x + east, y + this.bob + up, z + north];
   }
 
   /** Everything the renderer needs for one frame, worked out once. */
   view(width, height) {
     const yaw = toRadians(this.yaw);
-    const pitch = toRadians(this.pitch);
-    const lean = toRadians(this.lean);
+    const felt = this.felt ?? NOTHING;
+    const pitch = toRadians(this.pitch + felt.pitch);
+    const lean = toRadians(this.lean + felt.lean);
     return {
       eye: this.viewpoint,
       sinYaw: Math.sin(yaw),

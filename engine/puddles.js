@@ -153,7 +153,7 @@ function surroundings(renderer, stage, art, lamps, puddle) {
   for (const lamp of lamps) if (Math.hypot(lamp.x - x, lamp.z - z) < lamp.reach + FAR) now.push(...lamp.tint);
   if (now.length === kept.before.length && now.every((value, i) => value === kept.before[i])) return kept.small;
   kept.before = now;
-  const from = Object.assign(Object.create(Object.getPrototypeOf(camera)), camera, { at: [x, y - camera.eyeHeight, z], bob: 0, yaw: 0, pitch: 90, lean: 0 });
+  const from = Object.assign(Object.create(Object.getPrototypeOf(camera)), camera, { at: [x, y - camera.eyeHeight, z], bob: 0, yaw: 0, pitch: 90, lean: 0, felt: null });
   from.view = (width, height) => ({ ...Object.getPrototypeOf(camera).view.call(from, width, height), focal: width / 2 / WIDE });
   kept.small.drawRoom(Object.assign(Object.create(stage), { camera: from, things, bits: [], warp: null }), art, { lamps, shows: () => true });
   return kept.small;

@@ -27,11 +27,13 @@ export default {
         const angle = (over * Math.PI) / 2; // the body turns about the heels
         camera.at = [between(from[0], x, Math.sin(angle)), between(lying, from[1], Math.cos(angle)), between(from[2], z, Math.sin(angle))];
         camera.pitch = between(pitch, facing, between(over, 1, back * settle(Math.min(1, t / BLOW))));
+        if (t >= 1) stage.hitGround();
       };
     }
     return (t) => {
       camera.at = [between(from[0], x, settle(t)), between(from[1], lying, gravity(t)), between(from[2], z, settle(t))];
       camera.pitch = t < 1 ? between(pitch, facing - Math.round(turns) * 360, settle(t)) : facing;
+      if (t >= 1) stage.hitGround();
     };
   },
 };

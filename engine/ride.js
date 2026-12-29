@@ -89,7 +89,7 @@ function owned([x, y, z], yaw) {
 }
 
 /** One step of something that is pulled to a goal, and pressed no further than `most`. */
-function sprung(at, speed, goal, { spring, damping, most }, seconds) {
+export function sprung(at, speed, goal, { spring, damping, most }, seconds) {
   speed += ((goal - at) * spring - speed * damping) * seconds;
   at += speed * seconds;
   return Math.abs(at) > most ? [clamp(at, most), -speed * BUMP] : [at, speed];
