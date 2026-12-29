@@ -1,5 +1,7 @@
 // Watches a scenario being played and says where a movement breaks the rules in
 // moves/README.md: too fast, jerky, or two at once pulling the same thing about.
+// It also says when a sum went wrong and there is no telling where the view is:
+// drawing such a picture takes half a minute, and the game stands still.
 
 import { turnBetween } from '../engine/camera.js';
 import { FRAMES_PER_SECOND } from '../engine/config.js';
@@ -44,8 +46,13 @@ export function watchMovement(problem) {
 
   /** Once a frame: does the view whip round or jerk, whatever the reason? */
   function frame({ stage, player }) {
-    const { yaw, pitch } = stage.camera;
+    const { yaw, pitch, lean, body = yaw, eye } = stage.camera;
     const turning = busy.get('the view');
+    if (![yaw, pitch, lean, body, ...eye].every(Number.isFinite)) {
+      problem(`scene "${player.sceneId}": the view is not a number any more, so the game stands still${turning ? `. The last move that turned it is ${turning.what}` : ''}`);
+      before = null;
+      return;
+    }
     const now = { yaw, pitch, time: stage.time, scene: player.sceneId, speed: 0 };
     // A new scene may put them somewhere else at once, which is a cut and not a movement.
     const passed = before?.scene === player.sceneId ? stage.time - before.time : 0;

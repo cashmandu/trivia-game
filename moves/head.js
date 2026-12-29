@@ -69,6 +69,10 @@ const tooFar = (t) => (t > FROM && t < 1 ? Math.sin((Math.PI * (t - FROM)) / (1 
 /**
  * How far a turn has got that is given a time of its own. A real head doesn't
  * get slower by that: it is there as soon as usual, and the eyes stay on what
- * they look at for the rest, wherever it goes.
+ * they look at for the rest, wherever it goes. If they look at it already, that
+ * is no turn and takes no time, but whatever it is may be about to move.
  */
-export const turnIn = (head, usual, seconds) => (head.own && seconds > usual ? (t, degrees) => head.amount(Math.min(1, (t * seconds) / usual), degrees) : head.amount);
+export function turnIn(head, usual, seconds) {
+  const takes = usual || head.starting;
+  return head.own && seconds > takes ? (t, degrees) => head.amount(Math.min(1, (t * seconds) / takes), degrees) : head.amount;
+}
