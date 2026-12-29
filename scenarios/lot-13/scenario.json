@@ -2660,7 +2660,7 @@
           "together": [
             {"speaker":"carter","line":"In THESE?"},
             {"inOrder":[{"pause":0.35},{"sound":"audio/heels-running-12-steps.mp3"}]},
-            {"move":"walk","via":[[-61.2,15.1],[-61.3,11.6],[-61.8,9]],"to":[-62,7.4],"look":[-62,1.5,5.8],"hurry":true}
+            {"move":"walk","via":[[-61.2,15.1],[-61.3,11.6],[-61.8,9]],"to":[-62,6.8],"look":[-62,1.5,5.8],"hurry":true}
           ]
         }
       ],
