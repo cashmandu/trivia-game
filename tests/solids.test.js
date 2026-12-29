@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { imageArt, modelArt } from '../engine/assets.js';
 import { Renderer } from '../engine/renderer.js';
-import { brokenUp, fromAfar, inItsColor, problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
+import { brokenUp, fromAfar, inItsColor, litUp, problemsWith, puffedUp, solidFrom } from '../engine/solids.js';
 import { Stage } from '../engine/stage.js';
 import { CLEAR, Surface, color } from '../engine/surface.js';
 
@@ -324,6 +324,52 @@ test('a "shade" is the light painted on a part in its own color', () => {
   const { paints } = inItsColor(solid, '#c08040');
   assert.deepEqual([...new Set(paints)], [color('#c08040'), color('#608000')]);
   assert.match(problemsWith({ parts: [{ block: [1, 1, 1], color: '#ffffff', shade: '#808080' }] })[0], /"shade" if its color is "own"/);
+});
+
+const car = {
+  size: [2, 1.5, 4],
+  parts: [
+    { block: [1.8, 1, 3.8], color: '#203040' },
+    { ball: [0.1, 0.1, 0.04], at: [0.7, 0.6, -1.9], color: '#dfe4e6', lit: '#fff6de', mirrored: true },
+    { skin: [[[-0.85, 0.7, 1.92], [0.85, 0.7, 1.92]], [[-0.85, 0.8, 1.92], [0.85, 0.8, 1.92]]], color: '#8a1014', lit: '#ff3a2a' },
+  ],
+};
+
+test('the "lit" parts of a model shine once its lamps are on, and dazzle more than anything else that glows', () => {
+  assert.deepEqual(problemsWith(car), []);
+  const out = solidFrom({ ...car, simpler: true });
+  const on = litUp(out);
+  assert.equal(litUp(out), on, 'made once');
+  assert.ok(out.glows.every((glow) => glow === 0) && !out.shining);
+  const lamps = [...on.glows.keys()].filter((i) => on.glows[i]);
+  assert.deepEqual(new Set(lamps.map((i) => on.paints[i])), new Set([color('#fff6de'), color('#ff3a2a')]));
+  assert.ok(lamps.every((i) => on.glows[i] > 1 && on.glows[i] % 2 === 1));
+  const strongest = (paint) => Math.max(...lamps.filter((i) => on.paints[i] === color(paint)).map((i) => on.glows[i]));
+  assert.ok(strongest('#fff6de') > 1.5 * strongest('#ff3a2a'), 'a red one less than a white one');
+  const places = on.shining.map(({ at, ahead }) => [...at.map((value, i) => Math.round(value * car.size[i] * 10) / 10), ahead]);
+  assert.deepEqual(places, [[0.7, 0.6, -1.9, -1], [-0.7, 0.6, -1.9, -1], [-0.8, 0.8, 1.9, 1], [0.8, 0.8, 1.9, 1]], 'one that goes all the way across shines at both ends');
+  assert.equal(fromAfar(on, 5).shining, on.shining, 'also from afar, where the lamps themselves are too small to be drawn');
+  const plain = solidFrom({ size: [1, 1, 1], parts: [{ block: [1, 1, 1] }] });
+  assert.equal(litUp(plain), plain);
+});
+
+test('a lamp that is on can be seen from far away, and only by whoever it shines at', () => {
+  const stage = new Stage({ road: { spots: { here: { at: [0, 0], look: [0, 1, 100] } }, things: { car: { shape: 'model', size: car.size, at: [0, 90], facing: 'south', model: 'car.json', lampsOn: true } } } });
+  stage.enter('road');
+  stage.standAt('here');
+  const art = new Map([['car.json', { solid: solidFrom({ ...car, simpler: true }) }]]);
+  const seen = (paint) => {
+    const renderer = new Renderer(640, 360);
+    renderer.drawRoom(stage, art);
+    return [...renderer.surface.pixels.keys()].filter((i) => renderer.surface.pixels[i] === color(paint) && renderer.glow[i] > 1).length;
+  };
+  assert.ok(seen('#fff6de') >= 12, `${seen('#fff6de')} pixels`);
+  assert.equal(seen('#ff3a2a'), 0);
+  stage.thing('car').yaw += 180;
+  assert.equal(seen('#fff6de'), 0);
+  assert.ok(seen('#ff3a2a') >= 12);
+  stage.thing('car').lampsOn = false;
+  assert.equal(seen('#ff3a2a'), 0);
 });
 
 test('from afar a "simpler" model has fewer parts and points, but the same size', () => {

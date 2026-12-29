@@ -17,11 +17,12 @@ const PARTS = {
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
   skin: { list: true, rows: true, about: 'at least two rows of [east, up, north] points, all rows equally long' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shade', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
+export const SETTINGS = ['at', 'turn', 'color', 'shade', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'lit', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
 
 const OWN = 'own'; // as the color of a part: the one its thing has in stage.json. "shade" is what the light that is painted on it makes of a white wall there
 const AFAR = [0.04, 0.08, 0.16, 0.32]; // metres in a pixel, from which on a "simpler" model leaves out all parts that are narrower
 const STRAIGHT = 0.3; // of a pixel, how far its sheets may then be off
+const DAZZLING = 25; // times as bright as white paint, for a lamp that is on
 
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
@@ -74,6 +75,8 @@ class Mesh {
   threads = []; // what must stay a line however far away it is: { from, to, thick } and the style of its triangles
   owned = []; // the triangles in the thing's own color, by number
   shades = []; // for each of those, what the light painted on it lets through, or null
+  lamps = []; // the triangles of lamps that are out, as [number, the color it shines in once it is on]
+  bulbs = []; // and each of those lamps, as [its first corner, the one after its last, the color]
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
   sheet(rows, { facets, ring = false, loop = false, ...style }) {
@@ -118,12 +121,13 @@ class Mesh {
     this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, own = false, shade = null, texture = null }) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, own = false, shade = null, texture = null, lit = null }) {
     if (art) this.pictured.push(this.paints.length);
     if (own) {
       this.owned.push(this.paints.length);
       this.shades.push(shade);
     }
+    if (lit !== null) this.lamps.push([this.paints.length, lit]);
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
@@ -147,10 +151,10 @@ class Mesh {
   }
 
   /** Turn plain lists into fast ones, sized to fill the box exactly, or to stay where they are in a box of a given size. */
-  finished({ fit = true, within = null } = {}) {
+  finished({ fit = true, within = null, inside = [1, 1, 1] } = {}) {
     if (within) {
       for (let i = 0; i < this.places.length; i++) this.places[i] /= within[i % 3];
-      return { ...this.finished({ fit: false }), size: within };
+      return { ...this.finished({ fit: false, inside: within }), size: within };
     }
     const low = [Infinity, Infinity, Infinity];
     const high = [-Infinity, -Infinity, -Infinity];
@@ -175,6 +179,8 @@ class Mesh {
       pictured: this.pictured,
       owned: this.owned,
       shades: this.shades,
+      lamps: this.lamps,
+      bulbs: this.bulbs.flatMap(([from, to, paint]) => bulbsOf(this.corners.slice(from, to), places, fit ? size : inside, paint)),
       textures: this.laid.length ? this.textures : null,
       laid: this.laid,
       threads: this.threads,
@@ -211,9 +217,13 @@ export function solidFrom({ parts, size, simpler = false }) {
     if (part.stones) speckles.push(masonry(part.stones));
     const texture = textureOf(part);
     const own = paint === OWN;
-    const style = { paint: texture?.plain ?? color(own ? '#c9c2b4' : paint), own, shade: part.shade ?? null, texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
+    const style = { paint: texture?.plain ?? color(own ? '#c9c2b4' : paint), own, shade: part.shade ?? null, texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art, lit: part.lit ? color(part.lit) : null };
     const move = placer(at, turn);
-    const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
+    const make = (change) => {
+      const from = mesh.corners.length;
+      makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
+      if (style.lit !== null) mesh.bulbs.push([from, mesh.corners.length, style.lit]);
+    };
     make((row) => row);
     if (part.thin) {
       const along = lengthwise(part);
@@ -222,6 +232,16 @@ export function solidFrom({ parts, size, simpler = false }) {
     if (part.mirrored) make((row) => row.map(([east, up, north]) => [-east, up, north]).reverse());
   }
   return { ...mesh.finished({ within: size }), speckles, ...(simpler && { fewer: withFewerParts(parts, size) }) };
+}
+
+/** Where a lamp shines from, as spots of light: its middle, or both ends if it goes all the way across. "at" is a share of the size, "half" is metres. */
+function bulbsOf(corners, places, size, paint) {
+  const [east, up, north] = [0, 1, 2].map((k) => corners.map((i) => places[i * 3 + k])).map((all) => [Math.min(...all), Math.max(...all)]);
+  const [wide, tall] = [(east[1] - east[0]) * size[0], (up[1] - up[0]) * size[1]];
+  const half = Math.min(wide, tall) / 2;
+  const ends = [east[0] + half / size[0], east[1] - half / size[0]];
+  const ahead = north[0] + north[1] < 0 ? -1 : 1;
+  return (wide > tall * 3 ? ends : [(east[0] + east[1]) / 2]).map((x) => ({ at: [x, (up[0] + up[1]) / 2, north[ahead < 0 ? 0 : 1]], half, ahead, paint }));
 }
 
 /** For each distance in AFAR a solid of only the parts that are wide enough to see from there. */
@@ -312,6 +332,30 @@ export function inItsColor(solid, own) {
     copies.set(own, { ...solid, paints, threads, fewer });
   }
   return copies.get(own);
+}
+
+/**
+ * How much a lamp that is on glows: twice as many times as it is brighter than
+ * its paint can show, and one, so that it is an odd number like the 1 of all
+ * else that gives light. The halo round it (halo.js) is made of that. A red
+ * lamp has less of it than a white one.
+ */
+export function dazzling(paint, share = 1) {
+  const bright = ((paint & 255) * 0.3 + ((paint >> 8) & 255) * 0.55 + ((paint >> 16) & 255) * 0.15) / 255;
+  return 1 + 2 * Math.max(1, Math.round(DAZZLING * bright * share));
+}
+
+const alight = new WeakMap(); // by solid, the copy with its lamps on
+
+/** A solid with its lamps on: every part that has a "lit" color shines in it. All else is shared. Its simpler copies have the spots of light of the whole one, also of lamps that they leave out. */
+export function litUp(solid, bulbs = solid?.bulbs) {
+  if (!bulbs?.length) return solid;
+  if (!alight.has(solid)) {
+    const [paints, glows] = [solid.paints.slice(), solid.glows.slice()];
+    for (const [face, paint] of solid.lamps) [paints[face], glows[face]] = [paint, dazzling(paint)];
+    alight.set(solid, { ...solid, paints, glows, shining: bulbs, fewer: solid.fewer?.map((copy) => ({ ...copy, solid: litUp(copy.solid, bulbs) })) });
+  }
+  return alight.get(solid);
 }
 
 /** A color as it looks where a white wall would have the color of the shade. */
@@ -507,7 +551,7 @@ function breakUp({ size, places, normals, corners, paints, shines, mirrors, glow
     for (const face of faces) {
       const three = [0, 1, 2].map((k) => corners[face * 3 + k]);
       if (new Set(three.map((corner) => names[corner])).size < 3) continue; // flat as a line, as at the ends of a ball
-      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] === 1, speck: specks[face], glass: glasses[face], texture: textures?.[face] });
+      mesh.face(three.map(add), { paint: paints[face], shine: shines[face], mirror: mirrors[face], glow: glows[face] !== 0, speck: specks[face], glass: glasses[face], texture: textures?.[face] });
       three.forEach((a, k) => {
         const b = three[(k + 1) % 3];
         if (!edges.delete(edge(b, a))) edges.set(edge(a, b), [a, b, paints[face]]);

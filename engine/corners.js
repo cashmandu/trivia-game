@@ -82,7 +82,7 @@ export class Corners {
           away = 1 / d;
           const which = facing[from];
           const shape = normals[which];
-          is = glow[from] === 1 || (shape && shape.upright) ? GIVES : TAKES;
+          is = glow[from] & 1 || (shape && shape.upright) ? GIVES : TAKES;
           if (is === TAKES) {
             let way = ways[which];
             if (!way) {
@@ -236,7 +236,7 @@ export class Corners {
         const away = 1 / d;
         if (away <= BESIDE) continue;
         const from = (y * finer + x) * looks;
-        const shines = (glow[from] === 1) + (glow[from + 1] === 1) + (glow[from + finer] === 1) + (glow[from + finer + 1] === 1);
+        const shines = (glow[from] & 1) + (glow[from + 1] & 1) + (glow[from + finer] & 1) + (glow[from + finer + 1] & 1);
         if (shines === 4) continue;
         const aside = x === 0 ? 0 : x & 1 ? 0.25 : 0.75;
         const ofA = kind[a] === TAKES ? ((1 - aside) * (1 - down) + 0.02) * alike(forward[a], away) : 0;

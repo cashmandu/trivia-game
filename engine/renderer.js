@@ -12,7 +12,7 @@ import { crisped, holeless, shrunk } from './shrink.js';
 import { sharpen } from './crisp.js';
 import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
-import { brokenUp, fromAfar, inItsColor, puffedUp, solidFrom, withPicture } from './solids.js';
+import { brokenUp, dazzling, fromAfar, inItsColor, litUp, puffedUp, solidFrom, withPicture } from './solids.js';
 import { hanging } from './curtains.js';
 import { clothAlong } from './cloth.js';
 import { turned } from './shards.js';
@@ -57,6 +57,7 @@ const ARCH = Array.from({ length: ARCH_HALF * 2 + 1 }, (_, i) => (Math.PI * i) /
 const INSET = 0.01; // metres; where the end of a thick wall meets another wall, the other one shows
 const CUBE = solidFrom({ parts: [{ block: [1, 1, 1] }] }); // the shape of a box
 const LETTERS = '#0b0b12'; // the colour of the letters on a sign
+const [SPOT, BEFORE] = [1.75, 0.2]; // half as wide as a lamp that is on looks at least, in pixels, and the metres it is drawn in front of itself, so that its car doesn't cover it
 const LIT_ALREADY = 2; // in glow, for a sign: the light is in its paint, but it gives none, as what glows does
 const ORNATE = 220; // how many times the size of its dots away a sign with "either" lettering is still ornate
 const FACING = { south: 0, west: 90, north: 180, east: -90 };
@@ -83,7 +84,7 @@ export class Renderer {
     this.still = new Still();
     const size = width * height;
     this.depth = new Float32Array(size);
-    this.glow = new Uint8Array(size); // 1 for what shines by itself, and LIT_ALREADY for signs
+    this.glow = new Uint8Array(size); // 1 for what shines by itself, LIT_ALREADY for signs, and more for a lamp that shines in our eyes; see dazzling() in solids.js
     this.ground = new Uint8Array(size); // floors and the tops of boxes
     this.owner = new Uint16Array(size); // which thing, counted from 1
     this.facing = new Uint16Array(size); // which of this.normals
@@ -448,7 +449,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { size: made, places: still, normals, kept, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art, textures, laid }, camera) {
+  model(thing, { size: made, places: still, normals, kept, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art, textures, laid, shining }, camera) {
     const { view, surface, depth, slopes, hidden, rows } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
@@ -567,7 +568,7 @@ export class Renderer {
           }
           depth[index] = d;
           surface.pixels[index] = texture ? textureAt(texture, x, y, d) : paint;
-          this.glow[index] = thing.glow || glows[face] ? 1 : 0;
+          this.glow[index] = glows[face] || (thing.glow ? 1 : 0);
           this.ground[index] = 0;
           this.owner[index] = this.drawing;
           this.shine[index] = shines[face];
@@ -581,6 +582,43 @@ export class Renderer {
       }
     }
     if (threads) for (const thread of threads) this.thread(thread, seen, places, base, axes, thing);
+    if (shining) for (const bulb of shining) this.spot(bulb, base, axes, thing);
+  }
+
+  /**
+   * A lamp that is on and too small to see from here. Light finds its way to
+   * the eye all the same, so it is drawn as a spot that never gets smaller.
+   */
+  spot({ at, half, ahead, paint }, base, axes, thing) {
+    const { view, surface, depth, slopes } = this;
+    const { width, height } = surface;
+    const place = base.map((value, axis) => value + axes.reduce((sum, way, k) => sum + way[axis] * thing.size[k] * at[k], 0));
+    const toEye = view.eye.map((value, axis) => value - place[axis]);
+    if ((toEye[0] * axes[2][0] + toEye[1] * axes[2][1] + toEye[2] * axes[2][2]) * ahead <= 0) return; // it shines the other way
+    const [right, up, forward] = toView(view, place);
+    const size = (half * view.focal) / forward;
+    if (forward < 1 || size > SPOT * 2) return; // its triangles do
+    const [x, y] = [view.centerX + (right * view.focal) / forward, view.centerY - (up * view.focal) / forward];
+    const d = 1 / (forward - BEFORE);
+    if (x < 0 || y < 0 || x >= width || y >= height || depth[Math.floor(y) * width + Math.floor(x)] >= d) return; // something is in front of it
+    const round = [];
+    for (let py = Math.max(0, Math.floor(y - SPOT)); py < Math.min(height, y + SPOT); py++) {
+      for (let px = Math.max(0, Math.floor(x - SPOT)); px < Math.min(width, x + SPOT); px++) {
+        if (Math.hypot(px + 0.5 - x, py + 0.5 - y) <= SPOT) round.push(py * width + px);
+      }
+    }
+    const share = (Math.PI * SPOT * SPOT) / round.length; // so that it doesn't twinkle as it moves over the pixels
+    const glow = dazzling(paint, Math.sqrt(Math.min(1, size / SPOT)) * share); // the further away, the weaker
+    for (const index of round) {
+      if (depth[index] >= d) continue;
+      depth[index] = d;
+      surface.pixels[index] = paint;
+      this.glow[index] = glow;
+      this.ground[index] = 0;
+      this.owner[index] = this.drawing;
+      this.shine[index] = this.mirror[index] = this.facing[index] = 0;
+      for (let k = 0; k < 3; k++) slopes[index * 3 + k] = toEye[k];
+    }
   }
 
   /**
@@ -634,7 +672,7 @@ export class Renderer {
     this.shape(
       at.map((point, i) => ({ at: point, u: places[corners[i] * 3] + 0.5, v: 1 - places[corners[i] * 3 + 1] })),
       art && paints[face] === CLEAR ? picture(art) : () => paints[face],
-      thing.glow || glows[face] === 1,
+      glows[face] || thing.glow,
     );
   }
 
@@ -1061,7 +1099,8 @@ function solidFor(thing, art, time = 0) {
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
   if (thing.line) return thing.cloth ? hungAlong(thing) : ropeThrough(thing);
-  const made = inItsColor(art.get(thing.model)?.solid, thing.color);
+  const whole = art.get(thing.model)?.solid;
+  const made = inItsColor(thing.lampsOn ? litUp(whole) : whole, thing.color); // in this order, so that the lamps of far away get the car's color round them
   if (made && thing.shaped) return reshaped(thing, made, art);
   if (made ? !made.pictured.length : thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);

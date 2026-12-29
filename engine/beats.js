@@ -42,7 +42,7 @@ export const beatTypes = {
     return (seconds) => {
       elapsed += seconds;
       while (sounds.length && sounds[0][0] <= elapsed) hear(world, ...sounds.shift().slice(1));
-      step(settings.seconds > 0 ? Math.min(1, elapsed / settings.seconds) : 1);
+      step(settings.seconds > 0 ? Math.min(1, elapsed / settings.seconds) : 1, Math.max(0, elapsed - settings.seconds));
       return elapsed >= settings.seconds - 1e-6;
     };
   },

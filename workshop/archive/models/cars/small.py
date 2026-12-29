@@ -76,9 +76,9 @@ def build(color):
     for s in (1, -1):
         a = F(0.43, 0.575)
         ad('lamp ring', dict(ball=[0.215, 0.215, 0.12], at=[r3(s * 0.43), 0.585, r3(a[2] + 0.0)], turn=[0, r3(s * -14), 0], round=14, steps=7, **CHROME))
-        ad('headlight', dict(ball=[0.2, 0.2, 0.06], at=[r3(s * 0.436), 0.585, r3(a[2] - 0.048)], turn=[0, r3(s * -14), 0], round=14, steps=6, color='#fffdf2', glow=True))
+        ad('headlight', dict(ball=[0.2, 0.2, 0.06], at=[r3(s * 0.436), 0.585, r3(a[2] - 0.048)], turn=[0, r3(s * -14), 0], round=14, steps=6, color='#fffdf2', glow=True, lit='#fffdf2'))
         ad('indicator', dict(ball=[0.06, 0.045, 0.05], at=[r3(s * 0.44), 0.435, r3(F(0.44, 0.435)[2] - 0.01)], round=8, steps=5, color='#e88a2a', shine=0.8))
-        ad('back light', dict(ball=[0.075, 0.14, 0.05], at=[r3(s * 0.46), 0.56, 1.50], round=8, steps=6, color='#ff3524', glow=True))
+        ad('back light', dict(ball=[0.075, 0.14, 0.05], at=[r3(s * 0.46), 0.56, 1.50], round=8, steps=6, color='#ff3524', glow=True, lit='#ff3524'))
         ad('mirror', dict(ball=[0.1, 0.1, 0.05], at=[r3(s * 0.70), 0.93, -0.56], round=10, steps=5, **CHROME))
         ad('mirror arm', dict(tube=[[s * 0.64, 0.86, -0.56, 0.02], [s * 0.69, 0.92, -0.56, 0.016]], round=5, steps=1, **CHROME))
         for z in (FR, BK):
@@ -126,7 +126,7 @@ if __name__ == '__main__':
         off = []
         for q in joined(build(color), small_wheel(), (-1.02, 1.0), 0.60):
             q = dict(q)
-            if q.get('glow'): q.pop('glow'); q.update(shine=1, color='#c9c4b4' if q['name'] == 'headlight' else '#7a1a14')
+            if q.get('glow'): q.pop('glow'); q.pop('lit'); q.update(shine=1, color='#c9c4b4' if q['name'] == 'headlight' else '#7a1a14')
             if any(k in q['name'] for k in ('inside', 'seat', 'lining', 'dashboard', 'floor')): continue
             if q.pop('glass', None): q.update(color='#171c20', mirror=0.5)
             off.append(q)
