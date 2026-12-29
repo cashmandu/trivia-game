@@ -5,6 +5,7 @@ What the game is made with. **Nothing here is part of the game**: it never loads
 | Folder | Holds |
 | --- | --- |
 | `tools/` | Filming, timing, speed, twitch and checking tools, and the tools that turn a picture into the game's pixels |
+| `script-page/` | The newest script of Lot 13, line by line, and [the page](script-page/README.md) on which Cashus marks lines |
 | `pictures/` | The original pictures of everybody and everything, and the words they were made with |
 | `archive/` | The scripts that made what is in the game today, to read and learn from |
 
