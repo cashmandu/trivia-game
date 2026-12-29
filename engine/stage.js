@@ -436,6 +436,7 @@ function makeThing(name, def) {
     shape: def.shape ?? 'card',
     model: def.model, // the file with the 3D shape of a "model"
     size: def.size,
+    usual: def.size, // how large it is outside takes, whose pictures may be larger
     color: def.color ?? '#7a8794',
     glow: def.glow ?? false,
     light: def.light ?? null, // for lamps: reach, and maybe color, strength, aim, spread and up
@@ -458,7 +459,7 @@ function makeThing(name, def) {
     swing: def.swing ?? SWING, // degrees it turns to be open; less than 0 is towards whoever is in front
     mount: null, // what it is a part of, and where on it
     with: null, // what it comes and goes with
-    during: def.during ?? null, // the pose of whom it is with that it is only there for
+    during: def.during ?? null, // the pose, or poses, of whom it is with that it is only there for
     part: def.part ?? null, // what it does as a part of a vehicle
     fastest: def.fastest ?? null, // for the needle of a dial, the kilometres an hour at the far end of that dial
     gears: def.gears ?? null, // for the needle of a rev counter, the kilometres an hour at which the car changes up out of each gear

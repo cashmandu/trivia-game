@@ -1,6 +1,6 @@
 """The purple suit's sides that no sheet has: python3 admirer_sides.py <game folder> <out>
 From the side he stands on the leg he stands on as he walks. Half-turned to his right he is the picture of him half-turned to his
-left, flipped, with his pocket square back on his own left."""
+left, flipped, with his pocket square back on his own left. From behind he stands as in the step of his walk in which both feet are down."""
 import sys
 import numpy as np
 sys.path.insert(0, f'{sys.argv[1]}/workshop/tools')
@@ -28,4 +28,7 @@ def quarter_left():
     print('square', len(rows), 'pixels, now at', [int(round(2 * middle - c)) - 7 for c in columns][:6])
     return art[:, ::-1]
 
-px.save(side(), f'{OUT}/admirer-side.png'); px.save(quarter_left(), f'{OUT}/admirer-quarter-left.png')
+def back():
+    return px.shifted(px.load(f'{ART}/admirer-leave.png')[:, 2 * 76:3 * 76], 0, 1)      # on the floor, and no taller than in the steps around it
+
+px.save(side(), f'{OUT}/admirer-side.png'); px.save(quarter_left(), f'{OUT}/admirer-quarter-left.png'); px.save(back(), f'{OUT}/admirer-back.png')

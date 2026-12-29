@@ -30,7 +30,7 @@ Seven questions. A wrong answer kills Carter, except at the three marked "nobody
 
 | # | Where | Question | Right answer | Timer | When it goes wrong |
 | --- | --- | --- | --- | --- | --- |
-| 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening madam, what is your name? | None | He types her answer in as her name. She isn't on the list, so he sounds the alarm and shoots her |
+| 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening madam, what is your name? | None | He types her answer in as her name. She isn't on the list, so he takes her for a spy and shoots her |
 | ½ | Museum hall, upstairs | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | Nobody dies. The admirer despises her |
 | ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | Nobody dies. The guard corrects her |
 | ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | Nobody dies. The couple take her for rich, or thick |

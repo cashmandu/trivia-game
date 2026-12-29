@@ -47,6 +47,8 @@ const SPARE = 0.1; // of its size, for a model that bends
 const SMALLEST_PIECE = 3; // pixels tall; smaller loose bits are plain dots
 const NARROW = 8; // pixels; in a triangle no wider than this, trying them all is quicker than working out where to begin
 const BIG = 2000; // triangles; for a model with more, a second look at whether it can be seen pays off
+const PAPER = 0.002; // metres; a box thinner than this is a sheet, or a picture that was cut out
+const SQUARE_TO = { front: 2, back: 2, right: 0, left: 0, top: 1, bottom: 1 }; // which way the sides of a box look: across, up or deep
 const THREAD = 1.42; // pixels; a square rod thinner than this can slip between two rows of pixels
 const ARCH_HALF = 6; // straight pieces in half a round top
 const ARCH = Array.from({ length: ARCH_HALF * 2 + 1 }, (_, i) => (Math.PI * i) / (ARCH_HALF * 2)).map((turn) => [-Math.cos(turn), Math.sin(turn)]); // its corners, across from -1 to 1 and up from 0 to 1
@@ -105,6 +107,7 @@ export class Renderer {
     const { surface } = this;
     const room = litRoom(stage);
     this.view = stage.camera.view(surface.width, surface.height);
+    this.film = room.cinematic === true;
     this.hidden.clear();
     this.used = 0;
     this.drawing = 0;
@@ -381,7 +384,9 @@ export class Renderer {
     const life = small && thing.shape === 'card' && lifeOf(thing, stage.time, whole.height);
     const living = life && alive(small, mirrored, life, height);
     const paint = living ? living.paint : small ? picture(small, mirrored) : standIn(thing);
+    const thin = this.film ? thinWay(thing.size) : -1;
     const face = (points, side, shade = 1) => {
+      if (thin >= 0 && side && SQUARE_TO[side] !== thin) return; // the edges of a sheet of paper would only show as loose dots
       const own = side && sidePicture(side);
       const tall = side === 'top' || side === 'bottom' ? deep : height;
       const covered = own ? picture(shrunk(own, tall * perMetre, this.narrowed(thing, points, stage.camera, perMetre))) : paint;
@@ -424,7 +429,7 @@ export class Renderer {
   }
 
   /** A 3D model. Its triangles share corners, so work each corner out once. */
-  model(thing, { places: still, normals, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art, textures, laid }, camera) {
+  model(thing, { size: made, places: still, normals, kept, corners, paints, shines, mirrors, glows, specks, glasses, hasGlass, speckles, woven, threads, picture: art, textures, laid }, camera) {
     const { view, surface, depth, slopes, hidden, rows } = this;
     const places = thing.swims ? bentBySwimming(still, thing.swims, thing.size[2] / thing.size[0]) : still;
     // Everything a thing can do to its points is a turn and a shift, so four points tell the whole story.
@@ -445,8 +450,6 @@ export class Renderer {
     const count = places.length / 3;
     const seen = this.numbers(count * 3); // across, down, 1 / distance
     const facing = this.numbers(count * 3);
-    // Stretching a solid one way flattens its slopes the other way.
-    const [[xe, xh, xn], [ye, yh, yn], [ze, zh, zn]] = axes.map((axis, k) => axis.map((value) => value / thing.size[k]));
     for (let i = 0; i < count * 3; i += 3) {
       const x = places[i];
       const y = places[i + 1];
@@ -459,13 +462,11 @@ export class Renderer {
       }
     }
     const inView = hidden.look(seen, paints.length, depth);
-    for (let i = 0; (inView || hasGlass) && i < count * 3; i += 3) {
-      const nx = normals[i];
-      const ny = normals[i + 1];
-      const nz = normals[i + 2];
-      facing[i] = nx * xe + ny * ye + nz * ze;
-      facing[i + 1] = nx * xh + ny * yh + nz * zh;
-      facing[i + 2] = nx * xn + ny * yn + nz * zn;
+    if (inView || hasGlass) {
+      // Slopes are for the size it was made in, those where a piece broke off for a box of 1 by 1 by 1.
+      const turned = this.film && made && !thing.gathers ? (kept ?? count) * 3 : 0;
+      if (turned) turnSlopes(facing, normals, 0, turned, axes, thing.size, made);
+      turnSlopes(facing, normals, turned, count * 3, axes, thing.size);
     }
 
     const tall = height * (view.focal / Math.max(middle[2], view.near));
@@ -980,6 +981,28 @@ function widthOf({ shape, size }, picture, usual) {
 function standInLabel({ label, pose, talking }) {
   const doing = [pose !== 'stand' && pose, talking && 'talking'].filter(Boolean);
   return [label, ...doing].join(': ').toUpperCase();
+}
+
+/** Which way a box is as thin as paper: 0 across, 1 up, 2 deep. -1 for none, and for a wire, which is thin two ways. */
+function thinWay(size) {
+  const thin = size.findIndex((metres) => metres < PAPER);
+  return thin === size.findLastIndex((metres) => metres < PAPER) ? thin : -1;
+}
+
+/**
+ * Which way corners of a model face in the room. Stretching a solid one way
+ * flattens its slopes the other way, so it matters how big it was `made`.
+ */
+function turnSlopes(facing, normals, from, to, axes, size, made = [1, 1, 1]) {
+  const [[xe, xh, xn], [ye, yh, yn], [ze, zh, zn]] = axes.map((axis, k) => axis.map((value) => (value * made[k]) / size[k]));
+  for (let i = from; i < to; i += 3) {
+    const nx = normals[i];
+    const ny = normals[i + 1];
+    const nz = normals[i + 2];
+    facing[i] = nx * xe + ny * ye + nz * ze;
+    facing[i + 1] = nx * xh + ny * yh + nz * zh;
+    facing[i + 2] = nx * xn + ny * yn + nz * zn;
+  }
 }
 
 /** Is it a solid thing with a depth, even before its model has loaded? */

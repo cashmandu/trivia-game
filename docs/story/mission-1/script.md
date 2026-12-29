@@ -56,25 +56,23 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 ## The lobby
 
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, looking up at the globes, then right and left at the lounges, all the way to the counter.*
-
-**Carter:** Oh my God. It smells like money in here.
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, in a wide bend across the compass on the floor. The Director starts to talk as she comes through the front door, and everything up to “Obviously you, idiot.” is said on the way. She looks up at the globes, then left at two guests.*
 
 **Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist.
 
-**Carter** (on her way to the counter): Roger roger.
+*She looks over at the concierge.*
 
-*The concierge types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
+**Carter:** Roger roger.
 
 **Director:** And be careful. They’ve heard there’s a spy coming tonight.
 
-*She looks round at three guests who stand behind the lamp.*
+*Still walking, she looks round at three guests who stand behind the lamp.*
 
 **Carter:** *(whispering)* Ooh. Who?
 
 **Director:** Obviously you, idiot.
 
-*She turns back to the concierge.*
+*She turns back to the concierge and reaches the counter. He types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
 
 **Carter:** Hi! I’m here for the private party. The one upstairs.
 
@@ -113,10 +111,10 @@ The clue is his computer, which has the guest list on it, although she only sees
   - Carter (bubbly): "I’m great!"
   - Concierge (typing it into the guest list): "Miss Great…"
 - **D. How old are you, madam?** Director: "He asked how old you are."
-  - Carter: "Rude. I’m twenty-nine, I know I look younger."
+  - Carter: "Rude. I’m twenty-nine, I know I look a lot younger."
   - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
 
-*He asked for her name, so he takes every wrong answer for it. He looks up from the list and raises his hand.* Concierge: "Wait, you’re not on the list." *He lowers his hand behind the counter to sound the alarm. A bell rings, and a red lamp flashes on the wall behind him.* Concierge: "A spy!!!" *He reaches behind his hip, pulls out a Desert Eagle and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. The alarm stops.* Concierge: "Next, please."
+*He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby.* Concierge: "Next, please."
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, the list was on his side of the computer.
 
@@ -128,7 +126,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Concierge:** You’re on the list. Top floor, Miss Vanderschnoot.
 
-*A small machine on the counter pushes out a black key card, and he points at it.*
+*A small machine on the counter pushes out a black key card.*
 
 **Concierge:** Your key for the elevator. If you see anyone suspicious, do let us know.
 
@@ -140,7 +138,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 **Carter:** *(whispering to the Director, looking down and away)* Okay, we’re in. (G)
 
-*She looks back at the concierge, over her shoulder.*
+*She looks back at the concierge, over her shoulder. He is at his computer again.*
 
 **Carter:** *(still whispering)* Why was he talking like that?
 
@@ -240,15 +238,15 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I love that city
   - Guest: "Educated and dashing! Allow me to show you my yacht. My wife prefers the other one."
   - Carter: "Ew."
   - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
-  - Director (scoffing): "Men."
+  - Director (scoffing), right after him: "Men."
 
-After every wrong answer the guest scoffs and walks back to his group. Guest: "I mistook you for a woman who could read a map." Director: "Weird. Anyways…"
+After every wrong answer the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
 ## A little art
 
-*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there.*
+*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there. The Director goes on talking while she walks.*
 
 **Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
 

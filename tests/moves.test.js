@@ -557,3 +557,13 @@ test('hands on a table are there while the person they belong to holds the pose,
   watch();
   assert.equal(seen.at(-1), false);
 });
+
+test('hands on a table stay there while only the head comes up: in several poses, and on a way that keeps them', () => {
+  const clerk = { size: [1, 1.8], at: [0, 3], idle: true, art: 'types.png', looks: { raise: 'looks.png', wave: 'waves.png' }, changes: [
+    { from: 'types.png', to: 'looks.png', art: 'head-half-way.png', frames: 2, keeps: true }, { from: 'looks.png', to: 'waves.png', art: 'arm-half-way.png', frames: 2 }] };
+  const stage = new Stage({ room: { things: { clerk, hands: { shape: 'panel', size: [0.6, 0.4], at: [0, 1.1, 2.6], tip: -70, art: 'hands.png', with: 'clerk', during: ['stand', 'raise'] } } } });
+  stage.enter('room');
+  const during = (pose) => { start(stage, { move: 'pose', thing: 'clerk', pose, seconds: 0.2 })(1); return Array.from({ length: 6 }, () => { stage.update(1 / 12); return isShown(stage.thing('hands')); }); };
+  assert.deepEqual([...new Set(during('stand')), ...new Set(during('raise')), ...new Set(during('stand')), ...new Set(during('raise'))], [true, true, true, true]);
+  assert.ok(!during('wave').includes(true));
+});

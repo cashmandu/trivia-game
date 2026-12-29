@@ -29,7 +29,7 @@ Empty. In Lot 13 he does four things and nothing else: he walks up, bows slightl
 
 ## Where he is
 
-In Lot 13 he already stands with three other guests as Carter walks in, in front of her on the right, and is turned to her while she looks round. Then he walks straight up to her along her line of sight, so that his face shows the whole way. After a wrong answer he turns round and walks back to them.
+In Lot 13 he already stands with three other guests as Carter walks in, in front of her on the right, and is turned to her while she looks round. Then he walks straight up to her along her line of sight, so that his face shows the whole way. After a wrong answer he turns round and walks back to them, and stays turned to them with his back to her.
 
 ## Pictures
 

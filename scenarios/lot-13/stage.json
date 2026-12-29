@@ -2881,7 +2881,8 @@
           "views": {
             "quarter": {"art":"art/admirer-quarter.png","left":"art/admirer-quarter-left.png"},
             "side": "art/admirer-side.png",
-            "quarterBack": "art/admirer-quarter-back.png"
+            "quarterBack": "art/admirer-quarter-back.png",
+            "back": "art/admirer-back.png"
           },
           "idle": true,
           "settles": 2,
@@ -5047,7 +5048,7 @@
           "at": [-43.62,3.02,20.08],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":6.6,"strength":0.38,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":7,"strength":0.55,"up":0.07,"color":"#ffe9cb"}
         },
         "north-west bulb": {
           "label": "Light bulb",
@@ -5056,7 +5057,7 @@
           "at": [-43.62,3.02,26.32],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":6.6,"strength":0.38,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":7,"strength":0.7,"up":0.07,"color":"#ffe9cb"}
         },
         "south-east bulb": {
           "label": "Light bulb",
@@ -5065,7 +5066,7 @@
           "at": [-37.68,3.02,20.08],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":5.6,"strength":0.38,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":7,"strength":0.4,"up":0.07,"color":"#ffe9cb"}
         },
         "north-east bulb": {
           "label": "Light bulb",
@@ -5074,7 +5075,7 @@
           "at": [-37.68,3.02,26.32],
           "color": "#ffe2a6",
           "model": "models/corner-bulb.json",
-          "light": {"reach":5.6,"strength":0.65,"up":0.07,"color":"#ffe9cb"}
+          "light": {"reach":7,"strength":0.7,"up":0.07,"color":"#ffe9cb"}
         },
         "pedestal spot 1": {
           "label": "Spotlight",
@@ -5145,7 +5146,7 @@
           "tip": 128,
           "color": "#17161b",
           "model": "models/black-track-spot.json",
-          "light": {"aim":"mona lisa","evenly":"mona lisa","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
+          "light": {"aim":"mona lisa's place","evenly":"mona lisa's place","spread":34,"reach":5,"strength":0.45,"bounce":0,"color":"#ffe9cb"}
         },
         "mona lisa spot rod": {"label":"Lamp rod","shape":"model","size":[0.02,0.23,0.02],"at":[-38.2,3.17,23.2],"color":"#17161b","model":"models/spot-rod.json","covers":false},
         "north ceiling lamp": {
@@ -5206,6 +5207,37 @@
           "color": "#8a081c",
           "model": "models/red-curtain.json",
           "gathers": "left"
+        },
+        "red curtain lamp": {
+          "label": "Double lamp",
+          "shape": "model",
+          "size": [0.42,0.1,0.3],
+          "at": [-42.4,2.9,19.85],
+          "facing": "north",
+          "color": "#17161b",
+          "model": "models/double-lamp-arm.json"
+        },
+        "red curtain lamp light 1": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.095,0.18,0.095],
+          "at": [-42.53,2.95,19.985],
+          "facing": "south",
+          "tip": 172,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-42.71,1.2,19.8],"spread":70,"reach":4,"strength":1.3,"bounce":0.1,"color":"#fff3de","within":[-44,19.55,-37,26.7]}
+        },
+        "red curtain lamp light 2": {
+          "label": "Spotlight",
+          "shape": "model",
+          "size": [0.095,0.18,0.095],
+          "at": [-42.27,2.95,19.985],
+          "facing": "south",
+          "tip": 172,
+          "color": "#17161b",
+          "model": "models/black-track-spot.json",
+          "light": {"aim":[-42.09,1.2,19.8],"spread":70,"reach":4,"strength":1.3,"bounce":0.1,"color":"#fff3de","within":[-44,19.55,-37,26.7]}
         },
         "black curtain": {
           "label": "Curtain",
@@ -5289,6 +5321,7 @@
         },
         "study pedestal": {"label":"Pedestal","shape":"model","size":[0.9,1,0.9],"at":[-40.5,23.2],"facing":"east","color":"#dcd8ce","model":"models/white-plinth.json","catches":true},
         "mona lisa": {"label":"Mona Lisa","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","sides":{"front":"art/mona-lisa.png"}},
+        "mona lisa's place": {"label":"Where her lamp shines","shape":"box","size":[0.74,1,0.04],"at":[-40.5,1,23.2],"facing":"east","color":"#97814a","hidden":true},
         "wooden back": {
           "label": "Poplar back",
           "shape": "panel",
@@ -5307,7 +5340,7 @@
           "facing": "east",
           "color": "#ffd58a",
           "model": "models/lamp-moon.json",
-          "light": {"up":1.6,"reach":4.7,"strength":2.2,"color":"#ffdfae"}
+          "light": {"up":1.6,"reach":4.7,"strength":1.2,"color":"#ffdfae"}
         },
         "ceiling painting": {
           "label": "Ceiling painting",
@@ -5344,7 +5377,7 @@
           "facing": "east",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-44,2.48,23.2],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"eye of spheres frame"}
+          "light": {"aim":[-44,2.48,23.2],"spread":150,"reach":3.1,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"eye of spheres frame"}
         },
         "elephant lake frame": {
           "label": "Frame",
@@ -5372,7 +5405,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-41.6,1.53,26.7],"spread":112,"reach":2.7,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"elephant lake frame"}
+          "light": {"aim":[-41.6,1.53,26.7],"spread":150,"reach":3.1,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"elephant lake frame"}
         },
         "lady of flowers frame": {
           "label": "Frame",
@@ -5400,7 +5433,7 @@
           "facing": "south",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-39.25,1.52,26.7],"spread":112,"reach":3.1,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"lady of flowers frame"}
+          "light": {"aim":[-39.25,1.52,26.7],"spread":150,"reach":3.5,"strength":0.95,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"lady of flowers frame"}
         },
         "butterfly mill frame": {
           "label": "Frame",
@@ -5428,7 +5461,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-40.55,1.66,19.7],"spread":112,"reach":2.7,"strength":0.6,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"butterfly mill frame"}
+          "light": {"aim":[-40.55,1.66,19.7],"spread":150,"reach":3.1,"strength":0.6,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"butterfly mill frame"}
         },
         "nothing touches frame": {
           "label": "Frame",
@@ -5456,7 +5489,7 @@
           "facing": "north",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-38.65,1.52,19.7],"spread":112,"reach":3.1,"strength":0.7,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"nothing touches frame"}
+          "light": {"aim":[-38.65,1.52,19.7],"spread":150,"reach":3.5,"strength":0.7,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"nothing touches frame"}
         },
         "ant frame": {
           "label": "Frame",
@@ -5484,7 +5517,7 @@
           "facing": "west",
           "color": "#17161b",
           "model": "models/picture-lamp.json",
-          "light": {"aim":[-37.3,1.32,21.1],"spread":112,"reach":2.7,"strength":0.65,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"ant frame"}
+          "light": {"aim":[-37.3,1.32,21.1],"spread":150,"reach":3.1,"strength":0.65,"up":0.045,"bounce":0.3,"color":"#fff3de","evenly":"ant frame"}
         },
         "burning giraffe pedestal": {
           "label": "Pedestal",
@@ -5603,12 +5636,12 @@
           "covers": false,
           "hidden": true
         },
-        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.65],"color":"#4a4c60","model":"models/iron-screw.json"},
-        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.75],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.61],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.79],"color":"#4a4c60","model":"models/iron-screw.json"},
         "press plate": {
           "label": "Paper press",
           "shape": "model",
-          "size": [0.9,0.2,0.9],
+          "size": [0.88,0.2,0.88],
           "at": [-40.5,0.7,23.2],
           "facing": "east",
           "color": "#5f6478",
@@ -9822,7 +9855,7 @@
         {"text":"0","at":[-3.4,2.33,14.008],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null},
         {"text":"0","at":[-4.15,1.575,14.011],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null}
       ],
-      "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json"},
+      "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json","hands at the computer":"takes/hands-at-the-computer.json"},
       "spots": {
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
         "at the wheel": {"at":[41.1,-8.78],"floor":-0.56,"look":[31.1,-1.09,-8.78]},
@@ -10737,25 +10770,25 @@
           "blink": "art/concierge-list-blink.png",
           "looks": {
             "talk": {"art":"art/concierge-list-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6},
-            "palm": {
-              "art": "art/concierge-list-palm.png",
-              "talk": {"art":"art/concierge-list-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
+            "raise": {
+              "art": "art/concierge-list-looks.png",
+              "frames": 2,
+              "order": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0],
+              "framesPerSecond": 6,
+              "talk": {"art":"art/concierge-list-looks-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
             "grip": {
               "art": "art/concierge-list-types.png",
               "talk": {"art":"art/concierge-list-types-talk.png","frames":3,"order":[0,1,2,1,2,0,1,2,2,1,2,0],"framesPerSecond":6}
-            },
-            "reach": {
-              "art": "art/concierge-list-reach.png",
-              "talk": {"art":"art/concierge-list-reach-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             }
           },
           "changes": [
             {"from":"art/concierge-list.png","to":"art/concierge-list-types.png","art":"art/concierge-list-to-types.png","frames":3},
-            {"from":"art/concierge-list.png","to":"art/concierge-list-reach.png","art":"art/concierge-list-to-reach.png","frames":1},
-            {"from":"art/concierge-list.png","to":"art/concierge-list-palm.png","art":"art/concierge-list-to-palm.png","frames":2}
+            {"from":"art/concierge-list-types.png","to":"art/concierge-list-looks.png","art":"art/concierge-list-to-looks.png","frames":1,"keeps":true}
           ],
-          "strip": {"art":"art/concierge-acts.png","frames":9,"size":[0.94,1.8]},
+          "strip": {"art":"art/concierge-acts.png","frames":8,"size":[0.94,1.8]},
+          "facing": "south",
+          "views": {"side":"art/concierge-side.png"},
           "idle": true,
           "eyes": [[35,10,3],[40,10,4]]
         },
@@ -11095,7 +11128,7 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":6,"strength":0.9,"aim":[-4.8,0,13.1],"spread":165,"bounce":0.15,"up":-0.05}
+          "light": {"color":"#fff2e0","reach":6,"strength":0.9,"aim":[-4.8,0,13.1],"spread":165,"bounce":0,"up":-0.05}
         },
         "lobby reception light": {
           "label": "Light",
@@ -11105,8 +11138,29 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":6.5,"strength":1.05,"aim":[2,0,13.2],"spread":165,"bounce":0.15,"up":-0.05}
+          "light": {"color":"#fff2e0","reach":6.5,"strength":1.05,"aim":[2,0,13.2],"spread":165,"bounce":0,"up":-0.05}
         },
+        "lobby corner light 1": {
+          "label": "Floor lamp",
+          "shape": "model",
+          "size": [0.24,0.03,0.24],
+          "at": [-8.4,0,1.2],
+          "color": "#c0903f",
+          "model": "models/lobby-floor-uplight.json",
+          "covers": false,
+          "light": {"color":"#fff2e0","reach":8,"strength":2.5,"aim":"up","spread":115,"bounce":0}
+        },
+        "lobby corner light 2": {"like":"lobby corner light 1","at":[8.4,0,1.2]},
+        "lobby corner light 3": {"like":"lobby corner light 1","at":[-8.4,0,13]},
+        "lobby corner light 4": {"like":"lobby corner light 1","at":[8.4,0,13]},
+        "lobby wall light 1": {
+          "like": "lobby corner light 1",
+          "at": [-1.4,0,13.2],
+          "light": {"color":"#fff2e0","reach":8,"strength":1.7,"aim":"up","spread":115,"bounce":0}
+        },
+        "lobby wall light 2": {"like":"lobby wall light 1","at":[5.3,0,13.2]},
+        "lobby wall light 3": {"like":"lobby wall light 1","at":[-8.7,0,7.1]},
+        "lobby wall light 4": {"like":"lobby wall light 1","at":[8.6,0,7.1]},
         "lobby shelf light 1": {
           "label": "Light",
           "shape": "box",
@@ -11115,7 +11169,7 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":14,"strength":0.2,"aim":[-4.8,6,12.2],"spread":170,"bounce":0.5}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.35,"aim":[-4.8,6,12.2],"spread":170,"bounce":0}
         },
         "lobby shelf light 2": {
           "label": "Light",
@@ -11125,7 +11179,7 @@
           "color": "#ffe9c4",
           "glow": true,
           "covers": false,
-          "light": {"color":"#fff2e0","reach":14,"strength":0.2,"aim":[2,6,12.2],"spread":170,"bounce":0.5}
+          "light": {"color":"#fff2e0","reach":14,"strength":0.3,"aim":[2,6,12.2],"spread":170,"bounce":0}
         },
         "lobby spot 1": {
           "label": "Lamp",
@@ -11219,9 +11273,23 @@
           "frames": 4,
           "order": [0,1,2,1,0,2,1,2,3,1,2,0,0,1,2,1,3,2,1,0],
           "framesPerSecond": 6,
+          "strip": {"art":"art/concierge-hands-at-work.png","frames":2,"size":[0.66,0.461]},
           "soft": true,
           "with": "concierge",
-          "during": "grip"
+          "during": ["grip","raise"]
+        },
+        "concierge's hand on the mouse": {
+          "label": "Hand",
+          "shape": "panel",
+          "size": [0.2976,0.3446],
+          "at": [1.7718,1.0257,11.0756],
+          "facing": 7.4,
+          "color": "#8a081c",
+          "hidden": true,
+          "strip": {"art":"art/concierge-hand-on-mouse.png","frames":3,"size":[0.2976,0.3446]},
+          "soft": true,
+          "with": "concierge",
+          "during": ["grip","raise"]
         },
         "reception lamp": {
           "label": "Lamp",
@@ -11253,27 +11321,6 @@
           "model": "models/lobby-bell.json",
           "facing": "south",
           "covers": false
-        },
-        "alarm": {
-          "label": "Alarm",
-          "shape": "model",
-          "size": [0.16,0.2,0.16],
-          "at": [4.15,2.3,13.44],
-          "color": "#7c1712",
-          "model": "models/lobby-alarm.json",
-          "facing": "south",
-          "covers": false
-        },
-        "alarm light": {
-          "label": "Alarm",
-          "shape": "model",
-          "size": [0.16,0.2,0.16],
-          "at": [4.15,2.3,13.44],
-          "color": "#ff4a34",
-          "model": "models/lobby-alarm-lit.json",
-          "facing": "south",
-          "covers": false,
-          "hidden": true
         },
         "key machine": {
           "label": "Key cards",

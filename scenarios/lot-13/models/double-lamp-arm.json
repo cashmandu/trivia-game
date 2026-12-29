@@ -1,0 +1,8 @@
+{
+  "about": "A slim black bar on a wall, held out on an arm, for two small spotlights to hang from side by side.",
+  "parts": [
+    {"name": "wall plate", "block": [0.1, 0.08, 0.016], "at": [0, 0, 0.142], "color": "#17161b", "shine": 0.5},
+    {"name": "arm", "tube": [[0, 0.04, 0.14, 0.022], [0, 0.07, 0, 0.02], [0, 0.07, -0.135, 0.02]], "round": 6, "steps": 3, "thin": true, "color": "#17161b", "shine": 0.6},
+    {"name": "bar", "tube": [[-0.19, 0.07, -0.135, 0.028], [0.19, 0.07, -0.135, 0.028]], "round": 8, "steps": 1, "thin": true, "color": "#17161b", "shine": 0.65, "mirror": 0.1}
+  ]
+}

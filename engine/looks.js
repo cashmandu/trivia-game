@@ -264,7 +264,7 @@ export function changeOf(thing, time) {
     thing.showing = now;
     thing.hurried = null;
     if (!found || seconds < 0.05) return null;
-    return { art: found.art, frames: found.frames ?? 4, back: found.to !== now, since: time, seconds, amount: 0 };
+    return { art: found.art, frames: found.frames ?? 4, keeps: found.keeps ?? false, back: found.to !== now, since: time, seconds, amount: 0 };
   }
   const { change } = thing;
   if (!change) return null;
