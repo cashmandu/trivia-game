@@ -2,8 +2,8 @@
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for,
-// faces in the dark or behind something, people who turn into another drawing
-// as they begin to talk, and replies that give the answer away.
+// faces in the dark, people who turn into another drawing as they begin to
+// talk, and replies that give the answer away.
 // Plays every scene and draws it only to see how lit a face is.
 //
 //   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
