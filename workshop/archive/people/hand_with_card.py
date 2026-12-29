@@ -3,12 +3,14 @@ of its six pictures): the thumb lies on the card, the other fingers are behind i
 86 by 54 mm at 460 pixels to a metre, like the hand.
 
   python3 hand_with_card.py <game folder> <out.png>
+  python3 hand_with_card.py <game folder> <out.png> scenarios/lot-13/art/hands     with the bare hands of Lot 13
 """
 import sys
 import numpy as np
 from PIL import Image
 
 game, out = sys.argv[1:3]
+hands = sys.argv[3] if len(sys.argv) > 3 else 'shared/art'
 METRE = 460
 SIZE = (0.086 * METRE, 0.054 * METRE)
 MIDDLE = (41.0, 26.0)  # pixel of the hand's picture where the middle of the card is
@@ -16,8 +18,10 @@ TURN = 0  # degrees clockwise; along the rows of the picture its edge is clean
 EDGE, EMBLEM = 0.0048 * METRE, 0.0095 * METRE  # as wide as it has to be to be seen; the radius of the emblem
 GOLD, LIGHT, BLACK, SHEEN = (222, 176, 82), (240, 202, 114), (28, 25, 26), (43, 39, 40)
 THUMB = (42, 54, 27)  # its columns, and its highest row
+if hands != 'shared/art':  # a man's hand is 6 % longer and 13 % wider, from the wrist
+    MIDDLE, THUMB = (38.8, 21.9), (37, 53, 20)
 
-hand = np.array(Image.open(f'{game}/shared/art/carter-right-pinch.png').convert('RGBA'))[:, -116:]
+hand = np.array(Image.open(f'{game}/{hands}/carter-right-pinch.png').convert('RGBA'))[:, -116:]
 height, width = hand.shape[:2]
 card = np.zeros((height, width, 4), np.uint8)
 a = np.radians(TURN)
