@@ -22,7 +22,7 @@ Its `map` folder holds a plan of all the rooms, for people. See [the gala's](gal
 | `desk.colors` | Any colours to change from `interface/theme.js` |
 | `desk.art` | A picture of the whole desk. See [Pictures on the desk](#pictures-on-the-desk) |
 | `desk.monitors` | `left` and `right`, each with a `title`, and `lines`, `art` or both |
-| `desk.items` | Things on the desk, each on one `side`. The kinds are `phone` and `letter`. Letters can share a side: each one delivered takes the place of the last |
+| `desk.items` | Things on the desk, each on one `side`. The kinds are `phone` and `letter`. Letters can share a side: each one delivered takes the place of the last. `"aside": 12` moves a thing that many pixels nearer to its side, past the edge of the screen if need be |
 | `pools` | Phrases picked at random, optional. See [Phrases picked at random](#phrases-picked-at-random) |
 | `hearts` | How many wrong answers it takes to die, 1 to 5, optional. See [Hearts](#hearts) |
 | `start` | The first scene |
@@ -807,6 +807,7 @@ Without `thick`, a wall is as thin as paper, which shows wherever someone looks 
 - `"round": true` on a doorway makes its top a half circle, as wide as the doorway. Its `height` is to the highest point. A thin wall can have one too. Give a wall that shares it from behind the same.
 - For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
 - Doors, signs and lamps go on the front of the wall, not on the middle of it.
+- The walls of a hallway behind a doorway start where the thick wall ends, not on its front. Where both share the same place, they flicker in stripes.
 
 ### Pictures of damage and flying pieces
 
@@ -826,7 +827,7 @@ These are copied pixel for pixel, so sizes are exact. `npm run check` tells you 
 | `looks` of a `letter` | `sealed`, `ready` (just arrived), `read` | Up to 52 x 36 |
 | `open` in the `looks` of a `letter` | The page held up to read. Its `art` and `text` go on top | Up to 300 x 176 |
 
-In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the items lie at the two ends. A letter ends at row 258, centred at 40 or 440 across. A phone ends at row 266, 2 pixels from the side of the screen. Its `answered` picture ends at row 270, the edge of the screen, so that the cord can run off it to the player: draw the phone in it 4 pixels higher than in the others. Questions and subtitles are centred, and move over just enough to clear what is on the desk. They fit between a phone and a letter, but not between two phones.
+In `desk.art`, leave room for the screens, which the game fills in: the main one at 80, 24 (320 x 180) and the side ones at 6, 44 and 410, 44 (64 x 96 each). The desk top starts at about 210, and the items lie at the two ends. A letter ends at row 258, centred at 40 or 440 across. A phone ends at row 266, 2 pixels from the side of the screen. A tall one stands in front of the corner of the feed there, which looks like dirt on every picture: `aside` moves it clear. Its `answered` picture ends at row 270, the edge of the screen, so that the cord can run off it to the player: draw the phone in it 4 pixels higher than in the others. Questions and subtitles are centred, and move over just enough to clear what is on the desk. They fit between a phone and a letter, but not between two phones.
 
 An item without a picture for what it is doing shows its first one, and the drawn one if it has none.
 

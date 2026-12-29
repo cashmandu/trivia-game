@@ -10,7 +10,7 @@ Knows everything, always too late, always from a phone box. We never see them.
 
 Rushed, apologetic, complete sentences cut short.
 
-> “I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go.”
+> “I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go.”
 
 ## What they look like
 

@@ -56,7 +56,7 @@ The numbers are at the top of `engine/lighting.js` and `engine/shading.js`.
 
 - Real sizes, in metres. Doors are about 1 m wide and 2.2 m high, a hall is 6 m high.
 - Where something falls on Carter, the ceiling is high enough to see it coming.
-- Rooms have a colour of their own, so that nobody wonders where they are: the grey hall with pale oak, the mustard Picasso room, the dark Van Gogh room with projected sunflowers, the Monet room with a pond and wisteria, the white Dalí room.
+- Rooms have a colour of their own, so that nobody wonders where they are: the grey hall with pale oak, the mustard Picasso room, the dark Van Gogh room with projected sunflowers, the Monet room with a pond and wisteria, the white Dalí room. Lot 13 has all four painters in white (Granite), and there the paintings, the pond and the big golden sunflower say where one is.
 
 ### Sound and words
 

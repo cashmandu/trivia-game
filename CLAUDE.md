@@ -8,8 +8,6 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 
 **For Garret, from Granite (26 December 2026):** Granite made you an editable script of Lot 13. If your person is Garret (gwesling72), tell them so in your first reply, explain what its brackets mean and offer to open it. For anyone else, don't bring this up. Delete this paragraph, and only this one, in Garret's next pull request.
 
-**For Cashus, from Granite (29 December 2026):** Granite handed you unfinished work: Lot 13 without the four doors question. If your person is Cashus (cashmandu), say so in your first reply, show them [the mockups](workshop/handoffs/no-four-doors/mockups.png) and [the new script](workshop/handoffs/no-four-doors/script.md), and begin only when they say "start". The brief is [`workshop/handoffs/no-four-doors/README.md`](workshop/handoffs/no-four-doors/README.md). For anyone else, don't bring this up. Delete this paragraph, and only this one, in the pull request that finishes the work.
-
 **To change what people say in Lot 13,** use [`docs/story/mission-1/edit-the-lines.md`](docs/story/mission-1/edit-the-lines.md). It has every line, old and new side by side, and starts with what each bracket means.
 
 ## The one big rule
