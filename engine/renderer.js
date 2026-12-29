@@ -6,7 +6,7 @@ import { drawText, textWidth } from './font.js';
 import { lettering } from './lettering.js';
 import { edgesPast, isOutside, toView, turnedToView, project, toRadians } from './camera.js';
 import { drawBag } from './bag.js';
-import { drawLens } from './lens.js';
+import { drawLens, openRows } from './lens.js';
 import { artFor, lookOf } from './looks.js';
 import { crisped, holeless, shrunk } from './shrink.js';
 import { sharpen } from './crisp.js';
@@ -223,7 +223,7 @@ export class Renderer {
     if (standIns && steady) this.labels(inRoom.filter((thing) => thing.shape !== 'mirror' && !artFor(thing, art).picture && !hasSides(thing, art) && !solidFor(thing, art)), stage.camera, ids);
     for (const thing of held) if (!solidFor(thing, art, stage.time)) this.held(thing, artFor(thing, art).picture, stage, lamps, standIns);
     const { bag } = stage.lens;
-    if (bag) drawBag(surface, bag, stage.time, art.get(bag.art));
+    if (bag) drawBag(surface, bag, stage.time, art.get(bag.art), openRows(stage.lens, surface.height));
     drawLens(
       surface,
       stage.lens,
