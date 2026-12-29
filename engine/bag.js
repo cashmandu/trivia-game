@@ -17,6 +17,7 @@ const LIGHTS = [[-0.55, -0.62, 0.62, 16, 0.38], [0.62, -0.35, 0.68, 26, 0.32], [
 const ABOVE = unit([-0.25, -0.7, 0.65]);
 const DARKEST = [122, 122, 127];
 const BRIGHTEST = [243, 239, 229];
+const BENDS = 7; // pixels the room behind it bends aside for a slope of 1
 const LAPS = [[38, 20, 0.35, 46, 7], [268, 30, 2.75, 58, 9], [196, 8, 1.9, 30, 6], [120, 120, -0.55, 26, 5]]; // where it lies double: x, y, which way, how wide, how wavy
 
 function unit(v) {
@@ -24,7 +25,15 @@ function unit(v) {
   return v.map((value) => value / long);
 }
 const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+const apart = (x, y) => Math.sqrt(x * x + y * y); // much quicker than Math.hypot
 const smooth = (t) => t * t * (3 - 2 * t);
+
+/** A number to the power of a whole one. Much quicker than Math.pow. */
+function power(value, whole) {
+  let made = 1;
+  for (let rest = whole, square = value; rest; rest >>= 1, square *= square) if (rest & 1) made *= square;
+  return made;
+}
 
 /** Numbers from 0 to 1 that are the same every time. */
 function numbers(seed) {
@@ -147,28 +156,45 @@ function sheetFor(width, height) {
   const [coarse, fine] = [facets(290, size, random), facets(1200, size, random)];
   const gather = facets(300, [Math.round(ROUND * 7.4), Math.round(OUT * 6.4)], random);
   const waves = [29, 29, 10, 10, 52].map((far) => hills(width, tall, far, random));
-  // The crumpled sheet itself, bent about so that no crease is straight.
-  const crumpled = new Float32Array(width * tall * 3);
-  for (let y = 0; y < tall; y++) {
-    for (let x = 0; x < width; x++) {
-      const i = y * width + x;
-      const a = waves[0][i];
-      const b = waves[1][i];
-      const c = waves[2][i];
-      const d = waves[3][i];
-      add(coarse, x + EDGE + 8 * a + 2.2 * c, y + EDGE + 8 * b + 2.2 * d, 13, crumpled, i * 3);
-      add(fine, x + EDGE + 5 * a + 2.5 * c, y + EDGE + 5 * b + 2.5 * d, 5, crumpled, i * 3);
-      crumpled[i * 3] += 6.6 * waves[4][i] + 1.1 * c;
-    }
-  }
-  const sheet = { tall, gather, waves, crumpled, still: null };
+  const sheet = { width, tall, coarse, fine, gather, waves, crumpled: new Float32Array(width * tall * 3), ready: new Uint8Array(tall), still: null, spares: {} };
   sheets.set(key, sheet);
   return sheet;
 }
 
+/** One row of the crumpled sheet itself, bent about so that no crease is straight. Worked out when it is first seen. */
+function crumple({ width, coarse, fine, waves, crumpled, ready }, y) {
+  if (ready[y]) return;
+  ready[y] = 1;
+  for (let x = 0; x < width; x++) {
+    const i = y * width + x;
+    const a = waves[0][i];
+    const b = waves[1][i];
+    const c = waves[2][i];
+    const d = waves[3][i];
+    add(coarse, x + EDGE + 8 * a + 2.2 * c, y + EDGE + 8 * b + 2.2 * d, 13, crumpled, i * 3);
+    add(fine, x + EDGE + 5 * a + 2.5 * c, y + EDGE + 5 * b + 2.5 * d, 5, crumpled, i * 3);
+    crumpled[i * 3] += 6.6 * waves[4][i] + 1.1 * c;
+  }
+}
+
+/** Room for numbers that is used again for every picture. What was in it before is still there. */
+const spare = ({ spares }, name, count, Kind = Float32Array) => (spares[name] ??= new Kind(count));
+
+/** How far the pixels of some rows are past the wavy line at which the plastic lies double. */
+function lay(lap, width, [from, to], [cx, cy], angle, wavy) {
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  for (let y = from; y < to; y++) {
+    const dy = y - cy;
+    for (let x = 0; x < width; x++) {
+      const dx = x - cx;
+      lap[y * width + x] = dx * cos + dy * sin + wavy * Math.sin((dy * cos - dx * sin) / 37 + cx);
+    }
+  }
+}
+
 /** Creases that run to one place, such as a fist, added to three sums for each pixel. */
-function gathered({ gather, waves }, sums, width, height, [cx, cy], by, { mirrored = false, which = 0 } = {}) {
-  for (let y = 0; y < height; y++) {
+function gathered({ gather, waves }, sums, width, height, [cx, cy], by, { mirrored = false, which = 0, from = 0, to = height } = {}) {
+  for (let y = from; y < to; y++) {
     for (let x = 0; x < width; x++) {
       const i = y * width + x;
       const wave = ((y + which * 70) % (height * 2)) * width + (mirrored ? width - 1 - x : x);
@@ -184,18 +210,27 @@ function gathered({ gather, waves }, sums, width, height, [cx, cy], by, { mirror
   }
 }
 
-/** Blur numbers in place. weights: the middle one, and those further and further from it. */
-function blurred(from, width, height, weights) {
-  const [across, both] = [new Float32Array(from.length), new Float32Array(from.length)];
-  for (const [source, target, step, size, count] of [[from, across, 1, width, height], [across, both, width, height, width]]) {
-    const other = step === 1 ? width : 1;
-    for (let line = 0; line < count; line++) {
-      for (let n = 0; n < size; n++) {
-        const i = line * other + n * step;
-        let sum = source[i] * weights[0];
-        for (let k = 1; k < weights.length; k++) sum += (source[n - k < 0 ? line * other : i - k * step] + source[n + k >= size ? line * other + (size - 1) * step : i + k * step]) * weights[k];
-        target[i] = sum;
-      }
+/** Blur the rows of some numbers from one to another. weights: the middle one, and those further and further from it. */
+function blurred(source, width, height, weights, { from = 0, to = height, across = new Float32Array(source.length), both = new Float32Array(source.length) } = {}) {
+  const far = weights.length - 1;
+  for (let y = Math.max(0, from - far); y < Math.min(height, to + far); y++) {
+    const start = y * width;
+    const end = start + width - 1;
+    for (let i = start; i <= end; i++) {
+      let sum = source[i] * weights[0];
+      if (i - far >= start && i + far <= end) for (let k = 1; k <= far; k++) sum += (source[i - k] + source[i + k]) * weights[k];
+      else for (let k = 1; k <= far; k++) sum += (source[Math.max(start, i - k)] + source[Math.min(end, i + k)]) * weights[k];
+      across[i] = sum;
+    }
+  }
+  for (let y = from; y < to; y++) {
+    const inside = y >= far && y + far < height;
+    for (let x = 0; x < width; x++) {
+      const i = y * width + x;
+      let sum = across[i] * weights[0];
+      if (inside) for (let k = 1; k <= far; k++) sum += (across[i - k * width] + across[i + k * width]) * weights[k];
+      else for (let k = 1; k <= far; k++) sum += (across[Math.max(0, y - k) * width + x] + across[Math.min(height - 1, y + k) * width + x]) * weights[k];
+      both[i] = sum;
     }
   }
   return both;
@@ -206,6 +241,7 @@ const bell = (wide) => {
   return list.map((value) => value / whole);
 };
 const [SOFT, LINE, WIDE, FOG] = [bell(0.55), bell(0.7), bell(2), bell(2)];
+const REACH = WIDE.length + SOFT.length; // rows further away than this never change how the plastic looks in a row
 
 /** Where a fist is, part of the way through the pull. */
 function fistAt(share) {
@@ -240,9 +276,10 @@ function spotOn(picture, [x, y], [px, py], width, right) {
  * Draw the bag over the picture on the feed.
  * bag: { share: how far it is pulled down, 0 to 1, since: when it was down }
  * hand: the two pictures of the left hand that pulls, all of it and only what is in front of the plastic.
+ * seen: the first row that shows and the one after the last. What shut eyes hide is left out.
  */
-export function drawBag(surface, bag, time, hand) {
-  if (!bag) return;
+export function drawBag(surface, bag, time, hand, seen = [0, surface.height]) {
+  if (!bag || seen[0] >= seen[1]) return;
   const [fist, fingers] = hand ? [hand.piece(0), hand.piece(1)] : [];
   const { width, height, pixels } = surface;
   const { share } = bag;
@@ -257,57 +294,6 @@ export function drawBag(surface, bag, time, hand) {
   const [fistX, fistY] = fistAt(share);
   const left = [fistX * scaleX, fistY * scaleY];
   const right = [width - 1 - (share > 0.75 ? fistX - 6 : fistX) * scaleX, (fistY - 5 + (pulls && share > 0.17 ? 2 + 4 * Math.sin(((share - 0.17) / 0.83) * Math.PI) : 0)) * scaleY];
-
-  // How high every pixel of the sheet is. Once the bag is down only the crinkling changes.
-  let sums = pulls ? null : sheet.still;
-  if (!sums) {
-    sums = new Float32Array(width * height * 3);
-    const down = Math.round(clamp((fistY + 70) / 220) * -height * 1.22 + height * (DEEP + 0.22)) - Math.round(height * 0.22);
-    const ends = [[left[0] + 15, Math.min(left[1] + 2, LOWEST * scaleY)], [right[0] - 15, Math.min(right[1] + 2, LOWEST * scaleY)]];
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        const i = (y * width + x) * 3;
-        const from = (Math.min(sheet.tall - 1, y + down) * width + x) * 3;
-        const near = Math.exp(-Math.hypot(x - width / 2, y - 214 * scaleY) / 75);
-        const grabbed = clamp(Math.exp(-Math.hypot(x - left[0], y - left[1]) / 60) + Math.exp(-Math.hypot(x - right[0], y - right[1]) / 60));
-        const calm = (1 - 0.55 * grabbed) * (1 - 0.35 * tight * near);
-        for (let k = 0; k < 3; k++) sums[i + k] = sheet.crumpled[from + k] * calm;
-      }
-    }
-    gathered(sheet, sums, width, height, ends[0], 15 - 2 * tight, { which: 1 });
-    gathered(sheet, sums, width, height, ends[1], 15 - 2 * tight, { which: 1, mirrored: true });
-    if (!pulls) sheet.still = sums;
-  }
-  const mouth = new Float32Array(tight > 0 ? width * height * 3 : 0);
-  if (tight > 0) {
-    if (!sheet.mouth) gathered(sheet, (sheet.mouth = new Float32Array(mouth.length)), width, height, [width / 2, 214 * scaleY], 1);
-    mouth.set(sheet.mouth);
-  }
-  const [turnX, turnY] = [Math.cos(phase) * crinkles, Math.sin(phase) * crinkles];
-  const sucked = tight * (6 + 6 * breath);
-  const raw = new Float32Array(width * height);
-  for (let i = 0; i < raw.length; i++) {
-    raw[i] = sums[i * 3] + turnX * sums[i * 3 + 1] + turnY * sums[i * 3 + 2];
-    if (sucked) raw[i] += sucked * (mouth[i * 3] + turnX * mouth[i * 3 + 1] + turnY * mouth[i * 3 + 2]);
-  }
-  const high = blurred(raw, width, height, SOFT);
-  const [thin, thick] = [blurred(high, width, height, LINE), blurred(high, width, height, WIDE)];
-
-  // Hands are outside the bag, apart from the fingers that hold its edge.
-  const hands = pulls && fist ? [[left, false], [right, true]] : [];
-  const held = new Int32Array(width * height).fill(-1); // for each pixel, which one of the picture of a fist is there
-  for (const [at, mirrored] of hands) {
-    const [middle, half] = [mirrored ? width - 1 - at[0] : at[0], fist.height >> 1];
-    const place = [middle, at[1]];
-    for (let y = Math.max(0, Math.floor(at[1] - half) - 1); y < Math.min(height, at[1] + half + 1); y++) {
-      for (let x = 0; x < width; x++) {
-        const spot = spotOn(fist, place, [x, y], width, mirrored);
-        if (spot >= 0) held[y * width + x] = spot;
-      }
-    }
-  }
-  const [red, green, blue] = [0, 8, 16].map((shift) => Float32Array.from(pixels, (paint, i) => ((held[i] >= 0 ? fist.pixels[held[i]] : paint) >> shift) & 255));
-  const fog = [red, green, blue].map((part) => blurred(part, width, height, FOG));
 
   // Its edge is lowest in the fists, hangs back between them, and goes round the head behind them.
   const [gripL, gripR] = [left[0] + 17 * scaleX, right[0] - 17 * scaleX];
@@ -324,11 +310,86 @@ export function drawBag(surface, bag, time, hand) {
     return y;
   });
 
+  // Only the rows with plastic that somebody sees are worked out, and those around them that the blurring needs.
+  const top = seen[0];
+  const bottom = pulls ? clamp(Math.ceil(Math.max(...edge)), top, seen[1]) : seen[1];
+  const around = (rows) => ({ from: Math.max(0, top - rows), to: Math.min(height, bottom + rows) });
+
+  // How high every pixel of the sheet is. Once the bag is down only the crinkling changes.
+  let sums = pulls ? null : sheet.still;
+  if (!sums) {
+    sums = spare(sheet, 'sums', width * height * 3);
+    const { from: first, to: last } = pulls ? around(REACH) : { from: 0, to: height };
+    const down = Math.round(clamp((fistY + 70) / 220) * -height * 1.22 + height * (DEEP + 0.22)) - Math.round(height * 0.22);
+    const ends = [[left[0] + 15, Math.min(left[1] + 2, LOWEST * scaleY)], [right[0] - 15, Math.min(right[1] + 2, LOWEST * scaleY)]];
+    for (let y = first; y < last; y++) {
+      const row = Math.min(sheet.tall - 1, y + down);
+      crumple(sheet, row);
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 3;
+        const from = (row * width + x) * 3;
+        const near = Math.exp(-apart(x - width / 2, y - 214 * scaleY) / 75);
+        const grabbed = clamp(Math.exp(-apart(x - left[0], y - left[1]) / 60) + Math.exp(-apart(x - right[0], y - right[1]) / 60));
+        const calm = (1 - 0.55 * grabbed) * (1 - 0.35 * tight * near);
+        for (let k = 0; k < 3; k++) sums[i + k] = sheet.crumpled[from + k] * calm;
+      }
+    }
+    gathered(sheet, sums, width, height, ends[0], 15 - 2 * tight, { which: 1, from: first, to: last });
+    gathered(sheet, sums, width, height, ends[1], 15 - 2 * tight, { which: 1, mirrored: true, from: first, to: last });
+    if (!pulls) sheet.still = sums.slice();
+  }
+  if (tight > 0 && !sheet.mouth) gathered(sheet, (sheet.mouth = new Float32Array(width * height * 3)), width, height, [width / 2, 214 * scaleY], 1);
+  const { mouth } = sheet;
+  const [turnX, turnY] = [Math.cos(phase) * crinkles, Math.sin(phase) * crinkles];
+  const sucked = tight * (6 + 6 * breath);
+  const many = width * height;
+  const across = spare(sheet, 'across', many);
+  const raw = spare(sheet, 'raw', many);
+  const { from: first, to: last } = around(REACH);
+  for (let i = first * width; i < last * width; i++) {
+    raw[i] = sums[i * 3] + turnX * sums[i * 3 + 1] + turnY * sums[i * 3 + 2];
+    if (sucked) raw[i] += sucked * (mouth[i * 3] + turnX * mouth[i * 3 + 1] + turnY * mouth[i * 3 + 2]);
+  }
+  const high = blurred(raw, width, height, SOFT, { ...around(WIDE.length), across, both: spare(sheet, 'high', many) });
+  const thin = blurred(high, width, height, LINE, { ...around(0), across, both: spare(sheet, 'thin', many) });
+  const thick = blurred(high, width, height, WIDE, { ...around(0), across, both: spare(sheet, 'thick', many) });
+
+  // Hands are outside the bag, apart from the fingers that hold its edge.
+  const hands = pulls && fist ? [[left, false], [right, true]] : [];
+  const held = spare(sheet, 'held', many, Int32Array).fill(-1); // for each pixel, which one of the picture of a fist is there
+  for (const [at, mirrored] of hands) {
+    const [middle, half] = [mirrored ? width - 1 - at[0] : at[0], fist.height >> 1];
+    const place = [middle, at[1]];
+    for (let y = Math.max(0, Math.floor(at[1] - half) - 1); y < Math.min(height, at[1] + half + 1); y++) {
+      for (let x = 0; x < width; x++) {
+        const spot = spotOn(fist, place, [x, y], width, mirrored);
+        if (spot >= 0) held[y * width + x] = spot;
+      }
+    }
+  }
+  let steepest = 0; // which says how far the room bends up and down behind the plastic
+  for (let y = top; y < bottom; y++) {
+    const above = Math.max(0, y - 1) * width;
+    const below = Math.min(height - 1, y + 1) * width;
+    for (let x = 0; x < width; x++) steepest = Math.max(steepest, Math.abs(high[below + x] - high[above + x]) / 2);
+  }
+  const foggy = around(Math.ceil(steepest * BENDS) + 1);
+  const fog = [0, 8, 16].map((shift) => {
+    const part = spare(sheet, 'part', many);
+    for (let i = Math.max(0, foggy.from - FOG.length) * width; i < Math.min(height, foggy.to + FOG.length) * width; i++) part[i] = ((held[i] >= 0 ? fist.pixels[held[i]] : pixels[i]) >> shift) & 255;
+    return blurred(part, width, height, FOG, { ...foggy, across, both: spare(sheet, `fog ${shift}`, many) });
+  });
+
   const drop = pulls ? Math.min(fistY, 150) - 150 : 0;
   const [near, , , , far] = sheet.waves;
-  const laps = LAPS.map(([x, y, angle, wide, wavy]) => ({ x: x * scaleX, y: (y + drop) * scaleY, cos: Math.cos(angle), sin: Math.sin(angle), wide, wavy }));
+  if (pulls || !sheet.laid) {
+    sheet.laid = !pulls; // once it is down they stay where they are
+    LAPS.forEach(([x, y, angle, , wavy], n) => lay(spare(sheet, `lap ${n}`, many, Float64Array), width, pulls ? [top, bottom] : [0, height], [x * scaleX, (y + drop) * scaleY], angle, wavy));
+  }
+  const laps = LAPS.map((_, n) => sheet.spares[`lap ${n}`]);
+  const sides = Array.from({ length: width }, (_, x) => Math.abs((x - width / 2) / (width / 2)) ** 3 * 0.22);
   const lights = LIGHTS.map(([x, y, z, sharp, much]) => [...unit([x, y, z]), sharp, much]);
-  for (let y = 0; y < height; y++) {
+  for (let y = top; y < seen[1]; y++) {
     for (let x = 0; x < width; x++) {
       const i = y * width + x;
       const spot = held[i];
@@ -346,20 +407,18 @@ export function drawBag(surface, bag, time, hand) {
       for (let n = 0; n < lights.length; n++) {
         const light = lights[n];
         const facing = nx * light[0] + ny * light[1] + nz * light[2];
-        if (facing > 0.7) shine += light[4] * Math.pow(facing, light[3]);
+        if (facing > 0.7) shine += light[4] * power(facing, light[3]);
       }
       const curve = thin[i] - thick[i];
       const crease = clamp(curve * 1.25 - 0.18);
       const valley = clamp(-curve * 1.1 - 0.2);
-      let solid = 0.42 + 0.05 * tight + 0.07 * breath + Math.abs((x - width / 2) / (width / 2)) ** 3 * 0.22;
+      let solid = 0.42 + 0.05 * tight + 0.07 * breath + sides[x];
       let lap = 0;
       const wavers = 4 * breath + 5 * far[i] + 2.2 * near[i];
       for (let n = 0; n < laps.length; n++) {
-        const one = laps[n];
-        const dx = x - one.x;
-        const dy = y - one.y;
-        const over = dx * one.cos + dy * one.sin + one.wavy * Math.sin((dy * one.cos - dx * one.sin) / 37 + one.x) + wavers;
-        if (over > 0 && over < one.wide) solid += 0.13 * (1 - (0.45 * over) / one.wide);
+        const over = laps[n][i] + wavers;
+        const wide = LAPS[n][3];
+        if (over > 0 && over < wide) solid += 0.13 * (1 - (0.45 * over) / wide);
         if (Math.abs(over) < 4) lap += Math.exp(-((over / 1.1) ** 2));
       }
       if (hands.length) {
@@ -370,7 +429,7 @@ export function drawBag(surface, bag, time, hand) {
       const tone = clamp(0.5 + 0.36 * (Math.max(0, facing) - 0.62) + shine + 0.42 * crease - 0.3 * valley);
       const cover = clamp(solid + 0.2 * lap + 0.2 * (1 - nz) + shine * 0.81 + 0.42 * crease + 0.22 * valley, 0.2, 0.97);
       // The room bends behind it.
-      const bent = Math.round(clamp(y + slopeY * 7, 0, height - 1)) * width + Math.round(clamp(x + slopeX * 7, 0, width - 1));
+      const bent = Math.round(clamp(y + slopeY * BENDS, 0, height - 1)) * width + Math.round(clamp(x + slopeX * BENDS, 0, width - 1));
       const white = 0.18 * Math.min(1, lap);
       const rim = pulls ? edge[x] - y : 9;
       const hem = rim < 1.6 ? 0.88 : rim >= 5 && rim < 6.2 ? 0.45 : 0;

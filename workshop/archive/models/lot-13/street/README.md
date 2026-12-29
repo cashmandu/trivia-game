@@ -36,6 +36,7 @@ Good to know:
 - **The city beyond has its light painted on** (`glow`), because nobody gets out there. It takes no time worth measuring.
 - **Far houses are three or four shapes each.** Their windows are `stones` with a wide `joint`. The first houses at the west end have real windows and balconies, because Carter looks at them through the bridge.
 - **Carter drives in from the east end.** So its first 112 metres (`DRIVEN`) have sides that look away from the museum too, windows and balconies on every house, green lights, and nobody in her lane. Its lamps are real ones (`east lamp 1` and on): they shine on her car and the first old houses, nothing else, because the rest is painted. Behind that it only shows in her mirrors.
+- **The parked cars up to the bridge are real models** and come from [`../../cars/parked/`](../../cars/parked/). `beyond.py` only paints the simple ones beyond it, which nobody gets close to.
 - **Markings are small pictures with holes that repeat.** They stay sharper than paint in the picture of the road, and all of them together are 30 KB.
 
 Two more streets, an everyday one and an old one with patches, were mockups for Cashus to choose from.

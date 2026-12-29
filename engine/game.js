@@ -20,7 +20,7 @@ export class Game {
     this.art = art;
     this.colors = themeFor(scenario);
     this.desk = new Desk(scenario.desk, sound);
-    this.stage = new Stage(rooms);
+    this.stage = new Stage(rooms, pick);
     this.player = new Player({ scenario, stage: this.stage, desk: this.desk, sound, onAnswer, onMove, onScene, pick });
     this.painters = painters; // they draw the feed, and smoothly, where there are any
     this.renderer = new Renderer(FEED.width, FEED.height);
