@@ -32,7 +32,14 @@ test('tuning.mjs says what a scene still lacks, a line each', () => {
     const scenario = JSON.parse(readFileSync(file, 'utf8'));
     scenario.scenes.gate.question.options[0].reply = 'No. Six.';
     writeFileSync(file, JSON.stringify(scenario));
+    const rooms = join(folder, 'scenarios/_template/stage.json');
+    const stage = JSON.parse(readFileSync(rooms, 'utf8'));
+    stage.rooms.gatehouse.things.pillar = { shape: 'box', size: [0.5, 2.5, 0.5], at: [-0.8, 3.6], color: '#808080' };
+    stage.rooms.gatehouse.things.bench = { shape: 'box', size: [0.5, 0.5, 0.5], at: [-0.6, 3.2], color: '#808080' };
+    writeFileSync(rooms, JSON.stringify(stage));
     const said = execFileSync(process.execPath, [join(root, 'workshop/tools/tuning.mjs'), '_template', '--short', '--game', folder], { encoding: 'utf8' }).trim().split('\n');
+    assert.ok(said.some((line) => /^gate: \d+\.\d s, knight speaks from behind "pillar"/.test(line)), said.join('\n'));
+    assert.ok(!said.some((line) => line.includes('bench')), 'what is below the face hides nothing');
     assert.ok(said.some((line) => /^gate: \d+\.\d s, Carter walks to "before the gate" without a sound/.test(line)), said.join('\n'));
     assert.ok(said.some((line) => /^gate: only one reply begins with a yes or a no/.test(line)), said.join('\n'));
   } finally {
