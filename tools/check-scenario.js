@@ -83,6 +83,7 @@ function checkBasics(scenario, rooms, errors) {
   for (const [id, item] of Object.entries(scenario.desk?.items ?? {})) {
     if (!itemKinds[item.kind]) errors.push(`desk item "${id}" has unknown kind "${item.kind}"; use ${list(itemKinds)}`);
     if (!['left', 'right'].includes(item.side)) errors.push(`desk item "${id}" needs "side": "left" or "right"`);
+    if (item.aside !== undefined && !(Number.isInteger(item.aside) && item.aside >= 0)) errors.push(`desk item "${id}" needs "aside" to be a whole number of pixels, 0 or more`);
     const kinds = [...(sides.get(item.side) ?? []), item.kind];
     if (kinds.length > 1 && kinds.some((kind) => kind !== 'letter')) {
       errors.push(`"${id}" shares the ${item.side} side of the desk; only letters can share a side`);
