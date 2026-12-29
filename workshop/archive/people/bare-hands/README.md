@@ -24,4 +24,6 @@ What Carter holds:
 | `carter-right-keycard` | `python3 workshop/archive/people/hand_with_card.py . scenarios/lot-13/art/hands/carter-right-keycard.png scenarios/lot-13/art/hands` |
 | `carter-left-purse`, `-inside` | `python3 workshop/archive/takes/held-items/purse.py . <front.png> <inside.png> scenarios/lot-13/art/hands` |
 
+**What the paper press leaves,** `scenarios/lot-13/art/hand-prints.png`: `python3 workshop/archive/people/bare-hands/prints.py` takes the original's sheet with the two flat gloves, clears the paper and lays Carter's bare hands on it, in three flat tones.
+
 **Light:** a bare hand gets `"soft": true` in `stage.json`, as people have. Lamps then reach it from every side. Without that the hand with the car keys was dark brown in front of the lit museum, while the valet's face next to it was bright.

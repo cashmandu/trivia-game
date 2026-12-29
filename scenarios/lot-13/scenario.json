@@ -157,14 +157,12 @@
     },
     "his cover name": {
       "beats": [
-        {"speaker":"director","line":"Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies."},
-        {"speaker":"carter","line":"Like school? They threw me outta school."},
-        {"speaker":"director","line":"That’s why I’m in your ear."},
+        {"speaker":"director","line":"Exactly."},
         {"pause":0.4},
         {"speaker":"director","line":"Your name tonight is Cornucopia Vanderschnoot."},
         {"pause":0.5},
         {"speaker":"director","line":"It’s on the guest list."},
-        {"speaker":"carter","line":"The hell is that?"}
+        {"speaker":"carter","line":"Cor-ni-co-pi-a. The hell is that?"}
       ],
       "question": {
         "prompt": "What is a cornucopia?",
@@ -231,27 +229,79 @@
           "together": [
             {
               "inOrder": [
-                {"pause":8.1},
+                {"pause":4.7},
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {"inOrder":[
-                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
-                      {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
-                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                      ]}
-                    ]},
-                    {"inOrder":[{"pause":0.4},
-                      {"sound":"audio/blinker.mp3"},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                    {
+                      "inOrder": [
+                        {
+                          "move": "drive",
+                          "thing": "suv",
+                          "to": [54.4,14],
+                          "rollingIn": true,
+                          "rollingOut": true,
+                          "speed": 65,
+                          "onward": 38,
+                          "engine": "audio/car-engine.wav",
+                          "brakes": "audio/car-slows.mp3"
+                        },
+                        {
+                          "together": [
+                            {
+                              "move": "drive",
+                              "thing": "suv",
+                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
+                              "to": [40,-8.4],
+                              "facing": 90,
+                              "rollingIn": true,
+                              "rollingOut": true,
+                              "speed": 36,
+                              "bends": 24
+                            },
+                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "inOrder": [
+                        {"pause":0.4},
+                        {"sound":"audio/blinker.mp3"},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33}
+                      ]
+                    }
                   ]
                 }
               ]
@@ -266,8 +316,7 @@
                 {"move":"face","face":"angry"},
                 {"speaker":"carter","line":"Dumbass. How am I supposed to trust you?"},
                 {"heart":"lose"},
-                {"move":"face","face":"worried"},
-                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
+                {"move":"face","face":"worried"}
               ]
             }
           ]
@@ -282,27 +331,79 @@
           "together": [
             {
               "inOrder": [
-                {"pause":5.5},
+                {"pause":2.1},
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {"inOrder":[
-                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
-                      {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
-                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                      ]}
-                    ]},
-                    {"inOrder":[{"pause":0.4},
-                      {"sound":"audio/blinker.mp3"},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                    {
+                      "inOrder": [
+                        {
+                          "move": "drive",
+                          "thing": "suv",
+                          "to": [54.4,14],
+                          "rollingIn": true,
+                          "rollingOut": true,
+                          "speed": 65,
+                          "onward": 38,
+                          "engine": "audio/car-engine.wav",
+                          "brakes": "audio/car-slows.mp3"
+                        },
+                        {
+                          "together": [
+                            {
+                              "move": "drive",
+                              "thing": "suv",
+                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
+                              "to": [40,-8.4],
+                              "facing": 90,
+                              "rollingIn": true,
+                              "rollingOut": true,
+                              "speed": 36,
+                              "bends": 24
+                            },
+                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "inOrder": [
+                        {"pause":0.4},
+                        {"sound":"audio/blinker.mp3"},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33}
+                      ]
+                    }
                   ]
                 }
               ]
@@ -317,8 +418,7 @@
                 {"move":"face","face":"angry"},
                 {"speaker":"carter","line":"The wrong PAGE? I’m a dead man."},
                 {"heart":"lose"},
-                {"move":"face","face":"worried"},
-                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
+                {"move":"face","face":"worried"}
               ]
             }
           ]
@@ -333,27 +433,79 @@
           "together": [
             {
               "inOrder": [
-                {"pause":4.4},
+                {"pause":1},
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {"inOrder":[
-                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
-                      {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
-                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                      ]}
-                    ]},
-                    {"inOrder":[{"pause":0.4},
-                      {"sound":"audio/blinker.mp3"},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                    {
+                      "inOrder": [
+                        {
+                          "move": "drive",
+                          "thing": "suv",
+                          "to": [54.4,14],
+                          "rollingIn": true,
+                          "rollingOut": true,
+                          "speed": 65,
+                          "onward": 38,
+                          "engine": "audio/car-engine.wav",
+                          "brakes": "audio/car-slows.mp3"
+                        },
+                        {
+                          "together": [
+                            {
+                              "move": "drive",
+                              "thing": "suv",
+                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
+                              "to": [40,-8.4],
+                              "facing": 90,
+                              "rollingIn": true,
+                              "rollingOut": true,
+                              "speed": 36,
+                              "bends": 24
+                            },
+                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "inOrder": [
+                        {"pause":0.4},
+                        {"sound":"audio/blinker.mp3"},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33}
+                      ]
+                    }
                   ]
                 }
               ]
@@ -367,8 +519,7 @@
                 {"move":"face","face":"angry"},
                 {"speaker":"carter","line":"Either the nun lied to me, or you did."},
                 {"heart":"lose"},
-                {"move":"face","face":"worried"},
-                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
+                {"move":"face","face":"worried"}
               ]
             }
           ]
@@ -383,27 +534,79 @@
           "together": [
             {
               "inOrder": [
-                {"pause":1.5},
+                {"pause":0.3},
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {"inOrder":[
-                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
-                      {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
-                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                      ]}
-                    ]},
-                    {"inOrder":[{"pause":0.4},
-                      {"sound":"audio/blinker.mp3"},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
-                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
+                    {
+                      "inOrder": [
+                        {
+                          "move": "drive",
+                          "thing": "suv",
+                          "to": [54.4,14],
+                          "rollingIn": true,
+                          "rollingOut": true,
+                          "speed": 65,
+                          "onward": 38,
+                          "engine": "audio/car-engine.wav",
+                          "brakes": "audio/car-slows.mp3"
+                        },
+                        {
+                          "together": [
+                            {
+                              "move": "drive",
+                              "thing": "suv",
+                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
+                              "to": [40,-8.4],
+                              "facing": 90,
+                              "rollingIn": true,
+                              "rollingOut": true,
+                              "speed": 36,
+                              "bends": 24
+                            },
+                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "inOrder": [
+                        {"pause":0.4},
+                        {"sound":"audio/blinker.mp3"},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"appear","thing":"blinker light"},
+                        {"pause":0.33},
+                        {"move":"hide","thing":"blinker light"},
+                        {"pause":0.33}
+                      ]
+                    }
                   ]
                 }
               ]
@@ -416,8 +619,7 @@
                 {"move":"face","face":"angry"},
                 {"speaker":"carter","line":"I ask one question, the whole CIA goes to lunch."},
                 {"heart":"lose"},
-                {"move":"face","face":"worried"},
-                {"speaker":"carter","line":"You’re takin’ years off my life, you know that?"}
+                {"move":"face","face":"worried"}
               ]
             }
           ]
@@ -497,55 +699,35 @@
           ]
         }
       ],
-      "next": "whatever it takes"
+      "next": "not a scratch"
     },
-    "whatever it takes": {
+    "not a scratch": {
       "beats": [
         {
-          "note": "past the nose of the car and up at the museum on the way; the valet holds out his hand as Carter gets there",
+          "note": "past the nose of the car and up at the museum on the way; he throws the keys out of the wrist and walks on behind them",
           "together": [
-            {"move":"walk","to":"by the valet","via":[[2.6,-8.3],[0.5,-7.5]],"sights":[[-2.2,4.2,0],[-0.72,1.6,-4.32]],"look":[-0.68,1.38,-4.3],"heels":true},
-            {"inOrder":[{"pause":2.6},{"move":"pose","thing":"valet","pose":"reach"}]}
-          ]
-        },
-        {"move":"appear","thing":"keys in hand"},
-        {
-          "note": "the keys come up, but they stay in his hand until the money is settled",
-          "together": [
+            {"move":"walk","to":"by the valet","via":[[2.6,-8.3],[0.5,-7.5]],"look":[-0.68,1.38,-4.3],"sights":[[-2.2,4.2,0],[-0.72,1.6,-4.32]],"heels":true},
+            {"inOrder":[{"pause":1.3},{"move":"pose","thing":"valet","pose":"reach"}]},
             {
               "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.13,-0.12,0.5],"pose":"pinch"},
-                {"move":"reach","thing":"right arm","inFront":[0.135,-0.145,0.5],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.13,-0.12,0.5]}
-              ]
-            },
-            {"inOrder":[{"pause":0.3},{"speaker":"carter","line":"What’s my limit?"}]},
-            {"inOrder":[{"pause":0.3},{"move":"look","at":[-0.6,1.36,-4.22]}]}
-          ]
-        },
-        {"speaker":"director","line":"Whatever it takes. It isn’t your money."},
-        {
-          "together": [
-            {"speaker":"carter","line":"Now we’re talkin’."},
-            {
-              "inOrder": [
-                {"pause":0.25},
+                {"pause":1.2},
+                {"move":"appear","thing":"keys in hand"},
+                {"move":"reach","thing":"right arm","inFront":[0.15,-0.13,0.44],"pose":"pinch","seconds":0.4,"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.16,-0.21,0.37],"seconds":0.25,"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.13,-0.05,0.56],"seconds":0.17,"hurry":true},
+                {"move":"hide","thing":"keys in hand"},
+                {"move":"slide","thing":"falling keys","to":[0.47,1.34,-6.62],"seconds":0},
+                {"move":"appear","thing":"falling keys"},
                 {
                   "together": [
-                    {"move":"reach","thing":"right arm","to":[-0.358,1.43,-4.573]},
-                    {"move":"walk","to":[-0.1,-5.16],"look":[-0.6,1.36,-4.22]}
+                    {"move":"reach","thing":"right arm","inFront":[0.12,-0.03,0.58],"pose":"open","seconds":0.17,"hurry":true},
+                    {"move":"launch","thing":"falling keys","onto":[-0.371,1.225,-4.374],"lean":360,"seconds":0.5}
                   ]
-                }
+                },
+                {"pause":0.17},
+                {"together":[{"move":"hide","thing":"falling keys"},{"move":"appear","thing":"valet's keys"},{"move":"pose","thing":"valet","pose":"grip"}]}
               ]
             }
-          ]
-        },
-        {"move":"hide","thing":"keys in hand"},
-        {"move":"appear","thing":"falling keys"},
-        {
-          "together": [
-            {"move":"reach","thing":"right arm","to":[-0.292,1.45,-4.527],"pose":"drop","hurry":true},
-            {"move":"fall","thing":"falling keys","onto":[-0.371,1.225,-4.374],"turns":0,"seconds":0.25}
           ]
         },
         {
@@ -558,20 +740,16 @@
                 {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47]},
                 {"move":"reach","thing":"right arm","inFront":[0.115,-0.085,0.47],"hurry":true},
                 {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47]},
-                {"pause":0.4},
+                {"pause":0.7},
+                {"move":"reach","thing":"right arm","inFront":[0.115,-0.085,0.47],"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47]},
+                {"pause":0.5},
                 {"move":"reach","thing":"right arm","away":true}
               ]
             },
-            {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"One scratch, I’m comin’ to find you."}]},
-            {"inOrder":[
-              {"pause":0.45},
-              {"move":"hide","thing":"falling keys"},
-              {"move":"appear","thing":"valet's keys"},
-              {"move":"pose","thing":"valet","pose":"grip"},
-              {"pause":1.5},
-              {"move":"nod","thing":"valet"}
-            ]},
-            {"inOrder":[{"pause":0.5},{"move":"look","at":[-0.72,1.5,-4.32]}]}
+            {"inOrder":[{"pause":0.3},{"speaker":"carter","line":"Not a scratch on it or your whole family’s gonna get it."}]},
+            {"inOrder":[{"pause":2.2},{"move":"nod","thing":"valet"}]},
+            {"inOrder":[{"pause":0.4},{"move":"look","at":[-0.72,1.5,-4.32]}]}
           ]
         }
       ],
@@ -581,25 +759,22 @@
       "beats": [
         {"move":"pose","thing":"concierge","pose":"grip","seconds":0},
         {
-          "note": "one stroll from the curb to the counter: the doors, up at the glass globes, down again to look bored, and the counter",
+          "note": "one stroll from the curb to the counter: the doors, up at the glass globes, and the counter",
           "together": [
-            {"move":"walk","via":["on the red carpet",[0.1,2.6]],"to":"at reception","sights":[[0,1.6,0],[0,1.6,0],[-0.4,4.5,8.6],[-3.7,1.6,8.4],[1.95,1.5,11.6],[1.95,1.5,11.6],[1.95,1.5,11.6]],"look":[1.95,1.5,11.6],"seconds":13.6,"heels":true},
-            {"inOrder":[{"pause":6},{"move":"gesture","thing":"lobby guest 7"}]},
             {
-              "inOrder": [
-                {"pause":4.3},
-                {"speaker":"carter","line":"Nice place."},
-                {"pause":0.2},
-                {"speaker":"director","line":"Try to look bored by it."},
-                {"pause":0.2},
-                {"speaker":"carter","line":"I’m from New York. That’s just my face."},
-                {"pause":0.3},
-                {"speaker":"director","line":"They’ve heard a spy’s coming."}
-              ]
+              "move": "walk",
+              "via": ["on the red carpet",[0.1,2.6]],
+              "to": "at reception",
+              "sights": [[0,1.6,0],[0,1.6,0],[-0.4,4.5,8.6],[-3.7,1.6,8.4],[1.95,1.5,11.6],[1.95,1.5,11.6],[1.95,1.5,11.6]],
+              "look": [1.95,1.5,11.6],
+              "seconds": 8.6,
+              "heels": true
             },
+            {"inOrder":[{"pause":3.7},{"move":"gesture","thing":"lobby guest 7"}]},
+            {"inOrder":[{"pause":3},{"speaker":"carter","line":"Nice place."}]},
             {
               "inOrder": [
-                {"pause":10.4},
+                {"pause":6.5},
                 {"sound":"audio/typing.mp3"},
                 {"move":"act","take":"hands at the computer","part":"type"},
                 {"pause":0.5},
@@ -613,19 +788,7 @@
       "next": "reception"
     },
     "reception": {
-      "beats": [
-        {
-          "note": "Carter looks round at the guests by the lamp",
-          "together": [
-            {"move":"look","at":[5.9,1.45,9.8]},
-            {"inOrder":[{"pause":1.1},{"speaker":"carter","line":"(whispers) It’s the guy with the mustache."}]},
-            {"inOrder":[{"pause":2.2},{"move":"notice","thing":"lobby guest 8"}]},
-            {"inOrder":[{"pause":0.6},{"sound":"audio/typing.mp3"},{"move":"act","take":"hands at the computer","part":"type"}]}
-          ]
-        },
-        {"pause":0.3},
-        {"speaker":"director","line":"It’s you, Carter."}
-      ],
+      "beats": [{"pause":0.4},{"sound":"audio/typing.mp3"},{"move":"act","take":"hands at the computer","part":"type"},{"pause":0.2}],
       "next": "the guest list"
     },
     "the guest list": {
@@ -679,11 +842,46 @@
       "beats": [
         {"move":"face","face":"calm"},
         {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"Agent Car… nucopia. Vanderschnoot."}]}]},
-        {"together":[{"inOrder":[{"pause":0.25},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]},{"pause":1.2}]},
+        {
+          "together": [
+            {
+              "inOrder": [
+                {"pause":0.25},
+                {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+                {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}
+              ]
+            },
+            {"pause":0.7}
+          ]
+        },
         {"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]},
-        {"pause":0.4},
-        {"together":[{"speaker":"carter","line":"What, you never met one?"},{"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
-        {"together":[{"inOrder":[{"pause":0.1},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]}]},
+        {"pause":0.15},
+        {
+          "together": [
+            {"speaker":"carter","line":"What, you never met one?"},
+            {
+              "inOrder": [
+                {"pause":0.1},
+                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},
+                {"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},
+                {"pause":0.4},
+                {"move":"reach","thing":"right arm","away":true}
+              ]
+            }
+          ]
+        },
+        {
+          "together": [
+            {
+              "inOrder": [
+                {"pause":0.1},
+                {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
+                {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}
+              ]
+            }
+          ]
+        },
         {"pause":0.3}
       ],
       "next": "on the list"
@@ -714,8 +912,23 @@
     "thanks for asking": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"My feet are killin’ me. Thanks for askin’."}]},{"inOrder":[{"pause":1.4},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18,-0.165,0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
-        {"pause":0.7},
+        {
+          "together": [
+            {"move":"look","at":[1.95,1.5,11.6]},
+            {"inOrder":[{"pause":0.25},{"speaker":"carter","line":"My feet are killin’ me. Thanks for askin’."}]},
+            {
+              "inOrder": [
+                {"pause":1.4},
+                {"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44],"pose":"cup","turn":0},
+                {"move":"reach","thing":"right arm","inFront":[0.18,-0.165,0.44],"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44]},
+                {"pause":0.4},
+                {"move":"reach","thing":"right arm","away":true}
+              ]
+            }
+          ]
+        },
+        {"pause":0.2},
         {"spared":"not a doctor"}
       ],
       "next": "a spy"
@@ -732,8 +945,23 @@
     "how old do I look": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"No, you tell me. How old do I look?"}]},{"inOrder":[{"pause":0.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
-        {"note":"a long look at him","pause":1.9},
+        {
+          "together": [
+            {"move":"look","at":[1.95,1.5,11.6]},
+            {"inOrder":[{"pause":0.25},{"speaker":"carter","line":"No, you tell me. How old do I look?"}]},
+            {
+              "inOrder": [
+                {"pause":0.9},
+                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},
+                {"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},
+                {"pause":0.4},
+                {"move":"reach","thing":"right arm","away":true}
+              ]
+            }
+          ]
+        },
+        {"note":"a long look at him","pause":1.2},
         {"spared":"fifty-four"}
       ],
       "next": "a spy"
@@ -918,15 +1146,10 @@
           "together": [
             {"speaker":"concierge","line":"Your key for the elevator."},
             {"move":"slide","thing":"keycard","to":[1.494,1.1224,10.813],"seconds":0.5},
-            {"inOrder":[{"pause":0.35},{"move":"look","at":[1.52,1.16,10.82]}]},
-            {"sound":"audio/key-card-machine.mp3"}
-          ]
-        },
-        {
-          "together": [
-            {"speaker":"concierge","line":"If you see anyone suspicious, do let us know."},
+            {"sound":"audio/key-card-machine.mp3"},
             {
               "inOrder": [
+                {"pause":0.45},
                 {
                   "together": [
                     {"move":"walk","to":[1.7,10.25],"look":[1.52,1.16,10.82]},
@@ -948,9 +1171,15 @@
         },
         {
           "together": [
-            {"speaker":"carter","line":"Ooh, it matches my gloves! Thanks."},
-            {"inOrder":[{"pause":1},{"move":"hide","thing":"key machine ready"},{"move":"appear","thing":"key machine waiting"},{"together":[{"move":"look","at":[1.95,1.5,11.6]}]}]},
-            {"inOrder":[{"pause":1.9},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17}]}
+            {
+              "inOrder": [
+                {"pause":0.3},
+                {"move":"hide","thing":"key machine ready"},
+                {"move":"appear","thing":"key machine waiting"},
+                {"together":[{"move":"look","at":[1.95,1.5,11.6]}]}
+              ]
+            },
+            {"inOrder":[{"pause":1},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17}]}
           ]
         }
       ],
@@ -962,13 +1191,7 @@
           "together": [
             {"move":"walk","to":"at the card reader","via":[[0.1,9.8],[-0.95,10.4],[-2.1,12.2]],"look":[-2.8,1.3,13.6],"heels":true},
             {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","away":true}]},
-            {"inOrder":[{"pause":0.25},{"speaker":"carter","line":"Love the jacket."},{"pause":0.3},{"speaker":"carter","line":"(whispers) Okay, we’re in."}]}
-          ]
-        },
-        {
-          "together": [
-            {"speaker":"carter","line":"(whispers) Why was he talking like that?"},
-            {"inOrder":[{"pause":0.8},{"move":"reach","thing":"right arm","inFront":[0.13,-0.15,0.42],"pose":"pen"}]}
+            {"inOrder":[{"pause":1.1},{"speaker":"carter","line":"(whispers) That wasn’t Spanish."}]}
           ]
         },
         {"move":"pose","thing":"concierge","pose":"stand","seconds":0},
@@ -977,7 +1200,9 @@
             {"speaker":"director","line":"Every guest gets a different language tonight. They’re trying to catch spies."},
             {
               "inOrder": [
-                {"pause":1.7},
+                {"pause":0.2},
+                {"move":"reach","thing":"right arm","inFront":[0.13,-0.15,0.42],"pose":"pen"},
+                {"pause":0.7},
                 {"move":"reach","thing":"right arm","to":[-2.538,1.15,13.555]},
                 {"pause":0.25},
                 {"move":"hide","thing":"card reader red"},
@@ -992,7 +1217,7 @@
         },
         {
           "together": [
-            {"speaker":"carter","line":"(whispers) Does that really work?"},
+            {"speaker":"carter","line":"(whispers) How’s that workin’ out?"},
             {"inOrder":[{"pause":0.3},{"together":[{"move":"walk","to":"at the elevator","look":[-3.4,1.45,14.88],"heels":true}]}]},
             {
               "inOrder": [
@@ -1014,7 +1239,10 @@
           ]
         },
         {
-          "together": [{"speaker":"director","line":"Apparently not."},{"inOrder":[{"move":"walk","to":"at the buttons","via":[[-3.4,13.88]],"look":[-4.15,1.4,14.052],"heels":true}]}]
+          "together": [
+            {"speaker":"director","line":"You’re in the elevator."},
+            {"inOrder":[{"move":"walk","to":"at the buttons","via":[[-3.4,13.88]],"look":[-4.15,1.4,14.052],"heels":true}]}
+          ]
         },
         {"move":"hide","thing":"valet's keys"},
         {"move":"pose","thing":"valet","pose":"stand","seconds":0},
@@ -1027,7 +1255,9 @@
                 {"sound":"audio/elevator-button.mp3"},
                 {"move":"appear","thing":"elevator top button lit"},
                 {"pause":0.25},
-                {"together":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.15},{"move":"walk","to":"in the elevator","look":[-3.4,1.55,12]}]}]},
+                {
+                  "together": [{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.15},{"move":"walk","to":"in the elevator","look":[-3.4,1.55,12]}]}]
+                },
                 {"pause":0.2},
                 {
                   "together": [
@@ -1056,18 +1286,18 @@
                 {"pause":1},
                 {
                   "together": [
-                    {"move":"slide","thing":"city","to":[0,-26.25,321],"seconds":44.2},
+                    {"move":"slide","thing":"city","to":[0,-26.25,321],"seconds":14.2},
                     {
                       "inOrder": [
-                        {"pause":4.7},
+                        {"pause":1.5},
                         {"together":[{"move":"hide","thing":"floor 0"},{"move":"appear","thing":"floor 1"}]},
-                        {"pause":8.7},
+                        {"pause":2.8},
                         {"together":[{"move":"hide","thing":"floor 1"},{"move":"appear","thing":"floor 2"}]},
-                        {"pause":8.7},
+                        {"pause":2.8},
                         {"together":[{"move":"hide","thing":"floor 2"},{"move":"appear","thing":"floor 3"}]},
-                        {"pause":8.7},
+                        {"pause":2.8},
                         {"together":[{"move":"hide","thing":"floor 3"},{"move":"appear","thing":"floor 4"}]},
-                        {"pause":12.2},
+                        {"pause":3.9},
                         {"together":[{"move":"hide","thing":"floor 4"},{"move":"appear","thing":"floor 5"}]}
                       ]
                     },
@@ -1078,49 +1308,27 @@
             },
             {
               "inOrder": [
-                {"speaker":"carter","line":"Okay, quick question. Who is Cornucopia Vanderschnoot?"},
-                {
-                  "together": [{"speaker":"director","line":"Old money. She never asks what anything costs."},{"inOrder":[{"pause":1.5},{"move":"look","at":[0,2.2,-0.95]}]}]
-                },
-                {"together":[{"speaker":"carter","line":"And when I’m not her?"},{"inOrder":[{"pause":0.7},{"move":"look","at":[0,1.55,-2.88]}]}]},
-                {"together":[{"speaker":"director","line":"Agent Carter, CIA. You almost told reception."},{"inOrder":[{"pause":0.9},{"move":"look","at":[0.7,1.9,6]}]}]},
-                {"speaker":"carter","line":"Ooh, pretty."},
                 {
                   "together": [
-                    {"speaker":"director","line":"Focus. There’s an auction up there that doesn’t officially exist. You’re buying Lot 13 before somebody worse does."},
-                    {"inOrder":[{"pause":1.2},{"move":"look","at":[-1.6,1.7,6]},{"pause":2.2},{"move":"look","at":[0.6,1.75,6]}]}
+                    {"move":"look","at":[0.7,1.8,6]},
+                    {"inOrder":[{"pause":1},{"speaker":"carter","line":"Why me for this mission, anyway? You got a whole building fulla guys in suits."}]}
                   ]
                 },
-                {"speaker":"carter","line":"Is it shoes?"},
-                {"speaker":"director","line":"It’s not shoes."},
+                {
+                  "together": [
+                    {"speaker":"director","line":"They all look like agents. You look like you came to fix the elevator."},
+                    {"move":"look","at":[-1.6,1.7,6]},
+                    {"inOrder":[{"pause":3.4},{"move":"look","at":[0,2.3,-0.6]}]}
+                  ]
+                },
                 {"pause":0.4},
-                {
-                  "together": [
-                    {"speaker":"carter","line":"Why’d you pick me, anyway? You have, like, a whole building of agents."},
-                    {"inOrder":[{"pause":0.8},{"move":"look","at":[1.5,1.95,6]}]}
-                  ]
-                },
-                {"speaker":"director","line":"They all look like agents. You look lost."},
-                {"speaker":"carter","line":"Aw. Thank you."},
-                {"pause":0.5},
-                {
-                  "together": [
-                    {"speaker":"director","line":"I see and hear everything you do. If you don’t know something, ask me."},
-                    {"inOrder":[{"pause":1},{"move":"look","at":[-1.2,1.75,6]}]}
-                  ]
-                },
-                {"speaker":"carter","line":"And if you don’t know?"},
-                {"together":[{"speaker":"director","line":"Then I guess, and we find out."},{"inOrder":[{"pause":0.6},{"move":"look","at":[0.7,1.7,6]}]}]},
-                {"speaker":"carter","line":"We?"},
-                {"together":[{"speaker":"director","line":"You."},{"inOrder":[{"pause":0.4},{"move":"look","at":[0,1.55,-2.88]}]}]}
+                {"speaker":"carter","line":"Somebody should."},
+                {"together":[{"speaker":"director","line":"Top floor. From here on, you’ve never heard of me."},{"move":"look","at":[0.6,1.75,6]}]}
               ]
             }
           ]
         },
-        {"pause":0.3},
-        {"speaker":"director","line":"Top floor. From here on, you’ve never heard of me."},
-        {"speaker":"carter","line":"Never heard of who?"},
-        {"speaker":"director","line":"Perfect."}
+        {"together":[{"speaker":"carter","line":"(grumbling) Yea I fuckin’ wish."},{"move":"look","at":[0,1.55,-2.88]}]}
       ],
       "next": "arrival"
     },
@@ -1176,8 +1384,8 @@
             }
           ]
         },
-        {"speaker":"admirer","line":"Madam, you look absolutely ravishing tonight."},
-        {"speaker":"carter","line":"Me? Wow! And I’m not even wearing that much makeup."},
+        {"speaker":"admirer","line":"My good sir, I absolutely love your outfit. Pray tell, who are you wearing?"},
+        {"speaker":"carter","line":"Who am I WEARIN’? Nobody. It’s a rental."},
         {"move":"pose","thing":"admirer","pose":"raise"},
         {"pause":0.5},
         {"speaker":"admirer","line":"Interesting…"},
@@ -1186,68 +1394,339 @@
         {"pause":0.4},
         {"speaker":"admirer","line":"Anyways, I’ve recently returned from holiday in {capital.city}. Charming little place to own a villa."},
         {"move":"look","at":[-0.5,1.2,5.5]},
-        {"speaker":"carter","line":"(whispers) I have no idea where that is."}
+        {"speaker":"carter","line":"(whispers) The hell is that?"}
       ],
       "question": {
         "prompt": "Where is {capital.city}?",
         "correct": "D",
+        "timer": {"seconds":15,"next":"right over there"},
         "options": [
-          {"id":"A","label":"{capital.wrongA}","reply":"It’s in {capital.wrongA}.","next":"loves the first"},
-          {"id":"B","label":"{capital.wrongB}","reply":"It’s in {capital.wrongB}.","next":"loves the second"},
-          {"id":"C","label":"{capital.wrongC}","reply":"It’s in {capital.wrongC}.","next":"loves the third"},
-          {"id":"D","label":"{capital.country}","reply":"It’s in {capital.country}.","next":"loves the right one"}
+          {"id":"A","label":"{capital.wrongA}","reply":"It’s in {capital.wrongA}.","next":"been to the first"},
+          {"id":"B","label":"{capital.wrongB}","reply":"It’s in {capital.wrongB}.","next":"been to the second"},
+          {"id":"C","label":"{capital.wrongC}","reply":"It’s in {capital.wrongC}.","next":"been to the third"},
+          {"id":"D","label":"{capital.country}","reply":"It’s in {capital.country}.","next":"been to the right one"}
         ]
       },
       "explanation": "{capital.city} is the capital of {capital.country}. He would have shown you the photographs."
     },
-    "loves the first": {
-      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.wrongA}, right?"}],
+    "been to the first": {
+      "beats": [
+        {"move":"look","at":[0.82,1.5,5.54]},
+        {"speaker":"carter","line":"{capital.city}, sure. {capital.wrongA}. My cousin got thrown outta there twice."},
+        {"spared":"a grape"}
+      ],
       "next": "show me"
     },
-    "loves the second": {
-      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.wrongB}, right?"}],
+    "been to the second": {
+      "beats": [
+        {"move":"look","at":[0.82,1.5,5.54]},
+        {"speaker":"carter","line":"{capital.city}, sure. {capital.wrongB}. My cousin got thrown outta there twice."},
+        {"spared":"the luggage"}
+      ],
       "next": "show me"
     },
-    "loves the third": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.wrongC}, right?"}],"next":"show me"},
-    "loves the right one": {"beats":[{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"Oh my God, I love that city! In {capital.country}, right?"}],"next":"charmed"},
-    "dismissed": {
+    "been to the third": {
+      "beats": [
+        {"move":"look","at":[0.82,1.5,5.54]},
+        {"speaker":"carter","line":"{capital.city}, sure. {capital.wrongC}. My cousin got thrown outta there twice."},
+        {"spared":"there, there"}
+      ],
+      "next": "show me"
+    },
+    "been to the right one": {
+      "beats": [{"move":"look","at":[0.82,1.5,5.54]},{"speaker":"carter","line":"{capital.city}, sure. {capital.country}. My cousin got thrown outta there twice."}],
+      "next": "charmed"
+    },
+    "a grape": {
       "beats": [
         {"move":"pose","thing":"admirer","pose":"palm"},
-        {"pause":1.1},
-        {
-          "together": [
-            {"inOrder":[{"speaker":"admirer","line":"I mistook you for a woman who could read a map."},{"heart":"lose"}]},
-            {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32],"stayTurned":true}]},
-            {"inOrder":[{"pause":2.6},{"move":"pose","thing":"admirer","pose":"stand"}]},
-            {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
-          ]
-        }
-      ],
-      "next": "on to the doors"
-    },
-    "charmed": {
-      "beats": [
-        {"speaker":"admirer","line":"Educated and dashing! Allow me to show you my yacht. My wife prefers the other one."},
         {"pause":0.4},
-        {"move":"face","face":"worried"},
-        {"speaker":"carter","line":"Ew."},
+        {"move":"pose","thing":"admirer","pose":"stand"},
+        {"speaker":"admirer","line":"{capital.wrongA}! It is in {capital.country}."},
         {
           "together": [
-            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
-            {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":0.8},{"speaker":"admirer","line":"Wait, wait! I can pay!"},{"speaker":"director","line":"Men."},{"move":"face","face":"calm"},{"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."}]}
+            {"speaker":"admirer","line":"Hah! I mistook you for a man who could read a map."},
+            {"inOrder":[{"pause":2.6},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]},
+            {"inOrder":[{"pause":0.1},{"move":"pose","thing":"admirer","pose":"raise"},{"pause":3},{"move":"pose","thing":"admirer","pose":"stand"}]}
+          ]
+        },
+        {"move":"face","face":"angry"},
+        {
+          "together": [
+            {"inOrder":[{"pause":0},{"move":"slide","thing":"admirer","to":[1.95,8.32],"stayTurned":true}]},
+            {
+              "inOrder": [
+                {"pause":0.7},
+                {
+                  "together": [
+                    {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2],"seconds":9.6,"heels":true},
+                    {
+                      "inOrder": [
+                        {"pause":0.3},
+                        {"speaker":"carter","line":"You fucking idiot! Made me look like I don’t know geography!"},
+                        {"speaker":"director","line":"Pretty sure you don’t, I learned you never finished 10th grade."},
+                        {"speaker":"carter","line":"Shut your fuckin’ pie hole."}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
           ]
         }
       ],
       "next": "some art"
     },
-    "on to the doors": {
+    "the luggage": {
+      "beats": [
+        {"speaker":"admirer","line":"{capital.wrongB}? It is in {capital.country}, my friend."},
+        {"move":"pose","thing":"admirer","pose":"grip"},
+        {"move":"pose","thing":"admirer","pose":"reach"},
+        {"pause":0.3},
+        {"move":"pose","thing":"admirer","pose":"grip"},
+        {"move":"pose","thing":"admirer","pose":"stand"},
+        {
+          "together": [
+            {"speaker":"admirer","line":"Don’t worry. Somebody has to carry the luggage."},
+            {"inOrder":[{"pause":2},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"move":"face","face":"angry"},
+        {
+          "together": [
+            {"speaker":"carter","line":"(stutters) Yeah? Well, you… you’re a… your whole… shut up!"},
+            {
+              "inOrder": [
+                {"pause":0.2},
+                {"move":"reach","thing":"right arm","inFront":[0.15,-0.1,0.45],"pose":"point"},
+                {"pause":1.3},
+                {"move":"reach","thing":"right arm","away":true}
+              ]
+            }
+          ],
+          "note": "one finger goes up for the big comeback, and down again without it"
+        },
+        {
+          "together": [
+            {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2],"seconds":6.8,"heels":true},
+            {
+              "inOrder": [
+                {"pause":0.4},
+                {"speaker":"carter","line":"That fucker. I want to hurt him. And you."},
+                {"speaker":"director","line":"You need me."},
+                {"speaker":"carter","line":"Who fuckin’ knows."}
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "some art"
+    },
+    "there, there": {
       "beats": [
         {
           "together": [
-            {"inOrder":[{"pause":0.4},{"sound":"shared/sounds/heels-10-steps.mp3"}]},
-            {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2]},
-            {"inOrder":[{"pause":0.9},{"speaker":"director","line":"Weird. Anyways…"},{"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."}]}
+            {"speaker":"admirer","line":"There, there. You did your best."},
+            {"inOrder":[{"pause":0.2},{"move":"pose","thing":"admirer","pose":"grip"},{"move":"pose","thing":"admirer","pose":"reach"}]}
+          ]
+        },
+        {"move":"pose","thing":"admirer","pose":"grip"},
+        {"move":"pose","thing":"admirer","pose":"stand"},
+        {
+          "together": [
+            {"speaker":"admirer","line":"It is in {capital.country}. Did you come here by bus?"},
+            {"inOrder":[{"pause":2.6},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {
+          "together": [
+            {"inOrder":[{"pause":0},{"move":"slide","thing":"admirer","to":[1.95,8.32],"stayTurned":true}]},
+            {
+              "inOrder": [
+                {"pause":1.2},
+                {"move":"face","face":"worried"},
+                {
+                  "together": [
+                    {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2],"seconds":9.2,"heels":true},
+                    {
+                      "inOrder": [
+                        {"pause":0.5},
+                        {"speaker":"carter","line":"(quietly) Little out of touch, but nice guy."},
+                        {"speaker":"director","line":"You knew him for nine seconds."},
+                        {"speaker":"carter","line":"How much you think he’d pay me to blow him?"}
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "next": "some art"
+    },
+    "charmed": {
+      "beats": [
+        {"speaker":"admirer","line":"Educated and stylish! Allow me to show you my yacht. My wife prefers the other one."},
+        {"pause":0.2},
+        {"speaker":"carter","line":"I get seasick."},
+        {
+          "together": [{"move":"walk","to":[-4.4,4.4],"look":[-28,1.85,5.2],"heels":true},{"inOrder":[{"pause":0.7},{"speaker":"admirer","line":"Wait, wait! I can pay!"}]}]
+        },
+        {"together":[{"move":"look","at":[0.82,1.5,5.54]},{"inOrder":[{"pause":1.1},{"speaker":"carter","line":"How much?"}]}]},
+        {"speaker":"director","line":"Carter."},
+        {
+          "together": [
+            {"speaker":"carter","line":"(grumbles) Just askin’."},
+            {"inOrder":[{"pause":0.5},{"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2],"heels":true}]}
+          ]
+        }
+      ],
+      "next": "some art"
+    },
+    "right over there": {
+      "beats": [
+        {"spared":"that is the elevator"},
+        {"move":"look","at":[0.82,1.5,5.54]},
+        {
+          "together": [
+            {"speaker":"admirer","line":"Perhaps this helps."},
+            {"move":"slide","thing":"admirer","to":[1.8,5.05]},
+            {
+              "inOrder": [
+                {"pause":0.6},
+                {"move":"pose","thing":"admirer","pose":"grip","note":"he leans into it, rolls it over and gives it a spin"},
+                {"pause":0.7},
+                {"move":"pose","thing":"admirer","pose":"stand"}
+              ]
+            },
+            {
+              "inOrder": [
+                {"pause":0.75},
+                {
+                  "together": [
+                    {"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":2.4},
+                    {"move":"slide","thing":"floor globe","to":[0.3,0.505,4.35],"seconds":2.4},
+                    {"move":"spin","thing":"floor globe","speed":-300,"seconds":0.5},
+                    {"move":"look","at":[0.3,1,4.35]}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "together": [
+            {"move":"look","at":[-1.9,2.7,5.6]},
+            {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43],"pose":"point","turn":0},
+            {"speaker":"carter","line":"One second. I’m waitin’ on somebody."}
+          ],
+          "note": "one finger up, and his eyes on the ceiling"
+        },
+        {
+          "together": [
+            {"speaker":"admirer","line":"Sir? I would move, sir."},
+            {
+              "inOrder": [
+                {"pause":0.8},
+                {
+                  "together": [
+                    {"move":"topple","thing":"floor globe stand","degrees":7,"seconds":0.2},
+                    {"move":"slide","thing":"floor globe stand","to":[0.3,0.06,4.35],"seconds":0.2}
+                  ]
+                },
+                {
+                  "together": [{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.3},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.3}]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "together": [
+            {"move":"face","face":"shocked"},
+            {"move":"spin","thing":"floor globe","speed":-240,"seconds":0.3},
+            {
+              "inOrder": [
+                {
+                  "together": [
+                    {"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},
+                    {"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}
+                  ]
+                },
+                {
+                  "together": [{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]
+                }
+              ]
+            },
+            {"move":"launch","thing":"floor globe","onto":[0.16,0,3.05],"seconds":0.74},
+            {"move":"reach","thing":"right arm","away":true,"hurry":true},
+            {"sound":"shared/sounds/heels-2-steps.mp3"},
+            {"move":"walk","to":[0.02,1.56],"look":[0.25,0.8,4],"hurry":true},
+            {"speaker":"carter","line":"Not NOW."}
+          ]
+        },
+        {
+          "together": [
+            {"sound":"audio/body-thud.mp3"},
+            {"move":"charge","thing":"floor globe","seconds":0.6},
+            {
+              "inOrder": [
+                {"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},
+                {"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}
+              ]
+            },
+            {"move":"look","at":[0.1,0.75,3],"hurry":true},
+            {"inOrder":[{"pause":0.12},{"move":"sink","metres":0.92,"seconds":0.46}]}
+          ]
+        },
+        {"together":[{"heart":"lose"},{"sound":"audio/body-thud.mp3"},{"move":"spin","thing":"floor globe","speed":0,"seconds":0.05}]},
+        {"pause":0.5},
+        {"speaker":"director","line":"{capital.country}."},
+        {"together":[{"sound":"audio/elevator-bell.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"elevator","line":"Going down."}]}]},
+        {"move":"cover","with":"dark","seconds":0.4}
+      ],
+      "result": "failure",
+      "explainFrom": "the admirer"
+    },
+    "that is the elevator": {
+      "beats": [
+        {"move":"look","at":[0.82,1.5,5.54]},
+        {
+          "together": [
+            {"speaker":"carter","line":"{capital.city}! Sure. It’s right… over there."},
+            {
+              "inOrder": [
+                {"pause":1.2},
+                {
+                  "together": [{"move":"look","at":[0.12,1.45,0.3]},{"inOrder":[{"pause":0.6},{"move":"reach","thing":"right arm","inFront":[0.1,-0.1,0.5],"pose":"point"}]}]
+                }
+              ]
+            }
+          ]
+        },
+        {"pause":0.2},
+        {"speaker":"admirer","line":"That is the elevator."},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","away":true},
+            {"move":"look","at":[0.82,1.5,5.54]},
+            {"speaker":"admirer","line":"{capital.city} is in {capital.country}. How is your villa in there? Cozy?"},
+            {"inOrder":[{"pause":3.6},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {
+          "together": [
+            {"move":"walk","to":"at the art hallway","look":[-28,1.85,5.2],"seconds":6.2,"heels":true},
+            {
+              "inOrder": [
+                {"move":"face","face":"angry"},
+                {"pause":0.3},
+                {"speaker":"carter","line":"Where WERE you?"},
+                {"speaker":"director","line":"I’m here."},
+                {"speaker":"carter","line":"NOW you’re here. Now I live in an ELEVATOR!"}
+              ]
+            }
           ]
         }
       ],
@@ -1256,11 +1735,21 @@
     "some art": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"move":"walk","to":"by the first picture","look":"art 1","heels":true},
-        {"speaker":"carter","line":"Mm. Very… framed."},
-        {"move":"walk","to":"seeing the banana","look":"banana","heels":true},
+        {
+          "together": [
+            {"move":"walk","to":"by the first picture","look":"art 1","heels":true},
+            {"speaker":"director","line":"Go look at some art, Carter, before somebody asks what you’re doing here."}
+          ]
+        },
+        {"speaker":"carter","line":"My kid nephew could do that."},
+        {
+          "together": [
+            {"move":"walk","to":"seeing the banana","look":"banana","sights":["art 3","art 4"],"seconds":3.4,"heels":true},
+            {"inOrder":[{"pause":0.9},{"speaker":"carter","line":"That one, I think he did."}]}
+          ]
+        },
         {"pause":0.3},
-        {"speaker":"carter","line":"Who left a snack here?"}
+        {"speaker":"carter","line":"Finally. Food."}
       ],
       "next": "the banana"
     },
@@ -1285,14 +1774,15 @@
           ]
         },
         {"move":"pose","thing":"guard","pose":"palm"},
-        {"speaker":"guard","line":"Madam! That is a work of art! Do you have ANY idea what it’s worth?"},
+        {"speaker":"guard","line":"Sir! That is a work of art! Do you have ANY idea what it’s worth?"},
         {"move":"pose","thing":"guard","pose":"stand"},
         {"move":"look","at":[-18.65,1.2,5.5]},
-        {"speaker":"carter","line":"(whispers) Oops, how much was that banana?"}
+        {"speaker":"carter","line":"(chewing) What’s he cryin’ about? How much is a banana?"}
       ],
       "question": {
         "prompt": "What did a banana taped to a wall sell for at auction in 2024?",
         "correct": "B",
+        "timer": {"seconds":15,"next":"still eating"},
         "options": [
           {"id":"A","label":"Less than $1","reply":"Less than a dollar.","next":"just a banana"},
           {"id":"B","label":"$6.2 million","reply":"Six point two million dollars.","next":"six million"},
@@ -1303,139 +1793,245 @@
       "explanation": "Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too."
     },
     "just a banana": {
+      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Less than a buck. Relax. I’ll get you two."},{"spared":"sticky hands"}],
+      "next": "tell my mother"
+    },
+    "sticky hands": {
       "beats": [
-        {"move":"look","at":[-18.925,1.5,4.35]},
-        {"speaker":"carter","line":"Less than a dollar? It’s just a banana."}
+        {
+          "together": [
+            {"speaker":"guard","line":"Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew!"},
+            {"inOrder":[{"pause":1.2},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"move":"face","face":"angry"},
+        {"speaker":"carter","line":"So put up a SIGN!"},
+        {"together":[{"speaker":"guard","line":"There IS a sign!"},{"inOrder":[{"pause":0.7},{"move":"look","at":[-18.355,1.33,3.21]}]}]},
+        {"pause":0.9},
+        {
+          "together": [
+            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
+            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {
+              "inOrder": [
+                {"pause":0.2},
+                {"speaker":"carter","line":"Less than a buck, you told me!"},
+                {"speaker":"director","line":"You ate it before you asked me."},
+                {"speaker":"carter","line":"I was HUNGRY!"}
+              ]
+            },
+            {"inOrder":[{"pause":5.6},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+          ]
+        }
       ],
-      "next": "philistine"
+      "next": "blend in"
     },
     "six million": {
       "beats": [
-        {"speaker":"carter","line":"(whispers) I know you just made that up."},
         {"move":"look","at":[-18.925,1.5,4.35]},
-        {"speaker":"carter","line":"Six point two million dollars?"},
-        {"move":"face","face":"shocked"}
+        {
+          "together": [
+            {"speaker":"carter","line":"Six point two million. And I’m still hungry."},
+            {
+              "inOrder": [
+                {"pause":1.2},
+                {"move":"reach","thing":"hand with the banana","inFront":[0.07,-0.15,0.42],"turn":0},
+                {"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.27,0.22],"turn":0},
+                {"pause":0.35},
+                {"move":"reach","thing":"hand with the banana","away":true}
+              ]
+            }
+          ]
+        }
       ],
-      "next": "a woman of taste"
+      "next": "a man of taste"
     },
     "no way": {
+      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Hundred and twenty grand. That’s a parkin’ spot."},{"spared":"the tape"}],
+      "next": "tell my mother"
+    },
+    "the tape": {
       "beats": [
-        {"speaker":"carter","line":"(whispers) Haha no way."},
-        {"move":"look","at":[-18.925,1.5,4.35]},
-        {"speaker":"carter","line":"A hundred and twenty thousand?"}
+        {
+          "together": [
+            {"speaker":"guard","line":"Six point two MILLION. The TAPE makes more than you do."},
+            {"inOrder":[{"pause":3},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"pause":0.3},
+        {"move":"face","face":"worried"},
+        {
+          "together": [
+            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
+            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {
+              "inOrder": [
+                {"pause":0.2},
+                {"speaker":"carter","line":"What do I make?"},
+                {"speaker":"director","line":"Less than the tape."},
+                {"speaker":"carter","line":"We’re gonna have a conversation, you and me."}
+              ]
+            },
+            {"inOrder":[{"pause":4.6},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+          ]
+        }
       ],
-      "next": "philistine"
+      "next": "blend in"
     },
     "way too much": {
-      "beats": [
-        {"speaker":"carter","line":"(whispers) What the fuck."},
-        {"move":"look","at":[-18.925,1.5,4.35]},
-        {"speaker":"carter","line":"Four point two million?"}
-      ],
-      "next": "philistine"
+      "beats": [{"move":"look","at":[-18.925,1.5,4.35]},{"speaker":"carter","line":"Four point two million."},{"spared":"a raccoon"}],
+      "next": "tell my mother"
     },
-    "a woman of taste": {
+    "a raccoon": {
+      "beats": [
+        {"speaker":"guard","line":"SIX point two!"},
+        {"speaker":"carter","line":"Four and a half."},
+        {
+          "together": [
+            {"speaker":"guard","line":"This is not a flea market, sir. And you are not a customer. You are a RACCOON."},
+            {"inOrder":[{"pause":5.2},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"pause":0.2},
+        {"move":"face","face":"calm"},
+        {"speaker":"carter","line":"Five. Final offer."},
+        {
+          "together": [
+            {"move":"walk","to":[-20.2,5.5],"via":[[-18.3,5.3]],"look":[-21.5,1.5,6.6],"seconds":3.6,"heels":true},
+            {
+              "inOrder": [
+                {"pause":0.4},
+                {"speaker":"carter","line":"You gotta walk away. They always call you back."},
+                {"pause":1.2},
+                {"move":"face","face":"worried"},
+                {"speaker":"carter","line":"He’s not callin’ me back."},
+                {"speaker":"director","line":"No."}
+              ]
+            },
+            {"inOrder":[{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]}
+          ]
+        }
+      ],
+      "next": "blend in"
+    },
+    "a man of taste": {
       "beats": [
         {"speaker":"guard","line":"At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"},
         {"move":"face","face":"calm"},
         {"pause":0.4},
-        {"speaker":"carter","line":"Mushy. Five out of eight."},
-        {"move":"act","take":"her purse","part":"out of sight","seconds":0},
+        {"speaker":"carter","line":"Mushy. Five outta eight."},
+        {"speaker":"guard","line":"That is fair. It was Thursday’s."},
         {
           "together": [
-            {"move":"look","at":[-18.04,0.9,4.15],"note":"down at her purse"},
-            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"hand with the purse","inFront":[-0.12,-0.085,0.42],"turn":22}]},
-            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"right arm","inFront":[-0.073,-0.102,0.4],"pose":"pinch","turn":-30,"note":"to the clasp"}]}
+            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
+            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {"inOrder":[{"pause":4.2},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
           ]
-        },
-        {
-          "together": [
-            {"move":"act","take":"her purse","part":"opens"},
-            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.025,0.012,0.4],"turn":-40,"note":"up, along with the flap"}]}
-          ]
-        },
-        {"move":"reach","thing":"right arm","inFront":[-0.133,-0.137,0.52],"pose":"take","turn":-90,"note":"in between the front and the back"},
-        {"move":"act","take":"her purse","part":"feels about"},
-        {
-          "together": [
-            {"move":"hide","thing":"right arm"},
-            {"move":"act","take":"her purse","part":"a banana comes out"},
-            {"inOrder":[
-              {"move":"reach","thing":"hand with the banana","inFront":[-0.065,-0.105,0.47],"turn":-90,"seconds":0},
-              {"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.03,0.46],"turn":8}
-            ]},
-            {"inOrder":[{"pause":0.45},{"move":"act","take":"her purse","part":"closes"},{"move":"reach","thing":"hand with the purse","away":true}]}
-          ]
-        },
-        {"move":"look","at":[-18.925,1.5,4.35]},
-        {"together":[{"speaker":"carter","line":"Here."},{"move":"walk","to":[-17.8,4.1],"look":[-18.925,1.35,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.12,0.62],"turn":0},{"inOrder":[{"pause":0.5},{"move":"pose","thing":"guard","pose":"reach"}]}]},
-        {"pause":0.2},
-        {"together":[{"move":"look","at":[-18.9,1.28,4.35]},{"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.27,0.86],"turn":-10,"note":"into his left hand"}]},
-        {"together":[{"move":"act","take":"the guard has it"},{"move":"reach","thing":"right arm","inFront":[0.1,-0.27,0.86],"pose":"take","seconds":0}]},
-        {
-          "together": [
-            {"move":"reach","thing":"right arm","away":true},
-            {"inOrder":[{"pause":0.3},{"move":"walk","to":"back from the banana","look":[-18.925,1.5,4.35]}]}
-          ]
-        },
-        {
-          "together": [
-            {"sound":"shared/sounds/heels-2-steps.mp3"},
-            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55]},
-            {"inOrder":[{"pause":0.3},{"together":[{"move":"act","take":"over to the canvas with it"},{"move":"pose","thing":"guard","pose":"stand"}]}]}
-          ]
-        },
-        {"together":[{"move":"act","take":"taping up hers"},{"inOrder":[{"pause":2.4},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}]}
+        }
       ],
       "next": "blend in"
     },
-    "philistine": {
+    "still eating": {
+      "beats": [
+        {"spared":"eats when he is nervous"},
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.07,-0.15,0.42],"turn":0},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.27,0.22],"turn":0},
+        {"pause":0.2},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.07,-0.17,0.4],"turn":4},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.27,0.22],"turn":0},
+        {"pause":0.2},
+        {"move":"face","face":"worried"},
+        {"pause":0.5},
+        {
+          "together": [
+            {"move":"reach","thing":"hand with the banana","away":true},
+            {
+              "inOrder": [
+                {"pause":0.15},
+                {
+                  "together": [
+                    {"move":"reach","thing":"left arm","inFront":[0,-0.115,0.3],"pose":"grip","turn":52},
+                    {"inOrder":[{"pause":0.35},{"move":"reach","thing":"right arm","inFront":[0.17,-0.06,0.5],"pose":"spread","turn":-8}]}
+                  ]
+                }
+              ]
+            },
+            {"move":"look","at":[-18.6,1.95,4.3],"seconds":0.7}
+          ],
+          "note": "one hand at his throat, the other out for help"
+        },
+        {
+          "together": [
+            {"speaker":"guard","line":"Do NOT swallow, sir. We can still restore it."},
+            {"move":"look","at":[-18.9,1.3,4.5],"seconds":1.6},
+            {"inOrder":[{"pause":0.9},{"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29],"pose":"grip","turn":48}]}
+          ]
+        },
+        {"speaker":"carter","line":"(choking) How… much?"},
+        {"speaker":"guard","line":"Six point two million."},
+        {"move":"face","face":"shocked"},
+        {"pause":0.35},
+        {
+          "together": [
+            {"move":"tumble","to":[-15.9,4.3],"turns":0,"facing":64,"seconds":0.95},
+            {"inOrder":[{"pause":0.2},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}]},
+            {"inOrder":[{"pause":0.85},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"pause":0.7},
+        {"move":"cover","with":"dark","seconds":0.6}
+      ],
+      "result": "failure",
+      "explainFrom": "the banana"
+    },
+    "eats when he is nervous": {
+      "beats": [
+        {"move":"look","at":[-18.925,1.5,4.35]},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.07,-0.15,0.42],"turn":0},
+        {"move":"reach","thing":"hand with the banana","inFront":[0.02,-0.27,0.22],"turn":0},
+        {"pause":0.25},
+        {
+          "together": [{"move":"reach","thing":"hand with the banana","away":true},{"move":"pose","thing":"guard","pose":"palm"},{"speaker":"guard","line":"He is STILL EATING!"}]
+        },
+        {"move":"pose","thing":"guard","pose":"stand"},
+        {"speaker":"carter","line":"(with his mouth full) I eat when I’m nervous!"},
+        {
+          "together": [
+            {"speaker":"guard","line":"That is six point two MILLION dollars, and you are FINISHING it!"},
+            {"inOrder":[{"pause":2.9},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"move":"face","face":"angry"},
+        {
+          "together": [
+            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
+            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"You see? You see what happens when you don’t talk to me?"}]},
+            {"inOrder":[{"pause":4.4},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+          ]
+        }
+      ],
+      "next": "blend in"
+    },
+    "tell my mother": {
       "beats": [
         {"speaker":"guard","line":"Six point two MILLION. I was supposed to guard it with my fucking LIFE."},
-        {"speaker":"carter","line":"Oh my God."},
-        {"move":"act","take":"her purse","part":"out of sight","seconds":0},
-        {
-          "together": [
-            {"move":"look","at":[-18.04,0.9,4.15],"note":"down at her purse"},
-            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"hand with the purse","inFront":[-0.12,-0.085,0.42],"turn":22}]},
-            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"right arm","inFront":[-0.073,-0.102,0.4],"pose":"pinch","turn":-30,"note":"to the clasp"}]}
-          ]
-        },
-        {
-          "together": [
-            {"move":"act","take":"her purse","part":"opens"},
-            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.025,0.012,0.4],"turn":-40,"note":"up, along with the flap"}]}
-          ]
-        },
-        {"move":"reach","thing":"right arm","inFront":[-0.133,-0.137,0.52],"pose":"take","turn":-90,"note":"in between the front and the back"},
-        {"move":"act","take":"her purse","part":"feels about"},
-        {
-          "together": [
-            {"move":"hide","thing":"right arm"},
-            {"move":"act","take":"her purse","part":"a banana comes out"},
-            {"inOrder":[
-              {"move":"reach","thing":"hand with the banana","inFront":[-0.065,-0.105,0.47],"turn":-90,"seconds":0},
-              {"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.03,0.46],"turn":8}
-            ]},
-            {"inOrder":[{"pause":0.45},{"move":"act","take":"her purse","part":"closes"},{"move":"reach","thing":"hand with the purse","away":true}]}
-          ]
-        },
-        {"together":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"move":"walk","to":"at the banana","look":[-17.375,1.43,3.2]}]},
-        {"together":[{"move":"reach","thing":"hand with the banana","to":[-17.4703,1.06,3.5687],"turn":14,"note":"down, where her left hand takes it"},{"move":"reach","thing":"left arm","to":[-17.1411,1.0446,3.5884],"pose":"pinch","turn":30.112}]},
-        {"move":"act","take":"putting one back"},
-        {"pause":0.2},
-        {"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]},
-        {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"There’s no way anyone would notice."},
-        {"move":"walk","to":"back from the banana","look":[-18.925,1.5,4.35]},
-        {"move":"pose","thing":"guard","pose":"palm","note":"until there is a picture of him with his face in his hands"},
-        {"speaker":"guard","line":"I’ll be dragged through the streets by bulls after they kill my family."},
-        {"spared":"mushy"},
-        {"move":"pose","thing":"guard","pose":"stand"},
-        {"speaker":"carter","line":"The old one was mushy anyways."},
         {"move":"slide","thing":"banana peel","to":[-20.12,4.86],"seconds":0},
         {"move":"appear","thing":"banana peel"},
-        {"note":"the same way out, over the same kind of peel, but this time there is a post to hold on to","move":"walk","to":[-19.85,4.78],"via":[[-18.5,4.9]],"heels":true,"look":[-21.4,1.5,5.2]},
+        {
+          "together": [
+            {
+              "note": "the same way out, over the same kind of peel, but this time there is a post to hold on to",
+              "move": "walk",
+              "to": [-19.85,4.78],
+              "via": [[-18.3,5.1]],
+              "heels": true,
+              "look": [-21.4,1.5,5.2]
+            },
+            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"Alright, alright. I’m goin’."}]}
+          ]
+        },
         {
           "together": [
             {"move":"face","face":"shocked"},
@@ -1445,56 +2041,51 @@
             {"move":"slide","thing":"banana peel","to":[-21.5,4.7],"seconds":0.6,"note":"it shoots off from under her foot"}
           ]
         },
-        {"pause":0.12,"note":"it holds. Then it doesn't"},
+        {"pause":0.12,"note":"it holds. Then it doesn’t"},
         {
           "together": [
-            {"move":"tumble","to":[-19.8,4.86],"turns":0,"facing":66,"seconds":0.9},
-            {"move":"topple","thing":"rope post 5","degrees":22,"seconds":0.25},
-            {
-              "inOrder": [
-                {"pause":0.25},
-                {
-                  "together": [
-                    {"move":"launch","thing":"rope post 5","onto":[-19.83,0.36,4.93],"seconds":1.5,"lean":-180},
-                    {"move":"drop","thing":"velvet rope 4","lean":80},
-                    {"move":"reach","thing":"left arm","away":true,"hurry":true}
-                  ]
-                }
-              ]
-            },
+            {"move":"tumble","to":[-20.27,5.04],"turns":0,"facing":66,"seconds":0.9},
+            {"move":"topple","thing":"rope post 5","degrees":-24,"seconds":0.5},
+            {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","away":true,"hurry":true}]},
             {"inOrder":[{"pause":0.8},{"sound":"audio/body-thud.mp3"}]},
-            {"inOrder":[{"pause":0.95},{"move":"look","at":[-19.95,2.25,4.71],"hurry":true}]}
+            {"inOrder":[{"pause":1},{"move":"look","at":[-20.33,3.35,3]}]}
           ]
         },
         {
-          "together": [{"heart":"lose"},{"sound":"audio/body-thud.mp3"},{"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},{"move":"cover","with":"dark","seconds":0.35}]
+          "together": [
+            {"speaker":"carter","line":"Director. Tell my mother it was a shark."},
+            {
+              "inOrder": [
+                {"move":"topple","thing":"rope post 5","degrees":-29,"seconds":0.9},
+                {"move":"topple","thing":"rope post 5","degrees":-26,"seconds":0.8},
+                {"move":"topple","thing":"rope post 5","degrees":-33,"seconds":1}
+              ]
+            }
+          ],
+          "note": "the velvet rope still has it, more or less"
+        },
+        {
+          "together": [
+            {"move":"drop","thing":"velvet rope 4","lean":80},
+            {
+              "inOrder": [
+                {"move":"topple","thing":"rope post 5","degrees":-70,"seconds":0.36},
+                {
+                  "together": [
+                    {"heart":"lose"},
+                    {"sound":"audio/body-thud.mp3"},
+                    {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},
+                    {"move":"cover","with":"dark","seconds":0.35}
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {"pause":0.6}
       ],
       "result": "failure",
       "explainFrom": "the banana"
-    },
-    "mushy": {
-      "beats": [
-        {"move":"pose","thing":"guard","pose":"stand"},
-        {"pause":0.4},
-        {"speaker":"carter","line":"The old one was mushy anyways."},
-        {"move":"appear","thing":"banana peel"},
-        {"note":"out she walks, over what is left of the first one","move":"walk","to":[-18.4,4.95],"heels":true,"look":[-21.4,1.5,5.6]},
-        {
-          "together": [
-            {"move":"face","face":"shocked"},
-            {"move":"tumble","to":[-19.3,5.3],"turns":0,"facing":62,"seconds":0.8},
-            {"inOrder":[{"pause":0.65},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
-          ]
-        },
-        {"pause":0.6},
-        {"together":[{"move":"rise","to":[-19.5,5.4],"look":"banana peel"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
-        {"speaker":"carter","line":"Ow. Who left THAT there?"},
-        {"move":"look","at":[-18.925,1.5,4.35]},
-        {"speaker":"guard","line":"Madam. That was YOU."}
-      ],
-      "next": "blend in"
     },
     "blend in": {
       "beats": [
@@ -1511,8 +2102,9 @@
             {
               "inOrder": [
                 {"speaker":"carter","line":"On it."},
-                {"speaker":"director","line":"No flirting. No touching the art. No telling people you’re a spy."},
+                {"speaker":"director","line":"No fighting. No telling people you’re a spy. No eating anything off the walls."},
                 {"speaker":"carter","line":"That was ONE time."},
+                {"speaker":"director","line":"That was one minute ago."},
                 {"pause":0.2},
                 {"speaker":"baroness","line":"Forty million for the Rothko. It’s two rectangles, so that’s twenty each."}
               ]
@@ -1533,12 +2125,13 @@
         {"move":"pose","thing":"baroness","pose":"stand"},
         {"move":"look","at":[-13.1,1.2,16.6]},
         {"move":"pose","thing":"baron","pose":"reach","note":"he looks at his watch"},
-        {"speaker":"carter","line":"(whispers) Director. It’s math."},
+        {"speaker":"carter","line":"(whispers) What am I, a cash register? Director. Go."},
         {"move":"pose","thing":"baron","pose":"stand"}
       ],
       "question": {
         "prompt": "How much did they spend in total?",
         "correct": "A",
+        "timer": {"seconds":15,"next":"on his fingers"},
         "options": [
           {"id":"A","label":"$70.5 million","reply":"Seventy and a half million.","next":"frames included"},
           {"id":"B","label":"$70 million","reply":"Seventy million.","next":"no frames"},
@@ -1551,25 +2144,195 @@
     "frames included": {
       "beats": [
         {"move":"look","at":[-14,1.5,17]},
-        {"speaker":"carter","line":"Seventy and a half million. I did that in my head."},
+        {"speaker":"carter","line":"Seventy and a half. Did it in my head."},
+        {"speaker":"director","line":"In whose head?"},
         {"speaker":"baroness","line":"The half is for the frames. They’re the only part we understand."}
       ],
       "next": "the informant calls"
     },
-    "no frames": {"beats":[{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Seventy million. Boom."}],"next":"she must be rich"},
-    "rounded up": {"beats":[{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Seventy-five million. Give or take."}],"next":"she must be rich"},
-    "way over": {
-      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"A hundred and twenty million. Math is, like, my thing."}],
-      "next": "she must be rich"
+    "no frames": {
+      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Seventy million. Who’s next?"},{"spared":"a cracker"}],
+      "next": "he must be rich"
     },
-    "she must be rich": {
+    "a cracker": {
       "beats": [
-        {"pause":0.3},
-        {"speaker":"baroness","line":"She must be very rich."},
-        {"spared":"just thick"}
+        {
+          "together": [{"speaker":"baroness","line":"Seventy and a HALF, dear."},{"inOrder":[{"pause":1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}]
+        },
+        {"speaker":"baroness","line":"How sweet. It almost counted."},
+        {"speaker":"baron","line":"Give it a cracker, darling."},
+        {"move":"face","face":"angry"},
+        {"speaker":"carter","line":"I’ll give YOU a cracker!"},
+        {"move":"pose","thing":"baron","pose":"raise"},
+        {"pause":0.4},
+        {"move":"pose","thing":"baron","pose":"stand"},
+        {"speaker":"baron","line":"Look. It repeats things."},
+        {"move":"look","at":[-13.1,1.2,16.6]},
+        {"speaker":"carter","line":"You forgot the FRAMES! Who’s the idiot here, me or you?"},
+        {"speaker":"director","line":"Yes."},
+        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]}
       ],
-      "next": "all four ways"
+      "next": "the informant calls"
     },
+    "rounded up": {
+      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Seventy-five million. Easy."},{"spared":"the Bronx"}],
+      "next": "he must be rich"
+    },
+    "the Bronx": {
+      "beats": [
+        {
+          "together": [
+            {"speaker":"baron","line":"Seventy and a half. He’s lost, darling. Speak slowly."},
+            {"inOrder":[{"pause":1.6},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"speaker":"baroness","line":"WHERE. ARE. YOU. FROM?"},
+        {"move":"face","face":"angry"},
+        {"speaker":"carter","line":"THE BRONX!"},
+        {"pause":0.4},
+        {"speaker":"baroness","line":"Oh, you poor thing."},
+        {"move":"look","at":[-13.1,1.2,16.6]},
+        {"speaker":"carter","line":"What’d she say about the Bronx?"},
+        {"speaker":"director","line":"Let it go."},
+        {"speaker":"carter","line":"I’m not lettin’ it go. I’m savin’ it."},
+        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]}
+      ],
+      "next": "the informant calls"
+    },
+    "way over": {
+      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Hundred and twenty million."},{"spared":"my mother"}],
+      "next": "he must be rich"
+    },
+    "my mother": {
+      "beats": [
+        {
+          "together": [
+            {"speaker":"baron","line":"It was seventy and a half. Darling, sell him something. Quickly."},
+            {"inOrder":[{"pause":1.9},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"pause":0.2},
+        {"move":"face","face":"calm"},
+        {"speaker":"carter","line":"Excuse me one second."},
+        {"move":"look","at":[-18.6,1.4,12]},
+        {"speaker":"carter","line":"(sweetly) Hi. How’s your night? You comfortable? You got a good chair?"},
+        {"speaker":"director","line":"Carter…"},
+        {"move":"face","face":"angry"},
+        {"speaker":"carter","line":"FIFTY MILLION OFF?!"},
+        {"pause":0.2},
+        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]},
+        {"speaker":"carter","line":"Sorry. My mother."}
+      ],
+      "next": "the informant calls"
+    },
+    "on his fingers": {
+      "beats": [
+        {"spared":"out of fingers"},
+        {
+          "together": [
+            {"move":"look","at":[-13.55,0.98,15.75]},
+            {"move":"reach","thing":"left arm","inFront":[-0.1,-0.075,0.47],"pose":"spread","turn":8},
+            {"inOrder":[{"pause":0.15},{"move":"reach","thing":"right arm","inFront":[0.1,-0.115,0.43],"pose":"point","turn":-38}]}
+          ]
+        },
+        {
+          "together": [
+            {"speaker":"carter","line":"Carry the one… carry the… ow."},
+            {
+              "inOrder": [
+                {"move":"reach","thing":"right arm","inFront":[0.05,-0.075,0.43],"pose":"point","turn":-38},
+                {"move":"reach","thing":"right arm","inFront":[0.08,-0.1,0.43],"pose":"point","turn":-38},
+                {"move":"reach","thing":"right arm","inFront":[0.02,-0.06,0.43],"pose":"point","turn":-38},
+                {"move":"reach","thing":"right arm","inFront":[0.07,-0.1,0.43],"pose":"point","turn":-38}
+              ]
+            }
+          ]
+        },
+        {"move":"face","face":"shocked"},
+        {
+          "together": [
+            {"move":"reach","thing":"right arm","away":true},
+            {"move":"reach","thing":"left arm","inFront":[-0.03,-0.23,0.3],"pose":"grip","turn":52},
+            {"move":"look","at":[-13.4,0.7,15.6],"seconds":0.6}
+          ],
+          "note": "his hand goes to his chest"
+        },
+        {"pause":0.35},
+        {
+          "together": [
+            {"move":"keel","to":[-12.35,14.55],"look":[-13.95,1.5,16.5],"slip":0.3,"seconds":1.7},
+            {"inOrder":[{"pause":0.5},{"move":"reach","thing":"left arm","away":true}]},
+            {"inOrder":[{"pause":1.6},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"together":[{"move":"slide","thing":"baroness","to":[-13.75,15.85]},{"move":"slide","thing":"baron","to":[-13.05,16.35]}]},
+        {"speaker":"carter","line":"…Seventy… and a half."},
+        {"speaker":"baroness","line":"There we are, dear."},
+        {"speaker":"baron","line":"Numbers, darling. They get everyone in the end."},
+        {"move":"cover","with":"dark","seconds":0.7}
+      ],
+      "result": "failure",
+      "explainFrom": "the couple"
+    },
+    "out of fingers": {
+      "beats": [
+        {
+          "together": [
+            {"move":"look","at":[-13.55,0.98,15.75]},
+            {"move":"reach","thing":"left arm","inFront":[-0.1,-0.075,0.47],"pose":"spread","turn":8},
+            {"inOrder":[{"pause":0.15},{"move":"reach","thing":"right arm","inFront":[0.1,-0.115,0.43],"pose":"point","turn":-38}]}
+          ]
+        },
+        {
+          "together": [
+            {"speaker":"carter","line":"Okay. Carry the one…"},
+            {
+              "inOrder": [
+                {"move":"reach","thing":"right arm","inFront":[0.05,-0.075,0.43],"pose":"point","turn":-38},
+                {"move":"reach","thing":"right arm","inFront":[0.08,-0.1,0.43],"pose":"point","turn":-38},
+                {"move":"reach","thing":"right arm","inFront":[0.02,-0.06,0.43],"pose":"point","turn":-38}
+              ]
+            }
+          ]
+        },
+        {
+          "together": [
+            {"speaker":"baron","line":"He has run out of fingers, darling."},
+            {
+              "inOrder": [
+                {"pause":0.4},
+                {
+                  "together": [{"move":"look","at":[-14,1.5,17]},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "together": [
+            {
+              "inOrder": [
+                {"pause":0.1},
+                {
+                  "together": [
+                    {"speaker":"baroness","line":"Seventy and a half, dear. Would you like to sit down?"},
+                    {"inOrder":[{"pause":1.4},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {"move":"look","at":[-13.1,1.2,16.6]},
+        {"move":"face","face":"angry"},
+        {"speaker":"carter","line":"I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?"},
+        {"speaker":"director","line":"I do."},
+        {"speaker":"carter","line":"So USE it!"},
+        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]}
+      ],
+      "next": "the informant calls"
+    },
+    "he must be rich": {"beats":[{"pause":0.3},{"speaker":"baroness","line":"He must be very rich."}],"next":"all four ways"},
     "all four ways": {
       "beats": [
         {"move":"pose","thing":"baroness","pose":"reach"},
@@ -1601,6 +2364,7 @@
           ]
         },
         {"speaker":"baron","line":"No. Still no help."},
+        {"speaker":"carter","line":"All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!"},
         {
           "together": [
             {
@@ -1623,7 +2387,7 @@
       "beats": [
         {
           "background": [
-            {"speaker":"carter","line":"So, like, which one’s the Rothko?"},
+            {"speaker":"carter","line":"So which one’s the Rothko?"},
             {"speaker":"baron","line":"The quiet one."},
             {"speaker":"baroness","line":"It goes beautifully with the butler."},
             {"move":"pose","thing":"baron","pose":"grip"},
@@ -1631,26 +2395,28 @@
             {"pause":1.2},
             {"move":"pose","thing":"baron","pose":"grip"},
             {"move":"pose","thing":"baron","pose":"stand"},
-            {"speaker":"carter","line":"And where’s the Pollock?"},
+            {"speaker":"carter","line":"And the Pollock?"},
             {"speaker":"baron","line":"Back in its vault in Geneva."},
             {"speaker":"baroness","line":"Someone might LOOK at it."},
+        {"speaker":"carter","line":"God forbid."},
             {"move":"pose","thing":"baroness","pose":"grip"},
             {"move":"pose","thing":"baroness","pose":"raise"},
             {"pause":1.2},
             {"move":"pose","thing":"baroness","pose":"grip"},
             {"move":"pose","thing":"baroness","pose":"stand"},
-            {"speaker":"carter","line":"I have a poster of a cat."},
+            {"speaker":"carter","line":"I got a Yankees poster."},
             {"speaker":"baroness","line":"Framed?"},
-            {"speaker":"carter","line":"It’s, like, taped up."},
+            {"speaker":"carter","line":"Taped."},
             {"speaker":"baron","line":"Taped? How daring. Nine million."},
             {"pause":1.2},
             {"speaker":"baroness","line":"We lost a zero this year, you know."},
-            {"speaker":"carter","line":"Oh no. Was it a dog?"},
+            {"speaker":"carter","line":"You check the couch?"},
             {"speaker":"baron","line":"It was a dark time. We flew with people."},
             {"pause":0.8},
             {"speaker":"baroness","line":"Our son is entirely self-made. We gave him one small country."},
             {"speaker":"carter","line":"And?"},
             {"speaker":"baron","line":"He made it smaller."},
+        {"speaker":"carter","line":"Kids."},
             {"pause":1.2},
             {"move":"pose","thing":"baroness","pose":"stand"}
           ],
@@ -1672,7 +2438,7 @@
           "together": [
             {"sound":"shared/sounds/heels-6-steps.mp3"},
             {"move":"walk","to":"loop","via":[[-12.9,17.2]],"look":"fourth sculpture","note":"past the frame in its wheel, and at the balanced pebbles, not at the doors"},
-            {"inOrder":[{"speaker":"carter","line":"Gotta go! Love your money!"},{"speaker":"baron","line":"Charming girl. Obviously a spy."}]}
+            {"inOrder":[{"speaker":"carter","line":"I gotta go. Say hi to the money."},{"speaker":"baron","line":"Charming fellow. Obviously a spy."}]}
           ]
         },
         {"pause":0.8},
@@ -1688,7 +2454,7 @@
     "the dali doors": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"This has to be it. It’s, like, the only door with a security detail."},
+        {"speaker":"carter","line":"This has gotta be it. Only door with a bouncer."},
         {
           "together": [
             {"move":"walk","to":"at the dali doors","look":"gallery guard's face","heels":true,"sights":["gallery guard's face"]},
@@ -1698,7 +2464,7 @@
         {"move":"pose","thing":"gallery guard","pose":"palm"},
         {"pause":1.2},
         {"move":"pose","thing":"gallery guard","pose":"stand"},
-        {"speaker":"carter","line":"Hi! I’m the restorer? I, like, restore stuff?"},
+        {"speaker":"carter","line":"How you doin’. I’m the restorer. I, uh… restore."},
         {"move":"pose","thing":"gallery guard","pose":"raise","seconds":2.4},
         {"speaker":"gallery guard","line":"Dubious."},
         {"pause":0.3},
@@ -1728,14 +2494,14 @@
         {"move":"look","at":[-38.9,1.5,20.1]},
         {
           "together": [
-            {"speaker":"carter","line":"Ooh, she’s got drawers! So, like, a dresser?"},
+            {"speaker":"carter","line":"What is that, a dresser? Who keeps their socks in a lady?"},
             {"move":"slide","thing":"gallery guard","via":[[-36.6,24.05],[-37.65,24.05]],"to":[-37.65,25.1]}
           ]
         },
         {"move":"look","at":[-37.55,1.45,24.6]},
         {"pause":0.8},
         {"move":"look","at":"dealer and study"},
-        {"speaker":"carter","line":"He’s checking the door for, like, fingerprints. His own, I think. Cute, though."},
+        {"speaker":"carter","line":"Look at this guy. He’s dustin’ the door for fingerprints. They’re HIS fingerprints."},
         {"move":"pose","thing":"dealer","pose":"raise"},
         {"pause":0.35},
         {"move":"pose","thing":"dealer","pose":"grip"},
@@ -1746,14 +2512,15 @@
       "question": {
         "prompt": "What gave Dalí the idea for melting watches?",
         "correct": "B",
+        "timer": {"seconds":15,"next":"like a tomb"},
         "options": [
           {"id":"A","label":"A wet bedsheet","reply":"A wet bedsheet.","next":"canvas"},
           {"id":"B","label":"Camembert cheese","reply":"Camembert cheese.","next":"hired"},
           {"id":"C","label":"A trouser press","reply":"A trouser press.","next":"paper press"},
-          {"id":"D","label":"A long nap","reply":"A long nap.","next":"over her head"}
+          {"id":"D","label":"A long nap","reply":"A long nap.","next":"over his head"}
         ]
       },
-      "explanation": "Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. Her longest yet."
+      "explanation": "Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. His longest yet."
     },
     "canvas": {
       "beats": [
@@ -1771,7 +2538,7 @@
           "together": [
             {"move":"bundle","thing":"left roller","cloth":"canvas","shows":0.6,"seconds":3},
             {"move":"bundle","thing":"right roller","cloth":"more canvas","shows":0.6,"seconds":3},
-            {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"Okay, this is, like, super slimming."}]},
+            {"inOrder":[{"pause":0.4},{"speaker":"carter","line":"What am I, a CANNOLI?"}]},
             {"inOrder":[{"pause":2.2},{"move":"cover","with":"dark","seconds":0.8}]}
           ]
         },
@@ -1788,7 +2555,7 @@
         {"move":"hide","thing":"more canvas"},
         {"move":"appear","thing":"wooden back"},
         {"move":"cover","with":"dark","amount":0.35,"seconds":0.6},
-        {"speaker":"carter","line":"Do I at least look expensive?"},
+        {"speaker":"carter","line":"How much am I goin’ for?"},
         {"spared":"too heavy"},
         {"together":[{"heart":"lose"},{"move":"cover","with":"dark","seconds":0.5}]}
       ],
@@ -1812,7 +2579,7 @@
         {"together":[{"move":"rise","to":[-42.4,22.6],"look":"dealer's face"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
         {
           "together": [
-            {"speaker":"carter","line":"I’m, like, a hundred and ten pounds."},
+            {"inOrder":[{"speaker":"carter","line":"It’s the JACKET. It’s a heavy jacket."},{"speaker":"carter","line":"Cheese. It was CHEESE!"}]},
             {"move":"walk","to":"in the salon","heels":true,"via":[[-41.7,21.5],[-39.7,21.35]],"look":"dealer's face"}
           ]
         }
@@ -1829,7 +2596,7 @@
             {"move":"slide","thing":"press plate","to":[-40.5,2.05,23.2],"seconds":1},
             {"move":"slide","thing":"left press post","to":[-40.5,0,22.36],"seconds":1},
             {"move":"slide","thing":"right press post","to":[-40.5,0,24.04],"seconds":1},
-            {"speaker":"carter","line":"Ooh, what’s this do?"}
+            {"speaker":"carter","line":"What’s this thing do?"}
           ]
         },
         {
@@ -1858,7 +2625,7 @@
             {"move":"reach","thing":"right arm","away":true,"hurry":true},
             {"move":"burst","at":[-40.02,1.1,23.2],"color":"#fff6e4","form":"strip","flutters":1.1,"size":0.15,"count":270,"speed":10},
             {"move":"shower","color":"#fff6e4","form":"strip","flutters":1.1,"size":0.15,"count":270,"radius":0.9,"seconds":1.6},
-            {"speaker":"carter","line":"I just got my nails done!"}
+            {"speaker":"carter","line":"I NEED those!"}
           ]
         },
         {"move":"appear","thing":"last sheet"},
@@ -1878,12 +2645,12 @@
     "paper tears": {
       "beats": [
         {"move":"walk","to":"in the salon","heels":true,"look":"dealer's face"},
-        {"speaker":"dealer","line":"Paper tears, madam. Camembert runs."},
-        {"speaker":"carter","line":"So does my manicurist."}
+        {"speaker":"dealer","line":"Paper tears, sir. Camembert runs."},
+        {"speaker":"carter","line":"So does my cousin. Mostly from cops."}
       ],
       "next": "to the sale"
     },
-    "over her head": {
+    "over his head": {
       "beats": [
         {"move":"pose","thing":"dealer","pose":"point"},
         {
@@ -1900,7 +2667,7 @@
             {"inOrder":[{"pause":0.7},{"move":"look","at":[-40.5,1.62,23.5],"seconds":0.6}]}
           ]
         },
-        {"speaker":"carter","line":"Um, I, like, brought my own bag."},
+        {"speaker":"carter","line":"PLASTIC? New York BANNED these!"},
         {"move":"cover","with":"dark","amount":0.55,"seconds":0.6},
         {"move":"cover","with":"dark","amount":0.2,"seconds":0.5},
         {"move":"cover","with":"dark","amount":0.75,"seconds":1.1},
@@ -1924,18 +2691,74 @@
       "beats": [
         {"move":"cover","with":"dark","seconds":0.8},
         {"pause":0.4},
-        {"together":[{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0},{"move":"bag","off":true,"seconds":0}]},
+        {
+          "together": [
+            {"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},
+            {"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0},
+            {"move":"bag","off":true,"seconds":0}
+          ]
+        },
         {"speaker":"carter","line":"Five more minutes."},
         {"move":"cover","with":"dark","amount":0,"seconds":0.7},
         {"together":[{"move":"rise","to":"in the salon","look":"dealer's face"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
-        {"speaker":"dealer","line":"Camembert. The last one never woke up."}
+        {"speaker":"dealer","line":"Camembert. The last one never woke up."},
+        {"speaker":"carter","line":"First day on the job, and I’m NAPPIN’."}
+      ],
+      "next": "to the sale"
+    },
+    "like a tomb": {
+      "beats": [
+        {"spared":"clocks all over that wall"},
+        {"move":"look","at":"dealer's face"},
+        {"pause":0.4},
+        {
+          "together": [
+            {"speaker":"dealer","line":"Quiet. I like that in a restorer. Let us keep it that way."},
+            {"inOrder":[{"pause":1.9},{"move":"slide","thing":"gallery guard","to":[-37.35,23.3]}]}
+          ]
+        },
+        {"move":"face","face":"shocked"},
+        {"together":[{"move":"bag","art":"art/guard-fist.png","frames":2},{"inOrder":[{"pause":0.7},{"move":"look","at":[-40.5,1.62,23.5],"seconds":0.6}]}]},
+        {"speaker":"carter","line":"Why’s this bag smell like CHEESE?"},
+        {"move":"cover","with":"dark","amount":0.55,"seconds":0.6},
+        {"move":"cover","with":"dark","amount":0.2,"seconds":0.5},
+        {"speaker":"dealer","line":"Ah. There it is."},
+        {"move":"cover","with":"dark","amount":0.75,"seconds":1.1},
+        {
+          "together": [
+            {"move":"keel","to":[-39.2,22.5],"look":[-37.5,0.95,23.25],"slip":-0.3,"seconds":1.9},
+            {"inOrder":[{"pause":1.8},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
+          ]
+        },
+        {"move":"cover","with":"dark","seconds":1},
+        {"pause":0.4}
+      ],
+      "result": "failure",
+      "explainFrom": "salon"
+    },
+    "clocks all over that wall": {
+      "beats": [
+        {"move":"look","at":"dealer's face"},
+        {"speaker":"carter","line":"What gave him the idea. That’s, uh… that’s a good one."},
+        {"move":"pose","thing":"dealer","pose":"grip"},
+        {
+          "together": [
+            {"speaker":"dealer","line":"It was Camembert. A restorer would know."},
+            {"inOrder":[{"pause":1.1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"move":"pose","thing":"dealer","pose":"stand"},
+        {"move":"face","face":"angry"},
+        {"together":[{"speaker":"carter","line":"There’s clocks all over that wall, and you’re LATE!"},{"inOrder":[{"pause":0.2},{"move":"look","at":[-44,2,23.2]}]}]},
+        {"pause":0.3},
+        {"together":[{"move":"look","at":"dealer's face"},{"move":"face","face":"calm"}]}
       ],
       "next": "to the sale"
     },
     "hired": {
       "beats": [
         {"move":"pose","thing":"dealer","pose":"surrender","note":"he tugs at his glove"},
-        {"speaker":"carter","line":"Camembert, obviously. And your painting is, like, way too close to the lamp."},
+        {"speaker":"carter","line":"Camembert. Who doesn’t know that? And move your paintin’, it’s too close to the lamp."},
         {"move":"pose","thing":"dealer","pose":"stand"}
       ],
       "next": "to the sale"
@@ -1954,7 +2777,7 @@
             {
               "inOrder": [
                 {"move":"face","face":"calm"},
-                {"speaker":"carter","line":"Oh my God, do I get dental?"},
+                {"speaker":"carter","line":"I get dental with that?"},
                 {"together":[{"speaker":"dealer","line":"Naturally."},{"heart":"win"}]}
               ]
             }
@@ -2003,7 +2826,7 @@
         },
         {"pause":0.3},
         {"together":[{"move":"look","at":[-65.7,1.5,15]},{"speaker":"auctioneer","line":"And a tanning bed. Offered by the Curator."}]},
-        {"speaker":"carter","line":"Does it work?"},
+        {"speaker":"carter","line":"That thing work?"},
         {"together":[{"move":"look","at":[-64.6,1.95,15.45]},{"inOrder":[{"pause":0.4},{"speaker":"auctioneer","line":"The house did not ask."}]}]},
         {"pause":0.3},
         {"speaker":"auctioneer","line":"One of these is lot thir… We do not say the number here. It’s bad luck."},
@@ -2011,13 +2834,13 @@
         {"move":"look","at":[-61.3,1.5,11.6]},
         {"speaker":"buyer","line":"Thirty million."},
         {"move":"look","at":[-61.2,1.2,15.1]},
-        {"speaker":"carter","line":"(whispers) So which one is ours?"},
+        {"speaker":"carter","line":"(whispers) Which one’s ours?"},
         {"speaker":"director","line":"Pay grade, Carter."},
         {"desk":"deliver","item":"catalogue"},
         {"waitFor":"catalogue.closed"},
         {"together":[{"move":"look","at":[-64.6,1.95,15.45]},{"speaker":"auctioneer","line":"Write the lot number on your paddle. Bids close at the bell."}]},
         {"together":[{"speaker":"director","line":"Carter. This is the one that counts."},{"heart":"all"}]},
-        {"speaker":"carter","line":"Ooh, I get a paddle. Which lot do I bid on?"}
+        {"speaker":"carter","line":"Yeah, no pressure. Which lot am I biddin’ on?"}
       ],
       "question": {
         "prompt": "Which lot is XLIV?",
@@ -2044,7 +2867,7 @@
         {"speaker":"auctioneer","line":"Do come up."},
         {
           "together": [
-            {"inOrder":[{"pause":0.8},{"speaker":"carter","line":"Oh my God, did I win?"}]},
+            {"inOrder":[{"pause":0.8},{"speaker":"carter","line":"What, I won?"}]},
             {"sound":"shared/sounds/heels-7-steps.mp3"},
             {"move":"walk","via":["foot of the steps","top of the steps"],"to":"under the piano","look":"auctioneer"},
             {
@@ -2060,7 +2883,7 @@
         {"move":"pose","thing":"auctioneer","pose":"surrender"},
         {"pause":0.8},
         {"move":"look","at":"piano"},
-        {"together":[{"move":"swing","thing":"piano","degrees":10,"times":1,"seconds":2},{"speaker":"carter","line":"Aw, I don’t even play."}]},
+        {"together":[{"move":"swing","thing":"piano","degrees":10,"times":1,"seconds":2},{"speaker":"carter","line":"I’m on the fifth floor. There’s no elevator."}]},
         {
           "together": [
             {"move":"face","face":"shocked"},
@@ -2159,7 +2982,7 @@
             {"move":"give","thing":"clock in the air"},
             {
               "inOrder": [
-                {"speaker":"carter","line":"Quick? I can, like, barely think slow."},
+                {"speaker":"carter","line":"A clock? I got a PHONE."},
                 {"move":"face","face":"worried"},
                 {"speaker":"carter","line":"Oh Fuuuuuuu"}
               ]
@@ -2213,7 +3036,7 @@
             {"move":"cover","with":"dark","amount":0.2,"seconds":0.6}
           ]
         },
-        {"together":[{"move":"swing","thing":"chandelier from below","degrees":14,"times":1,"seconds":2.2},{"speaker":"carter","line":"Is my eyeliner okay?"}]},
+        {"together":[{"move":"swing","thing":"chandelier from below","degrees":14,"times":1,"seconds":2.2},{"speaker":"carter","line":"Anybody got the time?"}]},
         {"pause":0.5},
         {"move":"cover","with":"dark","seconds":0.5}
       ],
@@ -2246,7 +3069,7 @@
           ]
         },
         {"pause":0.3},
-        {"speaker":"carter","line":"Ooh, another cute bag!"},
+        {"speaker":"carter","line":"Hey. Another nice bag."},
         {"move":"face","face":"shocked"},
         {"move":"pose","thing":"crocodile","pose":"raise","seconds":0.1},
         {"pause":0.4},
@@ -2263,7 +3086,7 @@
             {"together":[{"move":"cover","with":"blood","art":"art/lens-blood.png","seconds":0.15},{"move":"cover","with":"dark","seconds":0.3}]}
           ]
         },
-        {"speaker":"carter","line":"Okay, not a bag."}
+        {"speaker":"carter","line":"Okay. Not a bag."}
       ],
       "result": "failure",
       "explainFrom": "auction"
@@ -2275,7 +3098,7 @@
         {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12},
         {"pause":0.8},
         {"move":"hold","thing":"curator hand","pose":"grip","seconds":0.4},
-        {"speaker":"carter","line":"Ooh, nice ring. You single?"},
+        {"speaker":"carter","line":"Nice ring. What’d that run you?"},
         {"together":[{"heart":"lose"},{"move":"cover","with":"dark","seconds":0.4}]},
         {"pause":2.2}
       ],
@@ -2292,16 +3115,16 @@
         {"move":"pose","thing":"auctioneer","pose":"grip","seconds":0.12},
         {"pause":0.35},
         {"move":"pose","thing":"auctioneer","pose":"stand"},
-        {"speaker":"auctioneer","line":"Sold! To the lady in black."},
+        {"speaker":"auctioneer","line":"Sold! To the gentleman in black."},
         {"together":[{"move":"reach","thing":"hand with the paddle","away":true},{"move":"face","face":"calm"}]},
         {
           "together": [
             {
               "inOrder": [
-                {"speaker":"carter","line":"Oh my God, I never win anything!"},
+                {"speaker":"carter","line":"HA! I never win nothin’!"},
                 {"pause":0.35},
                 {"move":"face","face":"shocked"},
-                {"speaker":"carter","line":"Um, excuse me? I won that!"}
+                {"speaker":"carter","line":"Hey! HEY! I PAID for that!"}
               ]
             },
             {
@@ -2359,7 +3182,7 @@
           "together": [
             {"inOrder":[{"sound":"shared/sounds/heels-2-steps.mp3"},{"pause":1},{"sound":"shared/sounds/heels-2-steps.mp3"}]},
             {"move":"walk","to":"in the aisle","look":"the sale"},
-            {"speaker":"carter","line":"Hi. Hi. Loving the tux. Hi."}
+            {"speaker":"carter","line":"How you doin’. How you doin’. Nice tux. How you doin’."}
           ]
         }
       ],
@@ -2376,16 +3199,16 @@
             {
               "inOrder": [
                 {"together":[{"sound":"shared/sounds/heels-7-steps.mp3"},{"move":"walk","to":[-56.6,16.25],"look":[-64,1.75,16]}]},
-                {"pause":3.6},
+                {"pause":5.4},
                 {"together":[{"sound":"shared/sounds/heels-5-steps.mp3"},{"move":"walk","to":"by the stage","look":[-64,1.95,15.6]}]}
               ]
             },
             {
-              "inOrder": [{"pause":0.2},{"speaker":"carter","line":"Oh my God, cute bag."},{"pause":0.8},{"speaker":"director","line":"It’s not what we’re here for."}]
+              "inOrder": [{"pause":0.2},{"speaker":"carter","line":"Nice bag. I seen ten of ’em on Canal Street."},{"pause":0.3},{"speaker":"director","line":"It’s not what we’re here for."}]
             },
             {
               "inOrder": [
-                {"pause":4.6},
+                {"pause":6.4},
                 {
                   "together": [{"move":"act","take":"dog steals the handbag","part":"drag"},{"inOrder":[{"pause":1},{"speaker":"baroness","line":"Dividend! Down!"}]}]
                 },
@@ -2439,7 +3262,7 @@
         {"move":"face","face":"calm"},
         {
           "together": [
-            {"speaker":"carter","line":"In THESE?"},
+            {"speaker":"carter","line":"I just ATE!"},
             {"inOrder":[{"pause":0.35},{"sound":"audio/heels-running-12-steps.mp3"}]},
             {"move":"walk","via":[[-61.2,15.1],[-61.3,11.6],[-61.8,9]],"to":[-62,6.8],"look":[-62,1.5,5.8],"hurry":true}
           ]
@@ -2477,6 +3300,7 @@
             {"inOrder":[{"pause":1.3},{"speaker":"guard","line":"No running in the museum!"}]}
           ]
         },
+        {"speaker":"carter","line":"Tell HIM!"},
         {"pause":0.8},
         {"move":"cover","with":"dark","seconds":1.2}
       ],
@@ -2484,7 +3308,6 @@
     },
     "show me": {
       "beats": [
-        {"spared":"dismissed"},
         {"move":"slide","thing":"admirer","to":[1.8,5.05]},
         {
           "together": [
@@ -2515,7 +3338,10 @@
         {"together":[{"move":"spin","thing":"floor globe","speed":-345,"seconds":0.25},{"move":"reach","thing":"right arm","to":[0.33,0.98,3.93],"hurry":true}]},
         {"together":[{"move":"reach","thing":"right arm","away":true},{"pause":1.55}]},
         {
-          "together": [{"move":"spin","thing":"floor globe","speed":-90,"seconds":0.8},{"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","to":[0.36,1.12,3.96],"pose":"point"}]}]
+          "together": [
+            {"move":"spin","thing":"floor globe","speed":-90,"seconds":0.8},
+            {"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","to":[0.36,1.12,3.96],"pose":"point"}]}
+          ]
         },
         {
           "together": [
@@ -2530,8 +3356,15 @@
             {"move":"spin","thing":"floor globe","speed":-240,"seconds":0.3},
             {
               "inOrder": [
-                {"together":[{"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},{"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}]},
-                {"together":[{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]}
+                {
+                  "together": [
+                    {"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},
+                    {"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}
+                  ]
+                },
+                {
+                  "together": [{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]
+                }
               ]
             },
             {"move":"launch","thing":"floor globe","onto":[0.16,0,3.05],"seconds":0.74},
@@ -2544,31 +3377,24 @@
           "together": [
             {"sound":"audio/body-thud.mp3"},
             {"move":"charge","thing":"floor globe","seconds":0.6},
-            {"inOrder":[{"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},{"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}]},
+            {
+              "inOrder": [
+                {"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},
+                {"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}
+              ]
+            },
             {"move":"look","at":[0.1,0.75,3],"hurry":true},
             {"inOrder":[{"pause":0.12},{"move":"sink","metres":0.92,"seconds":0.46}]}
           ]
         },
         {"together":[{"heart":"lose"},{"sound":"audio/body-thud.mp3"},{"move":"spin","thing":"floor globe","speed":0,"seconds":0.05}]},
         {"pause":0.5},
+        {"speaker":"carter","line":"Oh, THERE it is. {capital.country}. It was right THERE, you son of a…"},
         {"together":[{"sound":"audio/elevator-bell.mp3"},{"inOrder":[{"pause":0.5},{"speaker":"elevator","line":"Going down."}]}]},
         {"move":"cover","with":"dark","seconds":0.4}
       ],
       "result": "failure",
       "explainFrom": "the admirer"
-    },
-    "just thick": {
-      "beats": [
-        {"move":"pose","thing":"baron","pose":"grip"},
-        {"move":"pose","thing":"baron","pose":"raise"},
-        {"pause":0.9},
-        {"move":"pose","thing":"baron","pose":"grip"},
-        {"move":"pose","thing":"baron","pose":"stand"},
-        {"speaker":"baron","line":"Or just thick, darling."},
-        {"heart":"lose"},
-        {"pause":0.6}
-      ],
-      "next": "the informant calls"
     }
   }
 }
