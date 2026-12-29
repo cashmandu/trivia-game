@@ -18,6 +18,7 @@ Run them from the game's folder. All but the last two need only Node, version 20
 | Command | Does | Takes about |
 | --- | --- | --- |
 | `node workshop/tools/timeline.mjs gala bust` | Lists every move, line and sound of a scene with its second | 1 second |
+| `node workshop/tools/quiet.mjs lot-13` | Finds every stretch in which nobody talks, and what goes on meanwhile. For after lines were taken out: their seconds have to be gone too. `--save times.json` keeps how long it is from each line to the next | 45 seconds |
 | `node workshop/tools/film.mjs gala bust sheet.png --from 26 --to 31` | A sheet of pictures, exactly as the game shows them | 10 seconds |
 | `node workshop/tools/film.mjs gala bust bust.mp4` | A film. Needs `ffmpeg` | 1 minute |
 | `node workshop/tools/film.mjs gala doors wait.png --waiting 3` | Also what happens while the player thinks. `--names` writes on boxes what they are | 10 seconds |

@@ -89,7 +89,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 <body>
 <header><div class="in">
 <h1>Carter from the Bronx</h1>
-<p>The whole mission, line by line. Sections 1, 2 and 3 are saved with your changes. Those changes, and all lines from the key card on, are being built into the game.</p>
+<p>The whole mission, line by line. Sections 1 to 6 are saved with your changes. Those changes, and all lines from the key card on, are being built into the game.</p>
 <p>Click Needs editing or Remove next to any line, and click again to take it back. Your marks save by themselves. Say in the chat when I should put them into the script. Then this page starts fresh with the new lines. Every section has a number, so you can also tell me which ones are done.</p>
 <div class="over">
 <div><h2>From one question to the next</h2><div id="o1"></div><small>Every answer right, without your thinking time. The yellow line is the limit.</small></div>
@@ -106,7 +106,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 <main class="in" id="main"></main>
 <p class="in" id="none" hidden>No lines marked like this yet.</p>
 <footer class="in">
-<p><b>How the seconds are counted.</b> A spoken line takes 2.9 words a second plus a quarter second of silence, which is how the game shows lines without a recording. Actions, marked “about”, are estimates.</p>
+<p><b>How the seconds are counted.</b> These are the game’s own seconds: a line with the moment of quiet after it, and an action with what it adds. Take a line or an action out, and the game gets shorter by what stands next to it. “Meanwhile” is an action that goes on while somebody talks, so it takes no time of its own. What is new since the last measuring counts by its words, and actions then say “about”.</p>
 <p><b>Where the limits come from.</b> The plan for Lot 13’s rhythm asks for a question every 25 to 60 seconds, and up to 80 when there is something to watch. There is no written rule for wrong answers, so 20 seconds is a suggestion. You can change every limit.</p>
 </footer>
 <script type="application/json" id="data">__DATA__</script>
@@ -119,7 +119,7 @@ let marks={},lim={},ready=false,db=null,filter='';const undo=[],busy={},again={}
 const clock='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg>',heart='<svg viewBox="0 0 18 18" fill="currentColor"><path d="M9 16C3 11.500 1 9 1 6a4 4 0 0 1 8-1.500A4 4 0 0 1 17 6c0 3-2 5.500-8 10z"/></svg>';
 const fmt=s=>s.toFixed(1)+' s';
 const row=(l,where)=>{L[l.id]={...l,where,text:l.t.map(x=>x[0]).join('').trim()};
-return `<div class="line${l.act?' act':''}" id="${l.id}"><span class="who">${esc(l.who)}</span><span class="t">${l.t.map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('')}</span><span class="s">${l.act?(l.s?'about '+l.s+' s':'0 s'):fmt(l.s)}</span><span class="b"><button class="e" aria-pressed="false" disabled>Needs editing</button><button class="r" aria-pressed="false" disabled>Remove</button></span><div class="note"><input id="n-${l.id}" maxlength="600" placeholder="New wording or a note, if you like" aria-label="New wording or a note"></div></div>`};
+return `<div class="line${l.act?' act':''}" id="${l.id}"><span class="who">${esc(l.who)}</span><span class="t">${l.t.map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('')}</span><span class="s">${l.act&&l.s<.3?'meanwhile':l.act&&!l.m?'about '+l.s+' s':fmt(l.s)}</span><span class="b"><button class="e" aria-pressed="false" disabled>Needs editing</button><button class="r" aria-pressed="false" disabled>Remove</button></span><div class="note"><input id="n-${l.id}" maxlength="600" placeholder="New wording or a note, if you like" aria-label="New wording or a note"></div></div>`};
 const fixed=e=>`<div class="fixed"><span>${esc(e.t)}</span><span>${e.s} s</span></div>`;
 P.forEach((p,i)=>p.no=i+1);
 $('main').innerHTML=P.map(p=>{

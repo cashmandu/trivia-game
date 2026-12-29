@@ -2,8 +2,8 @@
 
 Every line of Lot 13 with the new Carter, a man from New York with a short temper. Cashus edits it line by line, and every change that is saved comes here.
 
-- **Sections 1 to 4, up to the concierge,** are in the game, except for what Cashus changed in 1, 2 and 3 later on 29 December 2026. Those changes are being built.
-- **From the key card on** the lines are new and are being built too. Until then, [the whole script](script.md) has what the game says.
+- **Sections 1 to 6, up to the man in the purple suit,** are saved with all of Cashus's changes. Sections 1 to 4 are in the game, except for what Cashus changed in 1, 2 and 3 later on 29 December 2026.
+- **Those changes and everything from the key card on** are being built. Until then, [the whole script](script.md) has what the game says.
 - One city and one greeting stand here as examples. The game picks one of ten each time.
 - Every section has a number, the same as on Cashus's page.
 
@@ -239,10 +239,6 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** Your key for the elevator.
 
-**Concierge:** If you see anyone suspicious, do let us know.
-
-**Carter:** Guy with the mustache. I’m tellin’ you.
-
 ### 5.2 To the elevator
 
 *He walks to the card reader.*
@@ -263,15 +259,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *The city drops away behind the glass.*
 
-**Director:** You’re old money now. Never ask what anything costs.
-
-**Carter:** How much you think this elevator cost?
-
-**Director:** Carter.
-
-**Carter:** I’m just askin’.
-
-**Carter:** Why me, anyway? You got a whole building fulla guys in suits.
+**Carter:** Why me for this mission, anyway? You got a whole building fulla guys in suits.
 
 **Director:** They all look like agents. You look like you came to fix the elevator.
 
@@ -279,29 +267,23 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Somebody should.
 
-**Director:** Buy Lot 13 before somebody worse does.
-
-**Carter:** Worse than ME?
-
-**Director:** Barely.
-
 **Director:** Top floor. From here on, you’ve never heard of me.
 
-**Carter:** I should be so lucky.
+**Carter:** *(grumbling)* Yea I fuckin’ wish.
 
 ### 5.4 The man in the purple suit
 
 *Ding. The great hall. A white-haired guest in a purple suit stands all by himself next to a heavy marble globe on wheels. He bows.*
 
-**Guest:** Sir, you look absolutely ravishing tonight.
+**Guest:** My good sir, I absolutely love your outfit. Pray tell, who are you wearing?
 
-**Carter:** It’s a rental. What do you want?
+**Carter:** Who am I WEARIN’? Nobody. It’s a rental.
 
 **Guest:** Interesting…
 
 **Guest:** Anyways, I’ve recently returned from holiday in Ljubljana. Charming little place to own a villa.
 
-**Carter:** *(whispers)* Where the hell is that?
+**Carter:** *(whispers)* The hell is that?
 
 ## 6. Question: Where is Ljubljana?
 
@@ -315,39 +297,33 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guest:** Slovakia! It is in Slovenia.
 
-**Guest:** I mistook you for a man who could read a map.
-
-**Carter:** Yeah? I mistook you for a grape.
-
-**Guest:** The staff entrance is downstairs.
+**Guest:** Hah! I mistook you for a man who could read a map.
 
 *The guest turns his back on him, and Carter walks off.*
 
-**Carter:** You fucking idiot! I just got thrown out by a GRAPE!
+**Carter:** You fucking idiot! Made me look like I don’t know geography!
 
-**Director:** Keep your voice down. You’re undercover.
+**Director:** Pretty sure you don’t, I learned you never finished 10th grade.
 
-**Carter:** As what, a moron?
+**Carter:** Shut your fuckin’ pie hole.
 
-**Director:** And nobody suspects a thing.
-
-### B. Croatia · *takes the other guy’s side*
+### B. Croatia · *wants to hurt somebody*
 
 **Guest:** Croatia? It is in Slovenia, my friend.
 
 **Guest:** Don’t worry. Somebody has to carry the luggage.
 
-**Carter:** You know what? That’s fair.
+**Carter:** *(stutters)* Yeah? Well, you… you’re a… your whole… shut up!
 
 *He walks off.*
 
-**Carter:** You hear this guy? That’s what it sounds like when a person opened a BOOK once.
+**Carter:** That fucker. I want to hurt him. And you.
 
-**Director:** He insulted you.
+**Director:** You need me.
 
-**Carter:** He insulted YOU. I just said it out loud.
+**Carter:** Who fuckin’ knows.
 
-### C. Latvia · *genuinely hurt*
+### C. Latvia · *sees a chance*
 
 **Guest:** There, there. You did your best.
 
@@ -355,15 +331,15 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *He leaves Carter standing there.*
 
-**Carter:** *(quietly)* I liked him.
+**Carter:** *(quietly)* Little out of touch, but nice guy.
 
 **Director:** You knew him for nine seconds.
 
-**Carter:** We had somethin’. And you ruined it.
+**Carter:** How much you think he’d pay me to blow him?
 
 ### D. Slovenia (the right answer)
 
-**Guest:** Educated and dashing! Allow me to show you my yacht. My wife prefers the other one.
+**Guest:** Educated and stylish! Allow me to show you my yacht. My wife prefers the other one.
 
 **Carter:** I get seasick.
 
@@ -377,7 +353,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** Carter.
 
-**Carter:** I’m just askin’.
+**Carter:** *(grumbles)* Just askin’.
 
 ### Time runs out · *bluffs*
 

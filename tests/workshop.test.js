@@ -72,3 +72,20 @@ test('clashes.mjs finds what stands still in front of a steering wheel', () => {
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+test('quiet.mjs finds a stretch without a word, and how long it is from line to line', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'quiet-test-'));
+  try {
+    for (const part of ['engine', 'moves', 'interface', 'tools', 'shared/sounds', 'package.json', 'scenarios/_template']) cpSync(join(root, part), join(folder, part), { recursive: true });
+    const file = join(folder, 'scenarios/_template/scenario.json');
+    const scenario = JSON.parse(readFileSync(file, 'utf8'));
+    scenario.scenes.shield.beats.splice(1, 0, { pause: 4 }, { speaker: 'knight', line: 'Or not.' });
+    writeFileSync(file, JSON.stringify(scenario));
+    const times = join(folder, 'times.json');
+    const said = execFileSync(process.execPath, [join(root, 'workshop/tools/quiet.mjs'), '_template', '--least', '3', '--save', times, '--game', folder], { encoding: 'utf8' });
+    assert.match(said, /shield, \d+\.\d s\n +\d\.\d s +4\.\d s without a word: nothing at all/);
+    assert.ok(Math.abs(JSON.parse(readFileSync(times, 'utf8'))['Catch. > Or not.'] - 5.35) < 0.2, 'the line, the quiet after it and the pause');
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});
