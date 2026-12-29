@@ -241,6 +241,29 @@ test('a closed hand hides what goes through it, also where that comes a little n
   assert.ok(shows('grip') < 0.7 * shows('spread'));
 });
 
+test('the sleeve does not come through a hand that points ahead', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', inFront: [0.11, -0.05, 0.47], pose: 'point' });
+  const pictures = ['#ff0000', '#00ff00'].map((paint) => {
+    const picture = new Surface(116, 144);
+    picture.rect(20, 0, 76, 144, paint);
+    return picture;
+  });
+  Object.assign(stage.thing('right arm'), { art: 'hand.png', limb: 'sleeve.png' });
+  const renderer = new Renderer(FEED.width, FEED.height);
+  renderer.drawRoom(stage, new Map([['hand.png', { piece: () => pictures[0], frame: () => pictures[0] }], ['sleeve.png', { frame: () => pictures[1] }]]));
+  const { width, pixels } = renderer.surface;
+  const shows = (x, y) => (renderer.owner[y * width + x] ? ((pixels[y * width + x] & 255) > ((pixels[y * width + x] >> 8) & 255) ? 'hand' : 'sleeve') : '');
+  let hand = 0;
+  for (let x = 0; x < width; x++) {
+    const down = Array.from({ length: FEED.height }, (_, y) => shows(x, y)).filter(Boolean);
+    hand += down.filter((what) => what === 'hand').length;
+    const sleeve = down.indexOf('sleeve');
+    assert.ok(sleeve < 0 || down.lastIndexOf('hand') < sleeve, `at ${x} the hand goes on below the sleeve`);
+  }
+  assert.ok(hand > 500, `${hand} pixels`);
+});
+
 test('a door needs a hand on it to be opened by hand', () => {
   const { play } = setUp({ door: { shape: 'panel', size: [1, 2, 0.05], at: [0, 0.6], color: '#808080' } });
   assert.throws(() => play({ move: 'unlatch', thing: 'door', by: 'right arm' }), /let it "reach"/);
