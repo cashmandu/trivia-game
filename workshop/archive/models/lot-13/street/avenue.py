@@ -13,6 +13,7 @@ from stage_lines import save_art, save_model
 
 LOT, SLOTS, EVERY, START, WEST = 12, 24, 24, 12, 46   # metres of a place, places on each side, metres of a block, where the first begins, and the fronts of the west side
 RING, EAST, MIDDLE = LOT * SLOTS, WEST - SOUTH, WEST - (CURBS[1] + CURBS[-1]) / 2
+POSTS = WEST - CURBS[1] - CURBS[-1]  # where a lamp post on the east side starts from: the sidewalk is narrower there than the one the model was made for
 BRIGHT = 1.25                                          # a wall in full light is this much brighter than its own color
 STONE = '#cbb287'                                      # what trims go with, for walls in the color of their card
 FRONTS = ['#d9b070', '#c4795c', '#e6d4aa', '#b4a89a', '#cf9562', '#c59a82', '#aeb08a', '#d8c3b0', '#9fa7ae']
@@ -348,7 +349,7 @@ def build(road, walk):
     things['crossing'] = piece(fixed['crossing'], WEST, place(10) + LOT / 2, 'east', passes=True)
     n = 0
     for k in range(RING // EVERY):
-        for u, x, lamp, facing in ((6, WEST, WEST - CURBS[1] - 0.7, 'east'), (18, EAST, WEST - CURBS[-1] + 0.7, 'west')):
+        for u, x, lamp, facing in ((6, WEST, WEST - CURBS[1] - 0.7, 'east'), (18, POSTS, WEST - CURBS[-1] + 0.7, 'west')):
             n += 1; z = START + u + EVERY * k; things[f'avenue lamp post {n}'] = piece(fixed['lamp'], x, z, facing, label='Lamp post', color='#17181d', passes=True)
             things[f'avenue lamp {n}'] = {'label': 'Street lamp', 'shape': 'box', 'size': [0.01, 0.01, 0.01], 'at': [round(lamp, 2), 4.3, z], 'color': '#ffdca8', 'glow': True, 'covers': False, 'light': {'reach': 18, 'strength': 1.05, 'up': 0.1}}
     # Cars: parked ones wherever no street goes off, and a few that come the other way.
@@ -365,7 +366,7 @@ def build(road, walk):
     things['corner of the avenue, the museum\'s side'] = piece(fixed['museum'], WEST, LOT / 2, 'east', beyond=True)
     things['corner of the avenue, across from that'] = piece(fixed['museum'], WEST, SOUTH - LOT / 2, 'east', beyond=True)
     for i, (key, x, z, facing, color) in enumerate((('a', EAST, 6, 'west', 2), ('g', EAST + 6, 0, 'south', 4), ('c', EAST + 18, 0, 'south', 0), ('l', EAST + 30, 0, 'south', 7), ('h', EAST, SOUTH - 6, 'west', 6), ('b', EAST, SOUTH - 18, 'west', 1), ('i', EAST + 6, SOUTH, 'north', 3), ('f', EAST + 18, SOUTH, 'north', 5), ('k', EAST + 30, SOUTH, 'north', 1), ('j', WEST, SOUTH - 18, 'east', 7))): things[f'corner of the avenue {i + 1}'] = card(key, x, z, facing, color, beyond=True)
-    for i, (x, z, facing) in enumerate(((WEST - CURBS[1] - 0.7, -30, 'east'), (WEST - CURBS[-1] + 0.7, 6, 'west'), (WEST - CURBS[-1] + 0.7, -42, 'west'))): things[f'corner lamp post {i + 1}'] = piece(fixed['lamp'], WEST if facing == 'east' else EAST, z, facing, label='Lamp post', color='#17181d', beyond=True)
+    for i, (x, z, facing) in enumerate(((WEST - CURBS[1] - 0.7, -30, 'east'), (WEST - CURBS[-1] + 0.7, 6, 'west'), (WEST - CURBS[-1] + 0.7, -42, 'west'))): things[f'corner lamp post {i + 1}'] = piece(fixed['lamp'], WEST if facing == 'east' else POSTS, z, facing, label='Lamp post', color='#17181d', beyond=True)
     things['corner lamp'] = {**things['avenue lamp 1'], 'at': [round(WEST - CURBS[-1] + 0.7, 2), 4.3, 6], 'beyond': True}
     lamp = Lot(2, 24); lights(lamp, 23.4, 4.2); things['lights at the corner'] = piece(keep('avenue-corner-lights', 'Lights at the corner of the avenue and the museum\'s street.', lamp), WEST, -12, 'east', beyond=True)
     far, hills = save_far(); middle = (WEST + EAST) / 2

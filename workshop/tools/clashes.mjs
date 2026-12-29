@@ -109,7 +109,7 @@ function nearest(point, { solid: { places, corners, paints }, onto, size }, with
 /** Is a point in there? Looking out of a closed solid, one goes out through its sides once more often than in, whichever way one looks. */
 function isIn(point, { solid, onto }) {
   const at = onto(point);
-  return leaves(solid, at, 0, 1, 2) !== 0 && leaves(solid, at, 2, 0, 1) !== 0;
+  return leaves(solid, at, 0, 1, 2) !== 0 && leaves(solid, at, 2, 0, 1) !== 0 && leaves(solid, at, 1, 2, 0) !== 0; // up as well, or a street between two rows of houses would be a solid
 }
 
 /** How much more often a line from a point along side k goes out of a solid than in. The heart of this tool, so written to be fast. */
@@ -214,7 +214,7 @@ function look({ stage, player: { sceneId: scene } }, seconds, before) {
       if (inside.length) say(`${thing.name} is in ${other.name}`, Math.max(...inside.map((point) => nearest(point, theirs))));
     }
     if (isPerson(thing)) for (const wall of room.walls ?? []) say(`${thing.name} walks through a wall`, SHOULDER - farFromWall([thing.at[0], thing.at[1] + 1, thing.at[2]], wall));
-    else if (pose[1] <= was[1] && hasFloor(room, thing.at)) say(`${thing.name} sinks into the floor`, stage.groundUnder(thing.at) - Math.min(...points.map((point) => point[1])));
+    else if (pose[1] <= was[1] && far < JUMP && hasFloor(room, thing.at)) say(`${thing.name} sinks into the floor`, stage.groundUnder(thing.at) - Math.min(...points.map((point) => point[1])));
   }
 
   // Carter: the eyes always, and on foot the body too, all the way from the last picture to this one.

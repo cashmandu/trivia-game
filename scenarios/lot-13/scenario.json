@@ -117,7 +117,7 @@
                 {"move":"drive","thing":"small car","to":[54.45,170],"rollingIn":true,"rollingOut":true,"speed":72},
                 {"move":"drive","thing":"small car","to":[54.5,161],"rollingIn":true,"rollingOut":true,"speed":57},
                 {"move":"drive","thing":"small car","to":[54.5,153.6],"rollingIn":true,"rollingOut":true,"speed":45},
-                {"move":"drive","thing":"small car","via":[[52.75,147.4]],"to":[48.4,145.5],"facing":90,"rollingIn":true,"rollingOut":true,"speed":40},
+                {"move":"drive","thing":"small car","via":[[52.75,147.4]],"to":[48.4,145.5],"facing":90,"up":0.13,"rollingIn":true,"rollingOut":true,"speed":40},
                 {"move":"cruise","thing":"small car","speed":40}
               ]
             },

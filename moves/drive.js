@@ -19,6 +19,7 @@ const REVS = 90; // degrees the needle of a rev counter climbs from where it idl
 const CHANGING = 2.5; // kilometres an hour it gains or loses while it changes gear
 const INSTANT = 0.01; // part of a drive over which its speed is measured
 const WHEELBASE = 0.6; // the front wheels to the back ones, for a vehicle without wheels of its own, out of its length
+const CLIMBS = 4.5; // metres of road, at the end, over which it goes up a curb: a wheelbase and the slope of the curb
 const CRUSH = 0.7; // metres it still goes once it has hit something
 
 export default {
@@ -36,6 +37,7 @@ export default {
     brakes: { type: 'recording', about: 'the recording of it coming to a stop, or slowing down for a bend; it begins as it brakes' },
     speed: { type: 'number', about: 'how fast it goes, in kilometres an hour, for a car that is not at the usual 25; it brakes harder then, too' },
     bends: { type: 'number', about: 'how fast it goes in the tightest bend on the way, in kilometres an hour: it slows down before that and speeds up behind it. Leave it out for one speed all the way' },
+    up: { type: 'number', about: 'metres it goes up at the end, such as over a curb: 0.13 for one of the usual height; less than 0 is down' },
     onward: { type: 'number', about: 'with "rollingOut", how fast it still goes at the end, in kilometres an hour, for a bend that comes next. The next "drive" with "bends" or "onward" goes on from there' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual speed in town, or the one in "speed"' },
@@ -88,7 +90,8 @@ export default {
       const along = metres(t);
       const [before, after] = [Math.max(0, t - INSTANT), Math.min(1, t + INSTANT)];
       const speed = (metres(after) - metres(before)) / Math.max((after - before) * seconds, 0.001);
-      vehicle.at = bend.at(along);
+      const [x, y, z] = bend.at(along);
+      vehicle.at = [x, y + (settings.up ?? 0) * smooth(Math.max(0, 1 - (bend.length - along) / CLIMBS)), z];
       const shown = t < 1 || settings.rollingOut ? speed * 3.6 : 0; // kilometres an hour
       yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
       vehicle.yaw = yaw;

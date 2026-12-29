@@ -550,6 +550,15 @@ test('the next drive goes on at the speed the last one ended with, and stops whe
   assert.equal(van.going, null, 'and stands still in the end');
 });
 
+test('a car goes up a curb at the end of its drive, and stays up there', () => {
+  const stage = stageWith();
+  const van = stage.thing('van');
+  const heights = frames(stage, { move: 'drive', thing: 'van', to: [0, 30], rollingIn: true, rollingOut: true, up: 0.13 }, () => van.at[1]);
+  assert.equal(heights[Math.floor(heights.length / 2)], 0, 'halfway there it is still on the road');
+  assert.ok(heights.every((height, i) => i === 0 || height >= heights[i - 1]), 'then it only goes up');
+  near(van.at, [0, 0.13, 30]);
+});
+
 test('something already driving, or driving on, does not slow down for it', () => {
   const stage = stageWith();
   const north = frames(stage, { move: 'drive', thing: 'van', to: [0, 20], rollingIn: true, rollingOut: true }, () => stage.thing('van').at[2]);
