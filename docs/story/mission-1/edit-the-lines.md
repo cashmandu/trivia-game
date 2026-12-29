@@ -20,7 +20,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **(normal)** | From here on she talks out loud again. | (whispers) Haha no way. (normal) A hundred and twenty thousand? |
 | **(right)** and **(wrong)**, in the headings | Which answer is correct. | Answer B: $6.2 million (right) |
 
-**In the New York version,** from the drive to the concierge’s question, Carter is a man with a temper, because Cashus rewrote that part on 29 December 2026. From the key card on the lines are still the old ones, and Cashus is working on them.
+**In the New York version,** from the drive to the concierge’s question, Carter is a man with a temper, because Cashus rewrote that part on 29 December 2026. From the key card on the lines are still the old ones. The new ones are in [Carter from the Bronx](carter-script.md), and are being built.
 
 **Nearly every wrong answer has two endings** since 29 December 2026, because Carter has three hearts: [the rules](../../decisions.md#three-hearts-in-lot-13). "With a heart to spare" is what happens while she has one left: she gets away with it, and the story goes on. "Her last heart" is how she dies. What stands above the two is said in both.
 
