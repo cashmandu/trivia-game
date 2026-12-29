@@ -290,6 +290,39 @@ test('someone who keels over slides aside first, then lies on their side looking
   near([camera.yaw % 360, camera.pitch], [0, 0]);
 });
 
+test('whoever fell gets up again: onto their feet and upright, with no jump and no stop on the way', () => {
+  for (const fall of [{ move: 'keel', to: [2, 1], look: [2, 0.24, 5] }, { move: 'tumble', turns: 0, facing: 60 }]) {
+    const stage = stageWith();
+    const { camera } = stage;
+    start(stage, fall)(1);
+    const heights = frames(stage, { move: 'rise', to: [1, 1], look: [1, 1.6, 9] }, () => camera.eye[1]);
+    near(camera.at, [1, 0, 1]);
+    near([camera.lean, camera.pitch, turnBetween(0, camera.yaw, 1)], [0, 0, 0]);
+    const climbing = speeds(heights).slice(1, -1);
+    assert.ok(climbing.every((speed) => speed >= 0), 'they only ever go up');
+    assert.ok(climbing.slice(3, -4).every((speed) => speed > 0.05), 'without stopping half way');
+    assert.ok(Math.max(...climbing) < 1.6, 'at a pace that somebody can manage');
+  }
+});
+
+test('whoever gets up in a place with a floor of its own stands on that', () => {
+  const stage = stageWith();
+  start(stage, { move: 'tumble', to: 'below', turns: 0 })(1);
+  start(stage, { move: 'rise', to: 'below' })(1);
+  near(stage.camera.at, [0, -2, 4]);
+});
+
+test('a head can be tilted while it looks, and stays that way until the next look says otherwise', () => {
+  const stage = stageWith();
+  const { camera } = stage;
+  start(stage, { move: 'look', at: [0, 1.6, 9], lean: 180 })(1);
+  assert.equal(camera.lean, 180);
+  start(stage, { move: 'look', at: [9, 1.6, 0] })(1);
+  assert.equal(camera.lean, 180);
+  const seconds = moves.look.pace(stage, { at: [9, 1.6, 0], lean: 0 });
+  assert.ok(seconds > 1, 'and that takes as long as any other turn');
+});
+
 test('a shower drops exactly the count asked for', () => {
   const stage = stageWith();
   const step = start(stage, { move: 'shower', count: 50 });

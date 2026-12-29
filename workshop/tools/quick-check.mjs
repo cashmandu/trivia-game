@@ -21,9 +21,8 @@ const PARTS = Math.min(4, cpus().length);
 if (process.env.PART === undefined) {
   // The checker with two lines changed, outside the game's folder.
   const swaps = [
-    ['for (const [id, answers] of routes(scenario)) {', 'const drawn = new Set();\n  let nth = 0;\n  for (const [id, answers] of routes(scenario)) {'],
-    ['if (!scenario.scenes[id].result) continue;', `if (!scenario.scenes[id].result || nth++ % ${PARTS} !== Number(process.env.PART)) continue;\n    const seen = new Set();`],
-    ['if (frame++ % 6 === 0) game.draw();', 'const { sceneId } = game.player;\n        seen.add(sceneId);\n        if (frame++ % 6 === 0 && !drawn.has(sceneId)) game.draw();'],
+    ['for (const [id, answers] of tours(scenario)) {', `const drawn = new Set();\n  let nth = 0;\n  for (const [id, answers] of tours(scenario)) {\n    if (nth++ % ${PARTS} !== Number(process.env.PART)) continue;\n    const seen = new Set();`],
+    ['if (frame++ % 6 === 0) game.draw();', 'const { sceneId, hearts } = game.player;\n        const scene = `${sceneId} ${hearts.toSpare}`; // with a heart to spare it may end sooner\n        seen.add(scene);\n        if (frame++ % 6 === 0 && !drawn.has(scene)) game.draw();'],
     ['game.draw();\n    } catch', 'game.draw();\n      for (const scene of seen) drawn.add(scene);\n    } catch'],
   ];
   let source = readFileSync(join(root, 'tools/check-scenario.js'), 'utf8');

@@ -7,6 +7,7 @@ import { mix } from '../engine/surface.js';
 import { LINE_HEIGHT, textWidth, wrapText } from '../engine/font.js';
 import { itemKinds } from './desk-items/index.js';
 import { inside, leftOf } from './question-types/multiple-choice.js';
+import { drawHearts } from './hearts.js';
 import { faceOf } from './portrait.js';
 import { questionTypes, typeOf } from './question-types/index.js';
 import { drawRestartChoices } from './restart.js';
@@ -127,7 +128,7 @@ function drawPlainRoom(surface, colors) {
   }
 }
 
-/** Portrait, name and LIVE light in the corners of the feed. */
+/** Portrait, name, hearts and LIVE light in the corners of the feed. */
 function drawBadge(surface, { scenario, art, player }, { colors, time }) {
   const person = scenario.people[scenario.onFeed];
   const [x, y] = [FEED.x + 6, FEED.y + 6];
@@ -140,6 +141,7 @@ function drawBadge(surface, { scenario, art, player }, { colors, time }) {
   else surface.textCentered(person.name[0], x + 13, y + 9, colors.ink);
   surface.rect(x + 28, y - 1, textWidth(person.name) + 6, 12, colors.ink);
   surface.text(person.name, x + 31, y + 1, colors.paper);
+  drawHearts(surface, x + 28, y + 11, { hearts: player.hearts, hurried: Boolean(player.question?.timer), time, colors });
   const right = FEED.x + FEED.width - 38;
   surface.rect(right, y - 1, 32, 12, colors.ink);
   if (Math.floor(time) % 2 === 0) surface.rect(right + 3, y + 3, 4, 4, colors.red);
@@ -222,6 +224,6 @@ function drawEnding(surface, ending, context) {
     surface.textCentered(text, middle, y, paint);
     y += gap;
   }
-  if (ending.canRetry) return drawRestartChoices(surface, context);
+  if (ending.canRetry) return drawRestartChoices(surface, { ...context, chapter: ending.chapter });
   if (Math.floor(time * 1.5) % 2 === 0) surface.textCentered('Click to go again', middle, 246, colors.accent);
 }

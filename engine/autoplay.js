@@ -1,36 +1,117 @@
 // Plays a scenario by itself. The checker uses it to try every route and the
 // previewer uses it to jump to a scene with everything already in place.
 
+import { heartsIn } from './beats.js';
 import { FRAMES_PER_SECOND } from './config.js';
+import { Hearts } from './hearts.js';
 import { questionTypes, typeOf } from '../interface/question-types/index.js';
 
 export const TIMEOUT = Symbol('let the timer run out');
-export const LONGEST_RUN = 600; // seconds of story before we call it stuck
+export const LONGEST_RUN = 900; // seconds of story before we call it stuck
 const FRAME = 1 / FRAMES_PER_SECOND;
 
-/** Every scene a scene can lead to, with the answer that leads there. */
+/** Every scene a scene can lead to, with the answer that leads there, and last the ones for whoever has a heart to spare. */
 export function exits(scene) {
-  const { question } = scene;
-  if (!question) return scene.next ? [{ next: scene.next }] : [];
+  const spared = (scene.beats ?? []).filter((beat) => beat.spared).map((beat) => ({ next: beat.spared, label: 'spared' }));
+  return [...waysAtTheEnd(scene), ...spared];
+}
+
+function waysAtTheEnd({ question, next }) {
+  if (!question) return next ? [{ next }] : [];
   const answers = questionTypes[typeOf(question)].allAnswers(question);
   return question.timer ? [...answers, { answer: TIMEOUT, label: 'time runs out', next: question.timer.next }] : answers;
 }
 
-/** The answers that lead from the start to each scene that can be reached. */
-export function routes(scenario) {
-  const found = new Map([[scenario.start, []]]);
-  const queue = [scenario.start];
+/** Where a scene leads for somebody who has so many hearts as it begins, how many they have by then, and whether that is before its end. */
+function waysOutOf(scene, before) {
+  const hearts = before.copy();
+  for (const beat of scene.beats ?? []) {
+    if (beat.spared && hearts.toSpare) return { ways: [{ next: beat.spared }], hearts, early: true };
+    for (const change of heartsIn(beat)) hearts.change(change);
+  }
+  if (scene.question) hearts.ask();
+  return { ways: waysAtTheEnd(scene), hearts, early: false };
+}
+
+/**
+ * Every scene that can be reached, with the answers and the scenes that lead
+ * there, and which of them anybody can see to the end. With `through`, also the
+ * answers to the first ending that has that scene on the way.
+ */
+function explore(scenario, through) {
+  const found = new Map();
+  const whole = new Set();
+  const seen = new Set();
+  let onward;
+  const queue = [{ id: scenario.start, answers: [], before: [], hearts: new Hearts(scenario.hearts) }];
   while (queue.length) {
-    const id = queue.shift();
+    const { id, answers, before, hearts } = queue.shift();
+    const passed = id === through || before.includes(through);
+    const state = JSON.stringify([id, hearts.snapshot(), passed]);
+    if (seen.has(state)) continue;
+    seen.add(state);
     const scene = scenario.scenes[id];
-    if (!scene) continue;
-    for (const { answer, next } of exits(scene)) {
-      if (found.has(next)) continue;
-      found.set(next, answer === undefined ? found.get(id) : [...found.get(id), answer]);
-      queue.push(next);
+    const after = scene ? waysOutOf(scene, hearts) : { ways: [] };
+    if (!found.has(id) || (!after.early && !whole.has(id))) found.set(id, { answers, before });
+    if (!after.early) whole.add(id);
+    if (scene?.result && passed && !after.early) onward ??= answers;
+    for (const { answer, next } of after.ways) {
+      queue.push({ id: next, answers: answer === undefined ? answers : [...answers, answer], before: [...before, id], hearts: after.hearts });
     }
   }
-  return found;
+  return { found, whole, onward };
+}
+
+/**
+ * The answers that lead from the start to each scene that can be reached. If
+ * a scene goes on elsewhere for whoever has a heart to spare, they lose enough
+ * hearts on the way for all of it to play, as long as there is any way to.
+ */
+export const routes = (scenario) => new Map([...explore(scenario).found].map(([id, { answers }]) => [id, answers]));
+
+/** Enough of those to see every scene: the ones to an ending, and then the ones to whatever is on the way to none of those. */
+export function tours(scenario) {
+  const all = [...explore(scenario).found].map(([id, way]) => ({ id, ...way }));
+  const isEnding = ({ id }) => Boolean(scenario.scenes[id]?.result);
+  const endings = all.filter(isEnding);
+  const shown = new Set(endings.flatMap(({ id, before }) => [...before, id]));
+  const others = all.reverse().filter(({ id, before }) => {
+    if (shown.has(id)) return false;
+    for (const scene of [...before, id]) shown.add(scene);
+    return true;
+  });
+  return [...endings, ...others].map(({ id, answers }) => [id, answers]);
+}
+
+/** The answers that lead through this scene to an ending, if any do. */
+export const routeThrough = (scenario, scene) => explore(scenario, scene).onward;
+
+/** The scenes that nobody ever sees to the end, because there are too few questions before them to lose that many hearts. */
+export function neverWhole(scenario) {
+  const { found, whole } = explore(scenario);
+  return [...found.keys()].filter((id) => !whole.has(id));
+}
+
+/** The wrong answers that cost nobody a heart before the next question, as { scene, label }. */
+export function freeAnswers(scenario) {
+  const { scenes } = scenario;
+  const costs = (id) => {
+    let hearts = new Hearts(scenario.hearts);
+    for (const seen = new Set(); scenes[id] && !seen.has(id); ) {
+      seen.add(id);
+      const { question, result } = scenes[id];
+      if (question) return false;
+      const after = waysOutOf(scenes[id], hearts);
+      if (after.hearts.left < hearts.left) return true;
+      if (result && !after.early) return false;
+      hearts = after.hearts;
+      id = after.ways[0]?.next;
+    }
+    return false;
+  };
+  return Object.entries(scenes).flatMap(([scene, { question }]) =>
+    question ? waysAtTheEnd({ question }).filter(({ answer, next }) => answer !== question.correct && !costs(next)).map(({ label }) => ({ scene, label })) : [],
+  );
 }
 
 /**

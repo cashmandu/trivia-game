@@ -111,22 +111,25 @@ export function playScene({ autoplay, newGame, answersTo, smoothed, config }, sc
 /**
  * Plays every scene from its beginning to its end, in as few runs as it takes:
  * first the ways to the endings, which go through most of them, and then the
- * way to each scene they leave out. eachFrame(game, scene, seconds, run) comes
- * after every picture of a scene that no run before showed, with the seconds
- * since it began. `run` is an object to remember things in during that run. It
- * has the game, the number of the picture, and moment(), for what a move or a
- * sound happens in: { scene, seconds }, or null in a scene that nobody looks at.
- * "only" is a list of scenes, if not all of them are wanted. settings(run) gives
- * what each new game gets. Returns the names of the scenes it played.
+ * way to each scene they leave out. A scene that somebody with a heart to
+ * spare leaves early waits for the run that shows all of it.
+ * eachFrame(game, scene, seconds, run) comes after every picture of a scene
+ * that no run before showed, with the seconds since it began. `run` is an
+ * object to remember things in during that run. It has the game, the number of
+ * the picture, and moment(), for what a move or a sound happens in:
+ * { scene, seconds }, or null in a scene that nobody looks at. "only" is a list
+ * of scenes, if not all of them are wanted. settings(run) gives what each new
+ * game gets. Returns the names of the scenes it played.
  */
 export function playEveryScene({ scenario, routes, autoplay, newGame, config }, { only, settings = () => ({}), eachFrame }) {
   const whole = new Set();
   const isEnding = (id) => Boolean(scenario.scenes[id].result);
+  const isCutShort = (scene, { hearts }) => Boolean(hearts?.toSpare && scenario.scenes[scene].beats?.some((beat) => beat.spared));
   for (const [id, answers] of [...routes(scenario)].sort(([a], [b]) => isEnding(b) - isEnding(a))) {
     if (whole.has(id) || (only && !only.includes(id))) continue;
     const now = new Set();
     let [reached, last, seconds] = [false, null, 0];
-    const isWatched = (scene) => !whole.has(scene) && (!only || only.includes(scene)) && (!reached || isEnding(id) || scene === id);
+    const isWatched = (scene) => !whole.has(scene) && (!only || only.includes(scene)) && (!reached || isEnding(id) || scene === id) && !isCutShort(scene, run.game.player);
     const run = {
       picture: 0,
       moment() {
@@ -144,7 +147,7 @@ export function playEveryScene({ scenario, routes, autoplay, newGame, config }, 
       if (scene !== last) [last, seconds] = [scene, 0];
       seconds += 1 / config.FRAMES_PER_SECOND;
       reached ||= scene === id;
-      now.add(scene);
+      if (!isCutShort(scene, game.player)) now.add(scene);
       if (isWatched(scene)) eachFrame(game, scene, seconds, run);
     });
     for (const scene of now) whole.add(scene);
