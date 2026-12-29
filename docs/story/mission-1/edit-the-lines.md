@@ -27,7 +27,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 1. **Before the first edit,** look at the open pull requests, because others edit this file too. If one changes the same line, tell your person and ask which to keep. Then compare the left column with `scenarios/lot-13/scenario.json` on the latest `main`. If a line has changed since, update both columns, except where someone has already edited the right one.
 2. **Write what your person says into the right column only.** To take a line out, empty its right side. For a new line, add a row with an empty left side.
 3. **When they are done,** the rows where the two sides differ are the changes. Put them into `scenario.json`, `scenarios/lot-13/script.md` and [the whole script](script.md). They are for Lot 13 only.
-4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. Two more are there twice, once for each ending: "Not my blowout!" in "lilies" and "clingy", and "Five more minutes." in "sleeping cloth" and "the last one". Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
+4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. One more is there twice, once for each ending: "Five more minutes." in "sleeping cloth" and "the last one". Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
 5. **Show your person the scenes before anything is merged.** In the same pull request, copy the right column to the left, so that the next edit starts from what the game says.
 
 ## 1. Outside the museum
@@ -448,84 +448,28 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** You’re late. | **DIRECTOR:** You’re late. |
-| **INFORMANT:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go. | **INFORMANT:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go. |
+| **INFORMANT:** I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go. | **INFORMANT:** I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go. |
 | **DIRECTOR:** Carter, look at the doors. | **DIRECTOR:** Carter, look at the doors. |
 | **CARTER:** Gotta go! Love your money! | **CARTER:** Gotta go! Love your money! |
 | **BARON:** Charming girl. Obviously a spy. | **BARON:** Charming girl. Obviously a spy. |
 | **DIRECTOR:** No, the doors. | **DIRECTOR:** No, the doors. |
 | **DIRECTOR:** Carter. Doors. | **DIRECTOR:** Carter. Doors. |
 
-## 9. The four doors
+## 9. The Dalí doors
+
+There is no question here.
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Okay, so many doors. Which room do I take, babe? | **CARTER:** Okay, so many doors. Which room do I take, babe? |
-
-**Question:** Who painted the melting clocks?
-
-### Answer A: Pablo Picasso (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Picasso. First door. | **DIRECTOR:** Picasso. First door. |
-| **CARTER:** Oh my God, both his eyes are on me. | **CARTER:** Oh my God, both his eyes are on me. |
-| **CARTER:** I think it’s interactive. | **CARTER:** I think it’s interactive. |
-| **CARTER:** Aw, he’s falling for me. | **CARTER:** Aw, he’s falling for me. |
-
-**With a heart to spare:** the head knocks her down and lands in front of her, nose to nose. On her last heart nobody says anything.
-
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Okay. Let’s just be friends. | **CARTER:** Okay. Let’s just be friends. |
-
-### Answer B: Vincent van Gogh (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Van Gogh. Second door. | **DIRECTOR:** Van Gogh. Second door. |
-| **CARTER:** Oh my God, you got me flowers? | **CARTER:** Oh my God, you got me flowers? |
-| **CARTER:** Loves me. Loves me not. Loves… | **CARTER:** Loves me. Loves me not. Loves… |
-
-**With a heart to spare:** a petal falls off, and she bends down for it just as the blade flies over her. On her last heart nobody says anything.
-
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Ooh, you dropped one. | **CARTER:** Ooh, you dropped one. |
-| **CARTER:** Did I just get bangs? | **CARTER:** Did I just get bangs? |
-
-### Answer D: Claude Monet (wrong)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Monet. Last door. | **DIRECTOR:** Monet. Last door. |
-| **CARTER:** Whoaaa, those are real fish! | **CARTER:** Whoaaa, those are real fish! |
-| **CARTER:** Are those piranhas? | **CARTER:** Are those piranhas? |
-| **CARTER:** Not my blowout! | **CARTER:** Not my blowout! |
-
-**With a heart to spare:** she swims out, and one piranha still hangs on her glove.
-
-| Original | Your version |
-| --- | --- |
-| **CARTER:** It’s not going to work out. [throws it back] | **CARTER:** It’s not going to work out. [throws it back] |
-
-### After any wrong answer, with a heart to spare
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Third door, Carter. The melting ones. | **DIRECTOR:** Third door, Carter. The melting ones. |
-
-### Answer C: Salvador Dalí (right)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Dalí. Third door. | **DIRECTOR:** Dalí. Third door. |
+| **CARTER:** This has to be it. It’s, like, the only door with a security detail. | **CARTER:** This has to be it. It’s, like, the only door with a security detail. |
+| **DIRECTOR:** It’s the only door, Carter. | **DIRECTOR:** It’s the only door, Carter. |
+| **CARTER:** Hi! I’m the restorer? I, like, restore stuff? | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? |
+| **GUARD:** Dubious. | **GUARD:** Dubious. |
 
 ## 10. The dealer’s room
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Hi! I’m the restorer? I, like, restore stuff? | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? |
-| **GUARD:** Dubious. | **GUARD:** Dubious. |
 | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? |
 | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. |
 | **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? | **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? |

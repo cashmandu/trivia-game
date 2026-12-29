@@ -6,10 +6,10 @@ As of 29 December 2026. **Change this page in the same pull request that changes
 
 | Version | Where | Goal | State |
 | --- | --- | --- | --- |
-| **"Lot 13"**, the newest story | `scenarios/lot-13`<br>http://localhost:8080/?scenario=lot-13 | Win a tanning bed that is a time machine, which nobody says | **Playable up to the chase** after the auction, 9 questions and 3 hearts. The rest is cut for now, and [kept](story/mission-1/after-the-chase.md) |
+| **"Lot 13"**, the newest story | `scenarios/lot-13`<br>http://localhost:8080/?scenario=lot-13 | Win a tanning bed that is a time machine, which nobody says | **Playable up to the chase** after the auction, 8 questions and 3 hearts. The rest is cut for now, and [kept](story/mission-1/after-the-chase.md) |
 | "The Last Lot", the first story | `scenarios/gala`<br>http://localhost:8080/?scenario=gala | Find the buyer and stop a weapons shipment | **Playable** from start to end, 9 questions |
 
-Run `npm start`, open http://localhost:8080 and choose one. The addresses in the table go straight to it. The winning answers are C, A, B, D, B, A, C, B, D in Lot 13, and B, D, A, C, B, D, B, A, C in the original.
+Run `npm start`, open http://localhost:8080 and choose one. The addresses in the table go straight to it. The winning answers are C, A, B, D, B, A, B, D in Lot 13, and B, D, A, C, B, D, B, A, C in the original.
 
 The game opens on a start screen with a button for each folder in `scenarios/`. Reload the page to come back to it.
 
@@ -18,6 +18,8 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 **Lot 13 has three hearts** since 29 December 2026. A wrong answer costs one, and only the last one kills Carter, so every disaster has two endings. Two easy questions are new, one in the car and one in the lobby. The admirer, the banana and the couple can kill her now. Without hearts the player goes back to the car, the gala or the salon. [The rules and why](decisions.md#three-hearts-in-lot-13), [how to build it](../scenarios/README.md#hearts). Any mission can have hearts, and one without them plays as it always did, the original too.
 
 **Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, hands her keys to a valet, walks into a fancy lobby and asks at the reception to go up to the private party. With the right answer she gets a key card. In the elevator she and the Director talk about who she is and what she is here for. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
+
+**No choice of doors in Lot 13 any more** since 29 December 2026, after a design by Granite. A guard stands at the only doors, to the Dalí gallery, and lets Carter in. The Van Gogh, Picasso and Monet rooms are white now, stand open and have real paintings in them, and a hallway with two Klimts is new. Nobody goes into those four yet. The rest of the evening still has its older lines and accidents, until the next pieces of a shorter script by Cashus. [Why](decisions.md#the-dalí-doors-in-lot-13).
 
 **Carter's car in Lot 13** is a long sedan, black above and tan below, with quilted tan seats and a dashboard of stitched leather and walnut, modelled after two photos from Cashus. It is dim inside, with light only from the screens and a little of the street's, which stays the same when she takes the key out. The mission starts with her in it, at 65 km/h in the middle of the city, and she brakes only for the museum. Both dials work: one shows how fast the car really drives, the other how fast its engine turns, gears included. Its lamps, dials and screens are things of their own: they go out then, and leave black screens. The original keeps its black SUV. [How it was made](../workshop/archive/README.md#objects-models).
 
@@ -29,7 +31,7 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **The sounds of that beginning** were made by code: the typing, the key card machine, the card reader, and the elevator with its bell, doors, hum and music. Nobody has listened to them yet. The music lasts exactly as long as the scene `going up`, and the hum as long as the elevator moves in it, so whoever changes the words there or records voices for them makes both again. [How](../workshop/archive/README.md#the-rest).
 
-**Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
+**Lot 13 brings both stories together:** the new plot, and the questions of "The Last Lot". Garret's questions are in it word for word, except "Which country is Oslo in?" and "¡No subas al coche!", which went out with the end of the story and are [kept word for word](story/mission-1/after-the-chase.md), and "Who painted the melting clocks?", which is [kept too](story/mission-1/saved-for-later.md#who-painted-the-melting-clocks). [The whole script](story/mission-1/script.md), and [one page about it](story/mission-1/summary.md).
 
 **So where do changes go? Into Lot 13, unless someone names the original.** Every change says which version it is for, until the two are merged into one. Each has its own copies of the rooms, pictures and questions, so a change to one doesn't reach the other, and nothing is copied over unless someone asks. Changes to `engine/`, `moves/`, `interface/` and `shared/` reach both, so check both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
 
@@ -83,6 +85,7 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **A view with a body** (`lifelike`), in all of Lot 13: Carter's weight, the car, bangs, her breath and bright light [show in the view](../moves/README.md#what-her-body-does-to-the-view).
 - **The light of a film** (`cinematic`), in all of Lot 13: soft shade in corners and under things, people with a round side, halos round lamps, beams of spotlights, and darker, cooler places where no lamp reaches. Its lamps shine as real ones do: only the way they point, from the bulb, weaker the further away, and back off the place where the beam lands.
 - **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
+- **What Carter holds** is a flat picture with her hand round it: keys, key card, auction paddle, banana, and a purse of her own that she opens, feels about in and shuts (a stand-in, its pictures are still wanted).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
 - **People** turn through their side views, run, and look back over a shoulder. The picture of a walk follows the real angle to Carter, half-turned ones included (`approach`, `depart`).
 - **Speakers with clearer faces** (`crisp`): the smoothing of the feed leaves them alone by a little over half. In Lot 13 that is the valet, the concierge, the admirer, the red guard, the Baron, the Baroness, the dealer and the auctioneer.

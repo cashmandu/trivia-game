@@ -22,6 +22,7 @@ const BARE = [64 / 116, 262 / 144]; // the size of a bare arm, compared with tha
 const FOREARM = 0.25; // metres from the elbow to the wrist
 const UPPER = 0.29; // and from the shoulder to the elbow
 const STRETCHED = 0.97; // how straight an arm gets before the body leans along
+const DEEP = 0.09; // metres from the front of a purse to the back of it, with room for a hand in between
 const CUFF = 0.05; // metres of bare arm that the glove hides, which would come through it where the hand is bent far
 const LEAN = 0.12; // metres the shoulder and the body go along at most, as long as that is enough
 const BOWS = 0.13; // and how much further someone bends forward for what is still out of reach, if the arm says "bows"
@@ -164,12 +165,17 @@ export function shortOf(thing, camera) {
 
 /**
  * The picture of a hand now, how far from the wrist it holds things, as metres to the right and up, how many
- * degrees it points ahead, how many metres its back is nearer than when it is open, and how many metres the
- * picture goes on above those of other hands, for something long in the hand.
+ * degrees it points ahead, how many metres its back is nearer than when it is open, how many metres the picture
+ * goes on above those of other hands, for something long in the hand, and how wide it is, for something wide.
+ * within: the picture of what is behind whatever goes into the thing it holds, such as the back of an open purse.
  */
 function handNow(thing, art) {
-  const { grasp: { from, to, amount }, looks, art: everyday, strip, piece, size } = thing;
-  if (playing(thing)) return { picture: (art.get(strip.art) ?? art.get(everyday))?.piece(piece), holds: holdsNow(thing), ahead: 0, thick: 0, above: art.get(strip.art) ? strip.size[1] - size[1] : 0 };
+  const { grasp: { from, to, amount }, looks, art: everyday, strip, piece, size: [width, height] } = thing;
+  if (playing(thing)) {
+    const held = art.get(strip.art);
+    const [wide, tall] = held ? strip.size : [width, height];
+    return { picture: (held ?? art.get(everyday))?.piece(piece), holds: holdsNow(thing), ahead: 0, thick: 0, above: tall - height, wide, within: art.get(strip.inside)?.piece(piece) };
+  }
   const looksLike = (pose, share) => {
     const look = lookOf(looks[pose]) ?? { art: everyday };
     const { frames = 1 } = look;
@@ -180,7 +186,7 @@ function handNow(thing, art) {
   let [pose, share] = [to, amount]; // which of its looks a hand has, and how far it is closed
   if (from !== to && to === 'open') [pose, share] = [from, 1 - amount];
   else if (from !== to && from !== 'open') [pose, share] = amount < 0.5 ? [from, 1 - 2 * amount] : [to, 2 * amount - 1];
-  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share, above: 0 };
+  return { ...looksLike(pose, share), holds, ahead, thick: (THICK[pose] ?? 0) * share, above: 0, wide: width };
 }
 
 /**
@@ -253,7 +259,7 @@ function bent(joint, before, after, from, to) {
 /** Draw an arm, from the shoulder to the fingertips. */
 export function drawArm(renderer, thing, art, camera) {
   const { view } = renderer;
-  const { picture, holds, ahead, thick, above } = handNow(thing, art);
+  const { picture, holds, ahead, thick, above, wide, within } = handNow(thing, art);
   const { shoulder, elbow, wrist, up } = bonesOf(thing, camera, view, holds, ahead);
   const [upper, fore] = [unit(less(elbow, shoulder)), unit(less(wrist, elbow))];
   const [width, height] = thing.size;
@@ -265,7 +271,8 @@ export function drawArm(renderer, thing, art, camera) {
   const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top - (top + CUFF) * thing.level).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
   ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
-  ribbon(renderer, hand, width, picture ?? plain(thing.color, 0.4), (height + above) * inAMetre, -thick);
+  ribbon(renderer, hand, wide, picture ?? plain(thing.color, 0.4), (height + above) * inAMetre, -thick);
+  if (within) ribbon(renderer, hand, wide, within, (height + above) * inAMetre, DEEP, true);
 }
 
 const plains = new Map();
@@ -286,9 +293,10 @@ function plain(paint, wide) {
 /**
  * A picture along a bent line, from its bottom to its top, turned to the viewer everywhere. The outline comes
  * from the picture itself, evened out, and the colours from a copy with pixels as large as those of the feed.
- * onScreen: how many of those it is tall. back: metres to put it further away.
+ * onScreen: how many of those it is tall. back: metres to put it further away. fits: it stays as large on
+ * screen as it would be without that, so that two pictures of one thing still meet.
  */
-function ribbon(renderer, spots, width, outline, onScreen, back) {
+function ribbon(renderer, spots, width, outline, onScreen, back, fits = false) {
   const { view } = renderer;
   const picture = widened(shrunk(outline, 2 ** (Math.round(Math.log2(onScreen / COARSE) * SIZES) / SIZES)));
   const shape = roundness(picture);
@@ -296,8 +304,9 @@ function ribbon(renderer, spots, width, outline, onScreen, back) {
   const edge = spots.map(({ at, way, v }) => {
     const ray = unit(less(at, view.eye));
     const side = unit(cross(way, ray));
+    const larger = fits ? 1 + back / Math.hypot(...less(at, view.eye)) : 1;
     const [left, right] = [-0.5, 0.5].map((share) => {
-      const [x, y, forward] = toView(view, add(add(at, side, share * width), ray, back));
+      const [x, y, forward] = toView(view, add(add(at, side, share * width * larger), ray, back));
       return { x: view.centerX + (x * view.focal) / forward, y: view.centerY - (y * view.focal) / forward, d: 1 / forward, u: share + 0.5, v, near: forward < NEAR };
     });
     return { left, right, side, facing: cross(side, way) };

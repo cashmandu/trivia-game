@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64 1958 1536" font-family='Jost, Futura, "Century Gothic", sans-serif'>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -64 2140 1536" font-family='Jost, Futura, "Century Gothic", sans-serif'>
 <title>Lot 13, floor plan</title>
-<rect y="-64" width="1958" height="1536" fill="#0b1d38"/>
+<rect y="-64" width="2140" height="1536" fill="#0b1d38"/>
 <g>
-<rect x="44" y="1214.4" width="1826" height="97.9" fill="#24324c"/>
+<rect x="44" y="1214.4" width="2052" height="97.9" fill="#24324c"/>
 </g>
 <g>
-<rect x="44" y="1312.3" width="1826" height="155.1" fill="#17233a"/>
-<polyline points="44,1441 1870,1441" fill="none" stroke="#8c97ad" stroke-width="3" stroke-dasharray="26 20"/>
+<rect x="44" y="1312.3" width="2052" height="155.1" fill="#17233a"/>
+<polyline points="44,1441 2096,1441" fill="none" stroke="#8c97ad" stroke-width="3" stroke-dasharray="26 20"/>
 <text x="770" y="1460.8" font-size="15" fill="#b9c3d6" text-anchor="middle">Road</text>
 </g>
 <g>
@@ -252,17 +252,16 @@
 <rect x="1276" y="30.8" width="44" height="35.2" fill="#e0d4b7"/>
 </g>
 <g>
-<rect x="748" y="453.2" width="220" height="140.8" fill="#c39a76"/>
-</g>
-<g>
-<rect x="748" y="312.4" width="220" height="140.8" fill="#c39a76"/>
-</g>
-<g>
-<rect x="748" y="171.6" width="220" height="140.8" fill="#c39a76"/>
-</g>
-<g>
-<rect x="660" y="-48.4" width="308" height="210.8" fill="#3f5a34"/>
-<rect x="697.4" y="-28.6" width="206.8" height="176" fill="#2e8a8c" rx="40"/>
+<polygon points="869.0,725.6 869.0,585.6 695.2,585.6 658.7,638 658.7,688.6 748,725.6" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<polygon points="1881.0,687.1 1881.0,624.1 1919.5,585.6 2052.8,585.6 2091.3,624.1 2091.3,687.1 2052.8,725.6 1919.5,725.6" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<rect x="748" y="189.2" width="220" height="140.8" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<rect x="787.6" y="343.2" width="94.2" height="114.4" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<rect x="583.4" y="-30.4" width="298.3" height="209.9" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round" rx="20"/>
+<rect x="620.4" y="-11.0" width="206.8" height="176.0" fill="#7cc0b0" stroke="#cfccc4" stroke-width="4"/>
+<rect x="869.0" y="629.2" width="77.0" height="52.8" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<rect x="1804" y="629.2" width="77.0" height="52.8" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<rect x="881.8" y="92.4" width="86.2" height="52.8" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
+<rect x="881.8" y="374" width="86.2" height="52.8" fill="#f1efe9" stroke="#1b2b45" stroke-width="7" stroke-linejoin="round"/>
 </g>
 <g>
 <rect x="572" y="165" width="176" height="154" fill="#e3d3b4"/>
@@ -274,10 +273,7 @@
 <rect x="572" y="345.4" width="88" height="110" fill="#b98a63"/>
 </g>
 <g>
-<rect x="171.6" y="607.2" width="510.4" height="35.2" fill="#b98a63"/>
-</g>
-<g>
-<rect x="682" y="594" width="264" height="158.4" fill="#5b6479"/>
+<rect x="171.6" y="607.2" width="466" height="35.2" fill="#b98a63"/>
 </g>
 <g>
 <rect x="169.4" y="576.4" width="57.2" height="30.8" fill="#b98a63"/>
@@ -358,68 +354,78 @@
 <circle cx="1466.52" cy="463.1" r="5.5" fill="#c23a20"/>
 </g>
 <g>
-<rect x="983.4" y="432.3" width="12.3" height="41.8" fill="#59523a" stroke="#1b2b45" stroke-width="2"/>
-<rect x="983.4" y="291.5" width="12.3" height="41.8" fill="#59523a" stroke="#1b2b45" stroke-width="2"/>
-<rect x="983.4" y="150.7" width="12.3" height="41.8" fill="#59523a" stroke="#1b2b45" stroke-width="2"/>
-<rect x="1018.6" y="160.6" width="17.6" height="48.4" fill="#cfe0d4" stroke="#2f6a58" stroke-width="3"/>
-<rect x="1073.6" y="387.2" width="26.4" height="26.4" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<circle cx="1086.8" cy="400.4" r="8.4" fill="#bb7b44"/>
-<rect x="1073.6" y="211.2" width="26.4" height="26.4" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<circle cx="1086.8" cy="224.4" r="8.4" fill="#cfc6b2"/>
-<rect x="1274.9" y="537.9" width="33" height="33" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<circle cx="1291.4" cy="554.4" r="10.5" fill="#bb7b44"/>
-<rect x="1266.1" y="221.1" width="33" height="33" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<circle cx="1282.6" cy="237.6" r="10.5" fill="#cfc6b2"/>
-<rect x="1202.3" y="111.1" width="33" height="33" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<circle cx="1218.8" cy="127.6" r="10.5" fill="#bb7b44"/>
-<circle cx="1281.72" cy="173.58" r="5.5" fill="#0b2848"/>
-<circle cx="1272.48" cy="150.7" r="5.5" fill="#c23a20"/>
-<circle cx="1257.08" cy="170.06" r="5.5" fill="#0b0b12"/>
-<circle cx="1246.08" cy="64.02" r="5.5" fill="#8a081c"/>
-<circle cx="1225.18" cy="77.44" r="5.5" fill="#07505b"/>
-<circle cx="1247.18" cy="88.88" r="5.5" fill="#0b2848"/>
-<circle cx="1093.4" cy="101.2" r="5.5" fill="#c23a20"/>
-<circle cx="1097.8" cy="72.82" r="5.5" fill="#0b0b12"/>
-<circle cx="1243.66" cy="485.32" r="5.5" fill="#8a081c"/>
-<circle cx="1219.02" cy="482.68" r="5.5" fill="#07505b"/>
-<circle cx="1228.92" cy="505.34" r="5.5" fill="#0b2848"/>
-<circle cx="1058.2" cy="286" r="5.5" fill="#c23a20"/>
-<circle cx="1033.56" cy="288.86" r="5.5" fill="#0b0b12"/>
-<circle cx="1048.52" cy="308.88" r="5.5" fill="#8a081c"/>
-<circle cx="1242.34" cy="384.56" r="5.5" fill="#07505b"/>
-<circle cx="1265.66" cy="372.24" r="5.5" fill="#0b2848"/>
-<circle cx="1196.8" cy="433.18" r="5.5" fill="#c23a20"/>
-<circle cx="1168.64" cy="438.46" r="5.5" fill="#0b0b12"/>
-<circle cx="1212.42" cy="189.86" r="5.5" fill="#8a081c"/>
-<circle cx="1235.3" cy="180.4" r="5.5" fill="#07505b"/>
-<circle cx="1215.72" cy="165.22" r="5.5" fill="#0b2848"/>
-<circle cx="1162.92" cy="496.98" r="5.5" fill="#c23a20"/>
-<circle cx="1142.68" cy="511.28" r="5.5" fill="#0b0b12"/>
-<circle cx="1165.34" cy="521.62" r="5.5" fill="#8a081c"/>
-<circle cx="1041.48" cy="423.5" r="5.5" fill="#07505b"/>
-<circle cx="1032.02" cy="400.62" r="5.5" fill="#0b2848"/>
-<circle cx="1017.06" cy="420.2" r="5.5" fill="#c23a20"/>
-<circle cx="1122" cy="312.4" r="15" fill="none" stroke="#bb7b44" stroke-width="7"/>
-<text x="1122" y="352" font-size="15" fill="#1a1512" text-anchor="middle">Bronze loop</text>
-<rect x="800.8" y="497.2" width="52.8" height="52.8" fill="#fff" rx="6"/>
-<text x="827.2" y="575.3" font-size="15" fill="#1a1512" text-anchor="middle">Marble head</text>
-<circle cx="827.2" cy="382.8" r="29" fill="#ffc532" stroke="#a06d18" stroke-width="3"/>
-<text x="827.2" y="437.8" font-size="15" fill="#1a1512" text-anchor="middle">Sunflower</text>
-<rect x="717.2" y="29.7" width="184.8" height="28.6" fill="#815f46"/>
-<text x="809.6" y="104" font-size="15" fill="#fff" text-anchor="middle">Pond with piranhas</text>
-<circle cx="750.2" cy="6.6" r="9" fill="#6fbf6f"/>
-<circle cx="849.2" cy="-0.0" r="9" fill="#6fbf6f"/>
-<circle cx="853.6" cy="118.8" r="9" fill="#6fbf6f"/>
-<circle cx="763.4" cy="123.2" r="9" fill="#6fbf6f"/>
+<rect x="968.7" y="464.6" width="41.8" height="12.3" fill="#59523a" stroke="#1b2b45" stroke-width="2" transform="rotate(270 989.6 470.8)"/>
+<rect x="968.7" y="323.8" width="41.8" height="12.3" fill="#59523a" stroke="#1b2b45" stroke-width="2" transform="rotate(270 989.6 330)"/>
+<rect x="968.7" y="183.0" width="41.8" height="12.3" fill="#59523a" stroke="#1b2b45" stroke-width="2" transform="rotate(270 989.6 189.2)"/>
+<rect x="1003.2" y="193.6" width="48.4" height="17.6" fill="#cfe0d4" stroke="#2f6a58" stroke-width="3" transform="rotate(270 1027.4 202.4)"/>
+<rect x="1076.9" y="408.1" width="19.8" height="19.8" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<circle cx="1086.8" cy="418" r="8.4" fill="#a4523a"/>
+<rect x="1076.9" y="232.1" width="19.8" height="19.8" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<circle cx="1086.8" cy="242" r="8.4" fill="#c9973a"/>
+<rect x="1279.0" y="559.6" width="24.8" height="24.8" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<circle cx="1291.4" cy="572" r="8.4" fill="#2f4f9e"/>
+<rect x="1270.2" y="242.8" width="24.8" height="24.8" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<circle cx="1282.6" cy="255.2" r="8.4" fill="#a5643f"/>
+<rect x="1189.1" y="122.1" width="59.4" height="46.2" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<circle cx="1218.8" cy="145.2" r="8.4" fill="#d9a520"/>
+<circle cx="1281.7" cy="191.2" r="5.5" fill="#0b2848"/>
+<circle cx="1272.5" cy="168.3" r="5.5" fill="#c23a20"/>
+<circle cx="1257.1" cy="187.7" r="5.5" fill="#0b0b12"/>
+<circle cx="1246.1" cy="81.6" r="5.5" fill="#8a081c"/>
+<circle cx="1225.2" cy="95.0" r="5.5" fill="#07505b"/>
+<circle cx="1247.2" cy="106.5" r="5.5" fill="#0b2848"/>
+<circle cx="1093.4" cy="118.8" r="5.5" fill="#c23a20"/>
+<circle cx="1097.8" cy="90.4" r="5.5" fill="#0b0b12"/>
+<circle cx="1219.0" cy="500.3" r="5.5" fill="#8a081c"/>
+<circle cx="1172.6" cy="114.4" r="5.5" fill="#07505b"/>
+<circle cx="1148.0" cy="117.3" r="5.5" fill="#0b2848"/>
+<circle cx="1162.9" cy="137.3" r="5.5" fill="#c23a20"/>
+<circle cx="1243.7" cy="502.9" r="5.5" fill="#0b0b12"/>
+<circle cx="1228.9" cy="522.9" r="5.5" fill="#8a081c"/>
+<circle cx="1196.8" cy="450.8" r="5.5" fill="#07505b"/>
+<circle cx="1168.6" cy="456.1" r="5.5" fill="#0b2848"/>
+<circle cx="1212.4" cy="207.5" r="5.5" fill="#c23a20"/>
+<circle cx="1235.3" cy="198" r="5.5" fill="#0b0b12"/>
+<circle cx="1215.7" cy="182.8" r="5.5" fill="#8a081c"/>
+<circle cx="1162.9" cy="514.6" r="5.5" fill="#07505b"/>
+<circle cx="1142.7" cy="528.9" r="5.5" fill="#0b2848"/>
+<circle cx="1165.3" cy="539.2" r="5.5" fill="#c23a20"/>
+<circle cx="1041.5" cy="542.3" r="5.5" fill="#0b0b12"/>
+<circle cx="1032.0" cy="519.4" r="5.5" fill="#8a081c"/>
+<circle cx="1017.1" cy="539.0" r="5.5" fill="#07505b"/>
+<circle cx="1122" cy="330" r="15" fill="none" stroke="#bb7b44" stroke-width="7"/>
+<text x="1174.8" y="334.4" font-size="14" fill="#1a1512" text-anchor="middle">Bronze loop</text>
+<circle cx="1139.6" cy="325.6" r="84" fill="none" stroke="#d8a13c" stroke-width="3" stroke-dasharray="3 7"/>
+<text x="1139.6" y="272.8" font-size="14" fill="#1a1512" text-anchor="middle">Chandelier</text>
+<circle cx="987.8" cy="259.6" r="7" fill="#8a081c" stroke="#fff" stroke-width="2"/>
+<text x="998.8" y="248.6" font-size="14" fill="#1a1512" text-anchor="start">Guard</text>
+<rect x="704.4" y="618.2" width="57.2" height="74.8" fill="#fff" stroke="#8d7f66" stroke-width="2"/>
+<rect x="726.4" y="643.5" width="24.2" height="24.2" fill="#cfc6b2" stroke="#8d7f66" stroke-width="2"/>
+<text x="800.8" y="661.1" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Picasso</text>
+<text x="787.6" y="709.5" font-size="13" fill="#1a1512" text-anchor="middle">Marble head</text>
+<circle cx="1992.8" cy="655.6" r="22" fill="#ffc532" stroke="#a06d18" stroke-width="3"/>
+<text x="1986.6" y="621.5" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Van Gogh</text>
+<text x="1986.6" y="700.7" font-size="13" fill="#1a1512" text-anchor="middle">Golden sunflower</text>
+<rect x="640.2" y="46.2" width="184.8" height="30.8" fill="#7a5a3c"/>
+<text x="732.6" y="22" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Monet</text>
+<text x="732.6" y="118.8" font-size="14" fill="#1a1512" text-anchor="middle">Pond</text>
+<circle cx="660" cy="140.8" r="8" fill="#5fa05f"/>
+<circle cx="796.4" cy="145.2" r="8" fill="#5fa05f"/>
+<circle cx="651.2" cy="11.0" r="8" fill="#5fa05f"/>
+<circle cx="792" cy="8.8" r="8" fill="#5fa05f"/>
+<rect x="833.2" y="206.2" width="45.1" height="25.3" fill="#fff" stroke="#8d7f66" stroke-width="3" transform="rotate(-38 855.8 218.9)"/>
+<rect x="836.5" y="294.2" width="16.5" height="27.5" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<rect x="757.4" y="297.6" width="38.5" height="20.9" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<rect x="812.9" y="192.5" width="13.2" height="13.2" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
+<rect x="906.4" y="201.3" width="35.2" height="11.0" fill="#59523a" stroke="#1b2b45" stroke-width="2"/>
+<text x="915.2" y="305.8" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Dalí</text>
+<text x="855.8" y="247.5" font-size="13" fill="#1a1512" text-anchor="middle">Elephant</text>
+<rect x="820.6" y="394.9" width="35.2" height="11.0" fill="#59523a" stroke="#1b2b45" stroke-width="2" transform="rotate(270 838.2 400.4)"/>
+<text x="833.8" y="367.4" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Klimt</text>
 </g>
 <g>
-<rect x="833.2" y="188.7" width="45.1" height="25.3" fill="#fff" stroke="#8d7f66" stroke-width="3" transform="rotate(-38 855.8 201.3)"/>
-<rect x="836.5" y="276.6" width="16.5" height="27.5" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<rect x="757.4" y="279.9" width="38.5" height="20.9" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<rect x="812.9" y="174.9" width="13.2" height="13.2" fill="#fff" stroke="#8d7f66" stroke-width="3"/>
-<text x="916.3" y="212.3" font-size="13.5" fill="#1a1512" text-anchor="middle">Elephant</text>
 <rect x="661.1" y="232.1" width="19.8" height="19.8" fill="#815f46"/>
-<text x="641" y="270.6" font-size="13.5" fill="#1a1512" text-anchor="middle">Shell painting</text>
+<text x="650" y="270.6" font-size="13.5" fill="#1a1512" text-anchor="middle">Shell painting</text>
 <circle cx="671" cy="213.4" r="7" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
 <text x="638" y="217.8" font-size="14" fill="#1a1512" text-anchor="middle">Dealer</text>
 <rect x="599.9" y="216.0" width="8" height="8" fill="#fff" stroke="#8d7f66" stroke-width="2"/>
@@ -586,8 +592,6 @@
 <text x="536.8" y="323.4" font-size="14" fill="#1a1512" text-anchor="middle">Curator</text>
 </g>
 <g>
-</g>
-<g>
 <rect x="609.4" y="319" width="50.6" height="26.4" fill="none" stroke="#1b2b45" stroke-width="7"/>
 </g>
 <g>
@@ -600,18 +604,6 @@
 <rect x="968" y="30.8" width="352" height="563.2" fill="none" stroke="#1b2b45" stroke-width="7"/>
 </g>
 <g>
-<rect x="748" y="453.2" width="220" height="140.8" fill="none" stroke="#1b2b45" stroke-width="7"/>
-</g>
-<g>
-<rect x="748" y="312.4" width="220" height="140.8" fill="none" stroke="#1b2b45" stroke-width="7"/>
-</g>
-<g>
-<rect x="748" y="171.6" width="220" height="140.8" fill="none" stroke="#1b2b45" stroke-width="7"/>
-</g>
-<g>
-<rect x="660" y="-48.4" width="308" height="210.8" fill="none" stroke="#1b2b45" stroke-width="7"/>
-</g>
-<g>
 <rect x="572" y="165" width="176" height="154" fill="none" stroke="#1b2b45" stroke-width="7"/>
 </g>
 <g>
@@ -621,31 +613,27 @@
 <rect x="572" y="345.4" width="88" height="110" fill="none" stroke="#1b2b45" stroke-width="7"/>
 </g>
 <g>
-<rect x="171.6" y="607.2" width="510.4" height="35.2" fill="none" stroke="#1b2b45" stroke-width="7"/>
-</g>
-<g>
-<rect x="682" y="594" width="264" height="158.4" fill="none" stroke="#1b2b45" stroke-width="7"/>
+<rect x="171.6" y="607.2" width="466" height="35.2" fill="none" stroke="#1b2b45" stroke-width="7"/>
 </g>
 <g>
 <rect x="169.4" y="576.4" width="57.2" height="30.8" fill="none" stroke="#1b2b45" stroke-width="7"/>
+</g>
+<g>
+<polyline points="968,426.8 968,374" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="881.8,426.8 881.8,374" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="968,286 968,233.2" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="968,145.2 968,92.4" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="881.8,145.2 881.8,92.4" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="869.0,682 869.0,629.2" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="946,682 946,629.2" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="1804,682 1804,629.2" fill="none" stroke="#f6efdc" stroke-width="9"/>
+<polyline points="1881.0,682 1881.0,629.2" fill="none" stroke="#f6efdc" stroke-width="9"/>
 </g>
 <g>
 <polyline points="1320,673.2 1320,602.8" fill="none" stroke="#f6efdc" stroke-width="9"/>
 </g>
 <g>
 <polyline points="1055.4,594 1117.0,594" fill="none" stroke="#f6efdc" stroke-width="9"/>
-</g>
-<g>
-<polyline points="968,538.34 968,508.86" fill="none" stroke="#f6efdc" stroke-width="9"/>
-</g>
-<g>
-<polyline points="968,397.54 968,368.06" fill="none" stroke="#f6efdc" stroke-width="9"/>
-</g>
-<g>
-<polyline points="968,256.74 968,227.26" fill="none" stroke="#f6efdc" stroke-width="9"/>
-</g>
-<g>
-<polyline points="968,115.94 968,86.46" fill="none" stroke="#f6efdc" stroke-width="9"/>
 </g>
 <g>
 <polyline points="748,268.4 748,215.6" fill="none" stroke="#f6efdc" stroke-width="9"/>
@@ -664,9 +652,6 @@
 </g>
 <g>
 <polyline points="572,451 572,349.8" fill="none" stroke="#f6efdc" stroke-width="9"/>
-</g>
-<g>
-<polyline points="682,638 682,611.6" fill="none" stroke="#f6efdc" stroke-width="9"/>
 </g>
 <g>
 <text x="710.6" y="341" font-size="14" fill="#fff" text-anchor="middle">Red curtain</text>
@@ -694,8 +679,6 @@
 <text x="1685.2" y="674.3" font-size="15" fill="#1a1512" text-anchor="middle">22 by 24 metres, 8 high</text>
 </g>
 <g>
-<rect x="945" y="605.8" width="9" height="64.4" fill="#815f46" stroke="#1b2b45" stroke-width="2"/>
-<text x="961" y="619" font-size="14" fill="#1a1512">Ornate door</text>
 <polyline points="1035.1,676.3 1035.1,599.7" fill="none" stroke="#8a081c" stroke-width="4"/>
 <circle cx="1035.1" cy="676.3" r="4.5" fill="#d8a13c" stroke="#1b2b45" stroke-width="1.5"/>
 <circle cx="1035.1" cy="650.8" r="4.5" fill="#d8a13c" stroke="#1b2b45" stroke-width="1.5"/>
@@ -720,20 +703,8 @@
 <text x="1198" y="617" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Art hallway</text>
 </g>
 <g>
-<text x="1118" y="463" font-size="22" fill="#1a1512" text-anchor="middle" font-weight="600">Four-door room</text>
-<text x="1118" y="481" font-size="15" fill="#1a1512" text-anchor="middle">16 by 25.6 metres, 7.3 high</text>
-</g>
-<g>
-<text x="902" y="481.8" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Picasso</text>
-</g>
-<g>
-<text x="902" y="341" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Van Gogh</text>
-</g>
-<g>
-<text x="902" y="294.8" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Dalí</text>
-</g>
-<g>
-<text x="936" y="-20" font-size="18" fill="#fff" text-anchor="middle" font-weight="600">Monet</text>
+<text x="1106.6" y="479.6" font-size="22" fill="#1a1512" text-anchor="middle" font-weight="600">Four-door room</text>
+<text x="1106.6" y="497.6" font-size="15" fill="#1a1512" text-anchor="middle">16 by 25.6 metres, 7.3 high</text>
 </g>
 <g>
 <text x="626" y="189.2" font-size="18" fill="#1a1512" text-anchor="middle" font-weight="600">Salon</text>
@@ -763,12 +734,12 @@
 <polyline points="1639,1382.7 1619.2,1397 1564.2,1381.6 1562,1324.4 1562,1201 1566.4,1172.6 1534.3,1128.6 1600.5,999.9 1564.2,998.8 1541.1,985.6 1515.8,946 1500.8,928 1487.2,929.5 1487.2,882.2" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
-<polyline points="1562,772.2 1562,675.4 1339.8,638.0 1281.5,640.2 1269.4,625.9 1207.8,634.7 1179.8,651.2 1133.0,635.8 1091.2,629.2 1086.2,556.6 1210,545.6 1265.0,519.2 1278.2,424.6 1293.6,312.4" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
-<polyline points="1562,772.2 1562,675.4 1339.8,638.0 1281.5,640.2 1269.4,625.9 1207.8,634.7 1179.8,651.2 1133.0,635.8 1091.2,629.2 1086.2,556.6 1210,545.6 1265.0,519.2 1278.2,424.6 1293.6,312.4" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1562,772.2 1562,675.4 1339.8,638.0 1281.5,640.2 1269.4,625.9 1207.8,634.7 1179.8,651.2 1133.0,635.8 1091.2,629.2 1086.2,556.6 1210,545.6 1265.0,519.2 1278.2,424.6 1293.6,330 1303.5,330 1095.6,376.2" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
+<polyline points="1562,772.2 1562,675.4 1339.8,638.0 1281.5,640.2 1269.4,625.9 1207.8,634.7 1179.8,651.2 1133.0,635.8 1091.2,629.2 1086.2,556.6 1210,545.6 1265.0,519.2 1278.2,424.6 1293.6,330 1303.5,330 1095.6,376.2" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
-<polyline points="1293.6,312.4 1003.2,242 721.6,242" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
-<polyline points="1293.6,312.4 1003.2,242 721.6,242" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
+<polyline points="1095.6,376.2 1031.8,259.6 721.6,259.6" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
+<polyline points="1095.6,376.2 1031.8,259.6 721.6,259.6" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
 </g>
 <g>
 <polyline points="721.6,242 690.8,275 629.2,297 629.2,394.9 475.2,394.9" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
@@ -777,18 +748,6 @@
 <g>
 <polyline points="475.2,394.9 198,394.9 198,624.8 407.0,627.0" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" opacity=".85"/>
 <polyline points="475.2,394.9 198,394.9 198,624.8 407.0,627.0" fill="none" stroke="#e8401f" stroke-width="5" stroke-linejoin="round"/>
-</g>
-<g>
-<circle cx="827.2" cy="523.6" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
-<text x="827.2" y="528.88" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">1A</text>
-</g>
-<g>
-<circle cx="827.2" cy="382.8" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
-<text x="827.2" y="388.08" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">1B</text>
-</g>
-<g>
-<circle cx="809.6" cy="44.0" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
-<text x="809.6" y="49.3" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">1D</text>
 </g>
 <g>
 <circle cx="708.4" cy="290.4" r="15" fill="#0b0b12" stroke="#fff" stroke-width="2"/>
@@ -819,19 +778,15 @@
 <text x="508.2" y="370.48" font-size="14" fill="#fff" text-anchor="middle" font-weight="600">3T</text>
 </g>
 <g>
-<polyline points="407.0,627.0 712.8,629.2 761.2,673.2" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="761.2" cy="673.2" r="6" fill="#fff"/>
-<text x="814" y="712" font-size="14" fill="#fff" text-anchor="middle">The buyer gets away with the bed</text>
+<polyline points="407.0,627.0 610,627" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="610" cy="627" r="6" fill="#fff"/>
+<text x="535" y="661" font-size="14" fill="#fff" text-anchor="middle">The buyer gets away with the bed</text>
 <circle cx="407.0" cy="627.0" r="9" fill="#e8401f" stroke="#fff" stroke-width="3"/>
-<text x="407.0" y="661.0" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">Stops here for now</text>
+<text x="330" y="661" font-size="17" fill="#fff" text-anchor="middle" font-weight="600">Stops here for now</text>
 </g>
 <g>
 <circle cx="1179.8" cy="651.2" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
 <text x="1179.8" y="659.56" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">⅔</text>
-</g>
-<g>
-<circle cx="1293.6" cy="312.4" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
-<text x="1293.6" y="320.76" font-size="24" fill="#fff" text-anchor="middle" font-weight="600">1</text>
 </g>
 <g>
 <circle cx="721.6" cy="242" r="20" fill="#e8401f" stroke="#fff" stroke-width="3"/>
