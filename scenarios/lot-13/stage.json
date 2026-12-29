@@ -1639,7 +1639,7 @@
           "tip": 167,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-24.3,0.8,25.7],"up":-0.32,"bounce":0.6,"strength":0.765,"spread":44,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-24.3,0.8,25.7],"up":-0.32,"bounce":0,"strength":0.765,"spread":44,"shadows":true}
         },
         "north window 1": {
           "label": "Window",
@@ -5683,11 +5683,11 @@
           "shape": "model",
           "size": [0.17,0.384,0.17],
           "at": [-24.3,5.4,24.2],
-          "facing": 75,
+          "facing": 103,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,24.95],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,23.6],"up":-0.32,"bounce":0,"strength":0.7,"spread":80,"shadows":true}
         },
         "monet arch spot 1": {
           "label": "Spotlight",
