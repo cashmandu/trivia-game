@@ -186,7 +186,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `shatter` | A thing breaks into pieces of itself, which bounce and lie where they land. `from` is where it was struck: `"camera"` when it hits the lens. With `count` 1 it only comes loose, whole: for the planks of a collapsing bridge |
 | `swarm` | A shoal of fish closes in on something and circles it. With `bite` they dart in one after another. See [Water and fish](#water-and-fish) |
 | `spill` | Something spreads through water as a cloud, such as blood |
-| `swell` | A thing grows or shrinks about its middle, and its light with it: a balloon, a flame, a lamp coming on |
+| `swell` | A thing grows or shrinks about its middle, and its light with it: a balloon, a flame, a lamp coming on. `"hits": true` for an airbag, which knocks her head back |
 | `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning. With `"falls": true`, a `topple` goes the way something tall really does: hardly at first, then all at once, with a small bounce |
 | `steam` | Steam or smoke shoots out, slows down, swells, rises, and rolls along a floor or ceiling |
 | `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
@@ -216,7 +216,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
 | `rise` | The person on the feed gets up again after `tumble`, `keel` or `sink`: they push themselves up, look at the floor and stand. `to` is a step away at most, `look` what they face then |
 | `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
-| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over |
+| `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over. `"form": "shard"` is breaking glass, whose splinters spin and flash |
 | `pull` | Something drags at everything loose around it: `litter`, bits and what `dangles`. `strength` 0 ends it |
 | `swallow` | A thing comes loose, is sucked into a place, and is gone: a drain, a vacuum cleaner, a hole in time |
 | `shower` | Paper, keys, snow or confetti rains down. For paper and leaves use `form` and `flutters`, as for `burst` |
