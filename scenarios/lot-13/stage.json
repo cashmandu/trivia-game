@@ -10176,7 +10176,8 @@
           "glow": true,
           "light": {"reach":1,"strength":0.4}
         },
-        "reading light": {"label":"Reading light over the wheel","shape":"box","size":[0.03,0.004,0.02],"on":"suv","with":"dials and screens","at":[0.1,1.38,-0.3],"color":"#ffe6c6","glow":true,"light":{"reach":1.6,"strength":0.3,"aim":"steering wheel","spread":70}},
+        "reading light": {"label":"Reading light over the wheel","shape":"box","size":[0.03,0.004,0.02],"on":"suv","with":"dials and screens","at":[0.1,1.38,-0.3],"color":"#ffe6c6","glow":true,"light":{"reach":1.6,"strength":0.3,"aim":"where the reading light points","spread":70}},
+        "where the reading light points": {"label":"The middle of the wheel, which stays put while the wheel turns","size":[0.02,0.02],"on":"suv","at":[0.38,0.82,-0.45],"color":"#000000","hidden":true},
         "headlight": {
           "label": "Headlight",
           "shape": "box",

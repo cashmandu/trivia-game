@@ -870,7 +870,7 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `reach` | How far the light gets, in metres. It fades smoothly to nothing there |
 | `strength` | 1 is full. Most lamps are 0.5 to 1 |
 | `color` | The colour of the light, if it is not the colour of the thing |
-| `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows, or `"down"`, `"up"` or `"front"`, the way the lamp faces. `spread` is how wide the beam is, in degrees |
+| `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows, or `"down"`, `"up"` or `"front"`, the way the lamp faces. `spread` is how wide the beam is, in degrees. Never aim it at something that turns, such as a steering wheel, or the light swings away with it: aim at a small hidden thing beside it |
 | `evenly` | The name of a painting, or a list of paintings that hang side by side. The lamp then lights all of it the same, from edge to edge and in the shape of its frame, as picture lamps in a museum do. `strength` is how bright that is, and 0.6 to 0.9 is usual. `aim` it at the painting too: `spread` is how far the light goes on the wall around it. The light goes along when the painting moves. If the painting leaves and the lamp should stay, such as when it sinks into its pedestal, name a hidden `box` of the same size in the same place instead |
 | `up` | How high on the thing the light is, in metres. Usually its middle |
 | `bounce` | How much of the light comes back off the room and softly fills it, 0 to 1. Usually 0.42 |
