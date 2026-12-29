@@ -100,7 +100,7 @@ Cashus's idea of 28 December 2026: questions at a more even rate, and "each wron
 
 - **Three hearts, under Carter's name.** A wrong answer costs one, and so does running out of time. The heart breaks in the very moment in which it hurts, never when the player picks.
 - **Every disaster has two endings.** With a heart to spare she gets away with it, and the story goes on to the next question. With her last heart it ends as it always did.
-- **One heart comes back** when the dealer hires her, after the Mona Lisa.
+- **One heart comes back** when the dealer hires her, after the melting watches.
 - **The last question takes all of them at once,** and the Director says so before it.
 - **Without hearts she starts that part again,** with all three: the car, the gala or the salon. That is three to four minutes back.
 - **The admirer, the banana and the couple cost a heart too.** So each of them can kill her now: an empty elevator shaft, three bulls, and a place on the wall between a Rothko and a Pollock.
