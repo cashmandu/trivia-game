@@ -9932,7 +9932,7 @@
       "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json","hands at the computer":"takes/hands-at-the-computer.json"},
       "spots": {
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
-        "at the wheel": {"at":[41.1,-8.78],"floor":-0.56,"look":[31.1,-1.09,-8.78]},
+        "at the wheel": {"at":[141.1,-8.78],"floor":-0.56,"look":[131.1,-1.09,-8.78]},
         "beside the car": {"at":[3.3,-7.6],"floor":-0.13},
         "by the valet": {"at":[-0.02,-5.32],"floor":-0.13},
         "on the red carpet": {"at":[0.12,-4.2],"floor":0},
@@ -10046,7 +10046,7 @@
           "on": "suv",
           "with": "dials and screens",
           "part": "needle",
-          "fastest": 40,
+          "fastest": 120,
           "at": [0.485,0.821,-0.626],
           "facing": "north",
           "roll": 0,
@@ -10494,8 +10494,8 @@
         "east end of the street, near": {
           "label": "City",
           "shape": "model",
-          "size": [64.06,38.659,75.5],
-          "at": [75.97,-0.2,-9.75],
+          "size": [64.1,38.828,75.5],
+          "at": [76.0,-0.2,-9.75],
           "color": "#c2a472",
           "model": "models/street-east-near.json",
           "covers": false,
@@ -10504,7 +10504,7 @@
         "east end of the street, far": {
           "label": "City",
           "shape": "model",
-          "size": [276.04,38.875,75.5],
+          "size": [276.04,38.946,75.5],
           "at": [249.98,-0.2,-9.75],
           "color": "#c2a472",
           "model": "models/street-east-far.json",
@@ -10520,6 +10520,106 @@
           "model": "models/street-east-horizon.json",
           "covers": false,
           "glow": true
+        },
+        "east lamp 1": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [50,4.3,-3.75],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 2": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [57,4.3,-16.8],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 3": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [72,4.3,-3.75],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 4": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [79,4.3,-16.8],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 5": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [94,4.3,-3.75],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 6": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [101,4.3,-16.8],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 7": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [118,4.3,-3.75],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 8": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [125,4.3,-16.8],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 9": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [142,4.3,-3.75],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
+        },
+        "east lamp 10": {
+          "label": "Street lamp",
+          "shape": "box",
+          "size": [0.01,0.01,0.01],
+          "at": [149,4.3,-16.8],
+          "color": "#ffdca8",
+          "glow": true,
+          "covers": false,
+          "light": {"reach":18,"strength":1.05,"up":0.1}
         },
         "street lamp 2": {
           "label": "Street lamp",

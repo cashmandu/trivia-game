@@ -7,6 +7,7 @@ export const VEHICLE_PARTS = ['wheel', 'front wheel', 'steering wheel', 'needle'
 
 const SPEED = 7; // metres a second in town
 const BRAKING = 2; // metres a second lost each second, and gained when pulling away
+const FIRMLY = 3.5; // the same for someone who was told how fast to go: the brakes of a driver who knows the car, not of one who panics
 const LONGEST_RAMP = 0.8; // most of a drive that goes on braking
 const STEERING = 6; // degrees the steering wheel turns for each degree of the front wheels; less than in a real car, so nobody has to let go of it
 const TAKING_HOLD = 0.6; // seconds until the wheel has caught up with the first bend
@@ -30,23 +31,26 @@ export default {
     rollingIn: { type: 'flag', about: 'true if it is already driving when this starts, such as at the start of a scene' },
     rollingOut: { type: 'flag', about: 'true if it drives on at the end, out of sight' },
     crashes: { type: 'flag', about: 'true if something stops it at the end, all at once: a wall, a gate, a street that gets too narrow' },
+    speed: { type: 'number', about: 'how fast it goes, in kilometres an hour, for a car that is not at the usual 25; it brakes harder then, too' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
-    seconds: { type: 'seconds', about: 'leave out for the usual speed in town' },
+    seconds: { type: 'seconds', about: 'leave out for the usual speed in town, or the one in "speed"' },
   },
   pace: (stage, settings) => {
     const { length } = route(stage, settings);
+    const { top, braking } = goingAt(settings);
     const ramps = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
-    const full = (ramps * SPEED ** 2) / BRAKING / 2; // metres it takes to get up to speed and to stop
-    const usual = length >= full ? length / SPEED + (ramps * SPEED) / BRAKING / 2 : ramps * Math.sqrt((2 * length) / BRAKING / ramps); // or it never gets up to speed
+    const full = (ramps * top ** 2) / braking / 2; // metres it takes to get up to speed and to stop
+    const usual = length >= full ? length / top + (ramps * top) / braking / 2 : ramps * Math.sqrt((2 * length) / braking / ramps); // or it never gets up to speed
     return usual / (settings.hurry ? 2 : 1);
   },
   start(stage, settings) {
     const { seconds, hurry } = settings;
     const vehicle = stage.thing(settings.thing);
     const bend = route(stage, settings);
+    const { top, braking } = goingAt(settings);
     const parts = partsOf(stage, vehicle);
     const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
-    const ramp = ends ? Math.min(LONGEST_RAMP / ends, SPEED / BRAKING / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
+    const ramp = ends ? Math.min(LONGEST_RAMP / ends, top / braking / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
     const stopping = settings.crashes ? Math.min(0.5, (2 * CRUSH) / bend.length) : settings.rollingOut ? 0 : ramp;
     const base = wheelbase(vehicle, parts);
     const from = parts.map(({ mount, roll }) => ({ roll, yaw: mount.yaw }));
@@ -82,6 +86,9 @@ export default {
     };
   },
 };
+
+/** How fast it goes once it is up to speed, in metres a second, and how much of that it gains or loses each second. */
+const goingAt = ({ speed }) => (speed ? { top: speed / 3.6, braking: FIRMLY } : { top: SPEED, braking: BRAKING });
 
 /** Degrees the needle of a dial has gone up from where it rests, at a speed in kilometres an hour, or null if it doesn't know its dial. */
 function climbOf({ fastest, gears }, speed) {
