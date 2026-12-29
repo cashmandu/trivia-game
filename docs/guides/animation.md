@@ -155,9 +155,10 @@ What went wrong before: he typed with an arm that hung down behind the counter, 
 
 ## The view
 
-- Eyes at 1.6 m, 84 degrees, steady. No shake, no zoom, no change of lens, not even in an explosion.
+- Eyes at 1.6 m, 84 degrees. A scene adds no shake, no zoom and no change of lens, not even in an explosion. What a real body would do to the view, the game adds by itself in Lot 13 and in new missions: [weight, jolts, breath, dazzled eyes](../../moves/README.md#what-her-body-does-to-the-view).
 - A walk bobs by 2.5 cm, once a second, lowest as every other foot lands. `walk` does it by itself.
-- One move at a time turns the view. Fastest turn: 160 degrees a second.
+- One move at a time turns the view. Leave out its `seconds`, and her head turns like a real one: a quarter turn takes two thirds of a second.
+- **She follows people with her eyes.** While somebody walks past, let her `look` at `"dealer's face"` for as long as they walk, instead of at the place they will get to. Give that `look` the `seconds` of their walk.
 - **Look before it happens.** Turn the view to where something will happen, wait a moment, then let it happen. The player should see the cause and the start of every disaster.
 - When someone talks to Carter, she looks at them, level, from 1.2 to 2 metres away: `"look": "dealer's face"`.
 - **A room is shown on a stroll, not from a tripod.** Standing still and looking round feels like a security camera. Let her walk slowly through it instead, at about 1.2 metres a second, with two to five `sights` on the way, none more than 45 degrees aside.

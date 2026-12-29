@@ -70,7 +70,7 @@ These are the game. Keep them whether the pictures are pixels, ink drawings, pap
 
 1. **You sit at a desk and only see what the headset camera sees.** Desk, a large feed, two side monitors, a phone and papers.
 2. **First person.** Never the face or the body of the person on the feed, not in a mirror either. Hands and arms are fine.
-3. **Steady camera.** No shake, zoom or change of lens. A walk bobs slightly, and falling over is the one time the view tips.
+3. **A camera with a body.** It moves only as the head of a real person would: a walk bobs slightly, stopping has weight, a bang nearby jolts. No shake for effect, no zoom, no change of lens, and falling over is the one time the view tips far.
 4. **Real sizes and places.** Everything is in metres and stays where it is from scene to scene. The street is the same street when you come back.
 5. **Real weight.** All of [the movement rules](../../moves/README.md): two walking speeds, round corners, gravity, sudden impacts.
 6. **Calm people.** All of [the animation rules](animation.md): only what acts changes, one person keeps one face and one outfit, few poses, held.

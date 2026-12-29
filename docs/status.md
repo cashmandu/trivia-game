@@ -77,6 +77,7 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **Leather and wood** on models (`leather`, `wood`), with a grain and rows of stitches, painted once while the game loads. In Lot 13 the dashboard of Carter's car has both.
 - **Numbers and names on things** that move with them (`signs` with `on`), and lettering that is ornate up close and clear from afar.
 - **Dark patches under people's feet** (`soles`), so they stand on the floor and not over it.
+- **A view with a body** (`lifelike`), in all of Lot 13: Carter's head turns as fast as a real one, she follows people with her eyes, and her weight, the car, bangs, her breath and bright light [show in the view](../moves/README.md#what-her-body-does-to-the-view).
 - **The light of a film** (`cinematic`), in all of Lot 13: soft shade in corners and under things, people with a round side, halos round lamps, beams of spotlights, and darker, cooler places where no lamp reaches. Its lamps shine as real ones do: only the way they point, from the bulb, weaker the further away, and back off the place where the beam lands.
 - **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
