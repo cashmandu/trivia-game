@@ -5636,8 +5636,8 @@
           "covers": false,
           "hidden": true
         },
-        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.43],"color":"#4a4c60","model":"models/iron-screw.json"},
-        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,23.97],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "left press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,22.36],"color":"#4a4c60","model":"models/iron-screw.json"},
+        "right press post": {"label":"Press","shape":"model","size":[0.1,2.302,0.1],"at":[-40.5,-2.35,24.04],"color":"#4a4c60","model":"models/iron-screw.json"},
         "press plate": {
           "label": "Paper press",
           "shape": "model",
