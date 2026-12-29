@@ -111,8 +111,6 @@ Concierge: Next, please.
 - The key card
 Concierge: You’re on the list. Top floor, Mr. Vanderschnoot.
 Concierge: Your key for the elevator.
-Concierge: If you see anyone suspicious, do let us know.
-Carter: Guy with the mustache. I’m tellin’ you.
 - To the elevator
 @ 3 He walks to the card reader.
 Carter: (whispers) That wasn’t Spanish.
@@ -123,63 +121,53 @@ Director: You’re in the elevator.
 @ 3.5 He presses the top button. The doors close.
 - Going up
 @ 1 The city drops away behind the glass.
-Director: You’re old money now. Never ask what anything costs.
-Carter: How much you think this elevator cost?
-Director: Carter.
-Carter: I’m just askin’.
-Carter: Why me, anyway? You got a whole building fulla guys in suits.
+Carter: Why me for this mission, anyway? You got a whole building fulla guys in suits.
 Director: They all look like agents. You look like you came to fix the elevator.
 @ 0.6 He looks up and listens to it.
 Carter: Somebody should.
-Director: Buy Lot 13 before somebody worse does.
-Carter: Worse than ME?
-Director: Barely.
 Director: Top floor. From here on, you’ve never heard of me.
-Carter: I should be so lucky.
+Carter: (grumbling) Yea I fuckin’ wish.
 - The man in the purple suit
 @ 7 Ding. The great hall. A white-haired guest in a purple suit stands all by himself next to a heavy marble globe on wheels. He bows.
-Guest: Sir, you look absolutely ravishing tonight.
-Carter: It’s a rental. What do you want?
+Guest: My good sir, I absolutely love your outfit. Pray tell, who are you wearing?
+Carter: Who am I WEARIN’? Nobody. It’s a rental.
 Guest: Interesting…
 Guest: Anyways, I’ve recently returned from holiday in Ljubljana. Charming little place to own a villa.
-Carter: (whispers) Where the hell is that?
+Carter: (whispers) The hell is that?
 ? q3 | Purple suit | Where is Ljubljana? | One of ten cities, each with its own four countries. 15 seconds to answer.
 & Whatever you answer
 Carter: Ljubljana, sure. Slovakia. My cousin got thrown outta there twice.
 + wrong | A. Slovakia | explodes
 Guest: Slovakia! It is in Slovenia.
-Guest: I mistook you for a man who could read a map.
-Carter: Yeah? I mistook you for a grape.
-Guest: The staff entrance is downstairs.
+Guest: Hah! I mistook you for a man who could read a map.
 @ 0 The guest turns his back on him, and Carter walks off.
-Carter: You fucking idiot! I just got thrown out by a GRAPE!
-Director: Keep your voice down. You’re undercover.
-Carter: As what, a moron?
-Director: And nobody suspects a thing.
-+ wrong | B. Croatia | takes the other guy’s side
+Carter: You fucking idiot! Made me look like I don’t know geography!
+Director: Pretty sure you don’t, I learned you never finished 10th grade.
+Carter: Shut your fuckin’ pie hole.
++ wrong | B. Croatia | wants to hurt somebody
 Guest: Croatia? It is in Slovenia, my friend.
 Guest: Don’t worry. Somebody has to carry the luggage.
-Carter: You know what? That’s fair.
+Carter: (stutters) Yeah? Well, you… you’re a… your whole… shut up!
 @ 0 He walks off.
-Carter: You hear this guy? That’s what it sounds like when a person opened a BOOK once.
-Director: He insulted you.
-Carter: He insulted YOU. I just said it out loud.
-+ wrong | C. Latvia | genuinely hurt
+Carter: That fucker. I want to hurt him. And you.
+Director: You need me.
+Carter: Who fuckin’ knows.
++ wrong | C. Latvia | sees a chance
 Guest: There, there. You did your best.
 Guest: It is in Slovenia. Did you come here by bus?
 @ 0 He leaves Carter standing there.
-Carter: (quietly) I liked him.
+Carter: (quietly) Little out of touch, but nice guy.
 Director: You knew him for nine seconds.
-Carter: We had somethin’. And you ruined it.
+Carter: How much you think he’d pay me to blow him?
 + right | D. Slovenia |
-Guest: Educated and dashing! Allow me to show you my yacht. My wife prefers the other one.
+Guest: Educated and stylish! Allow me to show you my yacht. My wife prefers the other one.
 Carter: I get seasick.
 @ 1 He walks away.
 Guest: Wait, wait! I can pay!
 @ 1 Carter stops.
 Carter: How much?
 Director: Carter.
-Carter: I’m just askin’.
+Carter: (grumbles) Just askin’.
 + timeout | Time runs out | bluffs
 Carter: Ljubljana! Sure. It’s right… over there.
 @ 0.8 He turns round and points.
