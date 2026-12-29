@@ -10,8 +10,8 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - The big screen shows what the person out there sees. Never their face or body, hands and feet only.
 - The player mostly watches, listens and answers. One click opens a phone call, a letter or a clue.
 - A mission is short: a silent text to begin with, about five to ten questions, a few minutes.
-- One mistake ends the run. A few questions are only for laughs, and nobody dies.
-- Nothing says "right" or "wrong" when the player picks. The whole consequence plays, the screen goes black, and then come the answer and one dry line.
+- **Three hearts in Lot 13,** instead of one mistake that ends the run: [below](#three-hearts-in-lot-13). In the original one mistake still ends it, and a few questions there are only for laughs. A new mission can have either.
+- Nothing says "right" or "wrong" when the player picks. The whole consequence plays. If it killed her, the screen goes black, and then come the answer and one dry line. If she still has a heart, somebody says the right answer in passing and the story goes on.
 - Difficulty jumps around on purpose.
 - It has to stay affordable to make, and run on an ordinary laptop without installing anything.
 
@@ -88,9 +88,24 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - The concierge asks for her name in a language picked at random.
 - In Lot 13, the admirer's holiday was in a capital city picked at random, and after the right answer he invites Carter to his yacht. The original keeps Ljubljana and the feet.
 - In Lot 13 the admirer has the same face in every picture, and does only what the story needs: he walks up, bows, thinks, waves Carter off (26 December, Cashus: "simpler and so that his face stays consistent").
-- In the small talk, wrong answers have no real consequence. The same goes for the admirer and the banana.
+- In the original, wrong answers in the small talk have no real consequence, and the same goes for the admirer and the banana. In Lot 13 they cost a heart each since 29 December 2026, and can kill her.
 - The first version stays in its own folder, `scenarios/gala`. New versions never change it.
 - Until the two versions are merged into one, every change names its version, and without a name it goes into Lot 13.
+
+### Three hearts in Lot 13
+
+Cashus's idea of 28 December 2026: questions at a more even rate, and "each wrong answer would result in one less heart, and when a player loses all hearts they finally die". Cashus picked these rules from a proposal the same day and had them merged on 29 December. They are for Lot 13 only. The original has no hearts.
+
+- **Three hearts, under Carter's name.** A wrong answer costs one, and so does running out of time. The heart breaks in the very moment in which it hurts, never when the player picks.
+- **Every disaster has two endings.** With a heart to spare she gets away with it, and the story goes on to the next question. With her last heart it ends as it always did.
+- **One heart comes back** when the dealer hires her, after the Mona Lisa.
+- **The last question takes all of them at once,** and the Director says so before it.
+- **Without hearts she starts that part again,** with all three: the car, the gala or the salon. That is three to four minutes back.
+- **The admirer, the banana and the couple cost a heart too.** So each of them can kill her now: an empty elevator shaft, three bulls, and a place on the wall between a Rothko and a Pollock.
+- **Two easy questions come before the concierge,** so that he can still kill her. With three hearts nobody can die before the third question. They also shorten the first wait: a question now comes after 25 seconds and not after 74.
+- **Not chosen:** four hearts, which would let about four in ten finish on the first try. With three it is about one in four. Both are guesses.
+- **Claude chose** the two questions, all the new words and what happens to her in the new endings. They are easy to change.
+- **Not built, but planned:** four more questions for the long waits, about Gaudí, champagne, a flag and piano keys.
 
 ## The whole game
 

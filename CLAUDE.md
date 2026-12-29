@@ -82,6 +82,7 @@ Never write an action as prose in the JSON. If no move fits, first try combining
 ## Story rules
 
 - Every wrong answer has its own disaster, caused by that answer. Running out of time has its own too.
+- **Lot 13 has three hearts,** since 29 December 2026. A wrong answer costs one, and only the last one kills. So every disaster needs two endings: one in which the person on the feed gets away with it and somebody says the right answer in passing, and the death. The last question takes all hearts at once. The original has no hearts: there one mistake still ends the run. [How to build it](scenarios/README.md#hearts).
 - Never hint at right or wrong when the player commits. The spoken reply sounds just as confident either way.
 - Let the situation raise the question before the panel appears.
 - Clues are on the player's desk, not in the hands of the person on the feed.
