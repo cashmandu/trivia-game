@@ -1,0 +1,506 @@
+= s1 | From the start to the cornucopia | 60 |
+- The drive
+@ 6.6 The text on black at the very start.
+@ 3 Already moving. A small car cuts in front of him. He leans on the horn.
+Carter: Blinker! It’s the stick next to the wheel!
+Carter: Okay, talk to me. What am I pickin’ up?
+Director: Lot 13. The Curator’s selling it. If you meet her, we’re in trouble.
+Carter: What is it?
+Director: Above your pay grade.
+Carter: What’s my pay grade?
+Director: Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies.
+Carter: Like school? They threw me outta school.
+Director: That’s why I’m in your ear.
+Director: Your name tonight is Cornucopia Vanderschnoot.
+Director: It’s on the guest list.
+Carter: The hell is that?
+? q1 | Cornucopia | What is a cornucopia? | He just keeps driving, whatever you answer. 15 seconds to answer.
++ right | A. A horn full of fruit and flowers |
+Carter: Like on my aunt Rosalie’s table at Thanksgiving.
+Director: Exactly like that.
+Carter: Weird.
++ wrong | B. A crown of fruit and flowers | works it out a block later
+Carter: A crown, huh.
+@ 2 He drives on for a moment.
+Carter: Hold on. My aunt Rosalie had one on the table every Thanksgiving.
+Carter: That was a HORN. With the fruit comin’ out.
+Carter: Dumbass. How am I supposed to trust you?
++ wrong | C. A crown of wheat and poppies | wonders what else is wrong
+Carter: Wheat and poppies. That’s a bagel, jackass.
+@ 1 Paper rustles in his ear.
+Director: Wait. It’s a horn, full of fruit and flowers. I had the wrong page.
+Carter: The wrong PAGE? I’m a dead man.
++ wrong | D. A horn full of wine and spices | trusts a nun more than you
+Carter: Wine? We made those in second grade.
+Carter: Sister Margaret said fruit and flowers.
+Director: That was a long time ago.
+Carter: Either the nun lied to me, or you did.
++ timeout | Time runs out | left hanging
+@ 2 Nothing but the sound of the engine.
+Carter: Hello?
+Carter: I ask one question, the whole CIA goes to lunch.
++ after | After any of these, as the heart goes |
+Carter: You’re takin’ years off my life, you know that?
+= s2 | From the cornucopia to the concierge | 60 | | q1
+- Parking
+@ 2.5 He turns right into the gala’s street and pulls up in front of the museum.
+Carter: Look at this. A spot. Right in front.
+Carter: Back home I’d be circlin’ till Thursday.
+@ 6 He climbs out. The valet holds out his hand.
+Carter: What’s my limit?
+Director: Whatever it takes. It isn’t your money.
+Carter: Now we’re talkin’.
+@ 1 He drops the keys into the valet’s hand.
+Carter: One scratch, I’m comin’ to find you.
+- The lobby
+@ 3 Marble, brass, a spiral of glass globes overhead. He looks up on his way to the reception.
+Carter: Nice place.
+Director: Try to look bored by it.
+Carter: I’m from New York. That’s just my face.
+- Reception
+@ 1 The concierge types without looking up.
+Director: They’ve heard a spy’s coming.
+Carter: (whispers) It’s the guy with the mustache.
+Director: It’s you, Carter.
+@ 1 The concierge looks up and speaks in one of ten languages.
+Concierge: Noswaith dda, syr. Beth yw’ch enw chi?
+Carter: (whispers) Was that Spanish? What he say to me?
+? q2 | Concierge | What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean? | 15 seconds to answer.
++ wrong | A. Hello, sir. What is the secret password? | embarrassed
+Carter: …Meatball?
+@ 0.5 The concierge types.
+Concierge: Mr. Meatball…
+Concierge: I have no Mr. Meatball.
+Concierge: I asked for your NAME, sir.
+Concierge: Most of our guests know that one.
+Carter: (whispers) Password, you said! I just told the man my name’s Meatball!
+Director: You picked Meatball.
+Carter: (grumbles)
++ right | B. Good evening sir, what is your name? |
+Carter: Agent Car… nucopia. Vanderschnoot.
+Carter: What, you never met one?
++ wrong | C. How are you tonight, sir? | disappointed in you
+Carter: My feet are killin’ me. Thanks for askin’.
+Concierge: I asked for your name, sir.
+Concierge: I am not a doctor.
+Carter: (whispers) You just made me tell a stranger about my feet.
++ wrong | D. How old are you, sir? | the silent treatment
+Carter: No, you tell me. How old do I look?
+@ 0.8 A long look.
+Concierge: Fifty-four.
+Concierge: And I asked for your name, sir.
+Carter: FIFTY-FOUR?
+Director: Carter.
+Carter: Yea nah he’s wylin’
+Director: Carter, the name.
+Carter: You hear somethin’? I don’t hear nothin’.
++ timeout | Time runs out | stalls
+@ 2 The concierge waits. Carter drums his fingers on the counter.
+Carter: (through his teeth) Any time.
+Concierge: Your name, sir.
+Concierge: It is usually the easy one.
+Carter: (whispers) You hear that? I’m standin’ here like I forgot my own NAME!
+Director: Did you?
+Carter: (mumbles) dumb ass
++ after | After any of these |
+Carter: Vanderschnoot. Cornucopia.
++ death | His last heart | outraged
+Concierge: I asked for your name, sir.
+Concierge: A spy!
+@ 1.5 He pulls the Desert Eagle from behind his hip.
+Carter: My NAME! He wanted my NAME, you fuckin’…
+@ 3 Bang. He lies on his back and looks at the ceiling.
+Concierge: Next, please.
++ death | Time runs out on his last heart | knew it all along
+@ 3 The concierge waits. Carter drums his fingers on the counter. The concierge’s eyes narrow.
+Concierge: A guest does not have to think about his name.
+Concierge: A spy!
+@ 1.5 Out comes the Desert Eagle.
+Carter: Wait, wait, I know this one! It’s…
+@ 1 Bang.
+Concierge: Next, please.
+= s3 | From the concierge to the purple suit | 80 | 80 and not 60, because the glass elevator over the city is a scene to watch. | q2
+- The key card
+Concierge: You’re on the list. Top floor, Mr. Vanderschnoot.
+Concierge: Your key for the elevator.
+Concierge: If you see anyone suspicious, do let us know.
+Carter: Guy with the mustache. I’m tellin’ you.
+- To the elevator
+@ 3 He walks to the card reader.
+Carter: (whispers) That wasn’t Spanish.
+Director: Every guest gets a different language tonight. They’re trying to catch spies.
+@ 1 Green light. The elevator opens.
+Carter: (whispers) How’s that workin’ out?
+Director: You’re in the elevator.
+@ 3.5 He presses the top button. The doors close.
+- Going up
+@ 1 The city drops away behind the glass.
+Director: You’re old money now. Never ask what anything costs.
+Carter: How much you think this elevator cost?
+Director: Carter.
+Carter: I’m just askin’.
+Carter: Why me, anyway? You got a whole building fulla guys in suits.
+Director: They all look like agents. You look like you came to fix the elevator.
+@ 0.6 He looks up and listens to it.
+Carter: Somebody should.
+Director: Buy Lot 13 before somebody worse does.
+Carter: Worse than ME?
+Director: Barely.
+Director: Top floor. From here on, you’ve never heard of me.
+Carter: I should be so lucky.
+- The man in the purple suit
+@ 7 Ding. The great hall. A white-haired guest in a purple suit stands all by himself next to a heavy marble globe on wheels. He bows.
+Guest: Sir, you look absolutely ravishing tonight.
+Carter: It’s a rental. What do you want?
+Guest: Interesting…
+Guest: Anyways, I’ve recently returned from holiday in Ljubljana. Charming little place to own a villa.
+Carter: (whispers) Where the hell is that?
+? q3 | Purple suit | Where is Ljubljana? | One of ten cities, each with its own four countries. 15 seconds to answer.
+& Whatever you answer
+Carter: Ljubljana, sure. Slovakia. My cousin got thrown outta there twice.
++ wrong | A. Slovakia | explodes
+Guest: Slovakia! It is in Slovenia.
+Guest: I mistook you for a man who could read a map.
+Carter: Yeah? I mistook you for a grape.
+Guest: The staff entrance is downstairs.
+@ 0 The guest turns his back on him, and Carter walks off.
+Carter: You fucking idiot! I just got thrown out by a GRAPE!
+Director: Keep your voice down. You’re undercover.
+Carter: As what, a moron?
+Director: And nobody suspects a thing.
++ wrong | B. Croatia | takes the other guy’s side
+Guest: Croatia? It is in Slovenia, my friend.
+Guest: Don’t worry. Somebody has to carry the luggage.
+Carter: You know what? That’s fair.
+@ 0 He walks off.
+Carter: You hear this guy? That’s what it sounds like when a person opened a BOOK once.
+Director: He insulted you.
+Carter: He insulted YOU. I just said it out loud.
++ wrong | C. Latvia | genuinely hurt
+Guest: There, there. You did your best.
+Guest: It is in Slovenia. Did you come here by bus?
+@ 0 He leaves Carter standing there.
+Carter: (quietly) I liked him.
+Director: You knew him for nine seconds.
+Carter: We had somethin’. And you ruined it.
++ right | D. Slovenia |
+Guest: Educated and dashing! Allow me to show you my yacht. My wife prefers the other one.
+Carter: I get seasick.
+@ 1 He walks away.
+Guest: Wait, wait! I can pay!
+@ 1 Carter stops.
+Carter: How much?
+Director: Carter.
+Carter: I’m just askin’.
++ timeout | Time runs out | bluffs
+Carter: Ljubljana! Sure. It’s right… over there.
+@ 0.8 He turns round and points.
+Guest: That is the elevator.
+Guest: Ljubljana is in Slovenia. How is your villa in there? Cozy?
+Carter: Where WERE you?
+Director: I’m here.
+Carter: NOW you’re here. Now I live in an ELEVATOR!
++ death | His last heart | finds it, too late
+Guest: Darling, show me.
+@ 9 He rolls the globe over. Carter spins it, and it climbs out of its stand, rolls right over him and pins him against the elevator, with his nose on Europe.
+Carter: Oh, THERE it is. Slovenia. It was right THERE, you son of a…
+@ 1 Ding.
+Elevator: Going down.
++ death | Time runs out on his last heart | busy waiting for you
+Guest: Perhaps this helps.
+@ 2.4 He gives the globe a push. Carter doesn’t look. He puts a finger to his ear.
+Carter: One second. I’m waitin’ on somebody.
+@ 0.5 The globe jumps out of its stand.
+Guest: Sir? I would move, sir.
+Carter: Not NOW.
+@ 2 It rolls right over him.
+Director: Slovenia.
+= s4 | From the purple suit to the banana | 60 | | q3
+- Some art
+@ 1 He walks down the hallway with the paintings.
+Director: Go look at some art, Carter, before somebody asks what you’re doing here.
+Carter: My kid nephew could do that.
+@ 1 The next painting.
+Carter: That one, I think he did.
+- The banana
+@ 1 Halfway down the hallway a banana is taped to a white canvas.
+Carter: Finally. Food.
+@ 10 Rip. Two quick peels. One bite. The guard rushes over.
+Guard: Sir! That is a work of art! Do you have ANY idea what it’s worth?
+Carter: (chewing) What’s he cryin’ about? How much is a banana?
+? q4 | Banana | What did a banana taped to a wall sell for at auction in 2024? | 15 seconds to answer.
++ wrong | A. Less than $1 | picks a fight
+Carter: Less than a buck. Relax. I’ll get you two.
+Guard: Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew!
+Carter: So put up a SIGN!
+Guard: There IS a sign!
+@ 0.8 There is a sign.
+Carter: Less than a buck, you told me!
+Director: You ate it before you asked me.
+Carter: I was HUNGRY!
++ right | B. $6.2 million |
+Carter: Six point two million. And I’m still hungry.
+Guard: At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!
+Carter: Mushy. Five outta eight.
+Guard: That is fair. It was Thursday’s.
++ wrong | C. $120,000 | wants a raise
+Carter: Hundred and twenty grand. That’s a parkin’ spot.
+Guard: Six point two MILLION. The TAPE makes more than you do.
+Carter: What do I make?
+Director: Less than the tape.
+Carter: We’re gonna have a conversation, you and me.
++ wrong | D. $4.2 million | haggles
+Carter: Four point two million.
+Guard: SIX point two!
+Carter: Four and a half.
+Guard: This is not a flea market, sir. And you are not a customer. You are a RACCOON.
+Carter: Five. Final offer.
+@ 0.5 He turns away.
+Carter: You gotta walk away. They always call you back.
+@ 1.2 Nobody calls.
+Carter: He’s not callin’ me back.
+Director: No.
++ timeout | Time runs out | eats when he’s nervous
+@ 0.8 Nobody says anything. He takes another bite.
+Guard: He is STILL EATING!
+Carter: (with his mouth full) I eat when I’m nervous!
+Guard: That is six point two MILLION dollars, and you are FINISHING it!
+Carter: You see? You see what happens when you don’t talk to me?
++ after | After any of these |
+@ 3 The guard takes a fresh banana from inside his own jacket and tapes it up. He has done this before.
++ death | His last heart | worried about his reputation
+Guard: Six point two MILLION. I was supposed to guard it with my fucking LIFE.
+Carter: Alright, alright. I’m goin’.
+@ 3 He walks off, right onto the banana peel, grabs the brass rope post, and lies on his back. The post leans over him.
+Carter: Director. Tell my mother it was a shark.
+@ 1.5 The post comes down.
++ death | Time runs out on his last heart | finally hears the price
+@ 2 He takes bigger and bigger bites while he waits. Then he stops chewing.
+Guard: Do NOT swallow, sir. We can still restore it.
+Carter: (choking) How… much?
+Guard: Six point two million.
+@ 1.5 That does it. He goes over backwards.
+= s5 | From the banana to the couple | 60 | | q4
+- Blend in
+@ 2 He walks into the big room with the four doors.
+Director: My informant hasn’t called, slimy fuck is running late. Blend in until he does.
+Carter: On it.
+Director: No fighting. No telling people you’re a spy. No eating anything off the walls.
+Carter: That was ONE time.
+Director: That was one minute ago.
+- The couple
+@ 1 He stops next to a baron and a baroness.
+Baroness: Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
+Baron: Thirty for the Pollock. We’ve hung it all four ways. It’s no help.
+Baroness: And half a million for the frames.
+Baroness: You, dear. Add that up.
+Carter: (whispers) What am I, a cash register? Director. Go.
+? q5 | Couple | How much did they spend in total? | 15 seconds to answer.
++ right | A. $70.5 million |
+Carter: Seventy and a half. Did it in my head.
+Director: In whose head?
+Baroness: The half is for the frames. They’re the only part we understand.
++ wrong | B. $70 million | demands an answer
+Carter: Seventy million. Who’s next?
+Baroness: Seventy and a HALF, dear.
+Baroness: How sweet. It almost counted.
+Baron: Give it a cracker, darling.
+Carter: I’ll give YOU a cracker!
+Baron: Look. It repeats things.
+Carter: You forgot the FRAMES! Who’s the idiot here, me or you?
+Director: Yes.
++ wrong | C. $75 million | defends the Bronx
+Carter: Seventy-five million. Easy.
+Baron: Seventy and a half. He’s lost, darling. Speak slowly.
+Baroness: WHERE. ARE. YOU. FROM?
+Carter: THE BRONX!
+Baroness: Oh, you poor thing.
+Carter: What’d she say about the Bronx?
+Director: Let it go.
+Carter: I’m not lettin’ it go. I’m savin’ it.
++ wrong | D. $120 million | suspiciously polite
+Carter: Hundred and twenty million.
+Baron: It was seventy and a half. Darling, sell him something. Quickly.
+Carter: Excuse me one second.
+@ 0.5 He turns away from them.
+Carter: (sweetly) Hi. How’s your night? You comfortable? You got a good chair?
+Director: Carter…
+Carter: FIFTY MILLION OFF?!
+@ 0.5 He turns back.
+Carter: Sorry. My mother.
++ timeout | Time runs out | does it by hand
+Carter: Okay. Carry the one…
+@ 0.8 He counts on his fingers.
+Baron: He has run out of fingers, darling.
+Baroness: Seventy and a half, dear. Would you like to sit down?
+Carter: I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?
+Director: I do.
+Carter: So USE it!
++ death | His last heart | finally good at math
+Baroness: He must be very rich.
+Baroness: You have to see what half a million gets you. Stand there.
+@ 6 She lines him up in the frame they had built for the Pollock. It locks, and the whole room turns upside down.
+Baron: Hm.
+Baron: No. Still no help.
+Carter: All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!
+@ 1.5 One more turn.
++ death | Time runs out on his last heart | gets one right by himself
+Carter: Carry the one… carry the… ow.
+@ 2 His hand goes to his chest, and he goes down. The two of them lean over him.
+Carter: …Seventy… and a half.
+Baroness: There we are, dear.
+Baron: Numbers, darling. They get everyone in the end.
+= s6 | From the couple to the Dalí question | 80 | 80 and not 60, because the first look at the Dalí gallery is a scene to watch. The couple’s chat plays until you pick up the phone, so it is shorter if you’re quick. | q5
+- The chat, until you pick up the phone
+Carter: So which one’s the Rothko?
+Baron: The quiet one.
+Baroness: It goes beautifully with the butler.
+Carter: And the Pollock?
+Baron: Back in its vault in Geneva.
+Baroness: Someone might LOOK at it.
+Carter: God forbid.
+~ The rest is only heard if you let it ring
+Carter: I got a Yankees poster.
+Baroness: Framed?
+Carter: Taped.
+Baron: Taped? How daring. Nine million.
+Baroness: We lost a zero this year, you know.
+Carter: You check the couch?
+Baron: It was a dark time. We flew with people.
+Baroness: Our son is entirely self-made. We gave him one small country.
+Carter: And?
+Baron: He made it smaller.
+Carter: Kids.
+- The phone, and the doors
+Director: You’re late.
+Informant: I couldn’t find parking. It’s behind the Dalí. Big doors, you can’t miss them. Got to go.
+Director: Carter, look at the doors.
+Carter: I gotta go. Say hi to the money.
+Baron: Charming fellow. Obviously a spy.
+@ 3 He stops at a sculpture of balanced pebbles and stares at it.
+Director: No, the doors.
+Director: Carter. Doors.
+@ 3 There they are, with a guard in front of them.
+Carter: This has gotta be it. Only door with a bouncer.
+Director: It’s the only door, Carter.
+Carter: How you doin’. I’m the restorer. I, uh… restore.
+Guard: Dubious.
+- The Dalí gallery
+@ 8 The guard opens up. Melting watches, and a sculpture of a woman with drawers in her.
+Carter: What is that, a dresser? Who keeps their socks in a lady?
+@ 1 The guard wipes the door handle.
+Carter: Look at this guy. He’s dustin’ the door for fingerprints. They’re HIS fingerprints.
+Dealer: A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches?
+? q6 | Dalí | What gave Dalí the idea for melting watches? | Granite’s question and all that happens in it stay as they are. Only Carter’s lines are new, and the 15 seconds with what comes of them.
++ wrong | A. A wet bedsheet | asks what he’s worth
+Dealer: A bedsheet. Let us tuck you in.
+@ 3 Two rolls of canvas wrap him up.
+Carter: What am I, a CANNOLI?
+@ 2 He hangs over the fireplace.
+Carter: How much am I goin’ for?
+@ 2.5 The nail gives way.
+Dealer: Too heavy. And it was Camembert.
+Carter: It’s the JACKET. It’s a heavy jacket.
+Carter: Cheese. It was CHEESE!
++ right | B. Camembert cheese |
+Carter: Camembert. Who doesn’t know that? And move your paintin’, it’s too close to the lamp.
++ wrong | C. A trouser press | has a cousin
+Dealer: A press. Mind your sleeves.
+Carter: What’s this thing do?
+@ 1.5 It does it.
+Carter: I NEED those!
+@ 3 He comes out as strips of paper.
+Dealer: Paper tears, sir. Camembert runs.
+Carter: So does my cousin. Mostly from cops.
++ wrong | D. A long nap | knows his rights
+Dealer: A nap. That nearly put me to sleep. Permit me to return the favour.
+@ 2 Somebody pulls a plastic bag over his head.
+Carter: PLASTIC? New York BANNED these!
+@ 5 Everything goes dark.
+Carter: Five more minutes.
+Dealer: Camembert. The last one never woke up.
+Carter: First day on the job, and I’m NAPPIN’.
++ timeout | Time runs out | has a point
+Carter: What gave him the idea. That’s, uh… that’s a good one.
+Dealer: It was Camembert. A restorer would know.
+Carter: There’s clocks all over that wall, and you’re LATE!
++ death | His last heart | the same three, without waking up
+@ 1 A: he stays on the wall. C: he stays in strips. D: “Five more minutes.”
++ death | Time runs out on his last heart | smells the answer
+Dealer: Quiet. I like that in a restorer. Let us keep it that way.
+@ 2 The plastic bag.
+Carter: Why’s this bag smell like CHEESE?
+Dealer: Ah. There it is.
+@ 3 He keels over.
+= s7 | From the Dalí question to the last one | 80 | 80 and not 60, because the dog that steals the handbag is a scene to watch. | q6
+- To the sale
+@ 2 A red curtain opens behind the dealer.
+Dealer: You’re hired.
+Carter: I get dental with that?
+Dealer: Naturally.
+@ 4 A secret sale room, full of rich people.
+Carter: How you doin’. How you doin’. Nice tux. How you doin’.
+- The handbag
+Auctioneer: Lot twelve. A handbag. The only one ever made.
+Carter: Nice bag. I seen ten of ’em on Canal Street.
+Director: It’s not what we’re here for.
+@ 12 The baroness’s Great Dane steals it.
+Baroness: Dividend! Down!
+Baroness: Dividend! Drop it!
+Baroness: Dividend!
+Auctioneer: Sold. To the dog.
+- The last four lots
+Auctioneer: And now, the last four lots.
+Auctioneer: A piano.
+Auctioneer: A clock.
+Auctioneer: A crocodile, stuffed.
+Auctioneer: And a tanning bed. Offered by the Curator.
+Carter: That thing work?
+Auctioneer: The house did not ask.
+Auctioneer: One of these is lot thir… We do not say the number here. It’s bad luck.
+Auctioneer: Ten million. Fifteen.
+Buyer: Thirty million.
+Carter: (whispers) Which one’s ours?
+Director: Pay grade, Carter.
+@ 4 A page from the catalogue lands on your desk.
+Auctioneer: Write the lot number on your paddle. Bids close at the bell.
+Director: Carter. This is the one that counts.
+Carter: Yeah, no pressure. Which lot am I biddin’ on?
+? q7 | Last question | Which lot is XLIV? | All his hearts are at stake here, so every mistake is a death. 10 seconds to answer.
++ death | A. Lot 46 | lives on the fifth floor
+Auctioneer: Do come up.
+Carter: What, I won?
+Auctioneer: Delivery included.
+@ 1 He looks up. The piano hangs right over him.
+Carter: I’m on the fifth floor. There’s no elevator.
+@ 2 There doesn’t need to be.
++ death | B. Lot 54 | has a phone
+Auctioneer: Think quick.
+@ 1 He throws him the clock. It is ticking.
+Carter: A clock? I got a PHONE.
+Carter: Oh Fuuuuuuu
+@ 2 Boom. He lies on his back and looks at the chandelier.
+Carter: Anybody got the time?
++ death | C. Lot 64 | sees a bag
+Auctioneer: He’s usually asleep.
+@ 2 The crocodile looks at him.
+Carter: Hey. Another nice bag.
+@ 2 It jumps.
+Carter: Okay. Not a bag.
++ right | D. Lot 44 |
+Auctioneer: Sold! To the gentleman in black.
+Carter: HA! I never win nothin’!
+@ 1 The other bidder pushes the bed right out of the room.
+Carter: Hey! HEY! I PAID for that!
++ death | Time runs out | asks what it cost
+Auctioneer: Going, going… gone.
+@ 0.8 A hand with a big ring lands on his shoulder.
+Carter: Nice ring. What’d that run you?
+= s8 | After the last question | | | q7
+- The chase
+@ 1 The bed rolls off down the hallway.
+Director: He’s running, Carter. That’s your cue.
+Carter: I just ATE!
+@ 4 He runs after it.
+Guard: No running in the museum!
+Carter: Tell HIM!
