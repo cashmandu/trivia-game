@@ -39,3 +39,29 @@ test('tuning.mjs says what a scene still lacks, a line each', () => {
     rmSync(folder, { recursive: true, force: true });
   }
 });
+
+test('clashes.mjs finds what stands still in front of a steering wheel', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'clashes-test-'));
+  try {
+    for (const part of ['engine', 'moves', 'interface', 'tools', 'shared/sounds', 'package.json', 'scenarios/_template']) cpSync(join(root, part), join(folder, part), { recursive: true });
+    const [story, rooms, model] = ['scenario.json', 'stage.json', 'car.json'].map((file) => join(folder, 'scenarios/_template', file));
+    const scenario = JSON.parse(readFileSync(story, 'utf8'));
+    scenario.scenes.gate.beats.unshift({ move: 'drive', thing: 'car', to: [4, 2], seconds: 1 });
+    writeFileSync(story, JSON.stringify(scenario));
+    const stage = JSON.parse(readFileSync(rooms, 'utf8'));
+    Object.assign((stage.rooms ?? stage).gatehouse.things, {
+      car: { shape: 'model', size: [2, 1.5, 4], at: [4, 8], model: 'car.json' },
+      'steering wheel': { shape: 'box', size: [0.4, 0.4, 0.1], on: 'car', part: 'steering wheel', at: [0.4, 0.7, -0.7], facing: 'north' },
+    });
+    writeFileSync(rooms, JSON.stringify(stage));
+    const linesWithLeverAt = (z) => {
+      writeFileSync(model, JSON.stringify({ size: [2, 1.5, 4], parts: [{ block: [0.2, 0.02, 0.02], at: [0.4, 0.9, z] }] }));
+      const said = execFileSync(process.execPath, [join(root, 'workshop/tools/clashes.mjs'), '_template', '--scenes', 'gate', '--short', '--game', folder], { encoding: 'utf8' });
+      return said.split('\n').filter((line) => line.includes('something of car stands still in front of steering wheel'));
+    };
+    assert.equal(linesWithLeverAt(-0.65).length, 1, 'a lever 5 cm in front of it');
+    assert.equal(linesWithLeverAt(-0.75).length, 0, 'and one behind it');
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
+});

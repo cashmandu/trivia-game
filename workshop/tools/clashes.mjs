@@ -1,6 +1,7 @@
 // Finds what can't be in the real world: things that move into other things,
 // Carter's eyes going through something, people walking through walls, things
-// sinking into the floor, things that jump, and falls that are too fast or too slow.
+// sinking into the floor, things that jump, falls that are too fast or too slow,
+// and parts of a car that stand still in front of its steering wheel.
 // Plays every scene without drawing it.
 //
 //   node workshop/tools/clashes.mjs <scenario> [--scenes "hired,sold"] [--all] [--short] [--game <folder>]
@@ -30,6 +31,7 @@ const BELOW = [0.45, 0.8, 1.15].map((down) => [down, 0.12, 'Carter walks']); // 
 const SHOULDER = 0.1; // metres a person's middle keeps from a wall
 const FAR = 14; // metres from Carter; nobody sees small mistakes further off
 const JUMP = 1.5; // metres from one picture to the next; nothing moves that fast
+const IN_FRONT = 0.1; // metres in front of a steering wheel; whatever is there looks like a part of it
 const POINTS = 80; // of a thing that moves, to try
 const [LIGHTEST, HEAVIEST] = [6, 14]; // metres a second, gained each second in a fall; really it is 9.8
 const BODY = [0.15, 0.5, 0.9, 1.3].flatMap((up) => [[-0.16, 0], [0.16, 0], [0, 0.12], [0, -0.12]].map(([east, north]) => [east, up, north]));
@@ -151,6 +153,20 @@ function pointsOf(now) {
   return points;
 }
 
+/** How many metres something of a vehicle sticks out in front of its steering wheel, where it stands still while the wheel turns. */
+function sticksOut(wheel, vehicle) {
+  if (!vehicle.solid) return 0;
+  const { places, corners } = vehicle.solid;
+  let most = 0;
+  for (let n = 0; n < corners.length; n += 3) {
+    const face = [corners[n], corners[n + 1], corners[n + 2]].map((i) => [places[i * 3], places[i * 3 + 1], places[i * 3 + 2]]);
+    const [x, y, z] = wheel.onto(vehicle.out([0, 1, 2].map((k) => (face[0][k] + face[1][k] + face[2][k]) / 3)));
+    const front = -z * wheel.size[2];
+    if (Math.hypot(x, y - 0.5) < 0.5 && front < IN_FRONT) most = Math.max(most, front);
+  }
+  return most;
+}
+
 const poseOf = ({ at, yaw = 0, tip = 0, roll = 0, open = 0 }) => [...at, yaw / 50, tip / 50, roll / 50, open];
 const hasMoved = (was, now) => now.some((value, k) => Math.abs(value - was[k]) > 0.002);
 
@@ -185,6 +201,7 @@ function look({ stage, player: { sceneId: scene } }, seconds, before) {
     if (far > JUMP && !thing.mount && spot && spot.x > 0 && spot.x < FEED.width) say(`${thing.name} jumps`, far);
     if (Math.hypot(thing.at[0] - eye[0], thing.at[2] - eye[2]) > FAR) continue;
     const mine = standingNow(thing);
+    if (thing.part === 'steering wheel') say(`something of ${thing.mount.by.name} stands still in front of ${thing.name}`, sticksOut(mine, standingNow(thing.mount.by)));
     const points = pointsOf(mine);
     if (!points.length) continue;
     for (const other of around(mine.middle, mine.reach)) {
@@ -247,7 +264,7 @@ const played = playEveryScene(world, {
 
 let count = 0;
 for (const [scene, list] of found) {
-  const worth = [...list].filter(([what, { amount }]) => amount > (/^Carter|falls|jumps/.test(what) ? 0 : DEEP)).sort((a, b) => b[1].amount - a[1].amount);
+  const worth = [...list].filter(([what, { amount }]) => amount > (/^Carter|falls|jumps|stands still/.test(what) ? 0 : DEEP)).sort((a, b) => b[1].amount - a[1].amount);
   if (!worth.length) continue;
   count += worth.length;
   if (!short) console.log(`\n${scene}`);
