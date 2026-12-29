@@ -27,6 +27,14 @@ const mistakes = {
     (_, rooms) => (Object.values(Object.values(rooms)[0].things)[0].inside = { outline: [[0, 0.5, -1, 1], [1, 0.5, -1, 1]], letsIn: 2 }),
     /needs "letsIn" to be from 0/,
   ],
+  'a flat picture that swings about its middle': [
+    (_, rooms) => (Object.values(rooms)[0].things.keys = { size: [0.1, 0.1], at: [0, 1, 0], dangles: true }),
+    /thing "keys" .* a flat picture that "hangs"/,
+  ],
+  'the inside of a purse nobody holds': [
+    (_, rooms) => (Object.values(rooms)[0].things.purse = { size: [0.1, 0.1], at: [0, 1, 0], strip: { art: 'purse.png', inside: 'inside.png', frames: 2, size: [0.2, 0.1] } }),
+    /thing "purse" .* needs to be an arm/,
+  ],
   'an answer that leads nowhere': [
     ({ scenes }) => (scenes.gate.question.options[0].next = 'dragon'),
     /leads to "dragon", which does not exist/,

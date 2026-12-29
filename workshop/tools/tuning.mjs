@@ -3,7 +3,8 @@
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for,
 // faces in the dark, people who turn into another drawing as they begin to
-// talk, and replies that give the answer away.
+// talk, 3D things where Carter only holds something, and replies that give the
+// answer away.
 // Plays every scene and draws it only to see how lit a face is.
 //
 //   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
@@ -236,6 +237,11 @@ if (!wanted) for (const { things = {} } of Object.values(world.rooms)) for (cons
     const off = changed(one, other);
     if (off > SAME_DRAWING) note('pictures of people', `${name} turns into another drawing on beginning to talk: ${Math.max(1, Math.round(off * 100))}% of ${talk} is not as in ${still}`);
   }
+}
+
+// What Carter only holds is a flat picture, as her hands are.
+if (!wanted) for (const { things = {} } of Object.values(world.rooms)) for (const [name, { on, shape }] of Object.entries(things)) {
+  if (things[on]?.shape === 'arm' && ['model', 'box'].includes(shape)) note('what Carter holds', `${name} is a 3D thing on her ${things[on].hand} hand: let it be a flat picture there, and 3D only where it lies or stands in the room`);
 }
 
 // What people say, as it is written.

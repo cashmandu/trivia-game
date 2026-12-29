@@ -22,7 +22,7 @@ export function artPaths(scenario, rooms) {
   const items = Object.values(desk.items ?? {});
   const withArt = [
     ...things,
-    ...things.flatMap(({ strip }) => strip ?? []),
+    ...things.flatMap(({ strip }) => (strip ? [strip, ...(strip.inside ? [{ ...strip, art: strip.inside }] : [])] : [])),
     ...Object.values(rooms).flatMap(surfacesOf),
     ...Object.values(rooms).map(({ tunnel }) => tunnel?.end ?? {}),
     ...items,

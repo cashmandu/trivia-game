@@ -195,12 +195,13 @@ const KINDS = {
     }
   },
 
-  dangles({ ride, size, mount }, gains, pull, seconds, upward) {
+  dangles({ ride, size, mount, shape }, gains, pull, seconds, upward) {
     // Whatever swings is as heavy at the top as at the bottom, so it keeps the time of a weight on a string two thirds as long.
     const long = size[1] * 0.67;
     const [aside, down, back] = gains.map((gain, i) => gain + GRAVITY * upward[i] - pull[i]); // what it feels as its weight
     const free = mount?.by.grasp?.to === 'grip' ? HELD : 1;
-    const goals = [back, aside].map((push, i) => {
+    // A flat picture always faces the viewer, so it swings to the sides only. To the front or back it would be seen from its edge.
+    const goals = [shape === 'card' ? 0 : back, aside].map((push, i) => {
       const straight = ride.plumb?.[i] ?? 0;
       return straight + (toDegrees(Math.atan2(push, Math.max(1, down))) - straight) * free;
     });
