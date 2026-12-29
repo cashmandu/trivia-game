@@ -43,6 +43,8 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color
 section{padding-top:34px}
 .sign{position:sticky;top:61px;z-index:2;background:var(--sign);color:#fff;border-top:3px solid #fff;outline:1px solid var(--sign);padding:10px 14px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between}
 .sign h2{margin:0;font-size:20px;line-height:1.2}
+.no{display:inline-block;min-width:32px;margin-inline-end:10px;padding:0 7px;border-radius:4px;background:#fff;color:#000;text-align:center;font-variant-numeric:tabular-nums}
+.q .no{background:var(--ink);color:var(--bg)}
 .sum{font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .sum strong{color:#fff}.sum .left{font-weight:700;color:#8fe39a}.hot .sum .left{color:#ff8a82}
 .sum input,header input{width:62px;min-height:36px;border:1px solid #777;background:#1d1d1d;color:#fff;border-radius:4px;text-align:center;font-size:16px}
@@ -88,7 +90,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 <header><div class="in">
 <h1>Carter from the Bronx</h1>
 <p>The whole mission, line by line. Up to the concierge it is what the game says today. From the key card on, the lines are new and are being built.</p>
-<p>Click Needs editing or Remove next to any line, and click again to take it back. Your marks save by themselves. Say in the chat when I should put them into the script. Then this page starts fresh with the new lines.</p>
+<p>Click Needs editing or Remove next to any line, and click again to take it back. Your marks save by themselves. Say in the chat when I should put them into the script. Then this page starts fresh with the new lines. Every section has a number, so you can also tell me which ones are done.</p>
 <div class="over">
 <div><h2>From one question to the next</h2><div id="o1"></div><small>Every answer right, without your thinking time. The yellow line is the limit.</small></div>
 <div><h2><label for="lim-wrong">Wrong answers, should be under</label> <input id="lim-wrong" data-lim="wrong" type="number" min="1" max="300" inputmode="numeric" disabled> s</h2><div id="o2"></div><small id="o2s"></small></div>
@@ -119,11 +121,12 @@ const fmt=s=>s.toFixed(1)+' s';
 const row=(l,where)=>{L[l.id]={...l,where,text:l.t.map(x=>x[0]).join('').trim()};
 return `<div class="line${l.act?' act':''}" id="${l.id}"><span class="who">${esc(l.who)}</span><span class="t">${l.t.map(([t,i])=>i?`<i>${esc(t)}</i>`:esc(t)).join('')}</span><span class="s">${l.act?(l.s?'about '+l.s+' s':'0 s'):fmt(l.s)}</span><span class="b"><button class="e" aria-pressed="false" disabled>Needs editing</button><button class="r" aria-pressed="false" disabled>Remove</button></span><div class="note"><input id="n-${l.id}" maxlength="600" placeholder="New wording or a note, if you like" aria-label="New wording or a note"></div></div>`};
 const fixed=e=>`<div class="fixed"><span>${esc(e.t)}</span><span>${e.s} s</span></div>`;
+P.forEach((p,i)=>p.no=i+1);
 $('main').innerHTML=P.map(p=>{
- if(p.q){Q[p.id]=p;return `<div class="q" id="${p.id}"><h2>${esc(p.q)}</h2>${p.note?`<p class="why">${esc(p.note)}</p>`:''}${p.said?`<div class="g"><div class="gh"><h3>Whatever you answer</h3></div>${p.said.map(l=>row(l,p.q)).join('')}</div>`:''}${p.groups.map((g,i)=>{g.id=p.id+'-'+i;const k=g.kind,a=g.t[0];
+ if(p.q){Q[p.id]=p;return `<div class="q" id="${p.id}"><h2><b class="no">${p.no}</b>${esc(p.q)}</h2>${p.note?`<p class="why">${esc(p.note)}</p>`:''}${p.said?`<div class="g"><div class="gh"><h3>Whatever you answer</h3></div>${p.said.map(l=>row(l,p.q)).join('')}</div>`:''}${p.groups.map((g,i)=>{g.id=p.id+'-'+i;const k=g.kind,a=g.t[0];
   return `<div class="g" id="${g.id}"><div class="gh">${k=='timeout'?`<span class="dot">${clock}</span>`:k=='death'&&g.t[1]!='.'?`<span class="dot" style="background:#c9211a">${heart}</span>`:k=='after'?'':`<span class="dot ${a}">${a}</span>`}<h3>${esc(g.t[1]=='.'?g.t.slice(3):g.t)}${k=='right'?' <span>(the right answer)</span>':g.mood?` <span>· ${esc(g.mood)}</span>`:''}</h3><p></p></div>${g.lines.map(l=>row(l,p.q+' / '+g.t)).join('')}</div>`}).join('')}</div>`}
  if(p.should)DEF[p.id]=p.should;
- return `<section id="${p.id}"><div class="sign"><h2>${esc(p.name)}</h2>${p.should?`<div class="sum"><span><strong class="now"></strong> long, should be</span><label><input id="lim-${p.id}" data-lim="${p.id}" type="number" min="1" max="600" inputmode="numeric" aria-label="Limit in seconds for: ${esc(p.name)}" disabled> s</label><span class="left"></span></div>`:''}</div>${p.why?`<p class="why">${esc(p.why)}</p>`:''}${p.right?`<div class="fixed" style="border:0;margin-top:8px"><span>The right answer above: “${esc(Q[p.right].groups.find(g=>g.kind=='right').t.slice(3))}”</span><span class="rt"></span></div>`:''}${p.extra&&!p.extra.end?fixed(p.extra):''}${p.scenes.map(s=>`<div class="sc">${s.name?`<h3>${esc(s.name)}</h3>`:''}${s.lines.map(l=>row(l,p.name+(s.name?' / '+s.name:''))).join('')}</div>`).join('')}${p.extra&&p.extra.end?fixed(p.extra):''}</section>`}).join('');
+ return `<section id="${p.id}"><div class="sign"><h2><b class="no">${p.no}</b>${esc(p.name)}</h2>${p.should?`<div class="sum"><span><strong class="now"></strong> long, should be</span><label><input id="lim-${p.id}" data-lim="${p.id}" type="number" min="1" max="600" inputmode="numeric" aria-label="Limit in seconds for: ${esc(p.name)}" disabled> s</label><span class="left"></span></div>`:''}</div>${p.why?`<p class="why">${esc(p.why)}</p>`:''}${p.right?`<div class="fixed" style="border:0;margin-top:8px"><span>The right answer above: “${esc(Q[p.right].groups.find(g=>g.kind=='right').t.slice(3))}”</span><span class="rt"></span></div>`:''}${p.extra&&!p.extra.end?fixed(p.extra):''}${p.scenes.map((s,i)=>`<div class="sc">${s.name?`<h3>${p.no}.${i+1} ${esc(s.name)}</h3>`:''}${s.lines.map(l=>row(l,p.name+(s.name?' / '+s.name:''))).join('')}</div>`).join('')}${p.extra&&p.extra.end?fixed(p.extra):''}</section>`}).join('');
 const sum=ls=>ls.reduce((n,l)=>n+(marks[l.id]?.state=='gone'?0:l.s),0);
 const limit=k=>lim[k]??DEF[k];
 const total=(q,g)=>{const after=q.groups.filter(x=>x.kind=='after').reduce((n,x)=>n+sum(x.lines),0);return sum(g.lines)+(g.kind=='right'||g.kind=='wrong'?sum(q.said||[]):0)+(g.kind=='wrong'||g.kind=='timeout'?after:0)};
@@ -137,14 +140,14 @@ function sums(){
  $('o1').innerHTML=S.map((p,i)=>{const e=$(p.id),m=limit(p.id),n=now[i];all+=n;
   e.querySelector('.now').textContent=Math.round(n)+' s';e.querySelector('.left').textContent=verdict(n,m);e.querySelector('.sign').classList.toggle('hot',n-m>.05);
   
-  return bar(p.id,p.name,n,m,full)}).join('');
+  return bar(p.id,p.no+'. '+p.name,n,m,full)}).join('');
  const mw=limit('wrong');
  for(const q of Object.values(Q))for(const g of q.groups){const n=total(q,g),e=$(g.id).querySelector('.gh'),lost=g.kind=='wrong'||g.kind=='timeout';
   e.classList.toggle('hot',lost&&n-mw>.05);
   e.querySelector('p').textContent=g.kind=='right'?fmt(n)+', counted in the next section':g.kind=='after'?fmt(n)+', counted in each of them':lost?`${Math.round(n)} s, ${verdict(n,mw)}`:Math.round(n)+' s';
   if(lost)W.push([g.id,(q.short||q.q)+' '+g.t,n,g]);}
  const hot=W.filter(w=>w[2]-mw>.05),fw=Math.max(mw,...hot.map(w=>w[2]))*1.02;
- $('o2').innerHTML=hot.map(w=>bar(w[0],Q[w[0].split('-')[0]].short+': '+(w[3].kind=='timeout'?'time runs out':w[3].t.slice(3)),w[2],mw,fw)).join('');
+ $('o2').innerHTML=hot.map(w=>bar(w[0],Q[w[0].split('-')[0]].no+'. '+Q[w[0].split('-')[0]].short+': '+(w[3].kind=='timeout'?'time runs out':w[3].t.slice(3)),w[2],mw,fw)).join('');
  $('o2s').textContent=hot.length?`The other ${W.length-hot.length} of ${W.length} fit, running out of time included.`:`All ${W.length} fit, running out of time included.`;
  const v=Object.entries(marks).filter(([k])=>L[k]).map(x=>x[1].state);
  $('n-edit').textContent=v.filter(x=>x=='edit').length;$('n-gone').textContent=v.filter(x=>x=='gone').length;

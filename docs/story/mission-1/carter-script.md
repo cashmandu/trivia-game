@@ -5,12 +5,13 @@ Every line of Lot 13 with the new Carter, a man from New York with a short tempe
 - **Up to the concierge** it is what the game says today, word for word.
 - **From the key card on** the lines are new. They are being built into the game. Until then, [the whole script](script.md) has what the game says there.
 - One city and one greeting stand here as examples. The game picks one of ten each time.
+- Every section has a number, the same as on Cashus's page.
 
 *Don't edit this page. It is made from [`workshop/script-page/lot-13.txt`](../../../workshop/script-page/README.md).*
 
-## From the start to the cornucopia
+## 1. From the start to the cornucopia
 
-### The drive
+### 1.1 The drive
 
 *The text on black at the very start.*
 
@@ -40,11 +41,11 @@ Every line of Lot 13 with the new Carter, a man from New York with a short tempe
 
 **Carter:** The hell is that?
 
-### Question: What is a cornucopia?
+## 2. Question: What is a cornucopia?
 
 He just keeps driving, whatever you answer. 15 seconds to answer.
 
-#### A. A horn full of fruit and flowers (the right answer)
+### A. A horn full of fruit and flowers (the right answer)
 
 **Carter:** Like on my aunt Rosalie’s table at Thanksgiving.
 
@@ -52,7 +53,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Weird.
 
-#### B. A crown of fruit and flowers · *works it out a block later*
+### B. A crown of fruit and flowers · *works it out a block later*
 
 **Carter:** A crown, huh.
 
@@ -64,7 +65,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Dumbass. How am I supposed to trust you?
 
-#### C. A crown of wheat and poppies · *wonders what else is wrong*
+### C. A crown of wheat and poppies · *wonders what else is wrong*
 
 **Carter:** Wheat and poppies. That’s a bagel, jackass.
 
@@ -74,7 +75,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** The wrong PAGE? I’m a dead man.
 
-#### D. A horn full of wine and spices · *trusts a nun more than you*
+### D. A horn full of wine and spices · *trusts a nun more than you*
 
 **Carter:** Wine? We made those in second grade.
 
@@ -84,7 +85,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Either the nun lied to me, or you did.
 
-#### Time runs out · *left hanging*
+### Time runs out · *left hanging*
 
 *Nothing but the sound of the engine.*
 
@@ -92,13 +93,13 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** I ask one question, the whole CIA goes to lunch.
 
-#### After any of these, as the heart goes
+### After any of these, as the heart goes
 
 **Carter:** You’re takin’ years off my life, you know that?
 
-## From the cornucopia to the concierge
+## 3. From the cornucopia to the concierge
 
-### Parking
+### 3.1 Parking
 
 *He turns right into the gala’s street and pulls up in front of the museum.*
 
@@ -118,7 +119,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** One scratch, I’m comin’ to find you.
 
-### The lobby
+### 3.2 The lobby
 
 *Marble, brass, a spiral of glass globes overhead. He looks up on his way to the reception.*
 
@@ -128,7 +129,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** I’m from New York. That’s just my face.
 
-### Reception
+### 3.3 Reception
 
 *The concierge types without looking up.*
 
@@ -144,11 +145,11 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(whispers)* Was that Spanish? What he say to me?
 
-### Question: What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean?
+## 4. Question: What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean?
 
 15 seconds to answer.
 
-#### A. Hello, sir. What is the secret password? · *embarrassed*
+### A. Hello, sir. What is the secret password? · *embarrassed*
 
 **Carter:** …Meatball?
 
@@ -168,13 +169,13 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(grumbles)* 
 
-#### B. Good evening sir, what is your name? (the right answer)
+### B. Good evening sir, what is your name? (the right answer)
 
 **Carter:** Agent Car… nucopia. Vanderschnoot.
 
 **Carter:** What, you never met one?
 
-#### C. How are you tonight, sir? · *disappointed in you*
+### C. How are you tonight, sir? · *disappointed in you*
 
 **Carter:** My feet are killin’ me. Thanks for askin’.
 
@@ -184,7 +185,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(whispers)* You just made me tell a stranger about my feet.
 
-#### D. How old are you, sir? · *the silent treatment*
+### D. How old are you, sir? · *the silent treatment*
 
 **Carter:** No, you tell me. How old do I look?
 
@@ -204,7 +205,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** You hear somethin’? I don’t hear nothin’.
 
-#### Time runs out · *stalls*
+### Time runs out · *stalls*
 
 *The concierge waits. Carter drums his fingers on the counter.*
 
@@ -220,11 +221,11 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(mumbles)* dumb ass
 
-#### After any of these
+### After any of these
 
 **Carter:** Vanderschnoot. Cornucopia.
 
-#### His last heart · *outraged*
+### His last heart · *outraged*
 
 **Concierge:** I asked for your name, sir.
 
@@ -238,7 +239,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** Next, please.
 
-#### Time runs out on his last heart · *knew it all along*
+### Time runs out on his last heart · *knew it all along*
 
 *The concierge waits. Carter drums his fingers on the counter. The concierge’s eyes narrow.*
 
@@ -254,9 +255,9 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** Next, please.
 
-## From the concierge to the purple suit
+## 5. From the concierge to the purple suit
 
-### The key card
+### 5.1 The key card
 
 **Concierge:** You’re on the list. Top floor, Mr. Vanderschnoot.
 
@@ -266,7 +267,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Guy with the mustache. I’m tellin’ you.
 
-### To the elevator
+### 5.2 To the elevator
 
 *He walks to the card reader.*
 
@@ -282,7 +283,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He presses the top button. The doors close.*
 
-### Going up
+### 5.3 Going up
 
 *The city drops away behind the glass.*
 
@@ -312,7 +313,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** I should be so lucky.
 
-### The man in the purple suit
+### 5.4 The man in the purple suit
 
 *Ding. The great hall. A white-haired guest in a purple suit stands all by himself next to a heavy marble globe on wheels. He bows.*
 
@@ -326,7 +327,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(whispers)* Where the hell is that?
 
-### Question: Where is Ljubljana?
+## 6. Question: Where is Ljubljana?
 
 One of ten cities, each with its own four countries. 15 seconds to answer.
 
@@ -334,7 +335,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Ljubljana, sure. Slovakia. My cousin got thrown outta there twice.
 
-#### A. Slovakia · *explodes*
+### A. Slovakia · *explodes*
 
 **Guest:** Slovakia! It is in Slovenia.
 
@@ -354,7 +355,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** And nobody suspects a thing.
 
-#### B. Croatia · *takes the other guy’s side*
+### B. Croatia · *takes the other guy’s side*
 
 **Guest:** Croatia? It is in Slovenia, my friend.
 
@@ -370,7 +371,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** He insulted YOU. I just said it out loud.
 
-#### C. Latvia · *genuinely hurt*
+### C. Latvia · *genuinely hurt*
 
 **Guest:** There, there. You did your best.
 
@@ -384,7 +385,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** We had somethin’. And you ruined it.
 
-#### D. Slovenia (the right answer)
+### D. Slovenia (the right answer)
 
 **Guest:** Educated and dashing! Allow me to show you my yacht. My wife prefers the other one.
 
@@ -402,7 +403,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** I’m just askin’.
 
-#### Time runs out · *bluffs*
+### Time runs out · *bluffs*
 
 **Carter:** Ljubljana! Sure. It’s right… over there.
 
@@ -418,7 +419,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** NOW you’re here. Now I live in an ELEVATOR!
 
-#### His last heart · *finds it, too late*
+### His last heart · *finds it, too late*
 
 **Guest:** Darling, show me.
 
@@ -430,7 +431,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Elevator:** Going down.
 
-#### Time runs out on his last heart · *busy waiting for you*
+### Time runs out on his last heart · *busy waiting for you*
 
 **Guest:** Perhaps this helps.
 
@@ -448,9 +449,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** Slovenia.
 
-## From the purple suit to the banana
+## 7. From the purple suit to the banana
 
-### Some art
+### 7.1 Some art
 
 *He walks down the hallway with the paintings.*
 
@@ -462,7 +463,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** That one, I think he did.
 
-### The banana
+### 7.2 The banana
 
 *Halfway down the hallway a banana is taped to a white canvas.*
 
@@ -474,11 +475,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** *(chewing)* What’s he cryin’ about? How much is a banana?
 
-### Question: What did a banana taped to a wall sell for at auction in 2024?
+## 8. Question: What did a banana taped to a wall sell for at auction in 2024?
 
 15 seconds to answer.
 
-#### A. Less than $1 · *picks a fight*
+### A. Less than $1 · *picks a fight*
 
 **Carter:** Less than a buck. Relax. I’ll get you two.
 
@@ -496,7 +497,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** I was HUNGRY!
 
-#### B. $6.2 million (the right answer)
+### B. $6.2 million (the right answer)
 
 **Carter:** Six point two million. And I’m still hungry.
 
@@ -506,7 +507,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guard:** That is fair. It was Thursday’s.
 
-#### C. $120,000 · *wants a raise*
+### C. $120,000 · *wants a raise*
 
 **Carter:** Hundred and twenty grand. That’s a parkin’ spot.
 
@@ -518,7 +519,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** We’re gonna have a conversation, you and me.
 
-#### D. $4.2 million · *haggles*
+### D. $4.2 million · *haggles*
 
 **Carter:** Four point two million.
 
@@ -540,7 +541,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** No.
 
-#### Time runs out · *eats when he’s nervous*
+### Time runs out · *eats when he’s nervous*
 
 *Nobody says anything. He takes another bite.*
 
@@ -552,11 +553,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** You see? You see what happens when you don’t talk to me?
 
-#### After any of these
+### After any of these
 
 *The guard takes a fresh banana from inside his own jacket and tapes it up. He has done this before.*
 
-#### His last heart · *worried about his reputation*
+### His last heart · *worried about his reputation*
 
 **Guard:** Six point two MILLION. I was supposed to guard it with my fucking LIFE.
 
@@ -568,7 +569,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *The post comes down.*
 
-#### Time runs out on his last heart · *finally hears the price*
+### Time runs out on his last heart · *finally hears the price*
 
 *He takes bigger and bigger bites while he waits. Then he stops chewing.*
 
@@ -580,9 +581,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *That does it. He goes over backwards.*
 
-## From the banana to the couple
+## 9. From the banana to the couple
 
-### Blend in
+### 9.1 Blend in
 
 *He walks into the big room with the four doors.*
 
@@ -596,7 +597,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** That was one minute ago.
 
-### The couple
+### 9.2 The couple
 
 *He stops next to a baron and a baroness.*
 
@@ -610,11 +611,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** *(whispers)* What am I, a cash register? Director. Go.
 
-### Question: How much did they spend in total?
+## 10. Question: How much did they spend in total?
 
 15 seconds to answer.
 
-#### A. $70.5 million (the right answer)
+### A. $70.5 million (the right answer)
 
 **Carter:** Seventy and a half. Did it in my head.
 
@@ -622,7 +623,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Baroness:** The half is for the frames. They’re the only part we understand.
 
-#### B. $70 million · *demands an answer*
+### B. $70 million · *demands an answer*
 
 **Carter:** Seventy million. Who’s next?
 
@@ -640,7 +641,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** Yes.
 
-#### C. $75 million · *defends the Bronx*
+### C. $75 million · *defends the Bronx*
 
 **Carter:** Seventy-five million. Easy.
 
@@ -658,7 +659,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** I’m not lettin’ it go. I’m savin’ it.
 
-#### D. $120 million · *suspiciously polite*
+### D. $120 million · *suspiciously polite*
 
 **Carter:** Hundred and twenty million.
 
@@ -678,7 +679,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Sorry. My mother.
 
-#### Time runs out · *does it by hand*
+### Time runs out · *does it by hand*
 
 **Carter:** Okay. Carry the one…
 
@@ -694,7 +695,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** So USE it!
 
-#### His last heart · *finally good at math*
+### His last heart · *finally good at math*
 
 **Baroness:** He must be very rich.
 
@@ -710,7 +711,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *One more turn.*
 
-#### Time runs out on his last heart · *gets one right by himself*
+### Time runs out on his last heart · *gets one right by himself*
 
 **Carter:** Carry the one… carry the… ow.
 
@@ -722,9 +723,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Baron:** Numbers, darling. They get everyone in the end.
 
-## From the couple to the Dalí question
+## 11. From the couple to the Dalí question
 
-### The chat, until you pick up the phone
+### 11.1 The chat, until you pick up the phone
 
 **Carter:** So which one’s the Rothko?
 
@@ -740,7 +741,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** God forbid.
 
-### The rest is only heard if you let it ring
+### 11.2 The rest is only heard if you let it ring
 
 **Carter:** I got a Yankees poster.
 
@@ -764,7 +765,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Kids.
 
-### The phone, and the doors
+### 11.3 The phone, and the doors
 
 **Director:** You’re late.
 
@@ -792,7 +793,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guard:** Dubious.
 
-### The Dalí gallery
+### 11.4 The Dalí gallery
 
 *The guard opens up. Melting watches, and a sculpture of a woman with drawers in her.*
 
@@ -804,11 +805,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Dealer:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches?
 
-### Question: What gave Dalí the idea for melting watches?
+## 12. Question: What gave Dalí the idea for melting watches?
 
 Granite’s question and all that happens in it stay as they are. Only Carter’s lines are new, and the 15 seconds with what comes of them.
 
-#### A. A wet bedsheet · *asks what he’s worth*
+### A. A wet bedsheet · *asks what he’s worth*
 
 **Dealer:** A bedsheet. Let us tuck you in.
 
@@ -828,11 +829,11 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** Cheese. It was CHEESE!
 
-#### B. Camembert cheese (the right answer)
+### B. Camembert cheese (the right answer)
 
 **Carter:** Camembert. Who doesn’t know that? And move your paintin’, it’s too close to the lamp.
 
-#### C. A trouser press · *has a cousin*
+### C. A trouser press · *has a cousin*
 
 **Dealer:** A press. Mind your sleeves.
 
@@ -848,7 +849,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** So does my cousin. Mostly from cops.
 
-#### D. A long nap · *knows his rights*
+### D. A long nap · *knows his rights*
 
 **Dealer:** A nap. That nearly put me to sleep. Permit me to return the favour.
 
@@ -864,7 +865,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** First day on the job, and I’m NAPPIN’.
 
-#### Time runs out · *has a point*
+### Time runs out · *has a point*
 
 **Carter:** What gave him the idea. That’s, uh… that’s a good one.
 
@@ -872,11 +873,11 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** There’s clocks all over that wall, and you’re LATE!
 
-#### His last heart · *the same three, without waking up*
+### His last heart · *the same three, without waking up*
 
 *A: he stays on the wall. C: he stays in strips. D: “Five more minutes.”*
 
-#### Time runs out on his last heart · *smells the answer*
+### Time runs out on his last heart · *smells the answer*
 
 **Dealer:** Quiet. I like that in a restorer. Let us keep it that way.
 
@@ -888,9 +889,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 *He keels over.*
 
-## From the Dalí question to the last one
+## 13. From the Dalí question to the last one
 
-### To the sale
+### 13.1 To the sale
 
 *A red curtain opens behind the dealer.*
 
@@ -904,7 +905,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** How you doin’. How you doin’. Nice tux. How you doin’.
 
-### The handbag
+### 13.2 The handbag
 
 **Auctioneer:** Lot twelve. A handbag. The only one ever made.
 
@@ -922,7 +923,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Auctioneer:** Sold. To the dog.
 
-### The last four lots
+### 13.3 The last four lots
 
 **Auctioneer:** And now, the last four lots.
 
@@ -956,11 +957,11 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** Yeah, no pressure. Which lot am I biddin’ on?
 
-### Question: Which lot is XLIV?
+## 14. Question: Which lot is XLIV?
 
 All his hearts are at stake here, so every mistake is a death. 10 seconds to answer.
 
-#### A. Lot 46 · *lives on the fifth floor*
+### A. Lot 46 · *lives on the fifth floor*
 
 **Auctioneer:** Do come up.
 
@@ -974,7 +975,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 *There doesn’t need to be.*
 
-#### B. Lot 54 · *has a phone*
+### B. Lot 54 · *has a phone*
 
 **Auctioneer:** Think quick.
 
@@ -988,7 +989,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Anybody got the time?
 
-#### C. Lot 64 · *sees a bag*
+### C. Lot 64 · *sees a bag*
 
 **Auctioneer:** He’s usually asleep.
 
@@ -1000,7 +1001,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Okay. Not a bag.
 
-#### D. Lot 44 (the right answer)
+### D. Lot 44 (the right answer)
 
 **Auctioneer:** Sold! To the gentleman in black.
 
@@ -1010,7 +1011,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Hey! HEY! I PAID for that!
 
-#### Time runs out · *asks what it cost*
+### Time runs out · *asks what it cost*
 
 **Auctioneer:** Going, going… gone.
 
@@ -1018,9 +1019,9 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Nice ring. What’d that run you?
 
-## After the last question
+## 15. After the last question
 
-### The chase
+### 15.1 The chase
 
 *The bed rolls off down the hallway.*
 

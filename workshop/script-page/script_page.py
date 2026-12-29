@@ -118,9 +118,9 @@ def text(name, out):
             words = re.sub(r'^\(([^)]*)\) ?', r'*(\1)* ', line['text'])
             done.extend([f"**{line['who']}:** {words}" if line['who'] else f'*{words}*', ''])
 
-    for page in read(name):
+    for number, page in enumerate(read(name), 1):  # the same numbers as on the page
         if 'q' in page:
-            done.extend([f"### Question: {page['q']}", ''])
+            done.extend([f"## {number}. Question: {page['q']}", ''])
             if page['note']:
                 done.extend([page['note'], ''])
             if page.get('said'):
@@ -129,12 +129,12 @@ def text(name, out):
             for group in page['groups']:
                 right = ' (the right answer)' if group['kind'] == 'right' else ''
                 mood = f" · *{group['mood']}*" if group['mood'] else ''
-                done.extend([f"#### {group['t']}{right}{mood}", ''])
+                done.extend([f"### {group['t']}{right}{mood}", ''])
                 write(group['lines'])
         else:
-            done.extend([f"## {page['name']}", ''])
-            for scene in page['scenes']:
-                done.extend([f"### {scene['name']}", ''])
+            done.extend([f"## {number}. {page['name']}", ''])
+            for part, scene in enumerate(page['scenes'], 1):
+                done.extend([f"### {number}.{part} {scene['name']}", ''])
                 write(scene['lines'])
     open(out, 'w', encoding='utf-8').write('\n'.join(done).rstrip() + '\n')
     print(f'{out} is ready')
