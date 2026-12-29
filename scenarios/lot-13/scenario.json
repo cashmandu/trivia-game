@@ -512,11 +512,10 @@
                 {"move":"appear","thing":"falling keys"},
                 {
                   "together": [
-                    {"move":"reach","thing":"right arm","inFront":[0.12,-0.03,0.58],"pose":"open","seconds":0.17,"hurry":true},
-                    {"move":"launch","thing":"falling keys","onto":[-0.371,1.225,-4.374],"lean":360,"seconds":0.5}
+                    {"inOrder":[{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.52],"pose":"spread","seconds":0.17,"hurry":true},{"move":"reach","thing":"right arm","away":true,"hurry":true}]},
+                    {"inOrder":[{"move":"launch","thing":"falling keys","onto":[-0.371,1.225,-4.374],"lean":360,"seconds":0.5},{"pause":0.17}]}
                   ]
                 },
-                {"pause":0.17},
                 {"together":[{"move":"hide","thing":"falling keys"},{"move":"appear","thing":"valet's keys"},{"move":"pose","thing":"valet","pose":"grip"}]}
               ]
             }
@@ -527,7 +526,7 @@
           "together": [
             {
               "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47],"pose":"point"},
+                {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47],"pose":"point","hurry":true},
                 {"move":"reach","thing":"right arm","inFront":[0.115,-0.085,0.47],"hurry":true},
                 {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47]},
                 {"move":"reach","thing":"right arm","inFront":[0.115,-0.085,0.47],"hurry":true},
@@ -1353,7 +1352,14 @@
         {
           "together": [
             {"move":"look","at":[-1.9,2.7,5.6]},
-            {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43],"pose":"point","turn":0},
+            {
+              "inOrder": [
+                {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43],"pose":"point","turn":0},
+                {"pause":0.3},
+                {"move":"reach","thing":"right arm","inFront":[0.175,-0.13,0.43],"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43]}
+              ]
+            },
             {"speaker":"carter","line":"One second. I’m waitin’ on somebody."}
           ],
           "note": "one finger up, and his eyes on the ceiling"
@@ -1361,6 +1367,7 @@
         {
           "together": [
             {"speaker":"admirer","line":"Sir? I would move, sir."},
+            {"inOrder":[{"pause":0.35},{"move":"reach","thing":"right arm","inFront":[0.15,-0.07,0.46]}],"note":"higher still: not now"},
             {
               "inOrder": [
                 {"pause":0.8},
@@ -1688,11 +1695,34 @@
           "together": [
             {"speaker":"guard","line":"Do NOT swallow, sir. We can still restore it."},
             {"move":"look","at":[-18.9,1.3,4.5],"seconds":1.6},
-            {"inOrder":[{"pause":0.9},{"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29],"pose":"grip","turn":48}]}
+            {
+              "inOrder": [
+                {"pause":0.9},
+                {"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29],"pose":"grip","turn":48},
+                {"move":"reach","thing":"left arm","inFront":[0,-0.2,0.26],"hurry":true},
+                {"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29]},
+                {"move":"reach","thing":"left arm","inFront":[0,-0.2,0.26],"hurry":true},
+                {"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29]}
+              ]
+            },
+            {"inOrder":[{"pause":1.1},{"move":"reach","thing":"right arm","inFront":[0.2,-0.045,0.5],"turn":6},{"move":"reach","thing":"right arm","inFront":[0.17,-0.06,0.5],"turn":-8},{"pause":0.5},{"move":"reach","thing":"right arm","inFront":[0.2,-0.045,0.5],"turn":6},{"move":"reach","thing":"right arm","inFront":[0.17,-0.06,0.5],"turn":-8}]}
+          ],
+          "note": "he thumps his own chest, and waves with the other hand"
+        },
+        {
+          "together": [
+            {"speaker":"carter","line":"(choking) How… much?"},
+            {"inOrder":[{"move":"reach","thing":"left arm","inFront":[0,-0.18,0.27],"hurry":true},{"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29]}]},
+            {"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.2,-0.045,0.5],"turn":6},{"move":"reach","thing":"right arm","inFront":[0.17,-0.07,0.5],"turn":-6}]}
           ]
         },
-        {"speaker":"carter","line":"(choking) How… much?"},
-        {"speaker":"guard","line":"Six point two million."},
+        {
+          "together": [
+            {"speaker":"guard","line":"Six point two million."},
+            {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","inFront":[0,-0.17,0.28],"hurry":true},{"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29]}]}
+          ],
+          "note": "weaker now; at the price both hands stop"
+        },
         {"move":"face","face":"shocked"},
         {"pause":0.35},
         {
@@ -1971,7 +2001,7 @@
         {
           "together": [
             {"move":"reach","thing":"right arm","away":true},
-            {"move":"reach","thing":"left arm","inFront":[-0.03,-0.23,0.3],"pose":"grip","turn":52},
+            {"move":"reach","thing":"left arm","inFront":[-0.02,-0.16,0.31],"pose":"grip","turn":52},
             {"move":"look","at":[-13.4,0.7,15.6],"seconds":0.6}
           ],
           "note": "his hand goes to his chest"
