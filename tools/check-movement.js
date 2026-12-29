@@ -19,6 +19,7 @@ const isSomeone = ({ looks, views, idle }) => Boolean(looks.walk || looks.cross 
 export function watchMovement(problem) {
   const busy = new Map(); // what is being moved, and by which move until when
   let before = null; // where the view pointed a frame ago, and how fast it was turning
+  let lost = false; // nobody can say where the view is; it is said once, since all that follows comes from that
 
   /** A move begins. Its usual time is known for moves people make. */
   function starts(game, { beat, seconds, usual }) {
@@ -48,9 +49,10 @@ export function watchMovement(problem) {
   function frame({ stage, player }) {
     const { yaw, pitch, lean, body = yaw, eye } = stage.camera;
     const turning = busy.get('the view');
-    if (![yaw, pitch, lean, body, ...eye].every(Number.isFinite)) {
+    if (lost) return;
+    lost = ![yaw, pitch, lean, body, ...eye].every(Number.isFinite);
+    if (lost) {
       problem(`scene "${player.sceneId}": the view is not a number any more, so the game stands still${turning ? `. The last move that turned it is ${turning.what}` : ''}`);
-      before = null;
       return;
     }
     const now = { yaw, pitch, time: stage.time, scene: player.sceneId, speed: 0 };
