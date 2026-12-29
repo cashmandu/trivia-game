@@ -264,7 +264,7 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
 | `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 16, taller than her other hands. In the last two it is whole, but cut off where the front of her purse hides it | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `her purse` |
 | `carter-left-purse` | **A stand-in.** Her left glove with her own purse, a strip of 8: shut, the clasp gives, four with the flap going up, the last of them open, and two with the front bulging | `strip` of the arm `hand with the purse`, for the take `her purse` |
-| `carter-left-purse-inside` | What is behind a hand in that purse: the lining, the back and the flap that is up. The same 8 | `inside` of that `strip` |
+| `carter-left-purse-inside` | What is behind a hand in that purse: the lining, the back, the strap and the flap that is up. The same 8 | `inside` of that `strip` |
 
 ### Carter's legs
 

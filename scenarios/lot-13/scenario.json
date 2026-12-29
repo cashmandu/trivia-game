@@ -1185,23 +1185,23 @@
           "together": [
             {"move":"look","at":[-18.04,0.9,4.15],"note":"down at her purse"},
             {"inOrder":[{"pause":0.1},{"move":"reach","thing":"hand with the purse","inFront":[-0.12,-0.085,0.42],"turn":22}]},
-            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"right arm","inFront":[-0.088,-0.112,0.4],"pose":"pinch","turn":-30,"note":"to the clasp"}]}
+            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"right arm","inFront":[-0.073,-0.102,0.4],"pose":"pinch","turn":-30,"note":"to the clasp"}]}
           ]
         },
         {
           "together": [
             {"move":"act","take":"her purse","part":"opens"},
-            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[-0.016,-0.016,0.4],"turn":-40,"note":"up, along with the flap"}]}
+            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.025,0.012,0.4],"turn":-40,"note":"up, along with the flap"}]}
           ]
         },
-        {"move":"reach","thing":"right arm","inFront":[-0.12,-0.125,0.47],"pose":"take","turn":-90,"note":"in between the front and the back"},
+        {"move":"reach","thing":"right arm","inFront":[-0.133,-0.137,0.52],"pose":"take","turn":-90,"note":"in between the front and the back"},
         {"move":"act","take":"her purse","part":"feels about"},
         {
           "together": [
             {"move":"hide","thing":"right arm"},
             {"move":"act","take":"her purse","part":"a banana comes out"},
             {"inOrder":[
-              {"move":"reach","thing":"hand with the banana","inFront":[-0.08,-0.1,0.47],"turn":-90,"seconds":0},
+              {"move":"reach","thing":"hand with the banana","inFront":[-0.065,-0.105,0.47],"turn":-90,"seconds":0},
               {"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.03,0.46],"turn":8}
             ]},
             {"inOrder":[{"pause":0.45},{"move":"act","take":"her purse","part":"closes"},{"move":"reach","thing":"hand with the purse","away":true}]}
@@ -1239,23 +1239,23 @@
           "together": [
             {"move":"look","at":[-18.04,0.9,4.15],"note":"down at her purse"},
             {"inOrder":[{"pause":0.1},{"move":"reach","thing":"hand with the purse","inFront":[-0.12,-0.085,0.42],"turn":22}]},
-            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"right arm","inFront":[-0.088,-0.112,0.4],"pose":"pinch","turn":-30,"note":"to the clasp"}]}
+            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"right arm","inFront":[-0.073,-0.102,0.4],"pose":"pinch","turn":-30,"note":"to the clasp"}]}
           ]
         },
         {
           "together": [
             {"move":"act","take":"her purse","part":"opens"},
-            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[-0.016,-0.016,0.4],"turn":-40,"note":"up, along with the flap"}]}
+            {"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.025,0.012,0.4],"turn":-40,"note":"up, along with the flap"}]}
           ]
         },
-        {"move":"reach","thing":"right arm","inFront":[-0.12,-0.125,0.47],"pose":"take","turn":-90,"note":"in between the front and the back"},
+        {"move":"reach","thing":"right arm","inFront":[-0.133,-0.137,0.52],"pose":"take","turn":-90,"note":"in between the front and the back"},
         {"move":"act","take":"her purse","part":"feels about"},
         {
           "together": [
             {"move":"hide","thing":"right arm"},
             {"move":"act","take":"her purse","part":"a banana comes out"},
             {"inOrder":[
-              {"move":"reach","thing":"hand with the banana","inFront":[-0.08,-0.1,0.47],"turn":-90,"seconds":0},
+              {"move":"reach","thing":"hand with the banana","inFront":[-0.065,-0.105,0.47],"turn":-90,"seconds":0},
               {"move":"reach","thing":"hand with the banana","inFront":[0.1,-0.03,0.46],"turn":8}
             ]},
             {"inOrder":[{"pause":0.45},{"move":"act","take":"her purse","part":"closes"},{"move":"reach","thing":"hand with the purse","away":true}]}

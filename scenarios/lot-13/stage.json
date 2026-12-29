@@ -1369,7 +1369,7 @@
           "hidden": true,
           "art": "shared/art/carter-left-open.png",
           "limb": "shared/art/carter-arm-left.png",
-          "strip": {"art":"art/carter-left-purse.png","inside":"art/carter-left-purse-inside.png","frames":8,"size":[0.287,0.4217],"holds":[-0.009,0.072]}
+          "strip": {"art":"art/carter-left-purse.png","inside":"art/carter-left-purse-inside.png","frames":8,"size":[0.3913,0.4348],"holds":[-0.009,0.072]}
         },
         "gallery vaults": {"label":"Vaulted ceiling","shape":"model","size":[16.4,7.48,26],"at":[-19.2,0,20.2],"color":"#d2cec4","model":"models/gallery-vaults.json"},
         "spot tracks": {"label":"Tracks","shape":"model","size":[10.27,0.93,25.1],"at":[-19.2,5.5,20.2],"color":"#1b1a1b","model":"models/spot-tracks.json","covers":false},

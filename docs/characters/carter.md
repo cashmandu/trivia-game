@@ -29,7 +29,7 @@ Blonde. Black long-sleeved turtleneck of matte knit. Long shiny black gloves wit
 
 Both hands are hers to use. The right one does most things: handles, buttons, keys. A hand with something in it stays closed. What she only holds is drawn flat, with her hand round it: [how](../guides/animation.md#what-carter-holds).
 
-In Lot 13 she has **a purse of her own**, small, dark red with a gold clasp and a champagne lining. It isn't the handbag from the auction. She holds it in her left hand, and a banana comes out of it. It is a stand-in with its name on it until [its pictures](../../workshop/pictures/still-wanted.md#c33-to-c35-carters-purse) are here. See [her hands and arms](../guides/animation.md#carters-hands-and-arms).
+In Lot 13 she has **a purse of her own**, large, dark red with a gold clasp, a champagne lining and a short strap on gold rings. It isn't the handbag from the auction. She holds it in her left hand, and a banana comes out of it. It is a drawn stand-in until [its pictures](../../workshop/pictures/still-wanted.md#c33-to-c35-carters-purse) are here. See [her hands and arms](../guides/animation.md#carters-hands-and-arms).
 
 ## Pictures
 
