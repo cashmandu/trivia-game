@@ -43,7 +43,7 @@ The person on the feed has their portrait in the corner. `faces` are more pictur
 }
 ```
 
-They blink by themselves and talk during their own lines. The `face` move sets `worried`, `shocked` or `calm`, which stays until the next one or another room.
+They blink by themselves and talk during their own lines. The `face` move sets `worried`, `shocked`, `angry` or `calm`, which stays until the next one or another room.
 
 ### Scenes
 
@@ -206,7 +206,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `nod` | Someone nods, once: only their head goes down a little and comes back up. For a greeting, thanks or a yes, before or after their line and never during it. They need `eyes` |
 | `notice` | Someone looks round at the person on the feed, or at the place in `at`, for `stay` seconds: a head that turns after a loud voice. Give it to two or three people, not to everybody. Nothing waits for it |
 | `gesture` | Someone makes one of their own `gestures` now, such as a sip, instead of when they feel like it. `which` counts them from 1. Only from the side its pictures show. Nothing waits for it |
-| `face` | The person on the feed looks worried, shocked or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
+| `face` | The person on the feed looks worried, shocked, angry or calm in the portrait in the corner. See [A live portrait](#a-live-portrait) |
 | `reach` | A hand of the person on the feed goes to something and takes hold of it, with the whole arm behind it. See [Hands and arms](#hands-and-arms) |
 | `unlatch` | A hand opens a door or a lid by its handle: presses the handle, pushes or pulls, goes along and lets go. See [Hands and arms](#hands-and-arms) |
 | `give` | What is held up gives way under a weight that lands in it, and comes back up. Use it `together` for both hands and for what they caught, as soon as it lands: `{ "move": "give", "thing": "right arm" }`. The hands must be held up with `inFront` |

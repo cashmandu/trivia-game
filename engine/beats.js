@@ -27,20 +27,21 @@ export const beatTypes = {
   },
 
   // { "move": "fall", "thing": "piano", "onto": "camera" }
-  move(beat, { stage, sound, onMove }) {
+  move(beat, world) {
+    const { stage, onMove } = world;
     const move = moves[beat.move];
     if (!move) throw new Error(`There is no move called "${beat.move}"`);
     const settings = withDefaults(move, beat);
     const usual = move.pace?.(stage, settings); // seconds, for moves people make
     settings.seconds ??= usual;
     onMove?.({ beat, seconds: settings.seconds, usual });
-    const sounds = [...(move.sounds?.(stage, settings) ?? [])]; // each with the second it starts
+    const sounds = [...(move.sounds?.(stage, settings) ?? [])]; // each with the second it starts, and whether it loops
     const step = move.start(stage, settings);
     let elapsed = 0;
     if (settings.seconds > 0) step(0);
     return (seconds) => {
       elapsed += seconds;
-      while (sounds.length && sounds[0][0] <= elapsed) sound.play(sounds.shift()[1]);
+      while (sounds.length && sounds[0][0] <= elapsed) hear(world, ...sounds.shift().slice(1));
       step(settings.seconds > 0 ? Math.min(1, elapsed / settings.seconds) : 1);
       return elapsed >= settings.seconds - 1e-6;
     };
@@ -104,9 +105,9 @@ export const beatTypes = {
   // { "waitFor": "phone.answered" } remembers it if it already happened.
   waitFor: (beat, { desk }) => () => desk.happened.has(beat.waitFor),
 
-  // { "sound": "thud" }
-  sound(beat, { sound }) {
-    sound.play(beat.sound);
+  // { "sound": "thud" }, or { "sound": "audio/rain.mp3", "loops": true } until "loops" is false
+  sound(beat, world) {
+    hear(world, beat.sound, beat.loops);
     return () => true;
   },
 
@@ -128,6 +129,14 @@ export const beatTypes = {
   // { "pause": 0.5 }
   pause: (beat) => countdown(beat.pause),
 };
+
+/** Play a recording once, over and over from now on (loops is true), or no longer (it is false). */
+function hear({ sound, loops: going }, name, loops) {
+  if (loops === undefined) return sound.play(name);
+  if (loops === going.has(name)) return;
+  going[loops ? 'add' : 'delete'](name);
+  sound[loops ? 'loop' : 'fade'](name);
+}
 
 /** Which kind of beat this is, or undefined. */
 export const beatType = (beat) => Object.keys(beatTypes).find((type) => type in beat);

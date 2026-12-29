@@ -10111,6 +10111,7 @@
             "hold": {"art":"shared/art/carter-right-hold.png","frames":6,"holds":[-0.004,0.067]},
             "take": {"art":"shared/art/carter-right-take.png","frames":6,"holds":[-0.023,0.154]},
             "cup": {"art":"shared/art/carter-right-cup.png","frames":6,"holds":[0.005,0.074]},
+            "drum": {"art":"shared/art/carter-right-drum.png","frames":6,"holds":[-0.008,0.09]},
             "pen": {"art":"art/carter-right-keycard.png","holds":[-0.023,0.142]}
           }
         },
@@ -10203,6 +10204,11 @@
           "model": "models/sedan-lamps.json"
         },
         "headlight beam": {"label":"Beam","size":[0.1,0.1],"on":"suv","at":[0,0,-10],"hidden":true},
+        "taxi coming the other way": {"label":"Taxi","shape":"model","size":[2.2,1.7,4.62],"covers":[1.65,4.32],"at":[78,-0.13,-11.9],"facing":"east","color":"#1b1b1d","model":"models/parked-taxi.json","passes":true,"hidden":true},
+        "van coming the other way": {"label":"Van","shape":"model","size":[2.33,2.14,4.92],"covers":[1.78,4.62],"at":[188,-0.13,-11.9],"facing":"east","color":"#dedbd2","model":"models/parked-van.json","passes":true,"hidden":true},
+        "road ahead": {"label":"Where Carter looks while driving","size":[0.02,0.02],"on":"suv","at":[0.38,-0.42,-9.9],"color":"#000000","hidden":true},
+        "toward the mirror": {"label":"Where Carter looks for a glance in the mirror","size":[0.02,0.02],"on":"suv","at":[-2.2,0.75,-9.9],"color":"#000000","hidden":true},
+        "next lane": {"label":"Where Carter looks when somebody overtakes","size":[0.02,0.02],"on":"suv","at":[3.2,-0.3,-9.9],"color":"#000000","hidden":true},
         "small car": {
           "label": "Small car",
           "shape": "model",
@@ -12115,10 +12121,10 @@
         "lobby guest 8": {
           "label": "Guest",
           "size": [0.67,1.81],
-          "at": [5.1,10.35],
+          "at": [6.2,9.95],
           "color": "#65473a",
           "art": "art/guest-man-28.png",
-          "facing": 283,
+          "facing": 121,
           "views": {
             "quarter": "art/guest-man-28-quarter.png",
             "side": "art/guest-man-28-side.png",
@@ -12131,10 +12137,10 @@
         "lobby guest 9": {
           "label": "Guest",
           "size": [0.7,1.75],
-          "at": [6.1,10],
+          "at": [5.25,10.75],
           "color": "#373472",
           "art": "art/guest-woman-27.png",
-          "facing": 109,
+          "facing": 310,
           "views": {
             "quarter": "art/guest-woman-27-quarter.png",
             "side": "art/guest-woman-27-side.png",
@@ -12147,10 +12153,10 @@
         "lobby guest 10": {
           "label": "Guest",
           "size": [0.54,1.72],
-          "at": [5.95,10.8],
+          "at": [5.35,9.1],
           "color": "#c39137",
           "art": "art/guest-woman-29.png",
-          "facing": 30,
+          "facing": 213,
           "views": {
             "quarter": "art/guest-woman-29-quarter.png",
             "side": "art/guest-woman-29-side.png",

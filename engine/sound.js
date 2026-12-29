@@ -3,6 +3,8 @@
 
 import { sounds } from '../shared/sounds/index.js';
 
+const FADING = 1.5; // seconds until a loop that is over can't be heard any more
+
 export class Sound {
   constructor(files = new Map()) {
     this.files = files; // path to ArrayBuffer, loaded by assets.js
@@ -70,6 +72,18 @@ export class Sound {
     this.playing.delete(name);
   }
 
+  /** A loop dies away, as an engine does. */
+  fade(name) {
+    const found = this.playing.get(name);
+    if (!found) return;
+    const { currentTime } = this.context;
+    found.output.gain.setValueAtTime(found.output.gain.value, currentTime);
+    found.output.gain.linearRampToValueAtTime(0, currentTime + FADING);
+    clearInterval(found.repeat);
+    for (const node of found.nodes) node.stop(currentTime + FADING);
+    this.playing.delete(name);
+  }
+
   stopAll() {
     for (const name of [...this.playing.keys()]) this.stop(name);
   }
@@ -84,4 +98,4 @@ export class Sound {
 }
 
 /** For the checker and fast-forwarding, where nothing should be heard. */
-export const silence = { lengthOf: () => 0, play() {}, loop() {}, stop() {}, stopAll() {} };
+export const silence = { lengthOf: () => 0, play() {}, loop() {}, stop() {}, fade() {}, stopAll() {} };

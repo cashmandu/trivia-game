@@ -31,6 +31,8 @@ export default {
     rollingIn: { type: 'flag', about: 'true if it is already driving when this starts, such as at the start of a scene' },
     rollingOut: { type: 'flag', about: 'true if it drives on at the end, out of sight' },
     crashes: { type: 'flag', about: 'true if something stops it at the end, all at once: a wall, a gate, a street that gets too narrow' },
+    engine: { type: 'recording', about: 'a recording that loops while it is driving; it dies away as the vehicle brakes' },
+    brakes: { type: 'recording', about: 'the recording of it coming to a stop; it begins as it brakes' },
     speed: { type: 'number', about: 'how fast it goes, in kilometres an hour, for a car that is not at the usual 25; it brakes harder then, too' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual speed in town, or the one in "speed"' },
@@ -42,6 +44,14 @@ export default {
     const full = (ramps * top ** 2) / braking / 2; // metres it takes to get up to speed and to stop
     const usual = length >= full ? length / top + (ramps * top) / braking / 2 : ramps * Math.sqrt((2 * length) / braking / ramps); // or it never gets up to speed
     return usual / (settings.hurry ? 2 : 1);
+  },
+  recordings: ({ engine, brakes }) => [engine, brakes].filter(Boolean),
+  sounds(stage, settings) {
+    const { engine, brakes, seconds, hurry } = settings;
+    const { top, braking } = goingAt(settings);
+    const stops = !settings.rollingOut && !settings.crashes;
+    const from = stops ? Math.max(0, seconds - top / braking / (hurry ? 2 : 1)) : seconds;
+    return [...(engine ? [[0, engine, true]] : []), ...(engine && stops ? [[from, engine, false]] : []), ...(brakes ? [[from, brakes]] : [])];
   },
   start(stage, settings) {
     const { seconds, hurry } = settings;
