@@ -502,6 +502,20 @@ test('the needle of a speedometer points to how fast the van really goes, and th
   for (const [i, { revs }] of seen.entries()) assert.ok(!i || Math.abs(revs - seen[i - 1].revs) < 30, 'no needle jumps');
 });
 
+test('a car that is told its speed is that fast at once if it is driving already, and brakes in time', () => {
+  const stage = stageWith();
+  const van = stage.thing('van');
+  const beat = { move: 'drive', thing: 'van', to: [0, 130], rollingIn: true, speed: 65 };
+  const north = frames(stage, beat, () => van.at[2]);
+  const kmh = speeds(north).slice(1, -1).map((metres) => metres * 3.6);
+  assert.ok(Math.abs(kmh[0] - 65) < 1, `it starts at ${kmh[0]}`);
+  assert.ok(Math.max(...kmh) < 66);
+  assert.ok(Math.max(...kmh.slice(1).map((now, i) => kmh[i] - now)) < 2, 'and brakes hard, but gently enough to stay in its seat'); // 2 km/h in a picture are 6.7 metres a second in a second
+  near(van.at, [0, 0, 130]);
+  const time = (more) => moves.drive.pace(stageWith(), withDefaults(moves.drive, { ...beat, ...more }));
+  assert.ok(time({ speed: 40 }) > time({}) * 1.3 && time({ speed: undefined }) > time({}) * 2);
+});
+
 test('something already driving, or driving on, does not slow down for it', () => {
   const stage = stageWith();
   const north = frames(stage, { move: 'drive', thing: 'van', to: [0, 20], rollingIn: true, rollingOut: true }, () => stage.thing('van').at[2]);

@@ -41,7 +41,8 @@ for y0, y1 in ((0, round(0.3 * ppm)), (h - round(0.3 * ppm), h)):
 road[0] *= 0.5
 floor(-46, SOUTH, 46, NORTH, -DROP, color=TAR, art=save_art('street-road', road, 14), repeat=[10, WIDE])
 
-# --- markings, each a small picture with holes that repeats, so that they stay sharp
+# --- markings, each a small picture with holes that repeats, so that they stay sharp. Dashes come 4 m apart or more: at 12 pictures a
+# second a car at 65 km/h goes 1.5 m between two of them, and dashes closer than twice that would seem to stand still or run backwards
 def worn(wide, tall, marks, share, ppm=50):
     """White paint in the places in marks, each [x0, x1, y0, y1] in metres, with a little of it gone."""
     a = np.zeros((round(tall * ppm), round(wide * ppm)), bool)
@@ -49,7 +50,7 @@ def worn(wide, tall, marks, share, ppm=50):
     grit = blur(a.shape, 1) + 0.8 * blur(a.shape, 4); return hexa(PAINT) * (1 + 0.03 * blur(a.shape, 2))[..., None], a & (grit > np.quantile(grit, share))
 UP = 0.006 - DROP
 picture, solid = worn(5, 0.12, [[0.4, 2.4, 0, 0.12]], 0.03); centre = save_art('street-line', picture, 3, solid)
-picture, solid = worn(4, 0.12, [[k, k + 0.5, 0, 0.12] for k in range(4)], 0.03); dashes = save_art('street-dashes', picture, 3, solid)
+picture, solid = worn(4, 0.12, [[1, 3, 0, 0.12]], 0.03); dashes = save_art('street-dashes', picture, 3, solid)
 CROSSING = (-12.3, -4.7)
 for x0, x1 in ((-46, CROSSING[0]), (CROSSING[1], 46)):
     floor(x0, NORTH - 5.82, x1, NORTH - 5.70, UP, color=PAINT, art=centre, repeat=[5, 0.12])

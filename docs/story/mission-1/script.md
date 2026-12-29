@@ -26,7 +26,7 @@ After her last heart the punchline and the right answer are shown. Until then th
 
 ## Outside the museum
 
-*Night. Carter drives along a golden Gothic street, past a small car coming the other way, and parks the long black and tan sedan at the south curb.*
+*Night. Carter is driving already, fast, down a city street with lit shops and parked cars. She races past a small car coming the other way, into the golden Gothic street of the museum, brakes hard and parks the long black and tan sedan at the south curb.*
 
 **Carter:** So what am I picking up?
 

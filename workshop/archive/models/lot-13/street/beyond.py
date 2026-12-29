@@ -1,6 +1,7 @@
 """The city that the museum's street runs on into, at both ends. python3 asphalt.py calls it.
 
-Nobody ever gets there, so its light is painted on, and it needs no lamps. Seen from the museum, the street ends in hills.
+Nobody gets out there, so its light is painted on. Seen from the museum, the street ends in hills.
+Carter drives in from the east end, so the first DRIVEN metres of it have a side that looks away from the museum, too.
 u is how many metres something is beyond the old houses, side 1 is the north side of the street and -1 the south side, and out is how far something stands out from the front."""
 import math, random
 import numpy as np
@@ -12,7 +13,7 @@ mix = lambda a, b, t: text(hexa(a) * (1 - t) + hexa(b) * t)
 WARM, NIGHT, HAZE = np.array([1.0, 0.79, 0.5]), np.array([0.17, 0.18, 0.25]), '#2a3260'
 EDGE, SOUTH = 46, -19.5                    # where the old houses end, and where the fronts of the south side are
 CURBS, DROP = {1: -4.45, -1: -16.1}, 0.13  # as in asphalt.py
-SIDE_STREETS, END = ((14, 23), (60, 68)), 340
+SIDE_STREETS, END, DRIVEN = ((14, 23), (60, 68)), 340, 112
 BLOCKS = ((0, 14), (23, 60), (68, 112), (134, END)); SQUARE = (112, 134)
 WALLS = ['#cda56a', '#b9745a', '#d9c69c', '#a89f90', '#c48a5c', '#d3b27c', '#b98f76', '#c9b7a0', '#a9a27e']
 AWNINGS = ['#a8322e', '#2f6a55', '#d9c9a0', '#345a86', '#b8642c']
@@ -22,9 +23,10 @@ front_of = lambda side, out=0: (0 if side > 0 else SOUTH) - side * out
 
 
 class City:
-    def __init__(self, way, seed, fine):
-        """way: 1 for the east end, -1 for the west one. fine: whether the first houses are close enough to see their balconies."""
-        self.way, self.r, self.fine, self.parts, self.lamps, self.to, self.last = way, random.Random(seed), fine, {}, [], 'near', ''
+    def __init__(self, way, seed, fine, driven=0):
+        """way: 1 for the east end, -1 for the west one. fine: how many metres of houses are close enough to see their balconies.
+        driven: how many metres are seen from both sides, because a car comes through."""
+        self.way, self.r, self.fine, self.driven, self.parts, self.lamps, self.to, self.last = way, random.Random(seed), fine, driven, {}, [], 'near', ''
 
     # --- light and colour
     def x(self, u): return self.way * (EDGE + u)
@@ -34,8 +36,8 @@ class City:
             d = np.array([x - p[0], y - p[1], z - p[2]]); s = float(d @ d)
             if s < 900: near += strength * max(0, 0.35 + 0.65 * float(d @ np.array(n)) / (math.sqrt(s) or 1)) / (1 + s / 20)
         return NIGHT * (1 + 0.25 * n[1]) + WARM * min(1.15, near)
-    def hazy(self, c, u): return mix(c, HAZE, 0.75 * (1 - math.exp(-max(0, u) / 330)))
-    def tone(self, c, p, n): return mix(text(hexa(c) * self.light(p, n)), HAZE, 1 - math.exp(-max(0, abs(p[0]) - EDGE) / 330))
+    def hazy(self, c, u): return mix(c, HAZE, 0.75 * (1 - math.exp(-max(0, u - self.driven) / 330)))
+    def tone(self, c, p, n): return mix(text(hexa(c) * self.light(p, n)), HAZE, 1 - math.exp(-max(0, abs(p[0]) - EDGE - self.driven) / 330))
 
     # --- shapes
     def add(self, part): self.parts.setdefault(self.to, []).append(part)
@@ -46,11 +48,12 @@ class City:
         self.add({'skin': [[a.tolist(), b.tolist()], [d.tolist(), c.tolist()]], 'color': self.tone(color, (a + b + c + d) / 4, n) if lit else color, **more})
     def front(self, u0, u1, y0, y1, side, out, color, lit=True, **more):
         z = front_of(side, out); u = (u0, u1) if side * self.way > 0 else (u1, u0); self.quad([(self.x(u[0]), y0, z), (self.x(u[1]), y0, z), (self.x(u[1]), y1, z), (self.x(u[0]), y1, z)], (0, 0, -side), color, lit, **more)
-    def cheek(self, u, y0, y1, side, o0, o1, color, lit=True, **more):
-        """A piece of wall that looks back at the museum."""
-        a, b = front_of(side, o0), front_of(side, o1); self.quad([(self.x(u), y0, a), (self.x(u), y0, b), (self.x(u), y1, b), (self.x(u), y1, a)], (-self.way, 0, 0), color, lit, **more)
+    def cheek(self, u, y0, y1, side, o0, o1, color, lit=True, away=False, **more):
+        """A piece of wall that looks back at the museum, or away from it."""
+        a, b = front_of(side, o0), front_of(side, o1); self.quad([(self.x(u), y0, a), (self.x(u), y0, b), (self.x(u), y1, b), (self.x(u), y1, a)], (self.way if away else -self.way, 0, 0), color, lit, **more)
     def ledge(self, u0, u1, y0, y1, side, o0, o1, color):
         self.front(u0, u1, y0, y1, side, o1, color); self.cheek(u0, y0, y1, side, o0, o1, color)
+        if u1 <= self.driven: self.cheek(u1, y0, y1, side, o0, o1, color, away=True)
         a, b, y, up = front_of(side, o0), front_of(side, o1), *((y0, -1) if y0 > 1.6 else (y1, 1)); self.quad([(self.x(u0), y, a), (self.x(u1), y, a), (self.x(u1), y, b), (self.x(u0), y, b)], (0, up, 0), color)
 
     # --- houses
@@ -66,8 +69,10 @@ class City:
             p, q = (s - 1.7 + 3.4 * (k + i) / stripes for i in (0, 1)); own = '#e8dcc0' if k % 2 else c
             self.quad([(self.x(p), 2.75, a), (self.x(q), 2.75, a), (self.x(q), 3.35, b), (self.x(p), 3.35, b)], (0, 0.8, -side), own); self.front(p, q, 2.5, 2.75, side, out + 1.35, own)
         self.cheek(s - 1.7, 2.5, 2.8, side, out + 0.2, out + 1.35, c)
+        if s < self.driven: self.cheek(s + 1.7, 2.5, 2.8, side, out + 0.2, out + 1.35, c, away=True)
     def balcony(self, a, b, y, side, out, deep, stone, iron):
         self.ledge(a, b, y - 0.16, y, side, out, out + deep, stone); self.front(a, b, y, y + 0.92, side, out + deep, iron); self.cheek(a, y, y + 0.92, side, out, out + deep, iron)
+        if b <= self.driven: self.cheek(b, y, y + 0.92, side, out, out + deep, iron, away=True)
     def house(self, u0, u1, side, beside, fine):
         """beside: how high the house next to it is on the museum's side, which hides that much of its wall."""
         r, wide = self.r, u1 - u0; storeys = r.choice([3, 4, 4, 5] if u0 > 10 else [4]); top = 4.1 + 3.25 * storeys + r.uniform(0, 0.6); out = r.choice([0, 0.12, 0.25, 0.35])
@@ -104,14 +109,24 @@ class City:
                 self.front(s - 0.66, s + 0.66, y - 0.05, y + h + 0.12, side, out + 0.03, trim); self.front(s - 0.52, s + 0.52, y, y + h, side, out + 0.05, self.hazy(r.choice(LIT) if r.random() < 0.42 else DARK, u0), False)
                 if f < storeys - 1 and not long: self.balcony(s - 0.95, s + 0.95, y, side, out, 0.62, trim, iron)
             if long: self.balcony(u0 + 0.5, u1 - 0.5, y, side, out, 0.7, trim, iron)
-    def corner(self, u, side, top, color, out):
+    def corner(self, u, side, top, color, out, away=False):
         """The side of a house along a side street."""
-        wall = lambda a, b, y0, y1, c, lit=True, off=0.0: self.cheek(u - off, y0, y1, side, -a, -b, c, lit)
+        wall = lambda a, b, y0, y1, c, lit=True, off=0.0: self.cheek(u + off if away else u - off, y0, y1, side, -a, -b, c, lit, away)
         for a, b in ((-out, 3.5), (3.5, 8), (8, 15), (15, 26)):
             for lo, hi in ((0, 1.5), (1.5, 4.1), (4.1, 8), (8, top)): wall(a, b, lo, hi, color)
         for a in (1.6, 4.6, 7.6, 10.6, 14, 18, 22):
             for f in range(int((top - 4.4) // 3.25)): wall(a - 0.55, a + 0.55, 4.5 + 3.25 * f, 6.6 + 3.25 * f, self.hazy(self.r.choice([*LIT[:2], DARK, DARK, DARK]), u), False, 0.04)
         wall(0.8, 3.6, 0.5, 2.9, self.hazy('#f0c273', u), False, 0.05); wall(6, 7.4, 0, 2.7, '#4a3020', True, 0.05); wall(9.5, 12.5, 0.6, 2.8, self.hazy('#e0a552', u), False, 0.05)
+
+    def backs(self, row, side):
+        """The sides of a row of houses that look away from the museum: over the roof of the next house, where that stands further back, and along the side street."""
+        for (u, top, out, color), after in zip(row, [*row[1:], None]):
+            if after is None: self.corner(u, side, top, color, out, True); continue
+            if after[1] < top:
+                self.cheek(u, after[1], top, side, out - 9, out, mix(color, '#9aa0b8', 0.35), away=True)
+                for k in range(int((top - after[1]) // 3.2)):
+                    if self.r.random() < 0.7: o = self.r.choice([2.2, 5.4]); self.cheek(u + 0.05, after[1] + 1.2 + 3.2 * k, after[1] + 2.5 + 3.2 * k, side, -o - 0.45, -o + 0.45, self.hazy(self.r.choice([*LIT[:2], DARK]), u), False, True)
+            if after[2] < out: self.cheek(u, 0, min(top, after[1]), side, after[2], out, color, away=True)
 
     # --- what stands on the street
     def post(self, u, side):
@@ -124,45 +139,61 @@ class City:
             leaves = [self.tone(mix(green, c, 0.35), (x - self.way * 0.8, y, z), (-self.way, 0.2, 0)) for c in ('#26391f', '#6b8549', '#435e33')]
             self.add({'ball': [wide * k, 1.9 * k, wide * k], 'at': [x + r.uniform(-0.2, 0.2), y, z + r.uniform(-0.2, 0.2)], 'round': 7, 'steps': 4, 'color': leaves[2], 'speckle': leaves, 'grain': 0.22})
     def car(self, u, z, color, faces, lamps=False):
-        """faces: true if its front looks at the museum."""
+        """faces: true if its front looks at the museum. From behind it is a hatchback."""
         w, x, long, h, up = self.way, self.x(u), 4.1, 0.86, -DROP; quad = lambda points, n, c, lit=True: self.quad([(x + w * a, up + b, z + c) for a, b, c in points], n, c, lit)
         quad([(0, .28, -h), (0, .28, h), (0, .88, h), (0, .88, -h)], (-w, 0, 0), color); quad([(0, .88, -h), (0, .88, h), (.9, 1, h), (.9, 1, -h)], (-w * .1, 1, 0), color)
         quad([(.9, 1, .1 - h), (.9, 1, h - .1), (1.5, 1.45, h - .22), (1.5, 1.45, .22 - h)], (-w, .5, 0), '#39465c'); quad([(1.5, 1.45, .22 - h), (1.5, 1.45, h - .22), (3.1, 1.45, h - .22), (3.1, 1.45, .22 - h)], (0, 1, 0), color); quad([(.02, 0, .1 - h), (.02, 0, h - .1), (.02, .28, h - .1), (.02, .28, .1 - h)], (-w, 0, 0), '#0e0f12', False)
-        glow = ('#fff4cf' if lamps else '#8d8a80') if faces else ('#ff3a28' if lamps else '#6e1d1a')
+        front, back = '#fff4cf' if lamps else '#8d8a80', '#ff3a28' if lamps else '#6e1d1a'; ends = [(-.01, -w, front if faces else back)]
+        if u < self.driven:
+            quad([(long, .28, -h), (long, .28, h), (long, .95, h), (long, .95, -h)], (w, 0, 0), color); quad([(long, 0, .1 - h), (long, 0, h - .1), (long, .28, h - .1), (long, .28, .1 - h)], (w, 0, 0), '#0e0f12', False); quad([(3.7, .95, -h), (3.7, .95, h), (long, .95, h), (long, .95, -h)], (0, 1, 0), color)
+            quad([(3.1, 1.45, .2 - h), (3.1, 1.45, h - .2), (3.7, .95, h), (3.7, .95, -h)], (w, .8, 0), '#39465c'); ends.append((long + .01, w, back if faces else front))
         for s in (-1, 1):
             if (z > (CURBS[1] + CURBS[-1]) / 2) == (s < 0): quad([(0, .28, s * h), (long, .28, s * h), (long, .95, s * h), (0, .88, s * h)], (0, 0, s), color); quad([(.9, .95, s * h), (3.7, .95, s * h), (3.1, 1.45, s * (h - .2)), (1.5, 1.45, s * (h - .2))], (0, 0, s), '#2c3648'); [quad([(a - .32, 0, s * (h + .01)), (a + .32, 0, s * (h + .01)), (a + .32, .6, s * (h + .01)), (a - .32, .6, s * (h + .01))], (0, 0, s), '#17181c') for a in (.8, 3.2)]
-            quad([(-.01, .6, s * (h - .42)), (-.01, .6, s * (h - .08)), (-.01, .78, s * (h - .08)), (-.01, .78, s * (h - .42))], (-w, 0, 0), glow, False)
-    def traffic_light(self, u, z, shows):
-        x, w = self.x(u), -self.way; self.add({'loft': [[0, 0.16, 0.16], [2.3, 0.1, 0.1]], 'at': [x, 0, z], 'round': 6, 'steps': 1, 'color': '#1b1c20'})
-        for y0, y1, half, off, c in ((2.2, 3.2, .17, .1, '#14151a'), (2.84, 3.06, .11, .13, shows), (2.54, 2.76, .11, .13, '#4a3a14'), (2.24, 2.46, .11, .13, '#143a22')): self.quad([(x + w * off, y0, z - half), (x + w * off, y0, z + half), (x + w * off, y1, z + half), (x + w * off, y1, z - half)], (w, 0, 0), c, False)
+            for at, way, glow in ends: quad([(at, .6, s * (h - .42)), (at, .6, s * (h - .08)), (at, .78, s * (h - .08)), (at, .78, s * (h - .42))], (way, 0, 0), glow, False)
+    def traffic_light(self, u, z, red='#ff3b2a', green='#143a22', away=False):
+        x, w = self.x(u), self.way if away else -self.way; self.add({'loft': [[0, 0.16, 0.16], [2.3, 0.1, 0.1]], 'at': [x, 0, z], 'round': 6, 'steps': 1, 'color': '#1b1c20'})
+        for y0, y1, half, off, c in ((2.2, 3.2, .17, .1, '#14151a'), (2.84, 3.06, .11, .13, red), (2.54, 2.76, .11, .13, '#4a3a14'), (2.24, 2.46, .11, .13, green)): self.quad([(x + w * off, y0, z - half), (x + w * off, y0, z + half), (x + w * off, y1, z + half), (x + w * off, y1, z - half)], (w, 0, 0), c, False)
 
     # --- all of it
     def build(self):
         r = self.r; posts = [(u + (0 if side > 0 else 7), side) for u in (4, 26, 48, 72, 96, 138, 166, 200, 240, 290) for side in (1, -1)]
-        self.lamps = [(self.x(u), 4.3, CURBS[side] + side * 0.7, 1.25) for u, side in posts] + [(self.x((a + b) / 2), 4.5, z, 0.9) for a, b in SIDE_STREETS for z in (9, -28)]
+        self.lamps = [(self.x(u), 4.3, CURBS[side] + side * 0.7, 1.7 if u < self.driven else 1.25) for u, side in posts] + [(self.x((a + b) / 2), 4.5, z, 0.9) for a, b in SIDE_STREETS for z in (9, -28)]
         for u, side in posts: self.to = 'near' if u < 60 else 'far'; self.post(u, side)
         for side in (1, -1):
             for block, (a, b) in enumerate(BLOCKS):
-                self.to = 'near' if block < 2 else 'far'; fine = self.fine and block < 2; u, beside = a, 10.3 if block == 0 else 1e9
+                self.to = 'near' if block < 2 else 'far'; fine = b <= self.fine; u, beside, row = a, 10.3 if block == 0 else 1e9, []
                 while u < b - 0.1:
                     wide = r.uniform(8.5, 13) if block < 3 else r.uniform(13, 22); wide = b - u if b - u - wide < 7 else wide; top, out = self.house(u, u + wide, side, beside, fine)
                     if u == a and block: self.corner(u, side, top, self.last, out)
-                    u, beside = u + wide, top
+                    u, beside = u + wide, top; row.append((u, top, out, self.last))
+                if b <= self.driven: self.backs(row, side)
             for u in (9.5, 30, 36, 42, 54, 77, 84, 90, 102, 108, 114, 119, 124, 129): self.to = 'near' if u < 60 else 'far'; self.tree(u + (0 if side > 0 else 2.2), side)
         for u in (3, 8.6, 25, 30.4, 36.2, 47, 53, 70, 76, 82, 92, 98, 104):
             self.to = 'near' if u < 60 else 'far'
             for off, z, faces in ((0, CURBS[1] - 1.2, self.way > 0), (1.4, CURBS[-1] + 1.2, self.way < 0)):
                 if r.random() < 0.85: self.car(u + off, z, r.choice(PAINTS), faces)
-        ahead, coming = (-8.45, -11.95) if self.way < 0 else (-11.95, -8.45); self.to = 'near'; self.car(30, coming, '#3b3f46', True, True)
+        ahead, coming = (-8.45, -11.95) if self.way < 0 else (-11.95, -8.45); self.to = 'near'
+        if self.driven: self.car(43, ahead, '#c9c4b8', False, True)  # in the other lane: this end's own is kept free for whoever drives in
+        else: self.car(30, coming, '#3b3f46', True, True)
         if self.way < 0: self.car(9.2, ahead, '#d8c02c', False, True); self.car(3, ahead + 0.1, '#2f343c', False, True)  # they wait at the light
-        self.traffic_light(13.2, CURBS[1] + 0.5, '#ff3b2a'); self.traffic_light(23.6, CURBS[-1] - 0.5, '#ff3b2a')
+        self.traffic_light(13.2, CURBS[1] + 0.5); self.traffic_light(23.6, CURBS[-1] - 0.5)
+        if self.driven:  # green for whoever drives in
+            for a, b in SIDE_STREETS: self.to = 'near' if b < 60 else 'far'; self.traffic_light(b + 4.9, CURBS[1] + 0.5, '#3a1412', '#3dff8a', True)
+            self.to = 'near'
         x, w, z = self.x(27.5), -self.way, front_of(1, 0.95)  # the green cross of a chemist, as in every Spanish street, and a tall sign
         for a, b in ((0.16, 0.5), (0.5, 0.16)): self.quad([(x, 3.9 - b, z - a), (x, 3.9 - b, z + a), (x, 3.9 + b, z + a), (x, 3.9 + b, z - a)], (w, 0, 0), '#3dff8a', False)
         self.cheek(47, 5, 9.4, -1, 0.4, 1.1, '#e2553f', False)
-        self.to = 'far'; self.car(78, coming, '#c9c4b8', True, True); self.car(88, ahead, '#8e2f2a', False, True); self.car(150, coming, '#3b3f46', True, True)
+        if self.driven:
+            for a, b in ((0.16, 0.5), (0.5, 0.16)): self.quad([(x, 3.9 - b, z - a), (x, 3.9 - b, z + a), (x, 3.9 + b, z + a), (x, 3.9 + b, z - a)], (-w, 0, 0), '#3dff8a', False)
+            self.cheek(47, 5, 9.4, -1, 0.4, 1.1, '#e2553f', False, True)
+        self.to = 'far'
+        if not self.driven: self.car(78, coming, '#c9c4b8', True, True)
+        self.car(88, ahead, '#8e2f2a', False, True); self.car(150, coming, '#3b3f46', True, True)
         for block, (a, b) in enumerate(BLOCKS[:3]):
             self.to = 'near' if block < 2 else 'far'
             for u in range(a, b, 6): [self.quad([(self.x(u), -DROP, z), (self.x(min(b, u + 6)), -DROP, z), (self.x(min(b, u + 6)), 0, z), (self.x(u), 0, z)], (0, 0, -side), '#8f8b82') for side, z in CURBS.items()]
+            for side, z in CURBS.items():  # and where a sidewalk ends at a side street
+                if b <= self.driven: self.quad([(self.x(b), -DROP, z), (self.x(b), -DROP, front_of(side)), (self.x(b), 0, front_of(side)), (self.x(b), 0, z)], (self.way, 0, 0), '#8f8b82')
     def tower(self):
         """A bell tower over the roofs, lit from below."""
         self.to = 'horizon'; x, z = self.x(96), 13; gold = lambda k: text(hexa('#e0b268') * k)
@@ -189,7 +220,7 @@ class City:
                 for m in (a0 - 4.4, a1 + 0.8): crossing = (U > m) & (U < m + 3.6); marks = (marks & ~crossing) | (crossing & ((v % 1.0) < 0.5))
             a[marks] = hexa('#d6d2c6')
         if kind == 'walk' and u0 < 60: a *= np.where((U % 1.8 < 0.2) | (Z % 1.2 < 0.13), 0.86, 1)[..., None]
-        a = a * (NIGHT * 1.25 * np.array([1.0, 0.92, 0.74]) + WARM * np.minimum(1.15, near)[..., None]) * (0.55 + 0.45 * np.clip(us / 16, 0, 1))[None, :, None]; far = (1 - np.exp(-us / 330))[None, :, None]; a = a * (1 - far) + hexa(HAZE) * far
+        a = a * (NIGHT * 1.25 * np.array([1.0, 0.92, 0.74]) + WARM * np.minimum(1.15, near)[..., None]) * (np.ones(w) if self.driven else 0.55 + 0.45 * np.clip(us / 16, 0, 1))[None, :, None]; far = (1 - np.exp(-np.maximum(0, us - self.driven) / 330))[None, :, None]; a = a * (1 - far) + hexa(HAZE) * far
         x = sorted((self.x(u0), self.x(u1))); return {'area': tidy_area(x[0], z0, x[1], z1), **({} if kind == 'walk' else {'height': -DROP}), 'color': base, 'art': save_art(name, a[:, ::-1] if self.way < 0 else a, 20), 'glow': True}
 
 
@@ -199,14 +230,16 @@ tidy_area = lambda *numbers: [int(n) if n == int(n) else round(n, 3) for n in nu
 def build(road, sidewalk):
     """The models, and what goes into stage.json: things and floors."""
     things, floors = {}, []
-    for way, end, seed, fine in ((-1, 'west', 5, True), (1, 'east', 11, False)):  # the east end only ever shows in the mirrors of the car
-        city = City(way, seed, fine); city.build(); city.hills()
+    for way, end, seed, fine, driven in ((-1, 'west', 5, 60, 0), (1, 'east', 11, DRIVEN, DRIVEN)):  # behind DRIVEN the east end only ever shows in the mirrors of the car
+        city = City(way, seed, fine, driven); city.build(); city.hills()
         if way < 0: city.tower()
         for name, parts in city.parts.items():
             points = np.array([p for part in parts for row in part.get('skin', []) for p in row] + [part['at'] for part in parts if 'at' in part]); low, high = points.min(0), points.max(0)
             middle = np.array([round((low[0] + high[0]) / 2, 2), -0.2, round((low[2] + high[2]) / 2, 2)]); size = [2 * (high[0] - middle[0]) + 4, high[1] + 18, 2 * (high[2] - middle[2]) + 4]; move = lambda p: (np.array(p) - middle).tolist()
             save_model(f'street-{end}-{name}', f'The city at the {end} end of the museum\'s street.', size, [{**part, 'skin': [[move(p) for p in row] for row in part['skin']]} if 'skin' in part else {**part, 'at': move(part['at'])} for part in parts])
             things[f'{end} end of the street, {name}'] = {'label': 'City', 'shape': 'model', 'size': [round(float(s), 3) for s in size], 'at': [float(m) for m in middle], 'color': '#c2a472', 'model': f'models/street-{end}-{name}.json', 'covers': False, 'glow': True}
+        for i, (x, y, z, _) in enumerate(lamp for lamp in city.lamps if abs(lamp[0]) < EDGE + driven and CURBS[-1] - 1 < lamp[2] < CURBS[1] + 1):  # real ones, that light nothing but the car and the first of the old houses
+            things[f'{end} lamp {i + 1}'] = {'label': 'Street lamp', 'shape': 'box', 'size': [0.01, 0.01, 0.01], 'at': [x, y, round(z, 2)], 'color': '#ffdca8', 'glow': True, 'covers': False, 'light': {'reach': 18, 'strength': 1.05, 'up': 0.1}}
         floors.append(city.ground(0, END, CURBS[-1], CURBS[1], 'road', f'street-{end}-road', road))
         for i, (a, b) in enumerate(((0, 14), (23, 60), (68, 112), (112, END))): floors += [city.ground(a, b, CURBS[1], 0.3, 'walk', f'street-{end}-north-{i + 1}', sidewalk), city.ground(a, b, SOUTH - 0.3, CURBS[-1], 'walk', f'street-{end}-south-{i + 1}', sidewalk)]
         for i, (a, b) in enumerate(SIDE_STREETS): floors += [city.ground(a, b, CURBS[1], 27, 'side', f'street-{end}-side-north-{i + 1}', road), city.ground(a, b, -46, CURBS[-1], 'side', f'street-{end}-side-south-{i + 1}', road)]
