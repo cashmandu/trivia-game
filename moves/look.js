@@ -9,23 +9,25 @@ export default {
   about: 'The person on the feed turns to look at something without moving.',
   settings: {
     at: { type: 'place', required: true, about: 'what to look at' },
+    lean: { type: 'number', about: 'degrees their head ends up tilted to the right; 90 is on its side, and less than 0 is to the left' },
     hurry: { type: 'flag', about: 'true for twice the usual pace' },
     seconds: { type: 'seconds', about: 'leave out for the usual pace' },
   },
-  pace(stage, { at, hurry }) {
+  pace(stage, { at, hurry, lean }) {
     const { camera } = stage;
     const { yaw, pitch } = facing(camera, stage.place(at), camera.yaw);
-    return turnTime(Math.hypot(turnBetween(0, yaw - camera.yaw, 1), pitch - camera.pitch), hurry);
+    return turnTime(Math.hypot(turnBetween(0, yaw - camera.yaw, 1), pitch - camera.pitch, (lean ?? camera.lean) - camera.lean), hurry);
   },
-  start(stage, { at }) {
+  start(stage, { at, lean }) {
     const { camera } = stage;
-    const from = { yaw: camera.yaw, pitch: camera.pitch };
+    const from = { yaw: camera.yaw, pitch: camera.pitch, lean: camera.lean };
     let { yaw } = from; // of the target, which may move
     return (t) => {
       const target = facing(camera, stage.place(at), yaw);
       yaw = turnBetween(yaw, target.yaw, 1);
       camera.yaw = between(from.yaw, yaw, smooth(t));
       camera.pitch = between(from.pitch, target.pitch, smooth(t));
+      if (lean !== undefined) camera.lean = between(from.lean, lean, smooth(t));
     };
   },
 };

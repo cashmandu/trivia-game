@@ -24,7 +24,7 @@ It is made by three people, Cashus, Garret and Granite, each with a Claude of th
 6. **Everything that changes while the game runs lives in `Stage.state`** and is plain data. No clock, no `Math.random` in there. [Why](guides/mechanics.md#from-files-to-picture).
 7. **Claude draws no people and no places.** Ask for pictures, all of a person's at once. Until they arrive, things show as boxes with labels, and the game is playable. [How](guides/pictures.md).
 8. **People are calm.** Only what acts changes from one picture to the next. This went wrong once and is now the first rule of [animation](guides/animation.md).
-9. **Nothing gives an answer away**, and every wrong answer has a disaster of its own.
+9. **Nothing gives an answer away**, and every wrong answer has a disaster of its own. In Lot 13 it costs one of three hearts, so each disaster has two endings: [Hearts](../scenarios/README.md#hearts).
 10. **Check with your eyes.** `npm run ready` finds mistakes, not ugliness. Film the scene and look at it.
 
 And whatever you have fine-tuned by hand, [pass it on](standard.md#pass-on-what-you-learned), so that the next scene starts with it.

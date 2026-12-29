@@ -18,7 +18,7 @@ One page about the first mission. Every line and every outcome is in the [whole 
 
 ## What happens
 
-Carter parks outside the museum, gives the car keys to a valet and walks into a very fancy lobby. The gala is upstairs, and her invite is under the name Cornucopia Vanderschnoot, so she has to get past the concierge at the reception. They have heard that a spy is coming tonight, and greet every guest in another language to catch them. He looks her up on his computer, and a small machine on the counter pushes out her key card for the elevator. On the way up she asks the Director who Cornucopia Vanderschnoot is, whether Lot 13 is shoes, and why she was picked. Then the doors open, and in the museum hall a rich admirer bothers her. The Director sends her to look at some art, so that nobody asks what she is doing there, and in a hallway full of paintings she eats a banana that was taped to a white canvas. In the next room a baron and a baroness make her do their sums. The Director's informant calls: whatever they are after waits behind one of four doors, each named after a painter. The right door leads through a gallery to a dealer, who hires Carter as a restorer and lets her into the auction.
+Carter parks outside the museum with a little lamp lit in her dashboard, gives the car keys to a valet and walks into a very fancy lobby. The gala is upstairs, and her invite is under the name Cornucopia Vanderschnoot. She would like to know what a cornucopia is. Then she has to get past the concierge at the reception. They have heard that a spy is coming tonight, and greet every guest in another language to catch them. He looks her up on his computer, and a small machine on the counter pushes out her key card for the elevator. On the way up she asks the Director who Cornucopia Vanderschnoot is, whether Lot 13 is shoes, and why she was picked. Then the doors open, and in the museum hall a rich admirer bothers her. The Director sends her to look at some art, so that nobody asks what she is doing there, and in a hallway full of paintings she eats a banana that was taped to a white canvas. In the next room a baron and a baroness make her do their sums. The Director's informant calls: whatever they are after waits behind one of four doors, each named after a painter. The right door leads through a gallery to a dealer, who hires Carter as a restorer and lets her into the auction.
 
 On the stage is a green handbag, the only one ever made. The baroness's dog runs off with it. The Director goes quiet for a moment, then carries on.
 
@@ -26,20 +26,23 @@ Then come the last four lots: a piano, a clock, a crocodile and a tanning bed. T
 
 ## The questions
 
-Seven questions. A wrong answer kills Carter, except at the three marked "nobody dies", where the conversation just gets worse.
+Nine questions, and three hearts. A wrong answer costs Carter a heart, and she gets away with it. With her last heart the same mistake kills her, and the player starts that part of the evening again: the car, the gala or the salon. One heart comes back after question 2, and question 3 takes all of them at once. [The rules](../../decisions.md#three-hearts-in-lot-13).
 
-| # | Where | Question | Right answer | Timer | When it goes wrong |
-| --- | --- | --- | --- | --- | --- |
-| 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening madam, what is your name? | None | He types her answer in as her name. She isn't on the list, so he takes her for a spy and shoots her |
-| ½ | Museum hall, upstairs | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | Nobody dies. The admirer despises her |
-| ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | Nobody dies. The guard corrects her |
-| ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | Nobody dies. The couple take her for rich, or thick |
-| 1 | Four-door room | Who painted the melting clocks? | C. Salvador Dalí | None | A marble head, a sunflower saw blade, or piranhas |
-| 2 | Conservation salon | What gave Dalí the idea for melting watches? | B. Camembert cheese | None | Rolled in canvas, shredded in a paper press, or put to sleep |
-| 3 | Auction | Which lot is XLIV? | D. Lot 44 | 10 seconds | A piano, a clock with explosives, a crocodile, or the Curator's hand |
+| # | Where | Question | Right answer | Timer | With a heart to spare | Her last heart |
+| --- | --- | --- | --- | --- | --- | --- |
+| −2 | In the car | What does that light mean? (a little horseshoe with an exclamation mark) | C. Low tire pressure | None | Her head on the horn, her head on the roof, or an airbag | Can't happen yet |
+| −1 | Lobby | What is a cornucopia? | A. A horn full of fruit and flowers | None | She waltzes and slips, takes her gloves for a rash and faints, or sings until a glass globe comes down | Can't happen yet |
+| 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening madam, what is your name? | None | He types her answer in as her name. She isn't on the list, so he takes her for a spy and shoots, and hits the glass globe over her | He hits her |
+| ½ | Museum hall, upstairs | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | The admirer despises her | She backs away into the elevator, which isn't there |
+| ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | The guard corrects her, and she slips on the peel | The bulls he was talking about |
+| ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | The couple take her for rich, or thick | They hang her on the wall and turn her all four ways |
+| 1 | Four-door room | Who painted the melting clocks? | C. Salvador Dalí | None | The head lands nose to nose with her, the saw blade cuts her hair, or a piranha gets attached to her glove | A marble head, a sunflower saw blade, or piranhas |
+| 2 | Conservation salon | What gave Dalí the idea for melting watches? | B. Camembert cheese | None | Too heavy for the nail, out of the press without her nails, or awake again | Rolled in canvas, shredded in a paper press, or put to sleep |
+| 3 | Auction | Which lot is XLIV? | D. Lot 44 | 10 seconds | There is none: this one takes all her hearts | A piano, a clock with explosives, a crocodile, or the Curator's hand |
 
 ## Clues on the player's desk
 
+- **The lamp in the dashboard,** which stays lit on the feed while the question is up (question −2).
 - **The guest list** on the concierge's computer, of which one only sees the back (question 0).
 - **The informant's call and the invitation:** a melting clock over a branch (question 1).
 - **The auction catalogue:** XLIV circled in red, "13 is bad luck here. It's listed as this" (question 3).

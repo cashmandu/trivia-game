@@ -1,8 +1,10 @@
 # Lot 13
 
-The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more. Here Carter comes in through a lobby and takes an elevator up to the gala, and the admirer asks about a different capital city each time.
+The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more, but no hearts and not the two questions to warm up. Here Carter comes in through a lobby and takes an elevator up to the gala, and the admirer asks about a different capital city each time.
 
-Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there. After a wrong answer that kills her, the Director chooses to restart from the last line before that question or from the beginning.
+Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there.
+
+**Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
 
 **What the player must never be told:** what the tanning bed really is, or why the Director wants it. There are only hints, and each one has a harmless explanation. The Director is a little too interested in the handbag.
 
@@ -28,7 +30,39 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Exactly.
 
-*As she parks, a valet in an orange jacket comes out of the museum and waits at the end of the red carpet. She takes the key out of the ignition, climbs out, shuts the door and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. Then she walks up to him.*
+*She parks. A little orange lamp comes on in the dashboard, and she looks down at it.*
+
+**Carter:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark.
+
+## A question to warm up: the little lamp
+
+### What does that light mean?
+
+No timer. The room freezes. The clue is the lamp itself, which stays lit on the dashboard. Nobody can die here, because she has three hearts. After every answer she gets out of the car.
+
+- **A. Good luck**. Director: "It means good luck."
+  - Carter: "Aw. Thanks, car."
+  - A tire bursts, the front of the car drops, and her forehead lands on the horn. *She loses a heart.*
+  - Director: "That was low tire pressure, Carter. Now it’s no tire pressure."
+  - Carter: "So, not lucky."
+- **B. The heated seat is on**. Director: "That’s your heated seat."
+  - Carter: "Ooh. I love a warm seat." Steam rises around her. "Hot. Hot hot HOT!"
+  - She jumps up and hits her head on the roof. *She loses a heart.*
+  - Director: "It’s for low tire pressure, Carter. Your seat was on eleven."
+- **C. Low tire pressure** (correct). Director: "Your tire pressure is low."
+  - Carter: "Aw. It’s tired."
+- **D. The brakes are hot**. Director: "Your brakes are hot."
+  - Carter: "I should, like, check them."
+  - She stamps on the pedal, the car takes it for an accident, and the airbag hits her in the face. *She loses a heart.*
+  - Carter: "Mmf."
+  - Director: "The brakes are fine, Carter. It’s low tire pressure."
+  - Carter: "Okay, but it has, like, a pillow."
+
+**Punchline:** It’s a tire, cut through the middle. It has never once been a horseshoe. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+## The valet
+
+*A valet in an orange jacket has come out of the museum and waits at the end of the red carpet. Carter takes the key out of the ignition, climbs out, shuts the door and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. Then she walks up to him.*
 
 **Carter:** Hi! Good evening.
 
@@ -42,17 +76,53 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Valet:** Gracias, señora.
 
-**Director:** That was you.
-
 *Carter is already walking, up the red carpet and in through the open front door.*
 
 ## The lobby
 
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in without stopping, in a wide bend across the compass on the floor. The Director starts to talk as she comes through the front door, and everything up to “Obviously you, idiot.” is said on the way. She looks up at the globes, then left at two guests.*
+*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in, towards the compass in the middle of the floor. The Director starts to talk as she comes through the front door.*
 
-**Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.” Talk to the receptionist.
+**Director:** That was you.
 
-*She looks over at the concierge.*
+*She looks up at the globes.*
+
+**Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.”
+
+*She stops on the compass, under the globes.*
+
+**Carter:** Cute. What’s a cornucopia?
+
+## A second question to warm up: her cover name
+
+### What is a cornucopia?
+
+No timer. The room freezes. Nobody can die here either. After every answer she walks on to the counter.
+
+- **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
+  - Carter: "So I’m, like, a snack."
+- **B. A ballroom dance**. Director: "It’s a ballroom dance."
+  - Carter: "Ooh, I can totally do that one."
+  - She waltzes once round the compass, on a floor that has just been polished: "And turn, and turn, and…" Her feet slip away and she lands on her back. *She loses a heart.*
+  - Carter: "I need, like, a partner."
+  - Director: "It’s a horn full of fruit, Carter."
+- **C. A skin rash**. Director: "It’s a skin rash."
+  - Carter: "Ew. Do I have it?"
+  - She holds up her hand in its black glove: "Oh my God. I’m turning into LEATHER." She faints. *She loses a heart.*
+  - Director: "Those are gloves, Carter. And it’s a horn full of fruit."
+- **D. A small trumpet**. Director: "It’s a small trumpet."
+  - Carter: "Like, toot toot?" Then, louder: "Toot toot TOOOOOT!"
+  - One of the glass globes over her starts to ring and swing. Carter: "Ooh, it’s clapping."
+  - It drops on her. *She loses a heart.*
+  - Carter: "Was I flat?"
+  - Director: "It’s a horn full of fruit, Carter."
+
+**Punchline:** The horn of plenty: fruit, flowers, all of it falling out. The Greeks say a goat started it. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+## To the counter
+
+*She walks on, with her eyes on the concierge.*
+
+**Director:** Talk to the receptionist.
 
 **Carter:** Roger roger.
 
@@ -64,7 +134,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Director:** Obviously you, idiot.
 
-*She turns back to the concierge and reaches the counter. He types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys.*
+*She turns back to the concierge and reaches the counter. He types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys. Everything up to “Obviously you, idiot.” is said before she gets there.*
 
 **Carter:** Hi! I’m here for the private party. The one upstairs.
 
@@ -106,7 +176,15 @@ The clue is his computer, which has the guest list on it, although she only sees
   - Carter: "Rude. I’m twenty-nine, I know I look a lot younger."
   - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
 
-*He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up. He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby.* Concierge: "Next, please."
+*He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up.*
+
+- **With a heart to spare:** She stumbles back until she stands under the glass globes. He fires and misses, and she goes over backwards.
+  - Carter: "He missed."
+  - One of the globes, which he did hit, drops on her. *She loses a heart.*
+  - Concierge, at his computer again: "Ah. Vanderschnoot, with a V. My apologies, madam."
+  - Carter, back on her feet: "It happens, like, all the time."
+  - He gives her the key card, as after the right answer.
+- **Her last heart:** He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. Concierge: "Next, please."
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, the list was on his side of the computer.
 
@@ -208,7 +286,7 @@ The clue is his computer, which has the guest list on it, although she only sees
 
 ### Where is *(that city)*?
 
-No timer. The room freezes. Nobody dies here: after every answer the story goes on to the hallway with the art. The city is one of ten, and each brings its own four countries:
+No timer. The room freezes. With a heart left, the story goes on to the hallway with the art after every answer. The city is one of ten, and each brings its own four countries:
 
 | City | A | B | C | D (correct) |
 | --- | --- | --- | --- | --- |
@@ -232,9 +310,16 @@ Whatever the Director says, Carter tells the guest: "Oh my God, I love that city
   - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
   - Director (scoffing), right after him: "Men."
 
-After every wrong answer the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
+After every wrong answer the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." *That costs her a heart.*
 
-**Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs. *(The game needs one, but never shows it, because no answer here ends the story.)*
+- **With a heart to spare:** Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
+- **Her last heart:** Carter: "Oh my God. I could, like, die."
+  - She backs away to the elevator with her eyes on him. The bell rings and the doors open behind her, but the elevator isn’t there.
+  - Carter: "Lobby, please."
+  - She takes one more step back and falls down the shaft, all the way to the ground floor.
+  - Director: "That was quick."
+
+**Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs.
 
 ## A little art
 
@@ -266,7 +351,7 @@ After every wrong answer the guest scoffs, walks back to his group and stays tur
 
 ### What did a banana taped to a wall sell for at auction in 2024?
 
-No timer. The room freezes. Nobody dies here: after every answer the story goes on to the four-door room.
+No timer. The room freezes. With a heart left, the story goes on to the four-door room after every answer.
 
 - **A. Less than $1**. Director: "Less than a dollar."
   - Carter: "Less than a dollar? It’s just a banana."
@@ -280,9 +365,18 @@ No timer. The room freezes. Nobody dies here: after every answer the story goes 
 - **D. $4.2 million**. Director: "Four point two million dollars."
   - Carter (whispering to the Director): "What the fuck." (out loud) "Four point two million?"
 
-After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my God." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family." Carter: "The old one was mushy anyways."
+After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my God." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family."
 
-**Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too. *(The game needs one, but never shows it, because no answer here ends the story.)*
+- **With a heart to spare:** Carter: "The old one was mushy anyways."
+  - She walks off and slips on the peel of the first banana. *She loses a heart.*
+  - Carter, on her back: "Ow. Who left THAT there?"
+  - Guard: "Madam. That was YOU."
+- **Her last heart:** Hooves come closer. Guard, taking his hand down: "They’re early."
+  - Three bulls charge down the hallway. *Until there is a picture of a bull, they are boxes with a label.*
+  - Carter: "Aw, cows!"
+  - They run her over.
+
+**Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too.
 
 *She walks on along the hallway and turns right, through the door in front of the velvet rope.*
 
@@ -312,7 +406,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
 
 ### How much did they spend in total?
 
-No timer. The room freezes. Nobody dies here, and the story goes on whatever the answer.
+No timer. The room freezes. With a heart left, the story goes on whatever the answer.
 
 - **A. $70.5 million** (correct). Director: "Seventy and a half million."
   - Carter: "Seventy and a half million. I did that in my head."
@@ -327,9 +421,18 @@ No timer. The room freezes. Nobody dies here, and the story goes on whatever the
 After every wrong answer:
 
 - Baroness: "She must be very rich."
-- Baron, after a sip: "Or just thick, darling."
+- Baron, after a sip: "Or just thick, darling." *That costs her a heart.*
+- **With a heart to spare:** the couple chat on, and the phone rings.
+- **Her last heart:** Baroness: "We’ll take her."
+  - Carter: "Take me where?"
+  - It goes dark for a moment. Then she hangs on a wall, and the Baron and the Baroness stand in front of her and look at her, as they did with the Pollock.
+  - Baron: "Hm." They turn her by a quarter.
+  - Baroness: "No." Another quarter, and she is upside down.
+  - Baron: "No." And another.
+  - Carter: "I’m, like, super dizzy."
+  - Baroness: "It’s no help."
 
-**Punchline:** Seventy and a half million, frames included. The frames have more depth. *(The game needs one, but never shows it, because no answer here ends the story.)*
+**Punchline:** Seventy and a half million, frames included. The frames have more depth.
 
 ## The informant calls
 
@@ -390,18 +493,24 @@ No timer. The room freezes.
   - A marble cubist head stands on a pedestal. Carter: "Oh my God, both his eyes are on me."
   - She looks round at the painting, the vase and a red button. Carter: "I think it’s interactive."
   - She presses the button and steps back. The head wobbles. Carter: "Aw, he’s falling for me."
-  - A spring under the head launches it straight at Carter. It shatters on her and knocks her flat.
+  - A spring under the head launches it straight at Carter.
+  - **With a heart to spare:** It knocks her down and lands on the floor in front of her, the right way up and nose to nose. *She loses a heart.* Carter: "Okay. Let’s just be friends."
+  - **Her last heart:** It shatters on her and knocks her flat.
 - **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
   - The walls glow with sunflowers. A brass STAND HERE sign points to a circle of light in front of a giant mechanical sunflower, so Carter stands there: "Oh my God, you got me flowers?"
   - It spins and folds out its petals one by one. Carter: "Loves me. Loves me not. Loves…"
-  - The petals are a saw blade. It drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
+  - The petals are a saw blade, and one of them falls off.
+  - **With a heart to spare:** Carter: "Ooh, you dropped one." She bends down for the petal just as the blade flies over her, and a lock of blonde hair sinks to the floor. *She loses a heart.* Carter: "Did I just get bangs?"
+  - **Her last heart:** The blade drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
 - **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
 - **D. Claude Monet**. Director: "Monet. Last door."
   - Carter walks onto a wooden bridge over a dark pond, under the wisteria. Carter: "Whoaaa, those are real fish!"
   - She looks closer. Carter: "Are those piranhas?"
   - The bridge drops a little, holds, then breaks apart under her, and the piranhas swarm.
-  - Carter, coming up for a moment as the water turns red: "Not my blowout!"
-  - They pull her back under.
+  - **With a heart to spare:** Carter, up to her neck in the pond: "Not my blowout!" *She loses a heart.* She has never swum faster. On the shore, one piranha still hangs on her glove. Carter: "It’s not going to work out." She throws it back.
+  - **Her last heart:** Carter, coming up for a moment as the water turns red: "Not my blowout!" They pull her back under.
+
+After any of the three, if she is still alive, she walks back into the four-door room. Director: "Third door, Carter. The melting ones." The question isn’t asked again.
 
 **Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
 
@@ -442,18 +551,26 @@ No timer. The room freezes.
   - The wall panels open and two rollers come out. They circle Carter, winding her in primed canvas until the view goes dark.
   - Carter, being wrapped: "Okay, this is, like, super slimming."
   - Carter, hung over the fireplace: "Do I at least look expensive?"
+  - **With a heart to spare:** The nail gives way, and she drops onto the floor. *She loses a heart.* Dealer: "Too heavy. And it was Camembert." Carter: "I’m, like, a hundred and ten pounds."
+  - **Her last heart:** She stays on the wall.
 - **B. Camembert cheese** (correct). Director: "Camembert cheese."
 - **C. A trouser press**. Director: "A trouser press."
   - Dealer: "A press. Mind your sleeves."
   - The painting sinks into its pedestal, which turns into a paper press.
   - Carter, reaching in: "Ooh, what’s this do?"
   - The press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
-  - Carter: "I just got my nails done!"
+  - Carter: "I just got my nails done!" *She loses a heart.*
+  - **With a heart to spare:** Dealer: "Paper tears, madam. Camembert runs." Carter: "So does my manicurist."
+  - **Her last heart:** The paper buries her.
 - **D. A long nap**. Director: "A long nap."
   - Dealer: "A nap. That nearly put me to sleep. Permit me to return the favour."
   - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
   - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
-  - Carter, in the dark: "Five more minutes."
+  - Carter, in the dark: "Five more minutes." *She loses a heart.*
+  - **With a heart to spare:** She wakes up on the floor, and the guard is back at his post. Dealer: "Camembert. The last one never woke up."
+  - **Her last heart:** She sleeps on.
+
+After any of the three, if she is still alive, he hires her all the same, and the question isn’t asked again.
 
 **Punchline:** Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. Her longest yet.
 
@@ -461,11 +578,15 @@ No timer. The room freezes.
 
 **Carter:** Camembert, obviously. And your painting is, like, way too close to the lamp.
 
-*The dealer lowers the loupe, leaves the lamp where it is and parts the red curtain.*
+*He tugs at his glove, lowers the loupe, leaves the lamp where it is and parts the red curtain. From here on it is the same after a wrong answer that she survived.*
 
 **Dealer:** You’re hired.
 
 **Carter:** Oh my God, do I get dental?
+
+**Dealer:** Naturally.
+
+*If one of her hearts is gone, one comes back.*
 
 *She goes through the curtain into the auction hall. A chandelier hangs over the aisle, the stage curtain is closed and THE LAST LOT is written over it. The buyer stands by the stage in a white jacket and a red carnation, with nothing in his hands.*
 
@@ -541,11 +662,15 @@ No timer. The room freezes.
 
 **Auctioneer:** Write the lot number on your paddle. Bids close at the bell.
 
+**Director:** Carter. This is the one that counts.
+
+*From here on all her hearts are at stake.*
+
 **Carter:** Ooh, I get a paddle. Which lot do I bid on?
 
 ### Which lot is XLIV?
 
-Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at Carter, again and again. XLIV stays visible.
+Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at Carter, again and again. XLIV stays visible. A wrong answer takes every heart she has left, and so does the timer.
 
 - **A. Lot 46**. Director: "Forty-six."
   - The auctioneer summons Carter up. The hoist pulls the piano higher while she walks.

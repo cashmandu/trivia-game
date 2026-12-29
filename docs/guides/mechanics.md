@@ -18,7 +18,7 @@ The player sits at a desk and never leaves it. On the big screen is a live view 
 | Pick up the phone, open or close a letter | Click it, or press space or enter |
 | Pause | Escape, or the Menu button in the corner. It also pauses when the tab is hidden |
 | Start from a checkpoint | Pick one in the menu, or under the mission on the start screen |
-| Restart after a disaster | Pick the last words before the question, or the beginning |
+| Restart after a disaster | Pick the last words before the question, or the beginning. In a mission with hearts, the beginning of the chapter in place of the question |
 
 ## The one big rule
 
@@ -73,6 +73,21 @@ A scenario is a set of named scenes. A scene plays its `beats` in order and then
 - `success` shows its `report`. `unfinished` is for a story that isn't written to the end yet.
 - A question where nobody dies has all its options lead on to the same later scene, through a scene of their own.
 
+### Hearts
+
+A mission can say `"hearts": 3`. Then a wrong answer costs one heart, and only the last one ends the run. Without it nothing changes.
+
+| What | How | Where |
+| --- | --- | --- |
+| The rules | A heart breaks when a `heart` beat says so. One question costs one at most. `all` puts every heart at stake in the next question. They are part of every checkpoint | `engine/hearts.js` |
+| Two endings for one disaster | The beat `spared` leaves the scene for another one if a heart will be left. Otherwise the scene plays on to the death | `engine/beats.js`, `Player.play` |
+| Where to start again | At the last scene with a `chapter`, with all hearts | `Player.tryAgain` |
+| How they look | A heart goes white in the picture of the blow, cracks, and its halves fall off the feed. The last one beats, faster while a timer runs. One that comes back fills up from the bottom | `interface/hearts.js` |
+| The sound | `shared/sounds/heart-breaks.mp3` and `heart-comes-back.mp3`, by themselves | |
+| Checking | The checker loses enough hearts on the way to play every ending. It names wrong answers that cost nothing, and endings nobody would ever see | `engine/autoplay.js` |
+
+How to write them: [Hearts](../../scenarios/README.md#hearts).
+
 ### Checkpoints
 
 The menu lists every scene of the right way through, and the last words before each question. There is a line for each question, with what follows it.
@@ -125,6 +140,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | Paper, leaves, feathers | `burst` and `shower` with `flutters`, `flutter` for one sheet | The air stops them at once, and they sink about a metre a second, turning over |
 | Something tips, swings, spins, rolls | `topple`, `swing`, `spin`, `tilt`, `ricochet`, `roll` | |
 | The person on the feed is knocked over | `tumble`, `keel`, `sink` | |
+| They get up again | `rise` | A line fits well before it, while they lie there |
 | The lens gets dark, wet, bloody, cracked or burnt | `cover` | |
 | A shot, lightning, headlights | `flash` | |
 | Something is held up to the lens | `hold` | For somebody else's hand or a map. Carter's own hands use `reach` |

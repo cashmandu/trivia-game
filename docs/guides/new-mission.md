@@ -110,6 +110,7 @@ A picture for the desk, the two side monitors, and every letter. Check that each
 ## Story rules
 
 - Every wrong answer has its own disaster, caused by that answer. Running out of time has its own too. A question where nobody dies is fine now and then, if the wrong answers lead to a different conversation.
+- **Decide first whether the mission has hearts,** as Lot 13 does. With them, write two endings for every wrong answer: how the person gets away with it, with the right answer said in passing, and how they die. Put two easy questions before the first one that should be able to kill, start a chapter every three to four minutes, and let the last question take all hearts. [How](../../scenarios/README.md#hearts).
 - The reply sounds just as confident, right or wrong.
 - The situation raises the question before the panel appears.
 - The clue is on the player's desk.
@@ -127,7 +128,7 @@ Start with `npm run ready -- <name> --everything`. It runs every check there is 
 - [ ] `node workshop/tools/quick-check.mjs <name>` says "every route plays" with nothing to fix
 - [ ] The tests pass
 - [ ] Played once in the browser, all the way, with the browser's console open and no red lines in it. No browser? Say so in the pull request, and somebody else does it
-- [ ] Every wrong answer chosen once. Every timer run out once
+- [ ] Every wrong answer chosen once. Every timer run out once. With hearts: once with a heart to spare, and once with the last one
 - [ ] After each disaster, both ways back work: from the last words, and from the beginning
 - [ ] Letters opened and closed during a question. The phone picked up late
 - [ ] Escape pauses and goes on, also in the middle of a line and during a timer
