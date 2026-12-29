@@ -32,6 +32,7 @@ const SMALL = 0.6; // metres; things up to this size are handled, not driven or 
 const CLOSE = 3; // metres from Carter; from further away nobody sees where a small thing goes
 const JUMP = 0.15; // metres in one picture for a thing that rests before and after
 const SWAPS = 0.3; // metres between two things of which one takes the other's place
+const PIECES = 10; // loose bits that fly up around a thing as it goes; then it broke, and nobody wonders where it is
 const REACH = 1.6; // metres from a door to somebody who could have opened it
 const SHORT = 0.03; // metres between the fingers and what they are on; from this on one sees the gap
 const JUST_BEGUN = 0.3; // seconds of a scene in which things are put in their places
@@ -191,13 +192,19 @@ function watch(stage, seconds, { scene, before: [one, two, three] }) {
     const [came, went] = [[...things].filter(([thing]) => !one.shown.has(thing)), [...one.things].filter(([thing]) => !shown.has(thing))];
     const swapped = ([, at], others) => others.some(([, other]) => far(at, other) < SWAPS); // one takes the place of another
     for (const one of came) if (!swapped(one, went)) note(scene, `${one[0]} pops up in plain sight`, seconds);
-    for (const one of went) if (!swapped(one, came)) note(scene, `${one[0]} vanishes in plain sight`, seconds);
+    for (const one of went) if (!swapped(one, came) && !broke(stage, one[0])) note(scene, `${one[0]} vanishes in plain sight`, seconds);
   }
   for (const [thing, at] of three ? things : []) {
     const [a, b, c] = [one, two, three].map((earlier) => earlier.things.get(thing));
     if (a && b && c && far(a, b) > JUMP && far(at, a) < JUMP / 3 && far(b, c) < JUMP / 3) note(scene, `${thing} jumps ${Math.round(far(a, b) * 100)} cm in one picture`, seconds - 1 / FRAMES_PER_SECOND);
   }
   return [{ roomName: stage.roomName, at: [...stage.camera.at], things, shown }, one, two];
+}
+
+/** Whether a thing that has just gone flew to pieces, in a `burst` where it was. */
+function broke(stage, name) {
+  const at = place(stage.things.get(name), [0, 0, 0]);
+  return stage.bits.filter((bit) => !bit.landed && far(bit.at, at) < 2 * SWAPS).length >= PIECES;
 }
 
 /** Everyone's still pictures that have one with a moving mouth, side by side with its first picture. */

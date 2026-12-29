@@ -76,7 +76,7 @@ These are the game. Keep them whether the pictures are pixels, ink drawings, pap
 6. **Calm people.** All of [the animation rules](animation.md): only what acts changes, one person keeps one face and one outfit, few poses, held.
 7. **A question freezes the room or it has a visible timer.** The panel and the subtitles share one place at the bottom.
 8. **Nothing gives an answer away.** Same voice, same confidence, right or wrong.
-9. **Every wrong answer has a disaster of its own**, seen from its cause to its end, and then one dry line.
+9. **Every wrong answer has a disaster of its own**, seen from its cause to its end, and then one dry line. In a mission with hearts it costs one of them, and only the last one ends the run.
 10. **Light has a source.**
 11. **Clues are on the desk.**
 12. **It runs smoothly** on an ordinary laptop, without installing anything.
