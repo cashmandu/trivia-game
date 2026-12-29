@@ -12,6 +12,7 @@ import { elsewhere, feel, jolt, lands } from './lifelike.js';
 import { isSomeone, speak, startle } from './body.js';
 import { changeOf, wayOf } from './looks.js';
 import { asDealt, deal } from './mixes.js';
+import { cruiseOn } from './endless.js';
 import { facingOf, isShown, mount, roomNow } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { enterTunnel, flyThrough, tunnelOf } from './tunnel.js';
@@ -376,6 +377,7 @@ export class Stage {
     if (pieces.length) flyOn(pieces, this.solids(), seconds, { ground: (at) => this.groundUnder(at), water: (at) => surfaceOver(this.room, at[0], at[2]) });
     if (this.flight) flyThrough(this.flight, tunnelOf(this.rooms[this.flight.room]), seconds);
     rideOn(this, (thing, point) => place(thing, point, this.camera), seconds);
+    cruiseOn(this, seconds); // after that, as the moves do: what gives feels it a frame later
     swimOn(this, seconds);
     liven(this, seconds);
     this.puffs = driftOn(this.puffs, seconds, { ground: (at) => this.groundUnder(at), roof: (at) => this.roofOver(at) });
@@ -480,6 +482,8 @@ function makeThing(name, def) {
     with: null, // what it comes and goes with
     during: def.during ?? null, // the pose, or poses, of whom it is with that it is only there for
     part: def.part ?? null, // what it does as a part of a vehicle
+    cruises: null, // how fast it keeps driving on, and how far it has got; see endless.js
+    passes: def.passes ?? false, // for what stands along the endless part of a room, and goes along when somebody starts over
     fastest: def.fastest ?? null, // for the needle of a dial, the kilometres an hour at the far end of that dial
     gears: def.gears ?? null, // for the needle of a rev counter, the kilometres an hour at which the car changes up out of each gear
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own

@@ -49,13 +49,18 @@ export default {
     const bend = route(stage, settings);
     const { top, braking } = goingAt(settings);
     const parts = partsOf(stage, vehicle);
+    const cruised = Boolean(vehicle.cruises); // it goes on from there
+    vehicle.cruises = null;
     const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
     const ramp = ends ? Math.min(LONGEST_RAMP / ends, top / braking / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
     const stopping = settings.crashes ? Math.min(0.5, (2 * CRUSH) / bend.length) : settings.rollingOut ? 0 : ramp;
     const base = wheelbase(vehicle, parts);
     const from = parts.map(({ mount, roll }) => ({ roll, yaw: mount.yaw }));
     const straight = parts.map(({ mount }, i) => (mount.straight ??= from[i].yaw));
-    parts.forEach((part) => (part.rests ??= part.roll));
+    parts.forEach((part) => {
+      part.rests ??= part.roll;
+      if (cruised) part.spin = 0;
+    });
     const metres = (t) => journey(t, settings.rollingIn ? 0 : ramp, stopping) * bend.length;
     let { yaw } = vehicle;
     return (t) => {
@@ -66,7 +71,7 @@ export default {
       const shown = t < 1 || settings.rollingOut ? speed * 3.6 : 0; // kilometres an hour
       yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
       vehicle.yaw = yaw;
-      const held = settings.rollingIn ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
+      const held = settings.rollingIn && !cruised ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
       const steer = toDegrees(Math.atan(base * bend.curve(along))); // more than 0 is to the right
       parts.forEach((part, i) => {
         if (part.part === 'steering wheel') {
@@ -74,12 +79,10 @@ export default {
           return;
         }
         if (part.part === 'needle') {
-          part.roll = part.rests - (climbOf(part, shown) ?? Math.min(FULL, speed * NEEDLE));
+          part.roll = needleAt(part, shown, speed);
           return;
         }
-        // A wheel on the left turns the other way round, as seen from its own side.
-        const side = Math.sin(toRadians(straight[i])) > 0 ? -1 : 1;
-        part.roll = from[i].roll + side * toDegrees(along / (part.size[1] / 2));
+        part.roll = from[i].roll + sideOf(part) * toDegrees(along / (part.size[1] / 2));
         if (part.part === 'front wheel') part.mount.yaw = between(from[i].yaw, straight[i] + steer, held);
       });
       if (settings.crashes && t >= 1) stage.startle(noseOf(vehicle), 1);
@@ -89,6 +92,15 @@ export default {
 
 /** How fast it goes once it is up to speed, in metres a second, and how much of that it gains or loses each second. */
 const goingAt = ({ speed }) => (speed ? { top: speed / 3.6, braking: FIRMLY } : { top: SPEED, braking: BRAKING });
+
+/** How far the needle of a dial is turned at a speed in kilometres an hour. speed: the same in metres a second, for a needle that doesn't know its dial. */
+export function needleAt(part, shown, speed = shown / 3.6) {
+  part.rests ??= part.roll;
+  return part.rests - (climbOf(part, shown) ?? Math.min(FULL, speed * NEEDLE));
+}
+
+/** Which way round a wheel turns, as seen from its own side: on the left of a car the other way. */
+export const sideOf = ({ mount }) => (Math.sin(toRadians(mount.straight ??= mount.yaw)) > 0 ? -1 : 1);
 
 /** Degrees the needle of a dial has gone up from where it rests, at a speed in kilometres an hour, or null if it doesn't know its dial. */
 function climbOf({ fastest, gears }, speed) {
@@ -100,7 +112,8 @@ function climbOf({ fastest, gears }, speed) {
 const revsAt = (speed, gears) =>
   Math.min(1, gears.reduce((revs, top, i) => between(revs, speed / top, i && smooth(Math.max(0, Math.min(1, (speed - gears[i - 1]) / CHANGING + 0.5)))), speed / gears[0]));
 
-const partsOf = (stage, vehicle) => [...stage.things.values()].filter(({ part, mount }) => part && mount?.by === vehicle);
+/** The wheels, the steering wheel and the needles of a vehicle. */
+export const partsOf = (stage, vehicle) => [...stage.things.values()].filter(({ part, mount }) => part && mount?.by === vehicle);
 
 /** The place in the room of the front of a vehicle. */
 function noseOf({ at, yaw, size }) {
