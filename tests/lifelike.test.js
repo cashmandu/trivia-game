@@ -121,3 +121,10 @@ test('what they feel is plain data, and a cut leaves only their breath and their
   stage.standAt('here');
   assert.deepEqual([stage.camera.felt.at, stage.camera.felt.lean, stage.camera.felt.effort > 0], [[0, 0, 0], 0, true]);
 });
+
+test('an airbag knocks their head back as it opens, and a balloon does not', () => {
+  const blown = (settings) => play(stageWith({ things: { bag: { shape: 'box', size: [0.6, 0.6, 0.4], at: [0, 1.2, 0.6] } } }), { move: 'swell', thing: 'bag', from: 0.1, times: 1.1, seconds: 0.2, ...settings }, 1);
+  const shaken = (felt) => most(felt, ({ shaken: [up, aside] }) => Math.hypot(up, aside));
+  assert.ok(shaken(blown({ hits: true })) > 0.5);
+  assert.equal(shaken(blown({})), 0);
+});

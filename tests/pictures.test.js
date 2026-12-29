@@ -92,3 +92,24 @@ test('flying pieces with a picture are lit by the room', () => {
   assert.equal(brightest('#ffffff'), 255);
   assert.ok(brightest('#404040') < 100);
 });
+
+test('splinters of glass have three corners, spin and flash as they fly, and lie still on the floor', () => {
+  // One splinter in front of a black room, as the places it covers and the colours it shows.
+  const seen = (bit) => {
+    const stage = stageWith();
+    stage.bits = [{ color: '#d0b070', size: 0.5, velocity: [0, 0, 0], landed: false, seed: 3, form: 'shard', at: [0, 1.6, 3], ...bit }];
+    const { pixels } = draw(stage, {});
+    const bare = draw(stageWith(), {}).pixels;
+    const places = [...pixels.keys()].filter((i) => pixels[i] !== bare[i]);
+    return { places, paints: new Set(places.map((i) => pixels[i])) };
+  };
+  const square = seen({ form: undefined }).places.length;
+  const shards = Array.from({ length: 40 }, (_, seed) => seen({ seed }));
+  for (const { places } of shards) assert.ok(places.length > 0 && places.length < square * 0.6, `${places.length} pixels of the ${square} in a square`);
+  assert.ok(new Set(shards.map(({ places }) => places.join())).size > 35, 'no two alike');
+  assert.ok(new Set(shards.flatMap(({ paints }) => [...paints])).size === 3, 'its own colour, a flash and a darker side');
+  const flying = [0, 0.05, 0.1, 0.15].map((up) => seen({ at: [0, 1.6 + up, 3] }).places.length);
+  assert.ok(new Set(flying).size > 2, `it turns over: ${flying}`);
+  const lying = { landed: true, at: [0, 0.02, 3] };
+  assert.deepEqual(seen(lying), seen(lying));
+});
