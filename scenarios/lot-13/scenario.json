@@ -2046,6 +2046,7 @@
           "together": [
             {"move":"tumble","to":[-20.27,5.04],"turns":0,"facing":66,"seconds":0.9},
             {"move":"topple","thing":"rope post 5","degrees":-24,"seconds":0.5},
+            {"move":"slide","thing":"rope post 5","to":[-20.35,0.065,4.25],"seconds":0.5,"note":"it tips over the edge of its foot, so the rest of it comes up"},
             {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","away":true,"hurry":true}]},
             {"inOrder":[{"pause":0.8},{"sound":"audio/body-thud.mp3"}]},
             {"inOrder":[{"pause":1},{"move":"look","at":[-20.33,3.35,3]}]}
@@ -2056,9 +2057,9 @@
             {"speaker":"carter","line":"Director. Tell my mother it was a shark."},
             {
               "inOrder": [
-                {"move":"topple","thing":"rope post 5","degrees":-29,"seconds":0.9},
-                {"move":"topple","thing":"rope post 5","degrees":-26,"seconds":0.8},
-                {"move":"topple","thing":"rope post 5","degrees":-33,"seconds":1}
+                {"together":[{"move":"topple","thing":"rope post 5","degrees":-29,"seconds":0.9},{"move":"slide","thing":"rope post 5","to":[-20.35,0.078,4.25],"seconds":0.9}]},
+                {"together":[{"move":"topple","thing":"rope post 5","degrees":-26,"seconds":0.8},{"move":"slide","thing":"rope post 5","to":[-20.35,0.07,4.25],"seconds":0.8}]},
+                {"together":[{"move":"topple","thing":"rope post 5","degrees":-33,"seconds":1},{"move":"slide","thing":"rope post 5","to":[-20.35,0.087,4.25],"seconds":1}]}
               ]
             }
           ],
@@ -2069,7 +2070,7 @@
             {"move":"drop","thing":"velvet rope 4","lean":80},
             {
               "inOrder": [
-                {"move":"topple","thing":"rope post 5","degrees":-70,"seconds":0.36},
+                {"together":[{"move":"topple","thing":"rope post 5","degrees":-70,"seconds":0.36},{"move":"slide","thing":"rope post 5","to":[-20.35,0.15,4.25],"seconds":0.36}]},
                 {
                   "together": [
                     {"heart":"lose"},
