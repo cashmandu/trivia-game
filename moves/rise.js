@@ -1,6 +1,6 @@
 import { turnBetween } from '../engine/camera.js';
 import { between, smooth } from './ease.js';
-import { headIn } from './head.js';
+import { turnTime } from './pace.js';
 
 const LOW = 0.62; // metres above lying that the eyes are once they sit or kneel
 const PUSHES_UP = 0.9; // seconds until then, at least
@@ -40,14 +40,13 @@ export default {
 
 function plan(stage, { to: place, look, hurry }) {
   const { camera } = stage;
-  const head = headIn(stage.room);
   const from = { at: [...camera.at], yaw: camera.yaw, pitch: camera.pitch, lean: camera.lean };
   const [x, , z] = place ? stage.place(place) : from.at;
   const to = [x, stage.room.spots?.[place]?.floor ?? stage.groundUnder([x, 0, z]) ?? 0, z];
   camera.at = to;
   const target = look ? camera.anglesTo(stage.place(look)) : { yaw: from.yaw, pitch: 0 };
   camera.at = from.at;
-  const first = Math.max(PUSHES_UP, head.seconds(Math.hypot(FEET + from.pitch, from.lean))) / (hurry ? 2 : 1);
-  const second = Math.max(STANDS_UP, head.seconds(Math.hypot(turnBetween(0, target.yaw - from.yaw, 1), target.pitch + FEET))) / (hurry ? 2 : 1);
+  const first = Math.max(PUSHES_UP, turnTime(Math.hypot(FEET + from.pitch, from.lean))) / (hurry ? 2 : 1);
+  const second = Math.max(STANDS_UP, turnTime(Math.hypot(turnBetween(0, target.yaw - from.yaw, 1), target.pitch + FEET))) / (hurry ? 2 : 1);
   return { from, to, target, first, second, seconds: first * (1 - FLOWS) + second };
 }
