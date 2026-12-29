@@ -36,7 +36,8 @@ What was decided, what was tried and turned down, and what is still open. It is 
 | A slight bob of 2.5 cm while walking (Granite) | At first there was none. Cashus chose to keep Granite's |
 | Rooms follow photos of real places that Cashus chose | Invented rooms |
 | Lot 13's four-door room keeps its arches and has the look of its Dalí room: smooth off-white walls and vaults, oak boards, black spots on two tracks, three for every door, and one big chandelier of crossed black bars in the middle. The original keeps the bright one | White arches with gold lanterns. For a few hours, pale stone with a polished stone floor. A black ceiling, in which the bars disappear. Rings, rods, squares or a starburst instead of the bars, and seven smaller ones instead of one |
-| Lot 13's four painters' doors are oak with a round top, a slim oak frame and a black handle with a round lock under it, after Cashus's photo | Dark panelled doors with a brass handle |
+| Lot 13's wall with the two doors has three arches of the same size. The doors under ADULT and BABY are plain walnut, alike to the pixel, and the names over them and the boards in them have the same shape (29 December 2026) | Four oak doors after Cashus's photo, one for each painter, and before that dark panelled ones. Chains to hang the boards on, which hid them |
+| Lot 13's Van Gogh, Picasso and Monet rooms are white, like the Dalí gallery (Granite's idea; Cashus: "Keep his style of room"). They stand open, and real paintings in the game's pixels hang in them: 18 from the Metropolitan Museum's collection of works without copyright, and two Klimts in the reading room | Dark rooms with projected sunflowers, mustard walls and wisteria, after Cashus's photos. The original keeps those |
 | All 13 windows of Lot 13 have clear glass and look out over a city at night: roofs with lit windows, the basilica and a round glass tower in front of the hills, the port on the south side. It is built from 3D models. The original keeps its painted panes | Painted panes that show only dark blue. A golden stone square right outside, or an avenue with street lights. Reflections in the glass, which looked like shards |
 | Lot 13's museum is a golden palace of six floors, with giant columns, red banners and a glass dome. Across from the elevator is an old town by lantern light. The night sky is Barcelona's, with a few more stars than one would see (25 December 2026) | A house of broken tiles with a front that waves, or a tower of bronze and glass on top of the old front. An avenue with trees, or a small scene in every window across |
 | Rooms where something falls on Carter have high ceilings, so the fall is seen from the start | |
@@ -85,7 +86,7 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - **Lot 13 stops once he is out of view** (25 December). Everything after that is cut and [kept](story/mission-1/after-the-chase.md): the coatroom, the curb and the fall through time.
 - **The banana comes early in Lot 13,** in a hallway with art between the museum hall and the four-door room, taped to the middle of a white canvas. Its guard has the same face as before and wears red. In the original it stays in the back hallway.
 - When Carter picks up the banana, it is a flat picture like her hand, because the hand has to close around it. Everywhere else it is a model.
-- **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word. Three are waiting there now.
+- **All questions of the first version are kept.** The ones a new version leaves out are [saved](story/mission-1/saved-for-later.md), and Garret's stay word for word. Four are waiting there now.
 - The house never says "thirteen", so Lot 13 is printed as XLIV. (Claude's idea, not turned down.)
 - The concierge asks for her name in a language picked at random.
 - In Lot 13, the admirer's holiday was in a capital city picked at random, and after the right answer he invites Carter to his yacht. The original keeps Ljubljana and the feet.
@@ -93,6 +94,18 @@ What was decided, what was tried and turned down, and what is still open. It is 
 - In the original, wrong answers in the small talk have no real consequence, and the same goes for the admirer and the banana. In Lot 13 they cost a heart each since 29 December 2026, and can kill her.
 - The first version stays in its own folder, `scenarios/gala`. New versions never change it.
 - Until the two versions are merged into one, every change names its version, and without a name it goes into Lot 13.
+
+### Two doors in Lot 13
+
+Cashus's idea of 29 December 2026, in place of "Who painted the melting clocks?": "a question with 2 choices but its a fast question, and one of the room looks like a normal room, but the lights flicker and enough turn off to make it super dark and scary, and then something absolutely terrifying happens to carter resulting in death." Granite had handed over plans for the same place on the same day, without the four doors and with white rooms. Cashus put the two together.
+
+- **"Who has more bones?"** A baby or an adult, 5 seconds. The timer is in the picture: a bell rings and the doors swing shut.
+- **The wrong door always kills,** however many hearts she has, because Cashus wants it to end in death. Running out of time costs one heart, like any other mistake.
+- **Nothing gives the right door away.** Same arch, same doors, same board, same distance, and the guard stands exactly between them. The Dalí gallery and the reading room both look harmless from outside.
+- **The dark is never empty for long and never flashes fast.** Lamps go out one by one and come on for half a second at a time, at most twice a second, because faster flashes can bring on seizures.
+- **The Director's voice comes out of the dark** ("That's why I'm in your ear"). It is a scare and nothing more. Nobody explains it.
+- **The accidents with the bust, the sunflower and the piranhas went out** with the question and are [saved](story/mission-1/saved-for-later.md#who-painted-the-melting-clocks). The rooms stay, as Cashus asked. After a wrong country, banana price or total, Cashus chose the new accidents of their own script and not walks into those rooms.
+- **Claude chose** the question, the bell, the guard between the doors and how the dark room goes on.
 
 ### Three hearts in Lot 13
 
@@ -102,7 +115,7 @@ Cashus's idea of 28 December 2026: questions at a more even rate, and "each wron
 - **Every disaster has two endings.** With a heart to spare she gets away with it, and the story goes on to the next question. With her last heart it ends as it always did.
 - **One heart comes back** when the dealer hires her, after the melting watches.
 - **The last question takes all of them at once,** and the Director says so before it.
-- **Without hearts she starts that part again,** with all three: the car, the gala or the salon. That is three to four minutes back.
+- **Without hearts she starts that part again,** with all three: the car, the gala, the phone call or the salon. That is up to four minutes back.
 - **The admirer, the banana and the couple cost a heart too.** So each of them can kill her now: an empty elevator shaft, three bulls, and a place on the wall between a Rothko and a Pollock.
 - **Two easy questions come before the concierge,** so that he can still kill her. With three hearts nobody can die before the third question. They also shorten the first wait: a question now comes after 25 seconds and not after 74.
 - **Not chosen:** four hearts, which would let about four in ten finish on the first try. With three it is about one in four. Both are guesses.

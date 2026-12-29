@@ -4,7 +4,7 @@ The newest version of the first mission, in reading order. `scenario.json` is th
 
 Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there.
 
-**Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
+**Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala, the phone call or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
 
 **What the player must never be told:** what the tanning bed really is, or why the Director wants it. There are only hints, and each one has a harmless explanation. The Director is a little too interested in the handbag.
 
@@ -323,7 +323,7 @@ After every wrong answer the guest scoffs, walks back to his group and stays tur
 
 ## A little art
 
-*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and at its far end a velvet rope keeps everybody away from a carved door. A guard in a red uniform stands there. The Director goes on talking while she walks.*
+*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and behind a velvet rope at its far end it opens into the white Picasso room. In the wall opposite, far behind her, is the way to the Van Goghs. A guard in a red uniform stands there. The Director goes on talking while she walks.*
 
 **Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
 
@@ -382,7 +382,7 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
 
 ## Blending in
 
-*Behind the door is the four-door room. She stops just inside.*
+*Behind the arch is the four-door room, a big white gallery. She stops just inside.*
 
 **Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
 
@@ -436,87 +436,64 @@ After every wrong answer:
 
 ## The informant calls
 
-*The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, so how much of this is heard depends on how soon the Director picks up.*
+*The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, and start over when they have said it all, so how much of this is heard depends on how soon the Director picks up.*
 
-- Carter: "So, like, which one’s the Rothko?"
-- Baron: "The quiet one."
-- Baroness: "It goes beautifully with the butler."
-- Carter: "And where’s the Pollock?"
-- Baron: "Back in its vault in Geneva."
-- Baroness: "Someone might LOOK at it."
 - Carter: "I have a poster of a cat."
 - Baroness: "Framed?"
-- Carter: "It’s, like, taped up."
-- Baron: "Taped? How daring. Nine million."
-- Baroness: "We lost a zero this year, you know."
-- Carter: "Oh no. Was it a dog?"
-- Baron: "It was a dark time. We flew with people."
-- Baroness: "Our son is entirely self-made. We gave him one small country."
-- Carter: "And?"
+- Carter: "Taped."
+- Baron: "Daring. Nine million."
+- Baroness: "Our son’s self-made. We gave him a small country."
 - Baron: "He made it smaller."
 
 *Wait: phone answered.*
 
 **Director:** You’re late.
 
-**Informant:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go.
+**Informant:** Couldn’t find parking. Two doors. Check your invitation. They close on the bell.
 
-*The line goes dead. A sealed invitation arrives on the Director’s desk. Inside is a picture of a melting clock over a branch, and the words “It waits behind the artist’s door. One of four. Come alone.”*
-
-**Director:** Carter, look at the doors.
-
-**Carter:** Gotta go! Love your money!
-
-**Baron** *(as she leaves)*: Charming girl. Obviously a spy.
-
-*Carter crosses the room, stops, and gazes at a sculpture of balanced pebbles.*
-
-**Director:** No, the doors.
-
-*Carter keeps looking at the pebbles.*
+*The line goes dead. A sealed invitation arrives on the Director’s desk: “Take the door with more bones. Come alone.”*
 
 **Director:** Carter. Doors.
 
-*Only now does she turn to the four named doors.*
+*Carter crosses the room, stops, and gazes at a sculpture of balanced pebbles.*
+
+**Director:** Those are rocks, Carter.
+
+*Only now does she turn to the long white wall. Three arches of the same size are in it. The one on the right is open and leads to a room with Monets and a pond. The other two have the same pair of plain wooden doors, standing open, and a board hangs in each: ADULT on the left, under the name Klimt, and BABY in the middle, under the name Dalí. A guard stands exactly between the two, so he gives nothing away.*
+
+**Carter:** This has to be it. It’s got, like, a security detail.
+
+**Director:** It’s got two doors, Carter.
 
 *Wait: invitation read and closed.*
 
-## Question 1: the four doors
+## Question 1: two doors
 
-**Carter:** Okay, so many doors. Which room do I take, babe?
+**Carter:** Which room do I take, babe?
 
-### Who painted the melting clocks?
+### Who has more bones?
 
-No timer. The room freezes.
+5 seconds. A bell rings, and all four doors swing slowly shut. They go on closing while the Director answers.
 
-- **A. Pablo Picasso**. Director: "Picasso. First door."
-  - A marble cubist head stands on a pedestal. Carter: "Oh my God, both his eyes are on me."
-  - She looks round at the painting, the vase and a red button. Carter: "I think it’s interactive."
-  - She presses the button and steps back. The head wobbles. Carter: "Aw, he’s falling for me."
-  - A spring under the head launches it straight at Carter.
-  - **With a heart to spare:** It knocks her down and lands on the floor in front of her, the right way up and nose to nose. *She loses a heart.* Carter: "Okay. Let’s just be friends."
-  - **Her last heart:** It shatters on her and knocks her flat.
-- **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
-  - The walls glow with sunflowers. A brass STAND HERE sign points to a circle of light in front of a giant mechanical sunflower, so Carter stands there: "Oh my God, you got me flowers?"
-  - It spins and folds out its petals one by one. Carter: "Loves me. Loves me not. Loves…"
-  - The petals are a saw blade, and one of them falls off.
-  - **With a heart to spare:** Carter: "Ooh, you dropped one." She bends down for the petal just as the blade flies over her, and a lock of blonde hair sinks to the floor. *She loses a heart.* Carter: "Did I just get bangs?"
-  - **Her last heart:** The blade drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
-- **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
-- **D. Claude Monet**. Director: "Monet. Last door."
-  - Carter walks onto a wooden bridge over a dark pond, under the wisteria. Carter: "Whoaaa, those are real fish!"
-  - She looks closer. Carter: "Are those piranhas?"
-  - The bridge drops a little, holds, then breaks apart under her, and the piranhas swarm.
-  - **With a heart to spare:** Carter, up to her neck in the pond: "Not my blowout!" *She loses a heart.* She has never swum faster. On the shore, one piranha still hangs on her glove. Carter: "It’s not going to work out." She throws it back.
-  - **Her last heart:** Carter, coming up for a moment as the water turns red: "Not my blowout!" They pull her back under.
+- **A. A baby** (correct). Director: "Baby."
+  - Carter: "Aw. Babe." She slips through as the doors close behind her, into the white Dalí gallery.
+- **B. An adult**. Director: "Adult."
+  - Carter: "Ooh. Adults only." She slips through as the doors close behind her. It is an ordinary reading room: a bench, a water cooler, a coat stand with a grey coat and a hat, and five round lamps in a row. The latch clicks.
+  - The lamp at the far end flickers and goes out. Then the next one, and the next, towards her. By the last one the coat stand has long been out of sight.
+  - One lamp comes on for a moment, at the far end. Someone very tall and thin in a grey suit stands under it with their back to her. Dark. The lamp in the middle comes on, and they are halfway. Dark.
+  - The lamp over her comes on, and the face is right in front of hers. It speaks with the Director’s voice: "That’s why I’m in your ear."
+  - It comes closer. Dark. **This takes all her hearts,** however many she has left.
+- **Time runs out:** The doors slam. The whole wall shakes, and so does everything that hangs from the ceiling. Carter looks up.
+  - **With a heart to spare:** One lamp comes loose and knocks her down. *She loses a heart.* The BABY doors open again, and the salon’s guard looks out to see what that was. Director: "It was the baby, Carter. Go." She gets up and follows him in.
+  - **Her last heart:** The whole chandelier comes down on her.
 
-After any of the three, if she is still alive, she walks back into the four-door room. Director: "Third door, Carter. The melting ones." The question isn’t asked again.
+After her last heart the Director starts again at the phone call, with all three.
 
-**Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
+**Punchline:** A baby has more bones. Many fuse as we grow. In this case, more was better.
 
 ## Question 2: the salon
 
-*Carter walks through the third door into a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
+*Carter is in a wide white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
 
 *A guard stands in the doorway to the next room. He holds up a hand.*
 

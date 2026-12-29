@@ -45,6 +45,17 @@ test('a door can open only part of the way', () => {
   assert.equal(stage.thing('door').open, 1);
 });
 
+test('a door that closes evenly moves as far in every second', () => {
+  const stage = setUp();
+  const door = stage.thing('door');
+  door.open = 1;
+  const step = moves.open.start(stage, withDefaults(moves.open, { move: 'open', thing: 'door', amount: 0, evenly: true }));
+  for (const part of [0.1, 0.5, 0.9]) {
+    step(part);
+    assert.ok(Math.abs(door.open - (1 - part)) < 1e-9);
+  }
+});
+
 test('something that swells keeps its middle where it is, and its light grows with it', () => {
   const stage = setUp();
   const lamp = stage.thing('lamp');

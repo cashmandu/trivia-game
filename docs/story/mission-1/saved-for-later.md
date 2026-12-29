@@ -4,7 +4,50 @@ Everything that was written or built for the first mission and is not in its [ne
 
 ## Questions to write in later
 
-Cashus wants to keep every question of the first version. All but three are still in Lot 13. Two went out with [the end of the story](after-the-chase.md) and are there with every line and disaster: **"Which country is Oslo in?"** and **"What does “¡No subas al coche!” mean?"** Both are still played in the original. This is the third.
+Cashus wants to keep every question of the first version. All but four are still in Lot 13. Two went out with [the end of the story](after-the-chase.md) and are there with every line and disaster: **"Which country is Oslo in?"** and **"What does “¡No subas al coche!” mean?"** Both are still played in the original. These are the other two.
+
+### Who painted the melting clocks?
+
+*Lot 13 had it until 29 December 2026, when [two doors](../../decisions.md#two-doors-in-lot-13) took its place. The original still plays it. Four doors in a white gallery, a painter's name on each. The informant had called: "I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go." On the invitation is a picture of a melting clock over a branch, and "It waits behind the artist’s door. One of four. Come alone."*
+
+**Director:** Carter, look at the doors.
+
+**Carter:** Gotta go! Love your money!
+
+**Baron** *(as she leaves)*: Charming girl. Obviously a spy.
+
+*She stops at a sculpture of balanced pebbles.* **Director:** No, the doors. *(She keeps looking at the pebbles.)* Carter. Doors.
+
+**Carter:** Okay, so many doors. Which room do I take, babe?
+
+No timer. The room freezes.
+
+- **A. Pablo Picasso**. Director: "Picasso. First door."
+  - A marble cubist head stands on a pedestal. Carter: "Oh my God, both his eyes are on me."
+  - She looks round at the painting, the vase and a red button. Carter: "I think it’s interactive."
+  - She presses the button and steps back. The head wobbles. Carter: "Aw, he’s falling for me."
+  - A spring under the head launches it straight at Carter.
+  - **With a heart to spare:** It knocks her down and lands on the floor in front of her, the right way up and nose to nose. *She loses a heart.* Carter: "Okay. Let’s just be friends."
+  - **Her last heart:** It shatters on her and knocks her flat.
+- **B. Vincent van Gogh**. Director: "Van Gogh. Second door."
+  - The walls glow with sunflowers. A brass STAND HERE sign points to a circle of light in front of a giant mechanical sunflower, so Carter stands there: "Oh my God, you got me flowers?"
+  - It spins and folds out its petals one by one. Carter: "Loves me. Loves me not. Loves…"
+  - The petals are a saw blade, and one of them falls off.
+  - **With a heart to spare:** Carter: "Ooh, you dropped one." She bends down for the petal just as the blade flies over her, and a lock of blonde hair sinks to the floor. *She loses a heart.* Carter: "Did I just get bangs?"
+  - **Her last heart:** The blade drops, bounces off the floor and flies flat at Carter. Her upper body slides aside, tips over and lands facing her own legs, still standing.
+- **C. Salvador Dalí** (correct). Director: "Dalí. Third door."
+- **D. Claude Monet**. Director: "Monet. Last door."
+  - Carter walks onto a wooden bridge over a dark pond, under the wisteria. Carter: "Whoaaa, those are real fish!"
+  - She looks closer. Carter: "Are those piranhas?"
+  - The bridge drops a little, holds, then breaks apart under her, and the piranhas swarm.
+  - **With a heart to spare:** Carter, up to her neck in the pond: "Not my blowout!" *She loses a heart.* She has never swum faster. On the shore, one piranha still hangs on her glove. Carter: "It’s not going to work out." She throws it back.
+  - **Her last heart:** Carter, coming up for a moment as the water turns red: "Not my blowout!" They pull her back under.
+
+After any of the three, if she is still alive, she walks back into the room with the doors. Director: "Third door, Carter. The melting ones." The question isn’t asked again.
+
+**Punchline:** Salvador Dalí painted the melting watches in The Persistence of Memory. She trusted you. She also trusts horoscopes.
+
+The endings with a heart to spare were only in Lot 13. Its scenes, rooms and models stay in Git: `git show 27fe4a1:scenarios/lot-13/scenario.json`, under `the third door`, `bust`, `nose to nose`, `sunflower`, `bangs`, `lilies`, `clingy`, `third door, Carter` and `doors`, with everything they need in `stage.json`, `models/` and `art/` of the same commit.
 
 ### The concierge, first version
 
@@ -118,6 +161,23 @@ Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup 
 
 - **The concierge at the front door.** Until 25 December 2026 Lot 13 began like the original: he stood beside the front door with the guest list on a clipboard, and behind the door was the museum hall. After a wrong answer Carter walked past him, and he shot her on the steps or inside. After the right one he glanced at his list and motioned her in. Carter: "Bye! Love the jacket." The dry line was: "In our defense, he was only holding a list of them." Now he stands behind a counter in a lobby, downstairs from the hall. The original, `scenarios/gala`, still plays a scene at the front door. Lot 13's own, where he stays beside the door, is in Git: `git show ef56dd3:scenarios/lot-13/scenario.json`, under `the guest list`, `welcome in`, `feeling great`, `watching her step`, `a private event`, `a private event inside`, `on the list` and `arrival`. His clipboard, the glove on it and the two takes of the shot are in that commit too.
 - **The alarm at the reception.** For a few hours on 26 December 2026 the concierge raised his palm after a wrong answer, lowered it to a button behind the counter, and a bell rang and a red lamp flashed on the wall before he shot. Cashus took it out "for now". It is in Git: `git show cf9695d:scenarios/lot-13/scenario.json`, under `not on the list`, with `alarm` and `alarm light` in `stage.json` and `audio/alarm.mp3`.
+- **More small talk with the couple.** Until 29 December 2026 they had more to say while the phone rang, and nobody started over. This went out:
+  - Carter: "So, like, which one’s the Rothko?"
+  - Baron: "The quiet one."
+  - Baroness: "It goes beautifully with the butler."
+  - Carter: "And where’s the Pollock?"
+  - Baron: "Back in its vault in Geneva."
+  - Baroness: "Someone might LOOK at it."
+  - Carter: "I have a poster of a cat."
+  - Baroness: "Framed?"
+  - Carter: "It’s, like, taped up."
+  - Baron: "Taped? How daring. Nine million."
+  - Baroness: "We lost a zero this year, you know."
+  - Carter: "Oh no. Was it a dog?"
+  - Baron: "It was a dark time. We flew with people."
+  - Baroness: "Our son is entirely self-made. We gave him one small country."
+  - Carter: "And?"
+  - Baron: "He made it smaller."
 - **Goal.** "The Last Lot" was about a person: identify the buyer and stop a weapons shipment. Lot 13 is about an object that nobody explains.
 - **The cloakroom ticket.** The buyer used to drop one by the side door, and Carter followed it. Now she runs after him.
 - **The director's jokes between questions.** Six were written and taken out again. She jokes rarely, and mostly while giving orders.

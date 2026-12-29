@@ -27,7 +27,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 1. **Before the first edit,** look at the open pull requests, because others edit this file too. If one changes the same line, tell your person and ask which to keep. Then compare the left column with `scenarios/lot-13/scenario.json` on the latest `main`. If a line has changed since, update both columns, except where someone has already edited the right one.
 2. **Write what your person says into the right column only.** To take a line out, empty its right side. For a new line, add a row with an empty left side.
 3. **When they are done,** the rows where the two sides differ are the changes. Put them into `scenario.json`, `scenarios/lot-13/script.md` and [the whole script](script.md). They are for Lot 13 only.
-4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. Two more are there twice, once for each ending: "Not my blowout!" in "lilies" and "clingy", and "Five more minutes." in "sleeping cloth" and "the last one". Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
+4. **Build the actions, don't write them out.** Use the moves in [`moves/`](../../../moves/README.md). For a whisper, one `look` turns Carter's view about 35 degrees to the side and down, to an empty spot about 1.2 m up. It stays there while she whispers and turns back when she talks out loud. The scene "the admirer" shows how. One line is in `scenario.json` twice, "Go look at some art, Carter, …", in "charmed" and in "on to the doors", because the Director says it while Carter walks away from the guest. One more is there twice, once for each ending: "Five more minutes." in "sleeping cloth" and "the last one". Change both. Add no sound for a {laugh} or a {sigh} unless someone supplies a recording.
 5. **Show your person the scenes before anything is merged.** In the same pull request, copy the right column to the left, so that the next edit starts from what the game says.
 
 ## 1. Outside the museum
@@ -426,21 +426,11 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** So, like, which one’s the Rothko? | **CARTER:** So, like, which one’s the Rothko? |
-| **BARON:** The quiet one. | **BARON:** The quiet one. |
-| **BARONESS:** It goes beautifully with the butler. | **BARONESS:** It goes beautifully with the butler. |
-| **CARTER:** And where’s the Pollock? | **CARTER:** And where’s the Pollock? |
-| **BARON:** Back in its vault in Geneva. | **BARON:** Back in its vault in Geneva. |
-| **BARONESS:** Someone might LOOK at it. | **BARONESS:** Someone might LOOK at it. |
 | **CARTER:** I have a poster of a cat. | **CARTER:** I have a poster of a cat. |
 | **BARONESS:** Framed? | **BARONESS:** Framed? |
-| **CARTER:** It’s, like, taped up. | **CARTER:** It’s, like, taped up. |
-| **BARON:** Taped? How daring. Nine million. | **BARON:** Taped? How daring. Nine million. |
-| **BARONESS:** We lost a zero this year, you know. | **BARONESS:** We lost a zero this year, you know. |
-| **CARTER:** Oh no. Was it a dog? | **CARTER:** Oh no. Was it a dog? |
-| **BARON:** It was a dark time. We flew with people. | **BARON:** It was a dark time. We flew with people. |
-| **BARONESS:** Our son is entirely self-made. We gave him one small country. | **BARONESS:** Our son is entirely self-made. We gave him one small country. |
-| **CARTER:** And? | **CARTER:** And? |
+| **CARTER:** Taped. | **CARTER:** Taped. |
+| **BARON:** Daring. Nine million. | **BARON:** Daring. Nine million. |
+| **BARONESS:** Our son’s self-made. We gave him a small country. | **BARONESS:** Our son’s self-made. We gave him a small country. |
 | **BARON:** He made it smaller. | **BARON:** He made it smaller. |
 
 ### The phone call, and on to the doors
@@ -448,77 +438,46 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **DIRECTOR:** You’re late. | **DIRECTOR:** You’re late. |
-| **INFORMANT:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go. | **INFORMANT:** I couldn’t find parking. Four rooms, four painters. The invitation tells you which door. Got to go. |
-| **DIRECTOR:** Carter, look at the doors. | **DIRECTOR:** Carter, look at the doors. |
-| **CARTER:** Gotta go! Love your money! | **CARTER:** Gotta go! Love your money! |
-| **BARON:** Charming girl. Obviously a spy. | **BARON:** Charming girl. Obviously a spy. |
-| **DIRECTOR:** No, the doors. | **DIRECTOR:** No, the doors. |
+| **INFORMANT:** Couldn’t find parking. Two doors. Check your invitation. They close on the bell. | **INFORMANT:** Couldn’t find parking. Two doors. Check your invitation. They close on the bell. |
 | **DIRECTOR:** Carter. Doors. | **DIRECTOR:** Carter. Doors. |
+| **DIRECTOR:** Those are rocks, Carter. | **DIRECTOR:** Those are rocks, Carter. |
+| **CARTER:** This has to be it. It’s got, like, a security detail. | **CARTER:** This has to be it. It’s got, like, a security detail. |
+| **DIRECTOR:** It’s got two doors, Carter. | **DIRECTOR:** It’s got two doors, Carter. |
 
-## 9. The four doors
+On the invitation: “Take the door with more bones. Come alone.”
 
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Okay, so many doors. Which room do I take, babe? | **CARTER:** Okay, so many doors. Which room do I take, babe? |
-
-**Question:** Who painted the melting clocks?
-
-### Answer A: Pablo Picasso (wrong)
+## 9. Two doors
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Picasso. First door. | **DIRECTOR:** Picasso. First door. |
-| **CARTER:** Oh my God, both his eyes are on me. | **CARTER:** Oh my God, both his eyes are on me. |
-| **CARTER:** I think it’s interactive. | **CARTER:** I think it’s interactive. |
-| **CARTER:** Aw, he’s falling for me. | **CARTER:** Aw, he’s falling for me. |
+| **CARTER:** Which room do I take, babe? | **CARTER:** Which room do I take, babe? |
 
-**With a heart to spare:** the head knocks her down and lands in front of her, nose to nose. On her last heart nobody says anything.
+**Question:** Who has more bones? 5 seconds, and the doors close while the bell rings.
 
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Okay. Let’s just be friends. | **CARTER:** Okay. Let’s just be friends. |
-
-### Answer B: Vincent van Gogh (wrong)
+### Answer A: A baby (right)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Van Gogh. Second door. | **DIRECTOR:** Van Gogh. Second door. |
-| **CARTER:** Oh my God, you got me flowers? | **CARTER:** Oh my God, you got me flowers? |
-| **CARTER:** Loves me. Loves me not. Loves… | **CARTER:** Loves me. Loves me not. Loves… |
+| **DIRECTOR:** Baby. | **DIRECTOR:** Baby. |
+| **CARTER:** Aw. Babe. | **CARTER:** Aw. Babe. |
 
-**With a heart to spare:** a petal falls off, and she bends down for it just as the blade flies over her. On her last heart nobody says anything.
+### Answer B: An adult (wrong)
 
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Ooh, you dropped one. | **CARTER:** Ooh, you dropped one. |
-| **CARTER:** Did I just get bangs? | **CARTER:** Did I just get bangs? |
-
-### Answer D: Claude Monet (wrong)
+This one takes all her hearts. The last line comes from the face in the dark, with the Director’s voice.
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Monet. Last door. | **DIRECTOR:** Monet. Last door. |
-| **CARTER:** Whoaaa, those are real fish! | **CARTER:** Whoaaa, those are real fish! |
-| **CARTER:** Are those piranhas? | **CARTER:** Are those piranhas? |
-| **CARTER:** Not my blowout! | **CARTER:** Not my blowout! |
+| **DIRECTOR:** Adult. | **DIRECTOR:** Adult. |
+| **CARTER:** Ooh. Adults only. | **CARTER:** Ooh. Adults only. |
+| **DIRECTOR:** That’s why I’m in your ear. | **DIRECTOR:** That’s why I’m in your ear. |
 
-**With a heart to spare:** she swims out, and one piranha still hangs on her glove.
+### Time runs out
 
-| Original | Your version |
-| --- | --- |
-| **CARTER:** It’s not going to work out. [throws it back] | **CARTER:** It’s not going to work out. [throws it back] |
-
-### After any wrong answer, with a heart to spare
+**With a heart to spare:** a lamp falls on her, and the salon’s guard opens the BABY doors. On her last heart the chandelier falls, and nobody says anything.
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Third door, Carter. The melting ones. | **DIRECTOR:** Third door, Carter. The melting ones. |
-
-### Answer C: Salvador Dalí (right)
-
-| Original | Your version |
-| --- | --- |
-| **DIRECTOR:** Dalí. Third door. | **DIRECTOR:** Dalí. Third door. |
+| **DIRECTOR:** It was the baby, Carter. Go. | **DIRECTOR:** It was the baby, Carter. Go. |
 
 ## 10. The dealer’s room
 

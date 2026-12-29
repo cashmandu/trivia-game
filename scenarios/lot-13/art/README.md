@@ -214,10 +214,6 @@ The rest of the lobby, and the whole elevator, are 3D models in `../models/`, wh
 
 Only the guests recoloured from two of the eight, a clean-shaven man with short hair and a woman in a sleeveless gown, have the gestures.
 
-### The names on the four doors
-
-`name-picasso`, `name-van-gogh`, `name-dali` and `name-monet` are the hand-drawn letters on the signs over the doors. They go on the front of a thin box inside the sign's frame.
-
 ### The admirer
 
 The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels, only his walk sideways is 92 wide, and a strip of two is twice as wide. No other guest looks like him. Every picture of him from the front has the very same head, and he talks with the body of `admirer`: [`one_face.py`](../../../workshop/archive/people/one_face.py) makes them all.
@@ -262,10 +258,6 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-hand` | holds out his left hand for the banana | look `reach` |
 | `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
 | `carter-right-banana` | Carter's right glove round a banana that is peeled and bitten, a strip of 14, taller than her other hands | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `another from her purse` |
-
-### Carter's legs
-
-`carter-legs`, 0.43 x 1.05 m, seen from behind with blood along the top, is what stays standing at the end of `sunflower`.
 
 ## Bidders
 
@@ -428,6 +420,35 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `blast-2` | 320 x 180 pixels | the same, a moment later | `art`, on a thing that appears in place of the first |
 | `blast-3` | 320 x 180 pixels | the same, afterward | `art`, on a thing that appears in place of the first |
 
+## The paintings in the white rooms
+
+Real paintings, from photos that the Metropolitan Museum of Art gives away without copyright (public domain, CC0), turned into pixels by [`paintings.py`](../../../workshop/archive/models/lot-13/white-rooms/paintings.py). Each goes on the `front` of a thin box inside a `frame-slim` model. For another one, take only works marked public domain, and add its line here.
+
+| Picture | Size in metres | Shows | Number at the museum |
+| --- | --- | --- | --- |
+| `van-gogh-wheat-field` | 1.75 x 1.37 | Vincent van Gogh, *Wheat Field with Cypresses* | [436535](https://www.metmuseum.org/art/collection/search/436535) |
+| `van-gogh-irises` | 1.45 x 1.15 | Vincent van Gogh, *Irises* | [436528](https://www.metmuseum.org/art/collection/search/436528) |
+| `van-gogh-sunflowers` | 1.45 x 1.01 | Vincent van Gogh, *Sunflowers* | [436524](https://www.metmuseum.org/art/collection/search/436524) |
+| `van-gogh-cypresses` | 1.15 x 1.46 | Vincent van Gogh, *Cypresses* | [437980](https://www.metmuseum.org/art/collection/search/437980) |
+| `van-gogh-berceuse` | 1.15 x 1.45 | Vincent van Gogh, *La Berceuse* | [437984](https://www.metmuseum.org/art/collection/search/437984) |
+| `van-gogh-arlesienne` | 1.15 x 1.46 | Vincent van Gogh, *L’Arlésienne* | [436529](https://www.metmuseum.org/art/collection/search/436529) |
+| `van-gogh-roses` | 1.15 x 1.45 | Vincent van Gogh, *Roses* | [436534](https://www.metmuseum.org/art/collection/search/436534) |
+| `van-gogh-first-steps` | 1.45 x 1.13 | Vincent van Gogh, *First Steps, after Millet* | [436526](https://www.metmuseum.org/art/collection/search/436526) |
+| `van-gogh-self-portrait` | 1.00 x 1.29 | Vincent van Gogh, *Self-Portrait with a Straw Hat* | [436532](https://www.metmuseum.org/art/collection/search/436532) |
+| `van-gogh-shoes` | 1.21 x 1.00 | Vincent van Gogh, *Shoes* | [436533](https://www.metmuseum.org/art/collection/search/436533) |
+| `monet-bridge` | 1.30 x 1.64 | Claude Monet, *Bridge over a Pond of Water Lilies* | [437127](https://www.metmuseum.org/art/collection/search/437127) |
+| `monet-rouen` | 1.10 x 1.68 | Claude Monet, *Rouen Cathedral: The Portal (Sunlight)* | [437124](https://www.metmuseum.org/art/collection/search/437124) |
+| `monet-water-lilies` | 2.60 x 1.29 | Claude Monet, *Water Lilies* | [438008](https://www.metmuseum.org/art/collection/search/438008) |
+| `monet-garden` | 1.55 x 1.17 | Claude Monet, *Garden at Sainte-Adresse* | [437133](https://www.metmuseum.org/art/collection/search/437133) |
+| `monet-haystacks` | 1.45 x 1.01 | Claude Monet, *Haystacks (Effect of Snow and Sun)* | [437122](https://www.metmuseum.org/art/collection/search/437122) |
+| `monet-parliament` | 1.35 x 1.19 | Claude Monet, *The Houses of Parliament (Effect of Fog)* | [437128](https://www.metmuseum.org/art/collection/search/437128) |
+| `monet-grenouillere` | 1.55 x 1.16 | Claude Monet, *La Grenouillère* | [437135](https://www.metmuseum.org/art/collection/search/437135) |
+| `monet-sunflowers` | 1.05 x 1.30 | Claude Monet, *Bouquet of Sunflowers* | [437112](https://www.metmuseum.org/art/collection/search/437112) |
+| `klimt-mada` | 1.10 x 1.49 | Gustav Klimt, *Mäda Primavesi* | [436819](https://www.metmuseum.org/art/collection/search/436819) |
+| `klimt-serena` | 0.85 x 1.95 | Gustav Klimt, *Serena Pulitzer Lederer* | [436820](https://www.metmuseum.org/art/collection/search/436820) |
+
+`cubist-cat`, `cubist-green-hat`, `cubist-guitar`, `cubist-rooster`, `cubist-sailor`, `cubist-sleeper`, `cubist-trumpet` and `cubist-two-faces` hang in the Picasso room. They are not by Picasso, whose works are still under copyright, but painted by code in that style ([`cubist.py`](../../../workshop/archive/models/lot-13/white-rooms/cubist.py)).
+
 ## On the lens
 
 | Picture | Size in metres | Shows | Goes in |
@@ -451,7 +472,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | Picture | Size in metres | Shows | Goes in |
 | --- | --- | --- | --- |
 | `carter-portrait` | 26 x 26 pixels | Carter’s portrait, supplied by Granite: long blonde hair, black polo neck. A still picture that never changes, so she has no `faces` | `portrait` in `people` |
-| `invitation-picture` | 148 x 110 pixels | the picture on the invitation | `art` of the invitation in `desk` |
 
 ## Walls, floors and ceilings
 
@@ -471,7 +491,6 @@ Carter's arms and gloved hands are in `shared/art/`, because every scenario she 
 | `parquet` | 1.92 x 1.37 | parquet | a floor, with `repeat` |
 | `marble-floor` | 1.44 x 1.44 | chequered marble | a floor, with `repeat` |
 | `slabs` | 1.80 x 2.40 | stone slabs | a floor, with `repeat` |
-| `oak-door` | 1.34 x 3.20 | the oak of the door in Cashus's photo, without its handle and shadows | the four painters' doors: `art` of the thing, shown by the parts of `models/arched-oak-door.json` that have `"art": true` |
 | `pavement` | 2.40 x 2.40 | paving in front of the museum | a floor, with `repeat` |
 | `pond` | 2.40 x 3.90 | pond | a floor, with `repeat` |
 | `runner` | 4.21 x 1.60 | carpet of the auction aisle | a floor, with `repeat` |
