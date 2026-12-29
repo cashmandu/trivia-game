@@ -525,18 +525,19 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? | **CARTER:** Hi! I’m the restorer? I, like, restore stuff? |
+| **GUARD:** Dubious. | **GUARD:** Dubious. |
 | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? | **CARTER:** Ooh, she’s got drawers! So, like, a dresser? |
 | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. | **CARTER:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though. |
-| **DEALER:** A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on? | **DEALER:** A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on? |
+| **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? | **DEALER:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches? |
 
-**Question:** What is the original Mona Lisa painted on?
+**Question:** What gave Dalí the idea for melting watches?
 
-### Answer A: Canvas (wrong)
+### Answer A: A wet bedsheet (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Canvas. | **DIRECTOR:** Canvas. |
-| **DEALER:** Allow me to demonstrate. | **DEALER:** Allow me to demonstrate. |
+| **DIRECTOR:** A wet bedsheet. | **DIRECTOR:** A wet bedsheet. |
+| **DEALER:** A bedsheet. Let us tuck you in. | **DEALER:** A bedsheet. Let us tuck you in. |
 | **CARTER:** Okay, this is, like, super slimming. | **CARTER:** Okay, this is, like, super slimming. |
 | **CARTER:** Do I at least look expensive? | **CARTER:** Do I at least look expensive? |
 
@@ -544,15 +545,15 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **DEALER:** Too heavy. Poplar would have held. | **DEALER:** Too heavy. Poplar would have held. |
+| **DEALER:** Too heavy. And it was Camembert. | **DEALER:** Too heavy. And it was Camembert. |
 | **CARTER:** I’m, like, a hundred and ten pounds. | **CARTER:** I’m, like, a hundred and ten pounds. |
 
-### Answer C: Linen paper (wrong)
+### Answer C: A trouser press (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Linen paper. | **DIRECTOR:** Linen paper. |
-| **DEALER:** Mind your sleeves. | **DEALER:** Mind your sleeves. |
+| **DIRECTOR:** A trouser press. | **DIRECTOR:** A trouser press. |
+| **DEALER:** A press. Mind your sleeves. | **DEALER:** A press. Mind your sleeves. |
 | **CARTER:** Ooh, what’s this do? | **CARTER:** Ooh, what’s this do? |
 | **CARTER:** I just got my nails done! | **CARTER:** I just got my nails done! |
 
@@ -560,15 +561,15 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **DEALER:** Paper tears, madam. Poplar does not. | **DEALER:** Paper tears, madam. Poplar does not. |
+| **DEALER:** Paper tears, madam. Camembert runs. | **DEALER:** Paper tears, madam. Camembert runs. |
 | **CARTER:** So does my manicurist. | **CARTER:** So does my manicurist. |
 
-### Answer D: Copper (wrong)
+### Answer D: A long nap (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Copper. | **DIRECTOR:** Copper. |
-| **DEALER:** Copper. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** Copper. That nearly put me to sleep. Permit me to return the favour. |
+| **DIRECTOR:** A long nap. | **DIRECTOR:** A long nap. |
+| **DEALER:** A nap. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** A nap. That nearly put me to sleep. Permit me to return the favour. |
 | **CARTER:** Ooh, is that, like, lavender? | **CARTER:** Ooh, is that, like, lavender? |
 | **CARTER:** Five more minutes. | **CARTER:** Five more minutes. |
 
@@ -576,14 +577,14 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **DEALER:** Poplar. The last one never woke up. | **DEALER:** Poplar. The last one never woke up. |
+| **DEALER:** Camembert. The last one never woke up. | **DEALER:** Camembert. The last one never woke up. |
 
-### Answer B: Wood (right)
+### Answer B: Camembert cheese (right)
 
 | Original | Your version |
 | --- | --- |
-| **DIRECTOR:** Wood. Poplar. | **DIRECTOR:** Wood. Poplar. |
-| **CARTER:** Poplar, obviously. And yours is, like, way too close to the lamp. | **CARTER:** Poplar, obviously. And yours is, like, way too close to the lamp. |
+| **DIRECTOR:** Camembert cheese. | **DIRECTOR:** Camembert cheese. |
+| **CARTER:** Camembert, obviously. And your painting is, like, way too close to the lamp. | **CARTER:** Camembert, obviously. And your painting is, like, way too close to the lamp. |
 
 ### Hired, after the right answer or with a heart to spare
 

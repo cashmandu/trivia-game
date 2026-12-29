@@ -13,7 +13,7 @@ Slightly airheaded, **not blatantly stupid**. She is sure of herself, friendly t
 
 > “Oh my God, both his eyes are on me.”
 >
-> “Poplar, obviously. And yours is, like, way too close to the lamp.”
+> “Camembert, obviously. And your painting is, like, way too close to the lamp.”
 >
 > “Hi! I’m here for the private party. The one upstairs.”
 >

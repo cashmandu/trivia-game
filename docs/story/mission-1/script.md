@@ -528,61 +528,65 @@ After any of the three, if she is still alive, she walks back into the four-door
 
 *Carter walks through the third door into a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls.*
 
-*A guard stands in the doorway to the next room. He never says a word. He holds up a hand.*
+*A guard stands in the doorway to the next room. He holds up a hand.*
 
 **Carter:** Hi! I’m the restorer? I, like, restore stuff?
 
-*He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced. Then his face softens. He steps aside and shows her in with a sweep of his arm.*
+*He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced.*
 
-*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a study of the Mona Lisa, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
+**Guard:** Dubious.
+
+*Then his face softens. He steps aside and shows her in with a sweep of his arm.*
+
+*She goes on into the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a wide painting of a melting watch draped over a seashell on a beach, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
 
 *Carter looks round the room. The first thing she sees is a green torso with drawers in it.*
 
 **Carter:** Ooh, she’s got drawers! So, like, a dresser?
 
-*She turns round. The guard has walked in after her and takes up his post behind her, beside the entrance, facing the Mona Lisa. She turns back to the dealer.*
+*She turns round. The guard has walked in after her and takes up his post behind her, beside the entrance, facing the painting. She turns back to the dealer.*
 
 **Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
 
 *The dealer raises his brass loupe.*
 
-**Dealer:** A restorer, are you? Then tell me. What did Leonardo paint the Mona Lisa on?
+**Dealer:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches?
 
-### What is the original Mona Lisa painted on?
+### What gave Dalí the idea for melting watches?
 
 No timer. The room freezes.
 
-- **A. Canvas**. Director: "Canvas."
-  - Dealer: "Allow me to demonstrate."
+- **A. A wet bedsheet**. Director: "A wet bedsheet."
+  - Dealer: "A bedsheet. Let us tuck you in."
   - The wall panels open and two rollers come out. They circle Carter, winding her in primed canvas until the view goes dark.
   - Carter, being wrapped: "Okay, this is, like, super slimming."
   - Carter, hung over the fireplace: "Do I at least look expensive?"
-  - **With a heart to spare:** The nail gives way, and she drops onto the floor. *She loses a heart.* Dealer: "Too heavy. Poplar would have held." Carter: "I’m, like, a hundred and ten pounds."
+  - **With a heart to spare:** The nail gives way, and she drops onto the floor. *She loses a heart.* Dealer: "Too heavy. And it was Camembert." Carter: "I’m, like, a hundred and ten pounds."
   - **Her last heart:** She stays on the wall.
-- **B. Wood** (correct). Director: "Wood. Poplar."
-- **C. Linen paper**. Director: "Linen paper."
-  - Dealer: "Mind your sleeves."
-  - The Mona Lisa sinks into its pedestal, which turns into a paper press.
+- **B. Camembert cheese** (correct). Director: "Camembert cheese."
+- **C. A trouser press**. Director: "A trouser press."
+  - Dealer: "A press. Mind your sleeves."
+  - The painting sinks into its pedestal, which turns into a paper press.
   - Carter, reaching in: "Ooh, what’s this do?"
   - The press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
   - Carter: "I just got my nails done!" *She loses a heart.*
-  - **With a heart to spare:** Dealer: "Paper tears, madam. Poplar does not." Carter: "So does my manicurist."
+  - **With a heart to spare:** Dealer: "Paper tears, madam. Camembert runs." Carter: "So does my manicurist."
   - **Her last heart:** The paper buries her.
-- **D. Copper**. Director: "Copper."
-  - Dealer: "Copper. That nearly put me to sleep. Permit me to return the favour."
+- **D. A long nap**. Director: "A long nap."
+  - Dealer: "A nap. That nearly put me to sleep. Permit me to return the favour."
   - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
   - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
   - Carter, in the dark: "Five more minutes." *She loses a heart.*
-  - **With a heart to spare:** She wakes up on the floor, and the guard is back at his post. Dealer: "Poplar. The last one never woke up."
+  - **With a heart to spare:** She wakes up on the floor, and the guard is back at his post. Dealer: "Camembert. The last one never woke up."
   - **Her last heart:** She sleeps on.
 
 After any of the three, if she is still alive, he hires her all the same, and the question isn’t asked again.
 
-**Punchline:** Leonardo painted the Mona Lisa on a poplar wood panel. Carter’s restoration career lasted eight seconds. Her longest yet.
+**Punchline:** Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. Her longest yet.
 
 ## Hired
 
-**Carter:** Poplar, obviously. And yours is, like, way too close to the lamp.
+**Carter:** Camembert, obviously. And your painting is, like, way too close to the lamp.
 
 *He tugs at his glove, lowers the loupe, leaves the lamp where it is and parts the red curtain. From here on it is the same after a wrong answer that she survived.*
 
