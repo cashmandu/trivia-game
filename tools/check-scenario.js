@@ -192,7 +192,9 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.springs !== undefined && typeof thing.springs !== 'boolean') errors.push(`${where} needs "springs" to be true or false`);
       if (thing.dangles !== undefined && typeof thing.dangles !== 'boolean' && !(thing.dangles > 0 && thing.dangles <= 1)) errors.push(`${where} needs "dangles" to be true, or from 0 to 1 for how stiffly it hangs`);
       if (thing.slips !== undefined && !(thing.slips?.length === 2 && thing.slips.every((metres) => metres >= 0))) errors.push(`${where} needs "slips" to be [to each side, to the front and back] in metres`);
-      if ((thing.springs || thing.dangles || thing.slips) && !['model', 'box'].includes(thing.shape)) errors.push(`${where} has some give in it, so it needs to be a "model" or a "box"`);
+      const swings = thing.dangles && thing.hangs && (thing.shape ?? 'card') === 'card'; // a flat picture that hangs from its top
+      if ((thing.springs || thing.dangles || thing.slips) && !swings && !['model', 'box'].includes(thing.shape)) errors.push(`${where} has some give in it, so it needs to be a "model" or a "box", or, if it "dangles", a flat picture that "hangs"`);
+      if (thing.strip?.inside !== undefined && (thing.shape !== 'arm' || typeof thing.strip.inside !== 'string')) errors.push(`${where} has an "inside" in its "strip", so it needs to be an arm, and that an art file`);
       if (thing.swing !== undefined && typeof thing.swing !== 'number') errors.push(`${where} needs "swing" in degrees`);
       if (thing.gathers !== undefined && (!['left', 'right'].includes(thing.gathers) || thing.shape !== 'panel' || !thing.model)) errors.push(`${where} "gathers" to "left" or "right", as a panel with a model`);
       if (thing.drifts !== undefined && !(Array.isArray(thing.drifts) && thing.drifts.length === 2 && thing.drifts.every((value) => value > 0))) errors.push(`${where} needs "drifts" to be [degrees, seconds]`);

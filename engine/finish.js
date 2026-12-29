@@ -10,7 +10,7 @@ import { allBeats } from './assets.js';
 import { beatType } from './beats.js';
 import { lookOf } from './looks.js';
 
-const ROOM = { soles: true, cinematic: true, lifelike: true }; // dark patches under feet, the light of a film, and a view that moves as a real head does
+const ROOM = { soles: true, cinematic: true, lifelike: true }; // dark patches under feet, the light of a film, and a view from a body with weight and breath
 const STEPS = 2; // a second, for somebody who walks: what a real person takes
 const RUNNING_STEPS = 3; // and for somebody who runs
 const WALKS = ['walk', 'approach', 'cross', 'depart', 'leave']; // the looks that are strips of someone walking

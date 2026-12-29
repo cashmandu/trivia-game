@@ -178,7 +178,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 
 | Move | Use it for |
 | --- | --- |
-| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle. For somebody's face, write `"dealer's face"`. A `look` with `lean` tilts the head too: 90 is on its side, 180 upside down. With `seconds`, a `look` at someone who moves follows them with the eyes for so long |
+| `walk`, `look` | The person on the feed goes somewhere, or turns to something. They look where they are going and round off the corners at `via`. On a long walk, `lookOver` 1 has them turn to `look` all along the last stretch, not just at its end. `sights` is a list of places they look at on the way, one after the other, for a stroll through a room worth seeing: give the walk `seconds` for about 1.2 metres a second. All get the same share of the time, so name a place twice to stay with it. They never look more than 45 degrees away from where they walk, so the rest of a bigger turn waits until they stop, or comes before they set off. A spot with a `floor` is climbed up or down to. The name of a thing means its middle. For somebody's face, write `"dealer's face"`. A `look` with `lean` tilts the head too: 90 is on its side, 180 upside down. |
 | `fall`, `throw` | A thing drops, or hurtles through the air. Aim at `"camera"` to hit the lens. `lean` tips something solid forward as it falls, so it lands face first |
 | `drop` | A thing is let go of or knocked off something. It falls as fast as a real one, bounces, rocks and lies still. `lean` 90 is on its front, `bounce` is 0.1 for a sack to 0.5 for a coin. What was held in a hand comes off it. See [Weight](#weight) |
 | `roll` | Something round and flat rolls away on its edge, slows down, and goes round and round on its rim until it lies flat: a hubcap, a coin, a plate |
@@ -256,7 +256,7 @@ The game fills in what turned out right in the scenes before (`engine/finish.js`
 | A strip of a walk | `steps`: 2 |
 | Every room | `soles`: a dark patch under each foot |
 | Every room | `cinematic`: the light of a film |
-| Every room | `lifelike`: the head of the person on the feed turns as fast as a real one, and their weight, breath and eyes show in the view |
+| Every room | `lifelike`: the weight, breath and eyes of the person on the feed show in the view |
 | The arms of the person on the feed | `bows`: they bend forward up to 13 cm for what is a little out of reach. Without it the hand stops short, and what it holds hangs in the air beside it |
 | Whatever has `floats` | `"flat"`: planks and railings that break off whole don't stand on end in the water |
 
@@ -291,7 +291,7 @@ Each room can have:
 - **`tunnel`**: in place of a sky, a tunnel to fly through. See [Tunnels and warps](#tunnels-and-warps).
 - **`soles`**: a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. Every room has it unless you say `false`.
 - **`cinematic`**: the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Every room has it unless you say `false`, which leaves out a room on purpose. The gala does without, because it is `plain`.
-- **`lifelike`**: the view belongs to somebody with a body. Their head turns as fast as a real one, and the view sinks as they stop, tips when a car brakes, jolts when something bangs, breathes, and is dazzled for a moment when they come from the dark into the light. [All of it](../moves/README.md#what-her-body-does-to-the-view) follows from what happens, so there is nothing else to set. Every room has it unless you say `false`. The gala does without, because it is `plain`.
+- **`lifelike`**: the view belongs to somebody with a body. It sinks as they stop, tips when a car brakes, jolts when something bangs, breathes, and is dazzled for a moment when they come from the dark into the light. [All of it](../moves/README.md#what-her-body-does-to-the-view) follows from what happens, so there is nothing else to set. Every room has it unless you say `false`. The gala does without, because it is `plain`.
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`mixes`**: things that are different in every game, such as the cars parked along a street. See [Things that are different in every game](#things-that-are-different-in-every-game).
 - **`takes`**: rehearsed scenes for the `act` move, each a name and a file. See [Takes](#takes).
@@ -683,7 +683,7 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 | `line` | The points of a `rope`, from its `at`. `rope` is how thick it is, in metres. Give it the `size` `[1, 1, 1]` and no model |
 | `shown` | 1 if it is there, 0 if not |
 
-An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
+An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures may be taller than the other hands, with the extra height at the top, and wider, with the wrist still in the middle. `holds` on the strip is the spot between the fingers. For something that the other hand goes into, such as a purse, add `inside` to the strip: a second image of the same size and with as many pictures, with what is behind that hand. A hand held up about 5 cm further away than this one is then between the two. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
 People stay in the last picture of a take until something else shows them. A `picture` of `null` goes back to their usual pictures, and so does the next `pose`. So after a take that somebody lives through, give everyone who acted in it a `pose`, or they go on standing there with the pistol up.
 
@@ -696,7 +696,7 @@ Three keys give a thing some weight. Nothing else has to be said: how it leans, 
 | Key | What it does |
 | --- | --- |
 | `"springs": true` | The body leans on its springs, back as it sets off, forward as it brakes and outward in bends, and rocks when something hits it. For cars, carts and prams. Its `wheel` and `front wheel` parts stay on the road |
-| `"dangles": true` | It hangs from the middle of its top and swings when that moves: keys, a lantern, a coat hanger, a case held by its handle. A number instead, 0 to 1, is how soon it hangs still: 0.07 is `true`, and 0.3 to 0.4 is for what a hand holds. A hand with the pose `grip` holds it back, so it swings less than half as far. It hangs straight down, even from a shelf that tips over |
+| `"dangles": true` | It hangs from the middle of its top and swings when that moves: keys, a lantern, a coat hanger, a case held by its handle. A number instead, 0 to 1, is how soon it hangs still: 0.07 is `true`, and 0.3 to 0.4 is for what a hand holds. A hand with the pose `grip` holds it back, so it swings less than half as far. It hangs straight down, even from a shelf that tips over. It needs a `model` or a `box`, or a flat picture with `"hangs": true`, which swings to the sides only |
 | `"slips": [0.1, 0.2]` | It lies loose on what it is `on`, and slides up to so many metres to the sides and to the front and back when that brakes or turns hard |
 
 A `drive` with `crashes`, an `open` with `hits` and anything that lands with a bang shake what `springs` or `dangles` close by. To let go of something that dangles, `drop` it. When a crane picks up a car with springs, `hang` it: then it swings from `chain` metres of chain until `hang` with a `chain` of 0 lets it go.

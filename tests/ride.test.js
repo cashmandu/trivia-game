@@ -95,6 +95,15 @@ test('what dangles lags behind its hook, swings past and hangs still again', () 
   assert.equal(still.thing('lamp').ride.roll, 0, 'on its own it does nothing');
 });
 
+test('a flat picture that dangles swings to the sides, and never to where it is seen from its edge', () => {
+  const stage = stageWith({ keys: { size: [0.1, 0.1], at: [0, 1.5, 0], hangs: true, dangles: true } });
+  const { ride } = stage.thing('keys');
+  const [rolls, pitches] = [[], []];
+  play(stage, { move: 'slide', thing: 'keys', to: [1, 1.5, 2], seconds: 0.8 }, 3, () => { rolls.push(Math.abs(ride.roll)); pitches.push(Math.abs(ride.pitch)); });
+  assert.ok(Math.max(...rolls) > 3, 'to the sides it does');
+  assert.equal(Math.max(...pitches), 0);
+});
+
 test('a case on a seat slides forward as the car stops dead, and stays where it ends up', () => {
   const box = { shape: 'box', size: [0.4, 0.3, 0.15], on: 'car', at: [0.4, 0.5, 0], slips: [0.1, 0.2] };
   const stage = stageWith({ car: { ...CAR, springs: true }, box });
