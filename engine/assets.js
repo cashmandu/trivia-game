@@ -5,6 +5,7 @@ import { Surface, CLEAR, pack } from './surface.js';
 import { solidFrom } from './solids.js';
 import { beatType, beatsInside, recordingsOf } from './beats.js';
 import { lookOf, otherPictures } from './looks.js';
+import { kindsIn } from './mixes.js';
 import { blanksIn, everyFilling } from './pools.js';
 import { itemKinds } from '../interface/desk-items/index.js';
 
@@ -18,7 +19,7 @@ export const surfacesOf = ({ floors = [], ceilings = [], walls = [] }) => [...fl
 /** Every art path a scenario mentions, without repeats. */
 export function artPaths(scenario, rooms) {
   const { desk = {} } = scenario;
-  const things = Object.values(rooms).flatMap((room) => Object.values(room.things ?? {}));
+  const things = Object.values(rooms).flatMap((room) => [...Object.values(room.things ?? {}), ...kindsIn(room)]);
   const items = Object.values(desk.items ?? {});
   const withArt = [
     ...things,
@@ -105,7 +106,7 @@ export function imageArt(whole, { frames = 1, order, framesPerSecond = 6, steps,
 export const modelPaths = (rooms) => [
   ...new Set(
     Object.values(rooms)
-      .flatMap(({ things = {}, shoals = {} }) => [...Object.values(things), ...Object.values(shoals)])
+      .flatMap((room) => [...Object.values(room.things ?? {}), ...Object.values(room.shoals ?? {}), ...kindsIn(room)])
       .flatMap(({ model, shapes = [] }) => [model, ...shapes])
       .filter(Boolean),
   ),
