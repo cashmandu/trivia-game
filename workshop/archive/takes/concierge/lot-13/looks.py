@@ -5,8 +5,10 @@ without his forearms (keys.py). What changes is his head, his forearms on the co
 at the end the one arm that draws the pistol.
 
   concierge-list-looks    his head up, on that body: his eyes open, and a blink
-  concierge-list-looks-talk, concierge-list-to-looks   his mouth, and his head half way down, twice
-  concierge-hands-at-work his forearms, six pictures: resting on the keys, two on the way to the mouse, two on it, and only the left one
+  concierge-list-looks-talk   his mouth
+  concierge-list-to-looks the one picture between: his head as it is, a pixel lower, with his eyes shut. Not squashed: that was another face
+  concierge-hands-at-work his forearms on the keys, two pictures: both at rest, and only the left one
+  concierge-hand-on-mouse his right forearm, three pictures: two on the way to the mouse, and with his hand on it
   concierge-acts          the shot: his right arm leaves the mouse, goes behind his hip, comes up and fires
   concierge-side          him at the keys from his right side, from C20, for whoever looks back from the elevators
 
@@ -14,11 +16,6 @@ at the end the one arm that draws the pistol.
 """
 from keys import *
 from mouth import talk
-
-TIPS = 0.58, 1.085                  # where the tips of his fingers are with a hand on the mouse, as KEYS: further on, and over it
-MOUSE = -0.08                       # metres that this hand is to the right of him, as she sees him
-WAY = [(0.25, 1), (0.65, 2)]        # on the way there: how much of it is done, and how many pixels the hand is lifted
-MOVED = 0.008                       # how far the mouse goes when he moves it
 
 # ---- his body at the computer
 def at_work(right):
@@ -28,38 +25,50 @@ def at_work(right):
     for one in both: body = shade(one, body)
     return over(body, *both[::-1])
 
-def head_down(up, by):
-    """His head on its way down, with his eyes shut: what is between his hair and his chin goes down by so many pixels."""
-    out = up.copy(); eyes, chin = 10, 21; rows = np.arange(chin)
-    out[rows] = up[np.interp(rows, [0, 1, eyes + by, chin], [0, 1, eyes, chin]).round().astype(int)]
-    collar = np.arange(chin)[:, None] >= 18; same = np.broadcast_to(collar, out[:chin].shape[:2]) & (up[:chin, :, 0] > 2 * up[:chin, :, 1].astype(int))
-    out[:chin][same] = up[:chin][same]; return out
+def head_down(up, by=1):
+    """His whole head a little lower, on its way down, and the same face: nothing in it moves. Give it his picture with his eyes shut."""
+    coat = up[..., 0] > 2 * up[..., 1].astype(int); head = (up[..., 3] > 0) & ~coat & (np.arange(150)[:, None] < 21)     # 21: his chin
+    out = np.where(head[..., None], 0, up); lower = np.roll(head, by, 0); out[lower] = np.roll(up, by, 0)[lower]; return out
 
-# These lie on a panel of their own. It starts at the same elbows and ends over the mouse, so it is longer and leans less.
-REACH = math.hypot(TIPS[0] - ELBOWS[0], ELBOWS[1] - TIPS[1]); LINES = round(ROWS * REACH / LONG)
-def on_reach(u, v):
-    """keys.on_panel for that panel."""
-    out, high = TIPS[0] + (ELBOWS[0] - TIPS[0]) * v / REACH, TIPS[1] + (ELBOWS[1] - TIPS[1]) * v / REACH
-    return HE[0] - ahead[0] * out + right[0] * u, high, HE[1] - ahead[1] * out + right[1] * u
-def at_rest(x, y):
-    """The pixel of his plate for a place on it, for a hand that stays at the keys: what she sees behind it on the keys' panel."""
-    p, o, far, side = (np.array(v) for v in (on_reach((x - 0.5) * WIDE, (1 - y) * REACH), on_panel(0, 0), on_panel(0, 1), on_panel(1, 0)))
-    _, u, v = np.linalg.solve(np.stack([np.array(EYE) - p, side - o, far - o], 1), np.array(EYE) - o)
-    return at_keys(u / WIDE + 0.5, 1 - v / LONG)
-def at_mouse(x, y, side):
-    """The same for the hand on the mouse: that forearm gets longer with the panel."""
-    return seen(on_panel((x - 0.5) * WIDE - side * y, (1 - y) * LONG))
+# ---- his right hand on the mouse
+# She doesn't move while he holds it, so this arm is a picture that stands upright in front of the mouse, in the pixels of the
+# one behind the counter: it is drawn on his plate, and the panel shows a part of that.
+BEFORE = 1.02                       # metres from her eye to the panel, just this side of the mouse, which is at [1.741, 11.153]
+SHOWN = (6, 44), (46, 90)           # the part of his picture on it: columns and rows
+WAY = [(30, 75.5), (24.5, 80), (21.6, 84.5)]     # the pixel where the tips of his fingers are: twice on the way there, and on the mouse
+HANGS = [(262, 72.5), (288, 72.5), (330, 70.5), (372, 67.5), (402, 69), (430, 74.5), (455, 81)]   # the middle of the arm that hangs down in 02, from above the elbow: down, across
+SHADED = 0.78, 0.88                 # how light the sleeve is at the elbow and at its end
+CUFF, LARGER = 0.6, 1.42            # how far along it the sleeve ends, and how much larger the hand is, because it is nearer to her
 
-def hands(done=0, lift=0, moved=0, right_too=True):
-    """His forearms as they lie on the counter, and how much of the way to the mouse his right hand has done."""
-    pose = over(eased(his(SLEEVE), DOWN, part=0.15), eased(his(GLOVE), DOWN)); out = np.zeros((LINES, COLUMNS, 4), np.uint8)
-    rest = [at_rest(x, y) for x, y in CORNERS]
-    there = [tuple(np.array(a) * (1 - done) + np.array(at_mouse(x, y, MOUSE - moved)) * done) for a, (x, y) in zip(rest, CORNERS)]
-    if right_too:
-        out = laid(mirrored(pose), there=there, rows=LINES); glove = np.arange(LINES)[:, None] >= 14        # the elbow stays down
-        if lift: out = np.where(glove[..., None], np.vstack([out[lift:], np.zeros((lift, COLUMNS, 4), np.uint8)]), out)
-    left = laid(pose, there=rest, rows=LINES)
-    return np.where(left[..., 3:] > 0, left, out)
+def to_the_mouse(col, row, elbow=(66.8, 288)):
+    """The arm that hangs down in 02, from its elbow to a hand held out over the counter."""
+    (ex, ey), (tx, ty) = elbow, (X0 - PAD + col * CELL, Y0 - PAD + row * CELL)
+    long = math.hypot(tx - ex, ty - ey); ux, uy = (tx - ex) / long, (ty - ey) / long
+    Y, X = np.mgrid[:SHAPE[0], :SHAPE[1]].astype(np.float32); X -= PAD; Y -= PAD
+    along, aside = ((X - ex) * ux + (Y - ey) * uy) / long, (X - ex) * uy - (Y - ey) * ux       # 0 at the elbow to 1 at the tips, and beside that line
+    y = np.interp(along, [-0.18, 0, CUFF, 1, 1.2], [262, 288, 402, 455, 480])
+    x = np.interp(y, *zip(*HANGS)) + aside / np.interp(along, [0, CUFF, 1], [1, 1 + (LARGER - 1) * 0.55, LARGER])
+    f = lambda a: cv2.remap(a, (x + PAD).astype(np.float32), (y + PAD).astype(np.float32), cv2.INTER_LINEAR, borderValue=0)
+    # nothing of his coat that shows between his thumb and his fingers, and no button on the edge of his sleeve
+    rgb = P['me']; red = rgb[..., 0] > 1.8 * rgb[..., 1]; down = np.arange(SHAPE[0])[:, None] - PAD
+    solid = np.where(np.where(down > 408, red, ~red & (down < 396)), 0, cutout('me', ARM_FREE)); there = f(solid)
+    arm = np.where(there[..., None] > 0.001, f(rgb * solid[..., None]) / np.maximum(there, 0.001)[..., None], 0)
+    sleeve = arm[..., 0] > 1.8 * arm[..., 1]        # as dark at the elbow as the upper arm that it hangs from, and lighter towards her
+    arm = np.where(sleeve[..., None], arm * np.interp(along, [0, CUFF], SHADED)[..., None], arm)
+    return arm.astype(np.float32), (there * np.clip((along + 0.14) / 0.05, 0, 1)).astype(np.float32)
+
+def on_the_panel(piece):
+    small, covered = crisp(rgb2lab(np.clip(piece[0], 0, 1)).astype(np.float32), (piece[1] > 0.5).astype(np.float32), BOX, SIZE, CELL)
+    full = covered >= 0.5; some = np.array([i for i in range(len(LAB)) if i not in SKINNY]); chosen = some[settle(small, full, LAB[some])]
+    out = np.zeros((150, 78, 4), np.uint8); out[full] = np.concatenate([PALETTE[chosen[full]], np.full((full.sum(), 1), 255)], 1)
+    (left, right), (top, low) = SHOWN; return out[top:low, left:right]
+
+def mouse_panel():
+    """What stage.json needs for it: a part of the picture behind the counter, moved nearer to her eye."""
+    D = (HE[0] - EYE[0]) * ahead[0] + (HE[1] - EYE[2]) * ahead[1]; k = BEFORE / D; (left_, right_), (top, low) = SHOWN
+    side = ((left_ + right_) / 2 - 39) * PX * k + ((HE[0] - EYE[0]) * right[0] + (HE[1] - EYE[2]) * right[1]) * k
+    at = EYE[0] + ahead[0] * BEFORE + right[0] * side, EYE[1] + ((150 - low) * PX - EYE[1]) * k, EYE[2] + ahead[1] * BEFORE + right[1] * side
+    return [round(v, 4) for v in at], [round((right_ - left_) * PX * k, 4), round((low - top) * PX * k, 4)]
 
 # ---- from the side, out of C20: on one leg of his walk, his coat whole where the arm hung, and that arm bent to the keys
 P['c20'], OUT20 = unlit(plate(f'{SRC}/C20.png'))
@@ -72,7 +81,7 @@ ARM20 = [(1152,172),(1140,190),(1130,215),(1124,250),(1122,290),(1124,320),(1130
 HEAD20 = [(1130,40),(1262,40),(1262,150),(1232,152),(1214,160),(1196,152),(1180,143),(1160,140),(1148,132)]
 UNDER20 = [(1130,40),(1262,40),(1262,150),(1226,153),(1200,146),(1180,140),(1150,138)]
 
-def from_the_side(shoulder=-16, elbow=-68, head=9):
+def from_the_side(shoulder=-16, elbow=-68, head=16):
     """shoulder, elbow, head: degrees that they turn from how he walks."""
     high, wide = SHAPE; X, Y = np.arange(wide)[None, :] - PAD, np.arange(high)[:, None] - PAD
     rgb, solid = over(c20(LEG20), c20(TORSO20))
@@ -104,13 +113,14 @@ if __name__ == '__main__':
     HEAD = 25
     looks = types.copy(); looks[:HEAD] = pixels(at_work(True), STANDING, STAND)[:HEAD]
     save('list-looks', looks, shut(looks)); save('list-looks-talk', np.asarray(talk(looks, shut(looks))))
-    save('list-to-looks', *(np.vstack([head_down(shut(looks), by)[:HEAD], types[HEAD:]]) for by in (2, 1)))
+    save('list-to-looks', head_down(shut(looks)))
     # one arm more on the same body, for the shot
     A = arms13(); body = at_work(False)
     def him(arm, under=False):
         one = drawn(over(A[arm], body) if under else over(shade(A[arm], body), A[arm]), A[arm]); one[:HEAD] = looks[:HEAD]; return one
     save('acts', looks, him('lower', True), him('behind', True), *(him(arm) for arm in ('hip', 'rise', 'aim', 'up', 'kick')))
-    save('hands-at-work', hands(), *(hands(done, lift) for done, lift in WAY), hands(1), hands(1, moved=MOVED), hands(right_too=False))
+    hand = lambda p: over(eased(his(SLEEVE), DOWN, part=0.15), eased(tapping(0), DOWN))
+    save('hands-at-work', laid(over(mirrored(hand(0)), hand(0))), laid(hand(0)))
+    save('hand-on-mouse', *(on_the_panel(to_the_mouse(*tips)) for tips in WAY))
     save('side', side_pixels(from_the_side()))
-    print('hands at work: "at":', [round(v, 3) for v in on_reach(0, 0)], '"size":', [WIDE, round(REACH, 3)],
-          '"tip":', -round(math.degrees(math.atan2(TIPS[0] - ELBOWS[0], ELBOWS[1] - TIPS[1])), 1), 'pixels', COLUMNS, LINES)
+    print('hand on the mouse: "at", "size":', *mouse_panel(), '"facing":', round(math.degrees(to_her), 1))

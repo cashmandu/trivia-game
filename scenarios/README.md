@@ -609,6 +609,8 @@ The file has `framesPerSecond`, `count` (how many pictures), `marks` (the first 
 
 An arm can have a `strip` too, for a hand that holds something you see change, such as a banana that is peeled and bitten. Its pictures are as wide as the other hands and may be taller, with the extra height at the top, and `holds` on the strip is the spot between the fingers. A `picture` of `null` goes back to the usual hands. The next `reach` with a `pose` does too.
 
+People stay in the last picture of a take until something else shows them. A `picture` of `null` goes back to their usual pictures, and so does the next `pose`. So after a take that somebody lives through, give everyone who acted in it a `pose`, or they go on standing there with the pistol up.
+
 `"rim": true` gives a model the bright edge that people have, so the two look lit alike. For an arm or a hand that belongs to somebody's picture, add `"soft": true`: lamps then reach it from every side, as they do people, and it has the same tone as the rest of them. A `panel` can be `soft` too, and then it keeps no light out, as other panels do.
 
 ### Weight
@@ -769,7 +771,7 @@ Light comes from lamps you can see. Any thing becomes one with `light`:
 | `strength` | 1 is full. Most lamps are 0.5 to 1 |
 | `color` | The colour of the light, if it is not the colour of the thing |
 | `aim`, `spread` | Makes it a spot, aimed at a place or a thing, which it follows, or `"down"`, `"up"` or `"front"`, the way the lamp faces. `spread` is how wide the beam is, in degrees |
-| `evenly` | The name of a painting, or a list of paintings that hang side by side. The lamp then lights all of it the same, from edge to edge and in the shape of its frame, as picture lamps in a museum do. `strength` is how bright that is, and 0.6 to 0.9 is usual. `aim` it at the painting too: `spread` is how far the light goes on the wall around it |
+| `evenly` | The name of a painting, or a list of paintings that hang side by side. The lamp then lights all of it the same, from edge to edge and in the shape of its frame, as picture lamps in a museum do. `strength` is how bright that is, and 0.6 to 0.9 is usual. `aim` it at the painting too: `spread` is how far the light goes on the wall around it. The light goes along when the painting moves. If the painting leaves and the lamp should stay, such as when it sinks into its pedestal, name a hidden `box` of the same size in the same place instead |
 | `up` | How high on the thing the light is, in metres. Usually its middle |
 | `bounce` | How much of the light comes back off the room and softly fills it, 0 to 1. Usually 0.42 |
 | `shadows` | `true` for crisp shadows of people, boxes and models. The lamp needs an `aim` |

@@ -459,7 +459,7 @@
                 {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"move":"reach","thing":"right arm","away":true}]}
               ]
             },
-            {"inOrder":[{"pause":2.4},{"move":"nod","thing":"concierge"}]}
+            {"inOrder":[{"pause":2.4},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17}]}
           ]
         },
         {"pause":0.3}
@@ -1492,8 +1492,8 @@
         {
           "together": [
             {"move":"slide","thing":"press plate","to":[-40.5,2.05,23.2],"seconds":1},
-            {"move":"slide","thing":"left press post","to":[-40.5,0,22.47],"seconds":1},
-            {"move":"slide","thing":"right press post","to":[-40.5,0,23.93],"seconds":1},
+            {"move":"slide","thing":"left press post","to":[-40.5,0,22.43],"seconds":1},
+            {"move":"slide","thing":"right press post","to":[-40.5,0,23.97],"seconds":1},
             {"speaker":"carter","line":"Ooh, what’s this do?"}
           ]
         },
