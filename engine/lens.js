@@ -16,6 +16,7 @@ const FLAMES = [
 export const clearLens = () => ({
   ...Object.fromEntries(LENS_STYLES.map((style) => [style, 0])),
   pictures: {}, // art to use for a style, in place of the drawn one
+  bag: null, // over their head: how far down, as in bag.js
 });
 
 /**

@@ -222,6 +222,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `shower` | Paper, keys, snow or confetti rains down. For paper and leaves use `form` and `flutters`, as for `burst` |
 | `flash` | A gunshot, lightning or explosion lights the room, or headlights sweep across it |
 | `cover` | The lens goes `dark`, or gets `water`, `blood`, `cracks` or `fire` |
+| `bag` | Somebody behind the person on the feed pulls a thin plastic bag down over their head. They see the room through it, crinkling with their breath, until the next room. `art` is two pictures side by side of the left fist that pulls, coming in from the left: all of it, and only the fingers and thumb. The middle of what it holds is 52 pixels from the right edge, half way up. The right fist is its mirror image |
 | `warp` | The whole picture twists into one place, like water down a drain, and the tunnel of another room opens up there. See [Tunnels and warps](#tunnels-and-warps) |
 | `fly` | The flight through a tunnel gets faster or slower, its ribs twist more or less, or its end comes nearer |
 | `appear`, `hide` | A thing is suddenly there, or gone |
