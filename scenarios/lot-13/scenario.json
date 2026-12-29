@@ -985,7 +985,7 @@
     },
     "the admirer": {
       "beats": [
-        {"together":[{"move":"slide","thing":"admirer","to":[0.82,5.54]},{"move":"look","at":"admirer's face","seconds":3.1}]},
+        {"together":[{"move":"slide","thing":"admirer","to":[0.82,5.54]},{"move":"look","at":[0.82,1.5,5.54],"seconds":2}]},
         {"pause":0.2},
         {"move":"pose","thing":"admirer","pose":"grip","note":"half way into his bow, and half way out of it below"},
         {"move":"pose","thing":"admirer","pose":"reach"},
@@ -1035,7 +1035,7 @@
             {"inOrder":[{"speaker":"admirer","line":"I mistook you for a woman who could read a map."},{"heart":"lose"}]},
             {"inOrder":[{"pause":1.8},{"move":"slide","thing":"admirer","to":[1.95,8.32],"stayTurned":true}]},
             {"inOrder":[{"pause":2.6},{"move":"pose","thing":"admirer","pose":"stand"}]},
-            {"inOrder":[{"pause":2},{"move":"look","at":"admirer's face","seconds":2.9}]}
+            {"inOrder":[{"pause":0.4},{"move":"look","at":[1.2,1.5,6.5],"seconds":1.2}]}
           ]
         },
         {"spared":"on to the doors"},
@@ -1628,7 +1628,7 @@
         {
           "together": [
             {"move":"ricochet","thing":"petal wheel","over":[-34.5,0,16.8],"to":[-30.338,0.97,16.8],"seconds":0.84},
-            {"move":"look","at":[-33.2,1,16.8]},
+            {"move":"look","at":[-33.2,1,16.8],"seconds":0.6},
             {"inOrder":[{"pause":0.7},{"heart":"lose"}]},
             {
               "inOrder": [
@@ -1979,7 +1979,7 @@
         {"move":"pose","thing":"dealer","pose":"palm"},
         {"speaker":"dealer","line":"A bedsheet. Let us tuck you in."},
         {"move":"pose","thing":"dealer","pose":"stand"},
-        {"move":"look","at":[-44,1.6,23.2]},
+        {"move":"look","at":[-44,1.6,23.2],"seconds":0.4},
         {"move":"appear","thing":"left roller"},
         {"move":"appear","thing":"right roller"},
         {"together":[{"move":"open","thing":"left wall panel"},{"move":"open","thing":"right wall panel"}]},
@@ -2162,7 +2162,7 @@
     "to the sale": {
       "beats": [
         {
-          "together": [{"move":"slide","thing":"dealer","via":[[-41.8,23.5]],"to":[-43,20.35]},{"inOrder":[{"pause":0.4},{"move":"look","at":"dealer's face","seconds":4.6}]}]
+          "together": [{"move":"slide","thing":"dealer","via":[[-41.8,23.5]],"to":[-43,20.35]},{"inOrder":[{"pause":1.7},{"move":"look","at":"red curtain","seconds":2.2}]}]
         },
         {"move":"open","thing":"red curtain"},
         {"speaker":"dealer","line":"You’re hired."},
@@ -2563,7 +2563,7 @@
                         {"move":"open","thing":"side door curtain","seconds":0.4}
                       ]
                     },
-                    {"inOrder":[{"pause":1.6},{"move":"look","at":"tanning bed","seconds":2.7}]}
+                    {"inOrder":[{"pause":1.6},{"move":"look","at":[-62.6,1.1,11.4],"seconds":1.8},{"move":"look","at":[-62,1.2,8],"seconds":0.9}]}
                   ]
                 }
               ]
@@ -2626,9 +2626,9 @@
                 {
                   "together": [
                     {"move":"act","take":"dog steals the handbag","part":"escape"},
-                    {"inOrder":[{"pause":0.6},{"move":"look","at":"dog","seconds":2.1}]},
+                    {"inOrder":[{"pause":0.6},{"move":"look","at":[-62.3,1.2,8.6],"seconds":1.7}]},
                     {"inOrder":[{"pause":2.75},{"move":"swing","thing":"side door curtain","degrees":9,"times":2,"seconds":1.6}]},
-                    {"inOrder":[{"pause":3.2},{"move":"look","at":[-64.2,2.05,16.25]}]}
+                    {"inOrder":[{"pause":3.2},{"move":"look","at":[-64.2,2.05,16.25],"seconds":1.5}]}
                   ]
                 }
               ]
