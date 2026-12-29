@@ -27,12 +27,12 @@ const RESTS = [0.02, 0.0004, 0.4, 0.008]; // degrees, metres, and each of them a
 // How far the body gives, for each metre a second gained or lost in a second.
 const FEET = { tips: 0.2, sinks: 0.0045, dips: 0.005 }; // degrees forward and metres down as they stop, and metres for going up or down
 const SEAT = { tips: 0.32, slides: 0.005, dips: 0.005 }; // degrees and metres
-const INTO_BENDS = 0.24; // degrees, in a seat and when they run. Drivers lean their head into a bend, though the car leans out of it
+const INTO_BENDS = { onFoot: 0.24, inSeat: 0.7 }; // degrees, running and in a seat. Drivers lean their head into a bend, though the car leans out of it
 const NECK = { spring: 95, damping: 11, most: 3.2 }; // degrees; it is still after one swing
 const KNEES = { spring: 80, damping: 9.5, most: 0.06 }; // metres
 const [WALKS, RUNS] = [2.6, 4.6]; // metres a second between which they begin to lean into bends, and to get out of breath
 
-const JOLT = { spring: 900, damping: 17, most: 2.5 }; // shakes five times a second, and is over after a third of one
+const JOLT = { spring: 380, damping: 14 }; // furthest after one picture, and over after four
 const FELT = 9; // metres from which a bang is felt
 const [NODS, SIDEWAYS, DROPS] = [52, 34, 0.32]; // degrees a second, and metres a second, that a bang right beside them gives their head
 const FAINT = 0.03; // a bang weaker than this is only heard
@@ -139,7 +139,7 @@ function give(felt, [east, up, north], seconds, runs, riding) {
   const across = [east - along * way[0], north - along * way[1]]; // to the inside of a bend
   const brakes = Math.max(0, -along);
   const forward = riding ? -along * SEAT.tips : brakes * FEET.tips;
-  const inward = INTO_BENDS * (riding ? 1 : runs);
+  const inward = riding ? INTO_BENDS.inSeat : INTO_BENDS.onFoot * runs;
   const tips = way.map((value, i) => value * forward + across[i] * inward);
   const moved = riding ? [-east * SEAT.slides, -up * SEAT.dips, -north * SEAT.slides] : [0, -up * FEET.dips - brakes * FEET.sinks, 0];
   const { speeds } = felt;

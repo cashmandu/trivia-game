@@ -24,6 +24,7 @@ const LIFELIKE = {
   slowest: 1.3,
   fastest: 360,
   sharpest: 200,
+  ahead: (hurry) => (hurry ? 5 : 3), // metres along their way that they look as they go; so they go into a bend with one turn
   own: true, // whether it keeps to its own time: a slow stroll is no reason to turn it slowly
 };
 

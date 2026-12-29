@@ -80,7 +80,7 @@ function plan(stage, { to, via, look, lookOver, sights = [], hurry, seconds: giv
     height = stage.room.spots?.[target]?.floor ?? height;
     return [x, height, z];
   })];
-  const route = pathThrough(stops);
+  const route = pathThrough(stops, head.ahead?.(hurry));
   const from = { at: [...camera.at], yaw: camera.yaw, pitch: camera.pitch };
   const seen = look && anglesFrom(camera, stops.at(-1), stage.place(look));
 

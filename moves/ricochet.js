@@ -48,6 +48,7 @@ export default {
         thing.tip = degrees + (lean - degrees) * Math.exp(-4 * share) * Math.cos(share * WOBBLES * 2 * Math.PI);
         thing.roll = roll + speed * (dropping + air * KEPT);
       }
+      if (t >= 1) stage.jolt(target, 1);
       const base = middleOf({ ...thing, at: [0, 0, 0] });
       thing.at = middle.map((value, i) => value - base[i]);
     };
