@@ -84,7 +84,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Hello? [taps the earpiece twice] | **CARTER:** Hello? [taps the earpiece twice] |
+| **CARTER:** Hello? [nobody says anything] | **CARTER:** Hello? [nobody says anything] |
 | **CARTER:** I ask one question, the whole CIA goes to lunch. | **CARTER:** I ask one question, the whole CIA goes to lunch. |
 
 ### Answer A: A horn full of fruit and flowers (right)
@@ -106,7 +106,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** [waves a hand at it] Look at this. A spot. Right in front. | **CARTER:** [waves a hand at it] Look at this. A spot. Right in front. |
+| **CARTER:** [pulls in at the curb] Look at this. A spot. Right in front. | **CARTER:** [pulls in at the curb] Look at this. A spot. Right in front. |
 | **CARTER:** Back home I’d be circlin’ till Thursday. | **CARTER:** Back home I’d be circlin’ till Thursday. |
 | **CARTER:** What’s my limit? | **CARTER:** What’s my limit? |
 | **DIRECTOR:** Whatever it takes. It isn’t your money. | **DIRECTOR:** Whatever it takes. It isn’t your money. |

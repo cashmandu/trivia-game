@@ -224,6 +224,37 @@ test('the same drive comes out the same after a snapshot', () => {
   assert.deepEqual([north(stage, 'van'), ...houses(stage)], there);
 });
 
+test('a thing of a mix that comes round is something else the next time, and a checkpoint brings back what was there', () => {
+  const kinds = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'].map((name, i) => ({ model: `${name}.json`, size: [4, 6 + i, 8] }));
+  const dealtRoom = { ...room, mixes: { houses: { kinds } }, things: { ...room.things, ...Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`house ${i}`, { shape: 'model', mix: 'houses', at: [8, 10 + i * EVERY], passes: true }])) } };
+  const stage = new Stage({ room: structuredClone(dealtRoom) }, (_, entries) => entries.length - 1);
+  stage.enter('room');
+  stage.standAt('here');
+  moves.cruise.start(stage, withDefaults(moves.cruise, { thing: 'van', speed: 72, ahead: 60 }));
+  const row = () => [0, 1, 2, 3, 4, 5].map((i) => stage.thing(`house ${i}`).model);
+  const drive = (seconds) => {
+    const seen = [];
+    for (let i = 0; i < seconds * 12; i++) {
+      const was = row();
+      const at = houses(stage);
+      stage.update(1 / 12);
+      row().forEach((model, n) => {
+        const back = houses(stage)[n] > at[n] + EVERY / 2;
+        if (!back) assert.equal(model, was[n], 'nothing changes while it is in sight');
+        else seen.push(model);
+      });
+    }
+    return seen;
+  };
+  drive(3);
+  const saved = structuredClone(stage.snapshot());
+  const first = drive(20);
+  assert.ok(new Set(first).size >= 8, `only ${new Set(first).size} different ones came`);
+  first.slice(1).forEach((model, i) => assert.notEqual(model, first[i]));
+  stage.restore(saved);
+  assert.deepEqual(drive(20), first);
+});
+
 test('the checker knows what an endless part needs', () => {
   const problems = (endless, things = {}) => problemsWithEndless({ endless, things }).join('\n');
   assert.equal(problems(room.endless, room.things), '');

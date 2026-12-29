@@ -4,7 +4,7 @@ import { artPaths, modelPaths } from '../engine/assets.js';
 import { autoplay } from '../engine/autoplay.js';
 import { finished } from '../engine/finish.js';
 import { Game } from '../engine/game.js';
-import { asDealt, deal, problemsWithMixes } from '../engine/mixes.js';
+import { asDealt, deal, dealAgain, deckOf, problemsWithMixes } from '../engine/mixes.js';
 import { Stage } from '../engine/stage.js';
 
 const atEnding = ({ player }) => player.phase === 'ending';
@@ -113,6 +113,29 @@ test('the game deals with its own dice, and again from the beginning', () => {
   assert.notEqual(dealt(), first);
 });
 
+test('a kind with several cards comes that much more often, and the cards are no setting of the thing', () => {
+  const many = { ...room, mixes: { carts: { kinds: [{ ...kinds[0], cards: 3 }, kinds[1], kinds[3], { ...kinds[3], model: 'bath.json' }] } } };
+  for (let seed = 1; seed < 30; seed++) {
+    const hand = Object.values(deal(many, dice(seed))).map(({ kind }) => kind);
+    for (let i = 0; i < 12; i += 6) assert.deepEqual(hand.slice(i, i + 6).sort(), [0, 0, 0, 1, 2, 3]);
+  }
+  assert.ok(!('cards' in asDealt(many.things['cart 1'], many, { kind: 0, color: null, off: [0, 0, 0] })));
+});
+
+test('what comes round again is dealt anew from plain data, the same in the same game, and nothing comes twice in a short while', () => {
+  const wide = { mixes: { carts: { kinds: [...kinds, ...kinds.slice(0, 2).map((kind, i) => ({ ...kind, model: `new ${i}.json` }))] } } };
+  const row = () => {
+    const deck = deckOf(deal(room, dice(4)));
+    return Array.from({ length: 60 }, () => dealAgain(wide, 'carts', deck));
+  };
+  assert.deepEqual(row(), row());
+  const dealt = row();
+  for (let i = 2; i < 60; i++) assert.ok(!dealt.slice(i - 2, i).some(({ kind }) => kind === dealt[i].kind), 'none of the last two of six kinds');
+  assert.deepEqual([...new Set(dealt.map(({ kind }) => kind))].sort(), [0, 1, 2, 3, 4, 5]);
+  const colors = dealt.map(({ color }) => color).filter(Boolean);
+  colors.forEach((color, i) => assert.ok(!colors.slice(Math.max(0, i - 3), i).includes(color)));
+});
+
 test('every model of a mix is loaded, and a room that is only read has something in each place', () => {
   assert.deepEqual(modelPaths({ room }), ['cart.json', 'sled.json', 'tub.json']);
   assert.deepEqual(artPaths({ people: {}, scenes: {} }, { room: { ...room, mixes: { carts: { kinds: [{ art: 'cart.png' }] } } } }).map(({ path }) => path), ['cart.png']);
@@ -130,6 +153,7 @@ test('mistakes in a mix are named', () => {
   assert.match(wrong({ kinds, often: 2 }), /unknown setting "often"/);
   assert.match(wrong({ kinds: [{ colors: [] }] }), /"colors" of its kind 1/);
   assert.match(wrong({ kinds: [{ at: [0, 0] }] }), /has a place in its kind 1/);
+  assert.match(wrong({ kinds: [{ cards: 0 }] }), /"cards" of its kind 1/);
   assert.match(wrong({ kinds }, {}), /has no things/);
   assert.match(problemsWithMixes({ things: { cart: { mix: 'boats' } } }).join(), /of the mix "boats"/);
 });

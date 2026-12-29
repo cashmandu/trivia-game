@@ -5,6 +5,7 @@
 const STEP = 0.25; // metres between the places its speed is worked out at
 const TICK = 0.02; // seconds between those of the finished drive
 const EASY = 0.6; // of how hard it brakes, how hard it speeds up
+const WIDE = 60; // metres: a bend wider than this is as good as straight
 const GENTLY = 0.7; // seconds over which any change of speed is spread, so that nobody is jerked
 
 /**
@@ -18,7 +19,7 @@ export function tempo(road, { top, bends, braking, from, to }) {
   const count = Math.max(2, Math.ceil(road.length / STEP));
   const step = road.length / count;
   const curves = Array.from({ length: count + 1 }, (_, i) => Math.abs(road.curve(i * step)));
-  const push = bends ** 2 * Math.max(...curves, 1e-9); // metres a second sideways, each second, that it goes up to
+  const push = bends ** 2 * Math.max(...curves, 1 / WIDE); // metres a second sideways, each second, that it goes up to
   const straight = (i) => Math.max(top, Math.sqrt(Math.max(0, from ** 2 - 2 * braking * i * step))); // it may come in faster than it goes on
   const speeds = curves.map((curve, i) => Math.min(straight(i), Math.sqrt(push / Math.max(curve, 1e-9))));
   speeds[0] = Math.min(speeds[0], from);
@@ -51,6 +52,7 @@ export function tempo(road, { top, bends, braking, from, to }) {
   const share = road.length / gone.at(-1);
   const last = gone.length - 1;
   let slows = last;
+  while (slows > 1 && spread[slows - 2] <= spread[slows - 1] + 1e-6) slows--; // it may speed up again after that
   while (slows > 1 && spread[slows - 2] > spread[slows - 1] + 1e-6) slows--;
   return {
     seconds: last * TICK,

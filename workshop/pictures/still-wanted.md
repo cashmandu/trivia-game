@@ -6,7 +6,7 @@ Cashus makes these. When one arrives, convert it as [pictures.md](../../docs/gui
 | --- | --- | --- |
 | C21, the buyer running left with the case | `scenarios/gala`, where he carries a case | He has the case in his other hand when he runs left |
 | C33 to C35, Carter's purse, one batch | `scenarios/lot-13`, `a woman of taste` and `philistine` | A drawn stand-in |
-| C36 to C41, Carter as the New Yorker, one batch | `scenarios/lot-13`, from `the drive` to `the guest list`, and later everywhere | Granite's blonde Carter: her portrait, which never changes, her gloves and bracelet |
+| C36 to C41, Carter as the New Yorker, one batch | `scenarios/lot-13`, from `the drive` to `the guest list`, and later everywhere | Granite's blonde portrait, which never changes. The hands are bare and a man's already, but [made from the gloves](../archive/people/bare-hands/README.md) |
 | C42, the concierge looking down his nose | `scenarios/lot-13`, `fifty-four`, `not a doctor`, `the easy one` | His usual friendly face |
 | C43, a guest with a mustache | `scenarios/lot-13`, `the lobby` and `reception` | A guest with a white beard |
 
@@ -18,7 +18,7 @@ Attach [05](05-Buyer.webp), and [C22](C22-Buyer-running-away-and-toward.webp) fo
 
 ## C33 to C35. Carter's purse
 
-Her own purse, out of which the banana comes. Large, with a strap and without a word on it, is what Cashus asked for. **Dark red with a gold clasp is Claude's suggestion.** If Cashus wants another look, change it in all three texts first. Make all three in one go, so that purse and gloves are the same in every view: attach [C18](C18-Carter-push-and-hold.webp) and [C2](C2-Carter-five-hand-poses.webp) each time, and the finished C33 for the other two.
+Her own purse, out of which the banana comes. Large, with a strap and without a word on it, is what Cashus asked for. **Dark red with a gold clasp is Claude's suggestion.** If Cashus wants another look, change it in all three texts first. **Carter's hands are bare in Lot 13 since then:** when C37 is there, write “a man’s own view of his bare hand, in a white shirt cuff and the black sleeve of a dinner jacket” in C33 and C35 instead of the gloves, and attach C37. Make all three in one go, so that purse and hands are the same in every view: attach [C18](C18-Carter-push-and-hold.webp) and [C2](C2-Carter-five-hand-poses.webp) each time, and the finished C33 for the other two.
 
 **C33. The purse in her left hand, from shut to open.**
 
@@ -38,7 +38,7 @@ When they are here: cut C33 along the front edge of the opening. The front and t
 
 Cashus rewrote Carter as a New Yorker with a temper on 29 December 2026. These are all the pictures of him the game needs, in one batch, so that he is the same man in each. **How he looks is Claude's suggestion:** mid-forties, broad, dark hair combed back, a dinner jacket. If Cashus wants another look, change it in C36 first and in the hands after that. Make C36 first and attach it to all the others.
 
-His hands keep the poses that the game has for hers, so that every scene goes on working: [the list](../../shared/art/README.md).
+Until they are here, his hands are made from her gloves. His hands keep the poses that the game has for hers, so that every scene goes on working: [the list](../../shared/art/README.md).
 
 **C36. His portrait.**
 

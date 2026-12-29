@@ -97,7 +97,8 @@ A strip of 5 to 8 pictures at 12 a second. The last one stays. Move the thing wi
 The player sees through Carter's eyes. When she does something with her hands in view, show it.
 
 - Hands are flat pictures, in life size, on arms with real bones: shoulder, elbow, wrist. The game bends them so that the hand is where it has to be, and evens out their outline, so that it doesn't fray when the hand is held at an angle (`engine/arms.js`). Use `reach`, never `hold`, for her hands.
-- Her sleeves are long, matte and black, tucked into the cuffs of shiny black gloves. A gold bracelet sits on the right wrist, in every shot.
+- In the original her sleeves are long, matte and black, tucked into the cuffs of shiny black gloves. A gold bracelet sits on the right wrist, in every shot. **In Lot 13 Carter is a man with bare hands,** a white shirt cuff and the black sleeve of a dinner jacket: the pictures in `scenarios/lot-13/art/hands/`. They are made from the gloves, and [`bare.py`](../../workshop/archive/people/bare-hands/README.md) makes a new one.
+- **Hands rest while somebody only talks.** Cashus took every gesture out of the drive: both hands stay on the wheel, and only the horn takes one off it. A hand moves when it does something.
 - An arm reaches 0.65 m from the shoulder. Stand about 0.6 m from a door, and look at the hand while it works.
 - The hand moves first and fastest in the first third of the way, then slows down as it gets there. It takes 0.3 seconds, plus 1 second for every 1.5 metres.
 - **A door by hand (`unlatch`):** the hand comes over the handle and presses, the handle is down after 0.4 seconds, the door gives just before, the hand pushes it along for a bit, lets go, and the door swings on alone. These times come from film of real people opening doors.

@@ -516,6 +516,40 @@ test('a car that is told its speed is that fast at once if it is driving already
   assert.ok(time({ speed: 40 }) > time({}) * 1.3 && time({ speed: undefined }) > time({}) * 2);
 });
 
+test('a car slows down before a bend, goes through it as fast as it is told and speeds up behind it', () => {
+  const stage = stageWith();
+  const van = stage.thing('van');
+  const beat = { move: 'drive', thing: 'van', via: [[0, 20], [0, 60], [10, 73]], to: [26, 74], facing: 270, rollingIn: true, rollingOut: true, speed: 65, bends: 24, onward: 36, brakes: 'slows.mp3' };
+  const seen = frames(stage, beat, () => [...van.at, van.yaw]);
+  const kmh = seen.slice(1).map(([x, , z], i) => Math.hypot(x - seen[i][0], z - seen[i][2]) * 12 * 3.6);
+  assert.ok(Math.abs(kmh[0] - 65) < 1, `it comes in at ${kmh[0]}`);
+  const slowest = kmh.indexOf(Math.min(...kmh.slice(0, -4)));
+  assert.ok(Math.abs(kmh[slowest] - 24) < 2, `through the bend at ${kmh[slowest]}`);
+  const turning = seen.findIndex(([, , , yaw]) => Math.abs(turnBetween(seen[0][3], yaw, 1) - seen[0][3]) > 45);
+  assert.ok(Math.abs(slowest - turning) < 12, 'and it is slowest where it turns the most');
+  assert.ok(Math.abs(kmh.at(-2) - 36) < 2.5, `it goes on at ${kmh.at(-2)}`);
+  assert.ok(Math.abs(van.going * 3.6 - 36) < 2.5, 'and it remembers how fast');
+  assert.ok(biggestChange(kmh.slice(0, -1)) < 2, 'without a jolt');
+  const settings = { ...withDefaults(moves.drive, beat) };
+  const sounds = (stage) => moves.drive.sounds(stage, { ...settings, seconds: moves.drive.pace(stage, settings) });
+  const [[from, recording]] = sounds(stageWith());
+  assert.equal(recording, 'slows.mp3');
+  assert.ok(kmh[Math.floor(from * 12) + 6] < 65 && kmh[Math.max(0, Math.floor(from * 12) - 2)] > 60, 'the brakes are heard when it begins to slow down');
+});
+
+test('the next drive goes on at the speed the last one ended with, and stops where it is told to', () => {
+  const stage = stageWith();
+  const van = stage.thing('van');
+  frames(stage, { move: 'drive', thing: 'van', to: [0, 40], rollingIn: true, rollingOut: true, speed: 60, onward: 36 }, () => {});
+  const north = frames(stage, { move: 'drive', thing: 'van', to: [0, 70], rollingIn: true, speed: 36, bends: 28 }, () => van.at[2]);
+  const kmh = speeds(north).slice(1).map((metres) => metres * 3.6);
+  assert.ok(Math.abs(kmh[0] - 36) < 2.5, `it goes on at ${kmh[0]}`);
+  assert.ok(Math.max(...kmh) < 38, 'a straight road is no bend, and it does not race off either');
+  assert.ok(kmh[10] > 34, 'nor does it slow down where there is no bend');
+  near(van.at, [0, 0, 70]);
+  assert.equal(van.going, null, 'and stands still in the end');
+});
+
 test('something already driving, or driving on, does not slow down for it', () => {
   const stage = stageWith();
   const north = frames(stage, { move: 'drive', thing: 'van', to: [0, 20], rollingIn: true, rollingOut: true }, () => stage.thing('van').at[2]);

@@ -22,7 +22,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Carter:** Blinker! It’s the stick next to the wheel!
 
-*The street goes on and on, with a taxi and a van coming the other way. Carter talks with the right hand and drives with the left.*
+*The avenue goes on and on, and no stretch of it comes twice: shops, a cinema, a church, a fire station, side streets, cars coming the other way. Both hands stay on the wheel while Carter talks. They are a man’s, with no gloves, in a white shirt cuff and the black sleeve of a dinner jacket.*
 
 **Carter:** Okay, talk to me. What am I pickin’ up?
 
@@ -52,7 +52,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 ### What is a cornucopia?
 
-15 seconds. Carter keeps driving while the player thinks. Nobody can die here, because Carter has three hearts, and nothing happens but talk. During every answer the car leaves the long street, comes into the golden one of the museum, brakes and rolls up to the curb.
+15 seconds. Carter keeps driving while the player thinks. Nobody can die here, because Carter has three hearts, and nothing happens but talk. During every answer the blinker goes on, the car slows down at the corner and turns right, off the avenue and onto the golden street of the museum.
 
 - **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
   - Carter: "Like on my aunt Rosalie’s table at Thanksgiving."
@@ -69,7 +69,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
   - Carter: "Wine? We made those in second grade. Sister Margaret said fruit and flowers."
   - Director: "That was a long time ago."
   - Carter: "Either the nun lied to me, or you did."
-- **Time runs out.** Carter: "Hello?" Two taps on the earpiece. "I ask one question, the whole CIA goes to lunch."
+- **Time runs out.** Carter: "Hello?" Nobody says anything. "I ask one question, the whole CIA goes to lunch."
 
 *After every wrong answer, and after none, Carter loses a heart:* "You’re takin’ years off my life, you know that?"
 
@@ -77,7 +77,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 ## The valet
 
-*The car stands at the curb. Carter waves an open hand at the space around it.*
+*The gala is on the right: a red carpet, a crowd, a valet. There is a free space at the curb right in front of it. Carter says this while he pulls in, and brakes.*
 
 **Carter:** Look at this. A spot. Right in front.
 
