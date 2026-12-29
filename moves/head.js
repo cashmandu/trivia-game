@@ -30,7 +30,6 @@ const LIFELIKE = {
 
 const ARRIVES = 0.85; // part of the time after which they have got there
 const [FROM, BEYOND, MOST] = [0.55, 0.025, 1.2]; // when they start to go too far, by which part of the turn, and by how many degrees at most
-const FOLLOWING = 1.5; // times as long as usual; a head that takes longer than this goes along with something
 
 /** How heads turn in a room: seconds(degrees, hurry), amount(t, degrees), which goes from 0 to 1, and when(amount), the t for that. */
 export const headIn = ({ lifelike }) => (lifelike ? lively : steady);
@@ -67,5 +66,9 @@ function turned(t) {
 
 const tooFar = (t) => (t > FROM && t < 1 ? Math.sin((Math.PI * (t - FROM)) / (1 - FROM)) ** 2 : 0);
 
-/** How far a turn has got that is given a time of its own. One that takes much longer than it would by itself follows something, so it is even. */
-export const turnIn = (head, usual, seconds) => (seconds > usual * FOLLOWING ? smooth : head.amount);
+/**
+ * How far a turn has got that is given a time of its own. A real head doesn't
+ * get slower by that: it is there as soon as usual, and the eyes stay on what
+ * they look at for the rest, wherever it goes.
+ */
+export const turnIn = (head, usual, seconds) => (head.own && seconds > usual ? (t, degrees) => head.amount(Math.min(1, (t * seconds) / usual), degrees) : head.amount);
