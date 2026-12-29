@@ -2030,7 +2030,7 @@
         {
           "together": [
             {"speaker":"carter","line":"I’m, like, a hundred and ten pounds."},
-            {"move":"walk","to":"in the salon","heels":true,"via":[[-41.7,21.75],[-39.7,21.9]],"look":"dealer's face"}
+            {"move":"walk","to":"in the salon","heels":true,"via":[[-41.7,21.5],[-39.7,21.35]],"look":"dealer's face"}
           ]
         }
       ],
@@ -2156,7 +2156,7 @@
     "to the sale": {
       "beats": [
         {
-          "together": [{"move":"slide","thing":"dealer","via":[[-41.4,23]],"to":[-43,20.35]},{"inOrder":[{"pause":0.4},{"move":"look","at":"dealer's face","seconds":4.6}]}]
+          "together": [{"move":"slide","thing":"dealer","via":[[-41.8,23.5]],"to":[-43,20.35]},{"inOrder":[{"pause":0.4},{"move":"look","at":"dealer's face","seconds":4.6}]}]
         },
         {"move":"open","thing":"red curtain"},
         {"speaker":"dealer","line":"You’re hired."},
