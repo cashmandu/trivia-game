@@ -564,7 +564,7 @@ No timer. The room freezes.
   - **Her last heart:** The paper buries her.
 - **D. A long nap**. Director: "A long nap."
   - Dealer: "A nap. That nearly put me to sleep. Permit me to return the favour."
-  - The guard comes up from behind and holds a cloth soaked in chloroform over Carter's face. Carter: "Ooh, is that, like, lavender?"
+  - The guard comes up from behind and pulls a thin plastic bag down over Carter's head. She sees the room through it until she falls. Carter: "Um, I, like, brought my own bag."
   - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
   - Carter, in the dark: "Five more minutes." *She loses a heart.*
   - **With a heart to spare:** She wakes up on the floor, and the guard is back at his post. Dealer: "Camembert. The last one never woke up."

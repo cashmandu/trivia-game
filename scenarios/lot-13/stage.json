@@ -5279,15 +5279,6 @@
           "eyes": [[44,15,1],[49,15,1]],
           "changes": [{"from":"art/gallery-guard.png","to":"art/gallery-guard-raise.png","art":"art/gallery-guard-to-raise.png","frames":14},{"from":"art/gallery-guard-raise.png","to":"art/gallery-guard-soft.png","art":"art/gallery-guard-raise-to-soft.png"}]
         },
-        "hand with cloth": {
-          "label": "Hand with a cloth",
-          "shape": "model",
-          "size": [0.681,0.57,0.233],
-          "at": [-38.2,0,23.2],
-          "color": "#d8d3c6",
-          "model": "models/hand-with-cloth.json",
-          "hidden": true
-        },
         "dealer": {
           "label": "Dealer",
           "crisp": true,

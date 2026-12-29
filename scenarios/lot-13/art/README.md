@@ -242,6 +242,10 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 | `admirer-quarter-back` | half-turned away | view `quarterBack` |
 | `admirer-back` | from behind, standing | view `back` |
 
+### The guard's fist
+
+`guard-fist` is a strip of 2, 190 x 128 pixels each: the left fist of the red guard as he pulls the bag, and only its fingers and thumb. It is the closed hand of `C18-Carter-push-and-hold` in `workshop/pictures/`, turned from a glove into skin, with his cuff and sleeve, by [`guard_fist.py`](../../../workshop/archive/people/guard_fist.py). The move `bag` uses it.
+
 ### The banana and its guard
 
 All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his taping 86. A strip of two is twice as wide. They are the original's green ones with only the cloth in crimson, pixel for pixel, made by [`red2.py`](../../../workshop/archive/takes/banana/red2.py). The banana, its canvas and its tape are 3D models in `../models/`.
