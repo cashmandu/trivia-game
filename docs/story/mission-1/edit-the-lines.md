@@ -570,7 +570,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **DIRECTOR:** A long nap. | **DIRECTOR:** A long nap. |
 | **DEALER:** A nap. That nearly put me to sleep. Permit me to return the favour. | **DEALER:** A nap. That nearly put me to sleep. Permit me to return the favour. |
-| **CARTER:** Ooh, is that, like, lavender? | **CARTER:** Ooh, is that, like, lavender? |
+| **CARTER:** Um, I, like, brought my own bag. | **CARTER:** Um, I, like, brought my own bag. |
 | **CARTER:** Five more minutes. | **CARTER:** Five more minutes. |
 
 **With a heart to spare:** she wakes up on the floor.

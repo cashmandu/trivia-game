@@ -142,6 +142,7 @@ Places are in metres, `[east, up, north]`. The eyes are 1.6 m up with an 84 degr
 | The person on the feed is knocked over | `tumble`, `keel`, `sink` | |
 | They get up again | `rise` | A line fits well before it, while they lie there |
 | The lens gets dark, wet, bloody, cracked or burnt | `cover` | |
+| A plastic bag goes over their head | `bag` | They look out through it, and it crinkles with every breath |
 | A shot, lightning, headlights | `flash` | |
 | Something is held up to the lens | `hold` | For somebody else's hand or a map. Carter's own hands use `reach` |
 | Going along with something | `carry`, `hang` | A thing by a thing, or the camera by a car, a hook, a crate |
@@ -171,7 +172,7 @@ Recipes from the gala, to copy for other stories. Scene names are those in `scen
 | `lilies` | The bridge breaks and piranhas come | Planks `sink` a little and hold; then each one `shatter`s; `sink` for the camera; `swarm` with `bite`; `spill` colours the water; up once for a line, and down again |
 | `canvas` | She is rolled in canvas | Two rollers come out of the wall and go round her twice. `bundle` lets a length of cloth come off each, which closes in on her while it gets dark. The next scene starts on another spot, high up on the wall |
 | `paper press` | Her hands are caught | A plate `fall`s in front of her while both hands are under it; `burst` and `shower` of paper strips that stay lying on the press, which `catches` them; the flat print of her gloves `flutter`s down onto it, and she steps closer to see |
-| `sleeping cloth` | Put to sleep | Somebody else's hand is `hold`ed over the lens; `cover` dark comes and goes like eyelids; `keel` |
+| `over her head` | Put to sleep | Somebody behind her pulls a plastic `bag` over her head; `cover` dark comes and goes like eyelids; `keel` |
 | `think quick` | A bomb | `throw` at the camera and `carry` in the hands; `flash`, `burst`, `cover` fire; on her back under a swinging chandelier |
 | `crocodile` | A crocodile | The crate's lid rattles (`swing`) and opens; a low `throw`, a `slide` up the aisle, a `throw` at the camera |
 | `claim ticket` | Hung up among coats | She is `carry`ed by an invisible hook that `slide`s along; coats are carried by the same hook |
