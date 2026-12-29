@@ -46,7 +46,7 @@ export class Player {
    * ending, if that is not the snapshot itself.
    */
   startFromCheckpoint(checkpoint = this.checkpoint) {
-    const { sceneId, beat, stage, desk, picked, hearts, chapter } = checkpoint;
+    const { sceneId, beat, stage, desk, picked, hearts, chapter, loops } = checkpoint;
     this.checkpoint = checkpoint.back ?? checkpoint;
     this.clear();
     this.stage.restore(stage);
@@ -54,6 +54,8 @@ export class Player {
     this.pools.restore(picked);
     this.hearts.restore(hearts);
     this.chapter = chapter;
+    for (const name of loops ?? []) this.sound.loop(name);
+    this.loops = new Set(loops);
     this.playBeats(sceneId, beat);
     // As it goes on by itself, so that nobody can tell:
     this.play(0);
@@ -70,6 +72,7 @@ export class Player {
 
   clear() {
     this.sound.stopAll();
+    this.loops = new Set(); // recordings that go on and on, such as an engine
     this.show = { subtitle: null, behind: null, card: null };
     this.question = null;
     this.timeLeft = null;
@@ -80,14 +83,14 @@ export class Player {
 
   /** Everything needed to carry on from a beat of the current scene. */
   snapshot(beat) {
-    const { sceneId, stage, desk, pools, hearts, chapter } = this;
-    return { sceneId, beat, stage: stage.snapshot(), desk: desk.snapshot(), picked: pools.snapshot(), hearts: hearts.snapshot(), chapter };
+    const { sceneId, stage, desk, pools, hearts, chapter, loops } = this;
+    return { sceneId, beat, stage: stage.snapshot(), desk: desk.snapshot(), picked: pools.snapshot(), hearts: hearts.snapshot(), chapter, loops: [...loops] };
   }
 
   get world() {
-    const { stage, desk, sound, show, onMove, pools, hearts } = this;
+    const { stage, desk, sound, loops, show, onMove, pools, hearts } = this;
     const leaveFor = (sceneId) => (this.spared = sceneId);
-    return { stage, desk, sound, show, onMove, hearts, leaveFor, people: this.scenario.people, fill: (words) => pools.fill(words) };
+    return { stage, desk, sound, loops, show, onMove, hearts, leaveFor, people: this.scenario.people, fill: (words) => pools.fill(words) };
   }
 
   goTo(sceneId) {

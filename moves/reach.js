@@ -3,6 +3,7 @@ import { between, reaching, smooth } from './ease.js';
 
 const SETTING_OFF = 0.3; // seconds that getting going and stopping add
 const SPEED = 1.5; // metres a second
+const WITH_THE_WORDS = 0.1; // metres within which a hand held up only goes up and down with what they say
 const AN_ARM = 0.8; // metres a hand usually goes to something it takes along
 const CLOSING = 0.35; // when the fingers start to change, as part of the time
 const TAKES_HOLD = ['grip', 'pinch', 'take', 'steer', 'cup']; // for these the hand opens on its way and closes on the thing
@@ -39,6 +40,7 @@ export default {
     const metres = () => {
       if (on && visible && reach.to.on === stage.thing(on)) return far(to, reach.to.at);
       if (on) return AN_ARM;
+      if (inFront && visible && reach.to.inFront && far(inFront, reach.to.inFront) < WITH_THE_WORDS) return far(inFront, reach.to.inFront);
       const end = away || down ? beside : inFront ? [eye[0], eye[1] + inFront[1], eye[2] + inFront[2]] : stage.place(to);
       return far(end, visible ? at : beside);
     };

@@ -319,6 +319,13 @@ test('a part in its "own" color takes the one of its thing, and everything else 
   assert.equal(inItsColor(plain, '#aa0000'), plain);
 });
 
+test('a "shade" is the light painted on a part in its own color', () => {
+  const solid = solidFrom({ size: [1, 2, 1], parts: [{ block: [1, 1, 1], color: 'own' }, { block: [1, 1, 1], at: [0, 1, 0], color: 'own', shade: '#80ff00' }] });
+  const { paints } = inItsColor(solid, '#c08040');
+  assert.deepEqual([...new Set(paints)], [color('#c08040'), color('#608000')]);
+  assert.match(problemsWith({ parts: [{ block: [1, 1, 1], color: '#ffffff', shade: '#808080' }] })[0], /"shade" if its color is "own"/);
+});
+
 test('from afar a "simpler" model has fewer parts and points, but the same size', () => {
   const arch = Array.from({ length: 33 }, (_, i) => [Math.cos((i / 32) * Math.PI), Math.sin((i / 32) * Math.PI)]);
   const hood = { skin: [-1, 0, 1].map((north) => arch.map(([east, up]) => [-east, up, north])) };

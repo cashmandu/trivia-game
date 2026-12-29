@@ -10,8 +10,11 @@ This is the first mission in reading order, in its newest version: the one in wh
 - The Director speaks for the player: what the player picks is what she says into the headset. All four replies sound equally sure.
 - Under each answer is what follows from it. Every wrong answer has two endings, one for when Carter has a heart left and one for when it was her last.
 - Lines marked (G) came with Garret's questions, or were in the game before Lot 13. They stay word for word.
-- The two questions to warm up, the endings with a heart to spare and what kills her at the admirer, the banana and the couple are new since 28 December 2026, with the [hearts](../../decisions.md#three-hearts-in-lot-13). Claude chose the words, and they are easy to change too.
-- The valet, the lobby, the key card and the talk in the elevator are new since 25 December 2026. Claude chose the new words, and they are easy to change.
+- The endings with a heart to spare and what kills her at the admirer, the banana and the couple are new since 28 December 2026, with the [hearts](../../decisions.md#three-hearts-in-lot-13). Claude chose the words, and they are easy to change too.
+- The key card and the talk in the elevator are new since 25 December 2026. Claude chose the new words, and they are easy to change.
+- Everything up to the concierge’s question is Cashus’s own, since 29 December 2026.
+
+**Up to the concierge’s question Carter is a hot-headed New Yorker** since 29 December 2026. Cashus wrote that part. After it come the old lines of the old Carter, until Cashus has rewritten them too.
 
 **Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
 After her last heart the punchline and the right answer are shown. Until then the punchline isn’t, so somebody says the right answer in passing.
@@ -24,187 +27,176 @@ After her last heart the punchline and the right answer are shown. Until then th
 
 *On the left monitor, all evening: TARGET. Lot 13. Object: classified. Don’t open. Don’t ask. Under it is a picture of something under a sheet.*
 
-## Outside the museum
+## On the way there
 
-*Night. Carter is driving already, fast, down a city street with lit shops and parked cars. She races past a small car coming the other way, into the golden Gothic street of the museum, brakes hard and parks the long black and tan sedan at the south curb.*
+*Night. Carter is driving already, at 65, down a long city street with lit shops and parked cars. A little light blue car shoots past on the wrong side of the road, cuts in right in front of the hood, and a moment later turns off to the right. None of it with a blinker. Carter leans on the horn, twice, with the right hand.*
 
-**Carter:** So what am I picking up?
+**Carter:** Blinker! It’s the stick next to the wheel!
 
-**Director:** Lot 13.
+*The avenue goes on and on, and no stretch of it comes twice: shops, a cinema, a church, a fire station, side streets, cars coming the other way. Both hands stay on the wheel while Carter talks. They are a man’s, with no gloves, in a white shirt cuff and the black sleeve of a dinner jacket.*
 
-**Carter:** Ooh. What is it?
+**Carter:** Okay, talk to me. What am I pickin’ up?
 
-**Director:** That’s above your pay grade.
+**Director:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble.
 
-**Carter:** What’s my pay grade?
+*A look in the mirror.*
 
-**Director:** Exactly.
+**Carter:** What is it?
 
-*She parks. A little orange lamp comes on in the dashboard, and she looks down at it.*
+**Director:** Above your pay grade.
 
-**Carter:** Director? There’s, like, a little horseshoe on my dashboard. With an exclamation mark.
+**Carter:** *(rubbing two fingers together)* What’s my pay grade?
 
-## A question to warm up: the little lamp
+**Director:** Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies.
 
-### What does that light mean?
+**Carter:** Like school? They threw me outta school.
 
-No timer. The room freezes. The clue is the lamp itself, which stays lit on the dashboard. Nobody can die here, because she has three hearts. After every answer she gets out of the car.
+**Director:** That’s why I’m in your ear.
 
-- **A. Good luck**. Director: "It means good luck."
-  - Carter: "Aw. Thanks, car."
-  - A tire bursts, the front of the car drops, and her forehead lands on the horn. *She loses a heart.*
-  - Director: "That was low tire pressure, Carter. Now it’s no tire pressure."
-  - Carter: "So, not lucky."
-- **B. The heated seat is on**. Director: "That’s your heated seat."
-  - Carter: "Ooh. I love a warm seat." Steam rises around her. "Hot. Hot hot HOT!"
-  - She jumps up and hits her head on the roof. *She loses a heart.*
-  - Director: "It’s for low tire pressure, Carter. Your seat was on eleven."
-- **C. Low tire pressure** (correct). Director: "Your tire pressure is low."
-  - Carter: "Aw. It’s tired."
-- **D. The brakes are hot**. Director: "Your brakes are hot."
-  - Carter: "I should, like, check them."
-  - She stamps on the pedal, the car takes it for an accident, and the airbag hits her in the face. *She loses a heart.*
-  - Carter: "Mmf."
-  - Director: "The brakes are fine, Carter. It’s low tire pressure."
-  - Carter: "Okay, but it has, like, a pillow."
+**Director:** Your name tonight is Cornucopia Vanderschnoot.
 
-**Punchline:** It’s a tire, cut through the middle. It has never once been a horseshoe. *(The game needs one, but never shows it, because no answer here ends the story.)*
+**Director:** It’s on the guest list.
 
-## The valet
+**Carter:** The hell is that?
 
-*A valet in an orange jacket has come out of the museum and waits at the end of the red carpet. Carter takes the key out of the ignition, climbs out, shuts the door and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. Then she walks up to him.*
-
-**Carter:** Hi! Good evening.
-
-**Valet:** Buenas noches, señora.
-
-*She holds up the car keys. He holds out his hand.*
-
-**Carter:** Careful, it pulls a little to the left. Or maybe that’s me.
-
-*She drops them into his hand, and he closes it around them.*
-
-**Valet:** Gracias, señora.
-
-*Carter is already walking, up the red carpet and in through the open front door.*
-
-## The lobby
-
-*The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators. Carter strolls in, towards the compass in the middle of the floor. The Director starts to talk as she comes through the front door.*
-
-**Director:** That was you.
-
-*She looks up at the globes.*
-
-**Director:** The gala is upstairs. Your invite was under “Cornucopia Vanderschnoot.”
-
-*She stops on the compass, under the globes.*
-
-**Carter:** Cute. What’s a cornucopia?
-
-## A second question to warm up: her cover name
+## The first question: the cover name
 
 ### What is a cornucopia?
 
-No timer. The room freezes. Nobody can die here either. After every answer she walks on to the counter.
+15 seconds. Carter keeps driving while the player thinks. Nobody can die here, because Carter has three hearts, and nothing happens but talk. During every answer the blinker goes on, the car slows down at the corner and turns right, off the avenue and onto the golden street of the museum.
 
 - **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
-  - Carter: "So I’m, like, a snack."
-- **B. A ballroom dance**. Director: "It’s a ballroom dance."
-  - Carter: "Ooh, I can totally do that one."
-  - She waltzes once round the compass, on a floor that has just been polished: "And turn, and turn, and…" Her feet slip away and she lands on her back. *She loses a heart.*
-  - Carter: "I need, like, a partner."
-  - Director: "It’s a horn full of fruit, Carter."
-- **C. A skin rash**. Director: "It’s a skin rash."
-  - Carter: "Ew. Do I have it?"
-  - She holds up her hand in its black glove: "Oh my God. I’m turning into LEATHER." She faints. *She loses a heart.*
-  - Director: "Those are gloves, Carter. And it’s a horn full of fruit."
-- **D. A small trumpet**. Director: "It’s a small trumpet."
-  - Carter: "Like, toot toot?" Then, louder: "Toot toot TOOOOOT!"
-  - One of the glass globes over her starts to ring and swing. Carter: "Ooh, it’s clapping."
-  - It drops on her. *She loses a heart.*
-  - Carter: "Was I flat?"
-  - Director: "It’s a horn full of fruit, Carter."
+  - Carter: "Like on my aunt Rosalie’s table at Thanksgiving."
+  - Director: "Exactly like that."
+  - Carter: "Weird."
+- **B. A crown of fruit and flowers**. Director: "It’s a crown of fruit and flowers."
+  - Carter: "A crown, huh." Two seconds of driving. "Hold on. My aunt Rosalie had one on the table every Thanksgiving. That was a HORN. With the fruit comin’ out."
+  - Carter, angry: "Dumbass. How am I supposed to trust you?"
+- **C. A crown of wheat and poppies**. Director: "It’s a crown of wheat and poppies."
+  - Carter: "Wheat and poppies. That’s a bagel, jackass."
+  - Paper rustles. Director: "Wait. It’s a horn, full of fruit and flowers. I had the wrong page."
+  - Carter: "The wrong PAGE? I’m a dead man."
+- **D. A horn full of wine and spices**. Director: "It’s a horn full of wine and spices."
+  - Carter: "Wine? We made those in second grade. Sister Margaret said fruit and flowers."
+  - Director: "That was a long time ago."
+  - Carter: "Either the nun lied to me, or you did."
+- **Time runs out.** Carter: "Hello?" Nobody says anything. "I ask one question, the whole CIA goes to lunch."
+
+*After every wrong answer, and after none, Carter loses a heart:* "You’re takin’ years off my life, you know that?"
 
 **Punchline:** The horn of plenty: fruit, flowers, all of it falling out. The Greeks say a goat started it. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
-## To the counter
+## The valet
 
-*She walks on, with her eyes on the concierge.*
+*The gala is on the right: a red carpet, a crowd, a valet. There is a free space at the curb right in front of it. Carter says this while he pulls in, and brakes.*
 
-**Director:** Talk to the receptionist.
+**Carter:** Look at this. A spot. Right in front.
 
-**Carter:** Roger roger.
+**Carter:** Back home I’d be circlin’ till Thursday.
 
-**Director:** And be careful. They’ve heard there’s a spy coming tonight.
+*Carter takes the key out of the ignition, climbs out, shuts the door with the left hand and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. A valet in an orange jacket waits at the end of the red carpet and holds out his hand. Carter walks up to him and holds on to the keys.*
 
-*Still walking, she looks round at three guests who stand behind the lamp.*
+**Carter:** What’s my limit?
 
-**Carter:** *(whispering)* Ooh. Who?
+**Director:** Whatever it takes. It isn’t your money.
 
-**Director:** Obviously you, idiot.
+**Carter:** Now we’re talkin’.
 
-*She turns back to the concierge and reaches the counter. He types with his eyes down. She only sees the black back of his computer, and one of his arms that goes behind it to the keys. Everything up to “Obviously you, idiot.” is said before she gets there.*
+*The keys drop into the valet’s hand. A finger goes up in front of his nose.*
 
-**Carter:** Hi! I’m here for the private party. The one upstairs.
+**Carter:** One scratch, I’m comin’ to find you.
 
-*He looks up.*
+*He nods.*
 
-**Concierge** (in a language picked at random each time): Good evening madam, what is your name?
+## The lobby
 
-**Carter:** Um… *(looking at his computer)*
+*Up the red carpet and in through the open front door, all in one walk. The ground floor of the museum is a very fancy lobby: honey-coloured stone, walnut, brass and green marble, vases in lit niches, and a spiral of glass globes that hangs from the ceiling. A few guests sit in the two lounges or stand around talking. At the far end is the reception, a counter with a computer on it. The concierge stands behind it and types. To the left of it are two elevators.*
 
-**Carter:** *(whispering to the Director, looking down and away)* What did he say? Was that Spanish? (G)
+**Carter:** *(looking up at the globes)* Nice place.
+
+**Director:** Try to look bored by it.
+
+**Carter:** I’m from New York. That’s just my face.
+
+**Director:** They’ve heard a spy’s coming.
+
+*At the counter Carter turns to three guests who stand talking behind the lamp. One of them has a mustache, and looks up.*
+
+**Carter:** *(whispering)* It’s the guy with the mustache.
+
+**Director:** It’s you, Carter.
+
+*Carter turns to the concierge, who stops typing and looks up.*
+
+**Concierge** (in a language picked at random each time): Good evening sir, what is your name?
+
+**Carter:** *(whispering to the Director, looking down and away)* Was that Spanish? What he say to me? (G)
 
 ## Question 0: the guest list
 
 ### What does “…” mean?
 
-No timer. The room freezes. The phrase is what he just said, in the language that was picked:
+15 seconds. The phrase is what he just said, in the language that was picked:
 
 - Greenlandic: Unnukkut. Qanoq ateqarpit?
-- Basque: Gabon, andrea. Nola duzu izena?
-- Welsh: Noswaith dda, fadam. Beth yw’ch enw chi?
-- Estonian: Tere õhtust, proua. Mis teie nimi on?
-- Icelandic: Gott kvöld, frú. Hvað heitir þú?
-- Albanian: Mirëmbrëma, zonjë. Si quheni?
-- Hungarian: Jó estét kívánok, asszonyom. Hogy hívják?
-- Maltese: Bonswa, sinjura. X’jismek?
-- Irish: Tráthnóna maith duit, a bhean uasal. Cad is ainm duit?
-- Swahili: Habari za jioni, mama. Jina lako ni nani?
+- Basque: Gabon, jauna. Nola duzu izena?
+- Welsh: Noswaith dda, syr. Beth yw’ch enw chi?
+- Estonian: Tere õhtust, härra. Mis teie nimi on?
+- Icelandic: Gott kvöld, herra. Hvað heitir þú?
+- Albanian: Mirëmbrëma, zotëri. Si quheni?
+- Hungarian: Jó estét kívánok, uram. Hogy hívják?
+- Maltese: Bonswa, sinjur. X’jismek?
+- Irish: Tráthnóna maith duit, a dhuine uasail. Cad is ainm duit?
+- Swahili: Habari za jioni, bwana. Jina lako ni nani?
 
-The clue is his computer, which has the guest list on it, although she only sees its back.
+The clue is his computer, which has the guest list on it, although one only sees its back.
 
-- **A. Hello, madam. What is the secret password?** Director: "He asked for the secret password."
-  - Carter (carefully): "Umm… “password”?"
-  - Concierge (typing it into the guest list): "Miss Password…"
-- **B. Good evening madam, what is your name?** (correct). Director: "He asked what your name was."
-- **C. How are you tonight, madam?** Director: "He asked how you are tonight."
-  - Carter (bubbly): "I’m great!"
-  - Concierge (typing it into the guest list): "Miss Great…"
-- **D. How old are you, madam?** Director: "He asked how old you are."
-  - Carter: "Rude. I’m twenty-nine, I know I look a lot younger."
-  - Concierge (typing it into the guest list): "Miss Looks Twenty-Nine…"
+- **A. Hello, sir. What is the secret password?** Director: "He asked for the secret password."
+  - Carter (carefully): "…Meatball?"
+  - Concierge (typing it into the guest list): "Mr. Meatball…" He looks at the computer. "I have no Mr. Meatball."
+  - **With a heart to spare:** Concierge: "I asked for your NAME, sir." *A heart is gone.* "Most of our guests know that one."
+    - Carter, turned aside, whispering: "Password, you said! I just told the man my name’s Meatball!"
+    - Director: "You picked Meatball." *Carter grumbles.*
+- **B. Good evening sir, what is your name?** (correct). Director: "He asked what your name was."
+- **C. How are you tonight, sir?** Director: "He asked how you are tonight."
+  - Carter: "My feet are killin’ me. Thanks for askin’."
+  - **With a heart to spare:** Concierge: "I asked for your name, sir." *A heart is gone.* "I am not a doctor."
+    - Carter, turned aside, whispering: "You just made me tell a stranger about my feet."
+- **D. How old are you, sir?** Director: "He asked how old you are."
+  - Carter: "No, you tell me. How old do I look?"
+  - **With a heart to spare:** The concierge takes a good look. "Fifty-four." *A heart is gone.* "And I asked for your name, sir."
+    - Carter: "FIFTY-FOUR?" Director: "Carter." Carter: "Yea nah he’s wylin’" Director: "Carter, the name." Carter: "You hear somethin’? I don’t hear nothin’."
+- **Time runs out.** *Carter smiles at the concierge and drums on the counter with four fingers.* Carter (through his teeth): "Any time."
+  - **With a heart to spare:** Concierge: "Your name, sir." *A heart is gone.* "It is usually the easy one."
+    - Carter, turned aside, whispering: "You hear that? I’m standin’ here like I forgot my own NAME!" Director: "Did you?" Carter (mumbling): "dumb ass"
 
-*He asked for her name, so he takes every wrong answer for it. He looks up at her. Only his head moves: his body stays as it is, and his hands stay at the computer.* Concierge: "Wait, you’re not on the list." *He looks quickly back at the computer and grabs the mouse, looks up at her, looks at the computer again, and up at her once more.* Concierge (shouting): "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it at her over the counter. Her hands shoot up.*
+*Nobody shoots at anybody who has a heart to spare. After any of the four Carter turns back to the counter:* "Vanderschnoot. Cornucopia." *The concierge finds it on the list.*
 
-- **With a heart to spare:** She stumbles back until she stands under the glass globes. He fires and misses, and she goes over backwards.
-  - Carter: "He missed."
-  - One of the globes, which he did hit, drops on her. *She loses a heart.*
-  - Concierge, at his computer again: "Ah. Vanderschnoot, with a V. My apologies, madam."
-  - Carter, back on her feet: "It happens, like, all the time."
-  - He gives her the key card, as after the right answer.
-- **Her last heart:** He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. Concierge: "Next, please."
+**The last heart,** after any wrong answer:
 
-**Punchline:** It is Greenlandic (or whichever language it was) for “Good evening madam, what is your name?” In our defense, the list was on his side of the computer.
+- Concierge: "I asked for your name, sir." *He looks at his computer, at Carter, and at his computer again.* "A spy!" *At once he whips a Desert Eagle out from behind his hip and aims it over the counter. Carter’s hands shoot up.*
+- Carter, to the Director: "My NAME! He wanted my NAME, you fuckin’…"
+- He fires, and it all happens at once: the bright muzzle flash, blood and breaking glass on the lens, and a head thrown back. Carter goes over backwards and lands looking up at the ceiling of the lobby. Concierge: "Next, please."
+
+**The last heart,** when time runs out: Concierge: "A guest does not have to think about his name." The same look at the computer, "A spy!", the pistol. Carter: "Wait, wait, I know this one! It’s…" He fires. Concierge: "Next, please."
+
+*With three hearts and only one question before this one, nobody who starts from the beginning gets here on the last heart. These two deaths are on the start screen, under Lot 13’s checkpoints, "Deaths", with one heart.*
+
+**Punchline:** It is Greenlandic (or whichever language it was) for “Good evening sir, what is your name?” In our defense, the list was on his side of the computer.
 
 ## The key card
 
-**Carter:** Agent C-… I mean, I’m Cornucopia Vanderschnoot.
+*After the right answer:*
 
-*The concierge looks down and types, then looks up again.*
+**Carter:** Agent Car… nucopia. Vanderschnoot.
 
-**Concierge:** You’re on the list. Top floor, Miss Vanderschnoot.
+*The concierge stops, looks at Carter for a moment, and types.*
+
+**Carter:** What, you never met one?
+
+*He looks up again.*
+
+**Concierge:** You’re on the list. Top floor, Mr. Vanderschnoot.
 
 *A small machine on the counter pushes out a black key card.*
 

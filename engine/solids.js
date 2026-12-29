@@ -17,9 +17,9 @@ const PARTS = {
   vault: { list: false, about: '[width, height, depth] of one bay of ceiling, seen from below' },
   skin: { list: true, rows: true, about: 'at least two rows of [east, up, north] points, all rows equally long' },
 };
-export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
+export const SETTINGS = ['at', 'turn', 'color', 'shade', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
 
-const OWN = 'own'; // as the color of a part: the one its thing has in stage.json
+const OWN = 'own'; // as the color of a part: the one its thing has in stage.json. "shade" is what the light that is painted on it makes of a white wall there
 const AFAR = [0.04, 0.08, 0.16, 0.32]; // metres in a pixel, from which on a "simpler" model leaves out all parts that are narrower
 const STRAIGHT = 0.3; // of a pixel, how far its sheets may then be off
 
@@ -47,6 +47,7 @@ export function problemsWith({ parts, size, simpler } = {}) {
       ...problemsWithTexture(part).map(say),
       ...unknown.map((key) => say(`has an unknown setting "${key}"; use ${SETTINGS.join(', ')}`)),
       ...(part.thin && kind !== 'tube' && kind !== 'block' ? [say('can only be "thin" if it is a tube or a block')] : []),
+      ...(part.shade && part.color !== OWN ? [say('can only have a "shade" if its color is "own"')] : []),
       ...(right ? [] : [say(`needs "${kind}" to be ${PARTS[kind].about}`)]),
     ];
   });
@@ -72,6 +73,7 @@ class Mesh {
   laid = []; // [along, away] in metres for each corner of those, once the part is laid flat
   threads = []; // what must stay a line however far away it is: { from, to, thick } and the style of its triangles
   owned = []; // the triangles in the thing's own color, by number
+  shades = []; // for each of those, what the light painted on it lets through, or null
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
   sheet(rows, { facets, ring = false, loop = false, ...style }) {
@@ -116,9 +118,12 @@ class Mesh {
     this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, own = false, texture = null }) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, own = false, shade = null, texture = null }) {
     if (art) this.pictured.push(this.paints.length);
-    if (own) this.owned.push(this.paints.length);
+    if (own) {
+      this.owned.push(this.paints.length);
+      this.shades.push(shade);
+    }
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
@@ -169,6 +174,7 @@ class Mesh {
       hasGlass: this.glasses.some(Boolean),
       pictured: this.pictured,
       owned: this.owned,
+      shades: this.shades,
       textures: this.laid.length ? this.textures : null,
       laid: this.laid,
       threads: this.threads,
@@ -205,7 +211,7 @@ export function solidFrom({ parts, size, simpler = false }) {
     if (part.stones) speckles.push(masonry(part.stones));
     const texture = textureOf(part);
     const own = paint === OWN;
-    const style = { paint: texture?.plain ?? color(own ? '#c9c2b4' : paint), own, texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
+    const style = { paint: texture?.plain ?? color(own ? '#c9c2b4' : paint), own, shade: part.shade ?? null, texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
     const move = placer(at, turn);
     const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
     make((row) => row);
@@ -295,12 +301,23 @@ export function inItsColor(solid, own) {
   const copies = painted.get(solid);
   if (!copies.has(own)) {
     const paints = solid.paints.slice();
-    for (const face of solid.owned) paints[face] = color(own);
+    const shaded = new Map([[null, color(own)]]);
+    solid.owned.forEach((face, i) => {
+      const shade = solid.shades[i];
+      if (!shaded.has(shade)) shaded.set(shade, inShade(own, shade));
+      paints[face] = shaded.get(shade);
+    });
     const threads = solid.threads.map((thread) => (thread.own ? { ...thread, paint: color(own) } : thread));
     const fewer = solid.fewer?.map((copy) => ({ ...copy, solid: inItsColor(copy.solid, own) }));
     copies.set(own, { ...solid, paints, threads, fewer });
   }
   return copies.get(own);
+}
+
+/** A color as it looks where a white wall would have the color of the shade. */
+function inShade(own, shade) {
+  const [paint, light] = [own, shade].map((text) => [1, 3, 5].map((i) => parseInt(text.slice(i, i + 2), 16)));
+  return pack(...paint.map((value, i) => Math.round((value * light[i]) / 255)));
 }
 
 const makers = {

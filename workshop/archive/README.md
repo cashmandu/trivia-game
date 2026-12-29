@@ -34,7 +34,8 @@ In the order they were made, so later is better.
 
 | Folder | What it is good for |
 | --- | --- |
-| `guard_fist.py` | Turn a black glove into a bare hand with another cuff and sleeve |
+| `guard_fist.py` | Turn one black glove into a bare hand with another cuff and sleeve |
+| `bare-hands/` | **Turn all of Carter's gloves into a man's bare hands,** with nails, a shirt cuff and a jacket sleeve. It runs as it is. [How](people/bare-hands/README.md) |
 | `batch-1/` | The first 53 pictures. `px.py` is where the way of making pixels comes from, `looks.py` recolours guests, `rooms.py` flattens walls and floors, `cream_joint.py` makes two wall pictures meet without a seam |
 | `batch-2/` | `wardrobe.py`: eight people in many outfits, and who wears what |
 | `batch-3/` | `puppet.py`, `walks.py`: steps built from a standing picture |
@@ -74,5 +75,7 @@ A take is worked out beforehand, one picture after the other, and the game only 
 - `sounds/bed.py` and `sounds/bed.mjs`: the wheels of Lot 13's tanning bed, worked out from how fast it is pushed. Run them again when its way or the buyer's `pace` changes: `python3 workshop/archive/sounds/bed.py . scenarios/lot-13/audio/`.
 - `map/`: drawing the floor plan, and moving rooms and doors on it. `ground-floor.mjs` puts a second floor under it (Lot 13's street, lobby and elevator), and `picture.cjs` saves an svg as a png. `white_rooms.py` redraws Lot 13's painters' rooms and the four-door room from `stage.json`.
 - `sounds/elevator.py`: the bell, doors, hum and music of Lot 13's elevator, the card reader, the typing at the reception, and an alarm that is not in the game now. The music and the hum have to be as long as the ride: after a change of the words in "going up" run `node workshop/archive/sounds/elevator-ride-length.mjs .` and then `python3 workshop/archive/sounds/elevator.py scenarios/lot-13/audio --ride <length> --hum <moves> --only elevator-music,elevator-hum`.
+- `sounds/drive.py`: the engine, a car that rushes past, one that slows down for a corner, the blinker and pulling in at the curb for the drive in Lot 13, and for the talk after it paper that rustles and fingers that drum: `python3 workshop/archive/sounds/drive.py scenarios/lot-13/audio`.
+- `people/fingers_drum.py`: Carter’s drumming fingers, from the picture in which that hand rests on something.
 - `sounds/hearts.py`: a heart that breaks and one that comes back, and for Lot 13 the horn, the burst tire, the airbag, glass that rings and breaks, the bulls, and steps in water: `python3 workshop/archive/sounds/hearts.py .`
 - `models/lot-13/hearts.mjs`: the warning light, the airbag, the banana peel, the lock of hair and the empty elevator shaft of Lot 13's second endings.

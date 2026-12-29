@@ -11,11 +11,7 @@ Young, overworked, and the only one who tries to save Carter. In Spanish.
 
 ## How they talk
 
-Always in Spanish. Polite and brief when he takes the keys. When he warns her he shouts, with everything he has.
-
-> “Buenas noches, señora.” (only in Lot 13)
->
-> “Gracias, señora.” (only in Lot 13)
+Always in Spanish. In Lot 13 he only nods as he takes the keys, because Carter does the talking. When he warns her he shouts, with everything he has.
 
 > “¡Señora! ¡No subas al coche!”
 >

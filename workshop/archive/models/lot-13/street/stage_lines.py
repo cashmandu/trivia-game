@@ -54,8 +54,19 @@ class Room:
         line = f'{head[:-1]}{short(definition)}'; body = [f'          {short(key)}: {short(value)},' for key, value in definition.items()]; body[-1] = body[-1][:-1]
         self._swap(where, stop, [line + ','] if len(line) < 190 else [head, *body, '        },'])
 
-    def get(self, name): return json.loads('\n'.join(self.lines))['rooms'][self.name]['things'][name]
+    def all(self): return json.loads('\n'.join(self.lines))['rooms'][self.name]
+    def get(self, name=None): things = self.all()['things']; return things if name is None else things[name]
     def change(self, name, **more): self.thing(name, {**self.get(name), **more})
+
+    def mix(self, name, definition):
+        """Writes a mix, each of its kinds on a line of its own."""
+        head = f'        {json.dumps(name)}: {{'; start = self._find('      "mixes": {') + 1; where = next((i for i in range(start, self._block(start, '      }')) if self.lines[i] == head), None)
+        stop = where if where is None else self._block(where, '        }'); where = start if where is None else where; stop = start if stop is None else stop; last = self.lines[stop].rstrip(',') == '      }'
+        kinds = [f'            {short(one)},' for one in definition['kinds']]; kinds[-1] = kinds[-1][:-1]
+        self._swap(where, stop, [head, *[f'          {short(key)}: {short(value)},' for key, value in definition.items() if key != 'kinds'], '          "kinds": [', *kinds, '          ]', '        }' + ('' if last else ',')])
+
+    def endless(self, definition):
+        where = next(i for i in range(self.start, self.end) if self.lines[i].startswith('      "endless": ')); self.lines[where] = f'      "endless": {short(definition)},'
 
     def floors(self, new, old):
         """Puts floors where those that old() says yes to were."""

@@ -1,4 +1,4 @@
-export const FACES = ['calm', 'worried', 'shocked'];
+export const FACES = ['calm', 'worried', 'shocked', 'angry'];
 
 export default {
   name: 'face',

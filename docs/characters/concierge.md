@@ -11,11 +11,13 @@ Has the guest list, never leaves his spot, and shoots people who aren’t on it.
 
 Very polite, very calm. His first line is in one of ten languages, picked at random. Shooting someone doesn’t change his tone.
 
-> “Good evening madam, what is your name?” (in Greenlandic, Basque, Welsh, …)
+> “Good evening madam, what is your name?” (in Greenlandic, Basque, Welsh, …; in Lot 13 “sir”)
 >
-> “Miss Password…” (only in Lot 13: he takes every wrong answer for her name)
+> “Mr. Meatball… I have no Mr. Meatball.” (only in Lot 13)
 >
-> “You’re on the list. Top floor, Miss Vanderschnoot.” (only in Lot 13)
+> “I am not a doctor.” (only in Lot 13: with a heart to spare he only puts Carter down)
+>
+> “You’re on the list. Top floor, Mr. Vanderschnoot.” (only in Lot 13)
 >
 > “Next, please.”
 

@@ -1,11 +1,11 @@
 """The street in front of the museum in Lot 13: asphalt, curbs, sidewalks and markings, and the narrow street across from the elevator.
 
 python3 workshop/archive/models/lot-13/street/asphalt.py, from any folder, as often as you like. It needs numpy and Pillow.
-beyond.py makes the city that the street runs on into, and stage_lines.py writes the files."""
+beyond.py makes the city that the street runs on into, avenue.py the avenue that Carter comes from, and stage_lines.py writes the files."""
 import json, math
 import numpy as np
 from PIL import Image, ImageDraw
-import beyond
+import avenue, beyond
 from stage_lines import LOT, Room, save_art, save_model, short
 
 DROP = 0.13                                # how much lower the road is than the sidewalk
@@ -106,14 +106,18 @@ for k in range(3): flat(1.2, 4.2, IN + 0.45 + k, IN + 0.95 + k, 0.007 - DROP, co
 save_model('elevator-street-ground', 'Outside the elevator: the asphalt and the sidewalks of the street below.', json.loads((LOT / 'models/elevator-street-ground.json').read_text())['size'], parts, 3)
 
 # --- into stage.json
-room = Room('lobby'); city, ground = beyond.build(TAR, SIDEWALK['color'])
-room.floors(floors + ground, lambda one: one['area'][3] <= 0.3 and one['area'][1] <= -4.45 or one.get('art', '').startswith('art/street-') or abs(one['area'][0]) == 46 or one['color'] == DARKER['color'])
+room = Room('lobby'); (city, ground), (more, further, mixes) = beyond.west(TAR, SIDEWALK['color']), avenue.build(TAR, SIDEWALK['color']); city, ground = {**city, **more}, ground + further
+room.floors(floors + ground, lambda one: one['area'][3] <= 0.3 and one['area'][1] <= -4.45 or one.get('art', '').startswith(('art/street-', 'art/avenue-')) or abs(one['area'][0]) == 46 or one['color'] == DARKER['color'])
 room.walls([], lambda one: abs(one['from'][0]) == 46 and one['from'][0] == one['to'][0])
 room.swap('      "puddles": [{"at":[1.9,-7.15],"size":[1.5,1],"turn":25}],', None)
-for name in ('house 14', 'house 15'): room.thing(name, None)
+gone = [name for name in room.get() if name.startswith(('west lot', 'east lot', 'avenue ', 'corner ', 'city block', 'east lamp')) or name in ('house 14', 'house 15', 'east end of the street, near') or name.startswith('parked car') and room.get(name)['at'][0] > 46]
+for name in gone: room.thing(name, None)
+for name, one in mixes.items(): room.mix(name, one)
+cars = room.all()['mixes']['parked cars']['kinds']; room.mix('traffic', {'kinds': [one for one in cars if 'gone' not in one and 'scooters' not in one['model']]})
+start, end, middle = avenue.START, avenue.START + avenue.RING, round(avenue.MIDDLE, 3); room.endless({'from': [middle, start], 'to': [middle, end], 'every': avenue.EVERY})
 after = 'street bridge'
-for name, definition in {'street curbs': {'label': 'Curb', 'shape': 'model', 'size': [92, DROP, 19.5], 'at': [0, -DROP, round(middle, 3)], 'color': CURB['color'], 'model': 'models/street-curbs.json', 'covers': False}, **{f'bollard {i + 1}': {'label': 'Bollard', 'shape': 'model', 'size': [0.16, 0.95, 0.16], 'at': [x, 0, NORTH + 0.5], 'color': '#2f3338', 'model': 'models/street-bollard.json'} for i, x in enumerate((-6.3, -12.7))}, **city}.items(): room.thing(name, definition, after); after = name
-for name in ('suv', 'small car', 'car ahead', 'car across', 'second car across'): x, *_, z = room.get(name)['at']; room.change(name, at=[x, -DROP, z])
+for name, definition in {'street curbs': {'label': 'Curb', 'shape': 'model', 'size': [92, DROP, 19.5], 'at': [0, -DROP, round((NORTH + SOUTH) / 2, 3)], 'color': CURB['color'], 'model': 'models/street-curbs.json', 'covers': False}, **{f'bollard {i + 1}': {'label': 'Bollard', 'shape': 'model', 'size': [0.16, 0.95, 0.16], 'at': [x, 0, NORTH + 0.5], 'color': '#2f3338', 'model': 'models/street-bollard.json'} for i, x in enumerate((-6.3, -12.7))}, **city}.items(): room.thing(name, definition, after); after = name
+for name in ('suv', 'small car'): x, *_, z = room.get(name)['at']; room.change(name, at=[x, -DROP, z])
 for name in ('street lamp post', 'street lamp', 'street lamp post 3', 'street lamp 3'): x, y, _ = room.get(name)['at']; room.change(name, at=[x, y, -3.85])
 for name, x in (('street lamp 11', -41), ('street lamp 12', 40)):  # they hung on the walls that closed the street; now they stand on the south sidewalk
     room.thing(name, {**room.get('street lamp'), 'at': [x, 4.4, -16.9]}); room.thing(f'street lamp post {name[-2:]}', {**room.get('street lamp post'), 'at': [x, 0, -16.9]}, name)

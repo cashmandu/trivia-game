@@ -11,7 +11,7 @@ import sys
 import numpy as np
 from PIL import Image
 
-path = f'{sys.argv[1]}/scenarios/lot-13/art/carter-right-banana.png'
+path = f'{sys.argv[1]}/workshop/archive/people/bare-hands/gloved/carter-right-banana.png'
 WIDE, WHOLE = 116, 14
 CUTS = [(50, 47), (27, 0)]  # rows from the top that go; in the first, columns up to 57 only from the second number on, where a finger is
 strip = Image.open(path)
