@@ -823,13 +823,14 @@ export class Renderer {
     const top = Math.round(spot.y - width / 2);
     // From about four pixels on it is worth showing what shape it has.
     const cut = form && width > 3 * this.looks ? outlineOf(form, seed, landed, at) : null;
+    const seen = form === 'shard' ? glinting(paint, seed, landed, at) : paint;
     const middle = left + width / 2;
     const centre = top + width / 2;
     for (let y = top; y < top + width; y++) {
       for (let x = left; x < left + width; x++) {
         if (cut && !cut((x + 0.5 - middle) / (width / 2), (y + 0.5 - centre) / (width / 2))) continue;
         if (x < 0 || y < 0 || x >= this.surface.width || y >= this.surface.height) continue;
-        if (this.depth[y * this.surface.width + x] <= spot.depth) this.surface.set(x, y, paint);
+        if (this.depth[y * this.surface.width + x] <= spot.depth) this.surface.set(x, y, seen);
       }
     }
   }
@@ -847,12 +848,39 @@ export class Renderer {
   }
 }
 
-/** Which places within a loose bit, from -1 to 1 across and down, are part of it. A leaf turns over as it goes. */
+/** Which places within a loose bit, from -1 to 1 across and down, are part of it. A leaf and a shard turn over as they go. */
 function outlineOf(form, seed, landed, at) {
   if (form === 'ball' || form === 'drop') return (x, y) => x * x + y * y <= 1;
+  if (form === 'shard') return shardOf(seed, landed, at);
   const [sin, cos] = [Math.sin(seed * 2.4), Math.cos(seed * 2.4)];
   const thin = landed ? 0.38 : 0.14 + 0.44 * Math.abs(Math.sin(seed + (at[0] + at[1] + at[2]) * 5));
   return (x, y) => (x * cos + y * sin) ** 2 + ((y * cos - x * sin) / thin) ** 2 <= 1;
+}
+
+/** How far a shard of glass has turned over, in radians. It spins faster than a leaf, and lies still once it is down. */
+const spun = (seed, at) => seed * 1.7 + (at[0] + at[1] + at[2]) * 9;
+
+/** A splinter of glass: three corners, no two splinters alike, wide when it shows its face and a sliver from the side. */
+function shardOf(seed, landed, at) {
+  const turn = seed * 2.4 + (landed ? 0 : spun(seed, at) * 0.4);
+  const flat = landed ? 0.4 : 0.22 + 0.78 * Math.abs(Math.sin(spun(seed, at)));
+  const corners = [0, 1.7 + 0.7 * Math.sin(seed * 5.1), 3.9 + 0.7 * Math.sin(seed * 3.3)].map((away, i) => {
+    const long = i ? 0.75 + 0.25 * Math.sin(seed * 7.7 + i) : 1;
+    // It turns over around a line of its own, so that is the way it gets narrow. On the ground it is seen at a slant.
+    return landed ? [Math.cos(turn + away) * long, Math.sin(turn + away) * long * flat] : leaning(Math.cos(away) * long, Math.sin(away) * long * flat, turn);
+  });
+  const way = Math.sign(crossing(corners[0], corners[1], corners[2])) || 1;
+  return (x, y) => corners.every((corner, i) => crossing(corner, corners[(i + 1) % 3], [x, y]) * way >= -0.06);
+}
+
+const leaning = (x, y, turn) => [x * Math.cos(turn) - y * Math.sin(turn), x * Math.sin(turn) + y * Math.cos(turn)];
+const crossing = ([ax, ay], [bx, by], [x, y]) => (bx - ax) * (y - ay) - (by - ay) * (x - ax);
+
+/** The color of a shard: it flashes for a moment when it turns its face to the light, and is darker from the side. */
+function glinting(paint, seed, landed, at) {
+  const faces = Math.abs(Math.sin(landed ? seed * 1.7 : spun(seed, at)));
+  if (faces > 0.93) return mix(paint, '#ffffff', 0.8);
+  return faces > 0.45 ? paint : mix(paint, '#3b3a44', 0.3);
 }
 
 const MOST_DOTS = 24; // in one streak

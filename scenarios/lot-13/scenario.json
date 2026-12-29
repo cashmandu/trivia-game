@@ -199,12 +199,13 @@
           "note": "she stamps on the pedal, and the car takes it for an accident",
           "together": [
             {"move":"appear","thing":"airbag"},
+            {"move":"appear","thing":"ceiling lamp","note":"as in any car after a crash"},
             {"sound":"audio/airbag.mp3"},
             {"heart":"lose"},
             {"move":"face","face":"shocked"},
             {"move":"reach","thing":"left arm","away":true,"hurry":true},
             {"move":"reach","thing":"right arm","away":true,"hurry":true},
-            {"move":"swell","thing":"airbag","from":0.1,"times":1.15,"seconds":0.17},
+            {"move":"swell","thing":"airbag","from":0.1,"times":1.15,"seconds":0.17,"hits":true},
             {"sound":"audio/body-thud.mp3"}
           ]
         },
@@ -273,7 +274,8 @@
           "together": [
             {"move":"shut","thing":"driver door","seconds":1.1,"rocks":0.1},
             {"move":"walk","to":[3.58,-7.66],"look":[3.1,1,-6.8]},
-            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
+            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]},
+            {"inOrder":[{"pause":1.1},{"move":"hide","thing":"ceiling lamp"}]}
           ]
         },
         {"move":"look","at":[-0.6,13.2,0]},
@@ -451,7 +453,7 @@
                     {"heart":"lose"},
                     {"sound":"audio/glass-breaks.mp3"},
                     {"move":"hide","thing":"loose globe 1"},
-                    {"move":"burst","at":[-1.26,1.8,4.3],"color":"#ffe9b8","size":0.05,"count":90,"speed":2.6,"bounces":0.35,"seconds":0.1},
+                    {"move":"burst","at":[-1.26,1.8,4.3],"color":"#ffe9b8","form":"shard","size":0.045,"count":120,"speed":2.6,"bounces":0.35,"seconds":0.1},
                     {"move":"tumble","to":[-1.2,3.3],"turns":0,"facing":62,"seconds":0.8}
                   ]
                 },
@@ -687,7 +689,7 @@
                     {"move":"face","face":"shocked"},
                     {"sound":"audio/glass-breaks.mp3"},
                     {"move":"hide","thing":"loose globe 2"},
-                    {"move":"burst","at":[0.79,0.6,7.62],"color":"#ffd68a","size":0.05,"count":90,"speed":2.4,"bounces":0.35,"seconds":0.1}
+                    {"move":"burst","at":[0.79,0.6,7.62],"color":"#ffd68a","form":"shard","size":0.045,"count":120,"speed":2.4,"bounces":0.35,"seconds":0.1}
                   ]
                 }
               ]

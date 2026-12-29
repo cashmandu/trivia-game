@@ -27,10 +27,30 @@ write('tire-light', 'The light in a car that means low tire pressure: a horsesho
   { name: 'dot', block: [0.006, 0.006, 0.005], at: [0, 0.0175, 0], ...AMBER },
 ]);
 
-// A full airbag, seen from the driver's seat.
-write('airbag', 'An airbag that has come out: a white cushion with a seam round its edge.', [0.62, 0.62, 0.36], [
-  { name: 'cushion', ball: [0.62, 0.62, 0.36], at: [0, 0.31, 0], round: 14, steps: 7, color: '#f7f5ef', shine: 0.1 },
-  { name: 'seam', tube: range(16).map((i) => [sin((i / 16) * 2 * PI) * 0.2, 0.31 + cos((i / 16) * 2 * PI) * 0.2, 0.14, 0.008]), round: 3, steps: 1, closed: true, color: '#c3beb2' },
+// A full airbag: two round sheets sewn together at the rim and blown up. The seam gathers the cloth, so it puckers
+// there, and a ring of stitches holds the middle back. The cloth between two creases is a skin of its own, which
+// keeps the creases sharp. No two are the same, but both sides of a crease are, or there would be a gap.
+const GORES = 26;
+const [WIDE, THICK] = [0.31, 0.18];
+const edges = range(GORES + 1).map((i) => ((i + (i % GORES ? 0.3 * sin(i * 2.7) : 0)) / GORES) * 2 * PI);
+const depths = edges.map((_, i) => 0.55 + 0.45 * sin((i % GORES) * 4.1)); // of each crease
+const gore = (i, side) => range(side > 0 ? 5 : 10).map((row, _, rows) => {
+  const out = 1 - (row / (rows.length - 1)) ** 1.3; // from the seam to the middle
+  const cuts = side > 0 ? 2 : 4; // the back is never seen, so it is cut more coarsely
+  return range(cuts + 1).map((column) => {
+    const share = side > 0 ? column / cuts : 1 - column / cuts;
+    const turn = edges[i] + (edges[i + 1] - edges[i]) * share;
+    const crease = (1 - sin(share * PI) ** 0.7) * (share < 0.5 ? depths[i] : depths[i + 1]); // nothing on the back of the fold
+    const held = 0.02 * Math.exp(-(((out - 0.42) / 0.1) ** 2)); // the ring of stitches
+    const far = THICK * (1 - out ** 2.4) ** 0.55 - held - 0.03 * crease * out ** 5 * (1 - out ** 12);
+    return [sin(turn) * WIDE * out, 0.31 + cos(turn) * WIDE * out, side * Math.max(0, far)];
+  });
+});
+const ring = (out, far, thick, color) => ({ name: 'stitches', tube: range(28).map((i) => [sin((i / 28) * 2 * PI) * WIDE * out, 0.31 + cos((i / 28) * 2 * PI) * WIDE * out, far, thick]), round: 3, steps: 1, closed: true, color });
+write('airbag', 'An airbag that has come out: a white cushion with creases all round its seam and a ring of stitches.', [0.62, 0.62, 0.36], [
+  ...[1, -1].flatMap((side) => range(GORES).map((i) => ({ name: 'cloth', skin: gore(i, side), color: ['#dfe0df', '#d8d9d9', '#dcdddc'][i % 3] }))),
+  ring(0.42, 0.0195 - THICK * (1 - 0.42 ** 2.4) ** 0.55, 0.003, '#a9a8a4'),
+  ring(1, 0, 0.004, '#c4c4c0'),
 ]);
 
 // A peel on the floor: four strips, each up over its fold and down again, on the stub they are still joined to.

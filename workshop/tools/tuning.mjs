@@ -2,8 +2,8 @@
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for,
-// faces in the dark, people who turn into another drawing as they begin to
-// talk, and replies that give the answer away.
+// faces in the dark or behind something, people who turn into another drawing
+// as they begin to talk, and replies that give the answer away.
 // Plays every scene and draws it only to see how lit a face is.
 //
 //   node workshop/tools/tuning.mjs <scenario> [--scenes "arrival,bust"] [--short] [--game <folder>]
@@ -41,6 +41,9 @@ const FACE = 0.91; // of someone's height, where the middle of the face is
 const HALF_A_FACE = 0.03; // of their height
 const FACING_US = 2.5; // metres; whoever is this near is looked at, also when they say nothing
 const DARK = 0.55; // of its colours; a face that shows less than this is hard to read
+const MARGIN = 0.08; // metres around a thing that count as being behind it
+const HOUSE = 4; // metres; what is bigger, such as the front of a house or a car, has openings that one looks through
+const COVERED = 1; // seconds that somebody may speak from behind a thing; less is walking past it
 const SAME_DRAWING = 0.01; // of a figure; if more changes as they begin to talk, it is another drawing
 const VERDICT = /^(yes|no|nope|right|wrong|correct|exactly)\b/i;
 
@@ -62,6 +65,7 @@ const art = await world.loadArt();
 const inDaylight = Object.fromEntries(Object.entries(world.rooms).map(([id, room]) => [id, { ...room, ambient: '#ffffff' }]));
 const sides = [world.rooms, inDaylight].map((rooms) => ({ stage: new Stage(rooms), painter: new world.SmoothRenderer(FEED.width, FEED.height) }));
 const lookedAt = new Set();
+const behind = new Map(); // who speaks behind what, each with when it began and for how many pictures
 const stopsShort = new Map(); // hands, each with the moment when it is furthest from what it is on
 
 /** How much of the paint of a face is to be seen in the light it is in, from 0 to 1. */
@@ -108,6 +112,7 @@ const played = playEveryScene(world, {
     if (!stage.roomName) return;
     listen(stage, player, seconds, run);
     faces(stage, player, seconds, scene);
+    hidden(stage, player, seconds, scene);
     hands(stage, seconds, scene);
     run.before = watch(stage, seconds, run);
   },
@@ -172,6 +177,48 @@ function faces(stage, { show: { subtitle } }, seconds, scene) {
   }
 }
 
+/** Whatever stands between Carter's eyes and the face of whoever speaks, by the box it fits in. What she holds up herself doesn't count. */
+function hidden({ camera, things }, { show: { subtitle } }, seconds, scene) {
+  const speaker = subtitle && things.get(subtitle.speaker);
+  if (speaker?.shape !== 'card' || !isShown(speaker)) return;
+  const face = [speaker.at[0], speaker.at[1] + speaker.size[1] * FACE, speaker.at[2]];
+  const spot = project(camera.view(FEED.width, FEED.height), face);
+  if (!spot || spot.x < 0 || spot.x > FEED.width || spot.y < 0 || spot.y > FEED.height) return;
+  for (const thing of things.values()) {
+    if (!['box', 'model'].includes(thing.shape) || !isShown(thing) || thing.shard || thing.held != null || Math.max(...thing.size) > HOUSE) continue;
+    if (bearers(thing).some((one) => one === speaker || one.shape === 'arm')) continue;
+    if (!isBetween(thing, camera, face)) continue;
+    const key = [scene, speaker.name, thing.name].join();
+    if (!behind.has(key)) behind.set(key, { scene, speaker: speaker.name, thing: thing.name, seconds, pictures: 0 });
+    behind.get(key).pictures++;
+  }
+}
+
+/** What a thing is on, what that is on, and so on. */
+function bearers({ mount }) {
+  return mount ? [mount.by, ...bearers(mount.by)] : [];
+}
+
+/** Whether the way from her eyes to a place goes through the box around a thing, a little of it at each end aside. */
+function isBetween(thing, camera, to) {
+  const [corner, ...ends] = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]].map((point) => place(thing, point, camera));
+  const own = (point) => ends.map((end) => end.reduce((sum, value, k) => sum + (point[k] - corner[k]) * (value - corner[k]), 0)); // across, up and deep, as the thing sees it
+  const [from, way] = [own(camera.eye), own(to).map((value, k) => value - own(camera.eye)[k])];
+  const [width, height, deep = 0] = thing.size;
+  const [low, high] = [[-width / 2, 0, -deep / 2].map((value) => value - MARGIN), [width / 2, height, deep / 2].map((value) => value + MARGIN)];
+  if (from.every((value, k) => value > low[k] && value < high[k])) return false; // she is in it: a car, or the sky
+  let [start, end] = [0, 0.97];
+  for (const k of [0, 1, 2]) {
+    if (Math.abs(way[k]) < 1e-9) {
+      if (from[k] < low[k] || from[k] > high[k]) return false;
+      continue;
+    }
+    const [near, last] = [(low[k] - from[k]) / way[k], (high[k] - from[k]) / way[k]].sort((a, b) => a - b);
+    [start, end] = [Math.max(start, near), Math.min(end, last)];
+  }
+  return start < end;
+}
+
 /** Hands that have got as far as they go, and yet are not where they should be. What such a hand holds hangs in the air. */
 function hands({ camera, things }, seconds, scene) {
   for (const arm of things.values()) {
@@ -226,6 +273,10 @@ function changed(one, other) {
 }
 
 for (const { scene, arm, goal, short: metres, seconds } of stopsShort.values()) note(scene, `the ${arm} stops ${Math.round(metres * 100)} cm short of ${goal}: let Carter go closer, or put the hand nearer`, seconds);
+
+for (const { scene, speaker, thing, seconds, pictures } of behind.values()) {
+  if (pictures >= COVERED * FRAMES_PER_SECOND) note(scene, `${speaker} speaks from behind "${thing}": move it, or let Carter stand elsewhere`, seconds);
+}
 
 // Whoever begins to talk stays the very same person.
 const compared = new Set();
