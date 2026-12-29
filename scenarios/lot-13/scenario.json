@@ -233,75 +233,23 @@
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {
-                      "inOrder": [
-                        {
-                          "move": "drive",
-                          "thing": "suv",
-                          "to": [54.4,14],
-                          "rollingIn": true,
-                          "rollingOut": true,
-                          "speed": 65,
-                          "onward": 38,
-                          "engine": "audio/car-engine.wav",
-                          "brakes": "audio/car-slows.mp3"
-                        },
-                        {
-                          "together": [
-                            {
-                              "move": "drive",
-                              "thing": "suv",
-                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
-                              "to": [40,-8.4],
-                              "facing": 90,
-                              "rollingIn": true,
-                              "rollingOut": true,
-                              "speed": 36,
-                              "bends": 24
-                            },
-                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "inOrder": [
-                        {"pause":0.4},
-                        {"sound":"audio/blinker.mp3"},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33}
-                      ]
-                    }
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
                   ]
                 }
               ]
@@ -335,75 +283,23 @@
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {
-                      "inOrder": [
-                        {
-                          "move": "drive",
-                          "thing": "suv",
-                          "to": [54.4,14],
-                          "rollingIn": true,
-                          "rollingOut": true,
-                          "speed": 65,
-                          "onward": 38,
-                          "engine": "audio/car-engine.wav",
-                          "brakes": "audio/car-slows.mp3"
-                        },
-                        {
-                          "together": [
-                            {
-                              "move": "drive",
-                              "thing": "suv",
-                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
-                              "to": [40,-8.4],
-                              "facing": 90,
-                              "rollingIn": true,
-                              "rollingOut": true,
-                              "speed": 36,
-                              "bends": 24
-                            },
-                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "inOrder": [
-                        {"pause":0.4},
-                        {"sound":"audio/blinker.mp3"},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33}
-                      ]
-                    }
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
                   ]
                 }
               ]
@@ -437,75 +333,23 @@
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {
-                      "inOrder": [
-                        {
-                          "move": "drive",
-                          "thing": "suv",
-                          "to": [54.4,14],
-                          "rollingIn": true,
-                          "rollingOut": true,
-                          "speed": 65,
-                          "onward": 38,
-                          "engine": "audio/car-engine.wav",
-                          "brakes": "audio/car-slows.mp3"
-                        },
-                        {
-                          "together": [
-                            {
-                              "move": "drive",
-                              "thing": "suv",
-                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
-                              "to": [40,-8.4],
-                              "facing": 90,
-                              "rollingIn": true,
-                              "rollingOut": true,
-                              "speed": 36,
-                              "bends": 24
-                            },
-                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "inOrder": [
-                        {"pause":0.4},
-                        {"sound":"audio/blinker.mp3"},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33}
-                      ]
-                    }
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
                   ]
                 }
               ]
@@ -538,75 +382,23 @@
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [
-                    {
-                      "inOrder": [
-                        {
-                          "move": "drive",
-                          "thing": "suv",
-                          "to": [54.4,14],
-                          "rollingIn": true,
-                          "rollingOut": true,
-                          "speed": 65,
-                          "onward": 38,
-                          "engine": "audio/car-engine.wav",
-                          "brakes": "audio/car-slows.mp3"
-                        },
-                        {
-                          "together": [
-                            {
-                              "move": "drive",
-                              "thing": "suv",
-                              "via": [[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],
-                              "to": [40,-8.4],
-                              "facing": 90,
-                              "rollingIn": true,
-                              "rollingOut": true,
-                              "speed": 36,
-                              "bends": 24
-                            },
-                            {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "inOrder": [
-                        {"pause":0.4},
-                        {"sound":"audio/blinker.mp3"},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"appear","thing":"blinker light"},
-                        {"pause":0.33},
-                        {"move":"hide","thing":"blinker light"},
-                        {"pause":0.33}
-                      ]
-                    }
+                    {"inOrder":[
+                      {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
+                      {"together":[
+                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
+                      ]}
+                    ]},
+                    {"inOrder":[{"pause":0.4},
+                      {"sound":"audio/blinker.mp3"},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33},
+                      {"move":"appear","thing":"blinker light"},{"pause":0.33},{"move":"hide","thing":"blinker light"},{"pause":0.33}]}
                   ]
                 }
               ]
@@ -706,7 +498,7 @@
         {
           "note": "past the nose of the car and up at the museum on the way; he throws the keys out of the wrist and walks on behind them",
           "together": [
-            {"move":"walk","to":"by the valet","via":[[2.6,-8.3],[0.5,-7.5]],"look":[-0.68,1.38,-4.3],"sights":[[-2.2,4.2,0],[-0.72,1.6,-4.32]],"heels":true},
+            {"move":"walk","to":"by the valet","via":[[2.6,-8.3],[0.5,-7.5]],"sights":[[-2.2,4.2,0],[-0.72,1.6,-4.32]],"look":[-0.68,1.38,-4.3],"heels":true},
             {"inOrder":[{"pause":1.3},{"move":"pose","thing":"valet","pose":"reach"}]},
             {
               "inOrder": [
@@ -844,44 +636,19 @@
         {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"Agent Car… nucopia. Vanderschnoot."}]}]},
         {
           "together": [
-            {
-              "inOrder": [
-                {"pause":0.25},
-                {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
-                {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}
-              ]
-            },
+            {"inOrder":[{"pause":0.25},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]},
             {"pause":0.7}
           ]
         },
-        {"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]},
+        {
+          "together": [
+            {"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},
+            {"move":"act","take":"hands at the computer","part":"rest"}
+          ]
+        },
         {"pause":0.15},
-        {
-          "together": [
-            {"speaker":"carter","line":"What, you never met one?"},
-            {
-              "inOrder": [
-                {"pause":0.1},
-                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},
-                {"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},
-                {"pause":0.4},
-                {"move":"reach","thing":"right arm","away":true}
-              ]
-            }
-          ]
-        },
-        {
-          "together": [
-            {
-              "inOrder": [
-                {"pause":0.1},
-                {"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},
-                {"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}
-              ]
-            }
-          ]
-        },
+        {"together":[{"speaker":"carter","line":"What, you never met one?"},{"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"together":[{"inOrder":[{"pause":0.1},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]}]},
         {"pause":0.3}
       ],
       "next": "on the list"
@@ -912,22 +679,7 @@
     "thanks for asking": {
       "beats": [
         {"move":"face","face":"calm"},
-        {
-          "together": [
-            {"move":"look","at":[1.95,1.5,11.6]},
-            {"inOrder":[{"pause":0.25},{"speaker":"carter","line":"My feet are killin’ me. Thanks for askin’."}]},
-            {
-              "inOrder": [
-                {"pause":1.4},
-                {"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44],"pose":"cup","turn":0},
-                {"move":"reach","thing":"right arm","inFront":[0.18,-0.165,0.44],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44]},
-                {"pause":0.4},
-                {"move":"reach","thing":"right arm","away":true}
-              ]
-            }
-          ]
-        },
+        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"My feet are killin’ me. Thanks for askin’."}]},{"inOrder":[{"pause":1.4},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18,-0.165,0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
         {"pause":0.2},
         {"spared":"not a doctor"}
       ],
@@ -945,22 +697,7 @@
     "how old do I look": {
       "beats": [
         {"move":"face","face":"calm"},
-        {
-          "together": [
-            {"move":"look","at":[1.95,1.5,11.6]},
-            {"inOrder":[{"pause":0.25},{"speaker":"carter","line":"No, you tell me. How old do I look?"}]},
-            {
-              "inOrder": [
-                {"pause":0.9},
-                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},
-                {"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},
-                {"pause":0.4},
-                {"move":"reach","thing":"right arm","away":true}
-              ]
-            }
-          ]
-        },
+        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"No, you tell me. How old do I look?"}]},{"inOrder":[{"pause":0.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
         {"note":"a long look at him","pause":1.2},
         {"spared":"fifty-four"}
       ],
@@ -1255,9 +992,7 @@
                 {"sound":"audio/elevator-button.mp3"},
                 {"move":"appear","thing":"elevator top button lit"},
                 {"pause":0.25},
-                {
-                  "together": [{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.15},{"move":"walk","to":"in the elevator","look":[-3.4,1.55,12]}]}]
-                },
+                {"together":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":0.15},{"move":"walk","to":"in the elevator","look":[-3.4,1.55,12]}]}]},
                 {"pause":0.2},
                 {
                   "together": [
@@ -1648,15 +1383,8 @@
             {"move":"spin","thing":"floor globe","speed":-240,"seconds":0.3},
             {
               "inOrder": [
-                {
-                  "together": [
-                    {"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},
-                    {"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}
-                  ]
-                },
-                {
-                  "together": [{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]
-                }
+                {"together":[{"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},{"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}]},
+                {"together":[{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]}
               ]
             },
             {"move":"launch","thing":"floor globe","onto":[0.16,0,3.05],"seconds":0.74},
@@ -1670,12 +1398,7 @@
           "together": [
             {"sound":"audio/body-thud.mp3"},
             {"move":"charge","thing":"floor globe","seconds":0.6},
-            {
-              "inOrder": [
-                {"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},
-                {"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}
-              ]
-            },
+            {"inOrder":[{"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},{"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}]},
             {"move":"look","at":[0.1,0.75,3],"hurry":true},
             {"inOrder":[{"pause":0.12},{"move":"sink","metres":0.92,"seconds":0.46}]}
           ]
@@ -2072,12 +1795,7 @@
               "inOrder": [
                 {"together":[{"move":"topple","thing":"rope post 5","degrees":-70,"seconds":0.36},{"move":"slide","thing":"rope post 5","to":[-20.35,0.15,4.25],"seconds":0.36}]},
                 {
-                  "together": [
-                    {"heart":"lose"},
-                    {"sound":"audio/body-thud.mp3"},
-                    {"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},
-                    {"move":"cover","with":"dark","seconds":0.35}
-                  ]
+                  "together": [{"heart":"lose"},{"sound":"audio/body-thud.mp3"},{"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},{"move":"cover","with":"dark","seconds":0.35}]
                 }
               ]
             }
@@ -2692,13 +2410,7 @@
       "beats": [
         {"move":"cover","with":"dark","seconds":0.8},
         {"pause":0.4},
-        {
-          "together": [
-            {"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},
-            {"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0},
-            {"move":"bag","off":true,"seconds":0}
-          ]
-        },
+        {"together":[{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0},{"move":"bag","off":true,"seconds":0}]},
         {"speaker":"carter","line":"Five more minutes."},
         {"move":"cover","with":"dark","amount":0,"seconds":0.7},
         {"together":[{"move":"rise","to":"in the salon","look":"dealer's face"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},
@@ -2719,7 +2431,12 @@
           ]
         },
         {"move":"face","face":"shocked"},
-        {"together":[{"move":"bag","art":"art/guard-fist.png","frames":2},{"inOrder":[{"pause":0.7},{"move":"look","at":[-40.5,1.62,23.5],"seconds":0.6}]}]},
+        {
+          "together": [
+            {"move":"bag","art":"art/guard-fist.png","frames":2},
+            {"inOrder":[{"pause":0.7},{"move":"look","at":[-40.5,1.62,23.5],"seconds":0.6}]}
+          ]
+        },
         {"speaker":"carter","line":"Why’s this bag smell like CHEESE?"},
         {"move":"cover","with":"dark","amount":0.55,"seconds":0.6},
         {"move":"cover","with":"dark","amount":0.2,"seconds":0.5},
@@ -3339,10 +3056,7 @@
         {"together":[{"move":"spin","thing":"floor globe","speed":-345,"seconds":0.25},{"move":"reach","thing":"right arm","to":[0.33,0.98,3.93],"hurry":true}]},
         {"together":[{"move":"reach","thing":"right arm","away":true},{"pause":1.55}]},
         {
-          "together": [
-            {"move":"spin","thing":"floor globe","speed":-90,"seconds":0.8},
-            {"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","to":[0.36,1.12,3.96],"pose":"point"}]}
-          ]
+          "together": [{"move":"spin","thing":"floor globe","speed":-90,"seconds":0.8},{"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","to":[0.36,1.12,3.96],"pose":"point"}]}]
         },
         {
           "together": [
@@ -3357,15 +3071,8 @@
             {"move":"spin","thing":"floor globe","speed":-240,"seconds":0.3},
             {
               "inOrder": [
-                {
-                  "together": [
-                    {"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},
-                    {"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}
-                  ]
-                },
-                {
-                  "together": [{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]
-                }
+                {"together":[{"move":"topple","thing":"floor globe stand","degrees":14,"seconds":0.25},{"move":"slide","thing":"floor globe stand","to":[0.3,0.12,4.35],"seconds":0.25}]},
+                {"together":[{"move":"topple","thing":"floor globe stand","degrees":0,"seconds":0.4},{"move":"slide","thing":"floor globe stand","to":[0.3,0,4.35],"seconds":0.4}]}
               ]
             },
             {"move":"launch","thing":"floor globe","onto":[0.16,0,3.05],"seconds":0.74},
@@ -3378,12 +3085,7 @@
           "together": [
             {"sound":"audio/body-thud.mp3"},
             {"move":"charge","thing":"floor globe","seconds":0.6},
-            {
-              "inOrder": [
-                {"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},
-                {"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}
-              ]
-            },
+            {"inOrder":[{"move":"spin","thing":"floor globe","speed":-90,"seconds":0.08},{"move":"spin","thing":"floor globe","speed":-290,"seconds":0.5,"note":"as far as it rolls"}]},
             {"move":"look","at":[0.1,0.75,3],"hurry":true},
             {"inOrder":[{"pause":0.12},{"move":"sink","metres":0.92,"seconds":0.46}]}
           ]
