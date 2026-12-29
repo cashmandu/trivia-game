@@ -1,6 +1,6 @@
 # Saved questions and dropped scenes
 
-Everything that was written or built for the first mission and is not in its [newest script](script.md). The largest piece has its own page: [After the chase](after-the-chase.md), all that came after the buyer runs out of view, cut on 25 December 2026. Nothing here is lost, and nothing here should go back in unless Cashus asks for it.
+Everything that was written or built for the first mission and is not in its [newest script](script.md). Two large pieces have pages of their own: [After the chase](after-the-chase.md), all that came after the buyer runs out of view, cut on 25 December 2026, and [Before the New Yorker](before-the-new-yorker.md), everything the old Carter said from the key card on. Nothing here is lost, and nothing here should go back in unless Cashus asks for it.
 
 ## Questions to write in later
 
@@ -338,6 +338,20 @@ Before the tanning bed, Lot 13 was a small locked brass case with a gold makeup 
 - **Buyer:** Wait! You don't even know what's in there! **Carter:** Do you? **Buyer:** …No.
 - **Director:** Good. Don't open it. Don't shake it. *(Something rattles.)* **Carter:** I would never.
 - After the dog: **Carter:** Aw. He has, like, really good taste. *(No answer.)* Director? You there? **Director:** …Fine. Carry on.
+
+## Taken out by Cashus while editing the New Yorker
+
+Cashus goes through the new script line by line. These came out on 29 December 2026, and the time they took went with them.
+
+- **On the drive.** **Director:** Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies. **Carter:** Like school? They threw me outta school. **Director:** That’s why I’m in your ear.
+- **After a wrong answer in the car.** **Carter:** You’re takin’ years off my life, you know that?
+- **With the valet.** *(holding on to the keys)* **Carter:** What’s my limit? **Director:** Whatever it takes. It isn’t your money. **Carter:** Now we’re talkin’. *(The keys drop into the valet’s hand.)* **Carter:** One scratch, I’m comin’ to find you.
+- **In the lobby.** **Director:** Try to look bored by it. **Carter:** I’m from New York. That’s just my face. **Director:** They’ve heard a spy’s coming. *(Carter turns to three guests, one with a mustache.)* **Carter:** It’s the guy with the mustache. **Director:** It’s you, Carter.
+
+- **From the key card to the elevator.** **Concierge:** If you see anyone suspicious, do let us know. **Carter:** Guy with the mustache. I’m tellin’ you. **Director:** You’re old money now. Never ask what anything costs. **Carter:** How much you think this elevator cost? **Director:** Carter. **Carter:** I’m just askin’. And on the way up: **Director:** Buy Lot 13 before somebody worse does. **Carter:** Worse than ME? **Director:** Barely.
+- **The man in the purple suit.** **Guest:** Sir, you look absolutely ravishing tonight. **Carter:** It’s a rental. What do you want? And after the wrong answers: **Carter:** Yeah? I mistook you for a grape. **Guest:** The staff entrance is downstairs. **Carter:** I just got thrown out by a GRAPE! **Director:** Keep your voice down. You’re undercover. **Carter:** As what, a moron? **Director:** And nobody suspects a thing. Or: **Carter:** You hear this guy? That’s what it sounds like when a person opened a BOOK once. **Director:** He insulted you. **Carter:** He insulted YOU. I just said it out loud. Or: **Carter:** *(quietly)* I liked him. We had somethin’. And you ruined it.
+
+Those up to the concierge were in the game: `git show 1bed82d:scenarios/lot-13/scenario.json`, under `his cover name`, `a crown, huh`, `whatever it takes`, `the lobby` and `reception`. The others only ever stood in the script: `git show ba9a47e:workshop/script-page/lot-13.txt`.
 
 ## Changed since the first version
 

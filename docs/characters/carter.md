@@ -1,6 +1,10 @@
 # Agent Carter
 
-The agent whose eyes we see through. Cheerful, fearless, a little airheaded, and never once worried about the right things. She does exactly what the Director says and thinks it was her own idea. Undercover as Cornucopia Vanderschnoot: old money, never asks what anything costs. In Lot 13 she asks the Director why she was picked. The others all look like agents, says the Director, and she looks lost. She takes that as a compliment.
+The agent whose eyes we see through. **There are two:** in Lot 13 a hot-headed man from New York, since 29 December 2026, and in the original the cheerful blonde that Granite drew.
+
+**In Lot 13** he talks before he thinks, takes everything personally, wants to know what everything costs, and blames the Director for all of it. He isn't stupid: he left school early and knows things from his family. Undercover as Cornucopia Vanderschnoot, in a rented dinner jacket. The others all look like agents, says the Director, and he looks like he came to fix the elevator.
+
+**In the original** she is cheerful, fearless, a little airheaded, and never once worried about the right things. She does exactly what the Director says and thinks it was her own idea. Undercover as Cornucopia Vanderschnoot: old money, never asks what anything costs.
 
 | | |
 | --- | --- |
@@ -9,29 +13,31 @@ The agent whose eyes we see through. Cheerful, fearless, a little airheaded, and
 
 ## How they talk
 
-**In Lot 13, from the drive to the concierge’s question,** Carter is a New Yorker with a temper, since 29 December 2026: drops the g (“circlin’ till Thursday”), answers a question with a question, brings up aunt Rosalie, and is furious with the Director after every wrong answer and polite to nobody. The concierge calls Carter “sir”. That part of the script is Cashus’s own. A new portrait and a voice are still wanted for it, so for now Granite’s blonde Carter says these lines. His hands are there already.
+**In Lot 13** he talks like a natural New Yorker, not like a cartoon of one: he drops the g (“circlin’ till Thursday”), answers a question with a question, brings up aunt Rosalie, his nephew or his cousin, and swears when it is worth it. How he takes a mistake depends on it: he explodes, sulks, haggles, bluffs, is suspiciously polite, or asks for a raise. No two are the same. Everybody calls him “sir”. Dying, he is busy with something else. Whatever he says to the Director he says turned aside. The lines are Cashus's or go through Cashus's hands on [the script page](../story/mission-1/carter-script.md), so change none without asking. A new portrait and a voice are still wanted, so for now the blonde portrait says these lines. His hands are there already.
 
 > “Blinker! It’s the stick next to the wheel!”
 >
 > “Dumbass. How am I supposed to trust you?”
 >
-> “I’m from New York. That’s just my face.”
+> “Seventy-five million. Easy.” … “I’m not lettin’ it go. I’m savin’ it.”
+>
+> “I’m on the fifth floor. There’s no elevator.”
 
-**Everywhere else,** which is the original and the rest of Lot 13:
+**In the original:**
 
 Slightly airheaded, **not blatantly stupid**. She is sure of herself, friendly to everyone, and misses the point by a little. "Like" once in a line, not three times. "Oh my God", "Ooh", "babe". She jokes the most of everyone, without knowing it. Before a disaster she says something sunny about the thing that is about to kill her.
 
 > “Oh my God, both his eyes are on me.”
 >
-> “Camembert, obviously. And your painting is, like, way too close to the lamp.”
->
 > “I didn’t know cars could fly.”
 
 ## What they look like
 
-Blonde. Black long-sleeved turtleneck of matte knit. Long shiny black gloves with the sleeves tucked into their cuffs. A thin gold bracelet on the **right** wrist, over the glove. Heels.
+**In the original:** blonde. Black long-sleeved turtleneck of matte knit. Long shiny black gloves with the sleeves tucked into their cuffs. A thin gold bracelet on the **right** wrist, over the glove. Heels.
 
-**Her face and body are never on the feed**, not in a mirror or a puddle either. Her face is only in the small portrait in the corner, one still picture that doesn’t talk or blink. Granite made it.
+**In Lot 13:** nobody knows yet, except for a black dinner jacket and a white shirt. [What the pictures should show](../../workshop/pictures/still-wanted.md#c36-to-c41-carter-as-the-new-yorker).
+
+**The face and body are never on the feed**, not in a mirror or a puddle either. Her face is only in the small portrait in the corner, one still picture that doesn’t talk or blink. Granite made it.
 
 ## Hands and what they carry
 
@@ -39,7 +45,7 @@ Blonde. Black long-sleeved turtleneck of matte knit. Long shiny black gloves wit
 
 Both hands are hers to use. The right one does most things: handles, buttons, keys. A hand with something in it stays closed. What she only holds is drawn flat, with her hand round it: [how](../guides/animation.md#what-carter-holds).
 
-In Lot 13 she has **a purse of her own**, large, dark red with a gold clasp, a champagne lining and a short strap on gold rings. It isn't the handbag from the auction. She holds it in her left hand, and a banana comes out of it. It is a drawn stand-in until [its pictures](../../workshop/pictures/still-wanted.md#c33-to-c35-carters-purse) are here. See [her hands and arms](../guides/animation.md#carters-hands-and-arms).
+He has no purse any more. Until 29 December 2026 Carter had **one of her own** in Lot 13, large, dark red with a gold clasp, a champagne lining and a short strap on gold rings. It isn't the handbag from the auction. It was a drawn stand-in, held in her left hand, and a banana came out of it. Its pictures and its take `her purse` are still there for whoever needs a bag that opens. See [her hands and arms](../guides/animation.md#carters-hands-and-arms).
 
 ## Pictures
 

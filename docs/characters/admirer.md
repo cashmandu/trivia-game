@@ -11,9 +11,11 @@ A rich guest who admires Carter for exactly as long as she seems educated.
 
 Polished compliments, holiday stories, and then either an indecent proposal or contempt. Never loud.
 
-> “Madam, you look absolutely ravishing tonight.”
+> “My good sir, I absolutely love your outfit. Pray tell, who are you wearing?” (Lot 13)
 >
-> “I mistook you for a woman who could read a map.” (Lot 13)
+> “Madam, you look absolutely ravishing tonight.” (The original)
+>
+> “Don’t worry. Somebody has to carry the luggage.” (Lot 13)
 >
 > “Allow me to show you my yacht. My wife prefers the other one.” (Lot 13)
 >
@@ -29,7 +31,7 @@ Empty. In Lot 13 he does four things and nothing else: he walks up, bows slightl
 
 ## Where he is
 
-In Lot 13 he already stands with three other guests as Carter walks in, in front of her on the right, and is turned to her while she looks round. Then he walks straight up to her along her line of sight, so that his face shows the whole way. After a wrong answer he turns round and walks back to them, and stays turned to them with his back to her.
+In Lot 13 he stands all by himself beside the big marble globe, with nobody near him, because Cashus wants no friends to have a part in it. He is turned to Carter while Carter looks round, and waits for him there. After a wrong answer he turns his back on Carter, and that is all.
 
 ## Pictures
 

@@ -1,12 +1,14 @@
 # Lot 13
 
-The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more, but no hearts and no question on the way there. Here Carter comes in through a lobby and takes an elevator up to the gala, and the admirer asks about a different capital city each time.
+The newest version of the first mission, in reading order. `scenario.json` is the playable version. The first version, "The Last Lot", is in `scenarios/gala` and stays as it is. It has the same questions and two more, but no hearts and no question on the way there. Here Carter comes in through a lobby and takes an elevator up to the gala, and the man in the purple suit asks about a different capital city each time.
 
 Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there.
 
-**Up to the concierge’s question Carter is a hot-headed New Yorker** since 29 December 2026. Cashus wrote that part. After it come the old lines of the old Carter, until Cashus has rewritten them too.
+**Carter is a hot-headed New Yorker,** since 29 December 2026: a man in a rented dinner jacket who talks before he thinks, takes everything personally and blames the Director for all of it. Cashus asked for him, wrote the part up to the concierge, and goes through all of it in [the script document](../../docs/story/mission-1/carter-script.md), section by section. Sections 1 to 6, up to the man in the purple suit, are as Cashus wants them. Claude wrote the lines after that. The dealer’s room is Granite’s.
 
-**Hearts:** Carter has three. A wrong answer costs one, and she gets away with it, which is told under "with a heart to spare". Without a heart left she dies of the same mistake, which is told under "her last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires her. The last question takes all of them at once.
+**Hearts:** Carter has three. A wrong answer costs one, and with a heart to spare it costs him nothing else: people make fun of him, and he takes it out on the Director. That is told under "with a heart to spare". Without a heart left he dies of the same mistake, which is told under "the last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires him. The last question takes all of them at once.
+
+**Every question has a timer,** 15 seconds, and 10 for the last one. When time runs out it is a wrong answer like any other, with its own words and its own way to die.
 
 **What the player must never be told:** what the tanning bed really is, or why the Director wants it. There are only hints, and each one has a harmless explanation. The Director is a little too interested in the handbag.
 
@@ -36,17 +38,13 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Carter:** *(rubbing two fingers together)* What’s my pay grade?
 
-**Director:** Exactly. Upstairs, you’re a guest. Out back, a restorer. They quiz people to catch spies.
-
-**Carter:** Like school? They threw me outta school.
-
-**Director:** That’s why I’m in your ear.
+**Director:** Exactly.
 
 **Director:** Your name tonight is Cornucopia Vanderschnoot.
 
 **Director:** It’s on the guest list.
 
-**Carter:** The hell is that?
+**Carter:** Cor-ni-co-pi-a. The hell is that?
 
 ## The first question: the cover name
 
@@ -71,7 +69,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
   - Carter: "Either the nun lied to me, or you did."
 - **Time runs out.** Carter: "Hello?" Nobody says anything. "I ask one question, the whole CIA goes to lunch."
 
-*After every wrong answer, and after none, Carter loses a heart:* "You’re takin’ years off my life, you know that?"
+*After every wrong answer, and after none, a heart is gone.*
 
 **Punchline:** The horn of plenty: fruit, flowers, all of it falling out. The Greeks say a goat started it. *(The game needs one, but never shows it, because no answer here ends the story.)*
 
@@ -83,17 +81,9 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Carter:** Back home I’d be circlin’ till Thursday.
 
-*Carter takes the key out of the ignition, climbs out, shuts the door with the left hand and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. A valet in an orange jacket waits at the end of the red carpet and holds out his hand. Carter walks up to him and holds on to the keys.*
+*Carter takes the key out of the ignition, climbs out, shuts the door with the left hand and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. A valet in an orange jacket waits at the end of the red carpet and holds out his hand. Carter tosses him the keys from two steps away, he catches them, and a finger goes up in front of his nose.*
 
-**Carter:** What’s my limit?
-
-**Director:** Whatever it takes. It isn’t your money.
-
-**Carter:** Now we’re talkin’.
-
-*The keys drop into the valet’s hand. A finger goes up in front of his nose.*
-
-**Carter:** One scratch, I’m comin’ to find you.
+**Carter:** Not a scratch on it or your whole family’s gonna get it.
 
 *He nods.*
 
@@ -103,19 +93,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Carter:** *(looking up at the globes)* Nice place.
 
-**Director:** Try to look bored by it.
-
-**Carter:** I’m from New York. That’s just my face.
-
-**Director:** They’ve heard a spy’s coming.
-
-*At the counter Carter turns to three guests who stand talking behind the lamp. One of them has a mustache, and looks up.*
-
-**Carter:** *(whispering)* It’s the guy with the mustache.
-
-**Director:** It’s you, Carter.
-
-*Carter turns to the concierge, who stops typing and looks up.*
+*At the counter the concierge stops typing and looks up.*
 
 **Concierge** (in a language picked at random each time): Good evening sir, what is your name?
 
@@ -147,6 +125,8 @@ The clue is his computer, which has the guest list on it, although one only sees
     - Carter, turned aside, whispering: "Password, you said! I just told the man my name’s Meatball!"
     - Director: "You picked Meatball." *Carter grumbles.*
 - **B. Good evening sir, what is your name?** (correct). Director: "He asked what your name was."
+  - Carter: "Agent Car… nucopia. Vanderschnoot." *The concierge stops, looks at Carter for a moment, and types.*
+  - Carter: "What, you never met one?"
 - **C. How are you tonight, sir?** Director: "He asked how you are tonight."
   - Carter: "My feet are killin’ me. Thanks for askin’."
   - **With a heart to spare:** Concierge: "I asked for your name, sir." *A heart is gone.* "I am not a doctor."
@@ -175,109 +155,61 @@ The clue is his computer, which has the guest list on it, although one only sees
 
 ## The key card
 
-*After the right answer:*
-
-**Carter:** Agent Car… nucopia. Vanderschnoot.
-
-*The concierge stops, looks at Carter for a moment, and types.*
-
-**Carter:** What, you never met one?
-
-*He looks up again.*
-
 **Concierge:** You’re on the list. Top floor, Mr. Vanderschnoot.
 
-*A small machine on the counter pushes out a black key card.*
+*A small machine on the counter pushes out a black key card. Carter takes it while the concierge is still talking.*
 
-**Concierge:** Your key for the elevator. If you see anyone suspicious, do let us know.
+**Concierge:** Your key for the elevator.
 
-*While he says that, she takes the card and holds it up.*
+*He walks around the counter to the elevator beside it.*
 
-**Carter:** Ooh, it matches my gloves! Thanks. *(as she turns to go)* Love the jacket.
-
-*She walks around the counter to the elevator beside it.*
-
-**Carter:** *(whispering to the Director on the way)* Okay, we’re in.
-
-**Carter:** *(still whispering)* Why was he talking like that?
-
-*She holds the card to the reader while the Director answers. The light turns from red to green.*
+**Carter:** *(whispering to the Director on the way)* That wasn’t Spanish.
 
 **Director:** Every guest gets a different language tonight. They’re trying to catch spies.
 
-**Carter:** *(still whispering)* Does that really work?
+*He holds the card to the reader while the Director answers. The light turns from red to green, a bell rings and the doors open.*
 
-*A bell rings and the doors open.*
+**Carter:** *(still whispering)* How’s that workin’ out?
 
-**Director:** Apparently not.
+**Director:** You’re in the elevator.
 
-*The back wall of the elevator is glass, with a street at night behind it. She steps in, presses the top button and turns around. Far off, through the front door, the valet walks to her car. The doors close.*
+*The back wall of the elevator is glass, with a street at night behind it. He steps in, presses the top button and turns around. Far off, through the front door, the valet walks to his car. The doors close.*
 
 ## Going up
 
-*The elevator rises from 0 to 5, with music. She looks at the doors and up at the number.*
+*The elevator rises from 0 to 5, with music. He turns to the glass. The street sinks away below him, and behind the roofs the whole city comes into view.*
 
-**Carter:** Okay, quick question. Who is Cornucopia Vanderschnoot?
+**Carter:** Why me for this mission, anyway? You got a whole building fulla guys in suits.
 
-**Director:** Old money. She never asks what anything costs.
+**Director:** They all look like agents. You look like you came to fix the elevator.
 
-**Carter:** And when I’m not her?
+*He looks up and listens to it.*
 
-**Director:** Agent Carter, CIA. You almost told reception.
-
-*She turns to the glass. The street sinks away below her, and behind the roofs the whole city comes into view.*
-
-**Carter:** Ooh, pretty.
-
-**Director:** Focus. There’s an auction up there that doesn’t officially exist. You’re buying Lot 13 before somebody worse does.
-
-**Carter:** Is it shoes?
-
-**Director:** It’s not shoes.
-
-**Carter:** Why’d you pick me, anyway? You have, like, a whole building of agents.
-
-**Director:** They all look like agents. You look lost.
-
-**Carter:** Aw. Thank you.
-
-**Director:** I see and hear everything you do. If you don’t know something, ask me.
-
-**Carter:** And if you don’t know?
-
-**Director:** Then I guess, and we find out.
-
-**Carter:** We?
-
-**Director:** You.
-
-*She turns back to the doors.*
+**Carter:** Somebody should.
 
 **Director:** Top floor. From here on, you’ve never heard of me.
 
-**Carter:** Never heard of who?
-
-**Director:** Perfect.
+**Carter:** *(grumbling)* Yea I fuckin’ wish.
 
 ## Arrival
 
-*A bell rings and the doors open. She steps out into the museum hall upstairs, stops and admires it: the ceiling, the sculptures, the guests. In a group on the right, a guest with white hair and a plum dinner jacket is turned to her the whole time, and comes over while she looks around. Next to where he stops is a globe as high as a table, on casters.*
+*A bell rings and the doors open. He steps out into the museum hall upstairs and looks round it as he goes: the ceiling, the sculptures, the guests. A guest with white hair and a purple suit stands all by himself next to a globe as high as a table, on casters. Nobody else is near him, and he is turned to Carter the whole time.*
 
-## Question ½: the admirer
+## Question ½: the man in the purple suit
 
-*The guest bows slightly as she turns to him.*
+*The guest bows slightly as Carter stops in front of him.*
 
-**Guest:** Madam, you look absolutely ravishing tonight.
+**Guest:** My good sir, I absolutely love your outfit. Pray tell, who are you wearing?
 
-**Carter:** Me? Wow! And I’m not even wearing that much makeup.
+**Carter:** Who am I WEARIN’? Nobody. It’s a rental.
 
 **Guest:** *(with an inquisitive face)* Interesting… Anyways, I’ve recently returned from holiday in *(a capital city, picked at random)*. Charming little place to own a villa.
 
-**Carter:** *(whispering to the Director through her microphone, looking down and away)* I have no idea where that is.
+**Carter:** *(whispering to the Director, looking down and away)* The hell is that?
 
 ### Where is *(that city)*?
 
-No timer. The room freezes. With a heart left, the story goes on to the hallway with the art after every answer. The city is one of ten, and each brings its own four countries:
+15 seconds. With a heart left, the story goes on to the hallway with the art after every answer. The city is one of ten, and each brings its own four countries:
 
 | City | A | B | C | D (correct) |
 | --- | --- | --- | --- | --- |
@@ -292,91 +224,119 @@ No timer. The room freezes. With a heart left, the story goes on to the hallway 
 | Antananarivo | Mozambique | Mauritius | Tanzania | Madagascar |
 | Vientiane | Cambodia | Vietnam | Thailand | Laos |
 
-Whatever the Director says, Carter tells the guest: "Oh my God, I love that city! In *(that country)*, right?"
+Whatever the Director says ("It’s in *(that country)*."), Carter tells the guest: "*(That city)*, sure. *(That country)*. My cousin got thrown outta there twice."
 
-- **A, B, C.** Director: "It’s in *(that country)*."
-- **D** (correct). Director: "It’s in *(that country)*."
-  - Guest: "Educated and dashing! Allow me to show you my yacht. My wife prefers the other one."
-  - Carter: "Ew."
-  - Guest, as Carter turns and walks away: "Wait, wait! I can pay!"
-  - Director (scoffing), right after him: "Men."
-
-- **After a wrong answer, with a heart to spare:** the guest scoffs, walks back to his group and stays turned away from her. Guest: "I mistook you for a woman who could read a map." *That costs her a heart.*
-  - Director, as soon as Carter has turned away and walks on: "Weird. Anyways…"
-- **After a wrong answer, with her last heart:** Guest, beside the globe: "Darling, show me."
-  - She spins it, twice, to find the country she just named. The second time her glove catches under the brass ring.
-  - The stand tips, and the marble globe drops out of it, rolls after her and stops on top of her, in front of the elevator.
+- **The first wrong country, with a heart to spare.** Guest: "*(That country)*! It is in *(the right one)*. Hah! I mistook you for a man who could read a map." *He turns his back on Carter. That costs a heart.*
+  - Carter, walking off: "You fucking idiot! Made me look like I don’t know geography!"
+  - Director: "Pretty sure you don’t, I learned you never finished 10th grade."
+  - Carter: "Shut your fuckin’ pie hole."
+- **The second wrong country, with a heart to spare.** Guest: "*(That country)*? It is in *(the right one)*, my friend. Don’t worry. Somebody has to carry the luggage." *That costs a heart.*
+  - Carter (stuttering): "Yeah? Well, you… you’re a… your whole… shut up!" *He walks off.* "That fucker. I want to hurt him. And you."
+  - Director: "You need me."
+  - Carter: "Who fuckin’ knows."
+- **The third wrong country, with a heart to spare.** Guest: "There, there. You did your best. It is in *(the right one)*. Did you come here by bus?" *That costs a heart, and he leaves Carter standing there.*
+  - Carter (quietly): "Little out of touch, but nice guy."
+  - Director: "You knew him for nine seconds."
+  - Carter: "How much you think he’d pay me to blow him?"
+- **The right country.** Guest: "Educated and stylish! Allow me to show you my yacht. My wife prefers the other one."
+  - Carter: "I get seasick." *He walks away.*
+  - Guest: "Wait, wait! I can pay!"
+  - *Carter stops.* "How much?" Director: "Carter." Carter (grumbling): "Just askin’."
+- **Time runs out, with a heart to spare.** Carter: "*(That city)*! Sure. It’s right… over there." *He turns round and points.*
+  - Guest: "That is the elevator." *That costs a heart.* "*(That city)* is in *(the right country)*. How is your villa in there? Cozy?"
+  - Carter: "Where WERE you?" Director: "I’m here." Carter: "NOW you’re here. Now I live in an ELEVATOR!"
+- **The last heart, after a wrong country.** Guest, rolling the globe over: "Darling, show me."
+  - Carter spins it to find the country, and takes hold of it to stop it. Marble doesn’t stop.
+  - The stand tips, and the globe climbs over the rim on his side, rolls right over him and pins him against the elevator, with his nose on Europe.
+  - Carter: "Oh, THERE it is. *(The right country)*. It was right THERE, you son of a…"
   - The bell rings. Elevator: "Going down."
+- **The last heart, when time runs out.** Guest: "Perhaps this helps." *He gives the globe a push. Carter doesn’t look, but puts a finger to his ear.*
+  - Carter: "One second. I’m waitin’ on somebody." *The globe jumps out of its stand.*
+  - Guest: "Sir? I would move, sir." Carter: "Not NOW." *It rolls right over him.*
+  - Director: "*(The right country)*." Elevator: "Going down."
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs.
 
 ## A little art
 
-*Carter turns away from him and walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and behind a velvet rope at its far end it opens into the white Picasso room. In the wall opposite, far behind her, is the way to the Van Goghs. A guard in a red uniform stands there. The Director goes on talking while she walks.*
+*Carter walks across the hall to the entrance of a long hallway. It is lined with paintings on both sides, and behind a velvet rope at its far end it opens into the white Picasso room. In the wall opposite, far behind him, is the way to the Van Goghs. A guard in a red uniform stands there.*
 
 **Director:** Go look at some art, Carter, before somebody asks what you’re doing here.
 
-*She walks in and looks at one painting on the right, briefly.*
+*He looks at a painting in passing.*
 
-**Carter:** Mm. Very… framed.
+**Carter:** My kid nephew could do that.
 
-*She walks on. In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
+*The next painting.*
 
-**Carter:** *(laughing)* Who left a snack here?
+**Carter:** That one, I think he did.
+
+*In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
+
+**Carter:** Finally. Food.
 
 *The paintings are stand-ins with a number on them until there are pictures. The banana is not.*
 
 ## Question ⅔: the banana
 
-*She walks up to it. One hand takes hold of the banana, the other rips the tape down, and it comes off the canvas. She peels it with two quick pulls, and takes one large bite. The guard hurries over, horrified, with his palm up.*
+*He walks up to it. One hand takes hold of the banana, the other rips the tape down, and it comes off the canvas. He peels it with two quick pulls, and takes one large bite. The guard hurries over, horrified, with his palm up.*
 
-**Guard:** Madam! That is a work of art! Do you have ANY idea what it’s worth?
+**Guard:** Sir! That is a work of art! Do you have ANY idea what it’s worth?
 
-**Carter:** *(whispering to the Director, looking down and away)* Oops, how much was that banana?
+**Carter:** *(chewing, turned down and away)* What’s he cryin’ about? How much is a banana?
 
 ### What did a banana taped to a wall sell for at auction in 2024?
 
-No timer. The room freezes. With a heart left, the story goes on to the four-door room after every answer.
+15 seconds. With a heart left, the story goes on to the four-door room after every answer.
 
 - **A. Less than $1**. Director: "Less than a dollar."
-  - Carter: "Less than a dollar? It’s just a banana."
+  - Carter: "Less than a buck. Relax. I’ll get you two."
+  - **With a heart to spare:** Guard: "Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew!" *That costs a heart.*
+    - Carter: "So put up a SIGN!" Guard: "There IS a sign!" *There is a sign.*
+    - Carter, to the Director: "Less than a buck, you told me!" Director: "You ate it before you asked me." Carter: "I was HUNGRY!"
 - **B. $6.2 million** (correct). Director: "Six point two million dollars."
-  - Carter (whispering to the Director): "I know you just made that up." (out loud) "Six point two million dollars?"
+  - Carter: "Six point two million. And I’m still hungry."
   - Guard: "At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"
-  - Carter: "Mushy. Five out of eight. Here."
-  - *She takes a banana out of her purse and gives it to the guard. He is still taping it to the canvas when she walks on.*
+  - Carter: "Mushy. Five outta eight."
+  - Guard: "That is fair. It was Thursday’s."
 - **C. $120,000**. Director: "A hundred and twenty thousand dollars."
-  - Carter (whispering to the Director): "Haha no way." (out loud) "A hundred and twenty thousand?"
+  - Carter: "Hundred and twenty grand. That’s a parkin’ spot."
+  - **With a heart to spare:** Guard: "Six point two MILLION. The TAPE makes more than you do." *That costs a heart.*
+    - Carter: "What do I make?" Director: "Less than the tape." Carter: "We’re gonna have a conversation, you and me."
 - **D. $4.2 million**. Director: "Four point two million dollars."
-  - Carter (whispering to the Director): "What the fuck." (out loud) "Four point two million?"
+  - Carter: "Four point two million."
+  - **With a heart to spare:** Guard: "SIX point two!" *That costs a heart.*
+    - Carter: "Four and a half."
+    - Guard: "This is not a flea market, sir. And you are not a customer. You are a RACCOON."
+    - Carter: "Five. Final offer." *He turns away.* "You gotta walk away. They always call you back." *Nobody calls.* "He’s not callin’ me back." Director: "No."
+- **Time runs out, with a heart to spare.** *Nobody says anything. Carter takes another bite.*
+  - Guard: "He is STILL EATING!" *That costs a heart.* Carter (with his mouth full): "I eat when I’m nervous!"
+  - Guard: "That is six point two MILLION dollars, and you are FINISHING it!"
+  - Carter, to the Director: "You see? You see what happens when you don’t talk to me?"
 
-After every wrong answer the guard corrects her. Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE." Carter: "Oh my God." *She takes a banana out of her purse, holds it to the canvas and smooths the tape down over it.* Carter: "There’s no way anyone would notice." *The guard puts his face in his hands. Until there is a picture of that, he holds up his palm.* Guard: "I’ll be dragged through the streets by bulls after they kill my family."
+*Whenever the story goes on, the guard takes a fresh banana from inside his own jacket and tapes it to the canvas while Carter walks on. He has done this before.*
 
-- **With a heart to spare:** Carter: "The old one was mushy anyways."
-  - She walks off and slips on the peel of the first banana. *She loses a heart.*
-  - Carter, on her back: "Ow. Who left THAT there?"
-  - Guard: "Madam. That was YOU."
-- **Her last heart:** Carter: "The old one was mushy anyways."
-  - She walks off, slips on the same peel and grabs the velvet rope to steady herself. The brass post it hangs on comes along.
-  - From the floor she watches the post turn over in the air, once, and come down on her with its heavy foot first.
+- **The last heart, after a wrong price.** Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE."
+  - Carter: "Alright, alright. I’m goin’." *He walks off, right onto the banana peel, and grabs the brass post of the velvet rope to steady himself. For a moment it holds. Then it comes along.*
+  - He lies on his back, and the post leans over him. Carter: "Director. Tell my mother it was a shark." *It comes down, with its heavy foot first.*
+- **The last heart, when time runs out.** *He takes bigger and bigger bites while he waits. Then he stops chewing.*
+  - Guard: "Do NOT swallow, sir. We can still restore it." Carter (choking): "How… much?" Guard: "Six point two million." *That does it. He goes over backwards.*
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too.
 
-*She walks on along the hallway and turns right, through the door in front of the velvet rope.*
-
 ## Blending in
 
-*Behind the arch is the four-door room, a big white gallery. She looks around just inside, while the Director talks.*
+*Behind the arch is the four-door room, a big white gallery. The Director talks while Carter walks in and up to a baron and a baroness, who are in the middle of bragging. On the wall beside them a big gold picture frame hangs in a wheel, without a picture.*
 
 **Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
 
 **Carter:** On it.
 
-**Director:** No flirting. No touching the art. No telling people you’re a spy.
+**Director:** No fighting. No telling people you’re a spy. No eating anything off the walls.
 
-**Carter:** That was *one* time.
+**Carter:** That was ONE time.
 
-*While they talk she walks up to a baron and a baroness, who are in the middle of bragging. On the wall beside them a big gold picture frame hangs in a wheel, without a picture.*
+**Director:** That was one minute ago.
 
 **Baroness:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
 
@@ -384,32 +344,41 @@ After every wrong answer the guard corrects her. Guard: "Six point two MILLION. 
 
 **Baroness:** And half a million for the frames. *(to Carter)* You, dear. Add that up.
 
-**Carter:** *(whispering to the Director)* Director. It’s math.
+**Carter:** *(whispering to the Director)* What am I, a cash register? Director. Go.
 
 ## Question ¾: by the rectangle
 
 ### How much did they spend in total?
 
-No timer. The room freezes. With a heart left, the story goes on whatever the answer.
+15 seconds. With a heart left, the story goes on whatever the answer.
 
 - **A. $70.5 million** (correct). Director: "Seventy and a half million."
-  - Carter: "Seventy and a half million. I did that in my head."
+  - Carter: "Seventy and a half. Did it in my head."
+  - Director: "In whose head?"
   - Baroness: "The half is for the frames. They’re the only part we understand."
 - **B. $70 million**. Director: "Seventy million."
-  - Carter: "Seventy million. Boom."
+  - Carter: "Seventy million. Who’s next?"
+  - **With a heart to spare:** Baroness: "Seventy and a HALF, dear." *That costs a heart.* "How sweet. It almost counted."
+    - Baron: "Give it a cracker, darling." Carter: "I’ll give YOU a cracker!" Baron: "Look. It repeats things."
+    - Carter, to the Director: "You forgot the FRAMES! Who’s the idiot here, me or you?" Director: "Yes."
 - **C. $75 million**. Director: "Seventy-five million."
-  - Carter: "Seventy-five million. Give or take."
+  - Carter: "Seventy-five million. Easy."
+  - **With a heart to spare:** Baron: "Seventy and a half. He’s lost, darling. Speak slowly." *That costs a heart.*
+    - Baroness: "WHERE. ARE. YOU. FROM?" Carter: "THE BRONX!" Baroness: "Oh, you poor thing."
+    - Carter: "What’d she say about the Bronx?" Director: "Let it go." Carter: "I’m not lettin’ it go. I’m savin’ it."
 - **D. $120 million**. Director: "A hundred and twenty million."
-  - Carter: "A hundred and twenty million. Math is, like, my thing."
-
-After every wrong answer:
-
-- Baroness: "She must be very rich."
-- **With a heart to spare:** Baron, after a sip: "Or just thick, darling." *That costs her a heart.* The couple chat on, and the phone rings.
-- **Her last heart:** Baroness: "You have to see what half a million gets you. Stand there."
-  - Carter steps up into the empty gold frame. Its clamps close, and the frame turns with her by a quarter.
-  - Baron, his head on one side: "Hm." Another quarter, and she is upside down.
-  - Baron: "No. Still no help." The frame turns on.
+  - Carter: "Hundred and twenty million."
+  - **With a heart to spare:** Baron: "It was seventy and a half. Darling, sell him something. Quickly." *That costs a heart.*
+    - Carter: "Excuse me one second." *He turns away from them, and says sweetly:* "Hi. How’s your night? You comfortable? You got a good chair?" Director: "Carter…" Carter: "FIFTY MILLION OFF?!" *He turns back.* "Sorry. My mother."
+- **Time runs out, with a heart to spare.** Carter: "Okay. Carry the one…" *He counts on his fingers.*
+  - Baron: "He has run out of fingers, darling." *That costs a heart.* Baroness: "Seventy and a half, dear. Would you like to sit down?"
+  - Carter: "I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?" Director: "I do." Carter: "So USE it!"
+- **The last heart, after a wrong total.** Baroness: "He must be very rich. You have to see what half a million gets you. Stand there."
+  - Carter steps up into the empty gold frame, which is the front of a box of red velvet, and looks out of it like a portrait. Its clamps close, and the frame turns with him by a quarter.
+  - Baron, his head on one side: "Hm." Another quarter, and Carter is upside down. Baron: "No. Still no help."
+  - Carter: "All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!" *One more turn.*
+- **The last heart, when time runs out.** Carter: "Carry the one… carry the… ow." *His hand goes to his chest, and he goes down. The two of them lean over him.*
+  - Carter: "…Seventy… and a half." Baroness: "There we are, dear." Baron: "Numbers, darling. They get everyone in the end."
 
 **Punchline:** Seventy and a half million, frames included. The frames have more depth.
 
@@ -417,22 +386,24 @@ After every wrong answer:
 
 *The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, so how much of this is heard depends on how soon the Director picks up.*
 
-- Carter: "So, like, which one’s the Rothko?"
+- Carter: "So which one’s the Rothko?"
 - Baron: "The quiet one."
 - Baroness: "It goes beautifully with the butler."
-- Carter: "And where’s the Pollock?"
+- Carter: "And the Pollock?"
 - Baron: "Back in its vault in Geneva."
 - Baroness: "Someone might LOOK at it."
-- Carter: "I have a poster of a cat."
+- Carter: "God forbid."
+- Carter: "I got a Yankees poster."
 - Baroness: "Framed?"
-- Carter: "It’s, like, taped up."
+- Carter: "Taped."
 - Baron: "Taped? How daring. Nine million."
 - Baroness: "We lost a zero this year, you know."
-- Carter: "Oh no. Was it a dog?"
+- Carter: "You check the couch?"
 - Baron: "It was a dark time. We flew with people."
 - Baroness: "Our son is entirely self-made. We gave him one small country."
 - Carter: "And?"
 - Baron: "He made it smaller."
+- Carter: "Kids."
 
 *Wait: phone answered.*
 
@@ -444,11 +415,11 @@ After every wrong answer:
 
 **Director:** Carter, look at the doors.
 
-**Carter:** Gotta go! Love your money!
+**Carter:** I gotta go. Say hi to the money.
 
-**Baron** *(as she leaves)*: Charming girl. Obviously a spy.
+**Baron** *(as Carter leaves)*: Charming fellow. Obviously a spy.
 
-*Carter crosses the room, stops, and gazes at a sculpture of balanced pebbles.*
+*Carter crosses the room, stops, and stares at a sculpture of balanced pebbles.*
 
 **Director:** No, the doors.
 
@@ -456,39 +427,39 @@ After every wrong answer:
 
 **Director:** Carter. Doors.
 
-*Only now does she turn to the long white wall. Three arches of the same size are in it, with a painter's name over each. The left one, KLIMT, and the right one, MONET, are open hallways. She walks up to the left one and glances down it: two portraits in a small white room. Then she turns to the one in the middle, DALÍ. It has a pair of plain wooden doors, and a guard stands in front of them.*
+*Only now does he turn to the long white wall. Three arches of the same size are in it, with a painter’s name over each. The left one, KLIMT, and the right one, MONET, are open hallways. He walks up to the left one and glances down it: two portraits in a small white room. Then he turns to the one in the middle, DALÍ. It has a pair of plain wooden doors, and a guard stands in front of them.*
 
 ## The Dalí doors
 
-*There is no question here, and no way to go wrong.*
+*There is no question here, and no way to go wrong. This part and the salon are Granite’s: his words, his question and what happens in it. Only Carter’s own lines are the New Yorker’s.*
 
-**Carter:** This has to be it. It’s, like, the only door with a security detail.
+**Carter:** This has gotta be it. Only door with a bouncer.
 
 **Director:** It’s the only door, Carter.
 
-*She walks up to the guard. He holds up a hand.*
+*He walks up to the guard, who holds up a hand.*
 
-**Carter:** Hi! I’m the restorer? I, like, restore stuff?
+**Carter:** How you doin’. I’m the restorer. I, uh… restore.
 
-*He narrows his eyes and looks her over, down to her heels and up again, plainly not convinced.*
+*The guard narrows his eyes and looks Carter over, down to the shoes and up again, plainly not convinced.*
 
 **Guard:** Dubious.
 
-*Then his face softens. He steps aside and shows her in with a sweep of his arm, and the doors swing open.*
+*Then his face softens. He steps aside and shows Carter in with a sweep of his arm, and the doors swing open.*
 
-*Behind them is a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls. She walks through it to the next room.*
+*Behind them is a white gallery of dreamlike art. A bronze elephant on stilts carries a gold spire, a rhinoceros carries a tower of gold pebbles, and a dancer skips under a rope. Strange paintings line the walls. Carter walks through it to the next room.*
 
 ## Question 2: the salon
 
 *This is the conservation salon, a white room in low light. Small bulbs hang in its top corners, a slim black lamp shines down each painting, and four more, one on each side, light the painting on the ceiling. No two paintings have the same shape. Small sculptures stand on tall, ornate pedestals. The dealer stands beside a wide painting of a melting watch draped over a seashell on a beach, with a tall lamp close to it, a moon in a brass ring that is the brightest thing in the room. The back of the painting stays hidden.*
 
-*Carter looks round the room. The first thing she sees is a green torso with drawers in it.*
+*Carter looks round the room. The first thing he sees is a green torso with drawers in it.*
 
-**Carter:** Ooh, she’s got drawers! So, like, a dresser?
+**Carter:** What is that, a dresser? Who keeps their socks in a lady?
 
-*She turns round. The guard has walked in after her and takes up his post behind her, beside the entrance, facing the painting. She turns back to the dealer.*
+*He turns round. The guard has walked in after him and takes up his post behind him, beside the entrance, facing the painting. He wipes the door handle. Carter turns back to the dealer.*
 
-**Carter:** He’s checking the door for, like, fingerprints. His own, I think. Cute, though.
+**Carter:** Look at this guy. He’s dustin’ the door for fingerprints. They’re HIS fingerprints.
 
 *The dealer raises his brass loupe.*
 
@@ -496,53 +467,57 @@ After every wrong answer:
 
 ### What gave Dalí the idea for melting watches?
 
-No timer. The room freezes.
+15 seconds.
 
 - **A. A wet bedsheet**. Director: "A wet bedsheet."
   - Dealer: "A bedsheet. Let us tuck you in."
-  - The wall panels open and two rollers come out. They circle Carter, winding her in primed canvas until the view goes dark.
-  - Carter, being wrapped: "Okay, this is, like, super slimming."
-  - Carter, hung over the fireplace: "Do I at least look expensive?"
-  - **With a heart to spare:** The nail gives way, and she drops onto the floor. *She loses a heart.* Dealer: "Too heavy. And it was Camembert." Carter: "I’m, like, a hundred and ten pounds."
-  - **Her last heart:** She stays on the wall.
+  - The wall panels open and two rollers come out. They circle Carter, winding him in primed canvas until the view goes dark.
+  - Carter, being wrapped: "What am I, a CANNOLI?"
+  - Carter, hung over the fireplace: "How much am I goin’ for?"
+  - **With a heart to spare:** The nail gives way, and he drops onto the floor. *That costs a heart.* Dealer: "Too heavy. And it was Camembert." Carter: "It’s the JACKET. It’s a heavy jacket. Cheese. It was CHEESE!"
+  - **The last heart:** He stays on the wall.
 - **B. Camembert cheese** (correct). Director: "Camembert cheese."
+  - Carter: "Camembert. Who doesn’t know that? And move your paintin’, it’s too close to the lamp."
 - **C. A trouser press**. Director: "A trouser press."
   - Dealer: "A press. Mind your sleeves."
   - The painting sinks into its pedestal, which turns into a paper press.
-  - Carter, reaching in: "Ooh, what’s this do?"
-  - The press catches Carter’s gloves and slams shut in a blizzard of shredded paper.
-  - Carter: "I just got my nails done!" *She loses a heart.*
-  - **With a heart to spare:** Dealer: "Paper tears, madam. Camembert runs." Carter: "So does my manicurist."
-  - **Her last heart:** The paper buries her.
+  - Carter, reaching in: "What’s this thing do?"
+  - The press catches both hands and slams shut in a blizzard of shredded paper.
+  - Carter: "I NEED those!" *That costs a heart.*
+  - **With a heart to spare:** Dealer: "Paper tears, sir. Camembert runs." Carter: "So does my cousin. Mostly from cops."
+  - **The last heart:** The paper buries him.
 - **D. A long nap**. Director: "A long nap."
   - Dealer: "A nap. That nearly put me to sleep. Permit me to return the favour."
-  - The guard comes up from behind and pulls a thin plastic bag down over Carter's head. She sees the room through it until she falls. Carter: "Um, I, like, brought my own bag."
-  - Her eyes droop, open, fall shut, and she keels over. They open once more. The guard is standing over her, looking skeptical.
-  - Carter, in the dark: "Five more minutes." *She loses a heart.*
-  - **With a heart to spare:** She wakes up on the floor, and the guard is back at his post. Dealer: "Camembert. The last one never woke up."
-  - **Her last heart:** She sleeps on.
+  - The guard comes up from behind and pulls a thin plastic bag down over Carter’s head. He sees the room through it until he falls. Carter: "PLASTIC? New York BANNED these!"
+  - His eyes droop, open, fall shut, and he keels over. They open once more. The guard is standing over him, looking skeptical.
+  - Carter, in the dark: "Five more minutes." *That costs a heart.*
+  - **With a heart to spare:** He wakes up on the floor, and the guard is back at his post. Dealer: "Camembert. The last one never woke up." Carter: "First day on the job, and I’m NAPPIN’."
+  - **The last heart:** He sleeps on.
+- **Time runs out, with a heart to spare.** Carter: "What gave him the idea. That’s, uh… that’s a good one."
+  - Dealer: "It was Camembert. A restorer would know." *That costs a heart.*
+  - Carter, to the Director: "There’s clocks all over that wall, and you’re LATE!"
+- **The last heart, when time runs out.** Dealer: "Quiet. I like that in a restorer. Let us keep it that way." *The plastic bag comes down.*
+  - Carter: "Why’s this bag smell like CHEESE?" Dealer: "Ah. There it is." *He keels over.*
 
-After any of the three, if she is still alive, he hires her all the same, and the question isn’t asked again.
+After any of them, if Carter is still alive, the dealer hires him all the same, and the question isn’t asked again.
 
-**Punchline:** Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. Her longest yet.
+**Punchline:** Dalí said the idea came from a runny Camembert. Carter’s restoration career lasted eight seconds. His longest yet.
 
 ## Hired
 
-**Carter:** Camembert, obviously. And your painting is, like, way too close to the lamp.
-
-*He tugs at his glove, lowers the loupe, leaves the lamp where it is and parts the red curtain. From here on it is the same after a wrong answer that she survived.*
+*The dealer tugs at his glove, lowers the loupe, leaves the lamp where it is and parts the red curtain.*
 
 **Dealer:** You’re hired.
 
-**Carter:** Oh my God, do I get dental?
+**Carter:** I get dental with that?
 
 **Dealer:** Naturally.
 
-*If one of her hearts is gone, one comes back.*
+*If one of Carter’s hearts is gone, one comes back.*
 
-*She goes through the curtain into the auction hall. A chandelier hangs over the aisle, the stage curtain is closed and THE LAST LOT is written over it. The buyer stands by the stage in a white jacket and a red carnation, with nothing in his hands.*
+*He goes through the curtain into the auction hall. A chandelier hangs over the aisle, the stage curtain is closed and THE LAST LOT is written over it. The buyer stands by the stage in a white jacket and a red carnation, with nothing in his hands.*
 
-**Carter** (to the bidders, on the way to her place): Hi. Hi. Loving the tux. Hi.
+**Carter** (to the bidders, on the way to his place): How you doin’. How you doin’. Nice tux. How you doin’.
 
 ## The handbag
 
@@ -552,7 +527,7 @@ After any of the three, if she is still alive, he hires her all the same, and th
 
 *Carter walks up the aisle towards it.*
 
-**Carter:** Oh my God, cute bag.
+**Carter:** Nice bag. I seen ten of ’em on Canal Street.
 
 *The Director is quiet for a moment too long.*
 
@@ -574,7 +549,7 @@ After any of the three, if she is still alive, he hires her all the same, and th
 
 **Auctioneer:** Sold. To the dog.
 
-*Carter stays where she is, and nobody mentions the bag again. The empty stand sinks into the floor and the buyer strolls up to the stage.*
+*Carter stays where he is, and nobody mentions the bag again. The empty stand sinks into the floor and the buyer strolls up to the stage.*
 
 ## Question 3: Lot 13
 
@@ -582,7 +557,7 @@ After any of the three, if she is still alive, he hires her all the same, and th
 
 **Auctioneer:** And now, the last four lots.
 
-*The stage curtain opens under the banner THE LAST LOTS. Four things are waiting, each with a number card: a grand piano hanging from a hoist (XLVI), a mantel clock on a stand (LIV), a crate (LXIV) and a tanning bed on wheels (XLIV). Carter steps back until she sees all of them.*
+*The stage curtain opens under the banner THE LAST LOTS. Four things are waiting, each with a number card: a grand piano hanging from a hoist (XLVI), a mantel clock on a stand (LIV), a crate (LXIV) and a tanning bed on wheels (XLIV). Carter steps back until he sees all of them.*
 
 **Auctioneer:** A piano.
 
@@ -594,7 +569,7 @@ After any of the three, if she is still alive, he hires her all the same, and th
 
 **Auctioneer:** And a tanning bed. Offered by the Curator.
 
-**Carter:** Does it work?
+**Carter:** That thing work?
 
 **Auctioneer:** The house did not ask.
 
@@ -606,7 +581,7 @@ After any of the three, if she is still alive, he hires her all the same, and th
 
 **Buyer:** Thirty million.
 
-**Carter:** *(whispering to the Director, looking down and away)* So which one is ours?
+**Carter:** *(whispering to the Director, looking down and away)* Which one’s ours?
 
 **Director:** Pay grade, Carter.
 
@@ -616,65 +591,67 @@ After any of the three, if she is still alive, he hires her all the same, and th
 
 **Director:** Carter. This is the one that counts.
 
-*From here on all her hearts are at stake.*
+*From here on all of Carter’s hearts are at stake.*
 
-**Carter:** Ooh, I get a paddle. Which lot do I bid on?
+**Carter:** Yeah, no pressure. Which lot am I biddin’ on?
 
 ### Which lot is XLIV?
 
-Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at Carter, again and again. XLIV stays visible. A wrong answer takes every heart she has left, and so does the timer.
+Timer: 10 seconds. While waiting: The auctioneer raises his gavel and points at Carter, again and again. XLIV stays visible. A wrong answer takes every heart that is left, and so does the timer.
 
 - **A. Lot 46**. Director: "Forty-six."
-  - The auctioneer summons Carter up. The hoist pulls the piano higher while she walks.
+  - The auctioneer summons Carter up. The hoist pulls the piano higher while he walks.
   - Auctioneer: "Do come up."
-  - Carter, on the way: "Oh my God, did I win?"
+  - Carter, on the way: "What, I won?"
   - Carter climbs the steps and stops under it.
   - Auctioneer: "Delivery included."
-  - Carter, looking up: "Aw, I don’t even play."
+  - Carter, looking up: "I’m on the fifth floor. There’s no elevator."
   - The hoist snaps and the piano lands on Carter, showering the lens with ivory keys.
 - **B. Lot 54**. Director: "Fifty-four."
   - Carter steps up to the stage. The auctioneer picks up the clock.
   - Auctioneer: "Think quick."
   - He throws it. It turns over in the air, and Carter catches it. A block of C4 is taped to its back.
-  - Carter: "Quick? I can, like, barely think slow."
+  - Carter: "A clock? I got a PHONE."
   - Carter: "Oh Fuuuuuuu"
-  - It explodes and throws her all the way back under the chandelier. It swings, but does not fall.
-  - Carter, looking up at it: "Is my eyeliner okay?"
+  - It explodes and throws him all the way back under the chandelier. It swings, but does not fall.
+  - Carter, looking up at it: "Anybody got the time?"
 - **C. Lot 64**. Director: "Sixty-four."
   - Auctioneer: "He’s usually asleep."
   - Carter steps up to the crate. The stuffed crocodile opens its mouth, and with one jump it is on the ramp beside the buyer, who does not move.
-  - Carter, before it jumps at her: "Ooh, another cute bag!"
-  - Carter, in the dark: "Okay, not a bag."
+  - Carter, before it jumps at him: "Hey. Another nice bag."
+  - Carter, in the dark: "Okay. Not a bag."
 - **D. Lot 44** (correct). Director: "Forty-four. Raise it."
 - **Time runs out**
   - Auctioneer: "Going, going… gone."
   - The Curator’s hand, wearing the signet, closes over the lens.
-  - Carter, seeing the signet: "Ooh, nice ring. You single?"
+  - Carter, seeing the signet: "Nice ring. What’d that run you?"
   - The view goes dark, followed by a shot. *(The shot has no sound in the game yet.)*
 
 **Punchline:** XL is 40 and IV is 4. Lot 44 was the one we needed. Carter would have said extra large. What’s your excuse?
 
 ## After the sale
 
-*Carter raises her paddle. Lot XLIV, the tanning bed on wheels, stands on the open stage with the three other lots. A loading ramp leads along the front of the stage to the side door.*
+*Carter raises his paddle. Lot XLIV, the tanning bed on wheels, stands on the open stage with the three other lots. A loading ramp leads along the front of the stage to the side door.*
 
-**Auctioneer:** Sold! To the lady in black.
+**Auctioneer:** Sold! To the gentleman in black.
 
-**Carter:** Oh my God, I never win anything!
+**Carter:** HA! I never win nothin’!
 
-*The buyer runs past her, leaps onto the stage, gets behind the tanning bed and pushes: out between the stage curtains, left before the steps, down the ramp, faster and faster, and out through the side door curtain.*
+*The buyer runs past him, leaps onto the stage, gets behind the tanning bed and pushes: out between the stage curtains, left before the steps, down the ramp, faster and faster, and out through the side door curtain.*
 
-**Carter:** Um, excuse me? I won that!
+**Carter:** Hey! HEY! I PAID for that!
 
 **Director:** He’s running, Carter. That’s your cue.
 
-**Carter:** In THESE?
+**Carter:** I just ATE!
 
-*She runs after him, through the side door curtain and into the long back hallway. He is a few metres ahead, pushing the bed on its squeaking wheels. A guard steps against the wall.*
+*He runs after him, through the side door curtain and into the long back hallway. The buyer is a few metres ahead, pushing the bed on its squeaking wheels. A guard steps against the wall.*
 
 **Guard:** No running in the museum!
 
-*Carter runs after him, but he is faster. Man and bed roll away down the long hallway and around the corner at its end, and the squeaking gets fainter.*
+**Carter:** Tell HIM!
+
+*Carter runs after him, but the buyer is faster. Man and bed roll away down the long hallway and around the corner at its end, and the squeaking gets fainter.*
 
 *The picture goes black. For now Lot 13 stops here, neither won nor lost.*
 
