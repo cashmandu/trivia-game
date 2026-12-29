@@ -11,7 +11,7 @@ import { crisped, holeless, shrunk } from './shrink.js';
 import { sharpen } from './crisp.js';
 import { Casting, casterKey, piecesOf } from './casting.js';
 import { covering } from './covering.js';
-import { brokenUp, puffedUp, solidFrom, withPicture } from './solids.js';
+import { brokenUp, inItsColor, puffedUp, solidFrom, withPicture } from './solids.js';
 import { hanging } from './curtains.js';
 import { clothAlong } from './cloth.js';
 import { turned } from './shards.js';
@@ -1014,7 +1014,7 @@ function solidFor(thing, art, time = 0) {
   if (thing.shard) return brokenUp(solidFor({ ...thing, shard: null }, art, time) ?? plainEgg(thing.color), thing.shard);
   if (thing.shape !== 'model' && !thing.model) return null; // a panel can have a model too
   if (thing.line) return thing.cloth ? hungAlong(thing) : ropeThrough(thing);
-  const made = art.get(thing.model)?.solid;
+  const made = inItsColor(art.get(thing.model)?.solid, thing.color);
   if (made && thing.shaped) return reshaped(thing, made, art);
   if (made ? !made.pictured.length : thing.model) return made ?? null;
   const picture = artFor(thing, art).picture?.frame(time, thing);

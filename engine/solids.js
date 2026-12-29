@@ -19,6 +19,8 @@ const PARTS = {
 };
 export const SETTINGS = ['at', 'turn', 'color', 'shine', 'mirror', 'facets', 'round', 'steps', 'flat', 'closed', 'folds', 'bumps', 'taper', 'glow', 'speckle', 'grain', 'holes', 'mirrored', 'glass', 'stones', 'thin', 'art', 'leather', 'wood'];
 
+const OWN = 'own'; // as the color of a part: the one its thing has in stage.json
+
 /** Every kind of part a model file can use. */
 export const partKinds = Object.keys(PARTS);
 export const kindOf = (part) => partKinds.find((kind) => part[kind]);
@@ -66,6 +68,7 @@ class Mesh {
   textures = []; // one to a triangle, the leather or wood it is made of, if any
   laid = []; // [along, away] in metres for each corner of those, once the part is laid flat
   threads = []; // what must stay a line however far away it is: { from, to, thick } and the style of its triangles
+  owned = []; // the triangles in the thing's own color, by number
 
   /** A sheet of points, joined row to row, with a hole wherever a point is null. Rows and columns can close up into a ring. */
   sheet(rows, { facets, ring = false, loop = false, ...style }) {
@@ -110,8 +113,9 @@ class Mesh {
     this.face([first, first + 1, first + 2], style);
   }
 
-  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, texture = null }) {
+  face(corners, { paint, shine = 0, mirror = 0, glow = false, speck = 0, glass = 0, art = false, own = false, texture = null }) {
     if (art) this.pictured.push(this.paints.length);
+    if (own) this.owned.push(this.paints.length);
     this.corners.push(...corners);
     this.paints.push(paint);
     this.shines.push(shine);
@@ -123,14 +127,14 @@ class Mesh {
   }
 
   /** The middle of something thin, from end to end, so it can still be drawn where it is thinner than a pixel. */
-  thread(points, thick, { paint, shine = 0, mirror = 0, glow = false }) {
+  thread(points, thick, { paint, own = false, shine = 0, mirror = 0, glow = false }) {
     const first = this.places.length / 3;
     for (const point of points) {
       this.places.push(...point);
       this.normals.push(0, 0, 0);
     }
     for (let i = 1; i < points.length; i++) {
-      this.threads.push({ from: first + i - 1, to: first + i, thick: (thick[i - 1] + thick[i]) / 2, paint, shine, mirror, glow });
+      this.threads.push({ from: first + i - 1, to: first + i, thick: (thick[i - 1] + thick[i]) / 2, paint, own, shine, mirror, glow });
     }
   }
 
@@ -161,6 +165,7 @@ class Mesh {
       glasses: Float32Array.from(this.glasses),
       hasGlass: this.glasses.some(Boolean),
       pictured: this.pictured,
+      owned: this.owned,
       textures: this.laid.length ? this.textures : null,
       laid: this.laid,
       threads: this.threads,
@@ -195,7 +200,8 @@ export function solidFrom({ parts, size }) {
     if (part.speckle) speckles.push(speckled({ colors: part.speckle, grain: part.grain, holes: part.holes }));
     if (part.stones) speckles.push(masonry(part.stones));
     const texture = textureOf(part);
-    const style = { paint: texture?.plain ?? color(paint), texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
+    const own = paint === OWN;
+    const style = { paint: texture?.plain ?? color(own ? '#c9c2b4' : paint), own, texture, shine, mirror, glow, facets, speck: part.speckle || part.stones ? speckles.length : 0, glass: part.glass, art: part.art };
     const move = placer(at, turn);
     const make = (change) => makers[kindOf(part)](part, (rows, joined) => mesh.sheet(rows.map((row) => change(row.map(move))), { ...style, ...joined }));
     make((row) => row);
@@ -218,6 +224,22 @@ function lengthwise(part) {
   const [thick, , longest] = [...part.block].sort((a, b) => a - b);
   const end = (way) => [longest === width ? (way * width) / 2 : 0, longest === height ? (height * (way + 1)) / 2 : height / 2, longest === depth ? (way * depth) / 2 : 0, thick];
   return [end(-1), end(1)];
+}
+
+const painted = new WeakMap(); // by solid, its copies in other colors
+
+/** A solid with its "own" parts in the color of the thing that has it. All else is shared, so many of them take hardly any room. */
+export function inItsColor(solid, own) {
+  if (!solid?.owned?.length) return solid;
+  if (!painted.has(solid)) painted.set(solid, new Map());
+  const copies = painted.get(solid);
+  if (!copies.has(own)) {
+    const paints = solid.paints.slice();
+    for (const face of solid.owned) paints[face] = color(own);
+    const threads = solid.threads.map((thread) => (thread.own ? { ...thread, paint: color(own) } : thread));
+    copies.set(own, { ...solid, paints, threads });
+  }
+  return copies.get(own);
 }
 
 const makers = {
