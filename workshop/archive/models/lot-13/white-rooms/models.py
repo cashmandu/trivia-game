@@ -15,6 +15,7 @@ def arch():
     a, b = out(0), out(.16)
     P.append({'skin': rnd([[[x, y, -.06] for x, y in a], [[x, y, -.06] for x, y in b]]), 'color': '#c9c3b6', 'shine': .15})
     P.append({'skin': rnd([[[x, y, -.06] for x, y in b], [[x, y, 0] for x, y in b]]), 'color': '#c9c3b6'})
+    P.append({'skin': rnd([[[x, y, .05] for x, y in out(-.006)], [[x, y, -.06] for x, y in a]]), 'color': '#c9c3b6'})   # its inner side, a little into the wall, which begins 2 cm behind it
     P.append(tube([[x, y, -.06, .03] for x, y in out(.02)], BRASS, 5)); P.append(tube([[x, y, -.06, .03] for x, y in out(.15)], BRASS, 5))
     return {'about': 'A slim stone surround with two brass lines, for a round-topped opening 2.4 m wide and 3.7 m high.', 'size': [2.8, 4.0, .4], 'parts': P}, [2.8, 4.0, .4]
 

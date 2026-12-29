@@ -176,7 +176,7 @@ export class Renderer {
         const { picture, mirrored } = artFor(thing, art, eye, stage.time);
         const grounded = picture && room.soles ? groundedAt(thing, stage.camera) : 0;
         return [
-          shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot, grounded),
+          shadowOf(thing, artFor(thing, art).picture?.frame(stage.time, thing), lamps, solidFor(thing, art, stage.time)?.foot, grounded, this.film),
           ...(grounded ? solesOf(thing, picture.frame(stage.time, thing), mirrored, stage.camera, grounded) : []),
         ];
       })
@@ -328,6 +328,8 @@ export class Renderer {
       const facing = (eye[1] - low) * (stop - start) - (beside - start) * (high - low); // below it, square to it
       if (thick === 0 || facing >= 0 || y >= top) return;
       const corners = [corner(start, low, 0), corner(stop, high, 0), corner(stop, high, thick, stop, high + thick), corner(start, low, thick, start, low + thick)];
+      // With the light of a film, what comes back off floors and walls has lamps of its own, and they light it like the rest of the wall.
+      if (this.film) return this.shape(corners, paintFrom(y - eye[1]), glow, false, false, 0, full);
       // Lamps hang above it, so all it gets is what comes back up off the floor.
       const { at } = corner((start + stop) / 2, 0, thick / 2);
       const light = lightOn(at);

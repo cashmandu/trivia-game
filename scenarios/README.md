@@ -868,6 +868,6 @@ In a `cinematic` room, lamps shine as real ones do:
 - **Back off what it hits.** `bounce` is how much light comes off the wall, floor or ceiling where the beam lands, in a little of the colour of that. Off a whole floor, some of it comes down again from the ceiling, so a stage or a table gets it too. Give a small spot `"bounce": 0`. Do not add a lamp by hand for light that comes off a wall.
 - **Hardly through a curtain.** One that `gathers` stays dark deep in its folds, however bright it is behind it.
 
-The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
+The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither. In a `cinematic` room, something thin that hangs in the air, such as a rope between two posts or a picture on a wall, darkens the floor hardly at all: no `"covers": false` needed.
 
 Anything not drawn stays see-through. There are no half-clear pixels.
