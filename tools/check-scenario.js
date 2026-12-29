@@ -18,6 +18,7 @@ import { HANDS } from '../engine/arms.js';
 import { AIMS } from '../engine/lighting.js';
 import { FLIPPED, LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
+import { problemsWithEndless } from '../engine/endless.js';
 import { problemsWithMixes } from '../engine/mixes.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
 import { problemsWith } from '../engine/solids.js';
@@ -49,7 +50,7 @@ export async function checkScenario(name, { scenario, rooms }) {
   checkBasics(scenario, rooms, errors);
   if (errors.length === 0) countHearts(scenario, errors);
   if (errors.length === 0) checkScenes(scenario, rooms, errors, todo);
-  if (errors.length === 0 && scenario.hearts) checkHearts(scenario, errors);
+  if (errors.length === 0 && scenario.hearts) checkHearts(scenario, errors, todo);
   const art = await checkFiles(name, scenario, rooms, errors, todo);
   if (errors.length === 0) playEveryRoute(scenario, rooms, art, errors);
   if (errors.length === 0) playOtherEntries(scenario, rooms, art, errors);
@@ -147,6 +148,7 @@ function checkBasics(scenario, rooms, errors) {
       errors.push(...problemsWithTake(take, room.things ?? {}).map((text) => `the take "${takeName}" in room "${roomName}" ${text}`));
     }
     errors.push(...problemsWithMixes(room).map((text) => `${text} (room "${roomName}")`));
+    errors.push(...problemsWithEndless(room).map((text) => `${text} (room "${roomName}")`));
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
       if (thing.like !== undefined) errors.push(`${where} is like "${thing.like}", which there isn't; name something as "room/thing", or a thing in the same room`);
@@ -367,10 +369,11 @@ function countHearts({ hearts, scenes }, errors) {
 }
 
 /** Do hearts break where they should, and does anybody who loses the last one see how it ends? */
-function checkHearts(scenario, errors) {
+function checkHearts(scenario, errors, todo) {
   const { scenes, start } = scenario;
   for (const { scene, label } of freeAnswers(scenario)) errors.push(`scene "${scene}": "${label}" is wrong but takes no heart; put { "heart": "lose" } at the moment it hurts`);
-  for (const id of neverWhole(scenario)) errors.push(`scene "${id}": nobody sees the end of it, because too few questions come before it to lose the other hearts`);
+  const early = neverWhole(scenario);
+  if (early.length) todo.push(`too few questions come before ${quoted(early)} to lose the other hearts, so only somebody who begins with fewer sees the end`);
   let id = start;
   const seen = new Set();
   while (scenes[id] && !scenes[id].question && !scenes[id].chapter && !seen.has(id)) {
@@ -433,6 +436,9 @@ function checkBeat(beat, context) {
       if (!events.includes(event)) problem(`waits for "${beat.waitFor}"; a ${items[name].kind} only has ${events.join(', ')}`);
       return;
     }
+    case 'sound':
+      if (![undefined, true, false].includes(beat.loops)) problem(`"loops" should be true from now on, or false for no longer, not ${JSON.stringify(beat.loops)}`);
+      return;
     case 'heart':
       if (!(beat.heart in HEART_BEATS)) problem(`a heart cannot "${beat.heart}"; it can ${list(HEART_BEATS)}`);
       return;
@@ -486,6 +492,7 @@ function checkSettings(beat, name, settings, { rooms, room, problem }) {
     seconds: (value) => (typeof value === 'number' && value >= 0) || `${JSON.stringify(value)} should be a number of seconds`,
     color: (value) => /^#[0-9a-f]{6}$/i.test(value) || `"${value}" should look like #aabbcc`,
     art: (value) => (typeof value === 'string' && isFile(value)) || `${JSON.stringify(value)} should be an art file`,
+    recording: (value) => (typeof value === 'string' && isFile(value)) || `${JSON.stringify(value)} should be a sound file`,
     choice: (value, spec) => spec.choices.includes(value) || `"${value}" should be one of ${spec.choices.join(', ')}`,
   };
   for (const [key, spec] of Object.entries(settings)) {

@@ -33,6 +33,7 @@ import { drawStrip } from './paper.js';
 import { drawGlass } from './glass.js';
 import { drawSteam } from './steam.js';
 import { drawMirrors } from './mirrors.js';
+import { Fence } from './fence.js';
 import { Hidden } from './hidden.js';
 import { Rows } from './rows.js';
 import { Still } from './still.js';
@@ -77,6 +78,7 @@ export class Renderer {
     this.looks = looks;
     this.surface = new Surface(width, height);
     this.hidden = new Hidden(width, height);
+    this.fence = new Fence(width, height);
     this.rows = new Rows();
     this.still = new Still();
     const size = width * height;
@@ -148,14 +150,20 @@ export class Renderer {
         this.model(thing, solid.fewer ? fromAfar(solid, this.pixelAt(thing)) : solid, stage.camera);
       } else this.thing(thing, { ...artFor(thing, art, eye, stage.time), usual: art.get(thing.art) }, stage, (side) => sideOf(thing, side, art)?.frame(stage.time, thing));
     };
+    // What passes on an endless street shows up to where that ends for the eye, so it waits for what stands further on.
+    const isWaiting = this.fence.put(stage, this.view) ? (thing) => thing.passes : () => false;
     // First what stands still, to keep for the next picture. Then what moves.
-    const joining = [...seen].filter(([thing]) => still.joins(thing));
+    const joining = [...seen].filter(([thing]) => !isWaiting(thing) && still.joins(thing));
     if (joining.some(([, shown]) => shown) || (still.steady && !still.kept)) {
       for (const [thing, shown] of joining) if (shown) draw(thing);
       this.paint();
       still.keep(layers, joining, { normals: [...this.normals], panes: [...this.panes], tints: this.tints });
     }
-    for (const thing of inSight) if (!still.keeps(thing)) draw(thing);
+    for (const thing of inSight) if (!still.keeps(thing) && !isWaiting(thing)) draw(thing);
+    this.fence.within(this.depth, () => {
+      for (const thing of inSight) if (isWaiting(thing)) draw(thing);
+    });
+    if (this.fence.stands) this.hidden.clear(); // it knows depths that are gone again
     for (const thing of held) {
       if (!solidFor(thing, art, stage.time)) continue;
       const near = heldUp(thing, stage.camera, this.view);

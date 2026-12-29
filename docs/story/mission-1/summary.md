@@ -2,7 +2,7 @@
 
 One page about the first mission. Every line and every outcome is in the [whole script](script.md). To play it, run `npm start`, open http://localhost:8080 and choose Lot 13.
 
-**In one sentence:** the CIA talks an airheaded agent through a museum gala to win a tanning bed that nobody will explain, and somebody else runs off with it.
+**In one sentence:** the CIA talks an agent through a museum gala to win a tanning bed that nobody will explain, and somebody else runs off with it.
 
 **It is not finished.** On 25 December 2026 Cashus cut everything after the buyer runs out of view, moved the banana to the start of the evening, and gave the story a new beginning: a lobby with a reception, a key card and an elevator. The older ending, with the coatroom, the curb and the fall through time, is kept word for word in [After the chase](after-the-chase.md).
 
@@ -18,7 +18,7 @@ One page about the first mission. Every line and every outcome is in the [whole 
 
 ## What happens
 
-Carter parks outside the museum with a little lamp lit in her dashboard, gives the car keys to a valet and walks into a very fancy lobby. The gala is upstairs, and her invite is under the name Cornucopia Vanderschnoot. She would like to know what a cornucopia is. Then she has to get past the concierge at the reception. They have heard that a spy is coming tonight, and greet every guest in another language to catch them. He looks her up on his computer, and a small machine on the counter pushes out her key card for the elevator. On the way up she asks the Director who Cornucopia Vanderschnoot is, whether Lot 13 is shoes, and why she was picked. Then the doors open, and in the museum hall a rich admirer bothers her. The Director sends her to look at some art, so that nobody asks what she is doing there, and in a hallway full of paintings she eats a banana that was taped to a white canvas. In the next room a baron and a baroness make her do their sums. The Director's informant calls: whatever they are after is behind the Dalí. A guard stands at the only door there is, finds her dubious and lets her in, and a white gallery leads her to a dealer, who hires Carter as a restorer and lets her into the auction.
+Up to the concierge’s question Carter is a hot-headed New Yorker, and after it the old, airheaded Carter goes on, until Cashus has rewritten that too. Carter drives through Barcelona, honks at a small car, and hears on the way what tonight is about: Lot 13, a Curator to stay away from, and a cover name, Cornucopia Vanderschnoot. What is a cornucopia? Carter finds a spot right in front of the museum, hands the keys to a valet with a warning and walks through a very fancy lobby to the concierge at the reception. They have heard that a spy is coming tonight, and greet every guest in another language to catch them. He looks the name up on his computer, and a small machine on the counter pushes out her key card for the elevator. On the way up she asks the Director who Cornucopia Vanderschnoot is, whether Lot 13 is shoes, and why she was picked. Then the doors open, and in the museum hall a rich admirer bothers her. The Director sends her to look at some art, so that nobody asks what she is doing there, and in a hallway full of paintings she eats a banana that was taped to a white canvas. In the next room a baron and a baroness make her do their sums. The Director's informant calls: whatever they are after is behind the Dalí. A guard stands at the only door there is, finds her dubious and lets her in, and a white gallery leads her to a dealer, who hires Carter as a restorer and lets her into the auction.
 
 On the stage is a green handbag, the only one ever made. The baroness's dog runs off with it. The Director goes quiet for a moment, then carries on.
 
@@ -26,13 +26,12 @@ Then come the last four lots: a piano, a clock, a crocodile and a tanning bed. T
 
 ## The questions
 
-Eight questions, and three hearts. A wrong answer costs Carter a heart, and she gets away with it. With her last heart the same mistake kills her, and the player starts that part of the evening again: the car, the gala or the salon. One heart comes back after question 2, and question 3 takes all of them at once. [The rules](../../decisions.md#three-hearts-in-lot-13).
+Seven questions, and three hearts. A wrong answer costs Carter a heart, and she gets away with it. With her last heart the same mistake kills her, and the player starts that part of the evening again: the car, the gala or the salon. One heart comes back after question 2, and question 3 takes all of them at once. [The rules](../../decisions.md#three-hearts-in-lot-13).
 
 | # | Where | Question | Right answer | Timer | With a heart to spare | Her last heart |
 | --- | --- | --- | --- | --- | --- | --- |
-| −2 | In the car | What does that light mean? (a little horseshoe with an exclamation mark) | C. Low tire pressure | None | Her head on the horn, her head on the roof, or an airbag | Can't happen yet |
-| −1 | Lobby | What is a cornucopia? | A. A horn full of fruit and flowers | None | She waltzes and slips, takes her gloves for a rash and faints, or sings until a glass globe comes down | Can't happen yet |
-| 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening madam, what is your name? | None | He types her answer in as her name. She isn't on the list, so he takes her for a spy and shoots, and hits the glass globe over her | He hits her |
+| −1 | In the car, on the way | What is a cornucopia? | A. A horn full of fruit and flowers | 15 seconds | Only talk: Carter finds out and gives the Director a piece of his mind | Can't happen yet |
+| 0 | Reception in the lobby | What does the concierge's greeting mean? (ten languages, picked at random) | B. Good evening sir, what is your name? | 15 seconds | Only talk: he puts Carter down, very politely | He takes Carter for a spy and shoots. For now only from the "Deaths" list, because just one question comes before it |
 | ½ | Museum hall, upstairs | Where is Ljubljana? (ten capital cities, picked at random) | D. Slovenia, or the city's own country | None | The admirer despises her | She backs away into the elevator, which isn't there |
 | ⅔ | Hallway with the art | What did a banana taped to a wall sell for at auction in 2024? | B. $6.2 million | None | The guard corrects her, and she slips on the peel | The bulls he was talking about |
 | ¾ | Four-door room | How much did they spend in total? | A. $70.5 million | None | The couple take her for rich, or thick | They hang her on the wall and turn her all four ways |
@@ -43,7 +42,6 @@ There is no question 1 any more. It was at the doors, where the guard now lets h
 
 ## Clues on the player's desk
 
-- **The lamp in the dashboard,** which stays lit on the feed while the question is up (question −2).
 - **The guest list** on the concierge's computer, of which one only sees the back (question 0).
 - **The auction catalogue:** XLIV circled in red, "13 is bad luck here. It's listed as this" (question 3).
 

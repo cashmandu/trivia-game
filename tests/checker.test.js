@@ -220,3 +220,15 @@ test('a view that is not a number any more is found, and the move that did it is
   watch.frame(game);
   assert.match(problems.join(), /scene "gate": the view is not a number.*the look at "road"/);
 });
+
+test('a hand that would crawl to something far away is found', () => {
+  const problems = [];
+  const watch = watchMovement((text) => problems.push(text));
+  const game = { stage: { time: 0, camera: {}, room: {} }, player: { sceneId: 'gate' } };
+  const reach = (seconds, more) => watch.starts(game, { beat: { move: 'reach', thing: 'right arm', ...more }, seconds, usual: seconds });
+  reach(0.8);
+  reach(32, { seconds: 32 }); // as asked for
+  assert.deepEqual(problems, []);
+  reach(32);
+  assert.match(problems.join(), /the reach of "right arm" would take 32.0 seconds/);
+});

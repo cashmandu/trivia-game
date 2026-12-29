@@ -11,7 +11,8 @@ import { FIRST, liven } from './idle.js';
 import { elsewhere, feel, jolt, lands } from './lifelike.js';
 import { isSomeone, speak, startle } from './body.js';
 import { changeOf, wayOf } from './looks.js';
-import { asDealt, deal } from './mixes.js';
+import { asDealt, deal, dealAgain, deckOf } from './mixes.js';
+import { cruiseOn } from './endless.js';
 import { facingOf, isShown, mount, roomNow } from './mounts.js';
 import { fishIn, swimOn } from './shoal.js';
 import { enterTunnel, flyThrough, tunnelOf } from './tunnel.js';
@@ -61,8 +62,11 @@ export class Stage {
     this.warp = null; // where the picture is draining away to, and how far it has got
     this.flight = null; // through which tunnel, how far and how fast
     this.pull = null; // where everything loose is being dragged to, and how hard
+    this.vista = null; // who is on an endless street, and how far what stands beyond it has come along; see endless.js
     this.things = new Map();
     this.dealt = {}; // by room, what the things in a mix are in this game
+    this.redealt = {}; // by thing, what it is by now, if it has come round on an endless street
+    this.decks = {}; // by mix, what comes next there
     this.room = {};
     this.roomName = null;
     this.nextGesture = 0; // when a guest may next make a gesture
@@ -89,8 +93,8 @@ export class Stage {
 
   /** All that changes as the story goes on, not copied. */
   get state() {
-    const { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, dealt, nextGesture, gestureCount, linesSaid } = this;
-    return { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, things, dealt, nextGesture, gestureCount, linesSaid };
+    const { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, vista, things, dealt, redealt, decks, nextGesture, gestureCount, linesSaid } = this;
+    return { time, camera, lens, bits, puffs, flashes, swarms, spills, rings, warp, flight, pull, vista, things, dealt, redealt, decks, nextGesture, gestureCount, linesSaid };
   }
 
   restore(snapshot) {
@@ -120,15 +124,34 @@ export class Stage {
     if (room.tunnel && !(this.warp && this.flight?.room === name)) this.flight = enterTunnel(name, room);
     this.warp = null;
     this.pull = null;
+    this.vista = null;
     this.camera.carried = null;
     this.camera.felt = elsewhere(this.camera.felt);
     this.lens = clearLens();
     this.nextGesture = this.time + FIRST;
     this.face = 'calm';
     const hand = (this.dealt[name] ??= deal(room, this.pick));
+    this.redealt = {};
+    this.decks = {};
     this.things = new Map([...Object.entries(room.things ?? {}), ...fishIn(room)].map(([key, def]) => [key, makeThing(key, asDealt(def.gathers ? { ...def, swing: 0 } : def, room, hand[key]))]));
     mount(this.things, room.things ?? {});
     this.settle();
+  }
+
+  /** Something that belongs to a mix has come round to the far end of an endless street: it is something else from now on. */
+  dealAgain({ name }) {
+    const { mixes, things } = this.wholeRoom;
+    const { mix } = things[name] ?? {};
+    if (!mix) return;
+    const hand = this.dealt[this.roomName];
+    const was = this.redealt[name] ?? hand[name];
+    this.decks[mix] ??= deckOf(Object.fromEntries(Object.entries(hand).filter(([thing]) => things[thing].mix === mix)));
+    this.redealt[name] = dealAgain(this.wholeRoom, mix, this.decks[mix]);
+    const [old, fresh] = [was, this.redealt[name]].map((card) => makeThing(name, asDealt({ ...things[name], hidden: false }, { mixes }, card)));
+    const thing = this.thing(name);
+    const at = thing.at.map((value, i) => value + fresh.at[i] - old.at[i]);
+    const { cruises, mount, carried } = thing;
+    Object.assign(thing, fresh, { at, before: [...at], cruises, mount, with: thing.with, carried, visible: fresh.visible && (thing.visible || !old.visible) });
   }
 
   /** Put the camera on a named spot at once, facing where the spot faces. */
@@ -376,6 +399,7 @@ export class Stage {
     if (pieces.length) flyOn(pieces, this.solids(), seconds, { ground: (at) => this.groundUnder(at), water: (at) => surfaceOver(this.room, at[0], at[2]) });
     if (this.flight) flyThrough(this.flight, tunnelOf(this.rooms[this.flight.room]), seconds);
     rideOn(this, (thing, point) => place(thing, point, this.camera), seconds);
+    cruiseOn(this, seconds); // after that, as the moves do: what gives feels it a frame later
     swimOn(this, seconds);
     liven(this, seconds);
     this.puffs = driftOn(this.puffs, seconds, { ground: (at) => this.groundUnder(at), roof: (at) => this.roofOver(at) });
@@ -480,6 +504,10 @@ function makeThing(name, def) {
     with: null, // what it comes and goes with
     during: def.during ?? null, // the pose, or poses, of whom it is with that it is only there for
     part: def.part ?? null, // what it does as a part of a vehicle
+    cruises: null, // how fast it keeps driving on, and how far it has got; see endless.js
+    going: null, // metres a second it was still going when its last drive was over, for the next one
+    passes: def.passes ?? false, // for what stands along the endless part of a room, and goes along when somebody starts over
+    beyond: def.beyond ?? false, // for what stands past its end, and stays as far away while somebody cruises there
     fastest: def.fastest ?? null, // for the needle of a dial, the kilometres an hour at the far end of that dial
     gears: def.gears ?? null, // for the needle of a rev counter, the kilometres an hour at which the car changes up out of each gear
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
