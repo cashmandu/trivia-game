@@ -2141,7 +2141,7 @@
       "beats": [
         {"move":"cover","with":"dark","seconds":0.8},
         {"pause":0.4},
-        {"together":[{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0}]},
+        {"together":[{"move":"pose","thing":"gallery guard","pose":"stand","seconds":0},{"move":"slide","thing":"gallery guard","to":[-37.65,25.1],"seconds":0},{"move":"bag","off":true,"seconds":0}]},
         {"speaker":"carter","line":"Five more minutes."},
         {"move":"cover","with":"dark","amount":0,"seconds":0.7},
         {"together":[{"move":"rise","to":"in the salon","look":"dealer's face"},{"inOrder":[{"pause":0.7},{"move":"face","face":"worried"}]}]},

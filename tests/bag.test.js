@@ -24,7 +24,7 @@ const changed = (surface, from, to) => {
   return rows.filter((paint) => paint !== grey).length / rows.length;
 };
 
-test('the move pulls the bag down, and it stays there until another room', () => {
+test('the move pulls the bag down, and it stays there until it is off or in another room', () => {
   const stage = new Stage({ one: { spots: {} }, two: { spots: {} } });
   stage.enter('one');
   assert.equal(stage.lens.bag, null);
@@ -35,6 +35,9 @@ test('the move pulls the bag down, and it stays there until another room', () =>
   stage.time = 2;
   step(1);
   assert.deepEqual(stage.lens.bag, { share: 1, since: 2, art: 'fist.png' });
+  moves.bag.start(stage, withDefaults(moves.bag, { move: 'bag', off: true }))(1);
+  assert.equal(stage.lens.bag, null);
+  moves.bag.start(stage, withDefaults(moves.bag, { move: 'bag' }))(1);
   stage.enter('two');
   assert.equal(stage.lens.bag, null);
 });
