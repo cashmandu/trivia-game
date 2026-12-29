@@ -18,6 +18,7 @@ import { HANDS } from '../engine/arms.js';
 import { AIMS } from '../engine/lighting.js';
 import { FLIPPED, LOOKS, VIEWS, lookOf, otherPictures } from '../engine/looks.js';
 import { problemsWithStones } from '../engine/masonry.js';
+import { problemsWithMixes } from '../engine/mixes.js';
 import { blanksIn, everyFilling } from '../engine/pools.js';
 import { problemsWith } from '../engine/solids.js';
 import { ownerOf } from '../engine/stage.js';
@@ -144,6 +145,7 @@ function checkBasics(scenario, rooms, errors) {
     for (const [takeName, take] of Object.entries(room.takes ?? {})) {
       errors.push(...problemsWithTake(take, room.things ?? {}).map((text) => `the take "${takeName}" in room "${roomName}" ${text}`));
     }
+    errors.push(...problemsWithMixes(room).map((text) => `${text} (room "${roomName}")`));
     for (const [thingName, thing] of Object.entries(room.things ?? {})) {
       const where = `thing "${thingName}" in room "${roomName}"`;
       if (thing.like !== undefined) errors.push(`${where} is like "${thing.like}", which there isn't; name something as "room/thing", or a thing in the same room`);
