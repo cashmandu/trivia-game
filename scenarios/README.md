@@ -777,6 +777,7 @@ Without `thick`, a wall is as thin as paper, which shows wherever someone looks 
 - `"round": true` on a doorway makes its top a half circle, as wide as the doorway. Its `height` is to the highest point. A thin wall can have one too. Give a wall that shares it from behind the same.
 - For a different picture on each side, use two walls that face away from each other and meet in the middle, each with half the thickness and the same doorways.
 - Doors, signs and lamps go on the front of the wall, not on the middle of it.
+- The walls of a hallway behind a doorway start where the thick wall ends, not on its front. Where both share the same place, they flicker in stripes.
 
 ### Pictures of damage and flying pieces
 

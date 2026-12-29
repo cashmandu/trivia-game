@@ -1607,7 +1607,7 @@
     },
     "one lamp": {
       "beats": [
-        {"together":[{"move":"slide","thing":"gallery guard","to":[-28.75,20.1],"seconds":0},{"move":"fall","thing":"loose lamp","onto":"camera","seconds":0.5}]},
+        {"together":[{"move":"slide","thing":"gallery guard","to":[-28.75,20.1],"seconds":0},{"move":"fall","thing":"loose lamp","onto":[-18.63,1.68,16.38],"seconds":0.75}]},
         {
           "together": [
             {"heart":"lose"},
