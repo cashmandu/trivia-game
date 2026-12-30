@@ -13,7 +13,8 @@ columns the same for the document with two columns in which the others edit, onc
         has a change in it that isn't built
 marks   takes out every line marked "Remove", and lists the lines marked
         "Needs editing" with their notes, for somebody to write
-game    lists every spoken line that the game and lot-13.txt don't have in common
+game    lists every spoken line that the game and lot-13.txt don't have in common.
+        Leaves out what stands after "% draft", because it isn't built yet
 times   measures: takes what `node workshop/tools/quiet.mjs lot-13 --save times.json` found,
         and writes into lot-13-times.json how long each line and action really takes in the
         game. A line that is new since then counts by its words
@@ -28,6 +29,7 @@ How lot-13.txt is written, one thing on each line:
   + wrong | A. an answer | his mood                        what comes of an answer: right, wrong, timeout, death or after
   @ 2.5 what happens                                       an action, and about how many seconds it takes until it is measured
   Carter: (whispers) what he says                          a spoken line
+  % draft                                                  what follows isn't in the game yet, until "% game"
 """
 import hashlib, json, os, re, sys
 
@@ -51,7 +53,7 @@ def read(name):
     measured = f'{HERE}/{name}-times.json'
     measured = json.load(open(measured, encoding='utf-8')) if os.path.exists(measured) else {}
     page = group = None
-    place = ''
+    place, draft = '', False
 
     def add(who, words, **more):
         # A mark belongs to the words and the place, so a line that is changed starts without one.
@@ -60,13 +62,16 @@ def read(name):
         key += '' if seen[key] == 1 else f'-{seen[key]}'
         if key in measured:
             more.update(s=measured[key], m=1)
-        group.append(dict(id=key, who=who, n=n, text=words, **more))
+        group.append(dict(id=key, who=who, n=n, text=words, draft=draft, **more))
 
     for n, raw in enumerate(open(f'{HERE}/{name}.txt', encoding='utf-8')):
         line = raw.rstrip('\n')
         if not line:
             continue
         kind, rest = line[0], line[2:]
+        if kind == '%':
+            draft = rest.strip() == 'draft'
+            continue
         cells = [cell.strip() for cell in rest.split('|')] + [''] * 5
         if line[1:2] != ' ' or kind not in '=-~?&+@':
             who, words = line.split(': ', 1)
@@ -112,7 +117,7 @@ def build(name, out):
     pages = read(name)
     for page in pages:
         for line in lines_of(page):
-            del line['n'], line['text']
+            del line['n'], line['text'], line['draft']
     data = json.dumps(pages, ensure_ascii=False).replace('<', '\\u003c')
     page = open(f'{HERE}/page.html', encoding='utf-8').read()
     assert page.count('__DATA__') == 1
@@ -166,7 +171,11 @@ def columns(name, out):
             sys.exit(f'Somebody has changed a line there, so build that first: {row[1] or "(taken out) " + row[0]}')
     done = [old[:start].rstrip(), '']
 
-    def write(lines):
+    def write(title, lines):
+        lines = [line for line in lines if not line['draft']]  # a draft isn't in the game
+        if not lines:
+            return
+        done.extend([title, ''])
         done.extend(['| Original | Your version |', '| --- | --- |'])
         for line in lines:
             words = re.sub(r'^\((?!whispers)([^)]*)\)', r'{\1}', line['text'])
@@ -175,20 +184,18 @@ def columns(name, out):
         done.append('')
 
     for number, page in enumerate(read(name), 1):
+        if all(line['draft'] for line in lines_of(page)):
+            continue
         if 'q' in page:
             done.extend([f"## {number}. Question: {page['q']}", ''])
-            if page.get('said'):
-                done.extend(['### Whatever you answer', ''])
-                write(page['said'])
+            write('### Whatever you answer', page.get('said') or [])
             for group in page['groups']:
                 answer = re.match(r'([A-D])\. (.*)', group['t'])
-                done.extend([f"### Answer {answer[1]}: {answer[2]} ({'right' if group['kind'] == 'right' else 'wrong'})" if answer else f"### {group['t']}", ''])
-                write(group['lines'])
+                write(f"### Answer {answer[1]}: {answer[2]} ({'right' if group['kind'] == 'right' else 'wrong'})" if answer else f"### {group['t']}", group['lines'])
         else:
             done.extend([f"## {number}. {page['name']}", ''])
             for part, scene in enumerate(page['scenes'], 1):
-                done.extend([f"### {number}.{part} {scene['name']}", ''])
-                write(scene['lines'])
+                write(f"### {number}.{part} {scene['name']}", scene['lines'])
     text = '\n'.join(done[2:]).rstrip() + '\n'
     for example, blank in BLANKS:
         text = text.replace(example, blank)
@@ -318,12 +325,14 @@ def game(name):
         return line
 
     played = {filled(line) for line in said}
-    written = {line['text'] for page in read(name) for line in lines_of(page) if line['who']}
+    lines = [line for page in read(name) for line in lines_of(page) if line['who']]
+    written = {line['text'] for line in lines if not line['draft']}
     for line in sorted(written - played):
         print('only in the script:', line)
     for line in sorted(played - written):
         print('only in the game:  ', line)
     print(f'{len(written & played)} lines are the same in both')
+    print(f"{sum(line['draft'] for line in lines)} lines are a draft and not looked for")
 
 
 if __name__ == '__main__':

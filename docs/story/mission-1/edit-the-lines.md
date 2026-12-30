@@ -37,7 +37,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| [The text on black at the very start. Already moving. A small car cuts in front of him. He leans on the horn.] | [The text on black at the very start. Already moving. A small car cuts in front of him. He leans on the horn.] |
+| [The text on black at the very start.] | [The text on black at the very start.] |
+| [Already moving. A small car cuts in front of him. He leans on the horn.] | [Already moving. A small car cuts in front of him. He leans on the horn.] |
 | **CARTER:** Blinker! It’s the stick next to the wheel! | **CARTER:** Blinker! It’s the stick next to the wheel! |
 | **CARTER:** Okay, talk to me. What am I pickin’ up? | **CARTER:** Okay, talk to me. What am I pickin’ up? |
 | **DIRECTOR:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble. | **DIRECTOR:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble. |
@@ -56,7 +57,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CARTER:** Like on my aunt Rosalie’s table at Thanksgiving. | **CARTER:** Like on my aunt Rosalie’s table at Thanksgiving. |
-| **DIRECTOR:** Exactly like that. | **DIRECTOR:** Exactly like that. |
+| **DIRECTOR:** Yep. | **DIRECTOR:** Yep. |
 | **CARTER:** Weird. | **CARTER:** Weird. |
 
 ### Answer B: A crown of fruit and flowers (wrong)
@@ -65,8 +66,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **CARTER:** A crown, huh. | **CARTER:** A crown, huh. |
 | [He drives on for a moment.] | [He drives on for a moment.] |
-| **CARTER:** Hold on. My aunt Rosalie had one on the table every Thanksgiving. | **CARTER:** Hold on. My aunt Rosalie had one on the table every Thanksgiving. |
-| **CARTER:** That was a HORN. With the fruit comin’ out. | **CARTER:** That was a HORN. With the fruit comin’ out. |
+| **CARTER:** My aunt Rosalie would put one on the table for Thanksgiving. | **CARTER:** My aunt Rosalie would put one on the table for Thanksgiving. |
+| **CARTER:** That was a HORN. With fruit comin’ out. | **CARTER:** That was a HORN. With fruit comin’ out. |
 | **CARTER:** Dumbass. How am I supposed to trust you? | **CARTER:** Dumbass. How am I supposed to trust you? |
 
 ### Answer C: A crown of wheat and poppies (wrong)
@@ -75,7 +76,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **CARTER:** Wheat and poppies. That’s a bagel, jackass. | **CARTER:** Wheat and poppies. That’s a bagel, jackass. |
 | [Paper rustles in his ear.] | [Paper rustles in his ear.] |
-| **DIRECTOR:** Wait. It’s a horn, full of fruit and flowers. I had the wrong page. | **DIRECTOR:** Wait. It’s a horn, full of fruit and flowers. I had the wrong page. |
+| **DIRECTOR:** Ahh, sorry, it’s a horn full of fruit and flowers. I had the wrong page. | **DIRECTOR:** Ahh, sorry, it’s a horn full of fruit and flowers. I had the wrong page. |
 | **CARTER:** The wrong PAGE? I’m a dead man. | **CARTER:** The wrong PAGE? I’m a dead man. |
 
 ### Answer D: A horn full of wine and spices (wrong)
@@ -83,8 +84,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CARTER:** Wine? We made those in second grade. | **CARTER:** Wine? We made those in second grade. |
-| **CARTER:** Sister Margaret said fruit and flowers. | **CARTER:** Sister Margaret said fruit and flowers. |
-| **DIRECTOR:** That was a long time ago. | **DIRECTOR:** That was a long time ago. |
+| **CARTER:** Sister Margaret used fruit and flowers. | **CARTER:** Sister Margaret used fruit and flowers. |
+| **DIRECTOR:** You sure you’re remembering right? | **DIRECTOR:** You sure you’re remembering right? |
 | **CARTER:** Either the nun lied to me, or you did. | **CARTER:** Either the nun lied to me, or you did. |
 
 ### Time runs out
@@ -93,7 +94,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | [Nothing but the sound of the engine.] | [Nothing but the sound of the engine.] |
 | **CARTER:** Hello? | **CARTER:** Hello? |
-| **CARTER:** I ask one question, the whole CIA goes to lunch. | **CARTER:** I ask one question, the whole CIA goes to lunch. |
+| **CARTER:** One question and the whole CIA goes to lunch. | **CARTER:** One question and the whole CIA goes to lunch. |
 
 ## 3. From the cornucopia to the concierge
 
@@ -102,10 +103,11 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | [He turns right into the gala’s street and pulls up in front of the museum.] | [He turns right into the gala’s street and pulls up in front of the museum.] |
-| **CARTER:** Look at this. A spot. Right in front. | **CARTER:** Look at this. A spot. Right in front. |
+| **CARTER:** Look at this, a spot right in front. | **CARTER:** Look at this, a spot right in front. |
 | **CARTER:** Back home I’d be circlin’ till Thursday. | **CARTER:** Back home I’d be circlin’ till Thursday. |
-| [He climbs out. The valet holds out his hand. He tosses the keys to the valet.] | [He climbs out. The valet holds out his hand. He tosses the keys to the valet.] |
-| **CARTER:** Not a scratch on it or your whole family’s gonna get it. | **CARTER:** Not a scratch on it or your whole family’s gonna get it. |
+| [He climbs out. The valet holds out his hand.] | [He climbs out. The valet holds out his hand.] |
+| [He tosses the keys to the valet.] | [He tosses the keys to the valet.] |
+| **CARTER:** Scratch it and your whole family’s gonna get it. | **CARTER:** Scratch it and your whole family’s gonna get it. |
 
 ### 3.2 The lobby
 
@@ -118,7 +120,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| [The concierge types without looking up. The concierge looks up and speaks in one of ten languages.] | [The concierge types without looking up. The concierge looks up and speaks in one of ten languages.] |
+| [The concierge types without looking up.] | [The concierge types without looking up.] |
+| [The concierge looks up and speaks in one of ten languages.] | [The concierge looks up and speaks in one of ten languages.] |
 | **CONCIERGE:** [greeting in a random language] | **CONCIERGE:** [greeting in a random language] |
 | **CARTER:** (whispers) Was that Spanish? What he say to me? | **CARTER:** (whispers) Was that Spanish? What he say to me? |
 
@@ -133,7 +136,6 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CONCIERGE:** Mr. Meatball… | **CONCIERGE:** Mr. Meatball… |
 | **CONCIERGE:** I have no Mr. Meatball. | **CONCIERGE:** I have no Mr. Meatball. |
 | **CONCIERGE:** I asked for your NAME, sir. | **CONCIERGE:** I asked for your NAME, sir. |
-| **CONCIERGE:** Most of our guests know that one. | **CONCIERGE:** Most of our guests know that one. |
 | **CARTER:** (whispers) Password, you said! I just told the man my name’s Meatball! | **CARTER:** (whispers) Password, you said! I just told the man my name’s Meatball! |
 | **DIRECTOR:** You picked Meatball. | **DIRECTOR:** You picked Meatball. |
 | **CARTER:** {grumbles} | **CARTER:** {grumbles} |
@@ -166,7 +168,6 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DIRECTOR:** Carter. | **DIRECTOR:** Carter. |
 | **CARTER:** Yea nah he’s wylin’ | **CARTER:** Yea nah he’s wylin’ |
 | **DIRECTOR:** Carter, the name. | **DIRECTOR:** Carter, the name. |
-| **CARTER:** You hear somethin’? I don’t hear nothin’. | **CARTER:** You hear somethin’? I don’t hear nothin’. |
 
 ### Time runs out
 
@@ -174,8 +175,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | [The concierge waits. Carter drums his fingers on the counter.] | [The concierge waits. Carter drums his fingers on the counter.] |
 | **CARTER:** {through his teeth} Any time. | **CARTER:** {through his teeth} Any time. |
-| **CONCIERGE:** Your name, sir. | **CONCIERGE:** Your name, sir. |
-| **CONCIERGE:** It is usually the easy one. | **CONCIERGE:** It is usually the easy one. |
+| **CONCIERGE:** Your name, sir. Surely you know it. | **CONCIERGE:** Your name, sir. Surely you know it. |
 | **CARTER:** (whispers) You hear that? I’m standin’ here like I forgot my own NAME! | **CARTER:** (whispers) You hear that? I’m standin’ here like I forgot my own NAME! |
 | **DIRECTOR:** Did you? | **DIRECTOR:** Did you? |
 | **CARTER:** {mumbles} dumb ass | **CARTER:** {mumbles} dumb ass |
@@ -202,10 +202,10 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | [The concierge waits. Carter drums his fingers on the counter. The concierge’s eyes narrow.] | [The concierge waits. Carter drums his fingers on the counter. The concierge’s eyes narrow.] |
-| **CONCIERGE:** A guest does not have to think about his name. | **CONCIERGE:** A guest does not have to think about his name. |
+| **CONCIERGE:** A guest should not have to think about his name. | **CONCIERGE:** A guest should not have to think about his name. |
 | **CONCIERGE:** A spy! | **CONCIERGE:** A spy! |
 | [Out comes the Desert Eagle.] | [Out comes the Desert Eagle.] |
-| **CARTER:** Wait, wait, I know this one! It’s… | **CARTER:** Wait, wait, I know this one! It’s… |
+| **CARTER:** Wait, wait! It’s… | **CARTER:** Wait, wait! It’s… |
 | [Bang.] | [Bang.] |
 | **CONCIERGE:** Next, please. | **CONCIERGE:** Next, please. |
 
@@ -216,7 +216,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **CONCIERGE:** You’re on the list. Top floor, Mr. Vanderschnoot. | **CONCIERGE:** You’re on the list. Top floor, Mr. Vanderschnoot. |
-| **CONCIERGE:** Your key for the elevator. | **CONCIERGE:** Your key for the elevator. |
+| **CONCIERGE:** Your elevator key. | **CONCIERGE:** Your elevator key. |
 
 ### 5.2 To the elevator
 
@@ -239,8 +239,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DIRECTOR:** They all look like agents. You look like you came to fix the elevator. | **DIRECTOR:** They all look like agents. You look like you came to fix the elevator. |
 | [He looks up and listens to it.] | [He looks up and listens to it.] |
 | **CARTER:** Somebody should. | **CARTER:** Somebody should. |
-| **DIRECTOR:** Top floor. From here on, you’ve never heard of me. | **DIRECTOR:** Top floor. From here on, you’ve never heard of me. |
-| **CARTER:** {grumbling} Yea I fuckin’ wish. | **CARTER:** {grumbling} Yea I fuckin’ wish. |
+| **DIRECTOR:** From here on, you’ve never heard of me. | **DIRECTOR:** From here on, you’ve never heard of me. |
+| **CARTER:** {grumbling} God, I wish. | **CARTER:** {grumbling} God, I wish. |
 
 ### 5.4 The man in the purple suit
 
@@ -259,7 +259,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** [city], sure. [the country you said]. My cousin got thrown outta there twice. | **CARTER:** [city], sure. [the country you said]. My cousin got thrown outta there twice. |
+| **CARTER:** [city], sure. [the country you said]. | **CARTER:** [city], sure. [the country you said]. |
 
 ### Answer A: The first wrong country (wrong)
 
@@ -268,9 +268,9 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **GUEST:** [first wrong country]! It is in [country]. | **GUEST:** [first wrong country]! It is in [country]. |
 | **GUEST:** Hah! I mistook you for a man who could read a map. | **GUEST:** Hah! I mistook you for a man who could read a map. |
 | [The guest turns his back on him, and Carter walks off.] | [The guest turns his back on him, and Carter walks off.] |
-| **CARTER:** You fucking idiot! Made me look like I don’t know geography! | **CARTER:** You fucking idiot! Made me look like I don’t know geography! |
+| **CARTER:** You idiot! Made me look like I don’t know geography! | **CARTER:** You idiot! Made me look like I don’t know geography! |
 | **DIRECTOR:** Pretty sure you don’t, I learned you never finished 10th grade. | **DIRECTOR:** Pretty sure you don’t, I learned you never finished 10th grade. |
-| **CARTER:** Shut your fuckin’ pie hole. | **CARTER:** Shut your fuckin’ pie hole. |
+| **CARTER:** Shut your pie hole. | **CARTER:** Shut your pie hole. |
 
 ### Answer B: The second wrong country (wrong)
 
@@ -282,7 +282,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | [He walks off.] | [He walks off.] |
 | **CARTER:** That fucker. I want to hurt him. And you. | **CARTER:** That fucker. I want to hurt him. And you. |
 | **DIRECTOR:** You need me. | **DIRECTOR:** You need me. |
-| **CARTER:** Who fuckin’ knows. | **CARTER:** Who fuckin’ knows. |
+| **CARTER:** Who really knows. | **CARTER:** Who really knows. |
 
 ### Answer C: The third wrong country (wrong)
 
@@ -300,13 +300,12 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | **GUEST:** Educated and stylish! Allow me to show you my yacht. My wife prefers the other one. | **GUEST:** Educated and stylish! Allow me to show you my yacht. My wife prefers the other one. |
-| **CARTER:** I get seasick. | **CARTER:** I get seasick. |
+| **CARTER:** Uh, I, uh, get seasick. | **CARTER:** Uh, I, uh, get seasick. |
 | [He walks away.] | [He walks away.] |
 | **GUEST:** Wait, wait! I can pay! | **GUEST:** Wait, wait! I can pay! |
 | [Carter stops.] | [Carter stops.] |
-| **CARTER:** How much? | **CARTER:** How much? |
 | **DIRECTOR:** Carter. | **DIRECTOR:** Carter. |
-| **CARTER:** {grumbles} Just askin’. | **CARTER:** {grumbles} Just askin’. |
+| **CARTER:** {grumbles} As if you pay me enough. Was he hitting on me? | **CARTER:** {grumbles} As if you pay me enough. Was he hitting on me? |
 
 ### Time runs out
 
@@ -314,21 +313,18 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | **CARTER:** [city]! Sure. It’s right… over there. | **CARTER:** [city]! Sure. It’s right… over there. |
 | [He turns round and points.] | [He turns round and points.] |
-| **GUEST:** That is the elevator. | **GUEST:** That is the elevator. |
-| **GUEST:** [city] is in [country]. How is your villa in there? Cozy? | **GUEST:** [city] is in [country]. How is your villa in there? Cozy? |
+| **GUEST:** That is the elevator. A true half wit, I see. | **GUEST:** That is the elevator. A true half wit, I see. |
 | **CARTER:** Where WERE you? | **CARTER:** Where WERE you? |
 | **DIRECTOR:** I’m here. | **DIRECTOR:** I’m here. |
-| **CARTER:** NOW you’re here. Now I live in an ELEVATOR! | **CARTER:** NOW you’re here. Now I live in an ELEVATOR! |
+| **CARTER:** NOW you’re here. Whaddya, get off on me looking stupid or somethin’?? | **CARTER:** NOW you’re here. Whaddya, get off on me looking stupid or somethin’?? |
 
 ### His last heart
 
 | Original | Your version |
 | --- | --- |
 | **GUEST:** Darling, show me. | **GUEST:** Darling, show me. |
-| [He rolls the globe over. Carter spins it, and it climbs out of its stand, rolls right over him and pins him against the elevator, with his nose on Europe.] | [He rolls the globe over. Carter spins it, and it climbs out of its stand, rolls right over him and pins him against the elevator, with his nose on Europe.] |
-| **CARTER:** Oh, THERE it is. [country]. It was right THERE, you son of a… | **CARTER:** Oh, THERE it is. [country]. It was right THERE, you son of a… |
-| [Ding.] | [Ding.] |
-| **ELEVATOR:** Going down. | **ELEVATOR:** Going down. |
+| [He rolls the globe over. Carter spins it, and it rolls out of its stand, rolls right over him and pins him against the floor, with his nose on Europe.] | [He rolls the globe over. Carter spins it, and it rolls out of its stand, rolls right over him and pins him against the floor, with his nose on Europe.] |
+| **CARTER:** Oh, THERE it is. | **CARTER:** Oh, THERE it is. |
 
 ### Time runs out on his last heart
 
@@ -338,10 +334,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | [He gives the globe a push. Carter doesn’t look. He puts a finger to his ear.] | [He gives the globe a push. Carter doesn’t look. He puts a finger to his ear.] |
 | **CARTER:** One second. I’m waitin’ on somebody. | **CARTER:** One second. I’m waitin’ on somebody. |
 | [The globe jumps out of its stand.] | [The globe jumps out of its stand.] |
-| **GUEST:** Sir? I would move, sir. | **GUEST:** Sir? I would move, sir. |
-| **CARTER:** Not NOW. | **CARTER:** Not NOW. |
 | [It rolls right over him.] | [It rolls right over him.] |
-| **DIRECTOR:** [country]. | **DIRECTOR:** [country]. |
 
 ## 7. From the purple suit to the banana
 
@@ -353,14 +346,14 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DIRECTOR:** Go look at some art, Carter, before somebody asks what you’re doing here. | **DIRECTOR:** Go look at some art, Carter, before somebody asks what you’re doing here. |
 | **CARTER:** My kid nephew could do that. | **CARTER:** My kid nephew could do that. |
 | [The next painting.] | [The next painting.] |
-| **CARTER:** That one, I think he did. | **CARTER:** That one, I think he did. |
+| **CARTER:** I think he did that one. | **CARTER:** I think he did that one. |
 
 ### 7.2 The banana
 
 | Original | Your version |
 | --- | --- |
 | [Halfway down the hallway a banana is taped to a white canvas.] | [Halfway down the hallway a banana is taped to a white canvas.] |
-| **CARTER:** Finally. Food. | **CARTER:** Finally. Food. |
+| **CARTER:** Finally. I’m starvin’. | **CARTER:** Finally. I’m starvin’. |
 | [Rip. Two quick peels. One bite. The guard rushes over.] | [Rip. Two quick peels. One bite. The guard rushes over.] |
 | **GUARD:** Sir! That is a work of art! Do you have ANY idea what it’s worth? | **GUARD:** Sir! That is a work of art! Do you have ANY idea what it’s worth? |
 | **CARTER:** {chewing} What’s he cryin’ about? How much is a banana? | **CARTER:** {chewing} What’s he cryin’ about? How much is a banana? |
@@ -371,14 +364,12 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Less than a buck. Relax. I’ll get you two. | **CARTER:** Less than a buck. Relax. I’ll get you two. |
+| **CARTER:** Prolly less than a buck. Relax. | **CARTER:** Prolly less than a buck. Relax. |
 | **GUARD:** Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew! | **GUARD:** Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew! |
 | **CARTER:** So put up a SIGN! | **CARTER:** So put up a SIGN! |
 | **GUARD:** There IS a sign! | **GUARD:** There IS a sign! |
 | [There is a sign.] | [There is a sign.] |
-| **CARTER:** Less than a buck, you told me! | **CARTER:** Less than a buck, you told me! |
-| **DIRECTOR:** You ate it before you asked me. | **DIRECTOR:** You ate it before you asked me. |
-| **CARTER:** I was HUNGRY! | **CARTER:** I was HUNGRY! |
+| **CARTER:** Whatever. | **CARTER:** Whatever. |
 
 ### Answer B: $6.2 million (right)
 
@@ -387,7 +378,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Six point two million. And I’m still hungry. | **CARTER:** Six point two million. And I’m still hungry. |
 | **GUARD:** At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?! | **GUARD:** At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?! |
 | **CARTER:** Mushy. Five outta eight. | **CARTER:** Mushy. Five outta eight. |
-| **GUARD:** That is fair. It was Thursday’s. | **GUARD:** That is fair. It was Thursday’s. |
+| **GUARD:** Fair. It was Thursday’s. | **GUARD:** Fair. It was Thursday’s. |
 
 ### Answer C: $120,000 (wrong)
 
@@ -397,7 +388,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **GUARD:** Six point two MILLION. The TAPE makes more than you do. | **GUARD:** Six point two MILLION. The TAPE makes more than you do. |
 | **CARTER:** What do I make? | **CARTER:** What do I make? |
 | **DIRECTOR:** Less than the tape. | **DIRECTOR:** Less than the tape. |
-| **CARTER:** We’re gonna have a conversation, you and me. | **CARTER:** We’re gonna have a conversation, you and me. |
+| **CARTER:** We’re gonna have a talk, you and me. | **CARTER:** We’re gonna have a talk, you and me. |
 
 ### Answer D: $4.2 million (wrong)
 
@@ -406,8 +397,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **CARTER:** Four point two million. | **CARTER:** Four point two million. |
 | **GUARD:** SIX point two! | **GUARD:** SIX point two! |
 | **CARTER:** Four and a half. | **CARTER:** Four and a half. |
-| **GUARD:** This is not a flea market, sir. And you are not a customer. You are a RACCOON. | **GUARD:** This is not a flea market, sir. And you are not a customer. You are a RACCOON. |
-| **CARTER:** Five. Final offer. | **CARTER:** Five. Final offer. |
+| **GUARD:** This is not a flea market, you dullard. You are not a customer. You are a RACCOON. | **GUARD:** This is not a flea market, you dullard. You are not a customer. You are a RACCOON. |
 | [He turns away.] | [He turns away.] |
 | **CARTER:** You gotta walk away. They always call you back. | **CARTER:** You gotta walk away. They always call you back. |
 | [Nobody calls.] | [Nobody calls.] |
@@ -419,10 +409,9 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | [Nobody says anything. He takes another bite.] | [Nobody says anything. He takes another bite.] |
-| **GUARD:** He is STILL EATING! | **GUARD:** He is STILL EATING! |
-| **CARTER:** {with his mouth full} I eat when I’m nervous! | **CARTER:** {with his mouth full} I eat when I’m nervous! |
-| **GUARD:** That is six point two MILLION dollars, and you are FINISHING it! | **GUARD:** That is six point two MILLION dollars, and you are FINISHING it! |
-| **CARTER:** You see? You see what happens when you don’t talk to me? | **CARTER:** You see? You see what happens when you don’t talk to me? |
+| **GUARD:** STOP EATING! | **GUARD:** STOP EATING! |
+| **CARTER:** {with his mouth full} I’m nervous! | **CARTER:** {with his mouth full} I’m nervous! |
+| **GUARD:** {sighs} | **GUARD:** {sighs} |
 
 ### After any of these
 
@@ -434,11 +423,12 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **GUARD:** Six point two MILLION. I was supposed to guard it with my fucking LIFE. | **GUARD:** Six point two MILLION. I was supposed to guard it with my fucking LIFE. |
+| **GUARD:** Six point two MILLION. I was supposed to guard it with my LIFE. | **GUARD:** Six point two MILLION. I was supposed to guard it with my LIFE. |
 | **CARTER:** Alright, alright. I’m goin’. | **CARTER:** Alright, alright. I’m goin’. |
-| [He walks off, right onto the banana peel, grabs the brass rope post, and lies on his back. The post leans over him.] | [He walks off, right onto the banana peel, grabs the brass rope post, and lies on his back. The post leans over him.] |
-| **CARTER:** Director. Tell my mother it was a shark. | **CARTER:** Director. Tell my mother it was a shark. |
-| [The post comes down.] | [The post comes down.] |
+| **GUARD:** That’s it! I’ve had it with you Americans! | **GUARD:** That’s it! I’ve had it with you Americans! |
+| [He pulls out a katana and slices Carter’s head off. For a moment nothing happens.] | [He pulls out a katana and slices Carter’s head off. For a moment nothing happens.] |
+| **CARTER:** Director. Tell my mother I put up a fight. | **CARTER:** Director. Tell my mother I put up a fight. |
+| [Carter’s head falls to the floor, and everything goes black.] | [Carter’s head falls to the floor, and everything goes black.] |
 
 ### Time runs out on his last heart
 
@@ -446,8 +436,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | --- | --- |
 | [He takes bigger and bigger bites while he waits. Then he stops chewing.] | [He takes bigger and bigger bites while he waits. Then he stops chewing.] |
 | **GUARD:** Do NOT swallow, sir. We can still restore it. | **GUARD:** Do NOT swallow, sir. We can still restore it. |
-| **CARTER:** {choking} How… much? | **CARTER:** {choking} How… much? |
-| **GUARD:** Six point two million. | **GUARD:** Six point two million. |
+| **CARTER:** {choking} Oh… good. | **CARTER:** {choking} Oh… good. |
 | [That does it. He goes over backwards.] | [That does it. He goes over backwards.] |
 
 ## 9. From the banana to the couple
@@ -457,106 +446,102 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | Original | Your version |
 | --- | --- |
 | [He walks into the big room with the four doors.] | [He walks into the big room with the four doors.] |
-| **DIRECTOR:** My informant hasn’t called, slimy fuck is running late. Blend in until he does. | **DIRECTOR:** My informant hasn’t called, slimy fuck is running late. Blend in until he does. |
+| **DIRECTOR:** My informant hasn’t called, rat bastard is running late. Blend in until he does. | **DIRECTOR:** My informant hasn’t called, rat bastard is running late. Blend in until he does. |
 | **CARTER:** On it. | **CARTER:** On it. |
 | **DIRECTOR:** No fighting. No telling people you’re a spy. No eating anything off the walls. | **DIRECTOR:** No fighting. No telling people you’re a spy. No eating anything off the walls. |
 | **CARTER:** That was ONE time. | **CARTER:** That was ONE time. |
-| **DIRECTOR:** That was one minute ago. | **DIRECTOR:** That was one minute ago. |
+| **DIRECTOR:** That was less than a minute ago. | **DIRECTOR:** That was less than a minute ago. |
 
 ### 9.2 The couple
 
 | Original | Your version |
 | --- | --- |
-| [He stops next to a baron and a baroness.] | [He stops next to a baron and a baroness.] |
-| **BARONESS:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each. | **BARONESS:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each. |
-| **BARON:** Thirty for the Pollock. We’ve hung it all four ways. It’s no help. | **BARON:** Thirty for the Pollock. We’ve hung it all four ways. It’s no help. |
-| **BARONESS:** And half a million for the frames. | **BARONESS:** And half a million for the frames. |
-| **BARONESS:** You, dear. Add that up. | **BARONESS:** You, dear. Add that up. |
-| **CARTER:** (whispers) What am I, a cash register? Director. Go. | **CARTER:** (whispers) What am I, a cash register? Director. Go. |
+| [He stops next to a baron and a baroness. On the table beside them, over a bed of shrimp, stands the Titanic, carved out of ice.] | [He stops next to a baron and a baroness. On the table beside them, over a bed of shrimp, stands the Titanic, carved out of ice.] |
+| **CARTER:** Is that the Titanic? Made outta ICE? | **CARTER:** Is that the Titanic? Made outta ICE? |
+| **BARON:** We thought it was only fair. | **BARON:** We thought it was only fair. |
+| **BARONESS:** This necklace was on the real one. We went back for it. | **BARONESS:** This necklace was on the real one. We went back for it. |
+| **BARON:** Grandfather, we left. | **BARON:** Grandfather, we left. |
+| **BARONESS:** What year was it again, dear? | **BARONESS:** What year was it again, dear? |
+| **CARTER:** (whispers) I only seen the movie. Director. Go. | **CARTER:** (whispers) I only seen the movie. Director. Go. |
 
-## 10. Question: How much did they spend in total?
+## 10. Question: In what year did the Titanic sink?
 
-### Answer A: $70.5 million (right)
-
-| Original | Your version |
-| --- | --- |
-| **CARTER:** Seventy and a half. Did it in my head. | **CARTER:** Seventy and a half. Did it in my head. |
-| **DIRECTOR:** In whose head? | **DIRECTOR:** In whose head? |
-| **BARONESS:** The half is for the frames. They’re the only part we understand. | **BARONESS:** The half is for the frames. They’re the only part we understand. |
-
-### Answer B: $70 million (wrong)
+### Answer A: 1898 (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Seventy million. Who’s next? | **CARTER:** Seventy million. Who’s next? |
-| **BARONESS:** Seventy and a HALF, dear. | **BARONESS:** Seventy and a HALF, dear. |
-| **BARONESS:** How sweet. It almost counted. | **BARONESS:** How sweet. It almost counted. |
-| **BARON:** Give it a cracker, darling. | **BARON:** Give it a cracker, darling. |
-| **CARTER:** I’ll give YOU a cracker! | **CARTER:** I’ll give YOU a cracker! |
-| **BARON:** Look. It repeats things. | **BARON:** Look. It repeats things. |
-| **CARTER:** You forgot the FRAMES! Who’s the idiot here, me or you? | **CARTER:** You forgot the FRAMES! Who’s the idiot here, me or you? |
-| **DIRECTOR:** Yes. | **DIRECTOR:** Yes. |
+| **CARTER:** Eighteen ninety-eight. Easy. | **CARTER:** Eighteen ninety-eight. Easy. |
+| **BARONESS:** Nineteen twelve, dear. He sank it before they built it. | **BARONESS:** Nineteen twelve, dear. He sank it before they built it. |
+| **BARON:** Efficient. Is he with the catering? | **BARON:** Efficient. Is he with the catering? |
+| **CARTER:** (whispers) They didn’t even have the BOAT yet! | **CARTER:** (whispers) They didn’t even have the BOAT yet! |
+| **DIRECTOR:** It was a guess. | **DIRECTOR:** It was a guess. |
+| **CARTER:** I got a whole agency behind me, and I’m gettin’ GUESSES? | **CARTER:** I got a whole agency behind me, and I’m gettin’ GUESSES? |
 
-### Answer C: $75 million (wrong)
+### Answer B: 1905 (wrong)
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Seventy-five million. Easy. | **CARTER:** Seventy-five million. Easy. |
-| **BARON:** Seventy and a half. He’s lost, darling. Speak slowly. | **BARON:** Seventy and a half. He’s lost, darling. Speak slowly. |
-| **BARONESS:** WHERE. ARE. YOU. FROM? | **BARONESS:** WHERE. ARE. YOU. FROM? |
-| **CARTER:** THE BRONX! | **CARTER:** THE BRONX! |
-| **BARONESS:** Oh, you poor thing. | **BARONESS:** Oh, you poor thing. |
-| **CARTER:** What’d she say about the Bronx? | **CARTER:** What’d she say about the Bronx? |
-| **DIRECTOR:** Let it go. | **DIRECTOR:** Let it go. |
-| **CARTER:** I’m not lettin’ it go. I’m savin’ it. | **CARTER:** I’m not lettin’ it go. I’m savin’ it. |
+| **CARTER:** Nineteen oh five. | **CARTER:** Nineteen oh five. |
+| **BARON:** Nineteen TWELVE. You just drowned grandfather seven years early. | **BARON:** Nineteen TWELVE. You just drowned grandfather seven years early. |
+| **BARONESS:** Before your father was born. You don’t exist, darling. | **BARONESS:** Before your father was born. You don’t exist, darling. |
+| **BARON:** I did feel a draft. | **BARON:** I did feel a draft. |
+| **CARTER:** (whispers) You see this? I just erased a guy. With a NUMBER. | **CARTER:** (whispers) You see this? I just erased a guy. With a NUMBER. |
+| **DIRECTOR:** He’s still talking. | **DIRECTOR:** He’s still talking. |
+| **CARTER:** So was I, till I listened to you. | **CARTER:** So was I, till I listened to you. |
 
-### Answer D: $120 million (wrong)
+### Answer C: 1912 (right)
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Hundred and twenty million. | **CARTER:** Hundred and twenty million. |
-| **BARON:** It was seventy and a half. Darling, sell him something. Quickly. | **BARON:** It was seventy and a half. Darling, sell him something. Quickly. |
-| **CARTER:** Excuse me one second. | **CARTER:** Excuse me one second. |
-| [He turns away from them.] | [He turns away from them.] |
-| **CARTER:** {sweetly} Hi. How’s your night? You comfortable? You got a good chair? | **CARTER:** {sweetly} Hi. How’s your night? You comfortable? You got a good chair? |
-| **DIRECTOR:** Carter… | **DIRECTOR:** Carter… |
-| **CARTER:** FIFTY MILLION OFF?! | **CARTER:** FIFTY MILLION OFF?! |
-| [He turns back.] | [He turns back.] |
-| **CARTER:** Sorry. My mother. | **CARTER:** Sorry. My mother. |
+| **CARTER:** Nineteen twelve. April. It was cold. | **CARTER:** Nineteen twelve. April. It was cold. |
+| **BARONESS:** You knew grandfather? | **BARONESS:** You knew grandfather? |
+| **BARON:** He would have had you thrown off the ship. | **BARON:** He would have had you thrown off the ship. |
+| **CARTER:** Then I’d’ve made it. | **CARTER:** Then I’d’ve made it. |
+
+### Answer D: 1915 (wrong)
+
+| Original | Your version |
+| --- | --- |
+| **CARTER:** Nineteen fifteen. | **CARTER:** Nineteen fifteen. |
+| **BARONESS:** That was the Lusitania, dear. The Titanic was nineteen twelve. | **BARONESS:** That was the Lusitania, dear. The Titanic was nineteen twelve. |
+| **BARON:** Other grandfather. | **BARON:** Other grandfather. |
+| **CARTER:** You lost TWO? | **CARTER:** You lost TWO? |
+| **BARONESS:** We don’t do boats any more. | **BARONESS:** We don’t do boats any more. |
+| **CARTER:** (whispers) You gave me the wrong BOAT! | **CARTER:** (whispers) You gave me the wrong BOAT! |
+| **DIRECTOR:** It did sink. | **DIRECTOR:** It did sink. |
+| **CARTER:** They ALL sink! That’s why I’m askin’! | **CARTER:** They ALL sink! That’s why I’m askin’! |
 
 ### Time runs out
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Okay. Carry the one… | **CARTER:** Okay. Carry the one… |
-| [He counts on his fingers.] | [He counts on his fingers.] |
-| **BARON:** He has run out of fingers, darling. | **BARON:** He has run out of fingers, darling. |
-| **BARONESS:** Seventy and a half, dear. Would you like to sit down? | **BARONESS:** Seventy and a half, dear. Would you like to sit down? |
-| **CARTER:** I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there? | **CARTER:** I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there? |
-| **DIRECTOR:** I do. | **DIRECTOR:** I do. |
-| **CARTER:** So USE it! | **CARTER:** So USE it! |
+| **CARTER:** So, uh… big boat. | **CARTER:** So, uh… big boat. |
+| **BARON:** That is not a year. | **BARON:** That is not a year. |
+| **BARONESS:** Nineteen twelve, dear. It’s engraved on the necklace. | **BARONESS:** Nineteen twelve, dear. It’s engraved on the necklace. |
+| [He looks. It is.] | [He looks. It is.] |
+| **CARTER:** It’s on the NECKLACE! It was right in front of my face! | **CARTER:** It’s on the NECKLACE! It was right in front of my face! |
+| **DIRECTOR:** I can’t read that from here. | **DIRECTOR:** I can’t read that from here. |
+| **CARTER:** You can’t read? THAT’S what’s goin’ on? | **CARTER:** You can’t read? THAT’S what’s goin’ on? |
 
 ### His last heart
 
 | Original | Your version |
 | --- | --- |
-| **BARONESS:** He must be very rich. | **BARONESS:** He must be very rich. |
-| **BARONESS:** You have to see what half a million gets you. Stand there. | **BARONESS:** You have to see what half a million gets you. Stand there. |
-| [She lines him up in the frame they had built for the Pollock. It locks, and the whole room turns upside down.] | [She lines him up in the frame they had built for the Pollock. It locks, and the whole room turns upside down.] |
-| **BARON:** Hm. | **BARON:** Hm. |
-| **BARON:** No. Still no help. | **BARON:** No. Still no help. |
-| **CARTER:** All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF! | **CARTER:** All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF! |
-| [One more turn.] | [One more turn.] |
+| **BARON:** No. Have a shrimp. | **BARON:** No. Have a shrimp. |
+| [He takes one from under the bow. Something creaks. The whole ship tips off the table and comes down on him, bow first.] | [He takes one from under the bow. Something creaks. The whole ship tips off the table and comes down on him, bow first.] |
+| **BARONESS:** Nineteen twelve, dear. | **BARONESS:** Nineteen twelve, dear. |
+| **BARON:** Twice, now. | **BARON:** Twice, now. |
+| **CARTER:** A BOAT. In a MUSEUM. | **CARTER:** A BOAT. In a MUSEUM. |
 
 ### Time runs out on his last heart
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** Carry the one… carry the… ow. | **CARTER:** Carry the one… carry the… ow. |
-| [His hand goes to his chest, and he goes down. The two of them lean over him.] | [His hand goes to his chest, and he goes down. The two of them lean over him.] |
-| **CARTER:** …Seventy… and a half. | **CARTER:** …Seventy… and a half. |
-| **BARONESS:** There we are, dear. | **BARONESS:** There we are, dear. |
-| **BARON:** Numbers, darling. They get everyone in the end. | **BARON:** Numbers, darling. They get everyone in the end. |
+| [The ice ship drips. Carter waits with a finger to his ear.] | [The ice ship drips. Carter waits with a finger to his ear.] |
+| **CARTER:** One second. He’s usually very quick. | **CARTER:** One second. He’s usually very quick. |
+| **BARONESS:** Should we tell him about the ice, darling? | **BARONESS:** Should we tell him about the ice, darling? |
+| **BARON:** Nobody told grandfather. | **BARON:** Nobody told grandfather. |
+| [He steps back into the puddle, his feet go out from under him, and the ship comes down after him.] | [He steps back into the puddle, his feet go out from under him, and the ship comes down after him.] |
 
 ## 11. From the couple to the Dalí question
 
@@ -564,11 +549,11 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 
 | Original | Your version |
 | --- | --- |
-| **CARTER:** So which one’s the Rothko? | **CARTER:** So which one’s the Rothko? |
-| **BARON:** The quiet one. | **BARON:** The quiet one. |
+| **CARTER:** So what’d you two buy? | **CARTER:** So what’d you two buy? |
+| **BARON:** The Rothko. It’s the quiet one. | **BARON:** The Rothko. It’s the quiet one. |
 | **BARONESS:** It goes beautifully with the butler. | **BARONESS:** It goes beautifully with the butler. |
-| **CARTER:** And the Pollock? | **CARTER:** And the Pollock? |
-| **BARON:** Back in its vault in Geneva. | **BARON:** Back in its vault in Geneva. |
+| **CARTER:** That’s it? One? | **CARTER:** That’s it? One? |
+| **BARON:** And a Pollock. It is back in its vault in Geneva. | **BARON:** And a Pollock. It is back in its vault in Geneva. |
 | **BARONESS:** Someone might LOOK at it. | **BARONESS:** Someone might LOOK at it. |
 | **CARTER:** God forbid. | **CARTER:** God forbid. |
 
@@ -686,7 +671,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | **DEALER:** Ah. There it is. | **DEALER:** Ah. There it is. |
 | [He keels over.] | [He keels over.] |
 
-## 13. From the Dalí question to the last one
+## 13. From the Dalí question to lot XLIV
 
 ### 13.1 To the sale
 
@@ -784,7 +769,7 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | [A hand with a big ring lands on his shoulder.] | [A hand with a big ring lands on his shoulder.] |
 | **CARTER:** Nice ring. What’d that run you? | **CARTER:** Nice ring. What’d that run you? |
 
-## 15. After the last question
+## 15. From lot XLIV to the Moon
 
 ### 15.1 The chase
 
