@@ -584,6 +584,8 @@ A `card` always shows the same side, so a statue drawn as one seems to turn on t
 
 Any part can have `at`, `turn` (degrees round east, up and north), `color`, `shine` (0 dull to 1 polished), `mirror` (0 to 1, for polished metal and glass: it seems to reflect a bright ceiling, dark walls and the floor) and `facets` (true for hard edges). `round` and `steps` set how finely it is cut. `mirrored` adds the same part on the other side, west for east, for wheels, arms and wings. Pale stone looks best in a mid tone such as `#b8af9f`, because lamps brighten it.
 
+`lit` is the colour in which a lamp shines once it is on, such as `"#fff6de"` for a headlight and `"#ff3a2a"` for a back light. The part keeps its `color` as long as the lamps are off. **Whoever has driven or cruised has them on,** by itself, and `"lampsOn": true` on the thing turns them on from the start. A lamp that is on dazzles more than anything that only has `glow`, and never looks smaller than two pixels, so cars at night can be seen from the end of the street. It lights up nothing around it. That takes a lamp with a `light`, [as a part of the car](#things-with-parts).
+
 For blossom, leaves, grass or wood, give a part a `speckle`: a list of a few colours, mixed in small cells. `grain` is the size of a cell in metres, one number or one each way (`[0.03, 0.05, 0.2]` makes streaks), and `holes`, 0 to 1, is the share of cells left open, to see through leaves.
 
 A `skin` can be **leather** or **wood**, painted once while the game loads, so it costs next to nothing to draw. The dashboard in Lot 13's car (`models/sedan-body.json`) has both:
@@ -645,7 +647,7 @@ A car is a body, wheels, a door and a steering wheel. Each part is a thing of it
 - `covers`, `[width, depth]`, is the ground that the whole keeps in shadow. Any wide model needs it, because without it the shadow is a circle as wide as the model. `false` is for no shadow, such as for the front of a building with a doorway in it.
 - A card can be a part, such as a hand on a steering wheel. `upright`, 0 to 1, is how much it stays the right way up while the wheel turns.
 - A part can `slide` as well. The places are then measured like its `at`, so a hand that slides to a handle `on` a door goes along as the door opens.
-- A lamp can be a part too. Headlights are a lamp `on` the car, with an `aim` at a hidden thing `on` the car in front of it.
+- A lamp can be a part too. Headlights that light the road are a lamp `on` the car, with an `aim` at a hidden thing `on` the car in front of it. For all other cars that drive at night it is enough if their model has `lit` lamps.
 - `inside` keeps the light of the street out of a car: `"inside": { "outline": [[0.2, 0.9, -1.3, 2], [1, 0.9, -1.3, 2], [1.45, 0.6, -0.3, 1.4]], "letsIn": 0.4 }`. Each row of the `outline`, from the bottom up, is a height, half as wide as the inside is there, and where its front and its back are, measured like the `at` of a part. `letsIn` is how much of the light around it gets in through the windows, 0 to 1. The car's own headlights light nothing in there, and those of another car no more than an ordinary lamp. A lamp that is inside, such as the glow of the dials, shines as usual. So does all light on the outside of the car. A door that opens gets lighter bit by bit as it turns away from the car.
 - To look out from the driver's seat, stand the person there with a spot and `carry` them `by` the car.
 
@@ -894,6 +896,6 @@ In a `cinematic` room, lamps shine as real ones do:
 - **Back off what it hits.** `bounce` is how much light comes off the wall, floor or ceiling where the beam lands, in a little of the colour of that. Off a whole floor, some of it comes down again from the ceiling, so a stage or a table gets it too. Give a small spot `"bounce": 0`. Do not add a lamp by hand for light that comes off a wall.
 - **Hardly through a curtain.** One that `gathers` stays dark deep in its folds, however bright it is behind it.
 
-The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither.
+The game adds shadows: a soft dark patch on the floor under every person and prop, and a thin line of light on the sides facing the lamps. So draw things evenly lit, without a shadow of their own. Panels and things that `glow` get neither. In a `cinematic` room, something thin that hangs in the air, such as a rope between two posts or a picture on a wall, darkens the floor hardly at all: no `"covers": false` needed.
 
 Anything not drawn stays see-through. There are no half-clear pixels.

@@ -32,14 +32,17 @@ export function lampsOn(thing, lamps) {
   return found;
 }
 
+const UNSEEN = 0.04; // a shadow fainter than this shows on no floor
 const PAINTED = 0.06; // metres; a model lower than this lies in the floor, like a circle painted on it
 
 /**
  * The shadow a thing drops on whatever floor is under it, or null. It shrinks
  * as the thing rises. Panels are part of the walls, so they have none. foot is
- * how much of a model's width and depth touches the ground.
+ * how much of a model's width and depth touches the ground. In a cinematic
+ * room, light gets round something thin that hangs in the air, such as a rope
+ * or a picture on a wall, so it hardly has any.
  */
-export function shadowOf(thing, picture, lamps, foot, grounded = 0) {
+export function shadowOf(thing, picture, lamps, foot, grounded = 0, cinematic = false) {
   if (thing.mount || thing.covers === false) return null; // what it is on has one, or it needs none
   if (thing.shape === 'panel' || thing.glow || Math.abs(thing.tip) > 60) return null;
   if (thing.shape === 'model' && thing.size[1] < PAINTED) return null;
@@ -66,6 +69,7 @@ export function shadowOf(thing, picture, lamps, foot, grounded = 0) {
     radius: foot ? Math.max(foot[0] * thing.size[0], foot[1] * thing.size[2]) / 2 : (thing.size[0] / 2) * (picture ? solidWidth(picture) : 1),
     margin: BOX_MARGIN,
     dark: DARKEST + (LIGHTER - DARKEST) * grounded,
+    thin: cinematic && thing.size[2] ? Math.min(thing.size[0], thing.size[2]) : 0,
   };
 }
 
@@ -98,9 +102,11 @@ export function groundedAt(thing, camera) {
 }
 
 /** How much of the light a shadow takes away at a point on the floor. */
-export function shadowAt({ x, z, base, sin, cos, half, radius, margin, dark }, px, py, pz) {
+export function shadowAt({ x, z, base, sin, cos, half, radius, margin, dark, thin = 0 }, px, py, pz) {
   const gap = base - py;
   if (gap < -0.05 || gap > HIGHEST) return 0;
+  const left = thin > 0 && gap > thin ? thin / gap : 1; // of the shadow, once light has got round it
+  if (left * dark < UNSEEN) return 0;
   const size = 1 - Math.max(0, gap) / HIGHEST;
   const east = px - x;
   const north = pz - z;
@@ -115,7 +121,7 @@ export function shadowAt({ x, z, base, sin, cos, half, radius, margin, dark }, p
     share = Math.sqrt(east * east + north * north) / end;
   }
   if (!(share < 1)) return 0;
-  return dark * size * (1 - share * share) ** 2;
+  return left * dark * size * (1 - share * share) ** 2;
 }
 
 /** How much of the light some shadows together leave at point i of a list of places. Every pixel of a floor asks this. */

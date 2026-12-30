@@ -5660,11 +5660,11 @@
           "shape": "model",
           "size": [0.17,0.384,0.17],
           "at": [-24.3,5.4,24.2],
-          "facing": 75,
+          "facing": 103,
           "tip": 144,
           "color": "#1b1a1b",
           "model": "models/black-track-spot.json",
-          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,24.95],"up":-0.32,"bounce":0,"strength":0.45,"spread":40,"shadows":true}
+          "light": {"reach":9,"color":"#fff4e2","aim":[-27,1.7,23.6],"up":-0.32,"bounce":0,"strength":0.7,"spread":80,"shadows":true}
         },
         "monet arch spot 1": {
           "label": "Spotlight",
@@ -5719,7 +5719,7 @@
           "tip": 126,
           "color": "#dcd8ce",
           "model": "models/white-spotlight.json",
-          "light": {"reach":12,"strength":1.9,"color":"#fff6e6","aim":[-28,3,5.2],"spread":84,"up":-0.1,"bounce":0}
+          "light": {"reach":12,"strength":1.9,"color":"#fff6e6","aim":[-28,2.4,5.2],"spread":100,"up":-0.1,"bounce":0}
         },
         "klimt hallway arch": {"label":"Klimt hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,16.8],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},
         "monet hallway arch": {"label":"Monet hallway arch","shape":"model","size":[2.8,4,0.4],"at":[-26.98,0,29.6],"facing":"east","color":"#c9c3b6","model":"models/hallway-arch.json","covers":false},

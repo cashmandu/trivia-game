@@ -150,8 +150,8 @@ export class Stage {
     const [old, fresh] = [was, this.redealt[name]].map((card) => makeThing(name, asDealt({ ...things[name], hidden: false }, { mixes }, card)));
     const thing = this.thing(name);
     const at = thing.at.map((value, i) => value + fresh.at[i] - old.at[i]);
-    const { cruises, mount, carried } = thing;
-    Object.assign(thing, fresh, { at, before: [...at], cruises, mount, with: thing.with, carried, visible: fresh.visible && (thing.visible || !old.visible) });
+    const { cruises, lampsOn, mount, carried } = thing;
+    Object.assign(thing, fresh, { at, before: [...at], cruises, lampsOn, mount, with: thing.with, carried, visible: fresh.visible && (thing.visible || !old.visible) });
   }
 
   /** Put the camera on a named spot at once, facing where the spot faces. */
@@ -507,6 +507,7 @@ function makeThing(name, def) {
     cruises: null, // how fast it keeps driving on, and how far it has got; see endless.js
     going: null, // metres a second it was still going when its last drive was over, for the next one
     passes: def.passes ?? false, // for what stands along the endless part of a room, and goes along when somebody starts over
+    lampsOn: def.lampsOn ?? false, // whether the "lit" parts of its model shine; whoever drives has them on
     beyond: def.beyond ?? false, // for what stands past its end, and stays as far away while somebody cruises there
     fastest: def.fastest ?? null, // for the needle of a dial, the kilometres an hour at the far end of that dial
     gears: def.gears ?? null, // for the needle of a rev counter, the kilometres an hour at which the car changes up out of each gear

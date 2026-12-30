@@ -17,6 +17,7 @@ export default {
     if (ahead !== undefined && !stage.room.endless) throw new Error(`"${name}" cannot cruise with so much "ahead"; the room has no "endless" part`);
     const vehicle = stage.thing(name);
     vehicle.cruises = { speed: speed / 3.6, ahead: ahead ?? null, gone: 0 };
+    vehicle.lampsOn = true;
     for (const part of partsOf(stage, vehicle)) {
       if (part.part === 'needle') part.roll = needleAt(part, speed);
       if (part.part === 'wheel' || part.part === 'front wheel') part.spin = sideOf(part) * toDegrees(vehicle.cruises.speed / (part.size[1] / 2));

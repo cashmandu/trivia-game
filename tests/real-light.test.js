@@ -216,6 +216,22 @@ test('light off a whole floor comes down again on what is higher than that floor
   }
 });
 
+test('light off the floor reaches up into the arch of a doorway', () => {
+  // A thick wall with a round doorway, lit only off the floor in front of it. Eyes are 1.6 m up and look up into the arch.
+  const walls = [{ from: [-5, 3], to: [5, 3], height: 4, color: '#e0d8c8', thick: 0.6, doorways: [{ along: 5, width: 2, height: 3, round: true }] }];
+  const spots = { here: { at: [0, 0], look: [0, 2.9, 3.3] } };
+  const stage = stageWith({ lamp: box([0, 3.8, 0], { aim: [0, 0, 0], spread: 60, bounce: 1.5, strength: 2 }) }, { walls, spots, ceilings: [] });
+  stage.standAt('here');
+  const renderer = new SmoothRenderer(320, 180);
+  renderer.draw(stage, new Map(), {});
+  const { fine } = renderer;
+  const under = []; // how bright the picture is wherever it shows something that faces down inside the wall
+  for (let i = 0; i < fine.owner.length; i++) if (fine.normals[fine.facing[i]]?.normal[1] < -0.9) under.push((fine.surface.pixels[i] >> 8) & 255);
+  assert.ok(under.length > 50, `${under.length} pixels of it show`);
+  const usual = under.reduce((sum, value) => sum + value, 0) / under.length;
+  assert.ok(usual > 40, `${usual}`);
+});
+
 test('light off a floor goes round a low panel, and not round a door', () => {
   const lit = (height) => {
     const lid = { shape: 'panel', size: [1.8, height, 0.1], at: [0, 0, 1], color: '#806040' };

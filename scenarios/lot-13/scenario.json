@@ -112,7 +112,7 @@
             {"move":"cover","with":"dark","amount":0,"seconds":0.4},
             {
               "inOrder": [
-                {"move":"drive","thing":"small car","via":[[57.9,261]],"to":[54.7,244],"rollingIn":true,"rollingOut":true,"speed":100},
+                {"move":"drive","thing":"small car","via":[[57.9,261]],"to":[54.95,244],"rollingIn":true,"rollingOut":true,"speed":100},
                 {"move":"drive","thing":"small car","to":[54.4,210],"rollingIn":true,"rollingOut":true,"speed":92},
                 {"move":"drive","thing":"small car","to":[54.4,184],"rollingIn":true,"rollingOut":true,"speed":86},
                 {"move":"drive","thing":"small car","to":[54.45,170],"rollingIn":true,"rollingOut":true,"speed":72},
@@ -190,7 +190,7 @@
                     {"inOrder":[
                       {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
                       {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"move":"drive","thing":"suv","via":[[54.4,9],[54.4,5],[54.28,1.27],[53.46,-2.34],[51.41,-5.42],[48.33,-7.46],[44.71,-8.28],[41,-8.4]],"to":[38,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
                         {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
                       ]}
                     ]},
@@ -236,7 +236,7 @@
                     {"inOrder":[
                       {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
                       {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"move":"drive","thing":"suv","via":[[54.4,9],[54.4,5],[54.28,1.27],[53.46,-2.34],[51.41,-5.42],[48.33,-7.46],[44.71,-8.28],[41,-8.4]],"to":[38,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
                         {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
                       ]}
                     ]},
@@ -286,7 +286,7 @@
                     {"inOrder":[
                       {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
                       {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"move":"drive","thing":"suv","via":[[54.4,9],[54.4,5],[54.28,1.27],[53.46,-2.34],[51.41,-5.42],[48.33,-7.46],[44.71,-8.28],[41,-8.4]],"to":[38,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
                         {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
                       ]}
                     ]},
@@ -336,7 +336,7 @@
                     {"inOrder":[
                       {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
                       {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"move":"drive","thing":"suv","via":[[54.4,9],[54.4,5],[54.28,1.27],[53.46,-2.34],[51.41,-5.42],[48.33,-7.46],[44.71,-8.28],[41,-8.4]],"to":[38,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
                         {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
                       ]}
                     ]},
@@ -385,7 +385,7 @@
                     {"inOrder":[
                       {"move":"drive","thing":"suv","to":[54.4,14],"rollingIn":true,"rollingOut":true,"speed":65,"onward":38,"engine":"audio/car-engine.wav","brakes":"audio/car-slows.mp3"},
                       {"together":[
-                        {"move":"drive","thing":"suv","via":[[54.4,6],[54.4,0.6],[53.2,-3.9],[49.9,-7.2],[45.4,-8.4]],"to":[40,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
+                        {"move":"drive","thing":"suv","via":[[54.4,9],[54.4,5],[54.28,1.27],[53.46,-2.34],[51.41,-5.42],[48.33,-7.46],[44.71,-8.28],[41,-8.4]],"to":[38,-8.4],"facing":90,"rollingIn":true,"rollingOut":true,"speed":36,"bends":24},
                         {"inOrder":[{"pause":0.3},{"move":"look","at":"into the bend"},{"pause":0.9},{"move":"look","at":"road ahead"}]}
                       ]}
                     ]},
@@ -425,7 +425,7 @@
           "note": "round the corner is the museum's street: slowly past the bridge light and in to the curb; the valet steps up",
           "together": [
             {"move":"face","face":"calm"},
-            {"move":"drive","thing":"suv","via":[[24,-7.7],[13,-6.25]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":36,"bends":28},
+            {"move":"drive","thing":"suv","via":[[36,-8.4],[29.68,-8.24],[23.36,-7.53],[17.04,-6.52],[10.72,-5.81],[4.4,-5.65]],"to":[3.4,-5.65],"facing":90,"rollingIn":true,"speed":36,"bends":28},
             {"sound":"audio/car-pulls-up.mp3"},
             {"inOrder":[{"pause":0.5},{"speaker":"carter","line":"Look at this. A spot. Right in front."}]},
             {"inOrder":[{"pause":0.9},{"move":"look","at":"toward the museum"},{"pause":1.2},{"move":"look","at":"road ahead"}]},

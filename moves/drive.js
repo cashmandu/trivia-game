@@ -71,6 +71,7 @@ export default {
     const { top, braking } = goingAt(settings);
     const parts = partsOf(stage, vehicle);
     const cruised = Boolean(vehicle.cruises); // it goes on from there
+    const steered = cruised || vehicle.going !== null; // and the driver has the wheel in hand already
     const ends = (settings.rollingIn ? 0 : 1) + (settings.rollingOut || settings.crashes ? 0 : 1);
     const ramp = ends ? Math.min(LONGEST_RAMP / ends, top / braking / Math.max(seconds * (hurry ? 2 : 1), 0.01)) : 0;
     const stopping = settings.crashes ? Math.min(0.5, (2 * CRUSH) / bend.length) : settings.rollingOut ? 0 : ramp;
@@ -85,17 +86,21 @@ export default {
     const metres = (t) => (pace ? pace.metres(t * pace.seconds) : journey(t, settings.rollingIn ? 0 : ramp, stopping) * bend.length);
     vehicle.cruises = null;
     vehicle.going = null;
+    vehicle.lampsOn = true;
     let { yaw } = vehicle;
-    return (t) => {
-      const along = metres(t);
+    // late: the seconds of a frame that are left when it gets there. A car that drives on uses them, or it would stand still for that long.
+    return (t, late = 0) => {
       const [before, after] = [Math.max(0, t - INSTANT), Math.min(1, t + INSTANT)];
       const speed = (metres(after) - metres(before)) / Math.max((after - before) * seconds, 0.001);
-      const [x, y, z] = bend.at(along);
+      const further = settings.rollingOut ? speed * late : 0;
+      const along = metres(t) + further;
+      const way = toRadians(bend.heading(along));
+      const [x, y, z] = bend.at(along).map((value, i) => value + further * [Math.sin(way), 0, Math.cos(way)][i]);
       vehicle.at = [x, y + (settings.up ?? 0) * smooth(Math.max(0, 1 - (bend.length - along) / CLIMBS)), z];
       const shown = t < 1 || settings.rollingOut ? speed * 3.6 : 0; // kilometres an hour
       yaw = turnBetween(yaw, bend.heading(along) + 180, 1); // things face south, and headings start at north
       vehicle.yaw = yaw;
-      const held = settings.rollingIn && !cruised ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
+      const held = settings.rollingIn && !steered ? 1 : smooth(Math.min(1, (t * seconds) / TAKING_HOLD));
       const steer = toDegrees(Math.atan(base * bend.curve(along))); // more than 0 is to the right
       parts.forEach((part, i) => {
         if (part.part === 'steering wheel') {

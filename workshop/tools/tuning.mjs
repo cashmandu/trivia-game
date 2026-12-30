@@ -4,8 +4,10 @@
 // doors that open by themselves, hands that stop short of what they reach for or
 // stand still in the air,
 // faces in the dark, people who turn into another drawing as they begin to
-// talk, towers that shrink at once at the end of an endless street, 3D things
-// where Carter only holds something, and replies that give the answer away.
+// talk, towers that shrink at once at the end of an endless street, cars that
+// stand still for one picture between two drives, steering wheels that jump or
+// first swing the wrong way, 3D things where Carter only holds something, and
+// replies that give the answer away.
 // Plays every scene and draws it only to see how lit a face is and what shows
 // at the end of an endless street.
 //
@@ -52,6 +54,11 @@ const COVERED = 1; // seconds that somebody may speak from behind a thing; less 
 const SAME_DRAWING = 0.01; // of a figure; if more changes as they begin to talk, it is another drawing
 const SHRINKS = 2.5; // pixels in height that nobody notices something far away to lose at once
 const SPECK = 8; // pixels of something far away; whoever sees fewer doesn't see it change
+const HITCH = 0.6; // of its way in the picture before; a car that goes less for one picture seems to stop
+const DRIVING = 0.25; // metres in a picture; slower than that nobody sees it
+const PUT_BACK = 10; // metres in a picture; that is no driving, but being put somewhere
+const SWERVES = 25; // degrees in one picture that nobody turns a steering wheel
+const [CORNER, WRONG_WAY] = [60, 12]; // degrees that a steering wheel turns for a corner, and the other way right before or after it
 const VERDICT = /^(yes|no|nope|right|wrong|correct|exactly)\b/i;
 
 const found = new Map(); // by scene, then by what it is
@@ -123,6 +130,7 @@ const played = playEveryScene(world, {
     hidden(stage, player, seconds, scene);
     hands(stage, seconds, scene);
     horizon(stage, seconds, scene, run);
+    drives(stage, seconds, scene, run);
     run.before = watch(stage, seconds, run);
   },
 });
@@ -293,6 +301,36 @@ function horizon(stage, seconds, scene, run) {
   }
   const pixels = shrinks.length ? inThePicture(stage) : null;
   for (const [thing, loses] of shrinks) if (pixels(thing) >= SPECK) note(scene, `"${thing}" is ${Math.round(loses)} pixels smaller at once whenever the car is put back on the endless street: "beyond": true`, seconds);
+}
+
+/** Cars that stop for a picture where one drive ends and the next begins, and steering wheels that jump, or that turn the wrong way beside a corner. */
+function drives({ things, roomName }, seconds, scene, run) {
+  const was = run.drives?.picture === run.picture - 1 && run.drives.roomName === roomName ? run.drives : { cars: new Map(), wheels: new Map() };
+  const now = { picture: run.picture, roomName, cars: new Map(), wheels: new Map() };
+  const onWheels = new Set([...things.values()].filter(({ part }) => /wheel$/.test(part ?? '')).map(({ mount }) => mount?.by));
+  for (const thing of things.values()) {
+    if (!isShown(thing)) continue;
+    if (onWheels.has(thing)) {
+      const last = was.cars.get(thing.name);
+      const went = last ? far(last.at, thing.at) : null;
+      now.cars.set(thing.name, { at: [...thing.at], went, before: last?.went ?? null });
+      const { went: short, before } = last ?? {};
+      if (before > DRIVING && before < PUT_BACK && short < before * HITCH && went < PUT_BACK && went > before * (1 + HITCH) * 0.5) note(scene, `${thing.name} stands still for a picture as it drives on: "rollingOut" on one drive and "rollingIn" on the next`, seconds - 1 / FRAMES_PER_SECOND);
+    }
+    if (thing.part === 'steering wheel') now.wheels.set(thing.name, steering(was.wheels.get(thing.name), thing, seconds, scene));
+  }
+  run.drives = now;
+}
+
+/** What a steering wheel has done so far: how far it has gone this way, and before that the other way. */
+function steering(was, { name, roll }, seconds, scene) {
+  if (!was) return { roll, side: Math.sign(roll), peak: Math.abs(roll), other: 0 };
+  if (Math.abs(roll - was.roll) > SWERVES) note(scene, `the ${name} turns ${Math.round(Math.abs(roll - was.roll))} degrees in one picture`, seconds);
+  const side = Math.sign(roll) || was.side;
+  if (side === was.side) return { ...was, roll, peak: Math.max(was.peak, Math.abs(roll)), other: Math.abs(roll) < 1 && was.peak < 1 ? 0 : was.other };
+  const [less, more] = [was.other, was.peak].sort((a, b) => a - b);
+  if (more > CORNER && less > WRONG_WAY && less < more / 2) note(scene, `the ${name} turns ${Math.round(less)} degrees the wrong way beside a corner: plan its "via" with workshop/tools/bend.mjs`, seconds);
+  return { roll, side, peak: Math.abs(roll), other: was.peak };
 }
 
 /** How many pixels of a thing are to be seen, by its name. */
