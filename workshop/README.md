@@ -5,7 +5,7 @@ What the game is made with. **Nothing here is part of the game**: it never loads
 | Folder | Holds |
 | --- | --- |
 | `tools/` | Filming, timing, speed, twitch and checking tools, and the tools that turn a picture into the game's pixels |
-| `script-page/` | The newest script of Lot 13, line by line, and [the page](script-page/README.md) on which Cashus marks lines |
+| `script-page/` | The newest script of Lot 13, line by line, and what [the script page](script-page/README.md) is made from, on which everybody edits it |
 | `pictures/` | The original pictures of everybody and everything, and the words they were made with |
 | `archive/` | The scripts that made what is in the game today, to read and learn from |
 
@@ -30,6 +30,7 @@ Run them from the game's folder. All but the last two need only Node, version 20
 | `node workshop/tools/angles.mjs gala` | Finds people whose picture doesn't fit the way they walk. `--scenes "arrival,salon"` for only some, `--all` for every walk | 1 minute |
 | `node workshop/tools/steps.mjs gala` | Finds people whose legs go too fast for a real person, or whose feet slide. `--all` for every walk | 1 minute |
 | `node workshop/tools/clashes.mjs lot-13` | Finds things that go into each other, Carter's eyes or body going through something, people walking through walls, things that sink into the floor or jump, falls at the wrong speed, and parts of a car that stand still in front of its turning steering wheel. `--scenes "hired,sold"` for only some | 1 to 2 minutes, 10 seconds for one scene |
+| `node workshop/tools/lines.mjs lot-13` | Compares what the game says with the script page: lines that were changed past it, and lines that wait to be built | 1 second |
 | `node workshop/tools/speed.mjs gala` | How long pictures take to draw, and how much is loaded | 1 to 3 minutes |
 | `node workshop/tools/same.mjs gala --than <folder>` | Whether every scene still looks exactly as it does in another version of the game, for a change to the engine that should not show. `--without cinematic` leaves a room setting out first | 1 minute |
 | `node workshop/tools/quick-check.mjs gala` | The same check as `npm run check -- gala`, much faster. Several names, or none for all scenarios | 1 minute a mission |

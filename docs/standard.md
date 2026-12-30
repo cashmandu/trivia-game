@@ -8,6 +8,7 @@ One page for all three of us and our Claudes, so that everything anybody adds lo
 - **How it moves and how fast it runs follows this page.** Whoever builds it, builds it this way. If something comes in that doesn't fit yet, it is redone to fit: same design, our movement and speed. Whoever redoes it says so in the pull request.
 - **Leave it as good as you found it.** Before a pull request, look at the open ones and at the newest `main`, and fit in.
 - **Pass on what you learned.** Whoever fine-tunes something by hand makes sure that nobody has to do it again. [How](#pass-on-what-you-learned).
+- **Every edit of Lot 13's script goes through one page,** also when it is only a word. [How](story/mission-1/edit-the-lines.md).
 - **Every change names its version:** Lot 13 or the original. If nobody names one, it is Lot 13. What you change in `engine/`, `moves/`, `interface/` or `shared/` reaches both, so check and film both. [The whole rule](../CLAUDE.md#which-version-lot-13-unless-someone-says-otherwise).
 
 ## Don't break these
@@ -89,6 +90,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, hands that stop short of what they reach for, or that stand still in the air, towers that shrink at the end of an endless street, cars that stand still for a picture between two drives, steering wheels that first turn the wrong way, faces in the dark, people who turn into another drawing as they begin to talk, replies that give the answer away, 3D things in Carter's hands |
 | `angles.mjs`, `steps.mjs` | People who walk one way and show another, legs that go too fast, feet that slide |
 | `flash.mjs` | People who twitch or flip |
+| `lines.mjs` | Lines that were changed in the game but not on [the script page](story/mission-1/edit-the-lines.md) |
 | `clashes.mjs` | Things that go through each other, or fall wrongly, and parts of a car that stand still in front of its steering wheel |
 
 ## Pass on what you learned

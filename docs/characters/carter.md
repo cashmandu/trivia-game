@@ -13,7 +13,7 @@ The agent whose eyes we see through. **There are two:** in Lot 13 a hot-headed m
 
 ## How they talk
 
-**In Lot 13** he talks like a natural New Yorker, not like a cartoon of one: he drops the g (“circlin’ till Thursday”), answers a question with a question, brings up aunt Rosalie, his nephew or his cousin, and swears when it is worth it. How he takes a mistake depends on it: he explodes, sulks, haggles, bluffs, is suspiciously polite, or asks for a raise. No two are the same. Everybody calls him “sir”. Dying, he is busy with something else. Whatever he says to the Director he says turned aside. The lines are Cashus's or go through Cashus's hands on [the script page](../story/mission-1/carter-script.md), so change none without asking. A new portrait and a voice are still wanted, so for now the blonde portrait says these lines. His hands are there already.
+**In Lot 13** he talks like a natural New Yorker, not like a cartoon of one: he drops the g (“circlin’ till Thursday”), answers a question with a question, brings up aunt Rosalie, his nephew or his cousin, and swears when it is worth it. How he takes a mistake depends on it: he explodes, sulks, haggles, bluffs, is suspiciously polite, or asks for a raise. No two are the same. Everybody calls him “sir”. Dying, he is busy with something else. Whatever he says to the Director he says turned aside. The lines are Cashus's or go through Cashus's hands on [the script page](../story/mission-1/edit-the-lines.md), so change none without asking, and only there. A new portrait and a voice are still wanted, so for now the blonde portrait says these lines. His hands are there already.
 
 > “Blinker! It’s the stick next to the wheel!”
 >
