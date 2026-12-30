@@ -1,5 +1,5 @@
 // How things with some give in them take being moved. The body of a car leans
-// on its springs, what hangs from something swings, and what lies loose on a
+// over in a bend, what hangs from something swings, and what lies loose on a
 // seat slides about. Nobody has to say when: it all follows from how the thing,
 // or what it is on, speeds up, slows down and turns. A thing asks for it with
 // "springs", "dangles" or "slips" in stage.json. stage.js calls it once a frame.
@@ -14,10 +14,12 @@ const HARDEST = 60; // metres a second gained in a second; more is a crash, whic
 const STILL = 0.12; // the same; less than this is not felt
 const RESTS = [0.02, 0.3]; // degrees, and degrees a second; less than this is standing still
 
-// A car on its springs. Real ones lean about 3 degrees in a hard bend, and soft ones more.
-const [DIPS, LEANS] = [0.55, 0.5]; // degrees for each metre a second gained in a second, to the front or back and to the side
-const LIFTS = 0.006; // metres for the same, upward
-const BODY = { spring: 80, damping: 5, most: 3.6 }; // rocks 1.4 times a second, and is still after two or three
+// A car on its springs. It never bounces while it drives: it only leans over in
+// a bend and comes back, and stays level as it sets off, brakes or meets a curb.
+const LEANS = 0.5; // degrees to the side for each metre a second gained in a second. Real cars lean about 3 in a hard bend
+const [CRASHES, DIPS] = [14, 0.55]; // metres a second gained in a second that only a crash is, and degrees its front dips for each of them
+const BODY = { spring: 80, damping: 5, most: 3.6 }; // once something hit it, it rocks 1.4 times a second, and is still after two or three
+const IN_BENDS = { ...BODY, damping: 18 }; // over and back, without swinging past
 const HIGHEST = 0.07; // metres it goes up or down on them
 const BUMP = 0.3; // how much of its speed it keeps when a spring is pressed all the way in
 
@@ -46,6 +48,7 @@ export const newRide = ({ springs, dangles, slips }) => {
     roll: 0, // and to the right as seen from its front
     up: 0, // metres
     hangs: 0, // metres of chain above it, for a car that has been picked up
+    knocked: false, // for a car, whether something hit it and it still rocks
     pitching: 0, // how fast each of those changes, for each second
     rolling: 0,
     rising: 0,
@@ -127,7 +130,7 @@ export function rideOn(stage, place, seconds) {
     if (ways) staysUpright(ride, up);
     KINDS[ride.hangs ? 'hangs' : ride.kind](thing, own(gains), own(pulls(stage.pull, at)), seconds / STEPS, up);
     const [pitch, roll] = ride.plumb ?? [0, 0];
-    if (Math.abs(ride.pitch - pitch) + Math.abs(ride.roll - roll) < RESTS[0] && Math.abs(ride.pitching) + Math.abs(ride.rolling) < RESTS[1]) Object.assign(ride, { pitch, roll, pitching: 0, rolling: 0 });
+    if (Math.abs(ride.pitch - pitch) + Math.abs(ride.roll - roll) < RESTS[0] && Math.abs(ride.pitching) + Math.abs(ride.rolling) < RESTS[1]) Object.assign(ride, { pitch, roll, pitching: 0, rolling: 0, knocked: false });
     if (Math.abs(ride.up) < 0.0005 && Math.abs(ride.rising) < 0.005) ride.up = ride.rising = 0;
   }
 }
@@ -184,14 +187,15 @@ export function dragged(bit, pull, seconds) {
 }
 
 /** A car that a crane lets go of hangs further askew than its springs would let it, and comes back from there. */
-const upTo = (lean) => (Math.abs(lean) > BODY.most ? { ...BODY, most: Math.abs(lean) } : BODY);
+const upTo = (give, lean) => (Math.abs(lean) > give.most ? { ...give, most: Math.abs(lean) } : give);
 
 const KINDS = {
-  springs({ ride }, [aside, up, back], pull, seconds) {
+  springs({ ride }, [aside, , back], pull, seconds) {
+    const dips = Math.abs(back) > CRASHES ? clamp(-back * DIPS, BODY.most) : 0;
     for (let i = 0; i < STEPS; i++) {
-      [ride.pitch, ride.pitching] = sprung(ride.pitch, ride.pitching, clamp(-back * DIPS, BODY.most), upTo(ride.pitch), seconds);
-      [ride.roll, ride.rolling] = sprung(ride.roll, ride.rolling, clamp(-aside * LEANS, BODY.most), upTo(ride.roll), seconds);
-      [ride.up, ride.rising] = sprung(ride.up, ride.rising, clamp(-up * LIFTS, HIGHEST), { ...BODY, most: HIGHEST }, seconds);
+      [ride.pitch, ride.pitching] = sprung(ride.pitch, ride.pitching, dips, upTo(BODY, ride.pitch), seconds);
+      [ride.roll, ride.rolling] = sprung(ride.roll, ride.rolling, clamp(-aside * LEANS, BODY.most), upTo(ride.knocked ? BODY : IN_BENDS, ride.roll), seconds);
+      [ride.up, ride.rising] = sprung(ride.up, ride.rising, 0, { ...BODY, most: HIGHEST }, seconds);
     }
   },
 
@@ -276,6 +280,7 @@ export function shake(stage, at, power) {
     }
     const [wide, , long] = thing.size;
     if (Math.abs(aside) > wide / 2 + 0.2 || Math.abs(back) > long / 2 + 0.2) continue;
+    ride.knocked = true;
     ride.rolling += (ROCKS[0] * power * aside) / (wide / 2);
     ride.pitching += (ROCKS[0] * power * back) / long;
     ride.rising -= ROCKS[1] * power;

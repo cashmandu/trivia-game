@@ -678,6 +678,16 @@ test('climbing out of something low goes through with the head down, and ends st
   near([camera.pitch], [camera.anglesTo(stage.place('man')).pitch]);
 });
 
+test('climbing out, somebody with a body looks from their hands to their feet to what comes next, and never up in between', () => {
+  const stage = stageWith();
+  const { camera } = stage;
+  stage.room = { ...stage.room, lifelike: true };
+  Object.assign(camera, { at: [0, -0.5, -3], yaw: 0, pitch: -19 });
+  const pitches = frames(stage, { move: 'duck', to: 'here', look: [0.5, 1, 0.5] }, () => camera.pitch);
+  assert.ok(camera.pitch < -30, 'down at what is close by');
+  assert.ok(Math.max(...pitches) < -15, 'at their feet on the way');
+});
+
 test('a vehicle in a hurry takes half the time, and still pulls away and stops gently', () => {
   const beat = { move: 'drive', thing: 'van', to: [0, 30] };
   const time = (more) => moves.drive.pace(stageWith(), withDefaults(moves.drive, { ...beat, ...more }));

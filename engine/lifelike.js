@@ -2,7 +2,7 @@
 // room. Moves say where the eyes go and look, and this adds what a real neck,
 // real weight and real lungs make of that:
 //   weight   the view sinks as they stop, and dips as they sit down or stand up
-//   a seat   they tip forward when it brakes, go into its bends with their head, and feel the road
+//   a seat   they go into its bends with their head. Nothing bounces while they drive
 //   bangs    a short jolt from whatever falls, crashes or slams near them
 //   breath   hardly to be seen, and stronger for a while after they ran
 //   running  the head leans a little into a bend
@@ -26,9 +26,9 @@ const RESTS = [0.02, 0.0004, 0.4, 0.008]; // degrees, metres, and each of them a
 
 // How far the body gives, for each metre a second gained or lost in a second.
 const FEET = { tips: 0.2, sinks: 0.0045, dips: 0.005 }; // degrees forward and metres down as they stop, and metres for going up or down
-const SEAT = { tips: 0.32, slides: 0.005, dips: 0.005 }; // degrees and metres
 const INTO_BENDS = { onFoot: 0.24, inSeat: 0.7 }; // degrees, running and in a seat. Drivers lean their head into a bend, though the car leans out of it
 const NECK = { spring: 95, damping: 11, most: 3.2 }; // degrees; it is still after one swing
+const SEATED = { ...NECK, damping: 20 }; // held by a seat it leans over and comes back, and never swings past
 const KNEES = { spring: 80, damping: 9.5, most: 0.06 }; // metres
 const [WALKS, RUNS] = [2.6, 4.6]; // metres a second between which they begin to lean into bends, and to get out of breath
 
@@ -36,9 +36,6 @@ const JOLT = { spring: 380, damping: 14 }; // furthest after one picture, and ov
 const FELT = 9; // metres from which a bang is felt
 const [NODS, SIDEWAYS, DROPS] = [52, 34, 0.32]; // degrees a second, and metres a second, that a bang right beside them gives their head
 const FAINT = 0.03; // a bang weaker than this is only heard
-
-const [BUMPS, APART] = [0.11, [5, 14]]; // metres a second a bump in the road gives them at full speed, and how many metres lie between two
-const FULL_SPEED = 14; // metres a second
 
 const [CALM, SPENT] = [0.24, 0.9]; // degrees the view goes up and down with each breath: standing about, and more after running
 const CHEST = 0.012; // metres that the head goes along with that, out of breath
@@ -74,8 +71,6 @@ const newFeeling = () => ({
   was: null, // where they were a frame ago
   went: null, // how fast they were going
   way: null, // and which way, on the ground
-  road: 0, // metres they have been driven
-  bump: 0, // how many bumps that were
   bangs: 0,
   effort: 0, // 0 to 1, how much out of breath they are
   breath: 0, // 0 to 1, how far through one they are
@@ -103,17 +98,17 @@ export function feel(stage) {
   const riding = Boolean(camera.carried);
   const gains = travel(felt, camera.at, seconds, riding ? 'inSeat' : 'onFoot');
   const speed = felt.went ? Math.hypot(felt.went[0], felt.went[2]) : 0;
-  if (riding && drivesOnRoad(camera)) overBumps(felt, speed, seconds);
   give(felt, gains, seconds, riding ? 0 : between(WALKS, RUNS, speed), riding);
   if (felt.lies !== null && camera.eye[1] > felt.lies + GETS_UP) felt.lies = null;
-  const breath = breathe(felt, riding ? 0 : speed, seconds);
+  const breath = breathe(felt, riding ? 0 : speed, seconds) * (riding ? 0 : 1); // against the inside of a car even that would show as a bounce
   if (!riding) lookAround(stage, felt);
   adjust(felt.light, seconds);
 
   const [sin, cos] = [Math.sin(toRadians(camera.yaw)), Math.cos(toRadians(camera.yaw))];
   const [east, north] = felt.tips;
   felt.shift = clamp(breath * CALM, FINE);
-  felt.pitch = felt.shaken[0] - (east * sin + north * cos) + breath * (CALM + SPENT * felt.effort) - felt.shift;
+  const nods = riding ? 0 : east * sin + north * cos; // who looks aside in a bend leans over all the same
+  felt.pitch = felt.shaken[0] - nods + breath * (CALM + SPENT * felt.effort) - felt.shift;
   felt.lean = felt.shaken[1] + east * cos - north * sin;
   felt.at = [felt.moved[0], felt.moved[1] + breath * CHEST * felt.effort, felt.moved[2]];
   felt.glare = glareOf(felt.light);
@@ -140,14 +135,14 @@ function give(felt, [east, up, north], seconds, runs, riding) {
   const along = east * way[0] + north * way[1]; // more than 0 is getting faster
   const across = [east - along * way[0], north - along * way[1]]; // to the inside of a bend
   const brakes = Math.max(0, -along);
-  const forward = riding ? -along * SEAT.tips : brakes * FEET.tips;
+  const forward = riding ? 0 : brakes * FEET.tips;
   const inward = riding ? INTO_BENDS.inSeat : INTO_BENDS.onFoot * runs;
   const tips = way.map((value, i) => value * forward + across[i] * inward);
-  const moved = riding ? [-east * SEAT.slides, -up * SEAT.dips, -north * SEAT.slides] : [0, -up * FEET.dips - brakes * FEET.sinks, 0];
+  const moved = [0, riding ? 0 : -up * FEET.dips - brakes * FEET.sinks, 0];
   const { speeds } = felt;
   for (let step = 0; step < STEPS; step++) {
     const lasts = seconds / STEPS;
-    for (const i of [0, 1]) [felt.tips[i], speeds.tips[i]] = sprung(felt.tips[i], speeds.tips[i], clamp(tips[i], NECK.most), NECK, lasts);
+    for (const i of [0, 1]) [felt.tips[i], speeds.tips[i]] = sprung(felt.tips[i], speeds.tips[i], clamp(tips[i], NECK.most), riding ? SEATED : NECK, lasts);
     for (const i of [0, 1, 2]) [felt.moved[i], speeds.moved[i]] = sprung(felt.moved[i], speeds.moved[i], clamp(moved[i], KNEES.most), KNEES, lasts);
     for (const i of [0, 1]) [felt.shaken[i], speeds.shaken[i]] = sprung(felt.shaken[i], speeds.shaken[i], 0, JOLT, lasts);
   }
@@ -182,25 +177,6 @@ export function jolt(stage, at, power) {
 export function lands(stage) {
   jolt(stage, stage.camera.eye, 1);
   if (stage.camera.felt) stage.camera.felt.lies = stage.camera.eye[1];
-}
-
-/** Are they in something with springs that is on the road? */
-function drivesOnRoad({ carried }) {
-  let { by } = carried;
-  while (by.carried) by = by.carried.by;
-  return by.ride?.kind === 'springs' && !by.ride.hangs;
-}
-
-/** No road is quite even. Each bump gives a push, up or down, and none is like another. */
-function overBumps(felt, speed, seconds) {
-  felt.road += speed * seconds;
-  const next = APART[0] + (APART[1] - APART[0]) * scatter(felt.bump, 32);
-  if (felt.road < next) return;
-  felt.road = 0;
-  felt.bump++;
-  const push = Math.min(1, speed / FULL_SPEED) * (0.4 + 0.6 * scatter(felt.bump, 33));
-  felt.speeds.moved[1] += BUMPS * push;
-  felt.speeds.shaken[0] += NODS * 0.12 * push;
 }
 
 /** How far up their breath takes the view now, from -0.5 to 0.5. */

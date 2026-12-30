@@ -4,6 +4,7 @@
 
 import { FEED } from './config.js';
 import { artFrom } from './assets.js';
+import { loosen } from './loosen.js';
 import { SmoothRenderer } from './smooth.js';
 import { Stage } from './stage.js';
 
@@ -40,6 +41,7 @@ self.addEventListener('message', async ({ data }) => {
  * at once when a real picture is asked for.
  */
 async function practise(rooms, opening = []) {
+  if (opening.length) loosen(opening[0].state);
   const until = performance.now() + PRACTICE;
   const names = Object.keys(rooms).filter((name) => Object.keys(rooms[name].spots ?? {}).length);
   for (let i = 0; names.length && performance.now() < until; i++) {

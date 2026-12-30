@@ -293,7 +293,7 @@ Each room can have:
 - **`tunnel`**: in place of a sky, a tunnel to fly through. See [Tunnels and warps](#tunnels-and-warps).
 - **`soles`**: a small dark patch under each foot of people nearby, so that they stand on the floor more firmly than with their round shadow alone. Every room has it unless you say `false`.
 - **`cinematic`**: the light of a film over the room: soft shade in corners and under things, a round side to people, a halo round lamps, the beams of spotlights, and darker, cooler places where no lamp reaches. Lamps shine as real ones do (see "Light and shadow"). It all follows from the lamps and things that are there, so there is nothing else to set. Every room has it unless you say `false`, which leaves out a room on purpose. The gala does without, because it is `plain`.
-- **`lifelike`**: the view belongs to somebody with a body. It sinks as they stop, tips when a car brakes, jolts when something bangs, breathes, and is dazzled for a moment when they come from the dark into the light. [All of it](../moves/README.md#what-her-body-does-to-the-view) follows from what happens, so there is nothing else to set. Every room has it unless you say `false`. The gala does without, because it is `plain`.
+- **`lifelike`**: the view belongs to somebody with a body. It sinks as they stop, leans into the bends in a car, jolts when something bangs, breathes, and is dazzled for a moment when they come from the dark into the light. [All of it](../moves/README.md#what-her-body-does-to-the-view) follows from what happens, so there is nothing else to set. Every room has it unless you say `false`. The gala does without, because it is `plain`.
 - **`endless`**: a street that goes on for as long as somebody drives. See [A street that never ends](#a-street-that-never-ends).
 - **`spots`**: named places to stand. `look` sets which way to face.
 - **`mixes`**: things that are different in every game, such as the cars parked along a street. See [Things that are different in every game](#things-that-are-different-in-every-game).
@@ -724,7 +724,7 @@ Three keys give a thing some weight. Nothing else has to be said: how it leans, 
 
 | Key | What it does |
 | --- | --- |
-| `"springs": true` | The body leans on its springs, back as it sets off, forward as it brakes and outward in bends, and rocks when something hits it. For cars, carts and prams. Its `wheel` and `front wheel` parts stay on the road |
+| `"springs": true` | The body leans outward in bends, over and back once, and rocks when something hits it. It stays level as it sets off, brakes and drives, because there should be no bounce. For cars, carts and prams. Its `wheel` and `front wheel` parts stay on the road |
 | `"dangles": true` | It hangs from the middle of its top and swings when that moves: keys, a lantern, a coat hanger, a case held by its handle. A number instead, 0 to 1, is how soon it hangs still: 0.07 is `true`, and 0.3 to 0.4 is for what a hand holds. A hand with the pose `grip` holds it back, so it swings less than half as far. It hangs straight down, even from a shelf that tips over. It needs a `model` or a `box`, or a flat picture with `"hangs": true`, which swings to the sides only |
 | `"slips": [0.1, 0.2]` | It lies loose on what it is `on`, and slides up to so many metres to the sides and to the front and back when that brakes or turns hard |
 
