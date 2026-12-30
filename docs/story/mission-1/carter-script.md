@@ -5,6 +5,7 @@ Every line of Lot 13 with the new Carter, a man from New York with a short tempe
 - **What Cashus changes on the page comes here first,** and into the game right after.
 - **Sections 1 to 9.1, up to the couple,** are saved with all of Cashus's changes. The rest is as Claude wrote it, until Cashus has gone through it.
 - **9.2 and 10 are new** (30 December 2026): the couple asks about the Titanic instead of the price of their paintings. The first lines of 11.1 changed with it.
+- **After the auction, 15.2 to 23, is a draft** (30 December 2026) and not in the game yet. So is the talk for the wrong answers in 14, which would cost one heart then instead of all. Don’t build any of it before Cashus says so.
 - One city and one greeting stand here as examples. The game picks one of ten each time.
 - Every section has a number, the same as on Cashus's page.
 
@@ -806,7 +807,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 *He keels over.*
 
-## 13. From the Dalí question to the last one
+## 13. From the Dalí question to lot XLIV
 
 ### 13.1 To the sale
 
@@ -876,9 +877,65 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 ## 14. Question: Which lot is XLIV?
 
-All his hearts are at stake here, so every mistake is a death. 10 seconds to answer.
+10 seconds to answer. In the draft it costs one heart instead of all, so every wrong answer has some talk now. The deaths are the same as before, word for word.
 
-### A. Lot 46 · *lives on the fifth floor*
+### A. Lot 46 · *laughed at by diamonds*
+
+**Auctioneer:** Forty-six. The piano. Does the gentleman play?
+
+**Carter:** Just the lottery.
+
+*The whole room laughs.*
+
+**Director:** It’s forty-four. I had one letter on the wrong side.
+
+**Carter:** *(whispers)* ONE letter? You almost bought me a PIANO!
+
+### B. Lot 54 · *has a family history*
+
+**Auctioneer:** Fifty-four. The clock. It has not worked since 1911.
+
+**Carter:** Neither has my uncle.
+
+**Director:** Forty-four, Carter. I missed the X.
+
+**Carter:** *(whispers)* How do you miss an X? Half my family SIGNS with an X!
+
+### C. Lot 64 · *not scared*
+
+**Auctioneer:** Sixty-four. The crocodile. How wonderful. Nobody ever wants him.
+
+**Carter:** *(whispers)* Why’s it lookin’ at me?
+
+**Director:** You just bid on him. It’s forty-four.
+
+**Carter:** I ain’t scared of no stuffed crocodile.
+
+*He moves one chair over.*
+
+### Time runs out · *ear infection*
+
+**Auctioneer:** Sir. Your paddle is empty.
+
+**Carter:** So’s my EAR!
+
+*Everybody turns round.*
+
+**Carter:** …Infection.
+
+**Director:** Forty-four.
+
+### After any of these
+
+**Carter:** SIXTY million! For forty-four!
+
+**Auctioneer:** For sixty, sir, I can reopen.
+
+**Director:** That was the budget until 2040.
+
+*Sold. The other bidder pushes the bed right out of the room.*
+
+### A. Lot 46 · *on his last heart, lives on the fifth floor*
 
 **Auctioneer:** Do come up.
 
@@ -892,7 +949,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 *There doesn’t need to be.*
 
-### B. Lot 54 · *has a phone*
+### B. Lot 54 · *on his last heart, has a phone*
 
 **Auctioneer:** Think quick.
 
@@ -906,7 +963,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Anybody got the time?
 
-### C. Lot 64 · *sees a bag*
+### C. Lot 64 · *on his last heart, sees a bag*
 
 **Auctioneer:** He’s usually asleep.
 
@@ -928,7 +985,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Hey! HEY! I PAID for that!
 
-### Time runs out · *asks what it cost*
+### Time runs out · *on his last heart, asks what it cost*
 
 **Auctioneer:** Going, going… gone.
 
@@ -936,7 +993,7 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 
 **Carter:** Nice ring. What’d that run you?
 
-## 15. After the last question
+## 15. From lot XLIV to the Moon
 
 ### 15.1 The chase
 
@@ -951,3 +1008,459 @@ All his hearts are at stake here, so every mistake is a death. 10 seconds to ans
 **Guard:** No running in the museum!
 
 **Carter:** Tell HIM!
+
+### 15.2 The coatroom
+
+*The squeaking stops around the corner. A coatroom full of fur coats and sports bags. A police captain watches the exit. No buyer, no bed.*
+
+**Carter:** Where’d he go? It’s a BED. How do you hide a BED?
+
+**Director:** I think he checked it.
+
+*A brass machine on the counter lights up: ITEM 13. ONE COAT, KING SIZE. LOST YOUR TICKET? ANSWER THE SECURITY QUESTION.*
+
+**Carter:** As a COAT?
+
+## 16. Question: Which sport did an astronaut play on the Moon in 1971?
+
+15 seconds to answer.
+
+### A. Baseball · *no yelling*
+
+**Carter:** Baseball. What else is there?
+
+**Captain:** It was golf, sir.
+
+**Carter:** GOLF?
+
+**Captain:** He had a very long drive.
+
+**Carter:** *(whispers)* They got a whole MOON, and they pick the one sport with no yellin’.
+
+### B. Golf (the right answer)
+
+**Carter:** Golf. On the moon. I can’t get a tee time in Yonkers.
+
+*Ding. The golf bags part. The bed rolls out, with the buyer crouched behind it.*
+
+### C. Tennis · *caught in the middle*
+
+**Carter:** Tennis.
+
+**Captain:** Against whom?
+
+**Carter:** *(whispers)* Yeah. Against WHO?
+
+**Director:** There were two of them up there.
+
+**Captain:** It was golf, sir.
+
+**Carter:** *(whispers)* Don’t argue with ME. Argue with the COP!
+
+### D. Bowling · *was winning that one*
+
+**Carter:** Bowling.
+
+**Captain:** On the Moon, sir, the ball weighs less than three pounds.
+
+**Carter:** So it’s EASIER.
+
+**Captain:** It was golf.
+
+**Carter:** *(whispers)* I had him. Did you hear that? I almost had him.
+
+### Time runs out · *a whole agency*
+
+**Carter:** Come on, come on.
+
+*The machine: STILL THERE?*
+
+**Captain:** Golf, sir. Everybody knows that.
+
+**Carter:** *(whispers)* You hear that? EVERYBODY. A whole agency, and nobody down there watches GOLF?
+
+### After any of these
+
+*The captain holds a badge up to the machine. Ding. The golf bags part, and there is the bed, with the buyer behind it.*
+
+### A. Baseball · *on his last heart, out of the park*
+
+*PLAY BALL. A bag of bats swings off the rail and sends him out through the skylight. Barcelona glitters below.*
+
+**Carter:** That’s outta the PARK!
+
+*HOME RUN. The roof comes back.*
+
+### C. Tennis · *on his last heart, not a coat*
+
+*NEW BALLS, PLEASE. A net drops over him, and a hook on the coat rail takes it along.*
+
+**Carter:** Hey! HEY! I’m not a COAT!
+
+*The hatch closes behind him. A ticket sticks to the lens: UNCLAIMED.*
+
+### D. Bowling · *on his last heart, works with dark*
+
+*STRIKE. Ten balls roll under his feet. He slides into an open crate, and the lid falls shut.*
+
+**Carter:** Okay. It’s dark. I can work with dark.
+
+*Two yellow eyes open beside him.*
+
+**Carter:** …Tell me that’s a bag.
+
+### Time runs out on his last heart · *still thinking*
+
+*SESSION EXPIRED. The steel shutter comes down. He leans in under it.*
+
+**Carter:** No, no, no! I’m still THINKIN’!
+
+*Clang.*
+
+## 17. From the Moon to Africa
+
+### 17.1 Got him
+
+*The buyer bolts. The captain cuts him off, badge out. Hands up.*
+
+**Buyer:** NOBODY knows that one!
+
+**Carter:** It’s GOLF, you moron. Everybody knows that.
+
+*He gets behind the bed and pushes. One wheel squeaks all the way to the freight elevator.*
+
+### 17.2 The curb
+
+*Ding. The street, the red carpet. The Curator stands next to her black car, in a red collar and a big ring.*
+
+**Curator:** That is not paid for. It stays.
+
+**Captain:** And you are, sir?
+
+**Carter:** Vanderschnoot. Cornucopia. I’m loaded.
+
+*His cover passport lands on your desk. American. Occupation: none.*
+
+**Captain:** Your payment is still clearing. The bank has one security question, for Americans.
+
+**Carter:** Finally. One I can do.
+
+## 18. Question: Which U.S. state is closest to Africa?
+
+15 seconds to answer.
+
+### A. Florida · *the most American*
+
+**Carter:** Florida. It’s practically there already.
+
+**Captain:** It is Maine, sir.
+
+**Curator:** He is not even American.
+
+**Carter:** Lady, I’m from the BRONX. I’m the MOST American!
+
+### B. North Carolina · *sticks out*
+
+**Carter:** North Carolina.
+
+**Captain:** Why North Carolina, sir?
+
+**Carter:** *(whispers)* Why North Carolina?
+
+**Director:** It sticks out.
+
+**Carter:** It sticks out.
+
+**Captain:** Maine sticks out further.
+
+**Carter:** *(whispers)* You know what else sticks out? ME. Right NOW.
+
+### C. New York · *don’t tell his mother*
+
+**Carter:** New York. Everything’s closest to New York.
+
+**Captain:** It is Maine, sir.
+
+**Carter:** What’s Maine got that New York don’t?
+
+**Director:** Africa.
+
+**Carter:** Nobody tells my mother about this.
+
+### D. Maine (the right answer)
+
+**Carter:** Maine.
+
+**Captain:** Cleared. Most people say Florida.
+
+**Carter:** Most people are idiots.
+
+### Time runs out · *it’s a big country*
+
+**Captain:** Sir? It is your own country.
+
+**Carter:** It’s a BIG country! You know how many of ’em there are?
+
+**Captain:** Fifty.
+
+**Carter:** *(whispers)* There’s FIFTY?
+
+**Captain:** And it is Maine.
+
+### After any of these
+
+*The reader on the captain’s belt chirps.*
+
+**Captain:** Never mind. The receipt just came through. It is all yours.
+
+*The Curator gets into her car without a word.*
+
+### A. Florida · *on his last heart, finds a palm tree*
+
+*The Curator yanks the bed away from him. He grabs the potted palm to stay on his feet, and it tips.*
+
+**Carter:** See? Palm tree. FLORIDA!
+
+*The pot comes down.*
+
+### B. North Carolina · *on his last heart, first in flight*
+
+*A magnet on a harbor crane takes the bed. He is still holding on.*
+
+**Carter:** Hey! I’m ATTACHED to this!
+
+*The crane swings them both out over the crusher.*
+
+**Director:** North Carolina. First in flight.
+
+### C. New York · *on his last heart, calls a cab*
+
+*The Curator’s car backs up to get the bed. He steps into the road and raises a hand.*
+
+**Carter:** TAXI!
+
+*It doesn’t stop.*
+
+**Carter:** Just like home.
+
+### Time runs out on his last heart · *takes a seat*
+
+**Curator:** You look tired, Mr. Vanderschnoot. Do sit down.
+
+*She holds the car door open. He gets in, still thinking.*
+
+**Carter:** Thanks. Nobody ever…
+
+*Click. There is no handle on the inside.*
+
+**Carter:** …Is it Florida?
+
+## 19. From Africa to Scotland
+
+### 19.1 The ride home
+
+*The valet brings his car back. The bed is tied to the bumper with a velvet rope. Carter walks once around the car and looks for scratches.*
+
+**Carter:** Not a scratch. Good man.
+
+*He gets in and turns the key. The radio comes on.*
+
+**Radio:** Midnight in Barcelona, and this is the Midnight Quiz! Next caller plays for a toaster!
+
+**Carter:** I could use a toaster.
+
+**Director:** Carter. No.
+
+*He is already dialing.*
+
+**Radio:** Caller, you’re on the air! What is the national animal of Scotland?
+
+**Carter:** *(whispers)* They got animals?
+
+## 20. Question: What is the national animal of Scotland?
+
+15 seconds to answer. He is live on the radio. This one stands where the tire pressure question was.
+
+### A. The Highland cow · *famous now*
+
+**Carter:** The cow. The one with the hair.
+
+**Radio:** A cow! No, my friend. It is the unicorn.
+
+**Carter:** How many people listen to this?
+
+**Radio:** Two million.
+
+**Carter:** *(whispers)* You made me say COW to two million people.
+
+### B. The red deer · *laughed at*
+
+**Carter:** Deer.
+
+**Radio:** Oh, dear.
+
+*Recorded laughter.*
+
+**Carter:** Who’s laughin’?
+
+**Radio:** It is a button, sir. And it is the unicorn.
+
+**Carter:** *(whispers)* I just got laughed at by a BUTTON.
+
+### C. The unicorn (the right answer)
+
+**Carter:** The unicorn.
+
+**Radio:** Correct! The toaster is yours!
+
+**Carter:** A whole country, and they pick the one that ain’t real.
+
+### D. The Loch Ness monster · *hung up on*
+
+**Carter:** The monster. In the lake.
+
+**Radio:** The monster is not real, sir. It is the unicorn.
+
+**Carter:** THAT’S not real EITHER!
+
+**Radio:** Next caller!
+
+**Carter:** He hung up on me. For a UNICORN.
+
+### Time runs out · *dead air*
+
+**Radio:** Caller? Are you still there?
+
+**Carter:** I’m thinkin’!
+
+**Radio:** On the radio, sir, we call that silence. It is the unicorn.
+
+**Carter:** *(whispers)* Two million people just heard me BREATHE.
+
+### A. The Highland cow · *on his last heart, moo*
+
+*The radio plays a cow, as loud as it goes. He jumps, and his foot lands on the gas. A wall. The airbag fills the lens.*
+
+**Carter:** *(into the airbag)* Moo.
+
+**Radio:** And we have lost the caller.
+
+### B. The red deer · *on his last heart, not a deer*
+
+*He hangs up and pulls out. A truck full of carousel animals stops short in front of him. A wooden unicorn looks him in the eye.*
+
+**Carter:** That’s not a deer.
+
+*The horn comes through the windshield.*
+
+### D. The Loch Ness monster · *on his last heart, goes and looks*
+
+*He gets out and looks for it over the harbor rail. Behind him, the bed comes loose.*
+
+**Director:** Carter, behind you.
+
+**Carter:** You see it TOO?
+
+*Splash.*
+
+### Time runs out on his last heart · *takes a deep breath*
+
+**Radio:** One last chance, caller! Take a deep breath!
+
+*He takes one, and holds it. His face sinks onto the horn. HOOOONK.*
+
+**Radio:** That is not an animal, caller.
+
+## 21. From Scotland to Al Capone
+
+### 21.1 Five minutes
+
+**Director:** You’re not towing a bed through Barcelona. A van’s coming. Stay with it.
+
+*He climbs out. The car and the bed stay at the curb, under a street lamp.*
+
+**Carter:** How long?
+
+**Director:** Twenty minutes. Don’t touch it.
+
+**Carter:** I been up since four. Five minutes.
+
+**Director:** Carter. It’s evidence.
+
+**Carter:** It’s a BED.
+
+*He lifts the lid and lies back. Stars. His eyes close. Click. He wakes up under a closed lid. A green panel lights up: LOCKED. SECURITY QUESTION. THE PUNISHMENT FITS THE CRIME.*
+
+**Carter:** Even the FURNITURE’S got questions!
+
+**Director:** Carter. This is the one that counts.
+
+## 22. Question: Which crime got Al Capone 11 years in prison?
+
+10 seconds to answer. All his hearts are at stake, so every mistake is a death.
+
+### A. Murder · *didn’t order that*
+
+*AS YOU WISH. Every tube flares up at once.*
+
+**Carter:** That wasn’t an ORDER!
+
+*White.*
+
+### B. Bootlegging · *knows his gin*
+
+*CHEERS. Clear liquor rises past his ears.*
+
+**Carter:** Is that GIN?
+
+*It closes over the lens.*
+
+**Carter:** *(bubbling)* That’s GOOD gin.
+
+### C. Tax evasion (the right answer)
+
+**Carter:** Taxes? ELEVEN years?
+
+**Carter:** *(quietly)* Remind me to call my accountant.
+
+*The panel: WELCOME BACK. The Director goes very quiet.*
+
+**Carter:** What’s it mean, BACK?
+
+### D. Bank robbery · *wants a lawyer*
+
+*GETAWAY DRIVER. The brake lets go, the rope snaps, and the wheel squeaks faster and faster down the hill.*
+
+**Carter:** I want a LAWYER!
+
+*The pier runs out.*
+
+### Time runs out · *waits for you*
+
+*TRY AGAIN IN 24 HOURS. The fan stops. One after the other, the tubes go dark.*
+
+**Carter:** Twenty-four HOURS?
+
+*His breath fogs the lens.*
+
+**Carter:** You better still be there.
+
+## 23. The end
+
+### 23.1 The bed starts
+
+*The dial runs backward. −450. −3,200. −12,000.*
+
+**Director:** Carter, get off the merchandise.
+
+**Carter:** I’m TRYIN’! It says minus twelve thousand. Is that hot?
+
+*The tubes twist into a pinhole. Day and night tumble past, with a plug, one flip-flop, a fur coat and tanning goggles.*
+
+**Director:** Carter? Car…
+
+*A snowy forest at sunrise. The hum stops. Nothing moves.*
+
+**Carter:** …The hell is this? JERSEY?
+
+*Black. Lot 13: recovered. Agent Carter: out of range.*
