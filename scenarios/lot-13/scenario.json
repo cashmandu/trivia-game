@@ -1731,7 +1731,13 @@
           ]
         },
         {"move":"pose","thing":"guard","pose":"palm"},
-        {"speaker":"guard","line":"That’s it! I’ve had it with you Americans!"},
+        {
+          "together": [
+            {"speaker":"guard","line":"That’s it! I’ve had it with you Americans!"},
+            {"inOrder":[{"pause":0.4},{"move":"reach","thing":"left arm","inFront":[-0.25,-0.055,0.44]},{"pause":0.3},{"move":"reach","thing":"left arm","inFront":[-0.24,-0.08,0.45]}]},
+            {"inOrder":[{"pause":0.55},{"move":"reach","thing":"right arm","inFront":[0.25,-0.05,0.44]},{"pause":0.3},{"move":"reach","thing":"right arm","inFront":[0.24,-0.075,0.45]}]}
+          ]
+        },
         {"move":"pose","thing":"guard","pose":"stand"},
         {
           "together": [
@@ -1912,7 +1918,7 @@
         {
           "together": [
             {"move":"drop","thing":"melted ice"},
-            {"inOrder":[{"pause":0.36},{"together":[{"sound":"audio/ice-drips.mp3"},{"move":"hide","thing":"melted ice"}]}]},
+            {"inOrder":[{"pause":0.36},{"together":[{"sound":"audio/ice-drips.mp3"},{"move":"burst","at":[-12.77,0.02,16.43],"color":"#cfe9f2","form":"drop","count":14,"size":0.012,"speed":1.1,"wet":true},{"move":"hide","thing":"melted ice"}]}]},
             {
               "inOrder": [
                 {"pause":0.3},
@@ -1944,7 +1950,7 @@
             }
           ]
         },
-        {"speaker":"baroness","line":"Should we tell him about the ice, darling?"},
+        {"together":[{"speaker":"baroness","line":"Should we tell him about the ice, darling?"},{"inOrder":[{"pause":0.6},{"move":"reach","thing":"right arm","inFront":[0.25,-0.03,0.4],"turn":-14},{"pause":0.3},{"move":"reach","thing":"right arm","inFront":[0.25,-0.01,0.4],"turn":-20}]}]},
         {"together":[{"move":"reach","thing":"right arm","away":true},{"speaker":"baron","line":"Nobody told grandfather."}]},
         {
           "together": [
