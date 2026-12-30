@@ -32,7 +32,8 @@ export default {
       camera.at = [between(from.at[0], to[0], moved), between(from.at[1], to[1], raised) - settings.down * low, between(from.at[2], to[2], moved)];
       const [turned, over] = [smooth(part(now, 0, first)), smooth(part(now, last, seconds))];
       camera.yaw = from.yaw + turn * turned + aside.yaw * over;
-      camera.pitch = between(from.pitch, 0, turned) + aside.pitch * over - FEET * low;
+      if (!stage.room.lifelike) camera.pitch = between(from.pitch, 0, turned) + aside.pitch * over - FEET * low;
+      else camera.pitch = between(between(from.pitch, -FEET, turned), aside.pitch, over); // from whatever they looked at down to their step, and only then up, not up in between
     };
   },
 };

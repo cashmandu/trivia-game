@@ -51,8 +51,7 @@ In every room that is `lifelike`, `engine/lifelike.js` works out what a neck, a 
 | When | What the view does | At most |
 | --- | --- | --- |
 | She stops, sits down or stands up | Sinks and nods forward, and comes back within half a second | About 3 cm and 1.2 degrees after a walk, 5 cm and 2 degrees after a run |
-| The car brakes or goes round a bend | Tips forward, and leans into the bend with her head | 1.7 degrees when she brakes hard, 1.4 in the swing to the curb |
-| The road | A small push every 5 to 14 metres, stronger the faster she drives | 4 mm |
+| The car goes round a bend | Leans into the bend with her head, over and back once. **Nothing else moves the view in a car:** no bumps in the road, no nod as it brakes, no breath. Against a dashboard that stands still, each of them looks like a bounce, and Cashus wants none | 3.5 degrees in the turn off the avenue |
 | Something falls, breaks, goes off or slams within 9 metres | One short jolt away from it, over after a third of a second. Several at once are one | 1.5 degrees |
 | She runs into a bend | Leans into it | 2 degrees |
 | She stands about | Breathes, half a pixel up and down. The picture is only moved for that and not drawn again | 0.12 degrees |

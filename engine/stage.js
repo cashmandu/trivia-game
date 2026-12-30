@@ -513,6 +513,7 @@ function makeThing(name, def) {
     gears: def.gears ?? null, // for the needle of a rev counter, the kilometres an hour at which the car changes up out of each gear
     covers: def.covers ?? null, // [width, depth] of the ground it keeps in shadow, for what stands on parts of its own
     inside: def.inside ?? null, // where in it the light outside hardly gets: { outline, letsIn }
+    rests: null, // for a wheel or a needle that a drive turns, its "roll" before that
     ride: newRide(def), // how its body gives, for a car with springs, what hangs and what lies loose
     carried: null, // what it goes along with
     velocity: null, // metres a second, once it has been launched
@@ -532,6 +533,7 @@ function makeThing(name, def) {
     pose: 'stand',
     idle: def.idle ?? false, // breathes and shifts about while standing still
     settles: def.settles ?? 0, // seconds they stand before they glance aside, after they walked, spoke or posed
+    calmFrom: null, // and when those are over
     stride: def.stride ?? null, // metres of ground a step covers in the pictures of them walking
     pace: def.pace && [def.pace].flat(), // metres a second they walk and hurry, so that their legs go at a natural rate
     eyes: def.eyes ?? null, // where the eyes are on "art"

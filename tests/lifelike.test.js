@@ -48,17 +48,18 @@ test('the view sinks and nods as they stop, and is quite still after that', () =
   assert.deepEqual([felt.at(-1).at, felt.at(-1).lean, felt.at(-1).pitch], [[0, 0, 0], 0, 0]);
 });
 
-test('in a car they tip forward when it brakes, and lean into the bends', () => {
+test('in a car they lean into the bends, and nothing bounces: not the road, not the brakes and not their breath', () => {
   const drive = (way) => {
     const stage = stageWith({ things: { car: { ...CAR } } });
     stage.carry('camera', 'car');
     return play(stage, { move: 'drive', thing: 'car', ...way }, 2);
   };
-  const straight = drive({ to: [0, 60] });
-  assert.ok(least(straight.slice(-60), ({ pitch }) => pitch) < -0.3);
+  for (const { at, pitch, lean, shift } of drive({ to: [0, 60] })) assert.ok([...at, pitch, lean, shift].every((value) => Math.abs(value) < 1e-9));
   const right = drive({ to: [30, 40], via: [[0, 25]] });
   assert.ok(most(right, ({ lean }) => lean) > 0.3 && most(right, ({ lean }) => lean) < 4);
-  assert.ok(most(straight, ({ bump }) => bump) >= 3, 'and the road is not quite even');
+  const leans = right.map(({ lean }) => lean);
+  assert.ok(Math.min(...leans.slice(leans.indexOf(Math.max(...leans)))) >= 0, 'over and back, without swinging past');
+  assert.ok(right.every(({ at, pitch }) => at[1] === 0 && pitch === 0), 'and never up or down');
 });
 
 test('a bang nearby is a short jolt, one far away is none, and twenty at once are one', () => {

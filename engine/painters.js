@@ -52,7 +52,10 @@ export class Painters {
     const now = this.turn - this.behind;
     if (now > this.cleared && !this.finished.has(now) && ++this.late === PATIENCE) this.behind = Math.max(this.behind, MOST_BEHIND);
     const due = [...this.finished.keys()].filter((turn) => turn <= this.turn - this.behind);
-    if (due.length) this.surface.pixels = this.finished.get(Math.max(...due));
+    if (due.length) {
+      this.shown = Math.max(...due);
+      this.surface.pixels = this.finished.get(this.shown);
+    }
     for (const turn of due) this.finished.delete(turn);
     return this.surface;
   }
@@ -64,12 +67,13 @@ export class Painters {
       return;
     }
     this.free.push(painter);
-    if (turn > this.cleared) this.finished.set(turn, pixels);
+    if (turn > this.shown) this.finished.set(turn, pixels); // or a newer one is on the screen already, and the view would hop back
   }
 
   /** Start again from black, without the pictures that are still being drawn. */
   clear() {
     this.cleared = this.turn;
+    this.shown = this.turn; // the last picture that was shown
     this.finished.clear();
     this.surface.fill('#000000');
   }

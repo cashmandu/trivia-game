@@ -469,7 +469,7 @@
                   "together": [
                     {"sound":"shared/sounds/door-open.mp3"},
                     {"move":"unlatch","thing":"driver door","by":"left arm","handle":"inside handle","lean":0.75},
-                    {"inOrder":[{"pause":1.15},{"move":"duck","to":"beside the car"}]}
+                    {"inOrder":[{"pause":1.15},{"move":"duck","to":"beside the car","look":[2.82,1.0,-7.15]}]}
                   ]
                 }
               ]
@@ -479,7 +479,7 @@
         {
           "together": [
             {"move":"walk","to":[3.36,-7.62],"look":[2.82,1.0,-7.15]},
-            {"inOrder":[{"pause":0.7},{"move":"reach","thing":"left arm","to":[0.48,1.06,0.14],"on":"driver door","pose":"grip"}]}
+            {"move":"reach","thing":"left arm","to":[0.48,1.06,0.14],"on":"driver door","pose":"grip"}
           ]
         },
         {

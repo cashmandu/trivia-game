@@ -29,27 +29,24 @@ function play(stage, beat, after = 0, each = () => {}) {
 }
 const near = (a, b, by, text) => assert.ok(Math.abs(a - b) < by, `${text}: ${a} is not ${b}`);
 
-test('a car with springs leans back as it sets off, dips as it brakes, and then stands level', () => {
+test('a car stays level as it sets off, brakes and goes up a curb: nothing bounces while it drives', () => {
   const stage = stageWith({ car: { ...CAR, springs: true } });
   const { ride } = stage.thing('car');
-  const leans = [];
-  play(stage, { move: 'drive', thing: 'car', to: [0, 40] }, 6, () => leans.push(ride.pitch));
-  assert.ok(Math.max(...leans.slice(0, 40)) > 0.5, 'its nose comes up');
-  assert.ok(Math.min(...leans.slice(40)) < -0.5, 'and goes down');
-  assert.ok(Math.max(...leans.map(Math.abs)) < 3.7, 'but only so far');
-  assert.equal(leans.at(-1), 0, 'and it is quite still in the end');
+  play(stage, { move: 'drive', thing: 'car', to: [0, 0.15, 40] }, 6, () => assert.deepEqual([ride.pitch, ride.roll, ride.up], [0, 0, 0]));
 });
 
 test('a car leans out of a bend while its wheels stay on the road', () => {
   const wheel = { shape: 'model', model: 'wheel', size: [0.7, 0.7, 0.2], on: 'car', part: 'wheel', at: [0.9, 0, 1.4], facing: 'east' };
   const stage = stageWith({ car: { ...CAR, springs: true }, wheel, mirror: { ...wheel, part: undefined, at: [0.9, 1, -0.6] } });
-  let most = 0;
-  play(stage, { move: 'drive', thing: 'car', via: [[0, 10]], to: [12, 18], hurry: true }, 0, () => {
+  const leans = [];
+  play(stage, { move: 'drive', thing: 'car', via: [[0, 10]], to: [12, 18], hurry: true }, 2, () => {
     const { ride } = stage.thing('car');
-    most = Math.max(most, ride.roll);
+    leans.push(ride.roll);
     near(place(stage.thing('wheel'), [0, 0.35, 0], stage.camera)[1], 0.35, 1e-9, 'the middle of the wheel');
   });
+  const most = Math.max(...leans);
   assert.ok(most > 1, 'a bend to the right presses it over to the left, which is the right as seen from its front');
+  assert.ok(Math.min(...leans.slice(leans.indexOf(most))) >= 0, 'and it comes back without swinging past');
 });
 
 test('a car that something bangs against rocks, and one without springs does not', () => {

@@ -88,7 +88,7 @@ Newer than most of the game, so older scenes don't use it yet. All of it works i
 - **Dark patches under people's feet** (`soles`), so they stand on the floor and not over it.
 - **A view with a body** (`lifelike`), in all of Lot 13: Carter's weight, the car, bangs, her breath and bright light [show in the view](../moves/README.md#what-her-body-does-to-the-view).
 - **The light of a film** (`cinematic`), in all of Lot 13: soft shade in corners and under things, people with a round side, halos round lamps, beams of spotlights, and darker, cooler places where no lamp reaches. Its lamps shine as real ones do: only the way they point, from the bulb, weaker the further away, and back off the place where the beam lands.
-- **Weight:** cars that sink on their springs, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
+- **Weight:** cars that lean over in a bend, things that dangle from a hand, curtains that gather, wheels that slip, cloth that comes off a roller and wraps somebody up (`bundle`).
 - **What Carter holds** is a flat picture with a hand round it: keys, key card, auction paddle and banana. There is a purse too that can be opened, felt about in and shut (a stand-in, which no scene shows now).
 - **Carter's hands** close round door levers, wheels and small things, and her arms follow her shoulders.
 - **People** turn through their side views, run, and look back over a shoulder. The picture of a walk follows the real angle to Carter, half-turned ones included (`approach`, `depart`).
