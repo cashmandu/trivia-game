@@ -215,6 +215,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `sink` | A thing drops straight down. Leave out `thing` to drop the person on the feed. Negative `metres` lift gently |
 | `tumble` | The person on the feed is knocked down, or rolls down the stairs. For a shot or a punch from the front, `"turns": 0, "headBack": 40, "facing": 88` throws the head back at once, and they land on their back looking straight up |
 | `keel` | The person on the feed slides off to one side, tips over and lands lying on that side, so the view ends up sideways. `look` is what they lie looking at |
+| `behead` | The head of the person on the feed comes off, by a sword or a guillotine: it slides to one side by `slip` metres, drops, bounces once and rolls from one ear to the other, `to` a place, where it lies and `look`s at something. Never let it look back at the body. A pause before it is what makes it: nobody has noticed yet |
 | `rise` | The person on the feed gets up again after `tumble`, `keel` or `sink`: they push themselves up, look at the floor and stand. `to` is a step away at most, `look` what they face then |
 | `open`, `shut` | Doors and lids. `amount` 0.1 opens only a crack. `falls` is for a heavy lid that drops open once it is past the top, `springs` for one that flies open, and `hits` for a door with something in its way. A slammed door rocks the car it belongs to: `rocks` 0.1 lets it click shut softly instead, and 0 leaves the car still |
 | `burst` | Rubble, splinters, sparks or gore. `"wet": true` makes drops that are gone where they land, `lasts` is how many seconds sparks glow, `bounces` 0.6 is for gravel and `streaks` draws what flies fast as lines. `"form": "strip"` with `flutters` 1.1 is shredded paper: the air stops it, and it sinks and turns over. `"form": "shard"` is breaking glass, whose splinters spin and flash |
@@ -337,7 +338,7 @@ A thing has a `size` of `[width, height]`, a place `at` the middle of its base, 
 | `hinge` | What it turns round on `open`: its `left` edge, like a door, or its `back` edge, like a lid, where `swing` 100 is a little past upright |
 | `swing` | How far something with a `model` or `panel` turns on `open`, in degrees. Less than 0 is towards whoever stands in front of it |
 | `gathers` | `left` or `right`, for a `panel` with the `model` of a curtain. `open` then draws it to that side, seen from its front, where its folds go into a few wide pleats, and its hem swings after it. `shut` draws it back |
-| `glow` | Ignores the room's light. For lamps, screens and windows |
+| `glow` | Ignores the room's light. For lamps, screens and windows, and for ice, wax or milky glass, which light goes through: with the room's light alone, the side away from the lamps looks like steel. What glows dazzles, so make its colors about a third darker than they should look, and paint light and shade as parts of their own |
 | `light` | Makes it a lamp. See [Light and shadow](#light-and-shadow) |
 
 ## Art

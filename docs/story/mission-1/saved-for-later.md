@@ -196,6 +196,48 @@ No timer. The room freezes. The clue is the lamp itself, which stays lit on the 
   - He gives her the key card, as after the right answer.
 - **Her last heart:** He fires, and it all happens at once: the bright muzzle flash, her blood and the breaking glass on the lens, and her head is thrown back. She goes over backwards and lands on her back, looking up at the ceiling of the lobby. Concierge: "Next, please."
 
+### How much did they spend in total?
+
+*Lot 13 had it until 30 December 2026, when Cashus wanted "a completely different question" for the baron and the baroness. It is the Titanic now. The original still asks it, with other words. Everything it had is in Git: `git show 4a952fc:scenarios/lot-13/scenario.json`, under `the couple`, with `their frame` in `stage.json` and `takes/the-other-way-up.json`.*
+
+**Baroness:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
+
+**Baron:** Thirty for the Pollock. We’ve hung it all four ways. It’s no help.
+
+**Baroness:** And half a million for the frames. *(to Carter)* You, dear. Add that up.
+
+**Carter:** *(whispering to the Director)* What am I, a cash register? Director. Go.
+
+**How much did they spend in total?** 15 seconds. With a heart left, the story goes on whatever the answer.
+
+- **A. $70.5 million** (correct). Director: "Seventy and a half million."
+  - Carter: "Seventy and a half. Did it in my head."
+  - Director: "In whose head?"
+  - Baroness: "The half is for the frames. They’re the only part we understand."
+- **B. $70 million**. Director: "Seventy million."
+  - Carter: "Seventy million. Who’s next?"
+  - **With a heart to spare:** Baroness: "Seventy and a HALF, dear." *That costs a heart.* "How sweet. It almost counted."
+    - Baron: "Give it a cracker, darling." Carter: "I’ll give YOU a cracker!" Baron: "Look. It repeats things."
+    - Carter, to the Director: "You forgot the FRAMES! Who’s the idiot here, me or you?" Director: "Yes."
+- **C. $75 million**. Director: "Seventy-five million."
+  - Carter: "Seventy-five million. Easy."
+  - **With a heart to spare:** Baron: "Seventy and a half. He’s lost, darling. Speak slowly." *That costs a heart.*
+    - Baroness: "WHERE. ARE. YOU. FROM?" Carter: "THE BRONX!" Baroness: "Oh, you poor thing."
+    - Carter: "What’d she say about the Bronx?" Director: "Let it go." Carter: "I’m not lettin’ it go. I’m savin’ it."
+- **D. $120 million**. Director: "A hundred and twenty million."
+  - Carter: "Hundred and twenty million."
+  - **With a heart to spare:** Baron: "It was seventy and a half. Darling, sell him something. Quickly." *That costs a heart.*
+    - Carter: "Excuse me one second." *He turns away from them, and says sweetly:* "Hi. How’s your night? You comfortable? You got a good chair?" Director: "Carter…" Carter: "FIFTY MILLION OFF?!" *He turns back.* "Sorry. My mother."
+- **Time runs out, with a heart to spare.** Carter: "Okay. Carry the one…" *He counts on his fingers.*
+  - Baron: "He has run out of fingers, darling." *That costs a heart.* Baroness: "Seventy and a half, dear. Would you like to sit down?"
+  - Carter: "I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?" Director: "I do." Carter: "So USE it!"
+- **The last heart, after a wrong total.** Baroness: "He must be very rich. You have to see what half a million gets you. Stand there."
+  - Carter steps up into the empty gold frame, which is the front of a box of red velvet, and looks out of it like a portrait. Its clamps close, and the frame turns with him by a quarter.
+  - Baron, his head on one side: "Hm." Another quarter, and Carter is upside down. Baron: "No. Still no help."
+  - Carter: "All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!" *One more turn.*
+- **The last heart, when time runs out.** Carter: "Carry the one… carry the… ow." *His hand goes to his chest, and he goes down. The two of them lean over him.*
+  - Carter: "…Seventy… and a half." Baroness: "There we are, dear." Baron: "Numbers, darling. They get everyone in the end."
+
 ### Who has more bones?
 
 *Cashus's idea of 29 December 2026: "a question with 2 choices but its a fast question, and one of the room looks like a normal room, but the lights flicker and enough turn off to make it super dark and scary, and then something absolutely terrifying happens to carter resulting in death." It was built for the Dalí doors, never merged, and taken out the same day, because Cashus wanted that place the way Granite made it. It fits any two doors.*
@@ -351,7 +393,15 @@ Cashus goes through the new script line by line. These came out on 29 December 2
 - **From the key card to the elevator.** **Concierge:** If you see anyone suspicious, do let us know. **Carter:** Guy with the mustache. I’m tellin’ you. **Director:** You’re old money now. Never ask what anything costs. **Carter:** How much you think this elevator cost? **Director:** Carter. **Carter:** I’m just askin’. And on the way up: **Director:** Buy Lot 13 before somebody worse does. **Carter:** Worse than ME? **Director:** Barely.
 - **The man in the purple suit.** **Guest:** Sir, you look absolutely ravishing tonight. **Carter:** It’s a rental. What do you want? And after the wrong answers: **Carter:** Yeah? I mistook you for a grape. **Guest:** The staff entrance is downstairs. **Carter:** I just got thrown out by a GRAPE! **Director:** Keep your voice down. You’re undercover. **Carter:** As what, a moron? **Director:** And nobody suspects a thing. Or: **Carter:** You hear this guy? That’s what it sounds like when a person opened a BOOK once. **Director:** He insulted you. **Carter:** He insulted YOU. I just said it out loud. Or: **Carter:** *(quietly)* I liked him. We had somethin’. And you ruined it.
 
-Those up to the concierge were in the game: `git show 1bed82d:scenarios/lot-13/scenario.json`, under `his cover name`, `a crown, huh`, `whatever it takes`, `the lobby` and `reception`. The others only ever stood in the script: `git show ba9a47e:workshop/script-page/lot-13.txt`.
+And on 30 December 2026, up to the couple:
+
+- **With the valet.** *(a finger in front of his nose, standing still)* Carter stops for nobody now. The valet wore an orange jacket.
+- **At the reception.** After "I asked for your NAME, sir.": "Most of our guests know that one." After "Carter, the name.": **Carter:** You hear somethin’? I don’t hear nothin’. When time ran out: **Concierge:** Your name, sir. It is usually the easy one.
+- **The man in the purple suit.** **Carter:** My cousin got thrown outta there twice. After the right country: **Carter:** How much? **Director:** Carter. **Carter:** Just askin’. When time ran out: **Guest:** Ljubljana is in Slovenia. How is your villa in there? Cozy? Both deaths ended against the elevator: the bell rang, and the elevator said "Going down." In the one after a wrong country Carter went on: *(That country.)* It was right THERE, you son of a… In the other: **Guest:** Sir? I would move, sir. **Carter:** Not NOW. **Director:** Slovenia.
+- **At the banana.** **Director:** You ate it before you asked me. **Carter:** I was HUNGRY! And: **Carter:** Five. Final offer. When time ran out: **Guard:** That is six point two MILLION dollars, and you are FINISHING it! **Carter:** You see? You see what happens when you don’t talk to me?
+- **The peel and the brass post,** the death at the banana for one day. *Carter walks off, right onto the banana peel, and grabs the brass post of the velvet rope to steady himself. For a moment it holds. Then it comes along.* He lay on his back, and the post leaned over him. **Carter:** Director. Tell my mother it was a shark. *It came down, with its heavy foot first.* In the other death there he asked "How… much?", and "Six point two million." did it.
+
+Those up to the concierge were in the game: `git show 1bed82d:scenarios/lot-13/scenario.json`, under `his cover name`, `a crown, huh`, `whatever it takes`, `the lobby` and `reception`. The others of the first day only ever stood in the script: `git show ba9a47e:workshop/script-page/lot-13.txt`. Those of 30 December were all in the game: `git show 4a952fc:scenarios/lot-13/scenario.json`.
 
 ## Changed since the first version
 

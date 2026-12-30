@@ -27,6 +27,7 @@ Each script writes 3D models as JSON. What a model looks like inside is in [`sce
 | `lot-13/street/` | Make a palace, a street of old houses with lit rooms, a night sky with the real stars, and an asphalt street that runs on into a city: whole house fronts from a short description, and light that costs little. They run as they are, and [its README](models/lot-13/street/README.md) says what is what |
 | `lot-13/white-rooms/` | **Turn a real painting into the game's pixels** (`paintings.py`: 20 works without copyright from the Metropolitan Museum, 83 pixels to a metre, 28 colours each) and make the wall with the arches: their surrounds, double doors that fill a round top, letters that stand off the wall, slim frames, and a golden sunflower (`models.py`). `cubist.py` paints the eight pictures of the Picasso room |
 | `lot-13/globe-and-frame.py` | Make a globe with real continents as patches of a skin just above a ball, its stand with a brass ring on casters, and a picture frame that turns in a wheel. `python3 workshop/archive/models/lot-13/globe-and-frame.py scenarios/lot-13` |
+| `lot-13/ice-titanic.py` | Make a ship carved out of ice, with four funnels, masts, rows of decks and a bed of crushed ice, the round table with a cloth under it, and a bed of shrimp on ice. `python3 workshop/archive/models/lot-13/ice-titanic.py scenarios/lot-13` |
 | `lot-13/sculptures/` | Make art: the seven sculptures of the four-door room. Seams along a twisted surface, discs with round holes, ridges along a loop, stained glass. In JavaScript, and it runs as it is |
 
 ## People: `people/`
@@ -56,6 +57,8 @@ In the order they were made, so later is better.
 | `seated.py` | Seated pictures of guests who had only standing ones, cut at the hips like the bidders. It runs as it is |
 | `hand_with_card.py` | A small object put between Carter's finger and thumb, measured and not painted. It runs as it is |
 | `valet_keys.py` | New poses out of pictures that are there already: an arm from one picture on the body of another, and a calm mouth, all in the game's own pixels. It runs as it is |
+| `valet_suit.py` | Other clothes for somebody in all of his pictures: the valet’s bellhop jacket becomes a black suit with a white shirt and a tie, shaded like the jacket was, and his round cap a driver’s cap. It runs as it is |
+| `guard_katana.py` | A guard draws a sword and cuts, put together from his own pictures: the fist of his walk goes on his raised arm, and only the sword is drawn. It runs as it is |
 | `red.py` | Another colour for a uniform, and nothing else |
 | `slim.py` | A slimmer side view: takes single pixels out where nobody misses them, and leaves the rest as it was |
 
@@ -68,15 +71,17 @@ A take is worked out beforehand, one picture after the other, and the game only 
 | `concierge/` | The man at the door checks his list, lowers it and draws a pistol. The simpler one: read this first. `lot-13/` holds what is in Lot 13 now, where he stands behind the reception: `c19.py` makes his pictures, `takes_reception.py` the shot over the reception counter. `keys.py` lets him type: it bends both arms of his own picture down to the keys, and lays his forearms and hands on the counter as a picture of their own, worked out from where Carter stands. `looks.py` makes everything he does there since: his head goes up and down on one body, his right arm goes to the mouse as a panel of its own and draws the pistol, and he is seen from the side. `takes13.py` is the shot at the front door, from before he had a counter |
 | `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
 | `banana/` | Carter peels a banana off a wall and eats it, and a guard tapes up another. A thing between palm and fingers, tape that bends, a guard whose arms reach real things on the wall |
+| `katana_take.py` | Somebody draws a sword, takes a step and cuts, with the blade as a thing of its own. The shortest way to make a take by hand |
+| `ship_goes_down.py` | A ship made of ice slides off a table, falls and stands up on its bow. The shortest one, with nothing but gravity, a pivot and a landing |
 | `held-items/` | Not a take worked out in Python, but the pictures for two that are written by hand: Carter's purse with a front and an inside, the auction paddle with four numbers, and her car keys. All flat |
 
 ## The rest
 
-- `sounds/sounds.py`: sounds made by code, without recordings.
+- `sounds/sounds.py`, `sounds/blade.py`, `sounds/ice.py`: sounds made by code, without recordings.
 - `sounds/bed.py` and `sounds/bed.mjs`: the wheels of Lot 13's tanning bed, worked out from how fast it is pushed. Run them again when its way or the buyer's `pace` changes: `python3 workshop/archive/sounds/bed.py . scenarios/lot-13/audio/`.
 - `map/`: drawing the floor plan, and moving rooms and doors on it. `ground-floor.mjs` puts a second floor under it (Lot 13's street, lobby and elevator), and `picture.cjs` saves an svg as a png. `white_rooms.py` redraws Lot 13's painters' rooms and the four-door room from `stage.json`.
 - `sounds/elevator.py`: the bell, doors, hum and music of Lot 13's elevator, the card reader, the typing at the reception, and an alarm that is not in the game now. The music and the hum have to be as long as the ride: after a change of the words in "going up" run `node workshop/archive/sounds/elevator-ride-length.mjs .` and then `python3 workshop/archive/sounds/elevator.py scenarios/lot-13/audio --ride <length> --hum <moves> --only elevator-music,elevator-hum`.
 - `sounds/drive.py`: the engine, a car that rushes past, one that slows down for a corner, the blinker and pulling in at the curb for the drive in Lot 13, and for the talk after it paper that rustles and fingers that drum: `python3 workshop/archive/sounds/drive.py scenarios/lot-13/audio`.
 - `people/fingers_drum.py`: Carter’s drumming fingers, from the picture in which that hand rests on something.
 - `sounds/hearts.py`: a heart that breaks and one that comes back, and for Lot 13 the horn, the burst tire, the airbag, glass that rings and breaks, the bulls, and steps in water: `python3 workshop/archive/sounds/hearts.py .`
-- `models/lot-13/hearts.mjs`: the warning light, the airbag, the banana peel, the lock of hair and the empty elevator shaft of Lot 13's second endings.
+- `models/lot-13/hearts.mjs`: the warning light, the airbag, the banana peel, the lock of hair and the empty elevator shaft of Lot 13's second endings. Only some of them are still in the game.

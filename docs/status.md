@@ -1,15 +1,15 @@
 # What is built, planned and missing
 
-As of 29 December 2026. **Change this page in the same pull request that changes what it says.** When it disagrees with the game, the game is right.
+As of 30 December 2026. **Change this page in the same pull request that changes what it says.** When it disagrees with the game, the game is right.
 
 ## The first mission exists twice
 
 | Version | Where | Goal | State |
 | --- | --- | --- | --- |
-| **"Lot 13"**, the newest story | `scenarios/lot-13`<br>http://localhost:8080/?scenario=lot-13 | Win a tanning bed that is a time machine, which nobody says | **Playable up to the chase** after the auction, 8 questions and 3 hearts. The rest is cut for now, and [kept](story/mission-1/after-the-chase.md) |
+| **"Lot 13"**, the newest story | `scenarios/lot-13`<br>http://localhost:8080/?scenario=lot-13 | Win a tanning bed that is a time machine, which nobody says | **Playable up to the chase** after the auction, 7 questions and 3 hearts. The rest is cut for now, and [kept](story/mission-1/after-the-chase.md) |
 | "The Last Lot", the first story | `scenarios/gala`<br>http://localhost:8080/?scenario=gala | Find the buyer and stop a weapons shipment | **Playable** from start to end, 9 questions |
 
-Run `npm start`, open http://localhost:8080 and choose one. The addresses in the table go straight to it. The winning answers are C, A, B, D, B, A, B, D in Lot 13, and B, D, A, C, B, D, B, A, C in the original.
+Run `npm start`, open http://localhost:8080 and choose one. The addresses in the table go straight to it. The winning answers are A, B, D, B, C, B, D in Lot 13, and B, D, A, C, B, D, B, A, C in the original.
 
 The game opens on a start screen with a button for each folder in `scenarios/`. Reload the page to come back to it.
 
@@ -17,7 +17,7 @@ The game opens on a start screen with a button for each folder in `scenarios/`. 
 
 **Lot 13 has three hearts** since 29 December 2026. A wrong answer costs one, and only the last one kills Carter, so every disaster has two endings. Two easy questions are new, one in the car and one in the lobby. The admirer, the banana and the couple can kill her now. Without hearts the player goes back to the car, the gala or the salon. [The rules and why](decisions.md#three-hearts-in-lot-13), [how to build it](../scenarios/README.md#hearts). Any mission can have hearts, and one without them plays as it always did, the original too.
 
-**Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, tosses the keys to a valet, walks into a fancy lobby and gives a name at the reception. With the right answer there is a key card. In the elevator Carter asks the Director why he of all people was picked. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
+**Lot 13 has a beginning of its own** since 25 December 2026, and it is built. Carter gets out of the car, tosses the keys to a valet without stopping, walks into a fancy lobby and gives a name at the reception. With the right answer there is a key card. In the elevator Carter asks the Director why he of all people was picked. The doors open upstairs in the museum hall, and from there on everything is as before. In the original the concierge still stands at the front door, and behind it is the hall.
 
 **No choice of doors in Lot 13 any more** since 29 December 2026, after a design by Granite. A guard stands at the only doors, to the Dalí gallery, and lets Carter in. The Van Gogh, Picasso and Monet rooms are white now, stand open and have real paintings in them, and a hallway with two Klimts is new. Nobody goes into those four yet. [Why](decisions.md#the-dalí-doors-in-lot-13).
 
