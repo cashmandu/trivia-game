@@ -55,7 +55,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 - **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
   - Carter: "Like on my aunt Rosalie’s table at Thanksgiving."
   - Director: "Yep."
-  - Carter: "Weird."
+  - Carter: "Wacky."
 - **B. A crown of fruit and flowers**. Director: "It’s a crown of fruit and flowers."
   - Carter: "A crown, huh." Two seconds of driving. "My aunt Rosalie would put one on the table for Thanksgiving. That was a HORN. With fruit comin’ out."
   - Carter, angry: "Dumbass. How am I supposed to trust you?"
@@ -83,7 +83,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 *Carter takes the key out of the ignition, climbs out, shuts the door with the left hand and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. A valet in a black suit and a driver’s cap waits at the end of the red carpet and holds out his hand. Carter is on his way to the door already. He tosses the keys over without stopping, the valet catches them, and he says the next line while he walks past him.*
 
-**Carter:** Scratch it and your whole family’s gonna get it.
+**Carter:** Scratch it and you’re a dead man. Ya hear me?
 
 *He nods.*
 
@@ -97,7 +97,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 **Concierge** (in a language picked at random each time): Good evening sir, what is your name?
 
-**Carter:** *(whispering to the Director, looking down and away)* Was that Spanish? What he say to me?
+**Carter:** *(whispering to the Director, looking down and away)* Was that Spanish? What did he say to me?
 
 ## Question 0: the guest list
 
@@ -134,7 +134,7 @@ The clue is his computer, which has the guest list on it, although one only sees
 - **D. How old are you, sir?** Director: "He asked how old you are."
   - Carter: "No, you tell me. How old do I look?"
   - **With a heart to spare:** The concierge takes a good look. "Fifty-four." *A heart is gone.* "And I asked for your name, sir."
-    - Carter: "FIFTY-FOUR?" Director: "Carter." Carter: "Yea nah he’s wylin’" Director: "Carter, the name."
+    - Carter: "FIFTY-FOUR?" Director: "Carter." Carter, whispering: "Scumbag said I look fifty-four." Director: "Carter, the name."
 - **Time runs out.** *Carter smiles at the concierge and drums on the counter with four fingers.* Carter (through his teeth): "Any time."
   - **With a heart to spare:** Concierge: "Your name, sir. Surely you know it." *A heart is gone.*
     - Carter, turned aside, whispering: "You hear that? I’m standin’ here like I forgot my own NAME!" Director: "Did you?" Carter (mumbling): "dumb ass"

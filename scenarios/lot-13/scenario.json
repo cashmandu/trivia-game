@@ -213,7 +213,7 @@
                 {"speaker":"carter","line":"Like on my aunt Rosalie’s table at Thanksgiving."},
                 {"speaker":"director","line":"Yep."},
                 {"pause":0.3},
-                {"speaker":"carter","line":"Weird."}
+                {"speaker":"carter","line":"Wacky."}
               ]
             }
           ]
@@ -537,7 +537,7 @@
                 {"move":"reach","thing":"right arm","away":true}
               ]
             },
-            {"inOrder":[{"pause":1.35},{"speaker":"carter","line":"Scratch it and your whole family’s gonna get it."}]},
+            {"inOrder":[{"pause":1.35},{"speaker":"carter","line":"Scratch it and you’re a dead man. Ya hear me?"}]},
             {"inOrder":[{"pause":2.6},{"move":"nod","thing":"valet"}]},
             {"inOrder":[{"pause":6},{"speaker":"carter","line":"Nice place."}]},
             {"inOrder":[{"pause":7.1},{"move":"gesture","thing":"lobby guest 7"}]},
@@ -588,7 +588,7 @@
               "note": "aside, to his earpiece",
               "together": [
                 {"move":"look","at":[0.8,1.2,11.88]},
-                {"inOrder":[{"pause":0.3},{"speaker":"carter","line":"(whispers) Was that Spanish? What he say to me?"}]}
+                {"inOrder":[{"pause":0.3},{"speaker":"carter","line":"(whispers) Was that Spanish? What did he say to me?"}]}
               ]
             }
           ]
@@ -687,7 +687,7 @@
         {"move":"face","face":"angry"},
         {"together":[{"speaker":"carter","line":"FIFTY-FOUR?"},{"inOrder":[{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.145,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46]},{"pause":0.2},{"move":"reach","thing":"right arm","away":true}]}]},
         {"speaker":"director","line":"Carter."},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"Yea nah he’s wylin’"}]}]},
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"(whispers) Scumbag said I look fifty-four."}]}]},
         {"speaker":"director","line":"Carter, the name."}
       ],
       "next": "his real name"
