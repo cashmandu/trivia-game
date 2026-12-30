@@ -131,6 +131,7 @@ The player sees through Carter's eyes. When she does something with her hands in
 | Close, slam | Speeds up, stops dead, sound in the same frame |
 | Flow, wave, burn | A strip that loops, 6 pictures a second |
 
+- **What comes down on Carter comes down between his hands.** Both hands go up 24 cm to each side, so aim the last `look` before the fall at the thing itself. A look 15 degrees beside it puts it behind his own hand just as it falls.
 - Pieces and drops are thrown by a formula from the moment they start. They land, bounce once or twice and lie still. They stay where they are: the room should look like what happened there.
 - Cloth, crashes and struggles are worked out by a script before the game runs, never during it.
 - Nothing hangs in the air. A lamp has a rod or a chain, a picture has a wall. Look at it from the side with `peek.mjs`.
@@ -144,6 +145,10 @@ It takes about a second, and every part of it shows:
 3. Her fingers open, and the thing goes the rest of that line by itself, in 2 to 4 pictures. It is one thing all the way. If it has to be swapped for another one, such as the one in their picture, swap it in the same frame and the same place.
 4. Her hand moves aside at once, or it hides the moment.
 5. The other hand closes, and keeps the thing in sight until it is put away.
+
+**Nobody has something all at once either.** Somebody who draws a weapon or a phone first brings it out, in 3 pictures of 2 frames: from behind the back, out of a jacket or off a table. The guard in Lot 13 pulls his katana out from behind him that way ([`guard_katana.py`](../../workshop/archive/people/guard_katana.py)).
+
+**When Carter pulls at something that sticks,** a take moves both: the thing, and his arm with `at` on the very spot he pinches and `pose` as `["pinch", 1]`. So the hand and the thing can't come apart. He pulls once in vain, and what comes loose jerks whatever it was stuck to ([`ship_goes_down.py`](../../workshop/archive/takes/ship_goes_down.py), the shrimp).
 
 What went wrong before: a banana that jumped 31 cm from her glove to somebody's hip in one picture, while he never lifted a hand. And car keys that hung in the air 23 cm from her fingers, because her arm was too short for where they were. `tuning.mjs` finds both. Also look at the last pictures after a hand went down: whatever it held goes down with it and never stays behind at the edge of the picture.
 

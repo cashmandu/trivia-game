@@ -431,7 +431,7 @@
         {"text":"5","at":[-0.75,-0.74,0.006],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null,"on":"floor 5"}
       ],
       "puddles": [{"at":[-13.1,16.08],"size":[1.4,0.8],"turn":40,"with":"ice water"}],
-      "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","putting one back": "takes/putting-one-back.json", "her purse": "takes/her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json", "taping up his own": "takes/taping-up-his-own.json", "off with his head": "takes/off-with-his-head.json", "the ship goes down": "takes/the-ship-goes-down.json"},
+      "takes": {"eating the art":"takes/eating-the-art.json","over to the canvas":"takes/over-to-the-canvas.json","putting one back": "takes/putting-one-back.json", "her purse": "takes/her-purse.json", "over to the canvas with it": "takes/over-to-the-canvas-with-it.json", "the guard has it": "takes/the-guard-has-it.json", "taping up hers": "takes/taping-up-hers.json", "taping up his own": "takes/taping-up-his-own.json", "off with his head": "takes/off-with-his-head.json", "the ship goes down": "takes/the-ship-goes-down.json", "a shrimp comes loose": "takes/a-shrimp-comes-loose.json"},
       "spots": {
         "admiring the hall": {"at":[0,3.5]},
         "in the hall": {"at":[-1.5,5]},
@@ -1432,7 +1432,7 @@
             "models/tape-let-go.json"
           ]
         },
-        "guard with a katana": {"like":"guard","at":[-18.925,4.35],"hidden":true,"idle":false,"strip":{"art":"art/museum-guard-katana.png","frames":6,"size":[2.29,2.595]}},
+        "guard with a katana": {"like":"guard","at":[-18.925,4.35],"hidden":true,"idle":false,"strip":{"art":"art/museum-guard-katana.png","frames":9,"size":[2.29,2.595]}},
         "katana": {"label":"Katana","shape":"model","size":[0.3,0.3,2],"at":[-18,1.33,4],"color":"#aebac4","covers":false,"hidden":true,"model":"models/katana.json"},
         "guard": {
           "label": "Guard",
@@ -5764,6 +5764,7 @@
         "light off the ice": {"label":"Light off the ice","shape":"box","size":[0.3,0.01,0.3],"at":[-14.5,0.02,14.95],"color":"#dff3fb","hidden":true,"covers":false,"light":{"color":"#e6f6ff","aim":[-13.7,1.05,15.7],"spread":110,"reach":3.6,"strength":0.9,"up":0.25,"bounce":0}},
         "buffet table": {"label":"Buffet table","shape":"model","size":[1.5,0.78,1.5],"at":[-12.1,17],"color":"#ded8ca","model":"models/buffet-table.json"},
         "shrimp on ice": {"label":"Shrimp on ice","shape":"model","size":[1.5,0.2,1.5],"at":[-12.1,0.78,17],"facing":50,"color":"#d6ebf2","model":"models/shrimp-on-ice.json"},
+        "one shrimp": {"label":"Shrimp","shape":"model","size":[0.07,0.14,0.14],"at":[-12.63,0.78,16.853],"facing":74.5,"color":"#ffa67c","model":"models/one-shrimp.json","covers":false},
         "ice titanic": {"label":"Titanic made of ice","shape":"model","size":[0.23,0.62,1.7],"at":[-12.1,0.84,17],"facing":50,"color":"#8cc3d8","model":"models/ice-titanic.json"},
         "ice water": {"label":"What has melted","size":[0.1,0.1],"at":[-13.2,0,15.98],"hidden":true},
         "melted ice": {"label":"Melted ice","shape":"model","size":[0.03,0.04,0.03],"at":[-12.77,0.86,16.43],"color":"#d5edf5","model":"models/water-drop.json","covers":false,"hidden":true}
