@@ -15,7 +15,7 @@ This shows the rooms as they are in `stage.json`, drawn to scale in the same met
 - **The four-door room** has its name from before. In its west wall are three arches of the same size: an open hallway to a small room with two Klimts, the Dalí gallery with its pair of doors and the guard in front of them, and an open hallway to the Monet room.
 - **White rooms:** Picasso, Van Gogh, Dalí and Monet. The Van Gogh room is east of the museum hall, and Carter only sees it from the hall.
 - **The back corridor** ends where the buyer runs out of view. What one sees through the door there is the old coatroom, which is a room of its own in `stage.json`, `cloakroom`. On this plan it would lie under the Picasso room, so it isn't drawn.
-- **Small dots:** guests and bidders. The dark red one with a white edge in the lobby is the concierge, and the orange one on the red carpet is the valet. **White squares:** sculptures. In the four-door room, the olive bars at the wall are benches, the pale green one is a glass case, and the big dotted circle is the chandelier. The black dot beside the salon's entrance is the gallery guard, once he has let Carter in.
+- **Small dots:** guests and bidders. The dark red one with a white edge in the lobby is the concierge, and the one on the red carpet is the valet. **White squares:** sculptures. In the four-door room, the olive bars at the wall are benches, the pale green one is a glass case, and the big dotted circle is the chandelier. The black dot beside the salon's entrance is the gallery guard, once he has let Carter in.
 
 ![Ceiling height of every room, and what falls from it](heights.png)
 

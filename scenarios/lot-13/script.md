@@ -54,20 +54,20 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 - **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
   - Carter: "Like on my aunt Rosalie’s table at Thanksgiving."
-  - Director: "Exactly like that."
+  - Director: "Yep."
   - Carter: "Weird."
 - **B. A crown of fruit and flowers**. Director: "It’s a crown of fruit and flowers."
-  - Carter: "A crown, huh." Two seconds of driving. "Hold on. My aunt Rosalie had one on the table every Thanksgiving. That was a HORN. With the fruit comin’ out."
+  - Carter: "A crown, huh." Two seconds of driving. "My aunt Rosalie would put one on the table for Thanksgiving. That was a HORN. With fruit comin’ out."
   - Carter, angry: "Dumbass. How am I supposed to trust you?"
 - **C. A crown of wheat and poppies**. Director: "It’s a crown of wheat and poppies."
   - Carter: "Wheat and poppies. That’s a bagel, jackass."
-  - Paper rustles. Director: "Wait. It’s a horn, full of fruit and flowers. I had the wrong page."
+  - Paper rustles. Director: "Ahh, sorry, it’s a horn full of fruit and flowers. I had the wrong page."
   - Carter: "The wrong PAGE? I’m a dead man."
 - **D. A horn full of wine and spices**. Director: "It’s a horn full of wine and spices."
-  - Carter: "Wine? We made those in second grade. Sister Margaret said fruit and flowers."
-  - Director: "That was a long time ago."
+  - Carter: "Wine? We made those in second grade. Sister Margaret used fruit and flowers."
+  - Director: "You sure you’re remembering right?"
   - Carter: "Either the nun lied to me, or you did."
-- **Time runs out.** Carter: "Hello?" Nobody says anything. "I ask one question, the whole CIA goes to lunch."
+- **Time runs out.** Carter: "Hello?" Nobody says anything. "One question and the whole CIA goes to lunch."
 
 *After every wrong answer, and after none, a heart is gone.*
 
@@ -77,13 +77,13 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 *The gala is on the right: a red carpet, a crowd, a valet. There is a free space at the curb right in front of it. Carter says this while he pulls in, and brakes.*
 
-**Carter:** Look at this. A spot. Right in front.
+**Carter:** Look at this, a spot right in front.
 
 **Carter:** Back home I’d be circlin’ till Thursday.
 
-*Carter takes the key out of the ignition, climbs out, shuts the door with the left hand and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. A valet in an orange jacket waits at the end of the red carpet and holds out his hand. Carter tosses him the keys from two steps away, he catches them, and a finger goes up in front of his nose.*
+*Carter takes the key out of the ignition, climbs out, shuts the door with the left hand and looks up at the museum once, all six golden floors of it, with red banners and a night full of stars above. A valet in a black suit and a driver’s cap waits at the end of the red carpet and holds out his hand. Carter is on his way to the door already. He tosses the keys over without stopping, the valet catches them, and he says the next line while he walks past him.*
 
-**Carter:** Not a scratch on it or your whole family’s gonna get it.
+**Carter:** Scratch it and your whole family’s gonna get it.
 
 *He nods.*
 
@@ -121,7 +121,7 @@ The clue is his computer, which has the guest list on it, although one only sees
 - **A. Hello, sir. What is the secret password?** Director: "He asked for the secret password."
   - Carter (carefully): "…Meatball?"
   - Concierge (typing it into the guest list): "Mr. Meatball…" He looks at the computer. "I have no Mr. Meatball."
-  - **With a heart to spare:** Concierge: "I asked for your NAME, sir." *A heart is gone.* "Most of our guests know that one."
+  - **With a heart to spare:** Concierge: "I asked for your NAME, sir." *A heart is gone.*
     - Carter, turned aside, whispering: "Password, you said! I just told the man my name’s Meatball!"
     - Director: "You picked Meatball." *Carter grumbles.*
 - **B. Good evening sir, what is your name?** (correct). Director: "He asked what your name was."
@@ -134,9 +134,9 @@ The clue is his computer, which has the guest list on it, although one only sees
 - **D. How old are you, sir?** Director: "He asked how old you are."
   - Carter: "No, you tell me. How old do I look?"
   - **With a heart to spare:** The concierge takes a good look. "Fifty-four." *A heart is gone.* "And I asked for your name, sir."
-    - Carter: "FIFTY-FOUR?" Director: "Carter." Carter: "Yea nah he’s wylin’" Director: "Carter, the name." Carter: "You hear somethin’? I don’t hear nothin’."
+    - Carter: "FIFTY-FOUR?" Director: "Carter." Carter: "Yea nah he’s wylin’" Director: "Carter, the name."
 - **Time runs out.** *Carter smiles at the concierge and drums on the counter with four fingers.* Carter (through his teeth): "Any time."
-  - **With a heart to spare:** Concierge: "Your name, sir." *A heart is gone.* "It is usually the easy one."
+  - **With a heart to spare:** Concierge: "Your name, sir. Surely you know it." *A heart is gone.*
     - Carter, turned aside, whispering: "You hear that? I’m standin’ here like I forgot my own NAME!" Director: "Did you?" Carter (mumbling): "dumb ass"
 
 *Nobody shoots at anybody who has a heart to spare. After any of the four Carter turns back to the counter:* "Vanderschnoot. Cornucopia." *The concierge finds it on the list.*
@@ -147,7 +147,7 @@ The clue is his computer, which has the guest list on it, although one only sees
 - Carter, to the Director: "My NAME! He wanted my NAME, you fuckin’…"
 - He fires, and it all happens at once: the bright muzzle flash, blood and breaking glass on the lens, and a head thrown back. Carter goes over backwards and lands looking up at the ceiling of the lobby. Concierge: "Next, please."
 
-**The last heart,** when time runs out: Concierge: "A guest does not have to think about his name." The same look at the computer, "A spy!", the pistol. Carter: "Wait, wait, I know this one! It’s…" He fires. Concierge: "Next, please."
+**The last heart,** when time runs out: Concierge: "A guest should not have to think about his name." The same look at the computer, "A spy!", the pistol. Carter: "Wait, wait! It’s…" He fires. Concierge: "Next, please."
 
 *With three hearts and only one question before this one, nobody who starts from the beginning gets here on the last heart. These two deaths are on the start screen, under Lot 13’s checkpoints, "Deaths", with one heart.*
 
@@ -159,7 +159,7 @@ The clue is his computer, which has the guest list on it, although one only sees
 
 *A small machine on the counter pushes out a black key card. Carter takes it while the concierge is still talking.*
 
-**Concierge:** Your key for the elevator.
+**Concierge:** Your elevator key.
 
 *He walks around the counter to the elevator beside it.*
 
@@ -187,9 +187,9 @@ The clue is his computer, which has the guest list on it, although one only sees
 
 **Carter:** Somebody should.
 
-**Director:** Top floor. From here on, you’ve never heard of me.
+**Director:** From here on, you’ve never heard of me.
 
-**Carter:** *(grumbling)* Yea I fuckin’ wish.
+**Carter:** *(grumbling)* God, I wish.
 
 ## Arrival
 
@@ -224,36 +224,34 @@ The clue is his computer, which has the guest list on it, although one only sees
 | Antananarivo | Mozambique | Mauritius | Tanzania | Madagascar |
 | Vientiane | Cambodia | Vietnam | Thailand | Laos |
 
-Whatever the Director says ("It’s in *(that country)*."), Carter tells the guest: "*(That city)*, sure. *(That country)*. My cousin got thrown outta there twice."
+Whatever the Director says ("It’s in *(that country)*."), Carter tells the guest: "*(That city)*, sure. *(That country)*."
 
 - **The first wrong country, with a heart to spare.** Guest: "*(That country)*! It is in *(the right one)*. Hah! I mistook you for a man who could read a map." *He turns his back on Carter. That costs a heart.*
-  - Carter, walking off: "You fucking idiot! Made me look like I don’t know geography!"
+  - Carter, walking off: "You idiot! Made me look like I don’t know geography!"
   - Director: "Pretty sure you don’t, I learned you never finished 10th grade."
-  - Carter: "Shut your fuckin’ pie hole."
+  - Carter: "Shut your pie hole."
 - **The second wrong country, with a heart to spare.** Guest: "*(That country)*? It is in *(the right one)*, my friend. Don’t worry. Somebody has to carry the luggage." *That costs a heart.*
   - Carter (stuttering): "Yeah? Well, you… you’re a… your whole… shut up!" *He walks off.* "That fucker. I want to hurt him. And you."
   - Director: "You need me."
-  - Carter: "Who fuckin’ knows."
+  - Carter: "Who really knows."
 - **The third wrong country, with a heart to spare.** Guest: "There, there. You did your best. It is in *(the right one)*. Did you come here by bus?" *That costs a heart, and he leaves Carter standing there.*
   - Carter (quietly): "Little out of touch, but nice guy."
   - Director: "You knew him for nine seconds."
   - Carter: "How much you think he’d pay me to blow him?"
 - **The right country.** Guest: "Educated and stylish! Allow me to show you my yacht. My wife prefers the other one."
-  - Carter: "I get seasick." *He walks away.*
+  - Carter: "Uh, I, uh, get seasick." *He walks away.*
   - Guest: "Wait, wait! I can pay!"
-  - *Carter stops.* "How much?" Director: "Carter." Carter (grumbling): "Just askin’."
+  - *Carter looks back.* Director: "Carter." Carter (grumbling): "As if you pay me enough. Was he hitting on me?"
 - **Time runs out, with a heart to spare.** Carter: "*(That city)*! Sure. It’s right… over there." *He turns round and points.*
-  - Guest: "That is the elevator." *That costs a heart.* "*(That city)* is in *(the right country)*. How is your villa in there? Cozy?"
-  - Carter: "Where WERE you?" Director: "I’m here." Carter: "NOW you’re here. Now I live in an ELEVATOR!"
+  - Guest: "That is the elevator. A true half wit, I see." *That costs a heart.*
+  - Carter: "Where WERE you?" Director: "I’m here." Carter: "NOW you’re here. Whaddya, get off on me looking stupid or somethin’??"
 - **The last heart, after a wrong country.** Guest, rolling the globe over: "Darling, show me."
   - Carter spins it to find the country, and takes hold of it to stop it. Marble doesn’t stop.
-  - The stand tips, and the globe climbs over the rim on his side, rolls right over him and pins him against the elevator, with his nose on Europe.
-  - Carter: "Oh, THERE it is. *(The right country)*. It was right THERE, you son of a…"
-  - The bell rings. Elevator: "Going down."
+  - The stand tips, and the globe rolls out of it, right over him, and pins him to the floor, with his nose on Europe.
+  - Carter: "Oh, THERE it is."
 - **The last heart, when time runs out.** Guest: "Perhaps this helps." *He gives the globe a push. Carter doesn’t look, but puts a finger to his ear.*
   - Carter: "One second. I’m waitin’ on somebody." *The globe jumps out of its stand.*
-  - Guest: "Sir? I would move, sir." Carter: "Not NOW." *It rolls right over him.*
-  - Director: "*(The right country)*." Elevator: "Going down."
+  - *It rolls right over him and stays there.*
 
 **Punchline:** Ljubljana (or whichever city it was) is the capital of Slovenia. He would have shown you the photographs.
 
@@ -269,11 +267,11 @@ Whatever the Director says ("It’s in *(that country)*."), Carter tells the gue
 
 *The next painting.*
 
-**Carter:** That one, I think he did.
+**Carter:** I think he did that one.
 
 *In the middle of the left wall, between the entrance and the door to the next room, hangs the main piece: a large white canvas, and in the centre of it a banana, held by one strip of silver tape.*
 
-**Carter:** Finally. Food.
+**Carter:** Finally. I’m starvin’.
 
 *The paintings are stand-ins with a number on them until there are pictures. The banana is not.*
 
@@ -290,45 +288,45 @@ Whatever the Director says ("It’s in *(that country)*."), Carter tells the gue
 15 seconds. With a heart left, the story goes on to the four-door room after every answer.
 
 - **A. Less than $1**. Director: "Less than a dollar."
-  - Carter: "Less than a buck. Relax. I’ll get you two."
+  - Carter: "Prolly less than a buck. Relax."
   - **With a heart to spare:** Guard: "Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew!" *That costs a heart.*
     - Carter: "So put up a SIGN!" Guard: "There IS a sign!" *There is a sign.*
-    - Carter, to the Director: "Less than a buck, you told me!" Director: "You ate it before you asked me." Carter: "I was HUNGRY!"
+    - Carter, to the Director: "Whatever."
 - **B. $6.2 million** (correct). Director: "Six point two million dollars."
   - Carter: "Six point two million. And I’m still hungry."
   - Guard: "At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"
   - Carter: "Mushy. Five outta eight."
-  - Guard: "That is fair. It was Thursday’s."
+  - Guard: "Fair. It was Thursday’s."
 - **C. $120,000**. Director: "A hundred and twenty thousand dollars."
   - Carter: "Hundred and twenty grand. That’s a parkin’ spot."
   - **With a heart to spare:** Guard: "Six point two MILLION. The TAPE makes more than you do." *That costs a heart.*
-    - Carter: "What do I make?" Director: "Less than the tape." Carter: "We’re gonna have a conversation, you and me."
+    - Carter: "What do I make?" Director: "Less than the tape." Carter: "We’re gonna have a talk, you and me."
 - **D. $4.2 million**. Director: "Four point two million dollars."
   - Carter: "Four point two million."
   - **With a heart to spare:** Guard: "SIX point two!" *That costs a heart.*
     - Carter: "Four and a half."
-    - Guard: "This is not a flea market, sir. And you are not a customer. You are a RACCOON."
-    - Carter: "Five. Final offer." *He turns away.* "You gotta walk away. They always call you back." *Nobody calls.* "He’s not callin’ me back." Director: "No."
+    - Guard: "This is not a flea market, you dullard. You are not a customer. You are a RACCOON."
+    - *Carter turns away.* "You gotta walk away. They always call you back." *Nobody calls.* "He’s not callin’ me back." Director: "No."
 - **Time runs out, with a heart to spare.** *Nobody says anything. Carter takes another bite.*
-  - Guard: "He is STILL EATING!" *That costs a heart.* Carter (with his mouth full): "I eat when I’m nervous!"
-  - Guard: "That is six point two MILLION dollars, and you are FINISHING it!"
-  - Carter, to the Director: "You see? You see what happens when you don’t talk to me?"
+  - Guard: "STOP EATING!" *That costs a heart.* Carter (with his mouth full): "I’m nervous!"
+  - *The guard sighs.*
 
 *Whenever the story goes on, the guard takes a fresh banana from inside his own jacket and tapes it to the canvas while Carter walks on. He has done this before.*
 
-- **The last heart, after a wrong price.** Guard: "Six point two MILLION. I was supposed to guard it with my fucking LIFE."
-  - Carter: "Alright, alright. I’m goin’." *He walks off, right onto the banana peel, and grabs the brass post of the velvet rope to steady himself. For a moment it holds. Then it comes along.*
-  - He lies on his back, and the post leans over him. Carter: "Director. Tell my mother it was a shark." *It comes down, with its heavy foot first.*
+- **The last heart, after a wrong price.** Guard: "Six point two MILLION. I was supposed to guard it with my LIFE."
+  - Carter, with both hands up: "Alright, alright. I’m goin’."
+  - Guard: "That’s it! I’ve had it with you Americans!" *He draws a katana. One step, one cut. For a moment nothing happens.*
+  - Carter: "Director. Tell my mother I put up a fight." *His head slides to one side, falls, bounces once and rolls over. The last thing he sees is the guard, sideways.*
 - **The last heart, when time runs out.** *He takes bigger and bigger bites while he waits. Then he stops chewing.*
-  - Guard: "Do NOT swallow, sir. We can still restore it." Carter (choking): "How… much?" Guard: "Six point two million." *That does it. He goes over backwards.*
+  - Guard: "Do NOT swallow, sir. We can still restore it." Carter (choking): "Oh… good." *He goes over backwards.*
 
 **Punchline:** Maurizio Cattelan’s banana sold for $6.2 million in 2024. The buyer ate it too.
 
 ## Blending in
 
-*Behind the arch is the four-door room, a big white gallery. The Director talks while Carter walks in and up to a baron and a baroness, who are in the middle of bragging. On the wall beside them a big gold picture frame hangs in a wheel, without a picture.*
+*Behind the arch is the four-door room, a big white gallery. The Director talks while Carter walks in and up to a baron and a baroness.*
 
-**Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
+**Director:** My informant hasn’t called, rat bastard is running late. Blend in until he does.
 
 **Carter:** On it.
 
@@ -336,61 +334,66 @@ Whatever the Director says ("It’s in *(that country)*."), Carter tells the gue
 
 **Carter:** That was ONE time.
 
-**Director:** That was one minute ago.
+**Director:** That was less than a minute ago.
 
-**Baroness:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
+*He stops next to the two of them. On a round table beside them, over a bed of shrimp, stands the Titanic, carved out of ice.*
 
-**Baron:** Thirty for the Pollock. We’ve hung it all four ways. It’s no help.
+**Carter:** Is that the Titanic? Made outta ICE?
 
-**Baroness:** And half a million for the frames. *(to Carter)* You, dear. Add that up.
+**Baron:** We thought it was only fair.
 
-**Carter:** *(whispering to the Director)* What am I, a cash register? Director. Go.
+**Baroness:** This necklace was on the real one. We went back for it.
 
-## Question ¾: by the rectangle
+**Baron:** Grandfather, we left.
 
-### How much did they spend in total?
+**Baroness:** *(to Carter, with a hand out)* What year was it again, dear?
+
+**Carter:** *(whispering to the Director, with his eyes on the ship)* I only seen the movie. Director. Go.
+
+## Question ¾: the Titanic
+
+### In what year did the Titanic sink?
 
 15 seconds. With a heart left, the story goes on whatever the answer.
 
-- **A. $70.5 million** (correct). Director: "Seventy and a half million."
-  - Carter: "Seventy and a half. Did it in my head."
-  - Director: "In whose head?"
-  - Baroness: "The half is for the frames. They’re the only part we understand."
-- **B. $70 million**. Director: "Seventy million."
-  - Carter: "Seventy million. Who’s next?"
-  - **With a heart to spare:** Baroness: "Seventy and a HALF, dear." *That costs a heart.* "How sweet. It almost counted."
-    - Baron: "Give it a cracker, darling." Carter: "I’ll give YOU a cracker!" Baron: "Look. It repeats things."
-    - Carter, to the Director: "You forgot the FRAMES! Who’s the idiot here, me or you?" Director: "Yes."
-- **C. $75 million**. Director: "Seventy-five million."
-  - Carter: "Seventy-five million. Easy."
-  - **With a heart to spare:** Baron: "Seventy and a half. He’s lost, darling. Speak slowly." *That costs a heart.*
-    - Baroness: "WHERE. ARE. YOU. FROM?" Carter: "THE BRONX!" Baroness: "Oh, you poor thing."
-    - Carter: "What’d she say about the Bronx?" Director: "Let it go." Carter: "I’m not lettin’ it go. I’m savin’ it."
-- **D. $120 million**. Director: "A hundred and twenty million."
-  - Carter: "Hundred and twenty million."
-  - **With a heart to spare:** Baron: "It was seventy and a half. Darling, sell him something. Quickly." *That costs a heart.*
-    - Carter: "Excuse me one second." *He turns away from them, and says sweetly:* "Hi. How’s your night? You comfortable? You got a good chair?" Director: "Carter…" Carter: "FIFTY MILLION OFF?!" *He turns back.* "Sorry. My mother."
-- **Time runs out, with a heart to spare.** Carter: "Okay. Carry the one…" *He counts on his fingers.*
-  - Baron: "He has run out of fingers, darling." *That costs a heart.* Baroness: "Seventy and a half, dear. Would you like to sit down?"
-  - Carter: "I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?" Director: "I do." Carter: "So USE it!"
-- **The last heart, after a wrong total.** Baroness: "He must be very rich. You have to see what half a million gets you. Stand there."
-  - Carter steps up into the empty gold frame, which is the front of a box of red velvet, and looks out of it like a portrait. Its clamps close, and the frame turns with him by a quarter.
-  - Baron, his head on one side: "Hm." Another quarter, and Carter is upside down. Baron: "No. Still no help."
-  - Carter: "All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!" *One more turn.*
-- **The last heart, when time runs out.** Carter: "Carry the one… carry the… ow." *His hand goes to his chest, and he goes down. The two of them lean over him.*
-  - Carter: "…Seventy… and a half." Baroness: "There we are, dear." Baron: "Numbers, darling. They get everyone in the end."
+- **A. 1898**. Director: "Eighteen ninety-eight."
+  - Carter: "Eighteen ninety-eight. Easy."
+  - **With a heart to spare:** Baroness: "Nineteen twelve, dear. He sank it before they built it." *That costs a heart.* Baron: "Efficient. Is he with the catering?"
+    - Carter, to the Director: "They didn’t even have the BOAT yet!" Director: "It was a guess." Carter: "I got a whole agency behind me, and I’m gettin’ GUESSES?"
+- **B. 1905**. Director: "Nineteen oh five."
+  - Carter: "Nineteen oh five."
+  - **With a heart to spare:** Baron: "Nineteen TWELVE. You just drowned grandfather seven years early." *That costs a heart.* Baroness: "Before your father was born. You don’t exist, darling." Baron: "I did feel a draft."
+    - Carter, to the Director: "You see this? I just erased a guy. With a NUMBER." Director: "He’s still talking." Carter: "So was I, till I listened to you."
+- **C. 1912** (correct). Director: "Nineteen twelve."
+  - Carter: "Nineteen twelve. April. It was cold."
+  - Baroness: "You knew grandfather?" Baron: "He would have had you thrown off the ship."
+  - Carter: "Then I’d’ve made it."
+- **D. 1915**. Director: "Nineteen fifteen."
+  - Carter: "Nineteen fifteen."
+  - **With a heart to spare:** Baroness: "That was the Lusitania, dear. The Titanic was nineteen twelve." *That costs a heart.* Baron: "Other grandfather." Carter: "You lost TWO?" Baroness: "We don’t do boats any more."
+    - Carter, to the Director: "You gave me the wrong BOAT!" Director: "It did sink." Carter: "They ALL sink! That’s why I’m askin’!"
+- **Time runs out, with a heart to spare.** Carter: "So, uh… big boat." Baron: "That is not a year."
+  - Baroness: "Nineteen twelve, dear. It’s engraved on the necklace." *That costs a heart. He looks. It is.*
+  - Carter: "It’s on the NECKLACE! It was right in front of my face!" Director: "I can’t read that from here." Carter: "You can’t read? THAT’S what’s goin’ on?"
+- **The last heart, after a wrong year.** Baron: "No. Have a shrimp."
+  - *He bends down and takes one from under the bow. Something creaks. The ship slides forward, tips over the edge of the table and comes down on him, bow first. Then it stands up on its bow, on his chest, as the real one did.*
+  - Baroness: "Nineteen twelve, dear." Baron: "Twice, now." Carter: "A BOAT. In a MUSEUM." *It falls over.*
+- **The last heart, when time runs out.** *A drop falls from the ship into a puddle. Carter strolls over to the table and puts a finger up.*
+  - Carter: "One second. He’s usually very quick."
+  - Baroness: "Should we tell him about the ice, darling?" Baron: "Nobody told grandfather."
+  - *He takes one step back, into the puddle, his feet go out from under him, and the ship comes down after him.*
 
-**Punchline:** Seventy and a half million, frames included. The frames have more depth.
+**Punchline:** The Titanic sank in April 1912. They went back for the necklace.
 
 ## The informant calls
 
 *The three of them chat on, now quietly in the background, and the desk phone rings. They keep talking until the call is over, so how much of this is heard depends on how soon the Director picks up.*
 
-- Carter: "So which one’s the Rothko?"
-- Baron: "The quiet one."
+- Carter: "So what’d you two buy?"
+- Baron: "The Rothko. It’s the quiet one."
 - Baroness: "It goes beautifully with the butler."
-- Carter: "And the Pollock?"
-- Baron: "Back in its vault in Geneva."
+- Carter: "That’s it? One?"
+- Baron: "And a Pollock. It is back in its vault in Geneva."
 - Baroness: "Someone might LOOK at it."
 - Carter: "God forbid."
 - Carter: "I got a Yankees poster."

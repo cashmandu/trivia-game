@@ -42,8 +42,8 @@ Carter: One question and the whole CIA goes to lunch.
 @ 2.5 He turns right into the gala’s street and pulls up in front of the museum.
 Carter: Look at this, a spot right in front.
 Carter: Back home I’d be circlin’ till Thursday.
-@ 6 He climbs out. The valet holds out his hand.
-@ 1 He tosses the keys to the valet.
+@ 6 He climbs out and walks toward the door. The valet holds out his hand.
+@ 1 He tosses the keys to the valet without stopping, and walks right past him.
 Carter: Scratch it and your whole family’s gonna get it.
 - The lobby
 @ 3 Marble, brass, a spiral of glass globes overhead. He looks up on his way to the reception.
@@ -83,7 +83,7 @@ Director: Carter, the name.
 + timeout | Time runs out | stalls
 @ 2 The concierge waits. Carter drums his fingers on the counter.
 Carter: (through his teeth) Any time.
-Concierge: Your name, sir.
+Concierge: Your name, sir. Surely you know it.
 Carter: (whispers) You hear that? I’m standin’ here like I forgot my own NAME!
 Director: Did you?
 Carter: (mumbles) dumb ass

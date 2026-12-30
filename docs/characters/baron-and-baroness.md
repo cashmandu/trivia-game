@@ -1,6 +1,6 @@
 # The baron and the baroness
 
-They buy paintings by the rectangle. They have never had a problem, and find everyone else’s interesting. The baroness comes to the auction with her dog, [Dividend](dividend.md).
+They own the necklace that went down with the Titanic. They went back for it. The baron’s grandfather is still down there. They have never had a problem, and find everyone else’s interesting. The baroness comes to the auction with her dog, [Dividend](dividend.md).
 
 | | |
 | --- | --- |
@@ -11,7 +11,7 @@ They buy paintings by the rectangle. They have never had a problem, and find eve
 
 Slightly absurd in a stupid, oligarchical way. Flat statements about enormous sums, as if it were the weather. They speak to each other and over Carter’s head. He is drier, she is grander. Never so absurd that it stops being possible: a counsellor who is an octopus was too much.
 
-> Baroness: “Forty million for the Rothko. It’s two rectangles, so that’s twenty each.”
+> Baroness: “This necklace was on the real one. We went back for it.” Baron: “Grandfather, we left.”
 >
 > Baron: “It was a dark time. We flew with people.”
 >
