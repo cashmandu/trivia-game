@@ -5761,6 +5761,7 @@
           "model": "models/sign-bar.json",
           "light": {"color":"#ffe9c4","reach":3,"strength":0.9,"aim":[11,6,5.2],"spread":170,"bounce":0,"up":0.06}
         },
+        "light off the floor": {"label":"Light off the floor","shape":"box","size":[0.4,0.01,0.3],"at":[0.05,0.004,1.25],"color":"#d9c3a0","hidden":true,"covers":false,"light":{"color":"#ffe9cc","aim":[0.15,0.6,1.8],"spread":120,"reach":2.2,"strength":0.55,"up":0.12,"bounce":0}},
         "floor globe stand": {"label":"Globe on casters","shape":"model","size":[1.06,0.95,1.06],"at":[2.45,4.5],"color":"#5b3420","model":"models/floor-globe-stand.json"},
         "floor globe": {"label":"Globe","shape":"model","size":[0.83,0.83,0.83],"at":[2.45,0.505,4.5],"color":"#7f97a8","model":"models/floor-globe.json","facing":"west"},
         "rope post 5": {"like":"rope post 1","at":[-20.35,4.25]},
@@ -11749,9 +11750,9 @@
         "valet": {
           "label": "Valet",
           "crisp": true,
-          "size": [0.91,1.81],
+          "size": [0.91,1.858],
           "at": [-0.72,-4.32],
-          "color": "#d5642e",
+          "color": "#232429",
           "art": "art/valet.png",
           "blink": "art/valet-blink.png",
           "facing": "camera",
@@ -11770,11 +11771,11 @@
             "cross": {"art":"art/valet-cross.png","frames":6,"steps":2},
             "leave": {"art":"art/valet-leave.png","frames":8,"steps":2}
           },
-          "stride": 0.62,
-          "pace": 1.24,
+          "stride": 0.55,
+          "pace": 1.1,
           "idle": true,
           "settles": 2,
-          "eyes": [[34,13,3],[39,13,3]]
+          "eyes": [[34,14,3],[39,14,3]]
         },
         "keys in hand": {
           "label": "Car keys",
@@ -11797,18 +11798,6 @@
           "color": "#bb7b44",
           "model": "models/car-keys.json",
           "soft": true,
-          "hidden": true
-        },
-        "valet's keys": {
-          "label": "Car keys",
-          "shape": "model",
-          "size": [0.11,0.0925,0.0116],
-          "at": [-0.659,1.02,-4.302],
-          "facing": 325,
-          "color": "#bb7b44",
-          "model": "models/car-keys.json",
-          "soft": true,
-          "covers": false,
           "hidden": true
         },
         "key in the ignition": {
