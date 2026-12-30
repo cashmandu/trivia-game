@@ -83,7 +83,7 @@ Director: Carter, the name.
 + timeout | Time runs out | stalls
 @ 2 The concierge waits. Carter drums his fingers on the counter.
 Carter: (through his teeth) Any time.
-Concierge: Your name, sir.
+Concierge: Your name, sir. Surely you know it.
 Carter: (whispers) You hear that? I’m standin’ here like I forgot my own NAME!
 Director: Did you?
 Carter: (mumbles) dumb ass

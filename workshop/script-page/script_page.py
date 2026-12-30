@@ -2,12 +2,15 @@
 
   python3 workshop/script-page/script_page.py build lot-13 page.html
   python3 workshop/script-page/script_page.py text lot-13 docs/story/mission-1/carter-script.md
+  python3 workshop/script-page/script_page.py columns lot-13 docs/story/mission-1/edit-the-lines.md
   python3 workshop/script-page/script_page.py marks lot-13 marks.jsonl
   python3 workshop/script-page/script_page.py game lot-13
   python3 workshop/script-page/script_page.py times lot-13 times.json
 
 build   makes the page out of lot-13.txt and page.html
 text    writes the same lines as a document to read on GitHub
+columns the same for the document with two columns in which the others edit, once nobody
+        has a change in it that isn't built
 marks   takes out every line marked "Remove", and lists the lines marked
         "Needs editing" with their notes, for somebody to write
 game    lists every spoken line that the game and lot-13.txt don't have in common
@@ -148,6 +151,51 @@ def text(name, out):
     print(f'{out} is ready')
 
 
+# In lot-13.txt, one example stands for what the game fills in, different each time. These are the words for it in the document with both sides.
+BLANKS = [('Noswaith dda, syr. Beth yw’ch enw chi?', '[greeting in a random language]'), ('Ljubljana, sure. Slovakia.', '[city], sure. [the country you said].'), ('Ljubljana', '[city]'),
+          ('Answer A: Slovakia', 'Answer A: The first wrong country'), ('Answer B: Croatia', 'Answer B: The second wrong country'), ('Answer C: Latvia', 'Answer C: The third wrong country'),
+          ('Answer D: Slovenia', 'Answer D: The right country'), ('Slovakia', '[first wrong country]'), ('Croatia', '[second wrong country]'), ('Latvia', '[third wrong country]'), ('Slovenia', '[country]')]
+
+
+def columns(name, out):
+    """The document in which others edit: the game's version left, theirs right. Both are the script afterwards."""
+    old = open(out, encoding='utf-8').read()
+    start = old.index('\n## 1. ') + 1
+    for row in re.findall(r'^\| (.*?) \| (.*?) \|$', old[start:], re.M):
+        if row[0] != row[1] and row != ('Original', 'Your version') and row != ('---', '---'):
+            sys.exit(f'Somebody has changed a line there, so build that first: {row[1] or "(taken out) " + row[0]}')
+    done = [old[:start].rstrip(), '']
+
+    def write(lines):
+        done.extend(['| Original | Your version |', '| --- | --- |'])
+        for line in lines:
+            words = re.sub(r'^\((?!whispers)([^)]*)\)', r'{\1}', line['text'])
+            cell = f"**{line['who'].upper()}:** {words}" if line['who'] else f'[{words}]'
+            done.append(f'| {cell} | {cell} |')
+        done.append('')
+
+    for number, page in enumerate(read(name), 1):
+        if 'q' in page:
+            done.extend([f"## {number}. Question: {page['q']}", ''])
+            if page.get('said'):
+                done.extend(['### Whatever you answer', ''])
+                write(page['said'])
+            for group in page['groups']:
+                answer = re.match(r'([A-D])\. (.*)', group['t'])
+                done.extend([f"### Answer {answer[1]}: {answer[2]} ({'right' if group['kind'] == 'right' else 'wrong'})" if answer else f"### {group['t']}", ''])
+                write(group['lines'])
+        else:
+            done.extend([f"## {number}. {page['name']}", ''])
+            for part, scene in enumerate(page['scenes'], 1):
+                done.extend([f"### {number}.{part} {scene['name']}", ''])
+                write(scene['lines'])
+    text = '\n'.join(done[2:]).rstrip() + '\n'
+    for example, blank in BLANKS:
+        text = text.replace(example, blank)
+    open(out, 'w', encoding='utf-8').write('\n'.join(done[:2]) + '\n' + text)
+    print(f'{out} is ready')
+
+
 def marks(name, file):
     """Marks as the page keeps them: one JSON object a line, with "id" and "data"."""
     found = {}
@@ -280,5 +328,5 @@ def game(name):
 
 if __name__ == '__main__':
     what, *rest = sys.argv[1:] or ['help']
-    tools = dict(build=build, text=text, marks=marks, game=game, times=times)
+    tools = dict(build=build, text=text, marks=marks, game=game, times=times, columns=columns)
     tools[what](*rest) if what in tools else print(__doc__)

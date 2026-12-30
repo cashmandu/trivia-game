@@ -16,8 +16,7 @@
     "auctioneer": {"name":"Auctioneer","color":"#e84122"},
     "guard": {"name":"Guard","color":"#9ccf8a"},
     "gallery guard": {"name":"Guard","color":"#ff6f7d"},
-    "buyer": {"name":"Buyer","color":"#fff1cc"},
-    "elevator": {"name":"Elevator","color":"#a9c9f2"}
+    "buyer": {"name":"Buyer","color":"#fff1cc"}
   },
   "pools": {
     "greeting": [
@@ -1772,20 +1771,18 @@
         {
           "together": [
             {"move":"walk","to":"in the four-door room","via":["at the arch"],"look":[-20,2,20],"heels":true},
-            {"inOrder":[{"pause":0.3},{"speaker":"director","line":"My informant hasn’t called, slimy fuck is running late. Blend in until he does."}]}
+            {"inOrder":[{"pause":0.3},{"speaker":"director","line":"My informant hasn’t called, rat bastard is running late. Blend in until he does."}]}
           ]
         },
         {
           "together": [
-            {"move":"walk","to":"by the couple","via":[[-16,9.4],[-13.5,10.6]],"look":[-14,1.5,17],"heels":true},
+            {"move":"walk","to":"by the couple","via":[[-16,9.4],[-13.5,10.6]],"look":[-12.6,1.1,16.8],"heels":true},
             {
               "inOrder": [
                 {"speaker":"carter","line":"On it."},
                 {"speaker":"director","line":"No fighting. No telling people you’re a spy. No eating anything off the walls."},
                 {"speaker":"carter","line":"That was ONE time."},
-                {"speaker":"director","line":"That was one minute ago."},
-                {"pause":0.2},
-                {"speaker":"baroness","line":"Forty million for the Rothko. It’s two rectangles, so that’s twenty each."}
+                {"speaker":"director","line":"That was less than a minute ago."}
               ]
             }
           ]
@@ -1795,269 +1792,315 @@
     },
     "the couple": {
       "beats": [
-        {"speaker":"baron","line":"Thirty for the Pollock. We’ve hung it all four ways. It’s no help."},
-        {"pause":0.3},
-        {"speaker":"baroness","line":"And half a million for the frames."},
-        {"pause":0.3},
+        {"pause":0.15},
+        {"speaker":"carter","line":"Is that the Titanic? Made outta ICE?"},
+        {"move":"look","at":[-13.75,1.45,17.1]},
+        {"speaker":"baron","line":"We thought it was only fair."},
+        {"speaker":"baroness","line":"This necklace was on the real one. We went back for it."},
+        {"speaker":"baron","line":"Grandfather, we left."},
         {"move":"pose","thing":"baroness","pose":"reach"},
-        {"speaker":"baroness","line":"You, dear. Add that up."},
-        {"move":"pose","thing":"baroness","pose":"stand"},
-        {"move":"look","at":[-13.1,1.2,16.6]},
-        {"move":"pose","thing":"baron","pose":"reach","note":"he looks at his watch"},
-        {"speaker":"carter","line":"(whispers) What am I, a cash register? Director. Go."},
-        {"move":"pose","thing":"baron","pose":"stand"}
+        {"speaker":"baroness","line":"What year was it again, dear?"},
+        {"together":[{"move":"pose","thing":"baroness","pose":"stand"},{"move":"look","at":[-12.45,1.0,16.7]}]},
+        {"speaker":"carter","line":"(whispers) I only seen the movie. Director. Go."}
       ],
       "question": {
-        "prompt": "How much did they spend in total?",
-        "correct": "A",
-        "timer": {"seconds":15,"next":"on his fingers"},
+        "prompt": "In what year did the Titanic sink?",
+        "correct": "C",
+        "timer": {"seconds":15,"next":"on the necklace"},
         "options": [
-          {"id":"A","label":"$70.5 million","reply":"Seventy and a half million.","next":"frames included"},
-          {"id":"B","label":"$70 million","reply":"Seventy million.","next":"no frames"},
-          {"id":"C","label":"$75 million","reply":"Seventy-five million.","next":"rounded up"},
-          {"id":"D","label":"$120 million","reply":"A hundred and twenty million.","next":"way over"}
+          {"id":"A","label":"1898","reply":"Eighteen ninety-eight.","next":"before they built it"},
+          {"id":"B","label":"1905","reply":"Nineteen oh five.","next":"seven years early"},
+          {"id":"C","label":"1912","reply":"Nineteen twelve.","next":"it was cold"},
+          {"id":"D","label":"1915","reply":"Nineteen fifteen.","next":"the wrong boat"}
         ]
       },
-      "explanation": "Seventy and a half million, frames included. The frames have more depth."
+      "explanation": "The Titanic sank in April 1912. They went back for the necklace."
     },
-    "frames included": {
+    "it was cold": {
       "beats": [
-        {"move":"look","at":[-14,1.5,17]},
-        {"speaker":"carter","line":"Seventy and a half. Did it in my head."},
-        {"speaker":"director","line":"In whose head?"},
-        {"speaker":"baroness","line":"The half is for the frames. They’re the only part we understand."}
+        {"move":"look","at":[-13.75,1.45,17.1]},
+        {"speaker":"carter","line":"Nineteen twelve. April. It was cold."},
+        {"speaker":"baroness","line":"You knew grandfather?"},
+        {"speaker":"baron","line":"He would have had you thrown off the ship."},
+        {"speaker":"carter","line":"Then I’d’ve made it."}
       ],
       "next": "the informant calls"
     },
-    "no frames": {
-      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Seventy million. Who’s next?"},{"spared":"a cracker"}],
-      "next": "he must be rich"
+    "before they built it": {
+      "beats": [
+        {"move":"look","at":[-13.75,1.45,17.1]},
+        {"speaker":"carter","line":"Eighteen ninety-eight. Easy."},
+        {"spared":"a guess"}
+      ],
+      "next": "have a shrimp"
     },
-    "a cracker": {
+    "seven years early": {
+      "beats": [
+        {"move":"look","at":[-13.75,1.45,17.1]},
+        {"speaker":"carter","line":"Nineteen oh five."},
+        {"spared":"he feels a draft"}
+      ],
+      "next": "have a shrimp"
+    },
+    "the wrong boat": {
+      "beats": [
+        {"move":"look","at":[-13.75,1.45,17.1]},
+        {"speaker":"carter","line":"Nineteen fifteen."},
+        {"spared":"they all sink"}
+      ],
+      "next": "have a shrimp"
+    },
+    "a guess": {
       "beats": [
         {
-          "together": [{"speaker":"baroness","line":"Seventy and a HALF, dear."},{"inOrder":[{"pause":1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}]
+          "together": [
+            {"speaker":"baroness","line":"Nineteen twelve, dear. He sank it before they built it."},
+            {"inOrder":[{"pause":1.1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
         },
-        {"speaker":"baroness","line":"How sweet. It almost counted."},
-        {"speaker":"baron","line":"Give it a cracker, darling."},
-        {"move":"face","face":"angry"},
-        {"speaker":"carter","line":"I’ll give YOU a cracker!"},
-        {"move":"pose","thing":"baron","pose":"raise"},
-        {"pause":0.4},
-        {"move":"pose","thing":"baron","pose":"stand"},
-        {"speaker":"baron","line":"Look. It repeats things."},
-        {"move":"look","at":[-13.1,1.2,16.6]},
-        {"speaker":"carter","line":"You forgot the FRAMES! Who’s the idiot here, me or you?"},
-        {"speaker":"director","line":"Yes."},
-        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]}
+        {"speaker":"baron","line":"Efficient. Is he with the catering?"},
+        {"together":[{"move":"look","at":[-12.45,1.0,16.7]},{"move":"face","face":"angry"}]},
+        {"speaker":"carter","line":"(whispers) They didn’t even have the BOAT yet!"},
+        {"speaker":"director","line":"It was a guess."},
+        {"speaker":"carter","line":"I got a whole agency behind me, and I’m gettin’ GUESSES?"},
+        {"together":[{"move":"look","at":[-13.75,1.45,17.1]},{"move":"face","face":"calm"}]}
       ],
       "next": "the informant calls"
     },
-    "rounded up": {
-      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Seventy-five million. Easy."},{"spared":"the Bronx"}],
-      "next": "he must be rich"
-    },
-    "the Bronx": {
+    "he feels a draft": {
       "beats": [
         {
           "together": [
-            {"speaker":"baron","line":"Seventy and a half. He’s lost, darling. Speak slowly."},
-            {"inOrder":[{"pause":1.6},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+            {"speaker":"baron","line":"Nineteen TWELVE. You just drowned grandfather seven years early."},
+            {"inOrder":[{"pause":1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
           ]
         },
-        {"speaker":"baroness","line":"WHERE. ARE. YOU. FROM?"},
-        {"move":"face","face":"angry"},
-        {"speaker":"carter","line":"THE BRONX!"},
-        {"pause":0.4},
-        {"speaker":"baroness","line":"Oh, you poor thing."},
-        {"move":"look","at":[-13.1,1.2,16.6]},
-        {"speaker":"carter","line":"What’d she say about the Bronx?"},
-        {"speaker":"director","line":"Let it go."},
-        {"speaker":"carter","line":"I’m not lettin’ it go. I’m savin’ it."},
-        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]}
+        {"speaker":"baroness","line":"Before your father was born. You don’t exist, darling."},
+        {"speaker":"baron","line":"I did feel a draft."},
+        {"together":[{"move":"look","at":[-12.45,1.0,16.7]},{"move":"face","face":"angry"}]},
+        {"speaker":"carter","line":"(whispers) You see this? I just erased a guy. With a NUMBER."},
+        {"speaker":"director","line":"He’s still talking."},
+        {"speaker":"carter","line":"So was I, till I listened to you."},
+        {"together":[{"move":"look","at":[-13.75,1.45,17.1]},{"move":"face","face":"calm"}]}
       ],
       "next": "the informant calls"
     },
-    "way over": {
-      "beats": [{"move":"look","at":[-14,1.5,17]},{"speaker":"carter","line":"Hundred and twenty million."},{"spared":"my mother"}],
-      "next": "he must be rich"
-    },
-    "my mother": {
+    "they all sink": {
       "beats": [
         {
           "together": [
-            {"speaker":"baron","line":"It was seventy and a half. Darling, sell him something. Quickly."},
-            {"inOrder":[{"pause":1.9},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+            {"speaker":"baroness","line":"That was the Lusitania, dear. The Titanic was nineteen twelve."},
+            {"inOrder":[{"pause":3},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
           ]
         },
-        {"pause":0.2},
-        {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Excuse me one second."},
-        {"move":"look","at":[-18.6,1.4,12]},
-        {"speaker":"carter","line":"(sweetly) Hi. How’s your night? You comfortable? You got a good chair?"},
-        {"speaker":"director","line":"Carter…"},
-        {"move":"face","face":"angry"},
-        {"speaker":"carter","line":"FIFTY MILLION OFF?!"},
-        {"pause":0.2},
-        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]},
-        {"speaker":"carter","line":"Sorry. My mother."}
+        {"speaker":"baron","line":"Other grandfather."},
+        {"speaker":"carter","line":"You lost TWO?"},
+        {"speaker":"baroness","line":"We don’t do boats any more."},
+        {"together":[{"move":"look","at":[-12.45,1.0,16.7]},{"move":"face","face":"angry"}]},
+        {"speaker":"carter","line":"(whispers) You gave me the wrong BOAT!"},
+        {"speaker":"director","line":"It did sink."},
+        {"speaker":"carter","line":"They ALL sink! That’s why I’m askin’!"},
+        {"together":[{"move":"look","at":[-13.75,1.45,17.1]},{"move":"face","face":"calm"}]}
       ],
       "next": "the informant calls"
     },
-    "on his fingers": {
+    "on the necklace": {
       "beats": [
-        {"spared":"out of fingers"},
+        {"spared":"right in front of his face"},
+        {"together":[{"move":"look","at":[-12.7,1,16.4]},{"move":"appear","thing":"ice water"},{"move":"appear","thing":"melted ice"}]},
         {
           "together": [
-            {"move":"look","at":[-13.55,0.98,15.75]},
-            {"move":"reach","thing":"left arm","inFront":[-0.1,-0.075,0.47],"pose":"spread","turn":8},
-            {"inOrder":[{"pause":0.15},{"move":"reach","thing":"right arm","inFront":[0.1,-0.115,0.43],"pose":"point","turn":-38}]}
-          ]
-        },
-        {
-          "together": [
-            {"speaker":"carter","line":"Carry the one… carry the… ow."},
+            {"move":"drop","thing":"melted ice"},
+            {"inOrder":[{"pause":0.36},{"together":[{"sound":"audio/ice-drips.mp3"},{"move":"hide","thing":"melted ice"}]}]},
             {
               "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.05,-0.075,0.43],"pose":"point","turn":-38},
-                {"move":"reach","thing":"right arm","inFront":[0.08,-0.1,0.43],"pose":"point","turn":-38},
-                {"move":"reach","thing":"right arm","inFront":[0.02,-0.06,0.43],"pose":"point","turn":-38},
-                {"move":"reach","thing":"right arm","inFront":[0.07,-0.1,0.43],"pose":"point","turn":-38}
-              ]
-            }
-          ]
-        },
-        {"move":"face","face":"shocked"},
-        {
-          "together": [
-            {"move":"reach","thing":"right arm","away":true},
-            {"move":"reach","thing":"left arm","inFront":[-0.02,-0.16,0.31],"pose":"grip","turn":52},
-            {"move":"look","at":[-13.4,0.7,15.6],"seconds":0.6}
-          ],
-          "note": "his hand goes to his chest"
-        },
-        {"pause":0.35},
-        {
-          "together": [
-            {"move":"keel","to":[-12.35,14.55],"look":[-13.95,1.5,16.5],"slip":0.3,"seconds":1.7},
-            {"inOrder":[{"pause":0.5},{"move":"reach","thing":"left arm","away":true}]},
-            {"inOrder":[{"pause":1.6},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]}
-          ]
-        },
-        {"together":[{"move":"slide","thing":"baroness","to":[-13.75,15.85]},{"move":"slide","thing":"baron","to":[-13.05,16.35]}]},
-        {"speaker":"carter","line":"…Seventy… and a half."},
-        {"speaker":"baroness","line":"There we are, dear."},
-        {"speaker":"baron","line":"Numbers, darling. They get everyone in the end."},
-        {"move":"cover","with":"dark","seconds":0.7}
-      ],
-      "result": "failure",
-      "explainFrom": "the couple"
-    },
-    "out of fingers": {
-      "beats": [
-        {
-          "together": [
-            {"move":"look","at":[-13.55,0.98,15.75]},
-            {"move":"reach","thing":"left arm","inFront":[-0.1,-0.075,0.47],"pose":"spread","turn":8},
-            {"inOrder":[{"pause":0.15},{"move":"reach","thing":"right arm","inFront":[0.1,-0.115,0.43],"pose":"point","turn":-38}]}
-          ]
-        },
-        {
-          "together": [
-            {"speaker":"carter","line":"Okay. Carry the one…"},
-            {
-              "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.05,-0.075,0.43],"pose":"point","turn":-38},
-                {"move":"reach","thing":"right arm","inFront":[0.08,-0.1,0.43],"pose":"point","turn":-38},
-                {"move":"reach","thing":"right arm","inFront":[0.02,-0.06,0.43],"pose":"point","turn":-38}
-              ]
-            }
-          ]
-        },
-        {
-          "together": [
-            {"speaker":"baron","line":"He has run out of fingers, darling."},
-            {
-              "inOrder": [
-                {"pause":0.4},
-                {
-                  "together": [{"move":"look","at":[-14,1.5,17]},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "together": [
-            {
-              "inOrder": [
-                {"pause":0.1},
+                {"pause":0.3},
                 {
                   "together": [
-                    {"speaker":"baroness","line":"Seventy and a half, dear. Would you like to sit down?"},
-                    {"inOrder":[{"pause":1.4},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+                    {
+                      "move": "walk",
+                      "to": [-13.2,15.9],
+                      "look": [-13.55,1.3,17.1],
+                      "heels": true,
+                      "note": "he strolls over to the table, as if he had all the time in the world"
+                    },
+                    {"inOrder":[{"pause":0.7},{"move":"reach","thing":"right arm","inFront":[0.25,-0.01,0.4],"pose":"point","turn":-20}]}
                   ]
                 }
               ]
             }
           ]
         },
-        {"move":"look","at":[-13.1,1.2,16.6]},
-        {"move":"face","face":"angry"},
-        {"speaker":"carter","line":"I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?"},
-        {"speaker":"director","line":"I do."},
-        {"speaker":"carter","line":"So USE it!"},
-        {"together":[{"move":"look","at":[-14,1.5,17]},{"move":"face","face":"calm"}]}
+        {
+          "together": [
+            {"speaker":"carter","line":"One second. He’s usually very quick."},
+            {
+              "inOrder": [
+                {"pause":1},
+                {"move":"reach","thing":"right arm","inFront":[0.25,-0.035,0.4],"turn":-12},
+                {"move":"reach","thing":"right arm","inFront":[0.25,-0.01,0.4],"turn":-20}
+              ]
+            }
+          ]
+        },
+        {"speaker":"baroness","line":"Should we tell him about the ice, darling?"},
+        {"together":[{"move":"reach","thing":"right arm","away":true},{"speaker":"baron","line":"Nobody told grandfather."}]},
+        {
+          "together": [
+            {"move":"walk","to":[-13.42,15.72],"look":[-12.75,1.15,16.85],"seconds":0.8},
+            {
+              "inOrder": [
+                {"pause":0.6},
+                {
+                  "together": [
+                    {"sound":"audio/ice-drips.mp3"},
+                    {"move":"burst","at":[-13.42,0.03,15.75],"color":"#cfe9f2","count":24,"size":0.02,"speed":1.6,"wet":true}
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "one step back, into the puddle"
+        },
+        {
+          "together": [
+            {"move":"face","face":"shocked"},
+            {"sound":"audio/ice-creaks.mp3"},
+            {"move":"appear","thing":"light off the ice"},
+            {"move":"tumble","to":[-14.32,15.14],"turns":0,"facing":32,"seconds":0.85},
+            {"move":"reach","thing":"right arm","inFront":[0.24,-0.02,0.46],"pose":"spread","hurry":true},
+            {"inOrder":[{"pause":0.05},{"move":"reach","thing":"left arm","inFront":[-0.24,-0.02,0.46],"pose":"spread","hurry":true}]},
+            {"inOrder":[{"pause":0.75},{"sound":"audio/body-thud.mp3"}]},
+            {"move":"act","take":"the ship goes down","part":"falls"}
+          ]
+        },
+        {
+          "together": [
+            {"sound":"audio/ice-lands.mp3"},
+            {"heart":"lose"},
+            {"move":"burst","at":[-13.6,0.35,15.75],"color":"#e4f6fb","form":"shard","count":60,"size":0.05,"speed":3},
+            {"move":"act","take":"the ship goes down","part":"stands up"},
+            {"move":"look","at":[-13.55,1.5,16.37],"seconds":0.9},
+            {"move":"reach","thing":"left arm","away":true},
+            {"move":"reach","thing":"right arm","away":true},
+            {
+              "inOrder": [
+                {"pause":0.5},
+                {"together":[{"move":"slide","thing":"baroness","to":[-14.35,16.75]},{"move":"slide","thing":"baron","to":[-13.55,17.15]}]}
+              ]
+            }
+          ],
+          "note": "it stands on its bow, on his chest, as the real one did"
+        },
+        {"pause":0.6},
+        {
+          "together": [
+            {"move":"act","take":"the ship goes down","part":"goes over"},
+            {"inOrder":[{"pause":0.4},{"move":"cover","with":"dark","seconds":0.12},{"sound":"audio/ice-lands.mp3"}]}
+          ]
+        },
+        {"pause":0.7}
+      ],
+      "result": "failure",
+      "explainFrom": "the couple"
+    },
+    "right in front of his face": {
+      "beats": [
+        {"speaker":"carter","line":"So, uh… big boat."},
+        {"move":"look","at":[-13.75,1.45,17.1]},
+        {"speaker":"baron","line":"That is not a year."},
+        {
+          "together": [
+            {"speaker":"baroness","line":"Nineteen twelve, dear. It’s engraved on the necklace."},
+            {"inOrder":[{"pause":1.1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}
+          ]
+        },
+        {"move":"look","at":[-14.85,1.46,16.9]},
+        {"pause":0.4},
+        {"together":[{"move":"look","at":[-12.45,1.0,16.7]},{"move":"face","face":"angry"}]},
+        {"speaker":"carter","line":"It’s on the NECKLACE! It was right in front of my face!"},
+        {"speaker":"director","line":"I can’t read that from here."},
+        {"speaker":"carter","line":"You can’t read? THAT’S what’s goin’ on?"},
+        {"together":[{"move":"look","at":[-13.75,1.45,17.1]},{"move":"face","face":"calm"}]}
       ],
       "next": "the informant calls"
     },
-    "he must be rich": {"beats":[{"pause":0.3},{"speaker":"baroness","line":"He must be very rich."}],"next":"all four ways"},
-    "all four ways": {
+    "have a shrimp": {
       "beats": [
-        {"move":"pose","thing":"baroness","pose":"reach"},
-        {"speaker":"baroness","line":"You have to see what half a million gets you. Stand there."},
-        {"move":"pose","thing":"baroness","pose":"stand"},
+        {"speaker":"baron","line":"No. Have a shrimp."},
         {
           "together": [
-            {"move":"walk","to":[-13.3,17.1],"via":[[-13.2,15.9]],"look":"turning frame","heels":true},
-            {"move":"slide","thing":"baron","to":[-14.05,17.95]},
-            {"move":"slide","thing":"baroness","to":[-14.1,16.35]}
+            {"move":"walk","to":[-13.0,16.28],"look":[-12.67,0.86,16.77],"heels":true},
+            {"inOrder":[{"pause":0.9},{"move":"sink","metres":0.3,"seconds":0.6}]}
           ]
         },
-        {"move":"walk","to":"in their frame","look":[-14,1.6,17.1],"heels":true},
-        {"together":[{"sound":"audio/card-reader.mp3"},{"move":"face","face":"worried"},{"move":"carry","by":"her head in the frame"}]},
-        {"pause":0.4},
+        {"move":"reach","thing":"left arm","to":[-12.675,0.9,16.767],"pose":"pinch"},
+        {"pause":0.2},
         {
           "together": [
-            {"move":"spin","thing":"turning frame","degrees":90,"seconds":1.4},
-            {"move":"slide","thing":"her head in the frame","via":[[-11.65,-0.096,17.46],[-11.65,-0.36,17.724]],"to":[-11.65,-0.72,17.82],"seconds":1.4},
-            {"move":"look","at":[-14,1.35,17.4],"lean":90,"seconds":1.4}
+            {"sound":"audio/ice-creaks.mp3"},
+            {"inOrder":[{"pause":0.4},{"move":"face","face":"worried"}]},
+            {"inOrder":[{"pause":0.5},{"move":"look","at":[-12.3,1.25,16.9]}]},
+            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
           ]
         },
-        {"speaker":"baron","line":"Hm."},
         {
           "together": [
-            {"move":"spin","thing":"turning frame","degrees":90,"seconds":1.4},
-            {"move":"slide","thing":"her head in the frame","via":[[-11.65,-1.08,17.724],[-11.65,-1.344,17.46]],"to":[-11.65,-1.44,17.1],"seconds":1.4},
-            {"move":"look","at":[-14,1,17.1],"lean":180,"seconds":1.4}
-          ]
-        },
-        {"speaker":"baron","line":"No. Still no help."},
-        {"speaker":"carter","line":"All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!"},
-        {
-          "together": [
+            {"move":"act","take":"the ship goes down","part":"falls"},
             {
-              "together": [
-                {"move":"spin","thing":"turning frame","degrees":90,"seconds":1.4},
-                {"move":"slide","thing":"her head in the frame","via":[[-11.65,-1.344,16.74],[-11.65,-1.08,16.476]],"to":[-11.65,-0.72,16.38],"seconds":1.4},
-                {"move":"look","at":[-14,1.35,16.8],"lean":270,"seconds":1.4}
+              "inOrder": [
+                {"pause":0.35},
+                {
+                  "together": [
+                    {"move":"face","face":"shocked"},
+                    {"move":"appear","thing":"light off the ice"},
+                    {"move":"tumble","to":[-14.32,15.14],"turns":0,"facing":32,"seconds":0.85},
+                    {"move":"reach","thing":"left arm","inFront":[-0.24,-0.02,0.46],"pose":"spread","hurry":true},
+                    {"move":"reach","thing":"right arm","inFront":[0.24,-0.02,0.46],"pose":"spread","hurry":true}
+                  ]
+                }
               ]
-            },
-            {"inOrder":[{"pause":0.7},{"move":"face","face":"shocked"}]}
+            }
           ]
         },
-        {"together":[{"heart":"lose"},{"sound":"audio/body-thud.mp3"},{"move":"cover","with":"dark","seconds":0.3}]},
-        {"pause":0.6}
+        {
+          "together": [
+            {"sound":"audio/ice-lands.mp3"},
+            {"heart":"lose"},
+            {"move":"burst","at":[-13.6,0.35,15.75],"color":"#e4f6fb","form":"shard","count":60,"size":0.05,"speed":3},
+            {"move":"act","take":"the ship goes down","part":"stands up"},
+            {"move":"look","at":[-13.55,1.5,16.37],"seconds":0.9},
+            {"move":"reach","thing":"left arm","away":true},
+            {"move":"reach","thing":"right arm","away":true},
+            {
+              "inOrder": [
+                {"pause":0.5},
+                {"together":[{"move":"slide","thing":"baroness","to":[-14.35,16.75]},{"move":"slide","thing":"baron","to":[-13.55,17.15]}]}
+              ]
+            }
+          ],
+          "note": "it stands on its bow, on his chest, as the real one did"
+        },
+        {
+          "together": [
+            {"move":"act","take":"the ship goes down","part":"stands"},
+            {
+              "inOrder": [
+                {"pause":0.3},
+                {"speaker":"baroness","line":"Nineteen twelve, dear."},
+                {"speaker":"baron","line":"Twice, now."},
+                {"speaker":"carter","line":"A BOAT. In a MUSEUM."}
+              ]
+            }
+          ]
+        },
+        {
+          "together": [
+            {"move":"act","take":"the ship goes down","part":"goes over"},
+            {"inOrder":[{"pause":0.4},{"move":"cover","with":"dark","seconds":0.12},{"sound":"audio/ice-lands.mp3"}]}
+          ]
+        },
+        {"pause":0.7}
       ],
       "result": "failure",
       "explainFrom": "the couple"
@@ -2066,16 +2109,16 @@
       "beats": [
         {
           "background": [
-            {"speaker":"carter","line":"So which one’s the Rothko?"},
-            {"speaker":"baron","line":"The quiet one."},
+            {"speaker":"carter","line":"So what’d you two buy?"},
+            {"speaker":"baron","line":"The Rothko. It’s the quiet one."},
             {"speaker":"baroness","line":"It goes beautifully with the butler."},
             {"move":"pose","thing":"baron","pose":"grip"},
             {"move":"pose","thing":"baron","pose":"raise"},
             {"pause":1.2},
             {"move":"pose","thing":"baron","pose":"grip"},
             {"move":"pose","thing":"baron","pose":"stand"},
-            {"speaker":"carter","line":"And the Pollock?"},
-            {"speaker":"baron","line":"Back in its vault in Geneva."},
+            {"speaker":"carter","line":"That’s it? One?"},
+            {"speaker":"baron","line":"And a Pollock. It is back in its vault in Geneva."},
             {"speaker":"baroness","line":"Someone might LOOK at it."},
         {"speaker":"carter","line":"God forbid."},
             {"move":"pose","thing":"baroness","pose":"grip"},
@@ -2116,7 +2159,7 @@
         {
           "together": [
             {"sound":"shared/sounds/heels-6-steps.mp3"},
-            {"move":"walk","to":"loop","via":[[-12.9,17.2]],"look":"fourth sculpture","note":"past the frame in its wheel, and at the balanced pebbles, not at the doors"},
+            {"move":"walk","to":"loop","via":[[-13.25,17]],"look":"fourth sculpture","note":"between the baron and the ship, and at the balanced pebbles, not at the doors"},
             {"inOrder":[{"speaker":"carter","line":"I gotta go. Say hi to the money."},{"speaker":"baron","line":"Charming fellow. Obviously a spy."}]}
           ]
         },
