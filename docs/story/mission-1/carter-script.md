@@ -46,7 +46,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Director:** Yep.
 
-**Carter:** Weird.
+**Carter:** Wacky.
 
 ### B. A crown of fruit and flowers · *works it out a block later*
 
@@ -102,7 +102,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He tosses the keys to the valet without stopping, and walks right past him.*
 
-**Carter:** Scratch it and your whole family’s gonna get it.
+**Carter:** Scratch it and you’re a dead man. Ya hear me?
 
 ### 3.2 The lobby
 
@@ -118,7 +118,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** Noswaith dda, syr. Beth yw’ch enw chi?
 
-**Carter:** *(whispers)* Was that Spanish? What he say to me?
+**Carter:** *(whispers)* Was that Spanish? What did he say to me?
 
 ## 4. Question: What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean?
 
@@ -172,7 +172,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Director:** Carter.
 
-**Carter:** Yea nah he’s wylin’
+**Carter:** *(whispers)* Scumbag said I look fifty-four.
 
 **Director:** Carter, the name.
 

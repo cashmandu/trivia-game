@@ -16,7 +16,7 @@ Carter: Cor-ni-co-pi-a. The hell is that?
 + right | A. A horn full of fruit and flowers |
 Carter: Like on my aunt Rosalie’s table at Thanksgiving.
 Director: Yep.
-Carter: Weird.
+Carter: Wacky.
 + wrong | B. A crown of fruit and flowers | works it out a block later
 Carter: A crown, huh.
 @ 2 He drives on for a moment.
@@ -44,7 +44,7 @@ Carter: Look at this, a spot right in front.
 Carter: Back home I’d be circlin’ till Thursday.
 @ 6 He climbs out and walks toward the door. The valet holds out his hand.
 @ 1 He tosses the keys to the valet without stopping, and walks right past him.
-Carter: Scratch it and your whole family’s gonna get it.
+Carter: Scratch it and you’re a dead man. Ya hear me?
 - The lobby
 @ 3 Marble, brass, a spiral of glass globes overhead. He looks up on his way to the reception.
 Carter: Nice place.
@@ -52,7 +52,7 @@ Carter: Nice place.
 @ 1 The concierge types without looking up.
 @ 1 The concierge looks up and speaks in one of ten languages.
 Concierge: Noswaith dda, syr. Beth yw’ch enw chi?
-Carter: (whispers) Was that Spanish? What he say to me?
+Carter: (whispers) Was that Spanish? What did he say to me?
 ? q2 | Concierge | What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean? | 15 seconds to answer.
 + wrong | A. Hello, sir. What is the secret password? | embarrassed
 Carter: …Meatball?
@@ -78,7 +78,7 @@ Concierge: Fifty-four.
 Concierge: And I asked for your name, sir.
 Carter: FIFTY-FOUR?
 Director: Carter.
-Carter: Yea nah he’s wylin’
+Carter: (whispers) Scumbag said I look fifty-four.
 Director: Carter, the name.
 + timeout | Time runs out | stalls
 @ 2 The concierge waits. Carter drums his fingers on the counter.
