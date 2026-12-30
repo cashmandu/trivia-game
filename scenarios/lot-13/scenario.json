@@ -1953,10 +1953,10 @@
         {"together":[{"move":"reach","thing":"right arm","away":true},{"speaker":"baron","line":"Nobody told grandfather."}]},
         {
           "together": [
-            {"move":"walk","to":[-13.42,15.72],"look":[-12.2,1.15,16.95],"seconds":0.8},
+            {"move":"walk","to":[-13.42,15.72],"look":[-12.2,1.15,16.95]},
             {
               "inOrder": [
-                {"pause":0.6},
+                {"pause":0.75},
                 {
                   "together": [
                     {"sound":"audio/ice-drips.mp3"},
