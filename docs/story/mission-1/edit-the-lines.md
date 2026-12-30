@@ -105,8 +105,8 @@ Nobody says what is inside a bracket out loud, except the words the game fills i
 | [He turns right into the gala’s street and pulls up in front of the museum.] | [He turns right into the gala’s street and pulls up in front of the museum.] |
 | **CARTER:** Look at this, a spot right in front. | **CARTER:** Look at this, a spot right in front. |
 | **CARTER:** Back home I’d be circlin’ till Thursday. | **CARTER:** Back home I’d be circlin’ till Thursday. |
-| [He climbs out. The valet holds out his hand.] | [He climbs out. The valet holds out his hand.] |
-| [He tosses the keys to the valet.] | [He tosses the keys to the valet.] |
+| [He climbs out and walks toward the door. The valet holds out his hand.] | [He climbs out and walks toward the door. The valet holds out his hand.] |
+| [He tosses the keys to the valet without stopping, and walks right past him.] | [He tosses the keys to the valet without stopping, and walks right past him.] |
 | **CARTER:** Scratch it and your whole family’s gonna get it. | **CARTER:** Scratch it and your whole family’s gonna get it. |
 
 ### 3.2 The lobby

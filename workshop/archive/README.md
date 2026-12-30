@@ -27,6 +27,7 @@ Each script writes 3D models as JSON. What a model looks like inside is in [`sce
 | `lot-13/street/` | Make a palace, a street of old houses with lit rooms, a night sky with the real stars, and an asphalt street that runs on into a city: whole house fronts from a short description, and light that costs little. They run as they are, and [its README](models/lot-13/street/README.md) says what is what |
 | `lot-13/white-rooms/` | **Turn a real painting into the game's pixels** (`paintings.py`: 20 works without copyright from the Metropolitan Museum, 83 pixels to a metre, 28 colours each) and make the wall with the arches: their surrounds, double doors that fill a round top, letters that stand off the wall, slim frames, and a golden sunflower (`models.py`). `cubist.py` paints the eight pictures of the Picasso room |
 | `lot-13/globe-and-frame.py` | Make a globe with real continents as patches of a skin just above a ball, its stand with a brass ring on casters, and a picture frame that turns in a wheel. `python3 workshop/archive/models/lot-13/globe-and-frame.py scenarios/lot-13` |
+| `lot-13/ice-titanic.py` | Make a ship carved out of ice, with four funnels, masts, rows of portholes and a stand of crushed ice, the round table with a cloth under it, and a bed of shrimp on ice. `python3 workshop/archive/models/lot-13/ice-titanic.py scenarios/lot-13` |
 | `lot-13/sculptures/` | Make art: the seven sculptures of the four-door room. Seams along a twisted surface, discs with round holes, ridges along a loop, stained glass. In JavaScript, and it runs as it is |
 
 ## People: `people/`
@@ -82,4 +83,4 @@ A take is worked out beforehand, one picture after the other, and the game only 
 - `sounds/drive.py`: the engine, a car that rushes past, one that slows down for a corner, the blinker and pulling in at the curb for the drive in Lot 13, and for the talk after it paper that rustles and fingers that drum: `python3 workshop/archive/sounds/drive.py scenarios/lot-13/audio`.
 - `people/fingers_drum.py`: Carter’s drumming fingers, from the picture in which that hand rests on something.
 - `sounds/hearts.py`: a heart that breaks and one that comes back, and for Lot 13 the horn, the burst tire, the airbag, glass that rings and breaks, the bulls, and steps in water: `python3 workshop/archive/sounds/hearts.py .`
-- `models/lot-13/hearts.mjs`: the warning light, the airbag, the banana peel, the lock of hair and the empty elevator shaft of Lot 13's second endings.
+- `models/lot-13/hearts.mjs`: the warning light, the airbag, the banana peel, the lock of hair and the empty elevator shaft of Lot 13's second endings. Only some of them are still in the game.

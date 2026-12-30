@@ -291,6 +291,29 @@ test('someone who keels over slides aside first, then lies on their side looking
   near([camera.yaw % 360, camera.pitch], [0, 0]);
 });
 
+test('a head that is cut off slides aside, falls, and rolls over from one ear to the other, looking where it is told', () => {
+  for (const slip of [0.13, -0.13]) {
+    const stage = stageWith();
+    const { camera } = stage;
+    const [x, , z] = camera.at;
+    const side = Math.sign(slip);
+    const step = start(stage, { move: 'behead', to: [2, 1], look: [2, 0.11, 5], slip });
+    step(0.24);
+    near(camera.at, [x + slip * Math.cos((camera.yaw * Math.PI) / 180), camera.at[1], z - slip * Math.sin((camera.yaw * Math.PI) / 180)]);
+    assert.ok(camera.lean * side > 0, 'it tips over to the side it slides to');
+    let lean = camera.lean * side;
+    for (let t = 0.26; t < 1.02; t += 0.02) {
+      step(Math.min(1, t));
+      assert.ok(camera.lean * side >= lean, 'it rolls on one way only');
+      assert.ok(camera.eye[1] > 0.1, 'and never through the floor');
+      lean = camera.lean * side;
+    }
+    near(camera.eye, [2, 0.11, 1]);
+    assert.equal(lean, 270);
+    near([camera.yaw % 360, camera.pitch], [0, 0]);
+  }
+});
+
 test('whoever fell gets up again: onto their feet and upright, with no jump and no stop on the way', () => {
   for (const fall of [{ move: 'keel', to: [2, 1], look: [2, 0.24, 5] }, { move: 'tumble', turns: 0, facing: 60 }]) {
     const stage = stageWith();
