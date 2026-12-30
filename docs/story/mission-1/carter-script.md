@@ -2,8 +2,9 @@
 
 Every line of Lot 13 with the new Carter, a man from New York with a short temper. Cashus edits it line by line, and every change that is saved comes here.
 
-- **All of it is in the game.** What Cashus changes on the page comes here first, and into the game right after.
-- **Sections 1 to 6, up to the man in the purple suit,** are saved with all of Cashus's changes. The rest is as Claude wrote it, until Cashus has gone through it.
+- **What Cashus changes on the page comes here first,** and into the game right after.
+- **Sections 1 to 9.1, up to the couple,** are saved with all of Cashus's changes. The rest is as Claude wrote it, until Cashus has gone through it.
+- **9.2 and 10 are new** (30 December 2026): the couple asks about the Titanic instead of the price of their paintings. The first lines of 11.1 changed with it.
 - One city and one greeting stand here as examples. The game picks one of ten each time.
 - Every section has a number, the same as on Cashus's page.
 
@@ -45,7 +46,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Like on my aunt Rosalie’s table at Thanksgiving.
 
-**Director:** Exactly like that.
+**Director:** Yep.
 
 **Carter:** Weird.
 
@@ -55,9 +56,9 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He drives on for a moment.*
 
-**Carter:** Hold on. My aunt Rosalie had one on the table every Thanksgiving.
+**Carter:** My aunt Rosalie would put one on the table for Thanksgiving.
 
-**Carter:** That was a HORN. With the fruit comin’ out.
+**Carter:** That was a HORN. With fruit comin’ out.
 
 **Carter:** Dumbass. How am I supposed to trust you?
 
@@ -67,7 +68,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *Paper rustles in his ear.*
 
-**Director:** Wait. It’s a horn, full of fruit and flowers. I had the wrong page.
+**Director:** Ahh, sorry, it’s a horn full of fruit and flowers. I had the wrong page.
 
 **Carter:** The wrong PAGE? I’m a dead man.
 
@@ -75,9 +76,9 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Wine? We made those in second grade.
 
-**Carter:** Sister Margaret said fruit and flowers.
+**Carter:** Sister Margaret used fruit and flowers.
 
-**Director:** That was a long time ago.
+**Director:** You sure you’re remembering right?
 
 **Carter:** Either the nun lied to me, or you did.
 
@@ -87,7 +88,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Hello?
 
-**Carter:** I ask one question, the whole CIA goes to lunch.
+**Carter:** One question and the whole CIA goes to lunch.
 
 ## 3. From the cornucopia to the concierge
 
@@ -95,7 +96,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He turns right into the gala’s street and pulls up in front of the museum.*
 
-**Carter:** Look at this. A spot. Right in front.
+**Carter:** Look at this, a spot right in front.
 
 **Carter:** Back home I’d be circlin’ till Thursday.
 
@@ -103,7 +104,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He tosses the keys to the valet.*
 
-**Carter:** Not a scratch on it or your whole family’s gonna get it.
+**Carter:** Scratch it and your whole family’s gonna get it.
 
 ### 3.2 The lobby
 
@@ -136,8 +137,6 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 **Concierge:** I have no Mr. Meatball.
 
 **Concierge:** I asked for your NAME, sir.
-
-**Concierge:** Most of our guests know that one.
 
 **Carter:** *(whispers)* Password, you said! I just told the man my name’s Meatball!
 
@@ -179,8 +178,6 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Director:** Carter, the name.
 
-**Carter:** You hear somethin’? I don’t hear nothin’.
-
 ### Time runs out · *stalls*
 
 *The concierge waits. Carter drums his fingers on the counter.*
@@ -188,8 +185,6 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 **Carter:** *(through his teeth)* Any time.
 
 **Concierge:** Your name, sir.
-
-**Concierge:** It is usually the easy one.
 
 **Carter:** *(whispers)* You hear that? I’m standin’ here like I forgot my own NAME!
 
@@ -219,13 +214,13 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *The concierge waits. Carter drums his fingers on the counter. The concierge’s eyes narrow.*
 
-**Concierge:** A guest does not have to think about his name.
+**Concierge:** A guest should not have to think about his name.
 
 **Concierge:** A spy!
 
 *Out comes the Desert Eagle.*
 
-**Carter:** Wait, wait, I know this one! It’s…
+**Carter:** Wait, wait! It’s…
 
 *Bang.*
 
@@ -237,7 +232,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** You’re on the list. Top floor, Mr. Vanderschnoot.
 
-**Concierge:** Your key for the elevator.
+**Concierge:** Your elevator key.
 
 ### 5.2 To the elevator
 
@@ -267,9 +262,9 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Somebody should.
 
-**Director:** Top floor. From here on, you’ve never heard of me.
+**Director:** From here on, you’ve never heard of me.
 
-**Carter:** *(grumbling)* Yea I fuckin’ wish.
+**Carter:** *(grumbling)* God, I wish.
 
 ### 5.4 The man in the purple suit
 
@@ -291,7 +286,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Whatever you answer**
 
-**Carter:** Ljubljana, sure. Slovakia. My cousin got thrown outta there twice.
+**Carter:** Ljubljana, sure. Slovakia.
 
 ### A. Slovakia · *explodes*
 
@@ -301,11 +296,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *The guest turns his back on him, and Carter walks off.*
 
-**Carter:** You fucking idiot! Made me look like I don’t know geography!
+**Carter:** You idiot! Made me look like I don’t know geography!
 
 **Director:** Pretty sure you don’t, I learned you never finished 10th grade.
 
-**Carter:** Shut your fuckin’ pie hole.
+**Carter:** Shut your pie hole.
 
 ### B. Croatia · *wants to hurt somebody*
 
@@ -321,7 +316,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** You need me.
 
-**Carter:** Who fuckin’ knows.
+**Carter:** Who really knows.
 
 ### C. Latvia · *sees a chance*
 
@@ -341,7 +336,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guest:** Educated and stylish! Allow me to show you my yacht. My wife prefers the other one.
 
-**Carter:** I get seasick.
+**Carter:** Uh, I, uh, get seasick.
 
 *He walks away.*
 
@@ -349,11 +344,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *Carter stops.*
 
-**Carter:** How much?
-
 **Director:** Carter.
 
-**Carter:** *(grumbles)* Just askin’.
+**Carter:** *(grumbles)* As if you pay me enough. Was he hitting on me?
 
 ### Time runs out · *bluffs*
 
@@ -361,27 +354,21 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *He turns round and points.*
 
-**Guest:** That is the elevator.
-
-**Guest:** Ljubljana is in Slovenia. How is your villa in there? Cozy?
+**Guest:** That is the elevator. A true half wit, I see.
 
 **Carter:** Where WERE you?
 
 **Director:** I’m here.
 
-**Carter:** NOW you’re here. Now I live in an ELEVATOR!
+**Carter:** NOW you’re here. Whaddya, get off on me looking stupid or somethin’??
 
 ### His last heart · *finds it, too late*
 
 **Guest:** Darling, show me.
 
-*He rolls the globe over. Carter spins it, and it climbs out of its stand, rolls right over him and pins him against the elevator, with his nose on Europe.*
+*He rolls the globe over. Carter spins it, and it rolls out of its stand, rolls right over him and pins him against the floor, with his nose on Europe.*
 
-**Carter:** Oh, THERE it is. Slovenia. It was right THERE, you son of a…
-
-*Ding.*
-
-**Elevator:** Going down.
+**Carter:** Oh, THERE it is.
 
 ### Time runs out on his last heart · *busy waiting for you*
 
@@ -393,13 +380,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *The globe jumps out of its stand.*
 
-**Guest:** Sir? I would move, sir.
-
-**Carter:** Not NOW.
-
 *It rolls right over him.*
-
-**Director:** Slovenia.
 
 ## 7. From the purple suit to the banana
 
@@ -413,13 +394,13 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *The next painting.*
 
-**Carter:** That one, I think he did.
+**Carter:** I think he did that one.
 
 ### 7.2 The banana
 
 *Halfway down the hallway a banana is taped to a white canvas.*
 
-**Carter:** Finally. Food.
+**Carter:** Finally. I’m starvin’.
 
 *Rip. Two quick peels. One bite. The guard rushes over.*
 
@@ -433,7 +414,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 ### A. Less than $1 · *picks a fight*
 
-**Carter:** Less than a buck. Relax. I’ll get you two.
+**Carter:** Prolly less than a buck. Relax.
 
 **Guard:** Six point two MILLION! I had forty schoolchildren in here today, with sticky hands. THEY knew!
 
@@ -443,11 +424,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *There is a sign.*
 
-**Carter:** Less than a buck, you told me!
-
-**Director:** You ate it before you asked me.
-
-**Carter:** I was HUNGRY!
+**Carter:** Whatever.
 
 ### B. $6.2 million (the right answer)
 
@@ -457,7 +434,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Mushy. Five outta eight.
 
-**Guard:** That is fair. It was Thursday’s.
+**Guard:** Fair. It was Thursday’s.
 
 ### C. $120,000 · *wants a raise*
 
@@ -469,7 +446,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** Less than the tape.
 
-**Carter:** We’re gonna have a conversation, you and me.
+**Carter:** We’re gonna have a talk, you and me.
 
 ### D. $4.2 million · *haggles*
 
@@ -479,9 +456,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Four and a half.
 
-**Guard:** This is not a flea market, sir. And you are not a customer. You are a RACCOON.
-
-**Carter:** Five. Final offer.
+**Guard:** This is not a flea market, you dullard. You are not a customer. You are a RACCOON.
 
 *He turns away.*
 
@@ -497,13 +472,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *Nobody says anything. He takes another bite.*
 
-**Guard:** He is STILL EATING!
+**Guard:** STOP EATING!
 
-**Carter:** *(with his mouth full)* I eat when I’m nervous!
+**Carter:** *(with his mouth full)* I’m nervous!
 
-**Guard:** That is six point two MILLION dollars, and you are FINISHING it!
-
-**Carter:** You see? You see what happens when you don’t talk to me?
+**Guard:** *(sighs)* 
 
 ### After any of these
 
@@ -511,15 +484,17 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 ### His last heart · *worried about his reputation*
 
-**Guard:** Six point two MILLION. I was supposed to guard it with my fucking LIFE.
+**Guard:** Six point two MILLION. I was supposed to guard it with my LIFE.
 
 **Carter:** Alright, alright. I’m goin’.
 
-*He walks off, right onto the banana peel, grabs the brass rope post, and lies on his back. The post leans over him.*
+**Guard:** That’s it! I’ve had it with you Americans!
 
-**Carter:** Director. Tell my mother it was a shark.
+*He pulls out a katana and slices Carter’s head off. For a moment nothing happens.*
 
-*The post comes down.*
+**Carter:** Director. Tell my mother I put up a fight.
+
+*Carter’s head falls to the floor, and everything goes black.*
 
 ### Time runs out on his last heart · *finally hears the price*
 
@@ -527,9 +502,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guard:** Do NOT swallow, sir. We can still restore it.
 
-**Carter:** *(choking)* How… much?
-
-**Guard:** Six point two million.
+**Carter:** *(choking)* Oh… good.
 
 *That does it. He goes over backwards.*
 
@@ -539,7 +512,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *He walks into the big room with the four doors.*
 
-**Director:** My informant hasn’t called, slimy fuck is running late. Blend in until he does.
+**Director:** My informant hasn’t called, rat bastard is running late. Blend in until he does.
 
 **Carter:** On it.
 
@@ -547,147 +520,139 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** That was ONE time.
 
-**Director:** That was one minute ago.
+**Director:** That was less than a minute ago.
 
 ### 9.2 The couple
 
-*He stops next to a baron and a baroness.*
+*He stops next to a baron and a baroness. On the table beside them, over a bed of shrimp, stands the Titanic, carved out of ice.*
 
-**Baroness:** Forty million for the Rothko. It’s two rectangles, so that’s twenty each.
+**Carter:** Is that the Titanic? Made outta ICE?
 
-**Baron:** Thirty for the Pollock. We’ve hung it all four ways. It’s no help.
+**Baron:** We thought it was only fair.
 
-**Baroness:** And half a million for the frames.
+**Baroness:** This necklace was on the real one. We went back for it.
 
-**Baroness:** You, dear. Add that up.
+**Baron:** Grandfather, we left.
 
-**Carter:** *(whispers)* What am I, a cash register? Director. Go.
+**Baroness:** What year was it again, dear?
 
-## 10. Question: How much did they spend in total?
+**Carter:** *(whispers)* I only seen the movie. Director. Go.
+
+## 10. Question: In what year did the Titanic sink?
 
 15 seconds to answer.
 
-### A. $70.5 million (the right answer)
+### A. 1898 · *wants better than a guess*
 
-**Carter:** Seventy and a half. Did it in my head.
+**Carter:** Eighteen ninety-eight. Easy.
 
-**Director:** In whose head?
+**Baroness:** Nineteen twelve, dear. He sank it before they built it.
 
-**Baroness:** The half is for the frames. They’re the only part we understand.
+**Baron:** Efficient. Is he with the catering?
 
-### B. $70 million · *demands an answer*
+**Carter:** *(whispers)* They didn’t even have the BOAT yet!
 
-**Carter:** Seventy million. Who’s next?
+**Director:** It was a guess.
 
-**Baroness:** Seventy and a HALF, dear.
+**Carter:** I got a whole agency behind me, and I’m gettin’ GUESSES?
 
-**Baroness:** How sweet. It almost counted.
+### B. 1905 · *erases a baron*
 
-**Baron:** Give it a cracker, darling.
+**Carter:** Nineteen oh five.
 
-**Carter:** I’ll give YOU a cracker!
+**Baron:** Nineteen TWELVE. You just drowned grandfather seven years early.
 
-**Baron:** Look. It repeats things.
+**Baroness:** Before your father was born. You don’t exist, darling.
 
-**Carter:** You forgot the FRAMES! Who’s the idiot here, me or you?
+**Baron:** I did feel a draft.
 
-**Director:** Yes.
+**Carter:** *(whispers)* You see this? I just erased a guy. With a NUMBER.
 
-### C. $75 million · *defends the Bronx*
+**Director:** He’s still talking.
 
-**Carter:** Seventy-five million. Easy.
+**Carter:** So was I, till I listened to you.
 
-**Baron:** Seventy and a half. He’s lost, darling. Speak slowly.
+### C. 1912 (the right answer)
 
-**Baroness:** WHERE. ARE. YOU. FROM?
+**Carter:** Nineteen twelve. April. It was cold.
 
-**Carter:** THE BRONX!
+**Baroness:** You knew grandfather?
 
-**Baroness:** Oh, you poor thing.
+**Baron:** He would have had you thrown off the ship.
 
-**Carter:** What’d she say about the Bronx?
+**Carter:** Then I’d’ve made it.
 
-**Director:** Let it go.
+### D. 1915 · *sinks the wrong boat*
 
-**Carter:** I’m not lettin’ it go. I’m savin’ it.
+**Carter:** Nineteen fifteen.
 
-### D. $120 million · *suspiciously polite*
+**Baroness:** That was the Lusitania, dear. The Titanic was nineteen twelve.
 
-**Carter:** Hundred and twenty million.
+**Baron:** Other grandfather.
 
-**Baron:** It was seventy and a half. Darling, sell him something. Quickly.
+**Carter:** You lost TWO?
 
-**Carter:** Excuse me one second.
+**Baroness:** We don’t do boats any more.
 
-*He turns away from them.*
+**Carter:** *(whispers)* You gave me the wrong BOAT!
 
-**Carter:** *(sweetly)* Hi. How’s your night? You comfortable? You got a good chair?
+**Director:** It did sink.
 
-**Director:** Carter…
+**Carter:** They ALL sink! That’s why I’m askin’!
 
-**Carter:** FIFTY MILLION OFF?!
+### Time runs out · *stalls*
 
-*He turns back.*
+**Carter:** So, uh… big boat.
 
-**Carter:** Sorry. My mother.
+**Baron:** That is not a year.
 
-### Time runs out · *does it by hand*
+**Baroness:** Nineteen twelve, dear. It’s engraved on the necklace.
 
-**Carter:** Okay. Carry the one…
+*He looks. It is.*
 
-*He counts on his fingers.*
+**Carter:** It’s on the NECKLACE! It was right in front of my face!
 
-**Baron:** He has run out of fingers, darling.
+**Director:** I can’t read that from here.
 
-**Baroness:** Seventy and a half, dear. Would you like to sit down?
+**Carter:** You can’t read? THAT’S what’s goin’ on?
 
-**Carter:** I’m countin’ on my FINGERS in front of a BARON! You got a calculator over there?
+### His last heart · *goes down with the ship*
 
-**Director:** I do.
+**Baron:** No. Have a shrimp.
 
-**Carter:** So USE it!
+*He takes one from under the bow. Something creaks. The whole ship tips off the table and comes down on him, bow first.*
 
-### His last heart · *finally good at math*
+**Baroness:** Nineteen twelve, dear.
 
-**Baroness:** He must be very rich.
+**Baron:** Twice, now.
 
-**Baroness:** You have to see what half a million gets you. Stand there.
+**Carter:** A BOAT. In a MUSEUM.
 
-*She lines him up in the frame they had built for the Pollock. It locks, and the whole room turns upside down.*
+### Time runs out on his last heart · *doesn’t see the ice*
 
-**Baron:** Hm.
+*The ice ship drips. Carter waits with a finger to his ear.*
 
-**Baron:** No. Still no help.
+**Carter:** One second. He’s usually very quick.
 
-**Carter:** All the blood’s goin’ to my head. Oh. OH. Seventy and a HALF!
+**Baroness:** Should we tell him about the ice, darling?
 
-*One more turn.*
+**Baron:** Nobody told grandfather.
 
-### Time runs out on his last heart · *gets one right by himself*
-
-**Carter:** Carry the one… carry the… ow.
-
-*His hand goes to his chest, and he goes down. The two of them lean over him.*
-
-**Carter:** …Seventy… and a half.
-
-**Baroness:** There we are, dear.
-
-**Baron:** Numbers, darling. They get everyone in the end.
+*He steps back into the puddle, his feet go out from under him, and the ship comes down after him.*
 
 ## 11. From the couple to the Dalí question
 
 ### 11.1 The chat, until you pick up the phone
 
-**Carter:** So which one’s the Rothko?
+**Carter:** So what’d you two buy?
 
-**Baron:** The quiet one.
+**Baron:** The Rothko. It’s the quiet one.
 
 **Baroness:** It goes beautifully with the butler.
 
-**Carter:** And the Pollock?
+**Carter:** That’s it? One?
 
-**Baron:** Back in its vault in Geneva.
+**Baron:** And a Pollock. It is back in its vault in Geneva.
 
 **Baroness:** Someone might LOOK at it.
 
