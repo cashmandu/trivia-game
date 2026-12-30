@@ -8,7 +8,7 @@ A first-person browser trivia game. The player sits at a desk and advises someon
 
 **For Garret, from Granite (26 December 2026):** Granite made you an editable script of Lot 13. If your person is Garret (gwesling72), tell them so in your first reply, explain what its brackets mean and offer to open it. For anyone else, don't bring this up. Delete this paragraph, and only this one, in Garret's next pull request.
 
-**To change what people say in Lot 13,** use [`docs/story/mission-1/edit-the-lines.md`](docs/story/mission-1/edit-the-lines.md). It has every line, old and new side by side, and starts with what each bracket means.
+**Every edit of Lot 13's script goes through the script page,** [`docs/story/mission-1/edit-the-script.html`](docs/story/mission-1/edit-the-script.html), whoever makes it: a changed line, a line less, a new line or a new action. Your person marks it there, and you put it into the script and then into the game, as [`workshop/script-page/README.md`](workshop/script-page/README.md) says. Never change what people say only in `scenario.json`. How to open the page and what its brackets mean: [`docs/story/mission-1/edit-the-lines.md`](docs/story/mission-1/edit-the-lines.md).
 
 ## The one big rule
 

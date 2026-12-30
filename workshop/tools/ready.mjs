@@ -34,6 +34,7 @@ const TOOLS = {
   steps: 'legs that go too fast, or feet that slide',
   flash: 'people who twitch or flip',
   clashes: 'things that go through each other, or fall wrongly',
+  lines: 'lines that were changed past the script page',
 };
 
 const { words, everything, speed, main } = options(process.argv.slice(2), ['everything', 'speed']);

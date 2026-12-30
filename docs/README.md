@@ -35,14 +35,14 @@ And whatever you have fine-tuned by hand, [pass it on](standard.md#pass-on-what-
 | --- | --- |
 | Change anything at all | [The shared standard](standard.md) |
 | Know the first mission | [Summary](story/mission-1/summary.md), one page. [Whole script](story/mission-1/script.md) |
-| Change what Carter says in Lot 13 | [The newest script](story/mission-1/carter-script.md), which Cashus edits line by line |
+| Read the newest lines of Lot 13 | [Carter from the Bronx](story/mission-1/carter-script.md), every line and action with its seconds |
 | Know where the story goes | [The whole game](story/whole-game.md), [mission 2](story/mission-2-ice-age.md) |
 | Know what is built and what isn't | [Status](status.md) |
 | Make a new mission from a script | [From a script to a finished mission](guides/new-mission.md), then [`scenarios/README.md`](../scenarios/README.md) for every setting |
 | Change a scene | [How the game works](guides/mechanics.md), `scenarios/README.md`, [`moves/README.md`](../moves/README.md) |
 | Animate people, animals, hands or things | [How everything is animated](guides/animation.md) |
 | Order or convert pictures | [Pictures](guides/pictures.md) |
-| Change what people say in Lot 13 | [Edit the lines](story/mission-1/edit-the-lines.md), old and new side by side |
+| Change what people say or do in Lot 13 | [Edit the lines](story/mission-1/edit-the-lines.md): **every script edit goes through the script page**, and this says how to open it |
 | Write lines for someone | [Character sheets](characters/README.md) |
 | Make the game in another art style | [Style guide](guides/style.md) |
 | Add a move or a feature | [How the game works](guides/mechanics.md#adding-a-move) |
