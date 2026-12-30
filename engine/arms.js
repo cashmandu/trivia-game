@@ -23,7 +23,7 @@ const FOREARM = 0.25; // metres from the elbow to the wrist
 const UPPER = 0.29; // and from the shoulder to the elbow
 const STRETCHED = 0.97; // how straight an arm gets before the body leans along
 const DEEP = 0.09; // metres from the front of a purse to the back of it, with room for a hand in between
-const CUFF = 0.05; // metres of bare arm that the glove hides, which would come through it where the hand is bent far
+const CUFF = 0.05; // metres of the arm that the glove or cuff hides, which would come through the hand where that is bent far
 const LEAN = 0.12; // metres the shoulder and the body go along at most, as long as that is enough
 const BOWS = 0.13; // and how much further someone bends forward for what is still out of reach, if the arm says "bows"
 const GOES_ALONG = 0.38; // metres from the shoulder; for anything further away it starts to go along
@@ -268,7 +268,7 @@ export function drawArm(renderer, thing, art, camera) {
   const hand = bent(wrist, fore, up, -handDown, handUp).map((spot) => ({ ...spot, v: (handUp - spot.along) / (height + above) }));
   const [bareWidth, bareHeight] = [width * BARE[0], height * BARE[1]];
   const top = BARE_WRIST * bareHeight;
-  const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top - (top + CUFF) * thing.level).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
+  const bare = bent(elbow, upper, fore, FOREARM + top - bareHeight - BEYOND, FOREARM + top - (top + CUFF) * Math.max(thing.level, Math.min(1, ahead / AHEAD.point))).map((spot) => ({ ...spot, v: (FOREARM + top - spot.along) / bareHeight }));
   const skin = art.get(thing.limb)?.frame() ?? plain(thing.color, 0.75);
   ribbon(renderer, bare, bareWidth, skin, bareHeight * inAMetre, CLEARS * 1.5);
   ribbon(renderer, hand, wide, picture ?? plain(thing.color, 0.4), (height + above) * inAMetre, -thick);

@@ -55,14 +55,14 @@ export class Halo {
           index += 3;
           continue;
         }
-        if (glow[index] !== 1) continue;
+        if ((glow[index] & 1) === 0) continue;
         const paint = pixels[index];
         const r = paint & 255;
         const g = (paint >> 8) & 255;
         const b = (paint >> 16) & 255;
         const bright = r * 0.35 + g * 0.5 + b * 0.15;
-        if (bright <= DIM) continue;
-        const share = (smooth((bright - DIM) / (BRIGHT - DIM)) * shares[owner[index]]) / 16;
+        const strong = glow[index] >> 1 || (bright <= DIM ? 0 : smooth((bright - DIM) / (BRIGHT - DIM))); // see dazzling() in solids.js
+        const share = (strong * shares[owner[index]]) / 16;
         if (share === 0) continue;
         const at = (row + (x >> 2)) * 3;
         a[at] += r * share;

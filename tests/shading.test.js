@@ -65,6 +65,20 @@ test('panels, glowing things and things that cover nothing have no shadow', () =
   }
 });
 
+test('in a cinematic room a rope in the air drops hardly any shadow, and one that lies on the floor does', () => {
+  const { stage } = setUp(({ things }) => (things.rope = { shape: 'box', size: [1, 0.4, 0.07], at: [0, 0.44, 4], color: '#a01020' }));
+  const darkest = (height, cinematic) => {
+    const rope = stage.thing('rope');
+    rope.at = [0, height, 4];
+    const cast = shadowOf(rope, null, lampsIn(stage), undefined, 0, cinematic);
+    return shadowAt(cast, cast.x, 0, cast.z);
+  };
+  assert.ok(darkest(0.44, false) > 0.3);
+  assert.ok(darkest(0.44, true) < 0.1);
+  assert.equal(darkest(1.1, true), 0);
+  assert.equal(darkest(0, true), darkest(0, false));
+});
+
 test('the floor is darkest under someone and fades back smoothly', () => {
   const { stage } = setUp();
   const cast = shadow(stage);

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { startBeat } from '../engine/beats.js';
 import { FEED } from '../engine/config.js';
 import { toDegrees, turnBetween } from '../engine/camera.js';
 import { isShown } from '../engine/mounts.js';
@@ -548,6 +549,29 @@ test('the next drive goes on at the speed the last one ended with, and stops whe
   assert.ok(kmh[10] > 34, 'nor does it slow down where there is no bend');
   near(van.at, [0, 0, 70]);
   assert.equal(van.going, null, 'and stands still in the end');
+});
+
+test('one drive runs on into the next without standing still for a picture, and the steering wheel does not jump', () => {
+  const stage = stageWith();
+  const [van, wheel] = [stage.thing('van'), stage.thing('steering wheel')];
+  const on = { move: 'drive', thing: 'van', rollingIn: true, rollingOut: true, speed: 60 };
+  const step = startBeat({ inOrder: [{ ...on, to: [0, 30] }, { ...on, to: [0, 61] }, { ...on, via: [[0, 90], [6, 104]], to: [20, 110], facing: 270 }, { ...on, to: [60, 110] }] }, { stage, sound: {}, onMove: () => {} });
+  const seen = [];
+  for (let over = false; !over; ) {
+    over = step(1 / 12);
+    stage.settle();
+    seen.push([van.at[0], van.at[2], wheel.roll]);
+  }
+  const kmh = seen.slice(1).map(([x, z], i) => Math.hypot(x - seen[i][0], z - seen[i][1]) * 12 * 3.6);
+  assert.ok(Math.min(...kmh) > 57 && Math.max(...kmh) < 61, `between ${Math.min(...kmh)} and ${Math.max(...kmh)}`);
+  assert.ok(biggestChange(seen.map(([, , roll]) => roll)) < 25);
+});
+
+test('whoever drives has the lamps on', () => {
+  const stage = stageWith();
+  assert.equal(stage.thing('van').lampsOn, false);
+  start(stage, { move: 'drive', thing: 'van', to: [0, 40] });
+  assert.equal(stage.thing('van').lampsOn, true);
 });
 
 test('a car goes up a curb at the end of its drive, and stays up there', () => {
