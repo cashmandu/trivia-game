@@ -1670,17 +1670,10 @@
         },
         {
           "together": [
-            {"speaker":"carter","line":"(choking) How… much?"},
+            {"speaker":"carter","line":"(choking) Oh… good."},
             {"inOrder":[{"move":"reach","thing":"left arm","inFront":[0,-0.18,0.27],"hurry":true},{"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29]}]},
             {"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","inFront":[0.2,-0.045,0.5],"turn":6},{"move":"reach","thing":"right arm","inFront":[0.17,-0.07,0.5],"turn":-6}]}
           ]
-        },
-        {
-          "together": [
-            {"speaker":"guard","line":"Six point two million."},
-            {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","inFront":[0,-0.17,0.28],"hurry":true},{"move":"reach","thing":"left arm","inFront":[0,-0.15,0.29]}]}
-          ],
-          "note": "weaker now; at the price both hands stop"
         },
         {"move":"face","face":"shocked"},
         {"pause":0.35},
@@ -1728,67 +1721,46 @@
     "tell my mother": {
       "beats": [
         {"speaker":"guard","line":"Six point two MILLION. I was supposed to guard it with my LIFE."},
-        {"move":"slide","thing":"banana peel","to":[-20.12,4.86],"seconds":0},
-        {"move":"appear","thing":"banana peel"},
         {
           "together": [
-            {
-              "note": "the same way out, over the same kind of peel, but this time there is a post to hold on to",
-              "move": "walk",
-              "to": [-19.85,4.78],
-              "via": [[-18.3,5.1]],
-              "heels": true,
-              "look": [-21.4,1.5,5.2]
-            },
-            {"inOrder":[{"pause":0.2},{"speaker":"carter","line":"Alright, alright. I’m goin’."}]}
+            {"move":"face","face":"angry"},
+            {"move":"reach","thing":"left arm","inFront":[-0.25,-0.09,0.46],"pose":"spread"},
+            {"move":"reach","thing":"right arm","inFront":[0.25,-0.09,0.46],"pose":"spread"},
+            {"speaker":"carter","line":"Alright, alright. I’m goin’."},
+            {"inOrder":[{"pause":0.4},{"move":"walk","to":[-17.05,3.95],"look":[-18.925,1.5,4.35]}]}
           ]
         },
+        {"move":"pose","thing":"guard","pose":"palm"},
+        {"speaker":"guard","line":"That’s it! I’ve had it with you Americans!"},
+        {"move":"pose","thing":"guard","pose":"stand"},
         {
           "together": [
-            {"move":"face","face":"shocked"},
-            {"move":"sink","metres":0.3,"seconds":0.5},
-            {"move":"look","at":[-20.35,0.9,4.25],"hurry":true},
-            {"move":"reach","thing":"left arm","on":"rope post 5","to":[0,0.94,0],"pose":"grip","hurry":true},
-            {"move":"slide","thing":"banana peel","to":[-21.5,4.7],"seconds":0.6,"note":"it shoots off from under her foot"}
+            {"move":"act","take":"off with his head","part":"draw"},
+            {"inOrder":[{"pause":0.3},{"sound":"audio/blade-is-drawn.mp3"}]},
+            {"inOrder":[{"pause":0.5},{"move":"face","face":"worried"}]},
+            {"inOrder":[{"pause":0.6},{"together":[{"move":"reach","thing":"left arm","inFront":[-0.22,-0.05,0.43]},{"move":"reach","thing":"right arm","inFront":[0.22,-0.05,0.43]}]}]}
           ]
         },
-        {"pause":0.12,"note":"it holds. Then it doesn’t"},
-        {
-          "together": [
-            {"move":"tumble","to":[-20.27,5.04],"turns":0,"facing":66,"seconds":0.9},
-            {"move":"topple","thing":"rope post 5","degrees":-24,"seconds":0.5},
-            {"move":"slide","thing":"rope post 5","to":[-20.35,0.065,4.25],"seconds":0.5,"note":"it tips over the edge of its foot, so the rest of it comes up"},
-            {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","away":true,"hurry":true}]},
-            {"inOrder":[{"pause":0.8},{"sound":"audio/body-thud.mp3"}]},
-            {"inOrder":[{"pause":1},{"move":"look","at":[-20.33,3.35,3]}]}
-          ]
-        },
+        {"together":[{"move":"act","take":"off with his head","part":"cut"},{"inOrder":[{"pause":0.2},{"sound":"audio/blade-swings.mp3"}]}]},
+        {"move":"face","face":"calm"},
+        {"pause":0.9,"note":"for a moment nothing happens"},
         {
           "together": [
             {"speaker":"carter","line":"Director. Tell my mother I put up a fight."},
-            {
-              "inOrder": [
-                {"together":[{"move":"topple","thing":"rope post 5","degrees":-29,"seconds":0.9},{"move":"slide","thing":"rope post 5","to":[-20.35,0.078,4.25],"seconds":0.9}]},
-                {"together":[{"move":"topple","thing":"rope post 5","degrees":-26,"seconds":0.8},{"move":"slide","thing":"rope post 5","to":[-20.35,0.07,4.25],"seconds":0.8}]},
-                {"together":[{"move":"topple","thing":"rope post 5","degrees":-33,"seconds":1},{"move":"slide","thing":"rope post 5","to":[-20.35,0.087,4.25],"seconds":1}]}
-              ]
-            }
-          ],
-          "note": "the velvet rope still has it, more or less"
-        },
-        {
-          "together": [
-            {"move":"drop","thing":"velvet rope 4","lean":80},
-            {
-              "inOrder": [
-                {"together":[{"move":"topple","thing":"rope post 5","degrees":-70,"seconds":0.36},{"move":"slide","thing":"rope post 5","to":[-20.35,0.15,4.25],"seconds":0.36}]},
-                {
-                  "together": [{"heart":"lose"},{"sound":"audio/body-thud.mp3"},{"move":"cover","with":"cracks","art":"art/lens-cracks.png","seconds":0},{"move":"cover","with":"dark","seconds":0.35}]
-                }
-              ]
-            }
+            {"inOrder":[{"pause":0.3},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}]}
           ]
         },
+        {"pause":0.35},
+        {
+          "together": [
+            {"move":"behead","to":[-16.6,5],"look":[-18.05,0.85,4.12],"seconds":2.1},
+            {"move":"face","face":"shocked"},
+            {"inOrder":[{"pause":1.05},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]},
+            {"inOrder":[{"pause":1.05},{"pause":0.25},{"sound":"audio/body-thud.mp3","note":"it bounces"}]}
+          ]
+        },
+        {"pause":0.3},
+        {"move":"cover","with":"dark","seconds":0.6},
         {"pause":0.6}
       ],
       "result": "failure",
