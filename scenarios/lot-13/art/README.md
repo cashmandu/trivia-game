@@ -257,9 +257,9 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `museum-guard-startled` | hands up in fright | look `startled` |
 | `museum-guard-hand` | holds out his left hand for the banana | look `reach` |
-| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us | `strip`, for the takes `taping up hers` and `over to the canvas with it` |
+| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us, then 15 of him taking a banana from inside his jacket | `strip`, for the takes `over to the canvas` and `taping up his own`, and for `taping up hers` and `over to the canvas with it`, which no scene plays now |
 | `hands/carter-right-banana` | Carter's right hand round a banana that is peeled and bitten, a strip of 16, taller than his other hands. In the last two it is whole, but cut off where the front of the purse hides it | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `her purse` |
-| `hands/carter-left-purse` | **A stand-in.** Carter's left hand with the purse, a strip of 8: shut, the clasp gives, four with the flap going up, the last of them open, and two with the front bulging | `strip` of the arm `hand with the purse`, for the take `her purse` |
+| `hands/carter-left-purse` | **A stand-in, and no scene shows it now.** Carter's left hand with the purse, a strip of 8: shut, the clasp gives, four with the flap going up, the last of them open, and two with the front bulging | `strip` of the arm `hand with the purse`, for the take `her purse` |
 | `hands/carter-left-purse-inside` | What is behind a hand in that purse: the lining, the back, the strap and the flap that is up. The same 8 | `inside` of that `strip` |
 
 ## Bidders
@@ -376,7 +376,7 @@ The auction does not use these any more. Their chair is part of the picture, so 
 | `wooden-back` | 1.19 x 0.82 | the back of the painting with the shell | `art` |
 | `ceiling-painting` | 3.70 x 3.70 | the salon's carved and painted ceiling | `bottom` of a box |
 | `plate-1`, `plate-2`, `plate-3` | 0.40 x 0.40 | plates on the salon shelf | `art` |
-| `glove-prints` | 0.80 x 0.60 | what the paper press leaves of Carter's gloves | `art` |
+| `hand-prints` | 0.80 x 0.60 | what the paper press leaves of Carter's hands. Made by [`prints.py`](../../../workshop/archive/people/bare-hands/README.md) from the original version's `glove-prints` | `art` |
 
 ## Question 3
 

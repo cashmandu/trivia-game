@@ -86,7 +86,7 @@ Ask for every picture of a person in one batch, before you build. [What to ask f
 | --- | --- |
 | `quick-check.mjs` | Routes that don't play. The same as `npm run check`, much faster |
 | The tests in `tests/` | What broke in the engine |
-| `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, hands that stop short of what they reach for, towers that shrink at the end of an endless street, cars that stand still for a picture between two drives, steering wheels that first turn the wrong way, faces in the dark, people who turn into another drawing as they begin to talk, replies that give the answer away, 3D things in Carter's hands |
+| `tuning.mjs` | Walks nobody hears, still mouths, people who never blink, things that jump from hand to hand or pop up, doors that open by themselves, hands that stop short of what they reach for, or that stand still in the air, towers that shrink at the end of an endless street, cars that stand still for a picture between two drives, steering wheels that first turn the wrong way, faces in the dark, people who turn into another drawing as they begin to talk, replies that give the answer away, 3D things in Carter's hands |
 | `angles.mjs`, `steps.mjs` | People who walk one way and show another, legs that go too fast, feet that slide |
 | `flash.mjs` | People who twitch or flip |
 | `clashes.mjs` | Things that go through each other, or fall wrongly, and parts of a car that stand still in front of its steering wheel |

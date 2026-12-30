@@ -35,7 +35,7 @@ And whatever you have fine-tuned by hand, [pass it on](standard.md#pass-on-what-
 | --- | --- |
 | Change anything at all | [The shared standard](standard.md) |
 | Know the first mission | [Summary](story/mission-1/summary.md), one page. [Whole script](story/mission-1/script.md) |
-| Change what Carter says in Lot 13 | [The newest script](story/mission-1/carter-script.md), with the lines that are still being built |
+| Change what Carter says in Lot 13 | [The newest script](story/mission-1/carter-script.md), which Cashus edits line by line |
 | Know where the story goes | [The whole game](story/whole-game.md), [mission 2](story/mission-2-ice-age.md) |
 | Know what is built and what isn't | [Status](status.md) |
 | Make a new mission from a script | [From a script to a finished mission](guides/new-mission.md), then [`scenarios/README.md`](../scenarios/README.md) for every setting |

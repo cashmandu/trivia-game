@@ -23,7 +23,7 @@ About 20, curly brown hair, **orange bellhop jacket with gold buttons and a roun
 
 ## Hands and what they carry
 
-**Lot 13:** empty, until Carter holds up her keys. Then he holds out his left hand, palm up, she drops them in, and he closes it in front of his stomach. The keys stay in that hand.
+**Lot 13:** empty, until Carter holds up her keys. Then he holds out his left hand, palm up, Carter tosses them over from two steps away, and he closes it in front of his stomach. The keys stay in that hand.
 
 **The original:** empty. He raises his palm **once and keeps it up**.
 

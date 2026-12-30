@@ -13,7 +13,7 @@ Warm, booming, quick. Short announcements. He never says the number thirteen.
 
 > “Sold. To the dog.”
 >
-> “Does it work?” “The house did not ask.”
+> “That thing work?” “The house did not ask.”
 >
 > “Write the lot number on your paddle. Bids close at the bell.”
 

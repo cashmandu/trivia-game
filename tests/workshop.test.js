@@ -31,15 +31,21 @@ test('tuning.mjs says what a scene still lacks, a line each', () => {
     const file = join(folder, 'scenarios/_template/scenario.json');
     const scenario = JSON.parse(readFileSync(file, 'utf8'));
     scenario.scenes.gate.question.options[0].reply = 'No. Six.';
+    const upAndStill = (hand) => [{ move: 'reach', thing: `${hand} arm`, inFront: [hand === 'left' ? -0.2 : 0.2, -0.1, 0.5] }, { pause: 4 }, { move: 'reach', thing: `${hand} arm`, away: true }];
+    scenario.scenes.gate.beats.unshift(...upAndStill('left'), ...upAndStill('right'));
     writeFileSync(file, JSON.stringify(scenario));
     const rooms = join(folder, 'scenarios/_template/stage.json');
     const stage = JSON.parse(readFileSync(rooms, 'utf8'));
     stage.rooms.gatehouse.things.pillar = { shape: 'box', size: [0.5, 2.5, 0.5], at: [-0.8, 3.6], color: '#808080' };
     stage.rooms.gatehouse.things.bench = { shape: 'box', size: [0.5, 0.5, 0.5], at: [-0.6, 3.2], color: '#808080' };
+    for (const hand of ['left', 'right']) stage.rooms.gatehouse.things[`${hand} arm`] = { shape: 'arm', hand, size: [0.25, 0.31], at: [0, 0], hidden: true };
+    stage.rooms.gatehouse.things.ball = { shape: 'box', size: [0.1, 0.1, 0.1], at: [0.2, 1.45, -2.45], color: '#808080' };
     writeFileSync(rooms, JSON.stringify(stage));
     const said = execFileSync(process.execPath, [join(root, 'workshop/tools/tuning.mjs'), '_template', '--short', '--game', folder], { encoding: 'utf8' }).trim().split('\n');
     assert.ok(said.some((line) => /^gate: \d+\.\d s, knight speaks from behind "pillar"/.test(line)), said.join('\n'));
     assert.ok(!said.some((line) => line.includes('bench')), 'what is below the face hides nothing');
+    assert.ok(said.some((line) => /^gate: \d+\.\d s, the left arm is held up and does not move/.test(line)), said.join('\n'));
+    assert.ok(!said.some((line) => line.includes('the right arm is held up')), 'the ball is in that hand');
     assert.ok(said.some((line) => /^gate: \d+\.\d s, Carter walks to "before the gate" without a sound/.test(line)), said.join('\n'));
     assert.ok(said.some((line) => /^gate: only one reply begins with a yes or a no/.test(line)), said.join('\n'));
   } finally {

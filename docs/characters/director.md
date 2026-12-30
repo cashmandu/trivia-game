@@ -10,11 +10,11 @@ The player’s character in the first mission: the Director of the CIA, in the d
 
 Smart, not nerdy. Short sentences. Tired of Carter and fond of her. She jokes rarely, mostly inside an order, and always at Carter’s expense, never with a quotation or a learned reference. **Her four replies to a question all sound equally certain.** After a disaster, the dry line on the screen is hers too.
 
-> “No flirting. No touching the art. No telling people you’re a spy.”
+> “No fighting. No telling people you’re a spy. No eating anything off the walls.”
 >
 > “That’s above your pay grade.” “What’s my pay grade?” “Exactly.”
 >
-> “They all look like agents. You look lost.”
+> “They all look like agents. You look like you came to fix the elevator.”
 >
 > “He’s running, Carter. That’s your cue.”
 

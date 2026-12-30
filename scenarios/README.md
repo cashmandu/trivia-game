@@ -187,7 +187,7 @@ Tools and tests choose for themselves with `new Game({ …, pick: (name, entries
 | `swarm` | A shoal of fish closes in on something and circles it. With `bite` they dart in one after another. See [Water and fish](#water-and-fish) |
 | `spill` | Something spreads through water as a cloud, such as blood |
 | `swell` | A thing grows or shrinks about its middle, and its light with it: a balloon, a flame, a lamp coming on. `"hits": true` for an airbag, which knocks her head back |
-| `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning. With `"falls": true`, a `topple` goes the way something tall really does: hardly at first, then all at once, with a small bounce |
+| `topple`, `swing`, `spin` | A thing tips over, swings and settles, or keeps spinning. With `"degrees"` a `spin` turns just so far and stands still again, in step with a `look` of the same `seconds`. With `"falls": true`, a `topple` goes the way something tall really does: hardly at first, then all at once, with a small bounce |
 | `steam` | Steam or smoke shoots out, slows down, swells, rises, and rolls along a floor or ceiling |
 | `ricochet` | Something spinning drops under real gravity, strikes the floor with its edge and is sent flying `to` a place, turned flat by the bounce. It strikes when its middle is `over` a spot on the floor: a saw blade, a wheel |
 | `tilt` | Something in the air turns over about its own middle, drifting to a place if asked: a wheel laying itself flat. With `"evenly": true` it neither starts nor stops, for what is already drifting. A part does it on what it belongs to: a car window going down into its door |
@@ -480,6 +480,9 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 `art` is the open hand seen from their own eyes, with the wrist in the middle, 65% of the way down. `limb` is the arm in its sleeve, from the wrist to the shoulder. Each of the `looks` is a strip in which the fingers go from open to closed, and `holds` is the spot between the fingers where they hold something, as [right, up] in metres from the wrist. The looks are `open`, `spread`, `point`, `grip`, `hold`, `pinch`, `take`, `press`, `steer`, `cup`, `drop`, `tug`, `palm` (something small lies in the hand), `pen` (held between finger and thumb to write or draw, or for a lipstick) and `drum` (four fingers that drum on a table one after the other, for someone who waits). An arm without pictures shows as a plain strip. Carter's arms, ready to copy, are in `shared/art/README.md`. **Bare hands** get `"soft": true` as well: lamps then reach their skin from every side, as they do faces. Without it, a hand in front of a bright wall is as dark as a glove.
 
 The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors. An arm is as long as a real one: a hand gets about 70 cm from the eyes. For anything further away, let them `walk` closer in the same moment. `tuning.mjs` names every hand that stops short.
+
+- **A hand that is held up keeps moving.** Nobody holds one still in the air for three seconds: let it beat with the words, thump, wave or rise a little, or put it away. A few centimetres are enough. `tuning.mjs` names those that stand still.
+- **To throw or let go of something small,** go from `pinch` to `spread`, not to `open`, and put the hand `away` right after it. With `open` the fingers stay closed in a ring until the next `reach`, in front of the very thing that one should see fly.
 
 #### Doors
 

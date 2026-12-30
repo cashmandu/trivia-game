@@ -5,10 +5,8 @@ Cashus makes these. When one arrives, convert it as [pictures.md](../../docs/gui
 | Picture | For | What the game shows until then |
 | --- | --- | --- |
 | C21, the buyer running left with the case | `scenarios/gala`, where he carries a case | He has the case in his other hand when he runs left |
-| C33 to C35, Carter's purse, one batch | `scenarios/lot-13`, `a woman of taste` and `philistine` | A drawn stand-in |
-| C36 to C41, Carter as the New Yorker, one batch | `scenarios/lot-13`, from `the drive` to `the guest list`, and later everywhere | Granite's blonde portrait, which never changes. The hands are bare and a man's already, but [made from the gloves](../archive/people/bare-hands/README.md) |
+| C36 to C41, Carter as the New Yorker, one batch | `scenarios/lot-13`, everywhere | Granite's blonde portrait, which never changes. The hands are bare and a man's already, but [made from the gloves](../archive/people/bare-hands/README.md) |
 | C42, the concierge looking down his nose | `scenarios/lot-13`, `fifty-four`, `not a doctor`, `the easy one` | His usual friendly face |
-| C43, a guest with a mustache | `scenarios/lot-13`, `the lobby` and `reception` | A guest with a white beard |
 
 ## C21. The buyer running left with the case
 
@@ -16,7 +14,9 @@ Attach [05](05-Buyer.webp), and [C22](C22-Buyer-running-away-and-toward.webp) fo
 
 > The man from the first attached image, the same face, hair and clothes: white dinner jacket, red carnation and black pocket square on his left lapel, black trousers. He runs to the left at full speed, shown four times in profile facing left, so that we see his left side with the carnation and the pocket square. Mouth closed. In every figure he carries the brass case with the brown leather handle from the second attached image in his right hand, the one far from us, so that his legs partly hide the case. His left arm, the one nearest to us, is empty and swings freely, bent at the elbow. From left to right, one run in four moments. 1: the leg nearest to us stretched far forward, the far leg folded behind him with the foot at knee height, the arm nearest to us swung back. 2: both feet under him, the leg nearest to us bent and carrying his weight, the far knee coming forward. 3: the opposite step, the far leg stretched far forward, the leg nearest to us folded behind him, the arm nearest to us swung forward. 4: both feet under him, the far leg bent and carrying his weight, the knee nearest to us coming forward. The case stays the same size. Full body from head to shoes, all at the same scale, clear gaps between them, background visible between the arms and the body, seen straight on at eye level. Realistic painted illustration in the same style as the first attached image, plain light grey background, no shadow, soft even light, no text.
 
-## C33 to C35. Carter's purse
+## C33 to C35. Carter's purse, not needed for now
+
+**Don't make these.** Since 29 December 2026 Carter is a man without a purse, and the guard has a banana of his own. The words stay here in case somebody carries a bag again.
 
 Her own purse, out of which the banana comes. Large, with a strap and without a word on it, is what Cashus asked for. **Dark red with a gold clasp is Claude's suggestion.** If Cashus wants another look, change it in all three texts first. **Carter's hands are bare in Lot 13 since then:** when C37 is there, write “a man’s own view of his bare hand, in a white shirt cuff and the black sleeve of a dinner jacket” in C33 and C35 instead of the gloves, and attach C37. Make all three in one go, so that purse and hands are the same in every view: attach [C18](C18-Carter-push-and-hold.webp) and [C2](C2-Carter-five-hand-poses.webp) each time, and the finished C33 for the other two.
 
@@ -70,6 +70,8 @@ Attach [02](02-Concierge.webp) and [C19](C19-Concierge-at-door.webp). The figure
 
 > The man from the attached images, the same face, hair, crimson coat and white gloves, seen from the front from the waist up, both arms bent to a keyboard in front of him, which is not drawn. Four times in one row, the same size and light, and only the head is different. From left to right. 1: chin up, looking down his nose at us with narrowed eyes and a very thin smile. 2: the same, mouth half open, talking. 3: head tilted, one eyebrow up, looking us over from the hair to the shoes. 4: the same, mouth half open, talking. Realistic painted illustration, plain light grey background, soft light from the upper left, no shadow on the ground, no text.
 
-## C43. A guest with a mustache
+## C43. A guest with a mustache, not needed for now
+
+**Don't make this one.** Cashus took the line about him out on 29 December 2026.
 
 > One man, about 60, a guest at a museum gala: slim, grey hair with a parting, a large, carefully twisted black mustache, dark green velvet dinner jacket, black trousers, a glass of champagne in his right hand. The same man five times in a row, the same face, clothes, light and height, whole body visible, feet on one line, clear gaps, arms clear of the body. From left to right. 1: standing, half-turned to us, facing right, mouth closed. 2: the same, laughing. 3: the same, turning his head to look straight at us, eyebrows up. 4: standing, from the side, facing right. 5: standing, half-turned away from us, facing right. Realistic painted illustration, plain light grey background, soft light from the upper left, no shadow on the ground, no text.
