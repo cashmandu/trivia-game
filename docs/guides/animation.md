@@ -116,6 +116,7 @@ The player sees through Carter's eyes. When she does something with her hands in
 - **Going from flat to 3D**, or back, is a `hide` and an `appear` between two beats. Give both the same size, place and colours, and the model `"soft": true`, because lamps light a flat picture from every side. Otherwise it turns gray in that moment.
 - **Something that a hand goes into,** such as her purse, has two pictures: the front in `art` and what is behind the hand in `inside`. The game draws them 9 cm apart, so a hand held about 5 cm further away than the purse is between them. In the pose `take` the fingers point away from her and the wrist is 5 cm nearer than they are, so there it takes 10 cm. Otherwise her sleeve lies on the front of the purse.
 - **Whatever is longer than the purse is deep** would come through its bottom. Give it pictures that are cut off where the front hides them, and the whole one once it is far enough out ([banana.py](../../workshop/archive/takes/held-items/banana.py)).
+- **What he pulls out of something shows where it comes from.** His car key sits in a lock with a rim and a slot, so one sees that it is in there, that he turns it and that it comes out. The hand is a strip of pictures with the key drawn between the fingers, and it plays from the moment they close. Fingers that lie beside a key that moves by itself look like a trick ([key_from_the_lock.py](../../workshop/archive/takes/held-items/key_from_the_lock.py)).
 - **Nothing in his hand has the color of the hand.** A plain orange shrimp looked like one more finger. Make it paler, pinker or darker than skin, and give it edges or stripes.
 
 ## Things
@@ -148,6 +149,8 @@ It takes about a second, and every part of it shows:
 5. The other hand closes, and keeps the thing in sight until it is put away.
 
 **Nobody has something all at once either.** Somebody who draws a weapon or a phone first brings it out, in 3 pictures of 2 frames: from behind the back, out of a jacket or off a table. The guard in Lot 13 pulls his katana out from behind him that way ([`guard_katana.py`](../../workshop/archive/people/guard_katana.py)).
+
+**A blow with a sword is swift because of what is around it.** He stands still for half a second with his hand on the hilt. Then draw and swing are one movement of 3 pictures, with the blade a 3D model that comes past the lens, and what it hits moves in the very next picture. A blade that fast can't be seen in 3 pictures alone, so each of them has the crescent of light that it left behind, a model as well, as long as the blade came since the picture before. What follows is slow: he holds the sword where the swing ended, and the head falls for over a second. And whatever is in the way of the blade, such as Carter's hands, is out of the picture before it comes ([`katana_take.py`](../../workshop/archive/takes/katana_take.py)).
 
 **When Carter pulls at something that sticks,** a take moves both: the thing, and his arm with `at` on the very spot he pinches and `pose` as `["pinch", 1]`. So the hand and the thing can't come apart. He pulls once in vain, and what comes loose jerks whatever it was stuck to ([`ship_goes_down.py`](../../workshop/archive/takes/ship_goes_down.py), the shrimp).
 

@@ -314,6 +314,24 @@ test('a head that is cut off slides aside, falls, and rolls over from one ear to
   }
 });
 
+test('a head that one sees struck comes off at once, goes up and aside, and leans more and more until it lands', () => {
+  const stage = stageWith();
+  const { camera } = stage;
+  const before = [...camera.at];
+  const step = start(stage, { move: 'behead', to: [2, 1], look: [2, 0.11, 5], struck: true, seconds: 3.8 });
+  step(1 / 12 / 3.8); // the first picture after the blow
+  assert.ok(camera.at[1] > before[1] + 0.02, 'it is knocked up');
+  assert.ok(camera.lean > 3, 'and tips over already');
+  let { lean } = camera;
+  for (let t = 0.04; t < 1.02; t += 0.02) {
+    step(Math.min(1, t));
+    assert.ok(camera.lean >= lean, 'it rolls on one way only');
+    assert.ok(camera.eye[1] > 0.1, 'and never through the floor');
+    lean = camera.lean;
+  }
+  near([camera.eye[0], camera.eye[2], camera.lean], [2, 1, 270]);
+});
+
 test('whoever fell gets up again: onto their feet and upright, with no jump and no stop on the way', () => {
   for (const fall of [{ move: 'keel', to: [2, 1], look: [2, 0.24, 5] }, { move: 'tumble', turns: 0, facing: 60 }]) {
     const stage = stageWith();

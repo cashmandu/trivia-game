@@ -1434,6 +1434,7 @@
         },
         "guard with a katana": {"like":"guard","at":[-18.925,4.35],"hidden":true,"idle":false,"strip":{"art":"art/museum-guard-katana.png","frames":9,"size":[2.29,2.595]}},
         "katana": {"label":"Katana","shape":"model","size":[0.3,0.3,2],"at":[-18,1.33,4],"color":"#aebac4","covers":false,"hidden":true,"model":"models/katana.json"},
+        "shine of the katana": {"label":"Shine","shape":"model","size":[2,2,2],"at":[-17.98,0.33,3.97],"color":"#ffffff","covers":false,"hidden":true,"model":"models/katana-shine-1.json","shapes":["models/katana-shine-2.json","models/katana-shine-3.json"]},
         "guard": {
           "label": "Guard",
           "crisp": true,

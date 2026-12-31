@@ -1736,32 +1736,23 @@
         },
         {
           "together": [
-            {"move":"act","take":"off with his head","part":"draw","note":"his other hand takes it out from behind his back"},
-            {"inOrder":[{"pause":0.7},{"sound":"audio/blade-is-drawn.mp3"}]},
-            {"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]},
-            {"inOrder":[{"pause":1},{"together":[{"move":"reach","thing":"left arm","inFront":[-0.22,-0.05,0.43]},{"move":"reach","thing":"right arm","inFront":[0.22,-0.05,0.43]}]}]}
+            {"move":"act","take":"off with his head","part":"draw","note":"his other hand takes it out from behind his back, and then he stands quite still"},
+            {"inOrder":[{"pause":0.4},{"move":"face","face":"worried"}]},
+            {"inOrder":[{"pause":0.25},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}],"note":"he lets his hands sink, so that the blade has nothing in its way but his neck"},
+            {"inOrder":[{"pause":0.95},{"sound":"audio/blade-is-drawn.mp3"}]}
           ]
         },
-        {"together":[{"move":"act","take":"off with his head","part":"cut"},{"inOrder":[{"pause":0.2},{"sound":"audio/blade-swings.mp3"}]}]},
-        {"move":"face","face":"calm"},
-        {"pause":0.9,"note":"for a moment nothing happens"},
         {
           "together": [
-            {"speaker":"carter","line":"Director. Tell my mother I put up a fight."},
-            {"inOrder":[{"pause":0.3},{"together":[{"move":"reach","thing":"left arm","away":true},{"move":"reach","thing":"right arm","away":true}]}]}
+            {"inOrder":[{"move":"act","take":"off with his head","part":"cut","note":"he draws it, and that is the swing already"},{"move":"act","take":"off with his head","part":"after"}]},
+            {"sound":"audio/blade-swings.mp3"},
+            {"inOrder":[{"pause":0.16,"note":"now the blade is at his neck"},{"move":"behead","to":[-16.6,5],"look":[-18.05,0.85,4.12],"struck":true,"seconds":3.8}]},
+            {"inOrder":[{"pause":0.55},{"speaker":"carter","line":"Director. Tell my mother I put up a fight."}]},
+            {"inOrder":[{"pause":2.1},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"},{"move":"face","face":"shocked"}]}]},
+            {"inOrder":[{"pause":2.6},{"sound":"audio/body-thud.mp3","note":"it bounces"}]}
           ]
         },
-        {"pause":0.35},
-        {
-          "together": [
-            {"move":"behead","to":[-16.6,5],"look":[-18.05,0.85,4.12],"seconds":2.1},
-            {"move":"face","face":"shocked"},
-            {"inOrder":[{"pause":1.05},{"together":[{"sound":"audio/body-thud.mp3"},{"heart":"lose"}]}]},
-            {"inOrder":[{"pause":1.05},{"pause":0.25},{"sound":"audio/body-thud.mp3","note":"it bounces"}]}
-          ]
-        },
-        {"pause":0.3},
-        {"move":"cover","with":"dark","seconds":0.6},
+        {"move":"cover","with":"dark","seconds":0.3},
         {"pause":0.6}
       ],
       "result": "failure",

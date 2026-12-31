@@ -315,8 +315,8 @@ Whatever the Director says ("It’s in *(that country)*."), Carter tells the gue
 
 - **The last heart, after a wrong price.** Guard: "Six point two MILLION. I was supposed to guard it with my LIFE."
   - Carter, with both hands up: "Alright, alright. I’m goin’."
-  - Guard: "That’s it! I’ve had it with you Americans!" *He draws a katana. One step, one cut. For a moment nothing happens.*
-  - Carter: "Director. Tell my mother I put up a fight." *His head slides to one side, falls, bounces once and rolls over. The last thing he sees is the guard, sideways.*
+  - Guard: "That’s it! I’ve had it with you Americans!" *He pulls out a katana. One step, and he draws and cuts in one swift swing. Carter’s head comes off as the blade passes.*
+  - Carter: "Director. Tell my mother I put up a fight." *He says it while his head falls. It lands, bounces once and rolls over. The last thing he sees is the guard, sideways, putting his sword away.*
 - **The last heart, when time runs out.** *He takes bigger and bigger bites while he waits. Then he stops chewing.*
   - Guard: "Do NOT swallow, sir. We can still restore it." Carter (choking): "Oh… good." *He goes over backwards.*
 

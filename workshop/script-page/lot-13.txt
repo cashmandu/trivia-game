@@ -234,9 +234,9 @@ Guard: (sighs)
 Guard: Six point two MILLION. I was supposed to guard it with my LIFE.
 Carter: Alright, alright. I’m goin’.
 Guard: That’s it! I’ve had it with you Americans!
-@ 3 He pulls out a katana and slices Carter’s head off. For a moment nothing happens.
+@ 3 He pulls out a katana and, in one swift swing, slices Carter’s head off. It comes off as the blade passes, and he is still talking while it falls.
 Carter: Director. Tell my mother I put up a fight.
-@ 1.5 Carter’s head falls to the floor, and everything goes black.
+@ 1.5 The head lands, rolls over and sees the guard put his sword away. Everything goes black.
 + death | Time runs out on his last heart | finally hears the price
 @ 2 He takes bigger and bigger bites while he waits. Then he stops chewing.
 Guard: Do NOT swallow, sir. We can still restore it.
