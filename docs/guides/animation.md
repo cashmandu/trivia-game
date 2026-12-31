@@ -117,6 +117,8 @@ The player sees through Carter's eyes. When she does something with her hands in
 - **Something that a hand goes into,** such as her purse, has two pictures: the front in `art` and what is behind the hand in `inside`. The game draws them 9 cm apart, so a hand held about 5 cm further away than the purse is between them. In the pose `take` the fingers point away from her and the wrist is 5 cm nearer than they are, so there it takes 10 cm. Otherwise her sleeve lies on the front of the purse.
 - **Whatever is longer than the purse is deep** would come through its bottom. Give it pictures that are cut off where the front hides them, and the whole one once it is far enough out ([banana.py](../../workshop/archive/takes/held-items/banana.py)).
 
+- **Nothing in his hand has the color of the hand.** A plain orange shrimp looked like one more finger. Make it paler, pinker or darker than skin, and give it edges or stripes.
+
 ## Things
 
 | It should | Do this |
