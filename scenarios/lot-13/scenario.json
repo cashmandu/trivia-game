@@ -446,22 +446,18 @@
                 {
                   "together": [
                     {"move":"look","at":"key in the ignition"},
-                    {"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","to":[0,0.09,0.01],"on":"key in the ignition","pose":"pinch"}]}
+                    {"inOrder":[{"pause":0.2},{"move":"reach","thing":"right arm","to":[0.0107,0.0519,0.0341],"on":"key in the ignition","pose":"pinch","turn":10}]}
                   ]
                 },
+                {"together":[{"move":"act","take":"pulls the key out","part":"turns"},{"move":"spin","thing":"rev counter needle","speed":0,"seconds":0.33}]},
                 {"move":"hide","thing":"headlight"},
-                {"move":"hide","thing":"key in the ignition"},
-                {"move":"appear","thing":"keys in hand"},
+                {"move":"hide","thing":"dials and screens"},
+                {"move":"appear","thing":"ceiling lamp"},
                 {
                   "together": [
-                    {"inOrder":[
-                      {"move":"spin","thing":"rev counter needle","speed":112,"seconds":0.2},
-                      {"move":"spin","thing":"rev counter needle","speed":0,"seconds":0.2},
-                      {"move":"hide","thing":"dials and screens"}
-                    ]},
-                    {"inOrder":[{"move":"reach","thing":"right arm","away":true},{"move":"hide","thing":"keys in hand"}]},
-                    {"inOrder":[{"pause":0.35},{"move":"look","at":[2.95,0.8,-6.45]}]},
-                    {"inOrder":[{"pause":0.3},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
+                    {"inOrder":[{"move":"act","take":"pulls the key out","part":"pulls"},{"move":"reach","thing":"right arm","away":true}]},
+                    {"inOrder":[{"pause":0.7},{"move":"look","at":[2.95,0.8,-6.45]}]},
+                    {"inOrder":[{"pause":0.65},{"move":"reach","thing":"left arm","to":[0.02,0.02,0.03],"on":"inside handle","pose":"grip"}]}
                   ]
                 },
                 {
