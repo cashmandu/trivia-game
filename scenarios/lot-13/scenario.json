@@ -1738,13 +1738,12 @@
             {"inOrder":[{"pause":0.55},{"move":"reach","thing":"right arm","inFront":[0.25,-0.05,0.44]},{"pause":0.3},{"move":"reach","thing":"right arm","inFront":[0.24,-0.075,0.45]}]}
           ]
         },
-        {"move":"pose","thing":"guard","pose":"stand"},
         {
           "together": [
-            {"move":"act","take":"off with his head","part":"draw"},
-            {"inOrder":[{"pause":0.3},{"sound":"audio/blade-is-drawn.mp3"}]},
-            {"inOrder":[{"pause":0.5},{"move":"face","face":"worried"}]},
-            {"inOrder":[{"pause":0.6},{"together":[{"move":"reach","thing":"left arm","inFront":[-0.22,-0.05,0.43]},{"move":"reach","thing":"right arm","inFront":[0.22,-0.05,0.43]}]}]}
+            {"move":"act","take":"off with his head","part":"draw","note":"his other hand takes it out from behind his back"},
+            {"inOrder":[{"pause":0.7},{"sound":"audio/blade-is-drawn.mp3"}]},
+            {"inOrder":[{"pause":0.6},{"move":"face","face":"worried"}]},
+            {"inOrder":[{"pause":1},{"together":[{"move":"reach","thing":"left arm","inFront":[-0.22,-0.05,0.43]},{"move":"reach","thing":"right arm","inFront":[0.22,-0.05,0.43]}]}]}
           ]
         },
         {"together":[{"move":"act","take":"off with his head","part":"cut"},{"inOrder":[{"pause":0.2},{"sound":"audio/blade-swings.mp3"}]}]},
@@ -1954,10 +1953,10 @@
         {"together":[{"move":"reach","thing":"right arm","away":true},{"speaker":"baron","line":"Nobody told grandfather."}]},
         {
           "together": [
-            {"move":"walk","to":[-13.42,15.72],"look":[-12.75,1.15,16.85],"seconds":0.8},
+            {"move":"walk","to":[-13.42,15.72],"look":[-12.2,1.15,16.95]},
             {
               "inOrder": [
-                {"pause":0.6},
+                {"pause":0.75},
                 {
                   "together": [
                     {"sound":"audio/ice-drips.mp3"},
@@ -1967,7 +1966,7 @@
               ]
             }
           ],
-          "note": "one step back, into the puddle"
+          "note": "one step back, into the puddle, with his eyes on the ship, so that it comes down between his hands"
         },
         {
           "together": [
@@ -2041,14 +2040,30 @@
             {"inOrder":[{"pause":0.9},{"move":"sink","metres":0.3,"seconds":0.6}]}
           ]
         },
-        {"move":"reach","thing":"left arm","to":[-12.675,0.9,16.767],"pose":"pinch"},
-        {"pause":0.2},
+        {"move":"reach","thing":"left arm","to":[-12.673,0.885,16.841],"pose":"pinch"},
         {
           "together": [
-            {"sound":"audio/ice-creaks.mp3"},
-            {"inOrder":[{"pause":0.4},{"move":"face","face":"worried"}]},
-            {"inOrder":[{"pause":0.5},{"move":"look","at":[-12.3,1.25,16.9]}]},
-            {"inOrder":[{"pause":0.45},{"move":"reach","thing":"left arm","away":true}]}
+            {"move":"act","take":"a shrimp comes loose"},
+            {
+              "inOrder": [
+                {"pause":0.5},
+                {
+                  "together": [
+                    {"sound":"audio/ice-creaks.mp3"},
+                    {"move":"burst","at":[-12.64,0.87,16.85],"color":"#e4f6fb","form":"shard","count":12,"size":0.012,"speed":0.9}
+                  ]
+                }
+              ]
+            }
+          ],
+          "note": "it is frozen in; as it comes loose, so does the ship"
+        },
+        {
+          "together": [
+            {"move":"face","face":"worried"},
+            {"move":"look","at":[-12.3,1.25,16.9]},
+            {"move":"reach","thing":"left arm","away":true},
+            {"inOrder":[{"pause":0.1},{"move":"drop","thing":"one shrimp","lean":80,"bounce":0.15}]}
           ]
         },
         {

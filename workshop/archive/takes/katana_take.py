@@ -1,4 +1,4 @@
-# The guard draws a katana, takes one step and cuts: which picture he shows, where he stands, and where the blade is.
+# The guard takes a katana out from behind his back, draws it, takes one step and cuts: which picture he shows, where he stands, and where the blade is.
 #   python3 workshop/archive/takes/katana_take.py
 import json
 G0=[-18.925,0,4.35]; G1=[-18.05,0,4.12]
@@ -7,7 +7,8 @@ pic=[];at=[];sat=[];syaw=[];stip=[];shown=[]
 def add(p,t,yaw=None,tip=6):
     pic.append(p); at.append(mix(G0,G1,t)); shown.append(0 if yaw is None else 1)
     g=at[-1]; sat.append([round(g[0]+0.07,3),1.33,round(g[2]-0.15,3)]); syaw.append(yaw if yaw is not None else 155); stip.append(tip)
-for _ in range(6): add(0,0)
+for p in (6,6,7,7,8,8): add(p,0)   # out from behind his back
+for _ in range(5): add(0,0)
 for _ in range(3): add(1,0)
 for _ in range(9): add(2,0)
 strike=len(pic)

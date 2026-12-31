@@ -9,6 +9,7 @@ the way he stands. Only the sword and its scabbard are drawn. The strip has:
   0  hand on the hilt, at his hip          3  after the cut, in the middle of a step
   1  half drawn, across his body           4  the same, standing
   2  raised beside his head                5  as 2, with an empty fist
+  6, 7, 8  his other hand swings the sheathed sword out from behind his back
 
 While he cuts, 5 shows, and the blade is a model (models/katana.json), because
 it goes right past the lens.
@@ -129,6 +130,17 @@ def at_the_shoulder(*things, behind=None):
     return page
 
 
+OTHER_HAND = (62, 81)  # where the sword in picture 0 passes it, so that it doesn't jump
+
+
+def from_behind(degrees, held):
+    """Behind him, all but his hand, which is painted over it. He holds it `held` pixels below its hilt."""
+    page = Image.new('RGBA', (WIDE, HIGH))
+    draw(page, OTHER_HAND, degrees, lambda u, v: scabbard(u + held, v), 25 - held, 58 - held)
+    page.alpha_composite(palm, (LEFT, TOP))
+    return page
+
+
 HIP = (52, 78)
 to_the_hip = math.degrees(math.atan2(SHOULDER[1] - HIP[1], HIP[0] - SHOULDER[0]))
 sheath = lambda page: draw(page, HIP, to_the_hip, scabbard, 0, 44)
@@ -139,6 +151,7 @@ frames = [
     at_the_belly(walk, WALK, -14, (hilt, -15, 5, 0), (blade_to(64, -1), 5, 64, 0.0022)),
     at_the_belly(standing, 0, -14, (hilt, -15, 5, 0), (blade_to(64, -1), 5, 64, 0.0022)),
     at_the_shoulder(),
+    from_behind(-74, 50), from_behind(-62, 42), from_behind(-44, 35),
 ]
 strip = Image.new('RGBA', (WIDE * len(frames), HIGH))
 for i, frame in enumerate(frames):

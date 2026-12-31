@@ -56,6 +56,17 @@ def table():
          {'name': 'top', 'loft': rnd([[HIGH - .03, 2 * R, 2 * R], [HIGH, 2 * R - .03, 2 * R - .03]]), 'round': 28, 'steps': 1, 'color': '#f8f4ea'}]
     return 'A round table for a buffet, 1.3 m across, with a white cloth down to the floor.', [1.5, HIGH, 1.5], P
 
+PICKED = 12   # the shrimp to the left of the bow, for someone who stands in front of it
+def curled(out, colour):
+    """A shrimp from its thick end inside to its tail over the edge of the tray. out(u) is where it is, as x and z, `u` metres further out."""
+    curl = [(-.045, .075, .036), (-.01, .105, .034), (.035, .1, .03), (.06, .068, .025), (.052, .035, .018), (.03, .02, .012)]
+    spot = lambda u, y, th: [out(u)[0], y, out(u)[1], th]
+    return [{'name': 'shrimp', 'tube': rnd([spot(*c) for c in curl]), 'round': 6, 'steps': 1, 'color': colour, 'shine': .7},
+            {'name': 'tail', 'tube': rnd([spot(.035, .024, .014), spot(.01, .008, .03)]), 'round': 4, 'steps': 1, 'flat': .4, 'color': '#e24d2e', 'shine': .5}]
+def one_shrimp():
+    """The shrimp that is left out of the bed. Its middle is 55 cm from the middle of the tray, and its tail points to its front."""
+    return 'One shrimp, curled up, its tail to the front.', [.07, .14, .14], curled(lambda u: (0, -u), '#ffa67c')
+
 def bed():
     """Crushed ice, lit from below, in a silver tray, shrimp hooked over its edge, lemons and a bowl of red sauce. The bow is to the south."""
     r = random.Random(1912); P = []; e = R - .06
@@ -67,16 +78,15 @@ def bed():
     for i in range(22):
         a = math.tau * (i + .5) / 22
         if abs((a + math.pi) % math.tau - math.pi) < .2: continue   # room for the sauce, at the stern
-        c, s = math.cos(a), math.sin(a); q = e - .05
-        curl = [(-.045, .075, .036), (-.01, .105, .034), (.035, .1, .03), (.06, .068, .025), (.052, .035, .018), (.03, .02, .012)]   # from its thick end inside to its tail over the edge
-        P.append({'name': 'shrimp', 'tube': rnd([[(q + u) * s, y, (q + u) * c, th] for u, y, th in curl]), 'round': 6, 'steps': 1, 'color': '#ff9468' if i % 2 else '#ffa67c', 'shine': .7})
-        P.append({'name': 'tail', 'tube': rnd([[(q + .035) * s, .024, (q + .035) * c, .014], [(q + .01) * s, .008, (q + .01) * c, .03]]), 'round': 4, 'steps': 1, 'flat': .4, 'color': '#e24d2e', 'shine': .5})
+        if i == PICKED: continue        # this one is a thing of its own, one_shrimp(), because Carter takes it
+        c, s = math.cos(a), math.sin(a)
+        P += curled(lambda u: ((e - .05 + u) * s, (e - .05 + u) * c), '#ff9468' if i % 2 else '#ffa67c')
     P.append({'name': 'bowl', 'loft': rnd([[0, .07, .07], [.03, .13, .13], [.06, .16, .16]]), 'at': rnd([0, .05, e - .13]), 'round': 12, 'steps': 1, 'color': '#9fa6ab', 'shine': .9, 'mirror': .5})
     P.append({'name': 'sauce', 'ball': [.14, .03, .14], 'at': rnd([0, .105, e - .13]), 'round': 10, 'steps': 3, 'color': '#a81c14', 'shine': .8})
     for a, d in ((2.2, .36), (-2.3, .38), (1.2, .4), (-1.1, .37)): P.append({'name': 'lemon', 'loft': rnd([[0, .1, .1], [.025, .1, .1]]), 'at': rnd([d * math.sin(a), .1, d * math.cos(a)]), 'turn': [50, math.degrees(a), 0], 'round': 10, 'steps': 1, 'color': '#ffe04a', 'shine': .4})
     return 'A silver tray of crushed ice with shrimp all round, four slices of lemon and a bowl of sauce.', [1.5, .2, 1.5], P
 
-for name, make in {'ice-titanic': ship, 'buffet-table': table, 'shrimp-on-ice': bed}.items():
+for name, make in {'ice-titanic': ship, 'buffet-table': table, 'shrimp-on-ice': bed, 'one-shrimp': one_shrimp}.items():
     about, size, parts = make()
     json.dump({'about': about, 'size': size, 'parts': parts}, open(f'{sys.argv[1]}/models/{name}.json', 'w'), separators=(',', ':'), ensure_ascii=False)
     print(name, size, len(parts))

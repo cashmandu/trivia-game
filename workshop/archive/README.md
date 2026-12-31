@@ -72,7 +72,7 @@ A take is worked out beforehand, one picture after the other, and the game only 
 | `handbag/` | A Great Dane and a baroness pull at a handbag. A dog with a skeleton, cloth that falls (`cloth.c`), a leash, things that fly out of the bag |
 | `banana/` | Carter peels a banana off a wall and eats it, and a guard tapes up another. A thing between palm and fingers, tape that bends, a guard whose arms reach real things on the wall |
 | `katana_take.py` | Somebody draws a sword, takes a step and cuts, with the blade as a thing of its own. The shortest way to make a take by hand |
-| `ship_goes_down.py` | A ship made of ice slides off a table, falls and stands up on its bow. The shortest one, with nothing but gravity, a pivot and a landing |
+| `ship_goes_down.py` | A ship made of ice slides off a table, falls and stands up on its bow. The shortest one, with nothing but gravity, a pivot and a landing. Its second part is a hand that pulls something loose, and holds it all the way |
 | `held-items/` | Not a take worked out in Python, but the pictures for two that are written by hand: Carter's purse with a front and an inside, the auction paddle with four numbers, and her car keys. All flat |
 
 ## The rest
