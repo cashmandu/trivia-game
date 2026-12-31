@@ -136,5 +136,5 @@ if __name__=='__main__':
         o[3]=shut;return o
     for n,a in POSES.items():
         p=lock(arms(**a));f=speaking(eyes[n]);done[n]=[head(p,h) for h in f];px.save(done[n][0],f'{out}/museum-guard-{n}.png');px.save(np.concatenate(done[n],1),f'{out}/museum-guard-{n}-talk.png')
-    for (a,b),how in BETWEEN.items():
-        p=np.concatenate([head(lock(arms(**h)),talk[1] if a else st) for h in how],1);n=f"museum-guard-{'to-'+b if not a else a+'-to-'+(b or 'stand')}";px.save(p,f'{out}/{n}.png')
+    for (a,b),how in BETWEEN.items():                 # he is still talking on the way, but not at the end
+        p=np.concatenate([head(lock(arms(**h)),talk[1+i%2] if b else st) for i,h in enumerate(how)],1);n=f"museum-guard-{'to-'+b if not a else a+'-to-'+(b or 'stand')}";px.save(p,f'{out}/{n}.png')

@@ -1613,14 +1613,13 @@
     },
     "a man of taste": {
       "beats": [
-        {"speaker":"guard","line":"At last! Someone who understands art! Six million dollars, and you didn’t even hesitate!"},
-        {"together":[{"move":"pose","thing":"guard","pose":"raise","seconds":0.34},{"speaker":"guard","line":"How bold!"}]},
-        {"together":[{"move":"pose","thing":"guard","pose":"point","seconds":0.2},{"speaker":"guard","line":"How brave!"}]},
-        {"together":[{"move":"pose","thing":"guard","pose":"grip","seconds":0.2},{"speaker":"guard","line":"How was it?!"}]},
+        {"together":[{"speaker":"guard","line":"At last! Someone who understands art! Six million dollars, and you didn’t even hesitate!"},{"inOrder":[{"pause":4.34},{"move":"pose","thing":"guard","pose":"raise","seconds":0.34}]}]},
+        {"together":[{"speaker":"guard","line":"How bold!"},{"inOrder":[{"pause":0.84},{"move":"pose","thing":"guard","pose":"point","seconds":0.2}]}]},
+        {"together":[{"speaker":"guard","line":"How brave!"},{"inOrder":[{"pause":0.84},{"move":"pose","thing":"guard","pose":"grip","seconds":0.2}]}]},
+        {"speaker":"guard","line":"How was it?!"},
         {"move":"face","face":"calm"},
         {"pause":0.4},
-        {"speaker":"carter","line":"Mushy. Five outta eight."},
-        {"move":"pose","thing":"guard","pose":"stand","seconds":0.25},
+        {"together":[{"speaker":"carter","line":"Mushy. Five outta eight."},{"inOrder":[{"pause":1.17},{"move":"pose","thing":"guard","pose":"stand","seconds":0.25}]}]},
         {"speaker":"guard","line":"Fair. It was Thursday’s."},
         {
           "together": [

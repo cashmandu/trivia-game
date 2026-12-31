@@ -2,7 +2,7 @@
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for or
-// stand still in the air,
+// stand still in the air, gestures that come later than their words,
 // faces in the dark, people who turn into another drawing as they begin to
 // talk, towers that shrink at once at the end of an endless street, cars that
 // stand still for one picture between two drives, steering wheels that jump or
@@ -389,6 +389,17 @@ for (const [id, { question }] of Object.entries(scenario.scenes)) {
   const verdicts = (question?.options ?? []).filter(({ reply }) => VERDICT.test(reply ?? ''));
   if (verdicts.length && verdicts.length < question.options.length) note(id, `only ${verdicts.length === 1 ? 'one reply begins' : 'some replies begin'} with a yes or a no, which can give the answer away: “${verdicts[0].reply}”`);
 }
+// a gesture that begins with the words is only there when they are half said, as the feed also shows two or three pictures late
+for (const [id, scene] of Object.entries(scenario.scenes)) {
+  if (wanted && !wanted.includes(id)) continue;
+  for (const { together = [] } of allBeats({ scenes: { [id]: scene } })) {
+    for (const { thing, pose } of together.filter(({ move }) => move === 'pose')) {
+      const said = together.find(({ speaker }) => speaker === thing);
+      if (said) note(id, `${thing} gets to "${pose}" about half a second after “${said.line}” shows: begin the pose 0.5 s before the words, in a "together" with what comes before them`);
+    }
+  }
+}
+
 if (!wanted) for (const { line } of allBeats(scenario)) if (line?.includes('...')) note('what people say', `three dots instead of “…”: “${line}”`);
 
 let many = 0;
