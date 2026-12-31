@@ -204,7 +204,10 @@ Guard: There IS a sign!
 Carter: Whatever.
 + right | B. $6.2 million |
 Carter: Six point two million. And I’m still hungry.
-Guard: At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!
+Guard: At last! Someone who understands art! Six million dollars, and you didn’t even hesitate!
+Guard: How bold!
+Guard: How brave!
+Guard: How was it?!
 Carter: Mushy. Five outta eight.
 Guard: Fair. It was Thursday’s.
 + wrong | C. $120,000 | wants a raise

@@ -245,7 +245,7 @@ The guest who stops Carter in the museum hall. All pictures are 76 x 154 pixels,
 
 ### The banana and its guard
 
-All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his taping 86. A strip of two is twice as wide. They are the original's green ones with only the cloth in crimson, pixel for pixel, made by [`red2.py`](../../../workshop/archive/takes/banana/red2.py). The banana, its canvas and its tape are 3D models in `../models/`.
+All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide, his taping 86, and he is 132 wide where he praises Carter, to have room for his arms. A strip of two is twice as wide. They are the original's green ones with only the cloth in crimson, pixel for pixel, made by [`red2.py`](../../../workshop/archive/takes/banana/red2.py). The banana, its canvas and its tape are 3D models in `../models/`.
 
 | Picture | Shows | Goes in |
 | --- | --- | --- |
@@ -257,7 +257,10 @@ All pictures of the guard are 78 x 154 pixels, only his walk is 58 wide and his 
 | `museum-guard-palm-talk` | the same, talking, a strip of 4 | `talk` of the look `palm` |
 | `museum-guard-startled` | hands up in fright | look `startled` |
 | `museum-guard-hand` | holds out his left hand for the banana | look `reach` |
-| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us, then 15 of him taking a banana from inside his jacket | `strip`, for the takes `over to the canvas` and `taping up his own`, and for `taping up hers` and `over to the canvas with it`, which no scene plays now |
+| `museum-guard-arms-open`, `museum-guard-hand-on-heart`, `museum-guard-hands-up` | "How bold!", "How brave!" and "How was it?!": his arms wide open, a hand on his heart, both hands up in front of his chest | looks `raise`, `point` and `grip` |
+| the same with `-talk` | the same, talking, strips of 4 | `talk` of these looks |
+| `museum-guard-to-arms-open`, `-arms-open-to-hand-on-heart`, `-hand-on-heart-to-hands-up`, `-hands-up-to-stand` | on the way from one to the next, a strip of 2 for the first and one picture for the others. All of these by [`delight.py`](../../../workshop/archive/takes/banana/guard/delight.py), with whole arms from `C4`, `C11` and `C26` | `changes` |
+| `museum-guard-taping` | seen from the side with the banana in his left hand: lifts the tape, holds the banana to the wall, tapes it and lets go. 39 pictures, then 18 of him walking over to it, half-turned to us (no longer shown), 15 of him taking a banana from inside his jacket, one in which only his head turns, and 23 of him walking over, seen from the side | `strip`, for the takes `over to the canvas` and `taping up his own`, and for `taping up hers` and `over to the canvas with it`, which no scene plays now |
 | `museum-guard-katana` | with a sword, 2.29 x 2.6 m each: hand on the hilt, half drawn, raised, after the cut in the middle of a step, the same standing, raised with an empty fist, and three in which his other hand swings it out from behind his back. Put together from his own pictures by `workshop/archive/people/guard_katana.py` | `strip` of `guard with a katana`, for the take `off with his head` |
 | `hands/carter-right-key` | Carter's right hand with the car key between finger and thumb, a strip of 8, taller than his other hands: three as he turns it, two as it comes out of the lock, three with the fob swinging below | `strip` of the right arm in the street, for the take `pulls the key out` |
 | `hands/carter-right-banana` | Carter's right hand round a banana that is peeled and bitten, a strip of 16, taller than his other hands. In the last two it is whole, but cut off where the front of the purse hides it | `strip` of the arm `hand with the banana`, for the takes `eating the art`, `putting one back` and `her purse` |
