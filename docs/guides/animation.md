@@ -52,6 +52,8 @@ People are flat painted figures that always face the camera, in a room that is 3
 
 - A pose keeps the legs, feet and clothes of the standing picture, to the pixel. Only the arm, the hand and the head differ.
 - A strip is: half way, held. The game plays it forwards, holds the last picture, and plays it backwards.
+- **A new pose from pictures that are there:** cut the arms out of the person's own sheets, at full size, at shoulder, elbow and wrist, turn them there, make the result small with `pixels.py`, and put the standing picture back wherever no arm is or was. Then body and face are the same to the pixel. [delight.py](../../workshop/archive/takes/banana/guard/delight.py) does it. Arms that are turned at the game's own size look torn.
+- **Several cries, several poses:** give each cry a line of its own, so that the subtitle changes with the pose. In one long line nobody knows which words belong to which.
 - Say in the scene when it ends, with the pose `""`, and give the next thing a moment to breathe.
 
 ### Turning
@@ -72,6 +74,9 @@ People are flat painted figures that always face the camera, in a room that is 3
 - **The picture fits the angle.** What counts is the path and the line from that person to Carter, not where she looks. Straight at her is the front, 45 degrees off is half-turned, 90 is the side. The game picks the picture by itself (`walk`, `approach`, `cross`, `depart`, `leave`). Your part is a route they have pictures for. The simplest one: somebody who comes up to Carter walks straight along her line of sight.
 - **A route past Carter shows many sides in a second.** Let it happen while she looks elsewhere, or keep it far from her.
 - A half-turned walk can be made from a half-turned standing picture: the body stays, only the legs move ([slantwise.py](../../workshop/archive/people/slantwise.py)).
+- **A walk from the side can be made from one standing picture from the side** ([stroll.py](../../workshop/archive/takes/banana/guard/stroll.py)), and looks better than a half-turned one, because legs and arms really turn in the plane of the picture. What makes it look real: a leg of true length (hip 0.93 m up, thigh 0.43, shin 0.42 for a man of 1.85 m), so that the leg he stands on is nearly straight. Arms that swing against the legs, 20 degrees forward and 15 back. A body that goes down a pixel or two as a foot lands. Knees that are always bent and arms that hang still look like sneaking.
+- **Somebody who walks past Carter at a slant?** Let Carter step back first, to where the way is seen from the side, and wait there until they have passed. It looks polite, and the side view fits.
+- **Nobody checks a walk inside a take.** `steps.mjs` and `angles.mjs` only know the moves. So count: 2 steps a second, 1.5 metres with getting going and stopping take about 2 seconds.
 - In a side view, one leg is in front for half the round, then the other. If both halves show the same leg in front, it looks like limping. It is the most common mistake in generated pictures.
 - Without a `pace`, somebody goes 2.4 m a second like Carter, and twice as fast in a hurry. Whatever is timed to a walk, such as a look that follows or a sound, has to be timed again when the pace changes.
 

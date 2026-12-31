@@ -442,6 +442,7 @@
         "at the banana": {"at":[-17.335,3.79]},
         "back from the banana": {"at":[-17.255,3.98]},
         "beside the banana": {"at":[-16.125,5]},
+        "out of the guard’s way": {"at":[-16.9,5.6]},
         "at the arch": {"at":[-21.4,5.6]},
         "in the four-door room": {"at":[-21.625,8.9]},
         "by the couple": {"at":[-13.4,14.4]},
@@ -1450,13 +1451,31 @@
               "talk": {"art":"art/museum-guard-palm-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
             },
             "startled": "art/museum-guard-startled.png",
-            "reach": "art/museum-guard-hand.png"
+            "reach": "art/museum-guard-hand.png",
+            "raise": {
+              "art": "art/museum-guard-arms-open.png",
+              "talk": {"art":"art/museum-guard-arms-open-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
+            },
+            "point": {
+              "art": "art/museum-guard-hand-on-heart.png",
+              "talk": {"art":"art/museum-guard-hand-on-heart-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
+            },
+            "grip": {
+              "art": "art/museum-guard-hands-clasped.png",
+              "talk": {"art":"art/museum-guard-hands-clasped-talk.png","frames":4,"order":[0,1,2,1,2,0,1,2,2,1,2,0,1,2,1,2,2,3,0,1,2,1,2,0],"framesPerSecond":6}
+            }
           },
+          "changes": [
+            {"from":"art/museum-guard-talk.png","to":"art/museum-guard-arms-open.png","art":"art/museum-guard-to-arms-open.png","frames":1},
+            {"from":"art/museum-guard-arms-open.png","to":"art/museum-guard-hand-on-heart.png","art":"art/museum-guard-arms-open-to-hand-on-heart.png","frames":1},
+            {"from":"art/museum-guard-hand-on-heart.png","to":"art/museum-guard-hands-clasped.png","art":"art/museum-guard-hand-on-heart-to-hands-clasped.png","frames":1},
+            {"from":"art/museum-guard-hands-clasped.png","to":"art/museum-guard.png","art":"art/museum-guard-hands-clasped-to-stand.png","frames":1}
+          ],
           "idle": true,
           "stride": 0.66,
           "pace": [1.3,2],
           "eyes": [[35,13,3],[40,13,4]],
-          "strip": {"art":"art/museum-guard-taping.png","frames":72,"size":[0.94,1.85]}
+          "strip": {"art":"art/museum-guard-taping.png","frames":96,"size":[0.94,1.85]}
         },
         "hand with the banana": {
           "label": "Carter's right arm",

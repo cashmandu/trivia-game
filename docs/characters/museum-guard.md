@@ -33,7 +33,11 @@ A fresh banana in the inside pocket of his jacket, and tape. He takes the banana
 
 `C14` and `C28`. In [`workshop/pictures`](../../workshop/pictures/README.md).
 
-Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 72 pictures in `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. 39 of them tape up a banana, 18 show him half-turned to us, walking over to the canvas, and 15 show him taking a fresh banana from inside his jacket. The scenes play the takes `over to the canvas` and `taping up his own`. For a banana that somebody hands him there are still `museum-guard-hand.png`, the look `reach`, and the takes `over to the canvas with it` and `taping up hers`. [How they were made](../../workshop/archive/takes/banana).
+Lot 13's are made from the green ones, pixel for pixel, with only the cloth in another colour: `museum-guard…` in `scenarios/lot-13/art`. There he also has 96 pictures in `museum-guard-taping.png`: his own head and body, with arms that bend at shoulder, elbow and wrist. 39 of them tape up a banana, 15 show him taking a fresh one from inside his jacket, and in the last 24 he turns and walks over to the canvas, seen from the side. The 18 of his older walk, half-turned to us, are still there, but no scene shows them. The scenes play the takes `over to the canvas` and `taping up his own`. For a banana that somebody hands him there are still `museum-guard-hand.png`, the look `reach`, and the takes `over to the canvas with it` and `taping up hers`. [How they were made](../../workshop/archive/takes/banana).
+
+## How he praises Carter
+
+In Lot 13, when Carter names the right price, each of his three cries has a look of its own: **"How bold!"** arms thrown open and eyes wide (`raise`), **"How brave!"** a hand on his heart and his eyes shut (`point`), **"How was it?!"** hands clasped (`grip`). He keeps them clasped until he has heard "Mushy", and only then lets them drop.
 
 ## Watch out for
 

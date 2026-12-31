@@ -1502,15 +1502,21 @@
         {"pause":0.9},
         {
           "together": [
-            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
-            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {
+              "inOrder": [
+                {"move":"walk","to":"out of the guard’s way","look":[-18.3,1.3,3.95],"heels":true},
+                {"pause":0.75},
+                {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true}
+              ]
+            },
+            {"inOrder":[{"pause":0.6},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
             {
               "inOrder": [
                 {"pause":0.2},
                 {"speaker":"carter","line":"Whatever."}
               ]
             },
-            {"inOrder":[{"pause":4.2},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+            {"inOrder":[{"pause":5.25},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
           ]
         }
       ],
@@ -1552,8 +1558,14 @@
         {"move":"face","face":"worried"},
         {
           "together": [
-            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
-            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {
+              "inOrder": [
+                {"move":"walk","to":"out of the guard’s way","look":[-18.3,1.3,3.95],"heels":true},
+                {"pause":0.75},
+                {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true}
+              ]
+            },
+            {"inOrder":[{"pause":0.6},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
             {
               "inOrder": [
                 {"pause":0.2},
@@ -1562,7 +1574,7 @@
                 {"speaker":"carter","line":"We’re gonna have a talk, you and me."}
               ]
             },
-            {"inOrder":[{"pause":4.6},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+            {"inOrder":[{"pause":5.65},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
           ]
         }
       ],
@@ -1597,7 +1609,7 @@
                 {"speaker":"director","line":"No."}
               ]
             },
-            {"inOrder":[{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]}
+            {"inOrder":[{"pause":0.8},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]}
           ]
         }
       ],
@@ -1605,16 +1617,26 @@
     },
     "a man of taste": {
       "beats": [
-        {"speaker":"guard","line":"At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!"},
+        {"speaker":"guard","line":"At last! Someone who understands art! Six million dollars, and you didn’t even hesitate!"},
+        {"together":[{"move":"pose","thing":"guard","pose":"raise","seconds":0.2},{"speaker":"guard","line":"How bold!"}]},
+        {"together":[{"move":"pose","thing":"guard","pose":"point","seconds":0.2},{"speaker":"guard","line":"How brave!"}]},
+        {"together":[{"move":"pose","thing":"guard","pose":"grip","seconds":0.2},{"speaker":"guard","line":"How was it?!"}]},
         {"move":"face","face":"calm"},
         {"pause":0.4},
         {"speaker":"carter","line":"Mushy. Five outta eight."},
+        {"move":"pose","thing":"guard","pose":"stand","seconds":0.25},
         {"speaker":"guard","line":"Fair. It was Thursday’s."},
         {
           "together": [
-            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
-            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
-            {"inOrder":[{"pause":4.2},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+            {
+              "inOrder": [
+                {"move":"walk","to":"out of the guard’s way","look":[-18.3,1.3,3.95],"heels":true},
+                {"pause":0.75},
+                {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true}
+              ]
+            },
+            {"inOrder":[{"pause":0.6},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {"inOrder":[{"pause":5.25},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
           ]
         }
       ],
@@ -1710,9 +1732,15 @@
         {"move":"face","face":"angry"},
         {
           "together": [
-            {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true},
-            {"inOrder":[{"pause":0.3},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
-            {"inOrder":[{"pause":4.2},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
+            {
+              "inOrder": [
+                {"move":"walk","to":"out of the guard’s way","look":[-18.3,1.3,3.95],"heels":true},
+                {"pause":0.75},
+                {"move":"walk","to":"beside the banana","look":[-17.675,1.38,3.55],"heels":true}
+              ]
+            },
+            {"inOrder":[{"pause":0.6},{"move":"act","take":"over to the canvas"},{"move":"act","take":"taping up his own"}]},
+            {"inOrder":[{"pause":5.25},{"move":"walk","to":[-20.2,5.5],"look":[-21.5,1.5,8.5],"heels":true}]}
           ]
         }
       ],

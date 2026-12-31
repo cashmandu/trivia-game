@@ -428,7 +428,13 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Six point two million. And I’m still hungry.
 
-**Guard:** At last! Someone who understands art! Six million dollars, and you didn’t even hesitate! How bold! How brave! How was it?!
+**Guard:** At last! Someone who understands art! Six million dollars, and you didn’t even hesitate!
+
+**Guard:** How bold!
+
+**Guard:** How brave!
+
+**Guard:** How was it?!
 
 **Carter:** Mushy. Five outta eight.
 
