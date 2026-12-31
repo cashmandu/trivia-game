@@ -174,7 +174,7 @@ function handNow(thing, art) {
   if (playing(thing)) {
     const held = art.get(strip.art);
     const [wide, tall] = held ? strip.size : [width, height];
-    return { picture: (held ?? art.get(everyday))?.piece(piece), holds: holdsNow(thing), ahead: 0, thick: 0, above: tall - height, wide, within: art.get(strip.inside)?.piece(piece) };
+    return { picture: (held ?? art.get(everyday))?.piece(piece), holds: holdsNow(thing), ahead: strip.ahead ?? 0, thick: 0, above: tall - height, wide, within: art.get(strip.inside)?.piece(piece) };
   }
   const looksLike = (pose, share) => {
     const look = lookOf(looks[pose]) ?? { art: everyday };

@@ -488,11 +488,11 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guard:** That’s it! I’ve had it with you Americans!
 
-*He pulls out a katana and slices Carter’s head off. For a moment nothing happens.*
+*He pulls out a katana and, in one swift swing, slices Carter’s head off. It comes off as the blade passes, and he is still talking while it falls.*
 
 **Carter:** Director. Tell my mother I put up a fight.
 
-*Carter’s head falls to the floor, and everything goes black.*
+*The head lands, rolls over and sees the guard put his sword away. Everything goes black.*
 
 ### Time runs out on his last heart · *finally hears the price*
 

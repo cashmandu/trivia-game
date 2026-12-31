@@ -1434,6 +1434,7 @@
         },
         "guard with a katana": {"like":"guard","at":[-18.925,4.35],"hidden":true,"idle":false,"strip":{"art":"art/museum-guard-katana.png","frames":9,"size":[2.29,2.595]}},
         "katana": {"label":"Katana","shape":"model","size":[0.3,0.3,2],"at":[-18,1.33,4],"color":"#aebac4","covers":false,"hidden":true,"model":"models/katana.json"},
+        "shine of the katana": {"label":"Shine","shape":"model","size":[2,2,2],"at":[-17.98,0.33,3.97],"color":"#ffffff","covers":false,"hidden":true,"model":"models/katana-shine-1.json","shapes":["models/katana-shine-2.json","models/katana-shine-3.json"]},
         "guard": {
           "label": "Guard",
           "crisp": true,
@@ -9794,7 +9795,7 @@
         {"text":"0","at":[-3.4,2.33,14.008],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null},
         {"text":"0","at":[-4.15,1.575,14.011],"facing":"north","size":[0.12,0.1],"color":"#ffb84a","glow":true,"plate":null}
       ],
-      "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json","hands at the computer":"takes/hands-at-the-computer.json"},
+      "takes": {"the shot at the counter":"takes/the-shot-at-the-counter.json","hands at the computer":"takes/hands-at-the-computer.json","pulls the key out":"takes/pulls-the-key-out.json"},
       "spots": {
         "curb": {"at":[0.6,-7.5],"look":[0,1.7,0]},
         "at the wheel": {"at":[54.78,288.1],"floor":-0.56,"look":[54.78,-1.09,278.1]},
@@ -10088,7 +10089,8 @@
             "cup": {"art":"art/hands/carter-right-cup.png","frames":6,"holds":[0.006,0.078]},
             "drum": {"art":"art/hands/carter-right-drum.png","frames":6,"holds":[-0.009,0.095]},
             "pen": {"art":"art/hands/carter-right-keycard.png","holds":[-0.026,0.151]}
-          }
+          },
+          "strip": {"art":"art/hands/carter-right-key.png","frames":8,"size":[0.252,0.3565],"holds":[-0.026,0.151],"ahead":20}
         },
         "inside handle": {
           "label": "Door handle",
@@ -11795,15 +11797,23 @@
           "soft": true,
           "hidden": true
         },
+        "ignition lock": {
+          "label": "Ignition lock",
+          "shape": "model",
+          "size": [0.035,0.035,0.018],
+          "on": "suv",
+          "at": [0.06,0.6045,-0.602],
+          "color": "#b9bec8",
+          "model": "models/ignition-lock.json"
+        },
         "key in the ignition": {
           "label": "Key in the ignition",
           "shape": "model",
-          "size": [0.085,0.0715,0.009],
+          "size": [0.1358,0.0823,0.2386],
           "on": "suv",
-          "at": [0.13,0.64,-0.596],
-          "facing": "south",
-          "color": "#bb7b44",
-          "model": "models/car-keys.json"
+          "at": [0.06,0.5604,-0.602],
+          "color": "#fff8ea",
+          "model": "models/key-in-the-lock.json"
         },
         "little pine": {
           "label": "Air freshener",
