@@ -1,8 +1,11 @@
 // The models of the tape that holds the banana: stuck down, and further and further off. One and the same strip in every one, so that the game can blend them.
 import fs from 'node:fs';
 export const LONG = 0.24, WIDE = 0.05, BOX = [0.06, 0.3, 0.3], MID = 0.15; // MID: metres the middle of the tape is above the foot of its box
-const N = 26;
-const over = [[0.1, -0.0015], [0.047, -0.0015], [0.0285, -0.029], [0.012, -0.0445], [-0.012, -0.0445], [-0.0285, -0.029], [-0.047, -0.0015], [-0.1, -0.0015]];
+const N = 37;
+// The way over the banana, [up, towards the wall], from the side: round everything that is under the width of the tape, 2 mm off
+// it, and straight from there to the wall. The banana lies askew under the tape and 25 mm above its middle. Until 30 December 2026
+// the tape cut 4 mm into its lower edge, and a yellow corner came through.
+const over = [[0.1, -0.0015], [0.054, -0.0015], [0.021, -0.0402], [0.0075, -0.0502], [0, -0.0506], [-0.0035, -0.0504], [-0.015, -0.0466], [-0.0235, -0.0408], [-0.054, -0.0015], [-0.1, -0.0015]];
 const lengths = over.slice(1).map((p, i) => Math.hypot(p[0] - over[i][0], p[1] - over[i][1]));
 const total = lengths.reduce((a, b) => a + b);
 /** the spot so many metres down the tape from its upper end, as it lies over the banana */
@@ -62,7 +65,7 @@ export function model(points, about) {
   const row = ([left, right], flip, back) => (flip ? [spot(right, back), spot(left, back)] : [spot(left), spot(right)]);
   const up = [...points].reverse();
   return { about, size: BOX, parts: [
-    { name: 'tape', skin: up.map((p) => row(p)), color: '#aeb2b8', shine: 0.5, speckle: ['#aeb2b8', '#b9bdc3', '#a2a6ad'], grain: [0.004, 0.03, 0.004] },
+    { name: 'tape', skin: up.map((p) => row(p)), color: '#a3a8af', shine: 0.2, speckle: ['#a3a8af', '#adb2b9', '#989da5'], grain: [0.004, 0.03, 0.004] },
     { name: 'sticky side', skin: up.map((p) => row(p, true, 0.0006)), color: '#96989a', shine: 0.1, speckle: ['#96989a', '#9b9d9e', '#919396'], grain: [0.03, 0.004, 0.004] },
   ] };
 }
