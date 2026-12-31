@@ -102,14 +102,6 @@ def arms(r=None,l=None):
     return c
 POSES={'arms-open':WIDEOPEN,'hand-on-heart':dict(r=ON_HEART),'hands-up':UP}
 BETWEEN={('','arms-open'):[FRONT,FLUNG],('arms-open','hand-on-heart'):[dict(r=FRONT['r'],l=LOOSE)],('hand-on-heart','hands-up'):[dict(r=UP['r'],l=FRONT['l'])],('hands-up',''):[FRONT]}
-colour=lambda t:tuple(int(t[i:i+2],16) for i in (0,2,4))+(255,)
-def awake(p):
-    """his brows go up and his eyes open wide"""
-    p=p.copy();x0=(WIDE-78)//2;W_,D,S,M=map(colour,('dcd3c6','272d29','d29b80','a0705c'))
-    for x in (35,36,37): p[12,x0+x]=S if x>35 else M
-    for x in (41,42,43): p[12,x0+x]=M
-    for x,c in ((34,M),(35,W_),(36,D),(37,W_),(38,M),(40,M),(41,W_),(42,D),(43,W_)): p[13,x0+x]=c
-    p[14,x0+36]=S;return p
 def wide(p): o=np.zeros((HIGH,WIDE,4),np.uint8);x=(WIDE-78)//2;o[:,x:x+78]=p;return o
 if __name__=='__main__':
     art,out=sys.argv[1:3];st=standing(art);skins=np.unique(np.concatenate([px.load(f'{art}/museum-guard{n}.png').reshape(-1,4) for n in ('','-palm','-walk','-startled')]),axis=0);pal=rgb2lab(skins[skins[:,3]>0][:,:3][None]/255.)[0]
@@ -128,7 +120,7 @@ if __name__=='__main__':
                 if len(near)>8: o[y,x]=near[int(np.argsort([v[:3].sum() for v in near])[len(near)//3])]
         return o
     def head(p,h): p=p.copy();p[:26]=h[:26];return p
-    eyes={'arms-open':awake(st),'hand-on-heart':shut,'hands-up':awake(st)};done={}
+    eyes={'arms-open':st,'hand-on-heart':shut,'hands-up':st};done={}                 # his own eyes. Painted wide open, white and all, they stared
     def speaking(face):
         """the three mouths, and a blink"""
         o=[face]

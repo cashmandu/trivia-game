@@ -37,7 +37,7 @@ Lot 13's are made from the green ones, pixel for pixel, with only the cloth in a
 
 ## How he praises Carter
 
-In Lot 13, when Carter names the right price, each of his three cries has a look of its own: **"How bold!"** arms wide open and eyes wide (`raise`), **"How brave!"** a hand on his heart and his eyes shut (`point`), **"How was it?!"** both hands up in front of his chest (`grip`). He keeps them there until he has heard "Mushy", and only then lets them drop. The arms are whole painted ones, borrowed from the auctioneer (`C4`), the captain (`C26`) and the man in purple (`C11`), in his cloth and skin.
+In Lot 13, when Carter names the right price, each of his three cries has a look of its own: **"How bold!"** arms wide open (`raise`), **"How brave!"** a hand on his heart and his eyes shut (`point`), **"How was it?!"** both hands up in front of his chest (`grip`). He keeps them there until he has heard "Mushy", and only then lets them drop. The arms are whole painted ones, borrowed from the auctioneer (`C4`), the captain (`C26`) and the man in purple (`C11`), in his cloth and skin. His face stays his own: with eyes painted wide open, white and all, he stared (Cashus: "Make it so that his eyes dont bug out").
 
 ## Watch out for
 
