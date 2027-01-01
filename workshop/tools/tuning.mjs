@@ -1,8 +1,8 @@
 // Finds the fine-tuning a scene still lacks, by what turned out to matter in
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
-// doors that open by themselves, hands that stop short of what they reach for or
-// stand still in the air, gestures that come later than their words,
+// doors that open by themselves, hands that stop short of what they reach for,
+// that bob while he points or gestures or stay up too long, gestures that come later than their words,
 // faces in the dark, people who turn into another drawing as they begin to
 // talk, towers that shrink at once at the end of an endless street, cars that
 // stand still for one picture between two drives, steering wheels that jump or
@@ -41,7 +41,9 @@ const PIECES = 10; // loose bits that fly up around a thing as it goes; then it 
 const REACH = 1.6; // metres from a door to somebody who could have opened it
 const SHORT = 0.03; // metres between the fingers and what they are on; from this on one sees the gap
 const IN_HAND = 0.35; // metres from the middle of a small thing to a hand that holds it
-const FROZEN = 3; // seconds that an empty hand may be held up in the air without a move
+const GESTURES = ['point', 'drop', 'cup', 'pinch']; // what a hand does that goes with the words: it goes up, keeps still, and comes down
+const BOBS = [0.005, 0.1]; // metres from one spot in front of them to the next; further than that it does something else
+const LONG = 4; // seconds that such a hand may stay up
 const JUST_BEGUN = 0.3; // seconds of a scene in which things are put in their places
 const EDGE = 6; // pixels at the edge of the picture where things may come and go
 const FACE = 0.91; // of someone's height, where the middle of the face is
@@ -81,7 +83,7 @@ const sides = [world.rooms, inDaylight].map((rooms) => ({ stage: new Stage(rooms
 const lookedAt = new Set();
 const behind = new Map(); // who speaks behind what, each with when it began and for how many pictures
 const stopsShort = new Map(); // hands, each with the moment when it is furthest from what it is on
-const heldUp = new Map(); // hands, each with since when it has been held up without a move
+const heldUp = new Map(); // hands, each with since when it has been held up for a gesture
 
 /** How much of the paint of a face is to be seen in the light it is in, from 0 to 1. */
 function lightOnFace({ state, roomName }, { x, y }, half) {
@@ -236,26 +238,36 @@ function isBetween(thing, camera, to) {
   return start < end;
 }
 
-/** Hands that have got as far as they go, and yet are not where they should be. What such a hand holds hangs in the air. */
+/** Hands that bob while they point or gesture, or stay up for too long. Hands that have got as far as they go, and yet are not where they should be: what such a hand holds hangs in the air. */
 function hands({ camera, things }, seconds, scene) {
   for (const arm of things.values()) {
+    gestures(arm, { camera, things }, seconds, scene);
     if (arm.shape !== 'arm' || !arm.visible || arm.piece != null || arm.reach.amount < 1 || arm.grasp.amount < 1) {
-      heldUp.delete(arm);
       continue;
     }
-    const { at, on, inFront } = arm.reach.to;
-    const holds = [...things.values()].some((thing) => thing.visible && (thing.mount?.by === arm || (['box', 'model'].includes(thing.shape) && Math.max(...thing.size) < SMALL && far(place(thing, [0, thing.size[1] / 2, 0], camera), arm.at) < IN_HAND)));
-    if (inFront && !holds) {
-      if (heldUp.get(arm)?.scene !== scene) heldUp.set(arm, { scene, seconds });
-      const since = heldUp.get(arm).seconds;
-      if (seconds - since >= FROZEN) note(scene, `the ${arm.name} is held up and does not move for ${FROZEN} s: let it move with the words, or put it away`, since);
-    }
+    const { at, on } = arm.reach.to;
     const short = at ? shortOf(arm, camera) : 0;
     if (short < SHORT) continue;
     const goal = on ? `"${on.name}"` : `[${at.map((value) => Number(value.toFixed(2))).join(', ')}]`;
     const key = [scene, arm.name, goal].join();
     if (short > (stopsShort.get(key)?.short ?? 0)) stopsShort.set(key, { scene, arm: arm.name, goal, short, seconds });
   }
+}
+
+/** A hand that points or goes with the words goes up, keeps quite still, and comes down again. */
+function gestures(arm, { camera, things }, seconds, scene) {
+  if (arm.shape !== 'arm') return;
+  const { from, to } = arm.reach;
+  const holds = () => [...things.values()].some((thing) => thing.visible && (thing.mount?.by === arm || (['box', 'model'].includes(thing.shape) && Math.max(...thing.size) < SMALL && far(place(thing, [0, thing.size[1] / 2, 0], camera), arm.at) < IN_HAND)));
+  if (!arm.visible || arm.piece != null || !to.inFront || !GESTURES.includes(arm.grasp.to) || holds()) {
+    heldUp.delete(arm);
+    return;
+  }
+  const bobs = from.inFront ? far(from.inFront, to.inFront) : 0;
+  if (bobs > BOBS[0] && bobs < BOBS[1] && arm.grasp.from === arm.grasp.to) note(scene, `the ${arm.name} bobs while it is held up: let it go up, keep still and come down`, seconds);
+  if (heldUp.get(arm)?.scene !== scene) heldUp.set(arm, { scene, seconds });
+  const since = heldUp.get(arm).seconds;
+  if (seconds - since >= LONG) note(scene, `the ${arm.name} is up for ${LONG} s: put it away once the words are said`, since);
 }
 
 /** Small things that go from one place to another without a way in between. Returns the last three pictures, newest first. */

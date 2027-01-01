@@ -259,7 +259,7 @@ The game fills in what turned out right in the scenes before (`engine/finish.js`
 | Every room | `soles`: a dark patch under each foot |
 | Every room | `cinematic`: the light of a film |
 | Every room | `lifelike`: the weight, breath and eyes of the person on the feed show in the view |
-| The arms of the person on the feed | `bows`: they bend forward up to 13 cm for what is a little out of reach. Without it the hand stops short, and what it holds hangs in the air beside it |
+| The arms of the person on the feed | `bows`: they bend forward up to 13 cm for what is a little out of reach. Without it the hand stops short, and what it holds hangs in the air beside it. `steady`: a hand that is held up keeps quite still. Without it, it drifts about by 3 mm |
 | Whatever has `floats` | `"flat"`: planks and railings that break off whole don't stand on end in the water |
 
 What you still have to measure in each new picture of a person: `stride`, `eyes`, and `blink` or a fourth picture in `talk`. `npm run ready` names whoever lacks them.
@@ -482,7 +482,7 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 
 The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors. An arm is as long as a real one: a hand gets about 70 cm from the eyes. For anything further away, let them `walk` closer in the same moment. `tuning.mjs` names every hand that stops short.
 
-- **A hand that is held up keeps moving.** Nobody holds one still in the air for three seconds: let it beat with the words, thump, wave or rise a little, or put it away. A few centimetres are enough. `tuning.mjs` names those that stand still.
+- **A hand that points or goes with the words goes up, keeps still, and drops.** A `reach` with `inFront`, a `pause` of about a second, and a `reach` with `away`. It doesn't bob, and it goes down once the words are said. `tuning.mjs` names those that bob or stay up for 4 seconds.
 - **To throw or let go of something small,** go from `pinch` to `spread`, not to `open`, and put the hand `away` right after it. With `open` the fingers stay closed in a ring until the next `reach`, in front of the very thing that one should see fly.
 
 #### Doors
