@@ -31,8 +31,8 @@ test('tuning.mjs says what a scene still lacks, a line each', () => {
     const file = join(folder, 'scenarios/_template/scenario.json');
     const scenario = JSON.parse(readFileSync(file, 'utf8'));
     scenario.scenes.gate.question.options[0].reply = 'No. Six.';
-    const upAndStill = (hand) => [{ move: 'reach', thing: `${hand} arm`, inFront: [hand === 'left' ? -0.2 : 0.2, -0.1, 0.5] }, { pause: 4 }, { move: 'reach', thing: `${hand} arm`, away: true }];
-    scenario.scenes.gate.beats.unshift(...upAndStill('left'), ...upAndStill('right'));
+    const pointing = (hand, ...then) => [{ move: 'reach', thing: `${hand} arm`, inFront: [hand === 'left' ? -0.2 : 0.2, -0.1, 0.5], pose: 'point' }, ...then, { pause: 4 }, { move: 'reach', thing: `${hand} arm`, away: true }];
+    scenario.scenes.gate.beats.unshift(...pointing('left', { move: 'reach', thing: 'left arm', inFront: [-0.2, -0.13, 0.5] }), ...pointing('right'));
     writeFileSync(file, JSON.stringify(scenario));
     const rooms = join(folder, 'scenarios/_template/stage.json');
     const stage = JSON.parse(readFileSync(rooms, 'utf8'));
@@ -44,8 +44,9 @@ test('tuning.mjs says what a scene still lacks, a line each', () => {
     const said = execFileSync(process.execPath, [join(root, 'workshop/tools/tuning.mjs'), '_template', '--short', '--game', folder], { encoding: 'utf8' }).trim().split('\n');
     assert.ok(said.some((line) => /^gate: \d+\.\d s, knight speaks from behind "pillar"/.test(line)), said.join('\n'));
     assert.ok(!said.some((line) => line.includes('bench')), 'what is below the face hides nothing');
-    assert.ok(said.some((line) => /^gate: \d+\.\d s, the left arm is held up and does not move/.test(line)), said.join('\n'));
-    assert.ok(!said.some((line) => line.includes('the right arm is held up')), 'the ball is in that hand');
+    assert.ok(said.some((line) => /^gate: \d+\.\d s, the left arm bobs while it is held up/.test(line)), said.join('\n'));
+    assert.ok(said.some((line) => /^gate: \d+\.\d s, the left arm is up for 4 s/.test(line)), said.join('\n'));
+    assert.ok(!said.some((line) => line.includes('the right arm')), 'the ball is in that hand');
     assert.ok(said.some((line) => /^gate: \d+\.\d s, Carter walks to "before the gate" without a sound/.test(line)), said.join('\n'));
     assert.ok(said.some((line) => /^gate: only one reply begins with a yes or a no/.test(line)), said.join('\n'));
   } finally {
