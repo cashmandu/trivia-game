@@ -10,7 +10,7 @@ python3 workshop/archive/people/bare-hands/bare.py left-grip   # one
 It needs numpy, Pillow and scipy, runs as often as you like and writes `scenarios/lot-13/art/hands/`. What it does, all at four times the size:
 
 1. **Finds out how light the leather is** and takes the gold bracelet out.
-2. **Makes the hand a man's:** 6 % longer and 13 % wider from the wrist, and every finger a pixel thicker on both sides. Where two fingers touch now, a dark line stays between them.
+2. **Makes the hand a man's:** 6 % longer and 13 % wider from the wrist, and every finger a pixel thicker on both sides. Where two fingers touch now, a dark line stays between them. The finger he points with stays as slim as you see it on the glove and gets 7 % longer instead, because Cashus found it stubby. `SLIM` says where it is in each picture.
 3. **Turns leather into skin.** The deep shadows between the fingers stay, the shine is weaker, the folds at the wrist go, and every finger is shaded round. `SKIN` has the twelve tones.
 4. **Adds nails** on fingertips that show their back. `NAILS` says how many in each picture. Where a thumb has to be told by hand, `PLACED` has the place in the first and in the last picture of the strip. A nail that is there in one picture and gone in the next flickers, so look at the whole strip.
 5. **Puts on a shirt cuff and a jacket sleeve,** the same in every picture, so that nothing moves at the wrist.

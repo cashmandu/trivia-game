@@ -162,6 +162,7 @@ function checkBasics(scenario, rooms, errors) {
       if (thing.shape === 'arm') {
         if (!['left', 'right'].includes(thing.hand)) errors.push(`${where} is an arm, so it needs "hand": "left" or "right"`);
         for (const [look, value] of Object.entries(thing.looks ?? {})) if (value?.holds && value.holds.length !== 2) errors.push(`${where}: "holds" in the look "${look}" needs to be [right, up] in metres from the wrist`);
+        for (const [look, value] of Object.entries(thing.looks ?? {})) if (value?.ahead !== undefined && !(Math.abs(value.ahead) < 90)) errors.push(`${where}: "ahead" in the look "${look}" needs to be degrees, below 90`);
       }
       if (thing.strip && !(thing.strip.frames > 0 && thing.strip.size?.length === 2 && typeof thing.strip.art === 'string')) errors.push(`${where} needs its "strip" to have "art", "frames" and a "size" in metres`);
       if (thing.shapes && !thing.model) errors.push(`${where} has "shapes", so it needs a "model" they are changes of`);
