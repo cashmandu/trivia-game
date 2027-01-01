@@ -17,7 +17,6 @@ const WALKS = ['walk', 'approach', 'cross', 'depart', 'leave']; // the looks tha
 const STEPS_SHOWN = 2; // in each of those strips
 const SETTLES = 2; // seconds somebody stands before they glance aside, after they walked, spoke or posed
 const SPEAKING = 6; // pictures a second for somebody who talks
-const POINTS = 18; // degrees a pointing hand tips away from the viewer; much more shortens the finger, until it looks stubby
 const ITS_OWN = ['at', 'hidden', 'on', 'with']; // what something never takes over from the one it is "like"
 
 // Shut, half open and open, in an order that looks like talking. Somebody with
@@ -52,7 +51,7 @@ function speakersIn(scenario) {
 
 function tuned(thing, speaks) {
   const { shape = 'card', looks = {}, views, stride, art, strip } = thing;
-  if (shape === 'arm') return { bows: true, steady: true, ...thing, ...(looks.point && { looks: { ...looks, point: { ahead: POINTS, ...lookOf(looks.point) } } }) };
+  if (shape === 'arm') return { bows: true, steady: true, ...thing };
   if (shape !== 'card') return thing.floats === true ? { ...thing, floats: 'flat' } : thing;
   if (!(views || looks.talk)) return speaks && (art || strip) ? { crisp: true, ...thing } : thing; // a thing, or somebody in a single picture
   const walks = stride && WALKS.some((look) => looks[look]);

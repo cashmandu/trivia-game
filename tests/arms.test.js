@@ -266,24 +266,6 @@ test('a closed hand hides what goes through it, also where that comes a little n
   assert.ok(shows('grip') < 0.7 * shows('spread'));
 });
 
-test('a hand shows more of its length, the less its look tips "ahead"', () => {
-  const [hand, sleeve] = [['#ff0000', 50], ['#00ff00', 144]].map(([paint, tall]) => { // only its finger is red
-    const picture = new Surface(116, 144);
-    picture.rect(40, 0, 36, tall, paint);
-    return picture;
-  });
-  const rows = (point) => {
-    const { stage, renderer, play } = setUp({ 'right arm': { ...arm('right'), art: 'hand.png', limb: 'sleeve.png', looks: { point } } });
-    play({ move: 'reach', thing: 'right arm', inFront: [0, 0.1, 0.5], pose: 'point' });
-    renderer.drawRoom(stage, new Map([['hand.png', { piece: () => hand }], ['sleeve.png', { frame: () => sleeve }]]));
-    const { width, pixels } = renderer.surface;
-    return new Set([...pixels.keys()].filter((i) => renderer.owner[i] && (pixels[i] & 255) > ((pixels[i] >> 8) & 255)).map((i) => Math.floor(i / width))).size;
-  };
-  const [slightly, usual, far] = [{ ahead: 18 }, {}, { ahead: 50 }].map((point) => rows({ art: 'hand.png', holds: [0, 0.19], ...point }));
-  assert.ok(slightly > 1.15 * far, `${slightly} and ${far} rows`);
-  assert.equal(usual, far);
-});
-
 test('the sleeve does not come through a hand that points ahead', () => {
   const { stage, play } = setUp();
   play({ move: 'reach', thing: 'right arm', inFront: [0.11, -0.05, 0.47], pose: 'point' });

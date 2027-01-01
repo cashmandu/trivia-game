@@ -82,13 +82,6 @@ test('a hand that is held up keeps still, except in a mission that says "plain"'
   assert.equal(things({ arm }, { plain: true }).arm.steady, undefined);
 });
 
-test('a pointing hand shows the whole length of its finger', () => {
-  const arm = { shape: 'arm', hand: 'right', size: [0.25, 0.31], at: [0, 0], looks: { point: { art: 'point.png', frames: 6 }, grip: 'grip.png' } };
-  assert.deepEqual(things({ arm }).arm.looks, { point: { ahead: 18, art: 'point.png', frames: 6 }, grip: 'grip.png' });
-  assert.equal(things({ arm: { ...arm, looks: { point: { art: 'point.png', ahead: 40 } } } }).arm.looks.point.ahead, 40);
-  assert.deepEqual(things({ arm }, { plain: true }).arm.looks, arm.looks);
-});
-
 test('something that is like nothing stays, for the checker to find, and so does a circle', () => {
   assert.equal(things({ a: { like: 'nobody', at: [0, 0] } }).a.like, 'nobody');
   assert.equal(things({ a: { like: 'b', at: [0, 0] }, b: { like: 'a', at: [0, 0] } }).a.like, 'b');

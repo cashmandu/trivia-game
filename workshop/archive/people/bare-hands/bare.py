@@ -54,12 +54,6 @@ PLACED = {'right-steer': ((34, 28, -0.4, -0.92), (41, 28, -0.15, -0.99)), 'left-
 HELD = {'banana': (116, 168, 16, (52, 58)), 'paddle': (156, 200, 4, (52, 58))}
 
 
-# A finger that people look at, such as the one he points with, stays as slim as it was drawn and is a little longer:
-# where it begins and ends on the glove in each picture of a right hand, how much longer and wider it gets, and how
-# many pixels thicker on either side. It gets that way while the fingers close.
-SLIM = {'point': {'root': (54, 50), 'tips': [(46, 15), (48, 14), (50, 13), (52, 13), (55, 12), (57, 12)], 'longer': 1.07, 'wider': 1.08, 'thicker': 0.3}}
-
-
 def smooth(values, mask, wide):
     """Evens values out over what the mask covers, and only over that."""
     return nd.gaussian_filter(values * mask, wide) / np.maximum(nd.gaussian_filter(mask.astype(float), wide), 1e-3)
@@ -90,25 +84,9 @@ def leather(frame, thing):
     return light[tuple(near)], solid
 
 
-def along_finger(xs, ys, around, slim):
-    """For a finger that stays slim: where each place of the finished hand is without that, and how much it is part of the finger."""
-    root, tip = (around + (np.array(slim[end]) - around) * [WIDER, LONGER] for end in ('root', 'tip'))
-    way = (tip - root) / np.hypot(*(tip - root))
-    along, across = (xs - root[0]) * way[0] + (ys - root[1]) * way[1], (ys - root[1]) * way[0] - (xs - root[0]) * way[1]
-    share = np.clip((along + 2) / 8, 0, 1) ** 2 * (3 - 2 * np.clip((along + 2) / 8, 0, 1))
-    near = np.clip((11 - np.abs(across)) / 3, 0, 1) * share * slim['share']
-    along = along / (1 + (slim['longer'] - 1) * share * slim['share'])
-    across = across * (1 + (1 / slim['wider'] - 1) * near)
-    return root[0] + along * way[0] - across * way[1], root[1] + along * way[1] + across * way[0], near
-
-
-def larger(light, solid, around, slim=None):
+def larger(light, solid, around):
     """The hand in fine pixels, longer and wider from the wrist, with thicker fingers."""
     ys, xs = (np.mgrid[0:TALL * FINE, 0:WIDE * FINE] + 0.5) / FINE
-    thick = THICKER
-    if slim:
-        xs, ys, near = along_finger(xs, ys, around, slim)
-        thick = THICKER + (slim['thicker'] - THICKER) * near
     wider = WRIST_WIDER + (WIDER - WRIST_WIDER) * np.clip((WRIST[1] - ys) / 26, 0, 1)
     sx, sy = (xs - around[0]) / wider + around[0], (ys - around[1]) / LONGER + around[1]
     soft = nd.gaussian_filter(solid.astype(float), 0.55)
@@ -118,10 +96,10 @@ def larger(light, solid, around, slim=None):
     high = nd.gaussian_filter(inside - outside, 1.2)
     gy, gx = np.gradient(high)
     steep = np.maximum(np.hypot(gx, gy), 1e-3)
-    fades = np.clip(1 - np.maximum(high, 0) / (4.5 * FINE), 0, 1) * thick * FINE  # how far it is pushed outward here
+    fades = np.clip(1 - np.maximum(high, 0) / (4.5 * FINE), 0, 1) * THICKER * FINE  # how far it is pushed outward here
     fromx, fromy = sx + gx / steep * fades / FINE / wider, sy + gy / steep * fades / FINE / LONGER
     tone = nd.map_coordinates(light, [fromy - 0.5, fromx - 0.5], order=1, mode='nearest')
-    grown = outside <= thick * FINE
+    grown = outside <= THICKER * FINE
     # Two fingers that touch now have a line between them: where the ways out of both meet
     ridge = grown & ~there & (nd.laplace(nd.gaussian_filter(outside, 0.8)) < -0.35)
     return tone, grown, ridge
@@ -254,12 +232,12 @@ KINDS = [np.array(paints) for paints in (SKIN + NAIL, SHIRT, JACKET)]
 ALL = np.concatenate(KINDS)
 
 
-def frame_of(frame, many, side, placed=None, around=WRIST, held=False, slim=None):
+def frame_of(frame, many, side, placed=None, around=WRIST, held=False):
     """One picture of a hand as numbers into ALL, 0 where nothing is, and where the thing lies that it holds."""
     thing = thing_in(frame) if held else np.zeros(frame.shape[:2], bool)
     light, solid = leather(frame, thing)
     solid[SKIN_ENDS:] = False
-    tone, mask, ridge = larger(light, solid, around, slim)
+    tone, mask, ridge = larger(light, solid, around)
     ys, xs = (np.mgrid[0:TALL * FINE, 0:WIDE * FINE] + 0.5) / FINE
     mask &= np.abs(xs - WRIST[0]) < CUFF_HALF - 0.6 + np.clip(CUFF_TOP - 1 - ys, 0, None) * 1.6  # it goes into the cuff
     value, nails = skin(tone, mask, ridge, many, side, placed)
@@ -296,21 +274,11 @@ def between(placed, n, count):
     return placed and tuple(a + (b - a) * n / max(1, count - 1) for a, b in zip(*placed))
 
 
-def slim_in(look, side, n, count):
-    """What SLIM says of one picture of a look, for a right or a left hand."""
-    if look not in SLIM:
-        return None
-    finger = SLIM[look]
-    seen = (lambda spot: spot) if side == 'right' else (lambda spot: (WIDE - spot[0], spot[1]))
-    return {**finger, 'root': seen(finger['root']), 'tip': seen(finger['tips'][n]), 'share': n / (count - 1)}
-
-
 def hand(name):
     side, look = name.split('-')
     strip = np.array(Image.open(GLOVES / f'carter-{name}.png').convert('RGBA'))
     count = len(NAILS[look])
-    frames = [frame_of(strip[:, n * WIDE:(n + 1) * WIDE], many, side, between(PLACED.get(name), n, count), slim=slim_in(look, side, n, count))[0]
-              for n, many in enumerate(NAILS[look])]
+    frames = [frame_of(strip[:, n * WIDE:(n + 1) * WIDE], many, side, between(PLACED.get(name), n, count))[0] for n, many in enumerate(NAILS[look])]
     save(np.concatenate(frames, axis=1), OUT / f'carter-{name}.png')
 
 

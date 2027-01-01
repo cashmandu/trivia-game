@@ -39,7 +39,7 @@ const BEYOND = 0.15; // metres an arm goes on past the shoulder, so that its end
 const BENDS = 0.032; // metres on each side of a joint that bend with it
 const PIECE = 0.02; // metres; an arm is drawn in strips no longer than this
 const NEAR = 0.06; // metres in front of the eye
-const AHEAD = { point: 50, pinch: 20, take: 20 }; // degrees that a hand which touches things with its fingertips points away from the viewer, unless its look has an "ahead" of its own
+const AHEAD = { point: 50, pinch: 20, take: 20 }; // degrees that a hand which touches things with its fingertips points away from the viewer
 const THICK = { grip: 0.025, hold: 0.025 }; // metres that the back of a closed hand is nearer than that of an open one, so that it hides what goes through it
 const LIFT = 0.05; // metres a hand rises on its way, for every metre it goes
 const ASIDE = 0.07; // and metres it swings out to its own side
@@ -182,8 +182,7 @@ function handNow(thing, art) {
     return { picture: (art.get(look.art) ?? art.get(everyday))?.piece(Math.round(share * (frames - 1))) };
   };
   const holds = holdsNow(thing);
-  const aheadIn = (pose) => lookOf(looks[pose])?.ahead ?? AHEAD[pose] ?? 0;
-  const ahead = aheadIn(from) * (1 - amount) + aheadIn(to) * amount;
+  const ahead = (AHEAD[from] ?? 0) * (1 - amount) + (AHEAD[to] ?? 0) * amount;
   let [pose, share] = [to, amount]; // which of its looks a hand has, and how far it is closed
   if (from !== to && to === 'open') [pose, share] = [from, 1 - amount];
   else if (from !== to && from !== 'open') [pose, share] = amount < 0.5 ? [from, 1 - 2 * amount] : [to, 2 * amount - 1];
