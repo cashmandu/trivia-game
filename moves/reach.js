@@ -69,6 +69,7 @@ export default {
     const trails = !goes ? 0 : arm.hand === 'left' ? -TRAILS : TRAILS;
     arm.visible = true;
     stage.settle();
+    const journey = arm.reach;
     const fingers = (t) => {
       if (takes) return t < WIDEST ? between(fresh ? RELAXED : 0, fresh ? 0 : 0.5, smooth(t / WIDEST)) : between(fresh ? 0 : 0.5, 1, smooth((t - WIDEST) / (1 - WIDEST)));
       if (away) return (1 - RELAXED) * smooth(Math.min(1, t / 0.5));
@@ -79,6 +80,7 @@ export default {
       return 1 - Math.min(1, shortOf(arm, stage.camera) / CLOSE);
     };
     return (t) => {
+      if (goes && arm.reach !== journey) return; // it set off for something else before it got there
       // Letting go is reaching the other way round: the hand is slow to leave.
       if (goes) arm.reach.amount = away ? 1 - reaching(1 - t) : reaching(t);
       if (!still) arm.grasp.amount = fingers(t) * (onward && t > WIDEST && t < 1 ? near() : 1);

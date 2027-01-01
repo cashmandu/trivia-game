@@ -51,7 +51,7 @@ const HANGS = 0.05; // metres that something which hangs from a hand comes above
 const HIGH_UP = [0.35, 0.75]; // how far up the eyes look at a hand that starts to be too high for that, and at one that is, 1 being straight up
 const MOST_AHEAD = Math.PI / 3; // how far a hand points away for that; a flat picture turned any further is only a line
 const TURNS = 9; // how quickly it gets that way
-const SWAY = 0.0035; // metres a hand that holds nothing moves about
+const SWAY = 0.0035; // metres a hand that is held up moves about, unless it is "steady"
 const ROUND = 9; // pixels from the edge of a picture before it faces the viewer
 const COARSE = 1.5; // pixels of the feed for each pixel of an arm, about as many as for people close by
 const SIZES = 12; // copies of a picture to choose from, for each time it gets twice as large; more would only take time to make
@@ -99,7 +99,7 @@ function whereIs(end, thing, { camera, time }, place) {
   const swing = Math.sin(Math.PI * (camera.strides ?? 0)) * SWINGS * (camera.pace ?? 0) * (thing.hand === 'left' ? -1 : 1);
   const point = end.inFront ?? add(sideways(thing, RESTING), [0, 0, swing]);
   const seed = thing.hand === 'left' ? 2 : 0;
-  const sway = [Math.sin(time * 1.7 + seed), Math.sin(time * 2.3 + seed * 2), 0].map((value) => value * SWAY);
+  const sway = [Math.sin(time * 1.7 + seed), Math.sin(time * 2.3 + seed * 2), 0].map((value) => value * (thing.steady ? 0 : SWAY));
   return end.inFront ? fromEyes(camera, camera.yaw, camera.pitch, add(point, sway)) : fromEyes(camera, camera.body ?? camera.yaw, 0, point);
 }
 
@@ -483,10 +483,11 @@ export function grasps(arm, pose, closed) {
 }
 
 /** What an arm starts out with, on top of what every thing has. */
-export const newArm = ({ hand = 'right', limb, bows = false }) => ({
+export const newArm = ({ hand = 'right', limb, bows = false, steady = false }) => ({
   hand,
   limb, // the picture of its bare arm
   bows, // whether the person bends forward for what is out of reach
+  steady, // whether a hand that is held up stays where it is, and does not move about a little
   reach: { from: {}, to: {}, amount: 1, over: 0 }, // the journey its hand is on, and the metres it comes over things
   grasp: { from: 'open', to: 'open', amount: 1 }, // and what its fingers are doing
   turn: 0, // degrees the hand is bent aside at the wrist

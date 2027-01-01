@@ -49,6 +49,31 @@ test('a hand held up goes along with the bob of a walk, and one that holds on to
   assert.equal(same, still);
 });
 
+test('a hand held up drifts about a little, unless it is "steady"', () => {
+  const moved = (steady) => {
+    const { stage, play } = setUp({ 'right arm': { ...arm('right'), steady } });
+    play({ move: 'reach', thing: 'right arm', inFront: [0.2, -0.1, 0.46], pose: 'point' });
+    const before = [...stage.thing('right arm').at];
+    stage.time += 0.6;
+    stage.settle();
+    return far(stage.thing('right arm').at, before);
+  };
+  assert.ok(moved(false) > 0.001);
+  assert.equal(moved(true), 0);
+});
+
+test('a hand that goes up again before it was quite down stays in sight', () => {
+  const { stage, play } = setUp();
+  play({ move: 'reach', thing: 'right arm', inFront: [0.2, -0.1, 0.46], pose: 'spread' });
+  const beat = { move: 'reach', thing: 'right arm', away: true };
+  const down = moves.reach.start(stage, withDefaults(moves.reach, beat));
+  down(0.8);
+  play({ move: 'reach', thing: 'right arm', inFront: [0.1, -0.05, 0.47], pose: 'point' });
+  down(1);
+  assert.equal(stage.thing('right arm').visible, true);
+  assert.equal(stage.thing('right arm').reach.amount, 1);
+});
+
 test('the bones of an arm keep their length, wherever the hand is', () => {
   const { stage, renderer, look, play } = setUp();
   for (const to of [[0.1, 1.4, 0.5], [0.3, 1.1, 0.3], [-0.2, 1.7, 0.4], [0.2, 0.9, 0.5]]) {

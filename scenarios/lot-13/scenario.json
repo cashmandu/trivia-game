@@ -526,10 +526,8 @@
             {
               "inOrder": [
                 {"pause":2},
-                {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47],"pose":"point","hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.115,-0.085,0.47],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.115,-0.085,0.47],"hurry":true},
+                {"move":"reach","thing":"right arm","inFront":[0.11,-0.05,0.47],"pose":"point"},
+                {"pause":0.8},
                 {"move":"reach","thing":"right arm","away":true}
               ]
             },
@@ -620,7 +618,7 @@
           ]
         },
         {"pause":0.15},
-        {"together":[{"speaker":"carter","line":"What, you never met one?"},{"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"together":[{"speaker":"carter","line":"What, you never met one?"},{"inOrder":[{"pause":0.1},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]},
         {"together":[{"inOrder":[{"pause":0.1},{"move":"pose","thing":"concierge","pose":"grip","seconds":0.17},{"together":[{"move":"act","take":"hands at the computer","part":"type"},{"sound":"audio/typing.mp3"}]}]}]},
         {"pause":0.3}
       ],
@@ -643,7 +641,7 @@
         {"together":[{"together":[{"move":"pose","thing":"concierge","pose":"raise","seconds":0.17},{"move":"act","take":"hands at the computer","part":"rest"}]},{"inOrder":[{"pause":0.15},{"speaker":"concierge","line":"I asked for your NAME, sir."}]},{"inOrder":[{"pause":1.1},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}]},
         {"pause":0.3},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"walk","to":"at reception","look":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.5},{"speaker":"carter","line":"(whispers) Password, you said! I just told the man my name’s Meatball!"}]},{"inOrder":[{"pause":1.6},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"together":[{"move":"walk","to":"at reception","look":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.5},{"speaker":"carter","line":"(whispers) Password, you said! I just told the man my name’s Meatball!"}]},{"inOrder":[{"pause":1.6},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":1.4},{"move":"reach","thing":"right arm","away":true}]}]},
         {"speaker":"director","line":"You picked Meatball."},
         {"speaker":"carter","line":"(grumbles)"}
       ],
@@ -652,7 +650,7 @@
     "thanks for asking": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"My feet are killin’ me. Thanks for askin’."}]},{"inOrder":[{"pause":1.4},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44],"pose":"cup","turn":0},{"move":"reach","thing":"right arm","inFront":[0.18,-0.165,0.44],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"My feet are killin’ me. Thanks for askin’."}]},{"inOrder":[{"pause":1.4},{"move":"reach","thing":"right arm","inFront":[0.17,-0.13,0.44],"pose":"cup","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]},
         {"pause":0.2},
         {"spared":"not a doctor"}
       ],
@@ -663,14 +661,14 @@
         {"speaker":"concierge","line":"I asked for your name, sir."},
         {"together":[{"heart":"lose"},{"move":"face","face":"worried"},{"speaker":"concierge","line":"I am not a doctor."}]},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You just made me tell a stranger about my feet."}]},{"inOrder":[{"pause":1.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]}
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You just made me tell a stranger about my feet."}]},{"inOrder":[{"pause":1.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]}
       ],
       "next": "his real name"
     },
     "how old do I look": {
       "beats": [
         {"move":"face","face":"calm"},
-        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"No, you tell me. How old do I look?"}]},{"inOrder":[{"pause":0.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.155,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"together":[{"move":"look","at":[1.95,1.5,11.6]},{"inOrder":[{"pause":0.25},{"speaker":"carter","line":"No, you tell me. How old do I look?"}]},{"inOrder":[{"pause":0.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]},
         {"note":"a long look at him","pause":1.2},
         {"spared":"fifty-four"}
       ],
@@ -681,7 +679,7 @@
         {"together":[{"heart":"lose"},{"move":"face","face":"shocked"},{"speaker":"concierge","line":"Fifty-four."}]},
         {"speaker":"concierge","line":"And I asked for your name, sir."},
         {"move":"face","face":"angry"},
-        {"together":[{"speaker":"carter","line":"FIFTY-FOUR?"},{"inOrder":[{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46],"pose":"drop","turn":0},{"move":"reach","thing":"right arm","inFront":[0.21,-0.145,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46]},{"pause":0.2},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"together":[{"speaker":"carter","line":"FIFTY-FOUR?"},{"inOrder":[{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46],"pose":"drop","turn":0},{"pause":0.7},{"move":"reach","thing":"right arm","away":true}]}]},
         {"speaker":"director","line":"Carter."},
         {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.3},{"speaker":"carter","line":"(whispers) Scumbag said I look fifty-four."}]}]},
         {"speaker":"director","line":"Carter, the name."}
@@ -707,7 +705,7 @@
         {"together":[{"speaker":"concierge","line":"Your name, sir. Surely you know it."},{"inOrder":[{"pause":1.5},{"together":[{"heart":"lose"},{"move":"face","face":"shocked"}]}]}]},
         {"pause":0.2},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":1.8},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46],"pose":"pinch","turn":-10},{"move":"reach","thing":"right arm","inFront":[0.21,-0.145,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46]},{"move":"reach","thing":"right arm","inFront":[0.21,-0.145,0.46],"hurry":true},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46]},{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You hear that? I’m standin’ here like I forgot my own NAME!"}]}]},
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"move":"reach","thing":"right arm","away":true},{"inOrder":[{"pause":1.8},{"move":"reach","thing":"right arm","inFront":[0.2,-0.11,0.46],"pose":"pinch","turn":-10},{"pause":1.4},{"move":"reach","thing":"right arm","away":true}]}]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You hear that? I’m standin’ here like I forgot my own NAME!"}]}]},
         {"speaker":"director","line":"Did you?"},
         {"speaker":"carter","line":"(mumbles) dumb ass"}
       ],
@@ -753,22 +751,7 @@
             }
           ]
         },
-        {
-          "note": "and that is as far as he gets",
-          "together": [
-            {"speaker":"carter","line":"My NAME! He wanted my NAME, you fuckin’…"},
-            {
-              "inOrder": [
-                {"pause":0.4},
-                {"together":[{"move":"reach","thing":"left arm","inFront":[-0.26,-0.06,0.45]},{"move":"reach","thing":"right arm","inFront":[0.26,-0.06,0.45]}]},
-                {"together":[{"move":"reach","thing":"left arm","inFront":[-0.27,-0.1,0.46]},{"move":"reach","thing":"right arm","inFront":[0.27,-0.1,0.46]}]},
-                {"pause":0.5},
-                {"together":[{"move":"reach","thing":"left arm","inFront":[-0.26,-0.06,0.45]},{"move":"reach","thing":"right arm","inFront":[0.26,-0.06,0.45]}]},
-                {"together":[{"move":"reach","thing":"left arm","inFront":[-0.27,-0.1,0.46]},{"move":"reach","thing":"right arm","inFront":[0.27,-0.1,0.46]}]}
-              ]
-            }
-          ]
-        },
+        {"speaker":"carter","line":"My NAME! He wanted my NAME, you fuckin’…","note":"and that is as far as he gets, with both hands up"},
         {
           "together": [
             {"move":"act","take":"the shot at the counter","part":"shoot"},
@@ -1323,14 +1306,7 @@
         {
           "together": [
             {"move":"look","at":[-1.9,2.7,5.6]},
-            {
-              "inOrder": [
-                {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43],"pose":"point","turn":0},
-                {"pause":0.3},
-                {"move":"reach","thing":"right arm","inFront":[0.175,-0.13,0.43],"hurry":true},
-                {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43]}
-              ]
-            },
+            {"move":"reach","thing":"right arm","inFront":[0.17,-0.1,0.43],"pose":"point","turn":0},
             {"speaker":"carter","line":"One second. I’m waitin’ on somebody."}
           ],
           "note": "one finger up, and his eyes on the ceiling"
@@ -1754,13 +1730,7 @@
           ]
         },
         {"move":"pose","thing":"guard","pose":"palm"},
-        {
-          "together": [
-            {"speaker":"guard","line":"That’s it! I’ve had it with you Americans!"},
-            {"inOrder":[{"pause":0.4},{"move":"reach","thing":"left arm","inFront":[-0.25,-0.055,0.44]},{"pause":0.3},{"move":"reach","thing":"left arm","inFront":[-0.24,-0.08,0.45]}]},
-            {"inOrder":[{"pause":0.55},{"move":"reach","thing":"right arm","inFront":[0.25,-0.05,0.44]},{"pause":0.3},{"move":"reach","thing":"right arm","inFront":[0.24,-0.075,0.45]}]}
-          ]
-        },
+        {"speaker":"guard","line":"That’s it! I’ve had it with you Americans!"},
         {
           "together": [
             {"move":"act","take":"off with his head","part":"draw","note":"his other hand takes it out from behind his back, and then he stands quite still"},
@@ -1951,20 +1921,9 @@
             }
           ]
         },
-        {
-          "together": [
-            {"speaker":"carter","line":"One second. He’s usually very quick."},
-            {
-              "inOrder": [
-                {"pause":1},
-                {"move":"reach","thing":"right arm","inFront":[0.25,-0.035,0.4],"turn":-12},
-                {"move":"reach","thing":"right arm","inFront":[0.25,-0.01,0.4],"turn":-20}
-              ]
-            }
-          ]
-        },
-        {"together":[{"speaker":"baroness","line":"Should we tell him about the ice, darling?"},{"inOrder":[{"pause":0.6},{"move":"reach","thing":"right arm","inFront":[0.25,-0.03,0.4],"turn":-14},{"pause":0.3},{"move":"reach","thing":"right arm","inFront":[0.25,-0.01,0.4],"turn":-20}]}]},
-        {"together":[{"move":"reach","thing":"right arm","away":true},{"speaker":"baron","line":"Nobody told grandfather."}]},
+        {"speaker":"carter","line":"One second. He’s usually very quick."},
+        {"together":[{"speaker":"baroness","line":"Should we tell him about the ice, darling?"},{"inOrder":[{"pause":0.4},{"move":"reach","thing":"right arm","away":true}]}]},
+        {"speaker":"baron","line":"Nobody told grandfather."},
         {
           "together": [
             {"move":"walk","to":[-13.42,15.72],"look":[-12.2,1.15,16.95]},
