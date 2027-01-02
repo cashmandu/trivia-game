@@ -4,7 +4,7 @@ Every line of Lot 13 with the new Carter, a man from New York with a short tempe
 
 **This page is for reading. Every edit goes through [the script page](edit-the-script.html),** where each line has buttons to change it, take it out or put something new below it. GitHub only shows its code, so tell your Claude "open the script", or open that file from the game's folder in your browser. [How it works](../../../workshop/script-page/README.md).
 
-Sections 1 to 9.1 are done for now. 9.2 and 10 are new: the couple asks about the Titanic. After the auction, from 15.2 to 23, it is a draft that Cashus is still writing, and so is the talk for the wrong answers in 14. That part isn’t in the game, and gets built when Cashus says so.
+Sections 1 to 11.1 are done for now, except 3 and 4. Those are new: the question about the big church, so that a third mistake at the concierge can kill. Everything after them moved up by two numbers. 11.2 and 12 are new too: the couple asks about the Titanic. After the auction, from 17.2 to 25, it is a draft that Cashus is still writing, and so is the talk for the wrong answers in 16. That part isn’t in the game, and gets built when Cashus says so.
 
 One city and one greeting stand here as examples. The game picks one of ten each time. Every section has the same number as on the script page.
 
@@ -90,9 +90,73 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** One question and the whole CIA goes to lunch.
 
-## 3. From the cornucopia to the concierge
+## 3. From the cornucopia to the big church
 
-### 3.1 Parking
+### 3.1 The big church
+
+*The avenue goes on. At the end of it stands a huge church, all lit up, with cranes on its towers. He looks up at it.*
+
+**Carter:** Look at that church. It’s got CRANES on it.
+
+**Director:** The Sagrada Família. They’re still building it.
+
+**Carter:** Still? I got a guy like that doin’ my bathroom.
+
+**Carter:** Since WHEN?
+
+## 4. Question: In what year did they start building the Sagrada Família?
+
+He just keeps driving, whatever you answer. 15 seconds to answer.
+
+### A. 1782 · *asks what else you got wrong*
+
+**Carter:** Seventeen eighty-two. So George Washington coulda cut the ribbon.
+
+**Director:** Hm. No. 1882. I was off by a hundred years.
+
+**Carter:** A hundred YEARS? What else you got wrong, the ADDRESS?
+
+### B. 1832 · *does the math*
+
+**Carter:** My ex made me watch the whole Gaudí movie. Guy was born in 1852.
+
+**Carter:** So who started it, his MOTHER?
+
+**Director:** Sorry. 1882.
+
+**Carter:** You’re just throwin’ NUMBERS at me!
+
+### C. 1882 (the right answer)
+
+**Carter:** Eighteen eighty-two. And I yelled at my guy over two WEEKS.
+
+**Director:** Next right. And Carter? Blinker.
+
+**Carter:** Don’t push it.
+
+### D. 1932 · *trusts a dead man more than you*
+
+**Carter:** My great-grandfather had a postcard of it. From 1910.
+
+**Director:** Then it’s 1882.
+
+**Carter:** He’s been dead sixty years, and he’s more help than you.
+
+### Time runs out · *nobody hurries here*
+
+*Nothing but the sound of the engine.*
+
+**Carter:** Take your time. THEY did.
+
+*Still nothing.*
+
+**Director:** 1882.
+
+**Carter:** Oh, NOW you talk.
+
+## 5. From the big church to the concierge
+
+### 5.1 Parking
 
 *He turns right into the gala’s street and pulls up in front of the museum.*
 
@@ -106,13 +170,13 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** Scratch it and you’re a dead man. Ya hear me?
 
-### 3.2 The lobby
+### 5.2 The lobby
 
 *Marble, brass, a spiral of glass globes overhead. He looks up on his way to the reception.*
 
 **Carter:** Nice place.
 
-### 3.3 Reception
+### 5.3 Reception
 
 *The concierge types without looking up.*
 
@@ -122,7 +186,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(whispers)* Was that Spanish? What did he say to me?
 
-## 4. Question: What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean?
+## 6. Question: What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean?
 
 15 seconds to answer.
 
@@ -226,15 +290,15 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** Next, please.
 
-## 5. From the concierge to the purple suit
+## 7. From the concierge to the purple suit
 
-### 5.1 The key card
+### 7.1 The key card
 
 **Concierge:** You’re on the list. Top floor, Mr. Vanderschnoot.
 
 **Concierge:** Your elevator key.
 
-### 5.2 To the elevator
+### 7.2 To the elevator
 
 *He walks to the card reader.*
 
@@ -250,7 +314,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 *He presses the top button. The doors close.*
 
-### 5.3 Going up
+### 7.3 Going up
 
 *The city drops away behind the glass.*
 
@@ -266,7 +330,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(grumbling)* God, I wish.
 
-### 5.4 The man in the purple suit
+### 7.4 The man in the purple suit
 
 *Ding. The great hall. A white-haired guest in a purple suit stands all by himself next to a heavy marble globe on wheels. He bows.*
 
@@ -280,7 +344,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Carter:** *(whispers)* The hell is that?
 
-## 6. Question: Where is Ljubljana?
+## 8. Question: Where is Ljubljana?
 
 One of ten cities, each with its own four countries. 15 seconds to answer.
 
@@ -382,9 +446,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *It rolls right over him.*
 
-## 7. From the purple suit to the banana
+## 9. From the purple suit to the banana
 
-### 7.1 Some art
+### 9.1 Some art
 
 *He walks down the hallway with the paintings.*
 
@@ -396,7 +460,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** I think he did that one.
 
-### 7.2 The banana
+### 9.2 The banana
 
 *Halfway down the hallway a banana is taped to a white canvas.*
 
@@ -408,7 +472,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** *(chewing)* What’s he cryin’ about? How much is a banana?
 
-## 8. Question: What did a banana taped to a wall sell for at auction in 2024?
+## 10. Question: What did a banana taped to a wall sell for at auction in 2024?
 
 15 seconds to answer.
 
@@ -512,9 +576,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *That does it. He goes over backwards.*
 
-## 9. From the banana to the couple
+## 11. From the banana to the couple
 
-### 9.1 Blend in
+### 11.1 Blend in
 
 *He walks into the big room with the four doors.*
 
@@ -528,7 +592,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Director:** That was less than a minute ago.
 
-### 9.2 The couple
+### 11.2 The couple
 
 *He stops next to a baron and a baroness. On the table beside them, over a bed of shrimp, stands the Titanic, carved out of ice.*
 
@@ -544,7 +608,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** *(whispers)* I only seen the movie. Director. Go.
 
-## 10. Question: In what year did the Titanic sink?
+## 12. Question: In what year did the Titanic sink?
 
 15 seconds to answer.
 
@@ -646,9 +710,9 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 *He steps back into the puddle, his feet go out from under him, and the ship comes down after him.*
 
-## 11. From the couple to the Dalí question
+## 13. From the couple to the Dalí question
 
-### 11.1 The chat, until you pick up the phone
+### 13.1 The chat, until you pick up the phone
 
 **Carter:** So what’d you two buy?
 
@@ -664,7 +728,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** God forbid.
 
-### 11.2 The rest is only heard if you let it ring
+### 13.2 The rest is only heard if you let it ring
 
 **Carter:** I got a Yankees poster.
 
@@ -688,7 +752,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Carter:** Kids.
 
-### 11.3 The phone, and the doors
+### 13.3 The phone, and the doors
 
 **Director:** You’re late.
 
@@ -716,7 +780,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Guard:** Dubious.
 
-### 11.4 The Dalí gallery
+### 13.4 The Dalí gallery
 
 *The guard opens up. Melting watches, and a sculpture of a woman with drawers in her.*
 
@@ -728,7 +792,7 @@ One of ten cities, each with its own four countries. 15 seconds to answer.
 
 **Dealer:** A restorer, are you? Then tell me. What gave Dalí the idea for these melting watches?
 
-## 12. Question: What gave Dalí the idea for melting watches?
+## 14. Question: What gave Dalí the idea for melting watches?
 
 Granite’s question and all that happens in it stay as they are. Only Carter’s lines are new, and the 15 seconds with what comes of them.
 
@@ -812,9 +876,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 *He keels over.*
 
-## 13. From the Dalí question to lot XLIV
+## 15. From the Dalí question to lot XLIV
 
-### 13.1 To the sale
+### 15.1 To the sale
 
 *A red curtain opens behind the dealer.*
 
@@ -828,7 +892,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** How you doin’. How you doin’. Nice tux. How you doin’.
 
-### 13.2 The handbag
+### 15.2 The handbag
 
 **Auctioneer:** Lot twelve. A handbag. The only one ever made.
 
@@ -846,7 +910,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Auctioneer:** Sold. To the dog.
 
-### 13.3 The last four lots
+### 15.3 The last four lots
 
 **Auctioneer:** And now, the last four lots.
 
@@ -880,7 +944,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** Yeah, no pressure. Which lot am I biddin’ on?
 
-## 14. Question: Which lot is XLIV?
+## 16. Question: Which lot is XLIV?
 
 10 seconds to answer. In the draft it costs one heart instead of all, so every wrong answer has some talk now. The deaths are the same as before, word for word.
 
@@ -998,9 +1062,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** Nice ring. What’d that run you?
 
-## 15. From lot XLIV to the Moon
+## 17. From lot XLIV to the Moon
 
-### 15.1 The chase
+### 17.1 The chase
 
 *The bed rolls off down the hallway.*
 
@@ -1014,7 +1078,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** Tell HIM!
 
-### 15.2 The coatroom
+### 17.2 The coatroom
 
 *The squeaking stops around the corner. A coatroom full of fur coats and sports bags. A police captain watches the exit. No buyer, no bed.*
 
@@ -1026,7 +1090,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** As a COAT?
 
-## 16. Question: Which sport did an astronaut play on the Moon in 1971?
+## 18. Question: Which sport did an astronaut play on the Moon in 1971?
 
 15 seconds to answer.
 
@@ -1122,9 +1186,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 *Clang.*
 
-## 17. From the Moon to Africa
+## 19. From the Moon to Africa
 
-### 17.1 Got him
+### 19.1 Got him
 
 *The buyer bolts. The captain cuts him off, badge out. Hands up.*
 
@@ -1134,7 +1198,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 *He gets behind the bed and pushes. One wheel squeaks all the way to the freight elevator.*
 
-### 17.2 The curb
+### 19.2 The curb
 
 *Ding. The street, the red carpet. The Curator stands next to her black car, in a red collar and a big ring.*
 
@@ -1150,7 +1214,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** Finally. One I can do.
 
-## 18. Question: Which U.S. state is closest to Africa?
+## 20. Question: Which U.S. state is closest to Africa?
 
 15 seconds to answer.
 
@@ -1260,9 +1324,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** …Is it Florida?
 
-## 19. From Africa to Scotland
+## 21. From Africa to Scotland
 
-### 19.1 The ride home
+### 21.1 The ride home
 
 *The valet brings his car back. The bed is tied to the bumper with a velvet rope. Carter walks once around the car and looks for scratches.*
 
@@ -1282,7 +1346,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** *(whispers)* They got animals?
 
-## 20. Question: What is the national animal of Scotland?
+## 22. Question: What is the national animal of Scotland?
 
 15 seconds to answer. He is live on the radio. This one stands where the tire pressure question was.
 
@@ -1376,9 +1440,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Radio:** That is not an animal, caller.
 
-## 21. From Scotland to Al Capone
+## 23. From Scotland to Al Capone
 
-### 21.1 Five minutes
+### 23.1 Five minutes
 
 **Director:** You’re not towing a bed through Barcelona. A van’s coming. Stay with it.
 
@@ -1400,7 +1464,7 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Director:** Carter. This is the one that counts.
 
-## 22. Question: Which crime got Al Capone 11 years in prison?
+## 24. Question: Which crime got Al Capone 11 years in prison?
 
 10 seconds to answer. All his hearts are at stake, so every mistake is a death.
 
@@ -1450,9 +1514,9 @@ Granite’s question and all that happens in it stay as they are. Only Carter’
 
 **Carter:** You better still be there.
 
-## 23. The end
+## 25. The end
 
-### 23.1 The bed starts
+### 25.1 The bed starts
 
 *The dial runs backward. −450. −3,200. −12,000.*
 

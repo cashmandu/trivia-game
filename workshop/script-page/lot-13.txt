@@ -38,7 +38,38 @@ Carter: Either the nun lied to me, or you did.
 @ 2 Nothing but the sound of the engine.
 Carter: Hello?
 Carter: One question and the whole CIA goes to lunch.
-= s2 | From the cornucopia to the concierge | 60 | | q1
+= s1b | From the cornucopia to the big church | 60 | | q1
+- The big church
+@ 1.2 The avenue goes on. At the end of it stands a huge church, all lit up, with cranes on its towers. He looks up at it.
+Carter: Look at that church. It’s got CRANES on it.
+Director: The Sagrada Família. They’re still building it.
+Carter: Still? I got a guy like that doin’ my bathroom.
+Carter: Since WHEN?
+? q1b | Big church | In what year did they start building the Sagrada Família? | He just keeps driving, whatever you answer. 15 seconds to answer.
++ wrong | A. 1782 | asks what else you got wrong
+Carter: Seventeen eighty-two. So George Washington coulda cut the ribbon.
+Director: Hm. No. 1882. I was off by a hundred years.
+Carter: A hundred YEARS? What else you got wrong, the ADDRESS?
++ wrong | B. 1832 | does the math
+Carter: My ex made me watch the whole Gaudí movie. Guy was born in 1852.
+Carter: So who started it, his MOTHER?
+Director: Sorry. 1882.
+Carter: You’re just throwin’ NUMBERS at me!
++ right | C. 1882 |
+Carter: Eighteen eighty-two. And I yelled at my guy over two WEEKS.
+Director: Next right. And Carter? Blinker.
+Carter: Don’t push it.
++ wrong | D. 1932 | trusts a dead man more than you
+Carter: My great-grandfather had a postcard of it. From 1910.
+Director: Then it’s 1882.
+Carter: He’s been dead sixty years, and he’s more help than you.
++ timeout | Time runs out | nobody hurries here
+@ 1.5 Nothing but the sound of the engine.
+Carter: Take your time. THEY did.
+@ 1.2 Still nothing.
+Director: 1882.
+Carter: Oh, NOW you talk.
+= s2 | From the big church to the concierge | 60 | | q1b
 - Parking
 @ 2.5 He turns right into the gala’s street and pulls up in front of the museum.
 Carter: Look at this, a spot right in front.

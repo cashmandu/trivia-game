@@ -130,10 +130,10 @@ Cashus's idea of 28 December 2026: questions at a more even rate, and "each wron
 - **The last question takes all of them at once,** and the Director says so before it.
 - **Without hearts she starts that part again,** with all three: the car, the gala or the salon. That is up to four minutes back.
 - **The admirer, the banana and the couple cost a heart too.** So each of them can kill her now: a marble globe, a katana, and the Titanic made of ice. (On the first day it was an empty elevator shaft, three bulls and a place on the wall, and on the second the brass post of a velvet rope and a picture frame that turns. The old ones are [kept](story/mission-1/saved-for-later.md#changed-since-the-first-version).)
-- **One easy question comes before the concierge** (since the New York script; before that there were two, so that he could still kill her). With three hearts nobody can die before the third question. So his two deaths only show from the "Deaths" list of the start screen, with one heart. The first question comes after 42 seconds.
+- **Two questions come before the concierge,** so that he can kill Carter. With three hearts nobody can die before the third question. For a few days there was only one, and then Cashus wrote: "we need to add another question before the concierge so theres a chance the user dies on the concierge question" (2 January 2027). Claude wrote it: when the Sagrada Família was begun, in the car, with the church at the end of the avenue. The first question comes after 42 seconds.
 - **Not chosen:** four hearts, which would let about four in ten finish on the first try. With three it is about one in four. Both are guesses.
 - **Claude chose** the two questions, all the new words and what happens to her in the new endings. They are easy to change.
-- **Not built, but planned:** four more questions for the long waits, about Gaudí, champagne, a flag and piano keys.
+- **Not built, but planned:** three more questions for the long waits, about champagne, a flag and piano keys.
 
 ## The whole game
 
