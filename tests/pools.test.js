@@ -200,7 +200,7 @@ const mistakes = {
   'an entry with a letter the font lacks': [({ pools }) => (pools.greeting[1].text = 'Hi ☃'), /no "☃" in "Hi ☃", entry 2 in the pool "greeting"/],
   'a recording that does not exist': [({ pools }) => (pools.greeting[1].voice = 'audio/x.mp3'), /no sound "audio\/x.mp3"/],
   'a label that is too long with one of the entries': [
-    ({ pools }) => (pools.greeting[1].language = 'the language of a very small village far away in the mountains'),
+    ({ pools }) => (pools.greeting[1].language = 'the language of a very small village far away in the mountains, where nobody has ever been to a gala or seen a concierge'),
     /option A is too long for its button: "It is the language/,
   ],
   'a pool used outside the scenes': [(scenario) => (scenario.title = '{door.colour}'), /only the words in scenes can use a pool/],

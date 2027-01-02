@@ -16,11 +16,11 @@ One city and one greeting stand here as examples. The game picks one of ten each
 
 *Already moving. A small car cuts in front of him. He leans on the horn.*
 
-**Carter:** Blinker! It’s the stick next to the wheel!
+**Carter:** Ever heard of a blinker, asshole?!
 
-**Carter:** Okay, talk to me. What am I pickin’ up?
+**Carter:** Sorry. Director, talk to me. What am I pickin’ up?
 
-**Director:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble.
+**Director:** A high value asset that’s up for auction.
 
 **Carter:** What is it?
 
@@ -42,11 +42,13 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 ### A. A horn full of fruit and flowers (the right answer)
 
-**Carter:** Like on my aunt Rosalie’s table at Thanksgiving.
+**Carter:** Like on the table at Thanksgiving.
 
 **Director:** Yep.
 
-**Carter:** Wacky.
+**Carter:** Isn’t that a girl’s name?
+
+**Director:** Nope.
 
 ### B. A crown of fruit and flowers · *works it out a block later*
 
@@ -124,7 +126,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 15 seconds to answer.
 
-### A. Hello, sir. What is the secret password? · *embarrassed*
+### A. Good evening, sir. What is the secret password? · *embarrassed*
 
 **Carter:** …Meatball?
 
@@ -156,7 +158,7 @@ He just keeps driving, whatever you answer. 15 seconds to answer.
 
 **Concierge:** I am not a doctor.
 
-**Carter:** *(whispers)* You just made me tell a stranger about my feet.
+**Carter:** *(whispers)* Why would you say that.
 
 ### D. How old are you, sir? · *the silent treatment*
 
