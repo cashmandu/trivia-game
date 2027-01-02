@@ -456,6 +456,7 @@
           "together": [
             {
               "inOrder": [
+                {"pause":0.1},
                 {"move":"drive","thing":"suv","to":[54.4,60],"rollingIn":true,"rollingOut":true,"speed":65,"engine":"audio/car-engine.wav"},
                 {
                   "together": [

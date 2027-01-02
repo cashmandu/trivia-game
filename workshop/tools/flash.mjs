@@ -21,6 +21,7 @@ const FLIP = 100; // degrees that nobody turns in one picture
 // Names instead of pictures are enough to see who shows what.
 const art = new Map();
 const angles = new Map(); // of each picture: 0 from the front, 180 from the back
+const left = new Set(); // the pictures of somebody who faces left
 for (const { things = {} } of Object.values(rooms)) {
   for (const thing of Object.values(things)) {
     for (const look of [thing, ...looks.otherPictures(thing)]) {
@@ -28,7 +29,10 @@ for (const { things = {} } of Object.values(rooms)) {
     }
     for (const [view, degrees] of Object.entries(looks.VIEWS)) {
       const sides = looks.lookOf(thing.views?.[view] ?? {});
-      for (const look of [sides, ...looks.otherPictures(sides)]) for (const path of [look?.art, look?.left]) if (path) angles.set(path, degrees);
+      for (const look of [sides, ...looks.otherPictures(sides)]) {
+        for (const path of [look?.art, look?.left]) if (path) angles.set(path, degrees);
+        if (look?.left) left.add(look.left);
+      }
     }
     for (const [look, degrees] of [['approach', 45], ['cross', 90], ['run', 90], ['depart', 135], ['leave', 180]]) {
       const own = thing.looks?.[look];
@@ -49,7 +53,8 @@ const count = (list, key) => list.set(key, (list.get(key) ?? 0) + 1);
 /** Somebody who turns shows each side in between for a moment, one after the other the same way round. That is how it should be. */
 function isTurn(...three) {
   const [a, b, c] = three.map(({ picture }) => angles.get(picture) ?? 0);
-  return a !== c && (b - a) * (c - b) >= 0;
+  const overTheFront = !b && left.has(three[0].picture) !== left.has(three[2].picture); // from one side to the other
+  return overTheFront || (a !== c && (b - a) * (c - b) >= 0);
 }
 
 const played = playEveryScene(world, {
