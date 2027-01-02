@@ -2,7 +2,7 @@
 // the scenes that are done: walks nobody hears, people who talk with a still
 // mouth, never blink or are still in a take that is over, things that jump, pop up or vanish in plain sight,
 // doors that open by themselves, hands that stop short of what they reach for,
-// that bob while he points or gestures or stay up too long, gestures that come later than their words,
+// that bob while he points or gestures, stay up too long or only come up when the words are over, gestures that come later than their words,
 // faces in the dark, people who turn into another drawing as they begin to
 // talk, towers that shrink at once at the end of an endless street, cars that
 // stand still for one picture between two drives, steering wheels that jump or
@@ -44,6 +44,9 @@ const IN_HAND = 0.35; // metres from the middle of a small thing to a hand that 
 const GESTURES = ['point', 'drop', 'cup', 'pinch']; // what a hand does that goes with the words: it goes up, keeps still, and comes down
 const BOBS = [0.005, 0.1]; // metres from one spot in front of them to the next; further than that it does something else
 const LONG = 4; // seconds that such a hand may stay up
+const NEARLY_UP = 0.9; // how far on its way up such a hand has to be to be up
+const WITH_WORDS = 0.4; // seconds that it has to be up while the words are heard
+const JUST_SAID = 1.5; // seconds after the last word in which a hand still seems to belong to it
 const JUST_BEGUN = 0.3; // seconds of a scene in which things are put in their places
 const EDGE = 6; // pixels at the edge of the picture where things may come and go
 const FACE = 0.91; // of someone's height, where the middle of the face is
@@ -83,7 +86,8 @@ const sides = [world.rooms, inDaylight].map((rooms) => ({ stage: new Stage(rooms
 const lookedAt = new Set();
 const behind = new Map(); // who speaks behind what, each with when it began and for how many pictures
 const stopsShort = new Map(); // hands, each with the moment when it is furthest from what it is on
-const heldUp = new Map(); // hands, each with since when it has been held up for a gesture
+const heldUp = new Map(); // hands, each with since when it has been held up for a gesture, how long the words were heard while it was up, and whether it still is when they are over
+const lastWord = {}; // when the person on the feed last spoke
 
 /** How much of the paint of a face is to be seen in the light it is in, from 0 to 1. */
 function lightOnFace({ state, roomName }, { x, y }, half) {
@@ -130,7 +134,7 @@ const played = playEveryScene(world, {
     listen(stage, player, seconds, run);
     faces(stage, player, seconds, scene);
     hidden(stage, player, seconds, scene);
-    hands(stage, seconds, scene);
+    hands(stage, player, seconds, scene);
     horizon(stage, seconds, scene, run);
     drives(stage, seconds, scene, run);
     run.before = watch(stage, seconds, run);
@@ -239,7 +243,8 @@ function isBetween(thing, camera, to) {
 }
 
 /** Hands that bob while they point or gesture, or stay up for too long. Hands that have got as far as they go, and yet are not where they should be: what such a hand holds hangs in the air. */
-function hands({ camera, things }, seconds, scene) {
+function hands({ camera, things }, { show: { subtitle } }, seconds, scene) {
+  if (subtitle?.speaker === scenario.onFeed) Object.assign(lastWord, { scene, seconds });
   for (const arm of things.values()) {
     gestures(arm, { camera, things }, seconds, scene);
     if (arm.shape !== 'arm' || !arm.visible || arm.piece != null || arm.reach.amount < 1 || arm.grasp.amount < 1) {
@@ -260,13 +265,19 @@ function gestures(arm, { camera, things }, seconds, scene) {
   const { from, to } = arm.reach;
   const holds = () => [...things.values()].some((thing) => thing.visible && (thing.mount?.by === arm || (['box', 'model'].includes(thing.shape) && Math.max(...thing.size) < SMALL && far(place(thing, [0, thing.size[1] / 2, 0], camera), arm.at) < IN_HAND)));
   if (!arm.visible || arm.piece != null || !to.inFront || !GESTURES.includes(arm.grasp.to) || holds()) {
+    const { scene: where, seconds: since, heard, late } = heldUp.get(arm) ?? {};
+    if (late && heard < WITH_WORDS) note(where, `the ${arm.name} is only up when the words are over: let it start with them`, since);
     heldUp.delete(arm);
     return;
   }
   const bobs = from.inFront ? far(from.inFront, to.inFront) : 0;
   if (bobs > BOBS[0] && bobs < BOBS[1] && arm.grasp.from === arm.grasp.to) note(scene, `the ${arm.name} bobs while it is held up: let it go up, keep still and come down`, seconds);
-  if (heldUp.get(arm)?.scene !== scene) heldUp.set(arm, { scene, seconds });
-  const since = heldUp.get(arm).seconds;
+  if (heldUp.get(arm)?.scene !== scene) heldUp.set(arm, { scene, seconds, heard: 0, late: false });
+  const gesture = heldUp.get(arm);
+  const since = gesture.seconds;
+  const quiet = lastWord.scene === scene ? seconds - lastWord.seconds : Infinity;
+  if (arm.reach.amount > NEARLY_UP && quiet === 0) gesture.heard += 1 / FRAMES_PER_SECOND;
+  gesture.late ||= arm.reach.amount > NEARLY_UP && quiet > 0 && quiet < JUST_SAID;
   if (seconds - since >= LONG) note(scene, `the ${arm.name} is up for ${LONG} s: put it away once the words are said`, since);
 }
 

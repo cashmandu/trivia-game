@@ -482,7 +482,7 @@ The person on the feed has arms, so a hand never floats about on its own. An arm
 
 The moves `reach` and `unlatch` do the rest. They are timed from films of real people opening doors. An arm is as long as a real one: a hand gets about 70 cm from the eyes. For anything further away, let them `walk` closer in the same moment. `tuning.mjs` names every hand that stops short.
 
-- **A hand that points or goes with the words goes up, keeps still, and drops.** A `reach` with `inFront`, a `pause` of about a second, and a `reach` with `away`. It doesn't bob, and it goes down once the words are said. `tuning.mjs` names those that bob or stay up for 4 seconds.
+- **A hand that points or goes with the words goes up, keeps still, and drops.** A `reach` with `inFront`, a `pause` of about a second, and a `reach` with `away`. It doesn't bob, and it goes down once the words are said. It starts with the words too, because it takes 0.8 seconds to get up there: when a line gets shorter, look at the `pause` before its hand. `tuning.mjs` names those that bob, stay up for 4 seconds or are only up when the words are over.
 - **To throw or let go of something small,** go from `pinch` to `spread`, not to `open`, and put the hand `away` right after it. With `open` the fingers stay closed in a ring until the next `reach`, in front of the very thing that one should see fly.
 
 #### Doors

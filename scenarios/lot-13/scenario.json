@@ -662,7 +662,7 @@
         {"speaker":"concierge","line":"I asked for your name, sir."},
         {"together":[{"heart":"lose"},{"move":"face","face":"worried"},{"speaker":"concierge","line":"I am not a doctor."}]},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) Why would you say that."}]},{"inOrder":[{"pause":1.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]}
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) Why would you say that."}]},{"inOrder":[{"pause":0.5},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":1.1},{"move":"reach","thing":"right arm","away":true}]}]}
       ],
       "next": "his real name"
     },
@@ -1366,7 +1366,7 @@
               "inOrder": [
                 {"pause":1.2},
                 {
-                  "together": [{"move":"look","at":[0.12,1.45,0.3]},{"inOrder":[{"pause":0.6},{"move":"reach","thing":"right arm","inFront":[0.1,-0.1,0.5],"pose":"point"}]}]
+                  "together": [{"move":"look","at":[0.12,1.45,0.3]},{"move":"reach","thing":"right arm","inFront":[0.1,-0.1,0.5],"pose":"point"}]
                 }
               ]
             }
