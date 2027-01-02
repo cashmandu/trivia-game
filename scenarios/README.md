@@ -143,7 +143,7 @@ The sound of a heart comes by itself. The rules are in `engine/hearts.js`, and h
 
 Use two to four options, each with its own `next`. An option can have a `voice` for its reply. Leave out `timer` and the room freezes until the player answers. The `waiting` beats repeat while the timer runs.
 
-Short labels stand two by two. If one is longer than about 20 letters, all of them stand below each other over the full width, with room for about 45.
+Short labels stand two by two. If one is longer than about 20 letters, all of them stand below each other over the full width, with room for about 45. One that is longer than that takes a second line.
 
 ### Phrases picked at random
 

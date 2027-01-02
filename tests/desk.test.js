@@ -159,7 +159,16 @@ test('long answers fit between a phone and a letter, and can be clicked and type
   assert.equal(multipleChoice.click(question, { x: panel.x + 1, y: panel.y + 1 }, room), undefined);
 });
 
-test('an answer too long for the whole width is refused', () => {
+test('an answer too long for one line takes a second, and its button grows with it', () => {
+  const question = asking([`${longLabels[1]} Or is it a secret?`, 'Yes', 'No']);
+  assert.deepEqual(multipleChoice.problems(question), []);
+  const [first, second, third] = multipleChoice.layout(question, room).options;
+  assert.equal(first.lines.length, 2);
+  assert.ok(first.height > second.height && first.y + first.height < second.y && second.y + second.height < third.y);
+  assert.equal(multipleChoice.click(question, { x: first.x + 1, y: first.y + first.height - 1 }, room), 'A');
+});
+
+test('an answer too long for two lines is refused', () => {
   const [problem] = multipleChoice.problems(asking(['Yes', longLabels.join(' ')]));
   assert.match(problem, /option B is too long for its button: "Welcome/);
 });
