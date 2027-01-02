@@ -160,6 +160,7 @@ test('long answers fit between a phone and a letter, and can be clicked and type
 });
 
 test('an answer too long for one line takes a second, and its button grows with it', () => {
+  const room = roomFor(new Desk({}, silence));
   const question = asking([`${longLabels[1]} Or is it a secret?`, 'Yes', 'No']);
   assert.deepEqual(multipleChoice.problems(question), []);
   const [first, second, third] = multipleChoice.layout(question, room).options;
