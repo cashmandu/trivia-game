@@ -27,6 +27,7 @@ Two more fronts, two more streets and the pictures of all of them were mockups f
 | --- | --- |
 | `asphalt.py` | The road, markings, iron covers, sidewalks and curbs, and where cars and lamp posts stand. The colors and measures are at the top |
 | `avenue.py` | **The avenue Carter drives along** before turning right to the museum: 23 buildings, the crossing, side streets, lamps, the corner. `HOMES` are the everyday houses, `RARE` the special ones, such as the cinema |
+| `big-church.py` | The Sagrada Família at the end of the avenue, with its towers, the lit cross and two cranes. It prints its line for `stage.json` |
 | `beyond.py` | The city at the west end, behind the bridge: houses, shops, side streets, trees, cars, lamps, the bell tower and the hills. `BLOCKS` and `SIDE_STREETS` say what is where, in metres beyond the old houses |
 | `stage_lines.py` | Writes models, pictures, things and floors in the way the rest of the files are written |
 
@@ -38,6 +39,7 @@ Good to know:
 - **Far houses are three or four shapes each.** Their windows are `stones` with a wide `joint`. The first houses at the west end have real windows and balconies, because Carter looks at them through the bridge.
 - **Carter comes down an avenue that never repeats,** and turns right onto the museum's street at its end. It runs from north to south, with its middle at x = 56.3, and is endless from z = 12 to 300: [how that works](../../../../../scenarios/README.md#a-street-that-never-ends). There are 24 metres to a lot, and each lot on either side is a card of the mix `beside the avenue`. Whenever one goes round to the far end, it is dealt again. The everyday houses `HOMES` have five cards each and five colors, the 11 in `RARE` one card each, so a cinema comes by once in a long while. The crossing at z = 132 to 156 and the side streets always stay, because the small car turns off there.
 - **A new building for the avenue** is one method in `avenue.py` that draws it on a lot 24 metres wide, and a line in `RARE` or `HOMES`. Its light is painted on. Whatever takes its color from `stage.json` is painted `own`, and its light is the `shade`.
+- **The big church is `beyond`,** so it stays 470 metres past the corner however long the car drives. There it is about 60 pixels high, just under the roof of the car when Carter looks up at it. Once the car has parked it is hidden.
 - **What stands at the corner is no card:** the end of the museum's own street has to look the same from the red carpet. The avenue behind it is hidden once the car has parked.
 - `asphalt.py` also writes `art/street-road.png`, and another computer may round its colors differently. If that is the only change, put it back with `git checkout HEAD -- scenarios/lot-13/art/street-road.png`.
 - **The parked cars up to the bridge are real models** and come from [`../../cars/parked/`](../../cars/parked/). `beyond.py` only paints the simple ones beyond it, which nobody gets close to.

@@ -4,7 +4,7 @@ The newest version of the first mission, in reading order. `scenario.json` is th
 
 Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. The Director wants it and won’t say what it is. She guides Carter to it, and Carter wins it, but the buyer runs off with it. For now the story stops there.
 
-**Carter is a hot-headed New Yorker,** since 29 December 2026: a man in a rented dinner jacket who talks before he thinks, takes everything personally and blames the Director for all of it. Cashus asked for him, wrote the part up to the concierge, and goes through all of it in [the script document](../../docs/story/mission-1/carter-script.md), section by section. Sections 1 to 6, up to the man in the purple suit, are as Cashus wants them. Claude wrote the lines after that. The dealer’s room is Granite’s.
+**Carter is a hot-headed New Yorker,** since 29 December 2026: a man in a rented dinner jacket who talks before he thinks, takes everything personally and blames the Director for all of it. Cashus asked for him, wrote the part up to the concierge, and goes through all of it in [the script document](../../docs/story/mission-1/carter-script.md), section by section. Sections 1 to 8, up to the man in the purple suit, are as Cashus wants them, except 3 and 4: Cashus asked for one more question there, and Claude wrote it. Claude also wrote the lines after that. The dealer’s room is Granite’s.
 
 **Hearts:** Carter has three. A wrong answer costs one, and with a heart to spare it costs him nothing else: people make fun of him, and he takes it out on the Director. That is told under "with a heart to spare". Without a heart left he dies of the same mistake, which is told under "the last heart", and the Director starts again at the beginning of that part of the evening, with all three: the car, the gala or the salon. One heart comes back when the dealer hires him. The last question takes all of them at once.
 
@@ -50,7 +50,7 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 
 ### What is a cornucopia?
 
-15 seconds. Carter keeps driving while the player thinks. Nobody can die here, because Carter has three hearts, and nothing happens but talk. During every answer the blinker goes on, the car slows down at the corner and turns right, off the avenue and onto the golden street of the museum.
+15 seconds. Carter keeps driving while the player thinks. Nobody can die here, because Carter has three hearts, and nothing happens but talk. He drives on down the avenue during the answers too.
 
 - **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
   - Carter: "Like on the table at Thanksgiving."
@@ -73,6 +73,44 @@ Something is being sold in Barcelona tonight: Lot 13, a tanning bed on wheels. T
 *After every wrong answer, and after none, a heart is gone.*
 
 **Punchline:** The horn of plenty: fruit, flowers, all of it falling out. The Greeks say a goat started it. *(The game needs one, but never shows it, because no answer here ends the story.)*
+
+## The second question: the big church
+
+*The avenue goes on. At the end of it stands a huge church, all lit up, with cranes on its towers. He looks up at it.*
+
+**Carter:** Look at that church. It’s got CRANES on it.
+
+**Director:** The Sagrada Família. They’re still building it.
+
+**Carter:** Still? I got a guy like that doin’ my bathroom.
+
+**Carter:** Since WHEN?
+
+### In what year did they start building the Sagrada Família?
+
+15 seconds. Carter keeps driving while the player thinks, with the church above the question. Nobody can die here either, but whoever gets this one wrong too reaches the concierge with one heart. During every answer the blinker goes on, the car slows down at the corner and turns right, off the avenue and onto the golden street of the museum.
+
+- **A. 1782**. Director: "They started in 1782."
+  - Carter: "Seventeen eighty-two. So George Washington coulda cut the ribbon."
+  - Director: "Hm. No. 1882. I was off by a hundred years."
+  - Carter, angry: "A hundred YEARS? What else you got wrong, the ADDRESS?"
+- **B. 1832**. Director: "They started in 1832."
+  - Carter: "My ex made me watch the whole Gaudí movie. Guy was born in 1852. So who started it, his MOTHER?"
+  - Director: "Sorry. 1882."
+  - Carter, angry: "You’re just throwin’ NUMBERS at me!"
+- **C. 1882** (correct). Director: "They started in 1882."
+  - Carter: "Eighteen eighty-two. And I yelled at my guy over two WEEKS."
+  - Director: "Next right. And Carter? Blinker." Only now does the blinker go on.
+  - Carter: "Don’t push it."
+- **D. 1932**. Director: "They started in 1932."
+  - Carter: "My great-grandfather had a postcard of it. From 1910."
+  - Director: "Then it’s 1882."
+  - Carter, angry: "He’s been dead sixty years, and he’s more help than you."
+- **Time runs out.** Carter: "Take your time. THEY did." Nothing. Director: "1882." Carter, angry: "Oh, NOW you talk."
+
+*After every wrong answer, and after none, a heart is gone.*
+
+**Punchline:** Begun in 1882. The architect said his client was in no hurry. He meant God. *(Never shown either, for the same reason.)*
 
 ## The valet
 
@@ -150,7 +188,7 @@ The clue is his computer, which has the guest list on it, although one only sees
 
 **The last heart,** when time runs out: Concierge: "A guest should not have to think about his name." The same look at the computer, "A spy!", the pistol. Carter: "Wait, wait! It’s…" He fires. Concierge: "Next, please."
 
-*With three hearts and only one question before this one, nobody who starts from the beginning gets here on the last heart. These two deaths are on the start screen, under Lot 13’s checkpoints, "Deaths", with one heart.*
+*With three hearts, whoever got both questions in the car wrong is here on the last one. These two deaths are also on the start screen, under Lot 13’s checkpoints, "Deaths", with one heart.*
 
 **Punchline:** It is Greenlandic (or whichever language it was) for “Good evening sir, what is your name?” In our defense, the list was on his side of the computer.
 

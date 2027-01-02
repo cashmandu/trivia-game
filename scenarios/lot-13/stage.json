@@ -11402,6 +11402,18 @@
           "facing": 90,
           "beyond": true
         },
+        "the big church": {
+          "label": "Big church",
+          "shape": "model",
+          "model": "models/big-church.json",
+          "size": [140, 200, 90],
+          "at": [56.3, -0.2, -470],
+          "facing": "north",
+          "color": "#c2a472",
+          "covers": false,
+          "glow": true,
+          "beyond": true
+        },
         "avenue curbs": {"label":"Curb","shape":"model","size":[20.5,0.13,480],"at":[56.275,-0.13,100],"color":"#8f8b82","model":"models/avenue-curbs.json","covers":false,"glow":true},
         "street lamp 2": {
           "label": "Street lamp",
@@ -13605,6 +13617,7 @@
         },
         "toward the museum": {"label":"Where Carter looks for the museum","size":[0.02,0.02],"on":"suv","at":[-6.6,0.7,-8.6],"color":"#000000","hidden":true},
         "into the bend": {"label":"Where Carter looks in a bend to the right","size":[0.02,0.02],"on":"suv","at":[-5.2,-0.3,-8.6],"color":"#000000","hidden":true},
+        "up at the big church": {"label":"Where Carter looks up at the big church","size":[0.02,0.02],"on":"suv","at":[0.38,0.25,-8.6],"color":"#000000","hidden":true},
         "tire light": {
           "label": "Warning light",
           "shape": "model",
