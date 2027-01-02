@@ -401,7 +401,12 @@ And on 30 December 2026, up to the couple:
 - **At the banana.** **Director:** You ate it before you asked me. **Carter:** I was HUNGRY! And: **Carter:** Five. Final offer. When time ran out: **Guard:** That is six point two MILLION dollars, and you are FINISHING it! **Carter:** You see? You see what happens when you don’t talk to me?
 - **The peel and the brass post,** the death at the banana for one day. *Carter walks off, right onto the banana peel, and grabs the brass post of the velvet rope to steady himself. For a moment it holds. Then it comes along.* He lay on his back, and the post leaned over him. **Carter:** Director. Tell my mother it was a shark. *It came down, with its heavy foot first.* In the other death there he asked "How… much?", and "Six point two million." did it.
 
-Those up to the concierge were in the game: `git show 1bed82d:scenarios/lot-13/scenario.json`, under `his cover name`, `a crown, huh`, `whatever it takes`, `the lobby` and `reception`. The others of the first day only ever stood in the script: `git show ba9a47e:workshop/script-page/lot-13.txt`. Those of 30 December were all in the game: `git show 4a952fc:scenarios/lot-13/scenario.json`.
+And on 2 January 2027, when Cashus sent the script with seven lines changed:
+
+- **The drive.** **Carter:** Blinker! It’s the stick next to the wheel! … Okay, talk to me. What am I pickin’ up? **Director:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble. *(a look in the mirror, for the Curator)* After the right answer: **Carter:** Like on my aunt Rosalie’s table at Thanksgiving. **Director:** Yep. **Carter:** Wacky.
+- **At the reception.** The first answer began with "Hello, sir." After "I am not a doctor.": **Carter:** *(whispers)* You just made me tell a stranger about my feet.
+
+Those up to the concierge were in the game: `git show 1bed82d:scenarios/lot-13/scenario.json`, under `his cover name`, `a crown, huh`, `whatever it takes`, `the lobby` and `reception`. The others of the first day only ever stood in the script: `git show ba9a47e:workshop/script-page/lot-13.txt`. Those of 30 December were all in the game: `git show 4a952fc:scenarios/lot-13/scenario.json`. So were those of 2 January: `git show 447c834:scenarios/lot-13/scenario.json`.
 
 ## Changed since the first version
 

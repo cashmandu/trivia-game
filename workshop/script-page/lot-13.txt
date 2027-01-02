@@ -2,9 +2,9 @@
 - The drive
 @ 6.6 The text on black at the very start.
 @ 3 Already moving. A small car cuts in front of him. He leans on the horn.
-Carter: Blinker! It’s the stick next to the wheel!
-Carter: Okay, talk to me. What am I pickin’ up?
-Director: Lot 13. The Curator’s selling it. If you meet her, we’re in trouble.
+Carter: Ever heard of a blinker, asshole?!
+Carter: Sorry. Director, talk to me. What am I pickin’ up?
+Director: A high value asset that’s up for auction.
 Carter: What is it?
 Director: Above your pay grade.
 Carter: What’s my pay grade?
@@ -14,9 +14,10 @@ Director: It’s on the guest list.
 Carter: Cor-ni-co-pi-a. The hell is that?
 ? q1 | Cornucopia | What is a cornucopia? | He just keeps driving, whatever you answer. 15 seconds to answer.
 + right | A. A horn full of fruit and flowers |
-Carter: Like on my aunt Rosalie’s table at Thanksgiving.
+Carter: Like on the table at Thanksgiving.
 Director: Yep.
-Carter: Wacky.
+Carter: Isn’t that a girl’s name?
+Director: Nope.
 + wrong | B. A crown of fruit and flowers | works it out a block later
 Carter: A crown, huh.
 @ 2 He drives on for a moment.
@@ -54,7 +55,7 @@ Carter: Nice place.
 Concierge: Noswaith dda, syr. Beth yw’ch enw chi?
 Carter: (whispers) Was that Spanish? What did he say to me?
 ? q2 | Concierge | What does “Noswaith dda, syr. Beth yw’ch enw chi?” mean? | 15 seconds to answer.
-+ wrong | A. Hello, sir. What is the secret password? | embarrassed
++ wrong | A. Good evening, sir. What is the secret password? | embarrassed
 Carter: …Meatball?
 @ 0.5 The concierge types.
 Concierge: Mr. Meatball…
@@ -70,7 +71,7 @@ Carter: What, you never met one?
 Carter: My feet are killin’ me. Thanks for askin’.
 Concierge: I asked for your name, sir.
 Concierge: I am not a doctor.
-Carter: (whispers) You just made me tell a stranger about my feet.
+Carter: (whispers) Why would you say that.
 + wrong | D. How old are you, sir? | the silent treatment
 Carter: No, you tell me. How old do I look?
 @ 0.8 A long look.

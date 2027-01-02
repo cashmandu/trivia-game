@@ -31,13 +31,13 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 *Night. Carter is driving already, at 65, down a long city street with lit shops and parked cars. A little light blue car shoots past on the wrong side of the road, cuts in right in front of the hood, and a moment later turns off to the right. None of it with a blinker. Carter leans on the horn, twice, with the right hand.*
 
-**Carter:** Blinker! It’s the stick next to the wheel!
+**Carter:** Ever heard of a blinker, asshole?!
 
 *The avenue goes on and on, and no stretch of it comes twice: shops, a cinema, a church, a fire station, side streets, cars coming the other way. Both hands stay on the wheel while Carter talks. They are a man’s, with no gloves, in a white shirt cuff and the black sleeve of a dinner jacket.*
 
-**Carter:** Okay, talk to me. What am I pickin’ up?
+**Carter:** Sorry. Director, talk to me. What am I pickin’ up?
 
-**Director:** Lot 13. The Curator’s selling it. If you meet her, we’re in trouble.
+**Director:** A high value asset that’s up for auction.
 
 *A look in the mirror.*
 
@@ -62,9 +62,10 @@ This is the first mission in reading order, in its newest version: the one in wh
 15 seconds. Carter keeps driving while the player thinks. Nobody can die here, because Carter has three hearts, and nothing happens but talk. During every answer the blinker goes on, the car slows down at the corner and turns right, off the avenue and onto the golden street of the museum.
 
 - **A. A horn full of fruit and flowers** (correct). Director: "It’s a horn full of fruit and flowers."
-  - Carter: "Like on my aunt Rosalie’s table at Thanksgiving."
+  - Carter: "Like on the table at Thanksgiving."
   - Director: "Yep."
-  - Carter: "Wacky."
+  - Carter: "Isn’t that a girl’s name?"
+  - Director: "Nope."
 - **B. A crown of fruit and flowers**. Director: "It’s a crown of fruit and flowers."
   - Carter: "A crown, huh." Two seconds of driving. "My aunt Rosalie would put one on the table for Thanksgiving. That was a HORN. With fruit comin’ out."
   - Carter, angry: "Dumbass. How am I supposed to trust you?"
@@ -127,7 +128,7 @@ This is the first mission in reading order, in its newest version: the one in wh
 
 The clue is his computer, which has the guest list on it, although one only sees its back.
 
-- **A. Hello, sir. What is the secret password?** Director: "He asked for the secret password."
+- **A. Good evening, sir. What is the secret password?** Director: "He asked for the secret password."
   - Carter (carefully): "…Meatball?"
   - Concierge (typing it into the guest list): "Mr. Meatball…" He looks at the computer. "I have no Mr. Meatball."
   - **With a heart to spare:** Concierge: "I asked for your NAME, sir." *A heart is gone.*
@@ -139,7 +140,7 @@ The clue is his computer, which has the guest list on it, although one only sees
 - **C. How are you tonight, sir?** Director: "He asked how you are tonight."
   - Carter: "My feet are killin’ me. Thanks for askin’."
   - **With a heart to spare:** Concierge: "I asked for your name, sir." *A heart is gone.* "I am not a doctor."
-    - Carter, turned aside, whispering: "You just made me tell a stranger about my feet."
+    - Carter, turned aside, whispering: "Why would you say that."
 - **D. How old are you, sir?** Director: "He asked how old you are."
   - Carter: "No, you tell me. How old do I look?"
   - **With a heart to spare:** The concierge takes a good look. "Fifty-four." *A heart is gone.* "And I asked for your name, sir."

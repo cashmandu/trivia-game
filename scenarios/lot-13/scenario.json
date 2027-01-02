@@ -134,18 +134,18 @@
                 {"move":"reach","thing":"right arm","to":[0.174,0.245,-0.02],"on":"steering wheel","pose":"steer"}
               ]
             },
-            {"inOrder":[{"pause":2.3},{"move":"face","face":"angry"},{"speaker":"carter","line":"Blinker! It’s the stick next to the wheel!"}]}
+            {"inOrder":[{"pause":2.3},{"move":"face","face":"angry"},{"speaker":"carter","line":"Ever heard of a blinker, asshole?!"}]}
           ]
         },
         {"pause":0.4},
         {"move":"face","face":"calm"},
-        {"speaker":"carter","line":"Okay, talk to me. What am I pickin’ up?"},
+        {"speaker":"carter","line":"Sorry. Director, talk to me. What am I pickin’ up?"},
         {"move":"hide","thing":"small car"},
         {
-          "note": "a look in the mirror, for the Curator",
+          "note": "a look in the mirror while he listens",
           "together": [
-            {"speaker":"director","line":"Lot 13. The Curator’s selling it. If you meet her, we’re in trouble."},
-            {"inOrder":[{"pause":2.4},{"move":"look","at":"toward the mirror"},{"pause":0.6},{"move":"look","at":"road ahead"}]}
+            {"speaker":"director","line":"A high value asset that’s up for auction."},
+            {"inOrder":[{"pause":0.3},{"move":"look","at":"toward the mirror"},{"pause":0.6},{"move":"look","at":"road ahead"}]}
           ]
         },
         {"speaker":"carter","line":"What is it?"},
@@ -210,10 +210,11 @@
             {
               "inOrder": [
                 {"move":"face","face":"calm"},
-                {"speaker":"carter","line":"Like on my aunt Rosalie’s table at Thanksgiving."},
+                {"speaker":"carter","line":"Like on the table at Thanksgiving."},
                 {"speaker":"director","line":"Yep."},
                 {"pause":0.3},
-                {"speaker":"carter","line":"Wacky."}
+                {"speaker":"carter","line":"Isn’t that a girl’s name?"},
+                {"speaker":"director","line":"Nope."}
               ]
             }
           ]
@@ -593,7 +594,7 @@
         "correct": "B",
         "timer": {"seconds":15,"next":"any time"},
         "options": [
-          {"id":"A","label":"Hello, sir. What is the secret password?","reply":"He asked for the secret password.","next":"Mr. Meatball"},
+          {"id":"A","label":"Good evening, sir. What is the secret password?","reply":"He asked for the secret password.","next":"Mr. Meatball"},
           {"id":"B","label":"Good evening sir, what is your name?","reply":"He asked what your name was.","next":"what, you never met one"},
           {"id":"C","label":"How are you tonight, sir?","reply":"He asked how you are tonight.","next":"thanks for asking"},
           {"id":"D","label":"How old are you, sir?","reply":"He asked how old you are.","next":"how old do I look"}
@@ -661,7 +662,7 @@
         {"speaker":"concierge","line":"I asked for your name, sir."},
         {"together":[{"heart":"lose"},{"move":"face","face":"worried"},{"speaker":"concierge","line":"I am not a doctor."}]},
         {"move":"face","face":"angry"},
-        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) You just made me tell a stranger about my feet."}]},{"inOrder":[{"pause":1.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]}
+        {"together":[{"move":"look","at":[0.8,1.2,11.88]},{"inOrder":[{"pause":0.4},{"speaker":"carter","line":"(whispers) Why would you say that."}]},{"inOrder":[{"pause":1.9},{"move":"reach","thing":"right arm","inFront":[0.2,-0.12,0.46],"pose":"drop","turn":0},{"pause":0.9},{"move":"reach","thing":"right arm","away":true}]}]}
       ],
       "next": "his real name"
     },
